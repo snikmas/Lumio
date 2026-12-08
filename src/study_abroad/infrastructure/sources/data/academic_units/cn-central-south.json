@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "key": "cn-central-south",
+  "sources": [
+    {
+      "key": "gap-unit-ddaa3ebe6e656d14",
+      "label": "机构设置",
+      "url": "https://www.csu.edu.cn/zjzn/jgsz.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Fullpageincludes admin/research/hospitals. Teachingnames retrieved but completehierarchicalnormalizationpending."
+    }
+  ],
+  "units": [
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "数学与统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "粉末冶金研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "湘雅基础医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "电子信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    },
+    {
+      "name": "国家卓越工程师学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-ddaa3ebe6e656d14",
+      "parent": null
+    }
+  ]
+}

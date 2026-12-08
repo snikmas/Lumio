@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "key": "cn-sichuan",
+  "sources": [
+    {
+      "key": "gap-unit-cb9ffbede0305f72",
+      "label": "院系",
+      "url": "https://www.scu.edu.cn/zzjg1/yx.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Fullsource43headingrowsretrieved;combinedschool/hospitalnamesneedexactnormalization.No admissionsscopeinferred."
+    }
+  ],
+  "units": [
+    {
+      "name": "经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "法学院（律师学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "新闻传播与出版学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "计算机学院（软件学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "华西基础医学与法医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "华西临床医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "华西第二临床医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "古典学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    },
+    {
+      "name": "奥克兰学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-cb9ffbede0305f72",
+      "parent": null
+    }
+  ]
+}

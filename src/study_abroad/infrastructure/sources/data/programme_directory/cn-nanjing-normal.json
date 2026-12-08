@@ -6,30 +6,360 @@
       "key": "directory-642469b87ccc",
       "label": "南京师范大学2027年国际学生申请指南-国际交流处",
       "url": "https://gjc.njnu.edu.cn/info/1035/7544.htm",
-      "checked_on": "2026-12-05",
+      "checked_on": "2026-12-08",
       "coverage": "partial",
-      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 南京师范大学2027年国际学生申请指南-国际交流处. Table/section headings: 南京师范大学2027年国际学生申请指南. Source link labels: 南京师范大学2027年国际学生申请指南. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "scope": "2027international guide, explicit全英文授课专业table only.29original named rows replace degree-category headings. Overall guide mentions74undergraduate,86master and59doctorate programmes; remaining names require the application portal. Chinese-taught fee table is not assigned to English-taught variants. HSK exemption is stated for some English programmes, not assumed for all. No dated closing deadline or individual programme URLs established here.",
       "audience": "international"
     }
   ],
   "programmes": [
     {
-      "name": "硕士专业",
-      "name_zh": "硕士专业",
-      "level": "master",
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
       "unit": null,
-      "languages": [],
-      "url": "https://gjc.njnu.edu.cn/info/1035/7544.htm",
-      "source_key": "directory-642469b87ccc"
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires high-school graduation and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
     },
     {
-      "name": "博士专业",
-      "name_zh": "博士专业",
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "生物与医药-食品工程",
+      "name_zh": "生物与医药-食品工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "外国语言学与应用语言学",
+      "name_zh": "外国语言学与应用语言学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "社会保障",
+      "name_zh": "社会保障",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "女性教育学",
+      "name_zh": "女性教育学",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor degree and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
       "level": "phd",
       "unit": null,
-      "languages": [],
-      "url": "https://gjc.njnu.edu.cn/info/1035/7544.htm",
-      "source_key": "directory-642469b87ccc"
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "植物学",
+      "name_zh": "植物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "动物学",
+      "name_zh": "动物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "自然地理学",
+      "name_zh": "自然地理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "人文地理学",
+      "name_zh": "人文地理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "地理环境遥感",
+      "name_zh": "地理环境遥感",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "海洋地理学",
+      "name_zh": "海洋地理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "directory-642469b87ccc",
+      "admissions_note": "2027 international English-taught list; non-Chinese,18+,published health/conduct rules; requires bachelor and master degrees and specified documents. Some English programmes waiveHSK with IELTS/TOEFLorprior-English-education proof; confirm programme-specific exemption and scores. September2027arrival,exactdateinnotice. Apply through https://njnu.17gz.org/; closing date must be checked in the application system. Published fee table is explicitly Chinese-taught, so no English-programme fee or length is inferred."
     }
   ]
 }

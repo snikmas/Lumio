@@ -296,7 +296,10 @@
     {
       "title": "Four Year Doctoral Fellowship (4YF)",
       "url": "https://www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf",
-      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0"
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0",
+      "checked_on": "2026-12-08",
+      "scope_note": "4YFspecifictablecell,notdefaultawardpolicy; unresolved: Individualeligibility; Programmeapplicationroute; Deadline",
+      "call_status": "programme_specific"
     },
     {
       "title": "Friedman Award for Scholars in Health",

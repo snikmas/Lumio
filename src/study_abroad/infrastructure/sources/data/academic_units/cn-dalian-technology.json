@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "key": "cn-dalian-technology",
+  "sources": [
+    {
+      "key": "gap-unit-c586e19834ab817e",
+      "label": "大连理工大学学部学院：大连凌水主校区",
+      "url": "https://www.dlut.edu.cn/xbxy/dllszxq.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Partial retained names from this specific campus page only. Other campuses have separate sources; no programme location, individual school URL or hierarchy is inferred."
+    },
+    {
+      "key": "gap-unit-296a95cb5364de8e",
+      "label": "大连理工大学学部学院：开发区校区",
+      "url": "https://www.dlut.edu.cn/xbxy/kfqxq.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Partial retained names from this specific campus page only. Other campuses have separate sources; no programme location, individual school URL or hierarchy is inferred."
+    },
+    {
+      "key": "gap-unit-88f965861814fa6b",
+      "label": "大连理工大学学部学院：盘锦校区",
+      "url": "https://www.dlut.edu.cn/xbxy/pjxq.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Partial retained names from this specific campus page only. Other campuses have separate sources; no programme location, individual school URL or hierarchy is inferred."
+    }
+  ],
+  "units": [
+    {
+      "name": "化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-c586e19834ab817e",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院 AI HUB",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-c586e19834ab817e",
+      "parent": null
+    },
+    {
+      "name": "医学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-c586e19834ab817e",
+      "parent": null
+    },
+    {
+      "name": "大连理工大学白俄罗斯国立大学联合学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-c586e19834ab817e",
+      "parent": null
+    },
+    {
+      "name": "软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-296a95cb5364de8e",
+      "parent": null
+    },
+    {
+      "name": "大连理工大学-立命馆大学国际信息与软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-296a95cb5364de8e",
+      "parent": null
+    },
+    {
+      "name": "集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-296a95cb5364de8e",
+      "parent": null
+    },
+    {
+      "name": "大连理工大学莱斯特国际学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-88f965861814fa6b",
+      "parent": null
+    },
+    {
+      "name": "化工海洋与生命学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-88f965861814fa6b",
+      "parent": null
+    },
+    {
+      "name": "大连理工大学昆士兰科技国际工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-88f965861814fa6b",
+      "parent": null
+    }
+  ]
+}

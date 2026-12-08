@@ -144,6 +144,19 @@
       "coverage": "partial",
       "scope": "Native bachelor/master degrees explicitly named in the official faculty description and programme links. Grammatical link-label inflections normalised to the programme-title form. The separate English-language routes remain in the baseline catalogue. Teaching language, international eligibility and current intake are not inferred.",
       "audience": "general"
+    },
+    {
+      "key": "doctoral-links-20261208",
+      "label": "University of Helsinki doctoral programmes",
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes",
+      "scope": "Individual destinations match exact published programme-name anchors reviewed2026-12-08. This establishes a named course link, not a current open call or international eligibility. Original directory scope: The current Doctoral School lists 14 PhD programmes. Check the doctoral programme page for discipline-specific admissions and languages.",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/how-apply-doctoral-programmes",
+        "scope": "Doctoral admissions include applicants with qualifying degrees completed abroad and specify how to demonstrate language skills and submit educational records."
+      }
     }
   ],
   "programmes": [
@@ -584,8 +597,8 @@
       "level": "phd",
       "unit": "University of Helsinki Doctoral School",
       "languages": [],
-      "url": null,
-      "source_key": "doctoral"
+      "url": "https://www.helsinki.fi/en/admissions-and-education/apply-doctoral-programmes/doctoral-programmes/doctoral-programme-education-schooling-and-learning",
+      "source_key": "doctoral-links-20261208"
     },
     {
       "name": "Doctoral Programme in the Humanities",

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_on": "2026-12-07",
+  "checked_on": "2026-12-08",
   "note": "Agent-reviewed named awards; source-specific verification dates retained. Dates, eligibility, routes and external destinations are not universal admission or open-round claims. Coverage remains partial.",
   "awards": [
     {
@@ -35571,6 +35571,944 @@
         "eligibility": "Bravery protecting public property or interests; college nomination and university approval. Separate one-year rule not stated for this award."
       },
       "scholarship_family_key": "neu-special-bravery"
+    },
+    {
+      "university_id": "cn-china-political-science-law",
+      "title": "北京来华留学生政府奖学金",
+      "url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+      "source_url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "policy_only_current_round_unconfirmed",
+      "scope_note": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call; Currentdatedcall; Exactbenefitamounts; SubmissionURL.",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+          "source_url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "北奖资助对象为来我校接受学历学位教育或非学历教育的来华留学生。A类奖学金资助范围包括学费、住宿费、生活费、综合医疗保险费；B类奖学金资助范围包括学费、住宿费、综合医疗保险费；C类奖学金资助范围包括学费和综合医疗保险费。申请截止时间：一般为每年九月，具体以通知为准。",
+          "facts": {
+            "audience": "Non-Chinese international students in degree or non-degree education at CUPL; meet CUPL admissions, academic/language/health/conduct conditions",
+            "benefit": {
+              "A": "Tuition, accommodation, living expenses, comprehensive medical insurance",
+              "B": "Tuition, accommodation, comprehensive medical insurance",
+              "C": "Tuition, comprehensive medical insurance"
+            },
+            "eligibility_caveat": "Other Chinese government/social/university scholarships exclude simultaneous receipt, except one-off awards.",
+            "application_route": "Apply directly to CUPL School of International Education using notice-specific paper/material requirements",
+            "eligibility": "Non-Chinese international students in degree or non-degree education at CUPL; meet CUPL admissions, academic/language/health/conduct conditions",
+            "application_deadline": "Generally September each year; specific notice controls",
+            "scope": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call; Currentdatedcall; Exactbenefitamounts; SubmissionURL.",
+            "call_status": "policy_only_current_round_unconfirmed"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "http://sis.cupl.edu.cn/info/1027/3429.htm",
+              "document_title": "北京来华留学生政府奖学金简介"
+            },
+            "original_context": {
+              "document_title": "北京来华留学生政府奖学金简介",
+              "scope": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call; Currentdatedcall; Exactbenefitamounts; SubmissionURL.",
+              "retrieved_url": "http://sis.cupl.edu.cn/info/1027/3429.htm",
+              "transport_note": "Official HTTP representation retrieved; HTTPS canonical URL retained under existing trust policy.",
+              "reviewed_document_url": "http://sis.cupl.edu.cn/info/1027/3429.htm",
+              "source_scope": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "audience": "Non-Chinese international students in degree or non-degree education at CUPL; meet CUPL admissions, academic/language/health/conduct conditions",
+        "benefit": {
+          "A": "Tuition, accommodation, living expenses, comprehensive medical insurance",
+          "B": "Tuition, accommodation, comprehensive medical insurance",
+          "C": "Tuition, comprehensive medical insurance"
+        },
+        "eligibility_caveat": "Other Chinese government/social/university scholarships exclude simultaneous receipt, except one-off awards.",
+        "application_route": "Apply directly to CUPL School of International Education using notice-specific paper/material requirements",
+        "eligibility": "Non-Chinese international students in degree or non-degree education at CUPL; meet CUPL admissions, academic/language/health/conduct conditions",
+        "application_deadline": "Generally September each year; specific notice controls",
+        "scope": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call; Currentdatedcall; Exactbenefitamounts; SubmissionURL.",
+        "call_status": "policy_only_current_round_unconfirmed"
+      },
+      "scholarship_family_key": "gap:b9ab95470aa61cceb089b94c"
+    },
+    {
+      "university_id": "cn-china-political-science-law",
+      "title": "国际中文教师奖学金",
+      "url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+      "source_url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "2026_guidelines_linked_details_blocked",
+      "scope_note": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL; Benefit; Dateddeadlines; CUPL-specific2026/2027intakeselection.",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+          "source_url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "申请者可以登录http://cis.chinese.cn/account/login进行申请。学历类奖学金：…本科奖学金。研修类奖学金：…四周、一学期、一学年研修奖学金。",
+          "facts": {
+            "audience": "Prospective/in-service Chinese-language teachers and Chinese-language learners within publisheddegree/trainingcategories",
+            "routes": [
+              "汉语国际教育及相关专业本科奖学金",
+              "四周、一学期、一学年研修奖学金"
+            ],
+            "application_url": "http://cis.chinese.cn/account/login",
+            "eligibility": "Prospective/in-service Chinese-language teachers and Chinese-language learners within publisheddegree/trainingcategories",
+            "scope": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL; Benefit; Dateddeadlines; CUPL-specific2026/2027intakeselection.",
+            "call_status": "2026_guidelines_linked_details_blocked"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "http://sis.cupl.edu.cn/info/1028/3409.htm",
+              "document_title": "国际中文教师奖学金简介"
+            },
+            "original_context": {
+              "document_title": "国际中文教师奖学金简介",
+              "scope": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL; Benefit; Dateddeadlines; CUPL-specific2026/2027intakeselection.",
+              "retrieved_url": "http://sis.cupl.edu.cn/info/1028/3409.htm",
+              "transport_note": "Official HTTP representation retrieved; HTTPS canonical URL retained under existing trust policy.",
+              "reviewed_document_url": "http://sis.cupl.edu.cn/info/1028/3409.htm",
+              "source_scope": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "audience": "Prospective/in-service Chinese-language teachers and Chinese-language learners within publisheddegree/trainingcategories",
+        "routes": [
+          "汉语国际教育及相关专业本科奖学金",
+          "四周、一学期、一学年研修奖学金"
+        ],
+        "application_url": "http://cis.chinese.cn/account/login",
+        "eligibility": "Prospective/in-service Chinese-language teachers and Chinese-language learners within publisheddegree/trainingcategories",
+        "scope": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL; Benefit; Dateddeadlines; CUPL-specific2026/2027intakeselection.",
+        "call_status": "2026_guidelines_linked_details_blocked"
+      },
+      "scholarship_family_key": "gap:017b7128ae63da9271f02c85"
+    },
+    {
+      "university_id": "cn-tibet",
+      "title": "研究生国家奖学金",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "published_title_years": [
+        "2020"
+      ],
+      "call_status": "historical_2020_not_open",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. 2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility; Currentpolicyandcall; Nationalityeligibility; Deadline; Submissionroute.",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "国家奖学金根据教育厅下发名额各学院按比例推荐表现优异研究生；博士研究生奖励标准为每生每年3万元；硕士研究生奖励标准为每生每年2万元",
+          "facts": {
+            "benefit": {
+              "phd_cny_per_year": 30000,
+              "master_cny_per_year": 20000
+            },
+            "eligibility": "Outstandinggraduate students recommendedbycollegesproportionallytoeducationdepartmentquota",
+            "application_route": "College recommendation described",
+            "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. 2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility; Currentpolicyandcall; Nationalityeligibility; Deadline; Submissionroute.",
+            "call_status": "historical_2020_not_open"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "document_title": "西藏大学2020年研究生教育报告"
+            },
+            "original_context": {
+              "document_title": "西藏大学2020年研究生教育报告",
+              "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. 2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility; Currentpolicyandcall; Nationalityeligibility; Deadline; Submissionroute.",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "source_scope": "2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": {
+          "phd_cny_per_year": 30000,
+          "master_cny_per_year": 20000
+        },
+        "eligibility": "Outstandinggraduate students recommendedbycollegesproportionallytoeducationdepartmentquota",
+        "application_route": "College recommendation described",
+        "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. 2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility; Currentpolicyandcall; Nationalityeligibility; Deadline; Submissionroute.",
+        "call_status": "historical_2020_not_open"
+      },
+      "scholarship_family_key": "gap:71eca09d1f32aae86bde8ae2"
+    },
+    {
+      "university_id": "cn-tibet",
+      "title": "研究生学业奖学金",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "published_title_years": [
+        "2020"
+      ],
+      "call_status": "historical_2020_not_open",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpages10–11,2020report,grade/year-specificacademicaward; Currentcall; Eligibilitydetails; Applicationrouteanddeadline.",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "学业奖学金一年级研究生全覆盖（博士生分为0.8万、1.2万两档；硕士生分为0.3万、0.5万、0.8万三档）…高年级研究生75%的受助范围…硕士生分为0.5万、0.8万两档",
+          "facts": {
+            "benefit": {
+              "phd_cny_per_year": [
+                8000,
+                12000
+              ],
+              "first_year_master_cny_per_year": [
+                3000,
+                5000,
+                8000
+              ],
+              "higher_year_master_cny_per_year": [
+                5000,
+                8000
+              ]
+            },
+            "eligibility": "Report says all first-yeargraduate students and75%higher-yearstudents;notguaranteeofcurrenteligibility",
+            "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpages10–11,2020report,grade/year-specificacademicaward; Currentcall; Eligibilitydetails; Applicationrouteanddeadline.",
+            "call_status": "historical_2020_not_open"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "document_title": "西藏大学2020年研究生教育报告"
+            },
+            "original_context": {
+              "document_title": "西藏大学2020年研究生教育报告",
+              "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpages10–11,2020report,grade/year-specificacademicaward; Currentcall; Eligibilitydetails; Applicationrouteanddeadline.",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "source_scope": "PDFpages10–11,2020report,grade/year-specificacademicaward",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": {
+          "phd_cny_per_year": [
+            8000,
+            12000
+          ],
+          "first_year_master_cny_per_year": [
+            3000,
+            5000,
+            8000
+          ],
+          "higher_year_master_cny_per_year": [
+            5000,
+            8000
+          ]
+        },
+        "eligibility": "Report says all first-yeargraduate students and75%higher-yearstudents;notguaranteeofcurrenteligibility",
+        "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpages10–11,2020report,grade/year-specificacademicaward; Currentcall; Eligibilitydetails; Applicationrouteanddeadline.",
+        "call_status": "historical_2020_not_open"
+      },
+      "scholarship_family_key": "gap:c4655221136489a0a14c963e"
+    },
+    {
+      "university_id": "cn-tibet",
+      "title": "研究生国家助学金",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "published_title_years": [
+        "2020"
+      ],
+      "call_status": "historical_2020_not_open",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. Historicalgrantadministration,PDFpage10;notforeign-studentscholarshipoffer; Currentrules; Nationalityscope; Proceduraldetails.",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "国家助学金全日制研究生全覆盖（除有固定收入研究生外，其余学生均列入助学范围；博士生标准为每生每年1.3万元；硕士生标准为每生每年0.6万元）",
+          "facts": {
+            "type": "grant_not_merit_scholarship",
+            "benefit": {
+              "phd_cny_per_year": 13000,
+              "master_cny_per_year": 6000
+            },
+            "eligibility": "Full-timegraduatesexceptthosewithfixedincomeinthereport",
+            "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. Historicalgrantadministration,PDFpage10;notforeign-studentscholarshipoffer; Currentrules; Nationalityscope; Proceduraldetails.",
+            "call_status": "historical_2020_not_open"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "document_title": "西藏大学2020年研究生教育报告"
+            },
+            "original_context": {
+              "document_title": "西藏大学2020年研究生教育报告",
+              "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. Historicalgrantadministration,PDFpage10;notforeign-studentscholarshipoffer; Currentrules; Nationalityscope; Proceduraldetails.",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "source_scope": "Historicalgrantadministration,PDFpage10;notforeign-studentscholarshipoffer",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "type": "grant_not_merit_scholarship",
+        "benefit": {
+          "phd_cny_per_year": 13000,
+          "master_cny_per_year": 6000
+        },
+        "eligibility": "Full-timegraduatesexceptthosewithfixedincomeinthereport",
+        "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. Historicalgrantadministration,PDFpage10;notforeign-studentscholarshipoffer; Currentrules; Nationalityscope; Proceduraldetails.",
+        "call_status": "historical_2020_not_open"
+      },
+      "scholarship_family_key": "gap:e17b844ab8e55a67468b17d8"
+    },
+    {
+      "university_id": "cn-tibet",
+      "title": "西藏大学研究生学术之星",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "published_title_years": [
+        "2020"
+      ],
+      "call_status": "historical_second_selection_reported_2020",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpage10,reportedcompletedselection;twoawardvariantsnotadditionalindependentschemes; Currentcompetition; Criteria; Deadline; Applicationroute.",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "给予获得‘学术之星’奖的研究生奖励人民币10000元/人，给予提名奖的研究生奖励人民币3000元/人",
+          "facts": {
+            "variants": [
+              {
+                "name": "学术之星",
+                "cny_per_person": 10000,
+                "recipients_reported": 5
+              },
+              {
+                "name": "学术之星提名奖",
+                "cny_per_person": 3000,
+                "recipients_reported": 10
+              }
+            ],
+            "benefit": [
+              {
+                "name": "学术之星",
+                "cny_per_person": 10000,
+                "recipients_reported": 5
+              },
+              {
+                "name": "学术之星提名奖",
+                "cny_per_person": 3000,
+                "recipients_reported": 10
+              }
+            ],
+            "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpage10,reportedcompletedselection;twoawardvariantsnotadditionalindependentschemes; Currentcompetition; Criteria; Deadline; Applicationroute.",
+            "call_status": "historical_second_selection_reported_2020"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "document_title": "西藏大学2020年研究生教育报告"
+            },
+            "original_context": {
+              "document_title": "西藏大学2020年研究生教育报告",
+              "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpage10,reportedcompletedselection;twoawardvariantsnotadditionalindependentschemes; Currentcompetition; Criteria; Deadline; Applicationroute.",
+              "reviewed_document_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+              "source_scope": "PDFpage10,reportedcompletedselection;twoawardvariantsnotadditionalindependentschemes",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "variants": [
+          {
+            "name": "学术之星",
+            "cny_per_person": 10000,
+            "recipients_reported": 5
+          },
+          {
+            "name": "学术之星提名奖",
+            "cny_per_person": 3000,
+            "recipients_reported": 10
+          }
+        ],
+        "benefit": [
+          {
+            "name": "学术之星",
+            "cny_per_person": 10000,
+            "recipients_reported": 5
+          },
+          {
+            "name": "学术之星提名奖",
+            "cny_per_person": 3000,
+            "recipients_reported": 10
+          }
+        ],
+        "scope": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpage10,reportedcompletedselection;twoawardvariantsnotadditionalindependentschemes; Currentcompetition; Criteria; Deadline; Applicationroute.",
+        "call_status": "historical_second_selection_reported_2020"
+      },
+      "scholarship_family_key": "gap:8209038b1d987018a44dee23"
+    },
+    {
+      "university_id": "bristol",
+      "title": "Think Big Undergraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "open_on_2026-12-08",
+      "scope_note": "Central2027ThinkBigundergraduateaward,notallsubjectvariants; unresolved: ExactformURL; Allcourseexclusions",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+          "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Think Big undergraduate scholarships are valued at £6,500 and £13,000 for up to four years of study. …19 March 2027…applications close at1:00pm UK time",
+          "facts": {
+            "benefit_duration": "Up to4yearsofstudy",
+            "eligibility": "Overseasfeestatusandappliedtoeligibleundergraduatecourse;applicationIDrequired",
+            "intake": "2027",
+            "application_deadline": "2027-03-19T13:00:00 Europe/London",
+            "opens": "2026-10-27T10:00:00 Europe/London",
+            "application_route": "SingleThinkBigformforawardsforwhichapplicantiseligible",
+            "benefit": {
+              "currency": "GBP",
+              "amounts": [
+                6500,
+                13000
+              ],
+              "duration": "Up to4yearsofstudy"
+            },
+            "scope": "Central2027ThinkBigundergraduateaward,notallsubjectvariants; unresolved: ExactformURL; Allcourseexclusions",
+            "call_status": "open_on_2026-12-08"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+              "document_title": "Scholarships for international students"
+            },
+            "original_context": {
+              "document_title": "Scholarships for international students",
+              "scope": "Central2027ThinkBigundergraduateaward,notallsubjectvariants; unresolved: ExactformURL; Allcourseexclusions",
+              "reviewed_document_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+              "source_scope": "Central2027ThinkBigundergraduateaward,notallsubjectvariants",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit_duration": "Up to4yearsofstudy",
+        "eligibility": "Overseasfeestatusandappliedtoeligibleundergraduatecourse;applicationIDrequired",
+        "intake": "2027",
+        "application_deadline": "2027-03-19T13:00:00 Europe/London",
+        "opens": "2026-10-27T10:00:00 Europe/London",
+        "application_route": "SingleThinkBigformforawardsforwhichapplicantiseligible",
+        "benefit": {
+          "currency": "GBP",
+          "amounts": [
+            6500,
+            13000
+          ],
+          "duration": "Up to4yearsofstudy"
+        },
+        "scope": "Central2027ThinkBigundergraduateaward,notallsubjectvariants; unresolved: ExactformURL; Allcourseexclusions",
+        "call_status": "open_on_2026-12-08"
+      },
+      "scholarship_family_key": "gap:9eed8a3a404dcf2a901abe0d"
+    },
+    {
+      "university_id": "bristol",
+      "title": "Think Big Postgraduate Scholarships",
+      "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "open_on_2026-12-08",
+      "scope_note": "CentralThinkBigPGnotBusiness/Economics/othersubjectvariants; unresolved: FormURL; Courseexclusions",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+          "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Think Big postgraduate scholarships are valued at £3,000, £6,500, £13,000 and £26,000 for your first year of study.",
+          "facts": {
+            "benefit_duration": "Firstyearonly",
+            "eligibility": "Overseasfeestatus,eligiblepostgraduatemaster'sincludingMRes,appliedcourseandapplicationIDrequired",
+            "intake": "2027",
+            "application_deadline": "2027-03-19T13:00:00 Europe/London",
+            "benefit": {
+              "currency": "GBP",
+              "amounts": [
+                3000,
+                6500,
+                13000,
+                26000
+              ],
+              "duration": "Firstyearonly"
+            },
+            "scope": "CentralThinkBigPGnotBusiness/Economics/othersubjectvariants; unresolved: FormURL; Courseexclusions",
+            "call_status": "open_on_2026-12-08"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+              "document_title": "Scholarships for international students"
+            },
+            "original_context": {
+              "document_title": "Scholarships for international students",
+              "scope": "CentralThinkBigPGnotBusiness/Economics/othersubjectvariants; unresolved: FormURL; Courseexclusions",
+              "reviewed_document_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+              "source_scope": "CentralThinkBigPGnotBusiness/Economics/othersubjectvariants",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit_duration": "Firstyearonly",
+        "eligibility": "Overseasfeestatus,eligiblepostgraduatemaster'sincludingMRes,appliedcourseandapplicationIDrequired",
+        "intake": "2027",
+        "application_deadline": "2027-03-19T13:00:00 Europe/London",
+        "benefit": {
+          "currency": "GBP",
+          "amounts": [
+            3000,
+            6500,
+            13000,
+            26000
+          ],
+          "duration": "Firstyearonly"
+        },
+        "scope": "CentralThinkBigPGnotBusiness/Economics/othersubjectvariants; unresolved: FormURL; Courseexclusions",
+        "call_status": "open_on_2026-12-08"
+      },
+      "scholarship_family_key": "gap:0ccee5374741620694ba75a4"
+    },
+    {
+      "university_id": "uppsala",
+      "title": "Uppsala University Global Scholarship",
+      "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+      "source_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "not_yet_open_on_2026-12-08",
+      "scope_note": "Prospective2027GlobalScholarshiponly;not515current-studentfoundationawards; unresolved: Submissionform; Deadlineclock/timezone",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+          "source_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "The application…autumn2027…open from16January2027to1February2027. …covers the full tuition fee…does not cover living expenses.",
+          "facts": {
+            "benefit": "Fulltuition,no livingexpenses",
+            "eligibility": "CitizensoutsideEU/EEA/Switzerland,academictalent,first-priorityUppsalainternationalmaster's,completeadmissionsrequirements",
+            "intake": "Autumn2027",
+            "opens": "2027-01-16",
+            "application_deadline": "2027-02-01",
+            "application_url": "https://www.uu.se/en/study/masters-studies/scholarships/application-guide",
+            "application_url_kind": "guidance_not_submission",
+            "scope": "Prospective2027GlobalScholarshiponly;not515current-studentfoundationawards; unresolved: Submissionform; Deadlineclock/timezone",
+            "call_status": "not_yet_open_on_2026-12-08"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+              "document_title": "Uppsala University Master's scholarships"
+            },
+            "original_context": {
+              "document_title": "Uppsala University Master's scholarships",
+              "scope": "Prospective2027GlobalScholarshiponly;not515current-studentfoundationawards; unresolved: Submissionform; Deadlineclock/timezone",
+              "reviewed_document_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+              "source_scope": "Prospective2027GlobalScholarshiponly;not515current-studentfoundationawards",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": "Fulltuition,no livingexpenses",
+        "eligibility": "CitizensoutsideEU/EEA/Switzerland,academictalent,first-priorityUppsalainternationalmaster's,completeadmissionsrequirements",
+        "intake": "Autumn2027",
+        "opens": "2027-01-16",
+        "application_deadline": "2027-02-01",
+        "application_url": "https://www.uu.se/en/study/masters-studies/scholarships/application-guide",
+        "application_url_kind": "guidance_not_submission",
+        "scope": "Prospective2027GlobalScholarshiponly;not515current-studentfoundationawards; unresolved: Submissionform; Deadlineclock/timezone",
+        "call_status": "not_yet_open_on_2026-12-08"
+      },
+      "scholarship_family_key": "gap:37914cf16a21dda09fe39dda"
+    },
+    {
+      "university_id": "uppsala",
+      "title": "Anders Wall’s Scholarship for Studies at Uppsala University",
+      "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+      "source_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "not_yet_open_on_2026-12-08",
+      "scope_note": "AndersWallnamedsection,sharedpublished2027applicationperiod;notallscholarships; unresolved: FormURL; Clock/timezone",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+          "source_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Citizens of all countries in Africa. …covers the full tuition fee for an international Bachelor’s or Master’s programme…does not cover living expenses.",
+          "facts": {
+            "benefit": "Fulltuition,nolivingexpenses",
+            "eligibility": "CitizensofAfricancountries,academicmerit,first-priorityeligibleBachelor'sorMaster'sandadmissionsconditions",
+            "intake": "2027",
+            "opens": "2027-01-16",
+            "application_deadline": "2027-02-01",
+            "scope": "AndersWallnamedsection,sharedpublished2027applicationperiod;notallscholarships; unresolved: FormURL; Clock/timezone",
+            "call_status": "not_yet_open_on_2026-12-08"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+              "document_title": "Uppsala University Master's scholarships"
+            },
+            "original_context": {
+              "document_title": "Uppsala University Master's scholarships",
+              "scope": "AndersWallnamedsection,sharedpublished2027applicationperiod;notallscholarships; unresolved: FormURL; Clock/timezone",
+              "reviewed_document_url": "https://www.uu.se/en/study/masters-studies/scholarships/uppsala-university-scholarships",
+              "source_scope": "AndersWallnamedsection,sharedpublished2027applicationperiod;notallscholarships",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": "Fulltuition,nolivingexpenses",
+        "eligibility": "CitizensofAfricancountries,academicmerit,first-priorityeligibleBachelor'sorMaster'sandadmissionsconditions",
+        "intake": "2027",
+        "opens": "2027-01-16",
+        "application_deadline": "2027-02-01",
+        "scope": "AndersWallnamedsection,sharedpublished2027applicationperiod;notallscholarships; unresolved: FormURL; Clock/timezone",
+        "call_status": "not_yet_open_on_2026-12-08"
+      },
+      "scholarship_family_key": "gap:56c4d2ae0fe65c7fa68f474a"
+    },
+    {
+      "university_id": "boston",
+      "title": "Presidential Scholarship",
+      "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "year_specific_current_round_unconfirmed",
+      "scope_note": "Presidentialonly;do notapplytoTrusteeorallBUawards; unresolved: Currentroundyear; Renewalterms; Exactadmissionsform",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+          "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Annual Value: Half tuition…Deadline:December1…Effective starting with students entering Fall2026",
+          "facts": {
+            "benefit": "Halftuitionannually,effectiveFall2026entrants",
+            "eligibility": "First-yearUS/permanentresident/internationalapplicants;academicachievementandbeyondclassroomleadership",
+            "application_deadline": "December1(yearnotstated)",
+            "application_route": "CompleteadmissionapplicationbyDecember1;noadditionalscholarshipapplicationrequirementstated",
+            "scope": "Presidentialonly;do notapplytoTrusteeorallBUawards; unresolved: Currentroundyear; Renewalterms; Exactadmissionsform",
+            "call_status": "year_specific_current_round_unconfirmed"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+              "document_title": "Merit Scholarship for First-Year Students"
+            },
+            "original_context": {
+              "document_title": "Merit Scholarship for First-Year Students",
+              "scope": "Presidentialonly;do notapplytoTrusteeorallBUawards; unresolved: Currentroundyear; Renewalterms; Exactadmissionsform",
+              "reviewed_document_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+              "source_scope": "Presidentialonly;do notapplytoTrusteeorallBUawards",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": "Halftuitionannually,effectiveFall2026entrants",
+        "eligibility": "First-yearUS/permanentresident/internationalapplicants;academicachievementandbeyondclassroomleadership",
+        "application_deadline": "December1(yearnotstated)",
+        "application_route": "CompleteadmissionapplicationbyDecember1;noadditionalscholarshipapplicationrequirementstated",
+        "scope": "Presidentialonly;do notapplytoTrusteeorallBUawards; unresolved: Currentroundyear; Renewalterms; Exactadmissionsform",
+        "call_status": "year_specific_current_round_unconfirmed"
+      },
+      "scholarship_family_key": "gap:da786b495814b18523611752"
+    },
+    {
+      "university_id": "aalto",
+      "title": "Aalto University Excellence Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "policy_for_study_rights_from_2025-08-01",
+      "scope_note": "University-wideExcellenceScholarship,notinternationaljoint/double-degreescholarshipsorPekkaMattilavariant; unresolved: Intake-specificdate; ApplicationURL; Fullrenewalconditions",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+          "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Aalto University Excellence Scholarships cover the full tuition fee during the target time of the programme. …do not cover living costs.",
+          "facts": {
+            "benefit": "Fulltuitionwaiver,nolivingexpenses",
+            "duration": "Target3yearsbachelor/2yearsmaster",
+            "eligibility": "Tuition-liablestudents,competitiveacademicmerit,programme-specificselection,studyprogressconditions",
+            "application_route": "Applyduringadmissionprocess",
+            "scope": "University-wideExcellenceScholarship,notinternationaljoint/double-degreescholarshipsorPekkaMattilavariant; unresolved: Intake-specificdate; ApplicationURL; Fullrenewalconditions",
+            "call_status": "policy_for_study_rights_from_2025-08-01"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+              "document_title": "Scholarships (study right started on or after1August2025)"
+            },
+            "original_context": {
+              "document_title": "Scholarships (study right started on or after1August2025)",
+              "scope": "University-wideExcellenceScholarship,notinternationaljoint/double-degreescholarshipsorPekkaMattilavariant; unresolved: Intake-specificdate; ApplicationURL; Fullrenewalconditions",
+              "reviewed_document_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+              "source_scope": "University-wideExcellenceScholarship,notinternationaljoint/double-degreescholarshipsorPekkaMattilavariant",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": "Fulltuitionwaiver,nolivingexpenses",
+        "duration": "Target3yearsbachelor/2yearsmaster",
+        "eligibility": "Tuition-liablestudents,competitiveacademicmerit,programme-specificselection,studyprogressconditions",
+        "application_route": "Applyduringadmissionprocess",
+        "scope": "University-wideExcellenceScholarship,notinternationaljoint/double-degreescholarshipsorPekkaMattilavariant; unresolved: Intake-specificdate; ApplicationURL; Fullrenewalconditions",
+        "call_status": "policy_for_study_rights_from_2025-08-01"
+      },
+      "scholarship_family_key": "gap:166edb384da76dccdd14fd7c"
+    },
+    {
+      "university_id": "ubc",
+      "title": "Four Year Doctoral Fellowship (4YF)",
+      "url": "https://www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf",
+      "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "programme_specific",
+      "scope_note": "4YFspecifictablecell,notdefaultawardpolicy; unresolved: Individualeligibility; Programmeapplicationroute; Deadline",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://www.grad.ubc.ca/awards/four-year-doctoral-fellowship-4yf",
+          "source_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Effective September2026onward…theFourYearDoctoralFellowship(4YF)…$24,000instipendfundingplustuitionperyear,foruptofouryears…",
+          "facts": {
+            "additional_benefit": "Tuition",
+            "duration": "Upto4yearsdoctoralstudies",
+            "effective_from": "2026-09",
+            "application_deadline": "SetbyeachUBCgraduateprogram",
+            "benefit": {
+              "currency": "CAD",
+              "annual_stipend": 24000,
+              "additional": "Tuition",
+              "duration": "Upto4yearsdoctoralstudies"
+            },
+            "scope": "4YFspecifictablecell,notdefaultawardpolicy; unresolved: Individualeligibility; Programmeapplicationroute; Deadline",
+            "call_status": "programme_specific"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0",
+              "document_title": "Award Opportunities"
+            },
+            "original_context": {
+              "document_title": "Award Opportunities",
+              "scope": "4YFspecifictablecell,notdefaultawardpolicy; unresolved: Individualeligibility; Programmeapplicationroute; Deadline",
+              "reviewed_document_url": "https://www.grad.ubc.ca/scholarships-awards-funding/award-opportunities?page=0",
+              "source_scope": "4YFspecifictablecell,notdefaultawardpolicy",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "additional_benefit": "Tuition",
+        "duration": "Upto4yearsdoctoralstudies",
+        "effective_from": "2026-09",
+        "application_deadline": "SetbyeachUBCgraduateprogram",
+        "benefit": {
+          "currency": "CAD",
+          "annual_stipend": 24000,
+          "additional": "Tuition",
+          "duration": "Upto4yearsdoctoralstudies"
+        },
+        "scope": "4YFspecifictablecell,notdefaultawardpolicy; unresolved: Individualeligibility; Programmeapplicationroute; Deadline",
+        "call_status": "programme_specific"
+      },
+      "scholarship_family_key": "gap:d43a580a8be706e657528453"
+    },
+    {
+      "university_id": "princeton",
+      "title": "Centennial Fellowship in the Humanities and Social Sciences",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "policy_current_intake_unconfirmed",
+      "scope_note": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant; unresolved: Stipendamount; Intakeandadmissionsdeadline",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+          "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Awarded in each year of regular enrollment, providing full tuition and a stipend above the standard rate. …Incoming doctoral students…Awarded at Admission",
+          "facts": {
+            "benefit": "Fulltuitionandstipendabovestandardrate,eachyearregularenrolment",
+            "eligibility": "Incomingdoctoralstudents,humanities/socialsciences",
+            "application_route": "Awardedatadmission",
+            "scope": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant; unresolved: Stipendamount; Intakeandadmissionsdeadline",
+            "call_status": "policy_current_intake_unconfirmed"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+              "document_title": "Princeton Fellowships"
+            },
+            "original_context": {
+              "document_title": "Princeton Fellowships",
+              "scope": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant; unresolved: Stipendamount; Intakeandadmissionsdeadline",
+              "reviewed_document_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+              "source_scope": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": "Fulltuitionandstipendabovestandardrate,eachyearregularenrolment",
+        "eligibility": "Incomingdoctoralstudents,humanities/socialsciences",
+        "application_route": "Awardedatadmission",
+        "scope": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant; unresolved: Stipendamount; Intakeandadmissionsdeadline",
+        "call_status": "policy_current_intake_unconfirmed"
+      },
+      "scholarship_family_key": "gap:7ec602c9598b56f80771627b"
+    },
+    {
+      "university_id": "princeton",
+      "title": "Centennial Fellowship in the Natural Sciences and Engineering",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "checked_on": "2026-12-08",
+      "published_title_years": [],
+      "call_status": "policy_current_intake_unconfirmed",
+      "scope_note": "ExactNSECentennialrow,notHSSrules; unresolved: Supplementamount; Cycleandadmissionsdeadline",
+      "destination_is_external": false,
+      "destination_country": null,
+      "provenance": [
+        {
+          "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+          "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+          "checked_on": "2026-12-08",
+          "evidence_kind": "official_page_reader_reviewed",
+          "evidence_quote": "Supplement awarded in each year of regular enrollment in addition to full tuition and stipend support in the first year.",
+          "facts": {
+            "benefit": "Supplementsregularenrolmentyears;fulltuitionandstipendsupportinfirstyear",
+            "eligibility": "Incomingdoctoralstudents,engineering/naturalsciences",
+            "application_route": "Awardedatadmission",
+            "scope": "ExactNSECentennialrow,notHSSrules; unresolved: Supplementamount; Cycleandadmissionsdeadline",
+            "call_status": "policy_current_intake_unconfirmed"
+          },
+          "source_document_context": {
+            "positive_evidence": {
+              "kind": "official_named_scheme",
+              "reviewed_document_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+              "document_title": "Princeton Fellowships"
+            },
+            "original_context": {
+              "document_title": "Princeton Fellowships",
+              "scope": "ExactNSECentennialrow,notHSSrules; unresolved: Supplementamount; Cycleandadmissionsdeadline",
+              "reviewed_document_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+              "source_scope": "ExactNSECentennialrow,notHSSrules",
+              "retrieved_on": "2026-12-08"
+            }
+          }
+        }
+      ],
+      "reviewed_facts": {
+        "benefit": "Supplementsregularenrolmentyears;fulltuitionandstipendsupportinfirstyear",
+        "eligibility": "Incomingdoctoralstudents,engineering/naturalsciences",
+        "application_route": "Awardedatadmission",
+        "scope": "ExactNSECentennialrow,notHSSrules; unresolved: Supplementamount; Cycleandadmissionsdeadline",
+        "call_status": "policy_current_intake_unconfirmed"
+      },
+      "scholarship_family_key": "gap:f7751679e16e5d179f03f890"
     }
   ],
   "publication_stage": "accepted_named_listings"

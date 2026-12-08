@@ -547,7 +547,7 @@
       "key": "deakin",
       "name": "Deakin University",
       "country": "Australia",
-      "city": null,
+      "city": "Melbourne / Geelong / Warrnambool (multiple campuses)",
       "official_domain": "deakin.edu.au",
       "official_url": "https://deakin.edu.au/",
       "programme_directory_url": "https://www.deakin.edu.au/course/bachelor-nursing",
@@ -569,7 +569,8 @@
         "method": "official-search-index-review:2026-11-17; maintainer-paraphrase"
       },
       "gaps": [
-        "Funding link is a selected official funding resource, not a comprehensive award directory."
+        "Funding link is a selected official funding resource, not a comprehensive award directory.",
+        "Multi-campus city list supported by https://www.deakin.edu.au/about-deakin/locations (checked 2026-12-08). See the sourced campus overview; programme delivery location is not inferred."
       ],
       "programme_resource_kind": "programme_page",
       "funding_resource_kind": "programme_page"
@@ -641,7 +642,7 @@
       "key": "massey",
       "name": "Massey University",
       "country": "New Zealand",
-      "city": null,
+      "city": "Auckland / Palmerston North / Wellington (multiple campuses)",
       "official_domain": "massey.ac.nz",
       "official_url": "https://massey.ac.nz/",
       "programme_directory_url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-veterinary-science-pre-selection-UBVSP/",
@@ -664,7 +665,8 @@
       },
       "gaps": [
         "Pre-selection is a selection pathway; entry to the professional veterinary phase is not guaranteed.",
-        "Funding link is a selected official funding resource, not a comprehensive award directory."
+        "Funding link is a selected official funding resource, not a comprehensive award directory.",
+        "Multi-campus city list supported by https://www.massey.ac.nz/student-life/campus-guides-maps/ (checked 2026-12-08). See the sourced campus overview; programme delivery location is not inferred."
       ],
       "programme_resource_kind": "programme_page",
       "funding_resource_kind": "award_page"

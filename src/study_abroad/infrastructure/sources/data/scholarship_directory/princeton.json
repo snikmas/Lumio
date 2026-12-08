@@ -11,12 +11,18 @@
     {
       "title": "Centennial Fellowship in the Humanities and Social Sciences",
       "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
-      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "checked_on": "2026-12-08",
+      "scope_note": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant; unresolved: Stipendamount; Intakeandadmissionsdeadline",
+      "call_status": "policy_current_intake_unconfirmed"
     },
     {
       "title": "Centennial Fellowship in the Natural Sciences and Engineering",
       "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
-      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "checked_on": "2026-12-08",
+      "scope_note": "ExactNSECentennialrow,notHSSrules; unresolved: Supplementamount; Cycleandadmissionsdeadline",
+      "call_status": "policy_current_intake_unconfirmed"
     },
     {
       "title": "Center for Culture, Society and Religion Dissertation Completion Award",

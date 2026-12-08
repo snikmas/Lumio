@@ -366,7 +366,10 @@
     {
       "title": "Presidential Scholarship",
       "url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
-      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/"
+      "source_url": "https://www.bu.edu/admissions/tuition-aid/scholarships-financial-aid/first-year-merit/",
+      "checked_on": "2026-12-08",
+      "scope_note": "Presidentialonly;do notapplytoTrusteeorallBUawards; unresolved: Currentroundyear; Renewalterms; Exactadmissionsform",
+      "call_status": "year_specific_current_round_unconfirmed"
     },
     {
       "title": "Ralph H. Groce, III Scholarship",

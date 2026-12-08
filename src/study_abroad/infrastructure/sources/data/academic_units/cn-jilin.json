@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "key": "cn-jilin",
+  "sources": [
+    {
+      "key": "gap-unit-4ff5e6548a372ff9",
+      "label": "院系设置",
+      "url": "https://www.jlu.edu.cn/jgsz/yxsz.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Full table retrieved; exact child rows/links not yet normalized. Combined names and hospital/school relationships must be preserved."
+    }
+  ],
+  "units": [
+    {
+      "name": "哲学社会学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-4ff5e6548a372ff9",
+      "parent": null
+    },
+    {
+      "name": "文学院(新闻与传播学院、国际语言学院)",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-4ff5e6548a372ff9",
+      "parent": null
+    },
+    {
+      "name": "计算机科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-4ff5e6548a372ff9",
+      "parent": null
+    },
+    {
+      "name": "白求恩口腔医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-4ff5e6548a372ff9",
+      "parent": null
+    }
+  ]
+}

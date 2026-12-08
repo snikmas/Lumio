@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-political-science-law",
+  "sources": [
+    {
+      "key": "gap-unit-17f1d060193cf88e",
+      "label": "教学机构",
+      "url": "https://www.cupl.edu.cn/jxjg1.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. HTTPofficial variant succeeded where HTTPSreader challenge was empty. Overseas Confucius institutes separately linked, not merged into core schools. Remainingpage tail not parsed."
+    }
+  ],
+  "units": [
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "民商经济法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "国际法学院/涉外法治学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "刑事司法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "政治与公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "法律学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "中央政法培训学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "继续教育学院（网络教育学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "国际教育学院/港澳台教育中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "科学技术教学部/法治信息管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "体育教学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "社会学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "中欧法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "国际儒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "MBA教育中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "光明新闻传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "纪检监察学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    },
+    {
+      "name": "MPA教育中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-17f1d060193cf88e",
+      "parent": null
+    }
+  ]
+}

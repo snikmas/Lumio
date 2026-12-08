@@ -26,6 +26,8 @@ PROGRAMME_SOURCE_HOSTS = {
     "eth-zurich": frozenset({"www.lifescience-graduateschool.uzh.ch"}),
     # https://www.tsinghua.edu.cn/en/Contact.htm identifies this undergraduate site.
     "cn-tsinghua": frozenset({"international.join-tsinghua.edu.cn"}),
+    # lab.indiana.edu embeds IU's public degree API; its rows link to academics.iu.edu.
+    "indiana": frozenset({"academics.iu.edu", "exdd-academics.webapps.iu.edu"}),
 }
 # IU Bloomington's Luddy School publishes its structure on the university's iu.edu domain.
 ACADEMIC_UNIT_SOURCE_HOSTS = {"indiana": frozenset({"luddy.iu.edu"})}

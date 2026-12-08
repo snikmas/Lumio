@@ -41,7 +41,45 @@
       "url": "https://gxy.utibet.edu.cn/info/1062/1364.htm",
       "coverage": "blocked",
       "note": "Targeted official-source attempt 2026-12-05: ConnectError: [Errno -2] Name or service not known An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "coverage": "partial",
+      "note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. 2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility; Currentpolicyandcall; Nationalityeligibility; Deadline; Submissionroute."
     }
   ],
-  "awards": []
+  "awards": [
+    {
+      "title": "研究生国家奖学金",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. 2020report,PDFpage10;not2025or2027call,nouniversalinternationaleligibility; Currentpolicyandcall; Nationalityeligibility; Deadline; Submissionroute.",
+      "call_status": "historical_2020_not_open"
+    },
+    {
+      "title": "研究生学业奖学金",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpages10–11,2020report,grade/year-specificacademicaward; Currentcall; Eligibilitydetails; Applicationrouteanddeadline.",
+      "call_status": "historical_2020_not_open"
+    },
+    {
+      "title": "研究生国家助学金",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. Historicalgrantadministration,PDFpage10;notforeign-studentscholarshipoffer; Currentrules; Nationalityscope; Proceduraldetails.",
+      "call_status": "historical_2020_not_open"
+    },
+    {
+      "title": "西藏大学研究生学术之星",
+      "url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "source_url": "https://www.utibet.edu.cn/web/upload/mat_file/2025/4/8/dB2AEce5-477a-9D43-E15b-AE53CAB14Ee3.pdf",
+      "checked_on": "2026-12-08",
+      "scope_note": "Historical 2020 graduate report, PDF pages10–11. Nationality eligibility and current availability unverified. PDFpage10,reportedcompletedselection;twoawardvariantsnotadditionalindependentschemes; Currentcompetition; Criteria; Deadline; Applicationroute.",
+      "call_status": "historical_second_selection_reported_2020"
+    }
+  ]
 }

@@ -31,7 +31,34 @@
       "url": "https://yjsy.cupl.edu.cn/__local/B/A1/84/424B0FC83FED469CD13184EFE8F_8E72C813_384D95.pdf?e=.pdf",
       "coverage": "blocked",
       "note": "Targeted official-source attempt 2026-12-05: HTTP 200 returned an HTML stub, not the requested PDF; no award text/cycle verified. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+      "coverage": "partial",
+      "note": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call; Currentdatedcall; Exactbenefitamounts; SubmissionURL."
+    },
+    {
+      "url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+      "coverage": "partial",
+      "note": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL; Benefit; Dateddeadlines; CUPL-specific2026/2027intakeselection."
     }
   ],
-  "awards": []
+  "awards": [
+    {
+      "title": "北京来华留学生政府奖学金",
+      "url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+      "source_url": "https://sis.cupl.edu.cn/info/1027/3429.htm",
+      "checked_on": "2026-12-08",
+      "scope_note": "CUPL municipal award policy; categoryA/B/C variants, no award amount or specific intake call; Currentdatedcall; Exactbenefitamounts; SubmissionURL.",
+      "call_status": "policy_only_current_round_unconfirmed"
+    },
+    {
+      "title": "国际中文教师奖学金",
+      "url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+      "source_url": "https://sis.cupl.edu.cn/info/1028/3409.htm",
+      "checked_on": "2026-12-08",
+      "scope_note": "Institution-publishedschemeintroduction;2026guidelineattachmentrequiresCAPTCHA;notallglobalscholarshiptypesassumedavailableatCUPL; Benefit; Dateddeadlines; CUPL-specific2026/2027intakeselection.",
+      "call_status": "2026_guidelines_linked_details_blocked"
+    }
+  ]
 }

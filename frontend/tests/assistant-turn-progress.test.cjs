@@ -16,9 +16,9 @@ for(const pending_stage of ['model','tool','none','unknown'])test(`empty retaine
   const html=render({...base,pending_stage})
   const main=html.slice(0,html.indexOf('<details>'))
   assert.match(main,/No results are retained/)
-  assert.match(main,/No final reply/)
-  assert.match(main,/do not prove that nothing changed/)
-  assert.match(main,/Check retained records before continuing/)
+  assert.match(main,/Wren did not finish this reply/)
+  assert.match(main,/Your saved work is still available/)
+  assert.match(main,/Check retained records, then continue/)
   assert.doesNotMatch(main,/checkpoint|provider|\bmodel\b|\btool\b/)
   assert.doesNotMatch(html,/synthetic-turn-id-not-for-display/)
   assert.doesNotMatch(html,/<details[^>]*\bopen\b/)
@@ -32,7 +32,7 @@ test('mixed current-request outcomes stay separate and raw tool names are not re
   assert.match(main,/3 unconfirmed/)
   assert.doesNotMatch(main,/catalogue_bookmark|checkpoint|provider/)
   assert.match(html.slice(html.indexOf('<details>')),/catalogue_bookmark/)
-  assert.match(main,/do not prove that nothing changed/)
+  assert.match(main,/Do not repeat a save or other action until its result is checked/)
 })
 
 test('a retained reply never becomes a claim that an application or other write completed',()=>{
@@ -49,7 +49,13 @@ test('Chinese recovery preserves uncertain counts and the inspect-before-continu
   assert.match(main,/失败或取消 1/)
   assert.match(main,/未确认 3/)
   assert.match(main,/不能确认申请已保存或其他变更已完成/)
-  assert.match(main,/没有结果不代表没有发生变更/)
-  assert.match(main,/继续前，请先检查已保留的记录/)
+  assert.match(main,/请检查保留记录/)
+  assert.match(main,/核对结果前，请勿重复保存或其他操作/)
   assert.doesNotMatch(main,/catalogue_bookmark|model|checkpoint/)
+})
+
+test('an active post-tool request shows progress rather than a failed reply or retry warning',()=>{
+  const html=renderToStaticMarkup(React.createElement(Progress,{progress:{...base,successful_tool_results:1},english:true,running:true}))
+  assert.match(html,/Wren is still working on your reply/)
+  assert.doesNotMatch(html,/did not finish|No final reply|Do not repeat a save/)
 })

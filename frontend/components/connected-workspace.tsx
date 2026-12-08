@@ -133,20 +133,37 @@ export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedR
   </section>
 }
 
+function preparationDraft(key: string, preset?: {source_url: string; intake: string}) {
+  const initial = {key, url: preset?.source_url ?? '', intake: preset?.intake ?? '', provisional: false}
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+    if (saved && typeof saved.url === 'string' && typeof saved.intake === 'string' && typeof saved.provisional === 'boolean') {
+      return {...initial, url: preset?.source_url ?? saved.url, intake: saved.intake, provisional: saved.provisional}
+    }
+  } catch { /* Storage may be disabled; the current form remains usable. */ }
+  return initial
+}
+
 export function PreparationPanel({workspace: w, openApplication, preset, institutionContext, onOpenAssistant}: {workspace: Workspace; openApplication: (applicationId?: string) => void; preset?: {source_url: string; intake: string; intake_note?: string | null; opportunity_id?: string}; institutionContext?: {id:string;name:string}; onOpenAssistant?:()=>void}) {
   const chinese = useAcademicLabel()
   const en=currentLanguage()==='en'
   const urlInput=useRef<HTMLInputElement>(null)
   useEffect(()=>{if(institutionContext)urlInput.current?.focus()},[institutionContext?.id])
-  const [url, setUrl] = useState('')
-  const [intake, setIntake] = useState('')
+  const draftKey = `lumio-preparation:${preset ? `${preset.opportunity_id ?? ''}:${preset.source_url}` : institutionContext?.id ?? 'manual'}`
+  const [draft, setDraft] = useState(() => preparationDraft(draftKey, preset))
+  const {url, intake, provisional} = draft
+  const setUrl = (url: string) => setDraft(previous => ({...previous, url}))
+  const setIntake = (intake: string) => setDraft(previous => ({...previous, intake}))
+  const setProvisional = (provisional: boolean) => setDraft(previous => ({...previous, provisional}))
   const workflowLabel = useWorkflowLabel()
-  const [provisional, setProvisional] = useState(false)
   const [answer, setAnswer] = useState('')
   const [chatCreationResult,setChatCreationResult]=useState<'created'|'rejected'|null>(null)
   const [readingChat,setReadingChat]=useState(false)
   const chatRecoveryId=useId()
-  useEffect(() => {if (preset) {setUrl(preset.source_url); setIntake(preset.intake); setProvisional(false)}}, [preset?.source_url, preset?.intake])
+  useEffect(() => {
+    if (draft.key !== draftKey) {setDraft(preparationDraft(draftKey, preset)); return}
+    try {sessionStorage.setItem(draftKey, JSON.stringify(draft))} catch {}
+  }, [draft, draftKey, preset?.source_url, preset?.intake])
   const current = w.chat?.workflow_summary
   const preview = w.chat?.preparation?.data
   const savedApplicationId = current?.phase === 'completed' ? current.result_application_id : null
@@ -190,7 +207,7 @@ export function PreparationPanel({workspace: w, openApplication, preset, institu
     </form>
     {!w.chat&&w.canCreateChat&&<p className="section-description">{t("先创建或在助手中选择一个对话。")}</p>}
     {w.connection?.mode === 'fixture' && <p className="section-description">{t("离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/")}</p>}
-    {w.chat && w.chat.route !== 'fixture' && !w.chat.cloud_consent && <p className="connection-notice">{t("请在助手面板查看模型说明并允许此对话使用云端模型。")}{onOpenAssistant&&<button className="outline-button" onClick={onOpenAssistant}>{en?'Open Wren for consent':'打开助手查看授权'}</button>}</p>}
+    {w.chat && w.chat.route !== 'fixture' && !w.chat.cloud_consent && <p className="connection-notice">{t("请在助手面板查看模型说明并允许此对话使用云端模型。")}{onOpenAssistant&&<button className="outline-button" disabled={w.busy||w.uncertain||w.pendingTurn||w.chatControlBusy||w.assistantReadbackRequired} onClick={()=>{onOpenAssistant();void w.consent(true)}}>{en?'Open Wren for consent':'打开助手查看授权'}</button>}</p>}
     {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">{t("继续准备的项目")}<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>{t("请选择要继续准备的项目")}</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{workflowLabel(task.label)} · {preparationStateText(task.phase)}</option>)}</select></label>}
     {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">{t("准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。")}</p>}
     {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">{t("之前的准备进度 ·")} {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>

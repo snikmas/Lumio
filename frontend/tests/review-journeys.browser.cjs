@@ -344,9 +344,9 @@ for(const language of ['en','zh-CN'])for(const [name,progress] of [
     if(progress.final_answer_retained){
       assert.match(copy,en?/A reply is retained/:/已保留回复/)
       assert.match(copy,en?/reply alone does not confirm.*application was saved.*change completed/:/仅有回复不能确认申请已保存.*变更已完成/)
-    }else assert.match(copy,en?/No final reply.*request/:/本次请求尚无.*最终回复/)
-    assert.match(copy,en?/Missing results do not prove that nothing changed.*Check retained records before continuing/s:/没有结果不代表没有发生变更.*继续前.*检查已保留的记录/s)
-    await panel.getByText(en?/^Outcome not confirmed; inspect retained records before deciding whether to continue\./:/^结果尚未确认；请先检查已保留的记录，再决定是否继续。/).waitFor()
+    }else assert.match(copy,en?/Wren did not finish this reply.*saved work is still available/s:/助手未完成回复.*已保存的工作仍可查看/)
+    assert.match(copy,en?/Check retained records, then continue.*Do not repeat a save/s:/请检查保留记录.*核对结果前.*请勿重复保存/s)
+    await panel.getByText(en?/^Your request is being checked\./:/^正在核对请求。/).waitFor()
     assert.equal(await retained.locator('details').evaluate(element=>element.open),false)
     assert.equal(await retained.locator('details code').first().isVisible(),false)
     assert.doesNotMatch(copy,/Retained checkpoint:|Provider dispatch|Last retained tool:|已保留检查点：|最后保留的工具：/,'technical diagnostics belong in optional Details, not the default recovery flow')

@@ -2,6 +2,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const F = require('./navigation-catalogue-fixture.cjs')
+const {previewIdentity,assertSamePreview} = require('./preview-identity.cjs')
 
 const origin = process.env.JINGDONG_QA_URL
 const A = F.firstApplication.application.application_id
@@ -15,6 +16,8 @@ const waitOptions = {skip: !origin, timeout: 60000}
 
 async function visit(run, {existing = true, hold = null, failBinding = false, lost = null, failConsent = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
+  const isolated = process.env.JINGDONG_QA_ISOLATED_COMPONENTS === '1' ? require('./isolated-workspace.cjs') : null
+  const identity = isolated ? null : await previewIdentity(origin)
   const browser = await chromium.launch({headless:true})
   let release
   const gate = new Promise(resolve => {release=resolve})
@@ -40,7 +43,11 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
     await context.route('**/*',async route => {
       const request=route.request(), url=new URL(request.url())
       if(url.origin!==origin)return route.abort()
-      if(!url.pathname.startsWith('/api/'))return route.continue()
+      if(!url.pathname.startsWith('/api/')){
+        if(!isolated)return route.continue()
+        if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><body><div id="root"></div></body></html>'})
+        return route.fulfill({status:204,body:''})
+      }
       const path=url.pathname.slice(4), method=request.method()
       const ok=data=>route.fulfill({json:{ok:true,data}})
       const fail=(code,message)=>route.fulfill({status:409,json:{ok:false,error:{code,message}}})
@@ -98,7 +105,10 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
       return fixture.handle(route)
     })
     const page=await context.newPage();page.setDefaultTimeout(10000)
+    const errors=[]
+    page.on('pageerror',error=>errors.push(error.message))
     await page.goto(`${origin}/#applications/records/${B}`,{waitUntil:'domcontentloaded'})
+    if(isolated){await page.addStyleTag({content:isolated.css});await page.addScriptTag({content:isolated.script})}
     await page.getByRole('heading',{name:/MSc Materials Design/}).waitFor()
     await page.locator('.assistant-launcher').click()
     const panel=page.locator('#agent-chat-panel')
@@ -106,6 +116,8 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
     await choice.waitFor()
     await run({page,panel,choice,writes,chats,started,release})
     assert.deepEqual(fixture.unexpected,[])
+    assert.deepEqual(errors,[])
+    if(!isolated)assertSamePreview(identity,await previewIdentity(origin))
   } finally {release();await browser.close()}
 }
 

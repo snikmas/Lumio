@@ -570,7 +570,28 @@ class PortalPilot:
                 "provenance": "applicant_report",
             }
         )
-        tx.save_preparation(state, app.version)
+        progress_only = (
+            command.action == "report"
+            and command.step != "submission"
+            and command.state in {"waiting", "user_reported"}
+            and handoff.handoff_id == record.handoff_id
+            and handoff.package_id == record.package_id
+            and not state.paused
+            and not state.archived
+        )
+        if progress_only:
+            try:
+                self._bound(tx, app.application_id)
+                self._guard_preparation(tx, app, state, history)
+                self._checked_package(tx, record, app, package.package_id, package.digest)
+            except (WorkflowConflict, ValueError):
+                progress_only = False
+        if progress_only:
+            # Audit progress on an already-current operation does not edit its approved inputs.
+            # Never roll a stale/uncertain/reconciled grant forward to a new application version.
+            tx.put("preparation", app.application_id, state, app.application_id)
+        else:
+            tx.save_preparation(state, app.version)
         return self._finish(tx, record, command, payload)
 
     def command(self, application_id: UUID, command: PortalCommand):

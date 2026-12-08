@@ -125,6 +125,9 @@ function ExactPackage({value,route}:{value:Package;route:Route}) {
     </details>
   </section>
 }
+function nextHumanStep(handoff?:Handoff) {
+  return handoff?.package.human_steps.find(item=>!(handoff.package.scope.registration_mode==='existing_student'&&item.step==='registration')&&handoff.progress[item.step]?.state!=='user_reported')
+}
 function referenceKey(reference?:PortalReviewReference) {
   return reference?`${reference.application_id}:${reference.application_version}:${reference.preparation_revision}:${reference.package_id??'none'}`:''
 }
@@ -155,6 +158,10 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
     if(next.record){
       setHandoffId(previous=>next.handoffs.some(h=>h.handoff_id===previous)?previous:next.pending_steps[0]?.handoff_id??next.record.handoff_id??'')
       if(reset){
+        if(!handoffId&&next.package_current){
+          const following=nextHumanStep(next.handoffs.find(item=>item.handoff_id===next.record.handoff_id))
+          if(following)setStep(following.step)
+        }
         setEditing(!next.package&&!next.handoffs.length&&!next.lifecycle.applicant_reported_at)
         // Shared facts are authoritative; linked facts are suggestions requiring confirmation.
         setFacts(Object.fromEntries(Object.entries({...next.linked_application_facts,...next.confirmed_application_facts}).map(([key,value])=>[key,value.value])))
@@ -162,7 +169,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
         setConfirmed(false);setSourcesChecked(false);setDirty(false)
       }
     }
-    return true
+    return next
   }
   useEffect(()=>{mounted.current=true;setView(null);setError('');setAcceptedReference('');void load(true).catch(error=>{if(mounted.current)setError(message(error))});return()=>{mounted.current=false}},[path,reviewReference])
   async function act(body:Record<string,unknown>,reset=false) {
@@ -176,7 +183,18 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
       if(mounted.current){
         if(request.action==='handoff')setHandoffId(String(request.action_id))
         if(['freeze','handoff','report'].includes(String(request.action)))setEditing(false)
-        await load(reset);onUpdated()
+        const next=await load(reset)
+        if(request.action==='report'&&request.step!=='submission'&&request.state!=='outcome_unknown'
+          &&request.handoff_id===view.record.handoff_id&&next?.package_current
+          &&next.record.handoff_id===request.handoff_id&&next.application_version===view.application_version
+          &&next.package?.package_id===view.package?.package_id){
+          // This applicant's acknowledged progress kept the exact approved operation current.
+          // A changed package, historical operation or uncertain/final outcome cannot rebind it.
+          setAcceptedReference(expectedReview)
+          const following=nextHumanStep(next.handoffs.find(item=>item.handoff_id===request.handoff_id))
+          if(following)setStep(following.step)
+        }
+        onUpdated()
       }
     } catch(error) {
       if(error instanceof ApiError&&!['outcome_unknown','connection_failed'].includes(error.code))pending.current=null
@@ -202,7 +220,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
   const historyOnly=Boolean(handoff&&!handoffCurrent)
   const stepInfo=view.route.human_steps.find(item=>item.step===step)
   const selectedUnknown=handoff?.progress[step]?.state==='outcome_unknown'
-  const nextStep=handoff?.package.human_steps.find(item=>!(handoff.package.scope.registration_mode==='existing_student'&&item.step==='registration')&&handoff.progress[item.step]?.state!=='user_reported')
+  const nextStep=nextHumanStep(handoff)
   const nextAction=uncertain?'Check an uncertain portal action':submitted?'Wait for an update from HIT':referenceChanged?'Check the changed saved review':!view.available?'Recheck this application’s destination':dirty?'Save your updated details':!pack?'Confirm your details and documents':packageExpired?'Review your expired package':!view.package_current?'Review your updated package':handoffCurrent?nextStep?.label??'Check your application on HIT’s portal':approvalUsable?'Save your reviewed handoff':'Review and approve your handoff'
   function chooseHandoff(id:string) {setHandoffId(id);setReconciliation('');setCheckedOfficial(false)}
   return <div className={styles.content}>

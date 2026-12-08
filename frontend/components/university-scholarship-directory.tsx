@@ -7,6 +7,7 @@ import {PublicName, OriginalPublicName} from '@/lib/academic-names'
 import {publicName, publicNameSearch} from '@/lib/public-names'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
+import type {ExploreScholarship} from '../lib/explore-catalogue'
 import {contentText, scholarshipDetail, type ContentStatus, type ScholarshipContext, type ScholarshipDetail} from '../lib/catalogue-content'
 import {AwardDestination, ScholarshipContent} from './scholarship-content'
 import styles from './university-programme-directory.module.css'
@@ -30,11 +31,13 @@ type Directory = {
 const coverage = localizedLabels({partial: '部分收录', complete: '已收齐此来源所列奖项', blocked: '未能完整读取'})
 const pageSize = 25
 
-export function UniversityScholarshipDirectory(props: {universityId: string; opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement) => void}) {
+type Props = {universityId: string; opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement, award: ExploreScholarship) => void}
+
+export function UniversityScholarshipDirectory(props: Props) {
   return <ScholarshipDirectoryRead key={props.universityId} {...props}/>
 }
 
-function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: {universityId: string; opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement) => void}) {
+function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: Props) {
   const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/scholarship-directory`), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   const [query, setQuery] = useState('')
@@ -72,7 +75,13 @@ function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: {univer
         <ul>{matches.slice(0, limit).map((award, index) => {
           const opportunity = award.opportunity
           return <li key={award.url + ' ' + award.title}>
-            {opportunity ? <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}><PublicName record={award}/></button> : <a href={award.url} target="_blank" rel="noreferrer"><PublicName record={award}/></a>}
+            {opportunity ? <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget, {
+              ...award, id: opportunity.opportunity_id, university_id: universityId, university_name: null,
+              opportunity_id: opportunity.opportunity_id, country: award.destination_is_external ? award.destination_country ?? null : opportunity.target.country,
+              applicant_scope: award.applicant_scope ?? null, not_expected_for_new_entrants_in: award.not_expected_for_new_entrants_in ?? null,
+              closes_on: award.closes_on ?? null, checked_on: award.checked_on ?? data.checked_on,
+              details: scholarshipDetail(award, data.details), details_status: data.details_status,
+            })}><PublicName record={award}/></button> : <a href={award.url} target="_blank" rel="noreferrer"><PublicName record={award}/></a>}
             <OriginalPublicName record={award}/>
             {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
             {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}

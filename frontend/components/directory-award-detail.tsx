@@ -7,12 +7,19 @@ import {AwardDestination, ScholarshipContent} from './scholarship-content'
 
 /** Shared rich detail surface for scholarship discovery adapters. */
 export function DirectoryAwardDetail({item}: {item: ExploreScholarship}) {
-  const detail = item.details && item.url && item.source_url
-    ? scholarshipDetail({title: item.title, url: item.url, source_url: item.source_url}, [item.details]) : undefined
-  const sources = [...new Set([item.url, item.source_url].filter((url): url is string => Boolean(url)))]
   return <article className="opportunity-detail">
     <h1 data-catalogue-title tabIndex={-1}><PublicName record={item}/></h1>
     <OriginalPublicName record={item}/>
+    <ScholarshipListingContent item={item}/>
+  </article>
+}
+
+/** Listing facts also accompany indexed awards without replacing their controls. */
+export function ScholarshipListingContent({item}: {item: ExploreScholarship}) {
+  const detail = item.details && item.url && item.source_url
+    ? scholarshipDetail({title: item.title, url: item.url, source_url: item.source_url}, [item.details]) : undefined
+  const sources = [...new Set([item.url, item.source_url].filter((url): url is string => Boolean(url)))]
+  return <>
     <AwardDestination item={item}/>
     {item.applicant_scope === 'domestic_only' && <p>{t('仅限本地申请者')}</p>}
     {item.applicant_scope === 'uk_home_fee_status' && <p>{t('仅限符合英国本地学费标准的申请者')}</p>}
@@ -21,5 +28,5 @@ export function DirectoryAwardDetail({item}: {item: ExploreScholarship}) {
     <ScholarshipContent detail={detail} context={item} closesOn={item.closes_on} detailsStatus={item.details_status}/>
     <p>{contentText('Check the official listing for eligibility and current availability.', '请查看官方目录，确认资格与当前开放情况。')}</p>
     {sources.map((url, index) => <p key={url}><a href={url} target="_blank" rel="noreferrer">{index === 0 ? contentText('Official scholarship source', '官方奖学金来源') : contentText('Listing source', '条目来源')} <ExternalLink aria-hidden size={15}/></a></p>)}
-  </article>
+  </>
 }

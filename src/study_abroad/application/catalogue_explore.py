@@ -21,6 +21,7 @@ from study_abroad.infrastructure.sources.programme_directory import (
 )
 from study_abroad.infrastructure.sources.scholarship_details import (
     ScholarshipDetail,
+    public_scholarship_detail,
     read_scholarship_details,
 )
 from study_abroad.infrastructure.sources.scholarship_directory import (
@@ -352,7 +353,7 @@ class _AwardMatch(NamedTuple):
             ),
             "opportunity_id": self.opportunity_id,
             "checked_on": self.checked_on,
-            "details": self.detail.model_dump(mode="json") if self.detail else None,
+            "details": public_scholarship_detail(self.detail) if self.detail else None,
             "details_status": self.details_status,
         }
 

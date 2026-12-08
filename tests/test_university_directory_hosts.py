@@ -37,3 +37,24 @@ def test_tibet_domain_migration_retains_identity_and_announcement_evidence():
     peking = rows[identity("university:cn-peking")]
     with pytest.raises(ValueError, match="official HTTPS hosts"):
         check_official_urls(tuple(peking.official_domains), [HttpUrl("https://www.xzu.edu.cn/")])
+
+
+@pytest.mark.parametrize(
+    "host", ["academics.iu.edu", "exdd-academics.webapps.iu.edu"]
+)
+def test_indiana_published_degree_hosts_are_exact_and_institution_scoped(host):
+    allowed = PROGRAMME_SOURCE_HOSTS["indiana"]
+    check_official_urls(("indiana.edu",), [HttpUrl(f"https://{host}/")], exact_hosts=allowed)
+    for rejected in (
+        f"https://{host}.example.org/",
+        f"https://unrelated.{host}/",
+        f"http://{host}/",
+        f"https://credentials@{host}/",
+    ):
+        with pytest.raises(ValueError, match="official HTTPS hosts"):
+            check_official_urls(("indiana.edu",), [HttpUrl(rejected)], exact_hosts=allowed)
+    with pytest.raises(ValueError, match="official HTTPS hosts"):
+        check_official_urls(
+            ("mcgill.ca",), [HttpUrl(f"https://{host}/")],
+            exact_hosts=PROGRAMME_SOURCE_HOSTS.get("mcgill", frozenset()),
+        )

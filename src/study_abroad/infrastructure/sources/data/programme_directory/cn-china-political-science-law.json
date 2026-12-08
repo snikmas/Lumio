@@ -10,6 +10,15 @@
       "coverage": "partial",
       "scope": "Official English institutional overview retrieved through the read tool's jina reader after direct requests returned browser-challenge HTML. Only its explicit undergraduate programme-name enumeration is captured: the overview says27programmes but names26, so the unnamed27th is not fabricated. No programme-to-school mapping, campus, teaching language, intake cycle or international eligibility is inferred. Separate doctoral/master authorisation claims are excluded as they do not establish open offerings. Scope is partial and undated; this is an official university overview, not an admissions catalogue.",
       "audience": "general"
+    },
+    {
+      "key": "international-ug-2026-reviewed",
+      "label": "中国政法大学2026年招收外国学生来华留学攻读学士学位招生简章",
+      "url": "https://sis.cupl.edu.cn/info/1016/3286.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "complete",
+      "audience": "international",
+      "scope": "Exactly16named foreign-student undergraduate majors in2026 guide. Closed call; not a current2027 offer. General26major introduction remains independently scoped. Retrieved official HTTP representation; HTTPS canonical URL retained. Age-rule parenthetical date conflicts with stated18–25range; do not calculate a birthdate cutoff."
     }
   ],
   "programmes": [
@@ -272,6 +281,166 @@
       "source_key": "gap-reader-cupl",
       "name_en": "Information and Computer Science",
       "admissions_note": "Undated official overview enumeration, not a current admissions/eligibility assertion;27programmes claimed but only26explicitly named."
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "international-ug-2026-reviewed",
+      "admissions_note": "2026 international undergraduate route: non-Chinese passport and stated nationality/residence rules; high-school qualification, CSCA; HSK4except汉语言. Four years; tuition CNY20000/year,feeCNY660,insuranceCNY800/year; accommodation variable. Application package due15May2026toofficialadmissionsmailbox;closedhistoricalcall. Teaching language not inferred fromHSK. Age parenthetical date inconsistent; confirm before use."
     }
   ]
 }

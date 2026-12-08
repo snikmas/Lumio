@@ -94,6 +94,15 @@
       "coverage": "complete",
       "checked_on": "2026-11-24",
       "audience": "general"
+    },
+    {
+      "key": "joint-lszgs-programmes-links-20261208",
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs.html",
+      "label": "Life Science Zurich Graduate School doctoral programmes linked by ETH",
+      "scope": "Individual destinations match exact published programme-name anchors reviewed2026-12-08. This establishes a named course link, not a current open call or international eligibility. Original directory scope: Named entries from the current programme table at the joint graduate school linked by ETH doctoral-programmes page. University of Zurich-only Biomedical Ethics and Law medical track, Clinical Science, and MD-PhD gateway excluded after checking linked programme scope. The doctoral degree institution for joint routes depends on supervisor/host; programmes are not solely ETH degrees. Historical menu-only labels excluded.",
+      "coverage": "partial",
+      "checked_on": "2026-12-08",
+      "audience": "general"
     }
   ],
   "programmes": [
@@ -772,16 +781,16 @@
       "level": "phd",
       "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
       "languages": [],
-      "url": null,
-      "source_key": "joint-lszgs-programmes"
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Cancer-Biology.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
     },
     {
       "name": "Drug Discovery",
       "level": "phd",
       "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
       "languages": [],
-      "url": null,
-      "source_key": "joint-lszgs-programmes"
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Drug-Discovery.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
     },
     {
       "name": "Ecology",
@@ -828,16 +837,16 @@
       "level": "phd",
       "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
       "languages": [],
-      "url": null,
-      "source_key": "joint-lszgs-programmes"
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Neuroscience.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
     },
     {
       "name": "Plant Sciences",
       "level": "phd",
       "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
       "languages": [],
-      "url": null,
-      "source_key": "joint-lszgs-programmes"
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Plant-Sciences.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
     },
     {
       "name": "RNA Biology",
@@ -852,16 +861,16 @@
       "level": "phd",
       "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
       "languages": [],
-      "url": null,
-      "source_key": "joint-lszgs-programmes"
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Science-and-Policy.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
     },
     {
       "name": "Systems Biology",
       "level": "phd",
       "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
       "languages": [],
-      "url": null,
-      "source_key": "joint-lszgs-programmes"
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Systems-Biology.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
     },
     {
       "name": "Zurich Graduate School in Mathematics (ZGSM)",

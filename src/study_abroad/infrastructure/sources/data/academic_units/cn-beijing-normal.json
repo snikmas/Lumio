@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-normal",
+  "sources": [
+    {
+      "key": "gap-unit-d46c1ffd19f8334b",
+      "label": "学部院系",
+      "url": "https://www.bnu.edu.cn/xbyx/index.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Mixed faculties/schools/research institutes; type distinctions and programme joins unprocessed."
+    }
+  ],
+  "units": [
+    {
+      "name": "教育学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "地理科学学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "心理学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "哲学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "经济与工商管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "社会学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "体育与运动学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "国际中文教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "外国语言文学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "新闻传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "历史学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "数学科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "物理与天文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "化学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "系统科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "生命科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "政府管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "艺术与传媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "继续教育与教师培训学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "一带一路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "未来教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "文理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "国家安全与应急管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "未来设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "未来技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "湾区国际商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "湾区应用心理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "励耘学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "瀚德学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "水科学研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "中国基础教育质量监测协同创新中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "文化创新与传播研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "中国教育与社会发展研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "中华文化研究院丨京师书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    },
+    {
+      "name": "高等研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-d46c1ffd19f8334b",
+      "parent": null
+    }
+  ]
+}

@@ -20,7 +20,10 @@ from study_abroad.infrastructure.sources.programme_directory import (
     read_academic_units,
     read_programme_directory,
 )
-from study_abroad.infrastructure.sources.scholarship_details import read_scholarship_details
+from study_abroad.infrastructure.sources.scholarship_details import (
+    public_scholarship_detail,
+    read_scholarship_details,
+)
 from study_abroad.infrastructure.sources.scholarship_directory import (
     read_scholarship_directory,
     scholarship_directory_counts,
@@ -248,7 +251,7 @@ def create_discovery_router(runtime):
             "ok": True,
             "data": {
                 **data,
-                "details": [row.model_dump(mode="json") for row in details],
+                "details": [public_scholarship_detail(row) for row in details],
                 "details_status": details_status,
             },
         }

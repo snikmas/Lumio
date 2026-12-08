@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "key": "cn-donghua",
+  "sources": [
+    {
+      "key": "gap-unit-244b8f4a27ae6d42",
+      "label": "东华大学",
+      "url": "https://www.dhu.edu.cn/",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Homepage学院设置section is teachingevidence; separate机构设置page lists administrativeoffices. Programmeunitjoins unprocessed."
+    }
+  ],
+  "units": [
+    {
+      "name": "纺织学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "服装与艺术设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "旭日经济与管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "机械工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "信息与智能科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "化学与化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "材料科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "环境科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "生物与医学工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "数学与统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "物理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "外语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "体育部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "继续教育学院/网络教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    },
+    {
+      "name": "上海国际时尚创意学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-244b8f4a27ae6d42",
+      "parent": null
+    }
+  ]
+}

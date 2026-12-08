@@ -81,6 +81,18 @@ class ScholarshipDetailSnapshot(DomainModel):
         return self
 
 
+def public_scholarship_detail(row: ScholarshipDetail):
+    """Expose display facts and citations without duplicating the audit evidence."""
+    return row.model_dump(
+        mode="json",
+        exclude={
+            "provenance": {
+                "__all__": {"facts", "evidence_quote", "source_document_context"}
+            }
+        },
+    )
+
+
 @lru_cache(maxsize=2)
 def _snapshot(path: Path, _mtime_ns: int) -> ScholarshipDetailSnapshot:
     return ScholarshipDetailSnapshot.model_validate_json(path.read_bytes())

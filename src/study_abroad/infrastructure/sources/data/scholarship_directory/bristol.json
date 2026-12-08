@@ -191,12 +191,18 @@
     {
       "title": "Think Big Postgraduate Scholarships",
       "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
-      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "checked_on": "2026-12-08",
+      "scope_note": "CentralThinkBigPGnotBusiness/Economics/othersubjectvariants; unresolved: FormURL; Courseexclusions",
+      "call_status": "open_on_2026-12-08"
     },
     {
       "title": "Think Big Undergraduate Scholarships",
       "url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
-      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/"
+      "source_url": "https://www.bristol.ac.uk/international/fees-finance/scholarships/",
+      "checked_on": "2026-12-08",
+      "scope_note": "Central2027ThinkBigundergraduateaward,notallsubjectvariants; unresolved: ExactformURL; Allcourseexclusions",
+      "call_status": "open_on_2026-12-08"
     },
     {
       "title": "University of Bristol India Excellence Scholarship",

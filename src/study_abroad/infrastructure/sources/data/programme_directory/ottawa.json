@@ -164,6 +164,19 @@
       "coverage": "complete",
       "audience": "general",
       "scope": "All named master and doctoral programme/specialisation links in the public browser-visible graduate index supplied by parent. Graduate diploma, certificate, microprogramme and navigation entries excluded. Existing exact name/level and official URL matches retained without duplication. French official programme names preserved. International eligibility and individual application-round availability are not established by this index."
+    },
+    {
+      "key": "engineering-undergraduate-links-20261208",
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs",
+      "label": "Faculty of Engineering Undergraduate Programs",
+      "scope": "Individual destinations match exact published programme-name anchors reviewed2026-12-08. This establishes a named course link, not a current open call or international eligibility. Original directory scope: Undergraduate degree disciplines and published dual fast-track routes in the Faculty of Engineering. Degree variants and specific language options are described on programme pages.",
+      "coverage": "partial",
+      "checked_on": "2026-12-08",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.uottawa.ca/study/undergraduate-studies/international-applicants",
+        "scope": "uOttawa publishes undergraduate admissions information for international applicants."
+      }
     }
   ],
   "programmes": [
@@ -172,16 +185,16 @@
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/biomedical-mechanical",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Chemical Engineering",
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/chemical-engineering",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Civil Engineering",
@@ -196,24 +209,24 @@
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/computer-engineering",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Computer Science",
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/computer-science",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Electrical Engineering",
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/electrical-engineering",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Mechanical Engineering",
@@ -228,16 +241,16 @@
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/multidisciplinary-design",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Software Engineering",
       "level": "bachelor",
       "unit": "Faculty of Engineering",
       "languages": [],
-      "url": null,
-      "source_key": "engineering-undergraduate"
+      "url": "https://www.uottawa.ca/faculty-engineering/undergraduate-studies/programs/software-engineering",
+      "source_key": "engineering-undergraduate-links-20261208"
     },
     {
       "name": "Biotechnology (dual fast-track degree)",

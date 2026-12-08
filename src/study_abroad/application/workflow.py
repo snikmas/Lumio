@@ -526,6 +526,13 @@ class WorkflowService:
             status.progress = "An application result is recorded."
             description = "Review the recorded application result."
             blocker = None
+        elif (
+            not journey.closed and journey.submission
+            and journey.submission.state == "outcome_unknown"
+        ):
+            status.progress = "The submission outcome is unknown; no retry is authorized."
+            description = "Check the exact portal handoff and reconcile the uncertain action."
+            blocker = "Reconcile the uncertain submission before retrying."
         elif journey.closed:
             status.progress = "This application record is archived."
             description = "Review the archived application record."
@@ -785,6 +792,37 @@ class WorkflowService:
             state.answers = []
             tx.save_preparation(state, app.version)
 
+    def _confirm_facts(self, state, facts):
+        """Apply the same fact/provenance conflict rules inside an existing transaction."""
+        for fact in facts:
+            if fact.document_id is not None and fact.document_id not in state.document_ids:
+                raise ValueError("A fact's source document must be attached to this application.")
+            existing = state.facts.get(fact.key)
+            changed = existing and (
+                existing.value != fact.value or existing.document_id != fact.document_id
+            )
+            if changed and not fact.replace_existing:
+                state.conflicts[fact.key] = [
+                    f"{existing.value} (source: {existing.document_id})",
+                    f"{fact.value} (source: {fact.document_id})",
+                ]
+                for rid in list(state.confirmations):
+                    if fact.key in state.confirmations[rid].fact_keys:
+                        del state.confirmations[rid]
+                continue
+            state.facts[fact.key] = ConfirmedFact(
+                key=fact.key,
+                value=fact.value,
+                version=existing.version + 1 if existing else 1,
+                confirmed_at=self.clock(),
+                document_id=fact.document_id,
+            )
+            state.conflicts.pop(fact.key, None)
+            if changed:
+                for rid in list(state.confirmations):
+                    if fact.key in state.confirmations[rid].fact_keys:
+                        del state.confirmations[rid]
+
     def confirm_applicant_facts(self, application_id, confirmations, *, expected_version=None):
         data = Confirmations.model_validate(
             confirmations.model_dump()
@@ -794,38 +832,7 @@ class WorkflowService:
         with self.records.transaction() as tx:
             app, state = self._editable(tx, application_id, expected_version)
             previous = state.model_dump(mode="json", exclude={"history"})
-            for fact in data.facts:
-                if fact.document_id is not None and fact.document_id not in state.document_ids:
-                    raise ValueError(
-                        "A fact's source document must be attached to this application."
-                    )
-                existing = state.facts.get(fact.key)
-                changed = existing and (
-                    existing.value != fact.value or existing.document_id != fact.document_id
-                )
-                if changed and not fact.replace_existing:
-                    state.conflicts[fact.key] = [
-                        f"{existing.value} (source: {existing.document_id})",
-                        f"{fact.value} (source: {fact.document_id})",
-                    ]
-                    for rid in list(state.confirmations):
-                        if fact.key in state.confirmations[rid].fact_keys:
-                            del state.confirmations[rid]
-                    continue
-                state.facts[fact.key] = ConfirmedFact(
-                    key=fact.key,
-                    value=fact.value,
-                    version=existing.version + 1 if existing else 1,
-                    confirmed_at=self.clock(),
-                    document_id=fact.document_id,
-                )
-                state.conflicts.pop(fact.key, None)
-                if existing and (
-                    existing.value != fact.value or existing.document_id != fact.document_id
-                ):
-                    for rid in list(state.confirmations):
-                        if fact.key in state.confirmations[rid].fact_keys:
-                            del state.confirmations[rid]
+            self._confirm_facts(state, data.facts)
             requirements = {item.requirement_id for item in app.draft.requirements}
             for item in data.requirements:
                 if item.requirement_id not in requirements:
@@ -1105,6 +1112,10 @@ class WorkflowService:
     def _readiness(self, tx, app, state, requirement_blockers=None, *, integrity=None):
         integrity = integrity if integrity is not None else {}
         blockers = []
+        if state.lifecycle.applicant_reported_at or state.lifecycle.institution_receipt:
+            blockers.append("Submission is already recorded; no new dispatch is authorized.")
+        if state.lifecycle.submission_unknown_at:
+            blockers.append("Reconcile the uncertain submission before any retry.")
         unknowns = [
             *app.draft.source_gaps,
             "No verified live submission route is configured.",
@@ -1403,6 +1414,13 @@ class WorkflowService:
             )
             state = submissions[-1].state if submissions else "not_submitted"
             if state == "dispatching":
+                state = "outcome_unknown"
+            lifecycle = tx.preparation(app.application_id).lifecycle
+            if lifecycle.institution_receipt:
+                state = "institution_acknowledged"
+            elif lifecycle.applicant_reported_at:
+                state = "applicant_reported"
+            elif lifecycle.submission_unknown_at:
                 state = "outcome_unknown"
             return SubmissionStatus(
                 application_id=app.application_id, submissions=submissions, state=state

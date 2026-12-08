@@ -23,6 +23,7 @@ from study_abroad.api.deadline_notifications import create_deadline_notification
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
 from study_abroad.api.manual_source_review import create_manual_source_review_router
+from study_abroad.api.portal_pilot import create_portal_pilot_router
 from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
@@ -47,7 +48,9 @@ class Input(BaseModel):
 class LifecycleUpdate(Input):
     action_id: UUID
     expected_version: int = Field(ge=1, strict=True)
-    operation: Literal["applicant_reported", "institution_acknowledged", "follow_up", "result"]
+    operation: Literal[
+        "applicant_reported", "institution_acknowledged", "follow_up", "result", "award_phase"
+    ]
     value: Annotated[str, Field(max_length=1000)] | bool | None
 
     @model_validator(mode="after")
@@ -55,6 +58,10 @@ class LifecycleUpdate(Input):
         if self.operation == "applicant_reported":
             if type(self.value) is not bool:
                 raise ValueError("Applicant report requires a boolean.")
+            return self
+        if self.operation == "award_phase":
+            if self.value not in {"unknown", "inactive", "applying", "accepting", "holding"}:
+                raise ValueError("Select a valid scholarship phase.")
             return self
         if self.value is None:
             return self
@@ -192,6 +199,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     app.include_router(create_settings_router(settings, workspace, response))
     app.include_router(create_research_jobs_router(settings, workspace, response))
     app.include_router(create_manual_source_review_router(settings, workspace, response))
+    app.include_router(create_portal_pilot_router(workspace, response))
 
     def chat_workspace(identifier):
         return BrowserWorkspace(settings.for_chat(identifier))

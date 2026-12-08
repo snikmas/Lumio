@@ -154,6 +154,7 @@ class BrowserWorkspace:
                         "target": app.draft.target.model_dump(mode="json"),
                         "application_kind": app.draft.application_kind,
                         "scholarship_name": award_name,
+                        "journey": status.journey.model_dump(mode="json"),
                         "deadline": state.deadline.isoformat() if state.deadline else None,
                         "deadline_timezone": state.deadline_timezone,
                         "deadline_passed": state.deadline is not None and state.deadline <= now,

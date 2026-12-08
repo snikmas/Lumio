@@ -1,8 +1,9 @@
 'use client'
 
-import {useEffect, useLayoutEffect, useRef} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {useCatalogueViewState} from './catalogue-view-state'
 import {filters} from './catalogue'
+import type {ExploreScholarship} from './explore-catalogue'
 
 type Location = 'list' | 'university' | 'opportunity'
 type Position = {y: number; returnId: string}
@@ -20,6 +21,12 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
   const activeLocation = useRef<string | null>(null)
   const shouldFocus = useRef(false)
   const fromProgramme = linkedAwardOrigin.current?.award === view.selected
+  const [awardSelection, setAwardSelection] = useState<{award: ExploreScholarship; universityId: string | null} | null>(null)
+  const awardContext = awardSelection?.award.opportunity_id === view.selected &&
+    awardSelection?.universityId === view.selectedUniversityId ? awardSelection?.award : undefined
+  useEffect(() => {
+    if (awardSelection && !awardContext) setAwardSelection(null)
+  }, [awardSelection, awardContext])
 
   function rememberPosition(eventTarget?: HTMLElement) {
     const position = location === 'list' ? list.current : location === 'university' ? university.current : null
@@ -31,12 +38,14 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
   }
 
   function openUniversity(id: string, target: HTMLElement) {
+    setAwardSelection(null)
     linkedAwardOrigin.current = null
     restoredProgramme.current = null
     update({...rememberPosition(target), selectedUniversityId: id, programmeOffset: 0, selected: null, preparing: null})
   }
 
-  function openOpportunity(id: string, target?: HTMLElement, prepare = false) {
+  function openOpportunity(id: string, target?: HTMLElement, prepare = false, award?: ExploreScholarship) {
+    setAwardSelection(award?.opportunity_id === id ? {award, universityId: view.selectedUniversityId} : null)
     if (id === view.selected) return
     linkedAwardOrigin.current = null
     restoredProgramme.current = null
@@ -46,6 +55,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
 
   function openLinkedAward(id: string, target: HTMLElement) {
     if (!view.selected || id === view.selected) return
+    setAwardSelection(null)
     linkedAwardOrigin.current = {
       programme: view.selected,
       award: id,
@@ -58,6 +68,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
   }
 
   function back() {
+    setAwardSelection(null)
     shouldFocus.current = true
     const origin = linkedAwardOrigin.current
     linkedAwardOrigin.current = null
@@ -122,6 +133,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     body,
     back,
     fromProgramme,
+    awardContext,
     restoredProgramme: restoredProgramme.current === view.selected,
     openUniversity,
     openOpportunity,

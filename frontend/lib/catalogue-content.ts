@@ -1,4 +1,6 @@
 import {currentLanguage} from './language.ts'
+import type {Opportunity} from './catalogue'
+import type {ExploreScholarship} from './explore-catalogue'
 
 export const contentText = (english: string, chinese: string) => currentLanguage() === 'en' ? english : chinese
 
@@ -44,6 +46,14 @@ export type AwardIdentity = {title: string; url: string; source_url: string}
 export function scholarshipDetail(award: AwardIdentity, details: ScholarshipDetail[] = []) {
   const matches = details.filter(detail => detail.title === award.title && detail.url === award.url && detail.source_url === award.source_url)
   return matches.length === 1 ? matches[0] : undefined
+}
+
+/** Retain a clicked listing only for its indexed award, institution and official page. */
+export function indexedScholarshipContext(item: Opportunity, listing?: ExploreScholarship | null) {
+  const name = (value: string) => value.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase()
+  return listing && item.kind === 'scholarship' && listing.opportunity_id === item.opportunity_id &&
+    listing.university_id === item.university_id && name(listing.title) === name(item.name) &&
+    listing.url?.replace(/\/+$/, '') === item.target.candidate_url.replace(/\/+$/, '') ? listing : undefined
 }
 
 export function readableLabel(value: string) {

@@ -27,10 +27,11 @@ import {UniversityScholarshipDirectory} from './university-scholarship-directory
 import {UniversityProgrammeDirectory} from './university-programme-directory'
 import {UniversityContent} from './university-content'
 import {AwardDestination, ScholarshipSummary} from './scholarship-content'
-import {DirectoryAwardDetail} from './directory-award-detail'
+import {DirectoryAwardDetail, ScholarshipListingContent} from './directory-award-detail'
 import {ExploreControls, exploreText} from './explore-controls'
 import PhotoCredits from './photo-credits'
 import type {ExploreProgramme, ExploreResponse, ExploreScholarship, ExploreUniversity} from '@/lib/explore-catalogue'
+import {indexedScholarshipContext} from '@/lib/catalogue-content'
 import styles from './discovery-workspace.module.css'
 
 type Props = {
@@ -235,7 +236,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onBookm
                 const id = hasOpportunity(item.opportunity_id) ? item.opportunity_id! : `directory-award-${item.id}`
                 return <article className={styles.exploreListing} key={item.id}>
                   <h2><button type="button" id={`explore-award-${item.id}`} className={styles.titleButton}
-                    onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={item}/></button></h2>
+                    onClick={event => openOpportunity(id, event.currentTarget, false, item)}><PublicName record={item}/></button></h2>
                   <AwardDestination item={item}/>
                   <ScholarshipSummary context={item} closesOn={item.closes_on}/>
                 </article>
@@ -668,7 +669,9 @@ function UniversityDetail({university, model, matching, active = true, workspace
       {allProgrammes && Boolean(matching?.count) && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
     </div>
     <div id="campus-scholarships" className={styles.itemSection} hidden={section !== 'scholarships'}>
-      <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id} opportunities={awards} onOpen={model.navigation.openOpportunity}/>
+      <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id} opportunities={awards} onOpen={(id, opener, award) => model.navigation.openOpportunity(id, opener, false, {
+        ...award, university_name: university.name, listing_country: university.country,
+      })}/>
       <OpportunityList items={awards} model={model} campus/>
     </div>
     {active && <Comparison model={model}/>}
@@ -842,6 +845,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpenAssist
   const otherSources = (item.evidence ?? []).filter(source =>
     !catalogue.funding_evidence_ids?.includes(source.evidence_id) && !catalogue.application_evidence_ids?.includes(source.evidence_id))
   const preparation = useRef<HTMLDivElement>(null)
+  const scholarshipContext = indexedScholarshipContext(item, model.navigation.awardContext)
   const isCdeFunding = item.opportunity_id === cdeAwardId
   const programmePreparation = item.kind === 'programme' && !isCdeFunding
   const canPrepare = programmePreparation && Boolean(capability?.available)
@@ -916,6 +920,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpenAssist
         <h2>{item.kind === 'scholarship' ? t("资助金额与资格条件") : t("资助与申请")}</h2>
         <p>{fundingLabels[item.catalogue.funding_state] || t(unknown)}</p>
         {item.kind === 'scholarship' && <><AwardTerms item={item}/>{item.scholarship?.note && <p>{catalogueText(item.scholarship.note)}</p>}</>}
+        {scholarshipContext && <ScholarshipListingContent item={scholarshipContext}/>}
         {awards.map(award => <button className="funding-link" key={award.opportunity_id} id={`funding-${item.opportunity_id}-${award.opportunity_id}`} onClick={event => model.navigation.openLinkedAward(award.opportunity_id, event.currentTarget)}><PublicName record={award}/> · {fundingLabels[award.catalogue.funding_state] || t(unknown)}</button>)}
         {catalogue.funding_note && <p>{catalogueText(catalogue.funding_note)}</p>}
         {fundingSources.map(source => <EvidenceDisclosure key={source.evidence_id} source={source} label={source.mode === 'fixture' ? t("资助样例来源") : t("官方资助参考")} prominent/>)}

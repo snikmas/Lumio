@@ -11,7 +11,8 @@ const {browserBundle}=require('./component-loader.cjs')
 const root=path.resolve(__dirname,'..'),project=path.dirname(root)
 const temporary=fs.mkdtempSync(path.join(os.tmpdir(),'portal-progress-component-'))
 after(()=>fs.rmSync(temporary,{recursive:true,force:true}))
-const python=spawnSync('/home/snikmas/work/projects/jingdong-project/.venv/bin/python',['-c',[
+const pythonCommand=process.env.LUMIO_TEST_PYTHON||(fs.existsSync(path.join(project,'.venv/bin/python'))?path.join(project,'.venv/bin/python'):'python3')
+const python=spawnSync(pythonCommand,['-c',[
   'import json, sys',
   'from pathlib import Path',
   'from test_portal_pilot_progress import progress_snapshots',

@@ -267,7 +267,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onBookm
       </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : currentUniversity ? t("返回大学") : t("返回列表")}</BackButton>
-        <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} renderDeadlineWatch={renderDeadlineWatch} applicantScope={matchedProgramme?.applicant_scope}/></ScholarshipSheet>
+        <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} onOpenAssistant={onOpenAssistant} renderDeadlineWatch={renderDeadlineWatch} applicantScope={matchedProgramme?.applicant_scope}/></ScholarshipSheet>
       </> : directoryAward ? <>
         <BackButton onClick={back}>{t("返回列表")}</BackButton>
         <ScholarshipSheet active onClose={back}><DirectoryAwardDetail item={directoryAward}/></ScholarshipSheet>
@@ -350,7 +350,7 @@ export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, 
       </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : view.selectedUniversityId ? t("返回大学") : t("返回列表")}</BackButton>
-        <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk}
+        <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} onOpenAssistant={onOpenAssistant}
           shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/></ScholarshipSheet>
       </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
         : total === 0 && saved.data && schoolSaves.resource.data && !saved.loading && !schoolSaves.resource.loading && !saved.error && !schoolSaves.resource.error
@@ -831,7 +831,7 @@ function tuitionGap(fee: CatalogueFee, budget: Budget) {
     : t("预算高于学费 {0}（资助前，未计其他费用）。", amount)
 }
 
-function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted, renderDeadlineWatch, applicantScope}: Props & {item: Opportunity; model: DiscoveryModel; shortlisted?: boolean; applicantScope?: string | null}) {
+function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpenAssistant, shortlisted, renderDeadlineWatch, applicantScope}: Props & {item: Opportunity; model: DiscoveryModel; shortlisted?: boolean; applicantScope?: string | null}) {
   const saved = model.savedItem(item.opportunity_id)
   const capability = model.capability(item)
   const preparing = model.navigation.view.preparing === item.opportunity_id
@@ -940,7 +940,7 @@ function OpportunityView({item, model, workspace, onPrepare, onAsk, shortlisted,
     {programmePreparation && <>
       {!capability?.available && (model.context.error ? <ReadStatus resource={model.context} label={t("准备选项")}/> : <p className="connection-notice">{model.context.loading ? t("正在读取准备选项…") : t(catalogueText(capability?.reason)) || t("此项目暂不可自动准备。")}</p>)}
       {preparing && capability?.available && <div ref={preparation} tabIndex={-1}>
-        <PreparationPanel key={item.opportunity_id} workspace={workspace} openApplication={onPrepare} preset={{source_url: item.target.candidate_url, intake: capability.intake || '', intake_note: capability.intake_note, opportunity_id: item.opportunity_id}}/>
+        <PreparationPanel key={item.opportunity_id} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} preset={{source_url: item.target.candidate_url, intake: capability.intake || '', intake_note: capability.intake_note, opportunity_id: item.opportunity_id}}/>
       </div>}
     </>}
   </>

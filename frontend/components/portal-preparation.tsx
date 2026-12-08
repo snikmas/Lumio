@@ -1,7 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
-import {api, ApiError, json, type Application, type Document} from '@/lib/workspace-api'
+import {api, ApiError, json, type Application, type Document, type PortalReviewReference} from '@/lib/workspace-api'
 import styles from './portal-preparation.module.css'
 
 type Fact = {key:string; value:string; version:number; confirmed_at:string}
@@ -125,11 +125,17 @@ function ExactPackage({value,route}:{value:Package;route:Route}) {
     </details>
   </section>
 }
-export function PortalPreparationPanel(props:{application:Application;documents:Document[];onUpdated:()=>void}) {
-  const [open,setOpen]=useState(false)
-  return <details className={styles.panel} onToggle={event=>setOpen(event.currentTarget.open)}><summary>HIT portal preparation</summary>{open&&<PreparationEditor key={props.application.application_id} {...props}/>}</details>
+function referenceKey(reference?:PortalReviewReference) {
+  return reference?`${reference.application_id}:${reference.application_version}:${reference.preparation_revision}:${reference.package_id??'none'}`:''
 }
-function PreparationEditor({application,documents,onUpdated}:{application:Application;documents:Document[];onUpdated:()=>void}) {
+export function PortalPreparationPanel(props:{application:Application;documents:Document[];onUpdated:()=>void;reviewReference?:PortalReviewReference}) {
+  const key=referenceKey(props.reviewReference)
+  const [open,setOpen]=useState(Boolean(key))
+  const panel=useRef<HTMLDetailsElement>(null)
+  useEffect(()=>{if(key){setOpen(true);requestAnimationFrame(()=>{panel.current?.scrollIntoView({block:'start'});panel.current?.focus({preventScroll:true})})}},[key])
+  return <details ref={panel} tabIndex={-1} className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}><summary>HIT portal preparation</summary>{open&&<PreparationEditor key={props.application.application_id} {...props}/>}</details>
+}
+function PreparationEditor({application,documents,onUpdated,reviewReference}:{application:Application;documents:Document[];onUpdated:()=>void;reviewReference?:PortalReviewReference}) {
   const [view,setView]=useState<View|null>(null),[error,setError]=useState(''),[busy,setBusy]=useState(false)
   const [facts,setFacts]=useState<Record<string,string>>({}),[selected,setSelected]=useState<Record<string,Choice[]>>({})
   const [china,setChina]=useState(''),[phase,setPhase]=useState('unknown'),[registration,setRegistration]=useState('')
@@ -138,6 +144,8 @@ function PreparationEditor({application,documents,onUpdated}:{application:Applic
   const [reconciliation,setReconciliation]=useState(''),[checkedOfficial,setCheckedOfficial]=useState(false)
   const [editing,setEditing]=useState(false)
   const stepControl=useRef<HTMLSelectElement>(null)
+  const [acceptedReference,setAcceptedReference]=useState('')
+  const expectedReview=referenceKey(reviewReference)
   const lock=useRef(false),mounted=useRef(true),pending=useRef<Record<string,unknown>|null>(null),readSequence=useRef(0)
   const path=`/applications/${encodeURIComponent(application.application_id)}/portal-preparation`
   async function load(reset=false) {
@@ -154,6 +162,7 @@ function PreparationEditor({application,documents,onUpdated}:{application:Applic
         setConfirmed(false);setSourcesChecked(false);setDirty(false)
       }
     }
+    return true
   }
   useEffect(()=>{mounted.current=true;void load(true).catch(error=>{if(mounted.current)setError(message(error))});return()=>{mounted.current=false}},[path])
   async function act(body:Record<string,unknown>,reset=false) {
@@ -179,13 +188,19 @@ function PreparationEditor({application,documents,onUpdated}:{application:Applic
   const pack=view.package,approval=view.approval,handoff=view.handoffs.find(h=>h.handoff_id===handoffId)
   const uncertain=view.pending_steps.length>0,submitted=Boolean(view.lifecycle.applicant_reported_at||view.lifecycle.institution_receipt||view.lifecycle.result)
   const stale=application.version>view.application_version,blocked=busy||Boolean(pending.current)
-  const contentBlocked=blocked||stale||!view.available||uncertain||submitted
+  const referenceChanged=Boolean(reviewReference && (
+    reviewReference.application_id!==application.application_id
+    || reviewReference.application_version!==view.application_version
+    || reviewReference.preparation_revision!==view.record.revision
+    || reviewReference.package_id!==(pack?.package_id??null)
+  ) && acceptedReference!==expectedReview)
+  const contentBlocked=blocked||stale||!view.available||uncertain||submitted||referenceChanged
   const packageArgs=pack?{package_id:pack.package_id,package_digest:pack.digest}:{}
   const approvalUsable=approval&&!approval.revoked_at&&!approval.consumed_at&&new Date(approval.expires_at).getTime()>Date.now()
   const stepInfo=view.route.human_steps.find(item=>item.step===step)
   const selectedUnknown=handoff?.progress[step]?.state==='outcome_unknown'
   const nextStep=handoff?.package.human_steps.find(item=>!(handoff.package.scope.registration_mode==='existing_student'&&item.step==='registration')&&handoff.progress[item.step]?.state!=='user_reported')
-  const nextAction=uncertain?'Check an uncertain portal action':submitted?'Wait for an update from HIT':!view.available?'Recheck this application’s destination':dirty?'Save your updated details':!pack?'Confirm your details and documents':!view.package_current?'Review your updated package':handoff?nextStep?.label??'Check your application on HIT’s portal':approvalUsable?'Continue yourself on HIT’s portal':'Review and approve your handoff'
+  const nextAction=referenceChanged?'Check the changed saved review':uncertain?'Check an uncertain portal action':submitted?'Wait for an update from HIT':!view.available?'Recheck this application’s destination':dirty?'Save your updated details':!pack?'Confirm your details and documents':!view.package_current?'Review your updated package':handoff?nextStep?.label??'Check your application on HIT’s portal':approvalUsable?'Continue yourself on HIT’s portal':'Review and approve your handoff'
   function chooseHandoff(id:string) {setHandoffId(id);setReconciliation('');setCheckedOfficial(false)}
   return <div className={styles.content}>
     <section aria-label="Next action" className={styles.nextAction}><small>YOUR NEXT STEP</small><h2>{nextAction}</h2>
@@ -195,6 +210,7 @@ function PreparationEditor({application,documents,onUpdated}:{application:Applic
     {!view.available&&<p role="alert">{view.reason} Earlier handoffs remain available below for reporting and reconciliation.</p>}
     {error&&<p role="alert">{error}</p>}
     {stale&&<p role="alert">The application changed. Reload saved details before continuing.</p>}
+    {referenceChanged&&<div role="alert"><p>The saved review changed since this assistant reply. Its earlier package is not current; inspect the saved details before continuing.</p><button type="button" className="outline-button" disabled={busy} onClick={()=>void load(true).then(loaded=>{if(loaded)setAcceptedReference(expectedReview)}).catch(error=>setError(message(error)))}>Read the current saved review</button></div>}
     {dirty&&<p role="status">You have unsaved changes. Save and review a new package before approval.</p>}
     {pending.current&&<button type="button" disabled={busy} className="outline-button" onClick={()=>void act({},true)}>Recover earlier request</button>}
     <div className="action-row"><button type="button" className="outline-button" disabled={busy} onClick={()=>void load(true).catch(error=>setError(message(error)))}>Reload saved details (discard unsaved edits)</button></div>

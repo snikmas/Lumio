@@ -289,6 +289,12 @@ class BrowserWorkspace:
                             item["display_text"] = display
                         if citations := meta.get("citations"):
                             item["citations"] = citations
+                        if (
+                            meta.get("portal_review_result")
+                            and (reference := meta.get("portal_review"))
+                        ):
+                            if reference["application_id"] == view.get("selected_application_id"):
+                                item["portal_review"] = reference
                         if job_id := meta.get("research_job_id"):
                             item["research_job_id"] = job_id
                         if preference_reply is None and index:

@@ -162,6 +162,16 @@ class WorkspaceApplications:
         except ApplicationStorageError:
             return failure("application_storage_error").model_dump(mode="json")
 
+    def portal_review(self, **context):
+        from study_abroad.application.portal_assistant import read_portal_review
+
+        @contextmanager
+        def access():
+            with self._open() as repository:
+                yield self._workflow(repository)
+
+        return read_portal_review(access, **context)
+
 
 def fixture_tools(*, database: Path, fixtures: Path):
     source = FixtureProgrammeSource(fixtures)
@@ -173,6 +183,7 @@ def fixture_tools(*, database: Path, fixtures: Path):
         status_reader=repository.status,
         review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
+        portal_review_access=repository.portal_review,
     )
 
 
@@ -269,4 +280,5 @@ def live_tools(
         status_reader=repository.status,
         review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
+        portal_review_access=repository.portal_review,
     )

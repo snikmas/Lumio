@@ -2,7 +2,7 @@
 
 import json
 from collections.abc import Callable
-from typing import Any
+from typing import Any, Literal
 
 from langchain_core.tools import StructuredTool
 from pydantic import BaseModel
@@ -20,6 +20,14 @@ def _invalid_arguments(_error: Exception) -> str:
 class NormalizedStructuredTool(StructuredTool):
     """Direct callers and graph callers receive the same structured error payload."""
 
+    def _to_args_and_kwargs(self, tool_input, tool_call_id):
+        schema = self.args_schema
+        if isinstance(schema, type) and issubclass(schema, BaseModel) and not schema.model_fields:
+            # LangChain skips validation for zero-field models and otherwise discards
+            # forbidden arguments. Enforce our declared boundary before that fast path.
+            schema.model_validate(tool_input)
+        return super()._to_args_and_kwargs(tool_input, tool_call_id)
+
     def invoke(self, input, config=None, **kwargs):
         result = super().invoke(input, config=config, **kwargs)
         return json.loads(result) if isinstance(result, str) else result
@@ -36,6 +44,7 @@ def make_tool(
     args_schema: type[BaseModel],
     func: Callable[..., Any],
     validation_error_handler: Callable[[Exception], str] = _invalid_arguments,
+    response_format: Literal["content", "content_and_artifact"] = "content",
 ) -> StructuredTool:
     """Keep infrastructure dependencies in closures, outside model arguments."""
     return NormalizedStructuredTool.from_function(
@@ -45,4 +54,5 @@ def make_tool(
         args_schema=args_schema,
         infer_schema=False,
         handle_validation_error=validation_error_handler,
+        response_format=response_format,
     )

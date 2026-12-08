@@ -380,7 +380,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         </aside>
       </div>
       <ProfileSnapshot workspace={w} />
-      <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents} onUpdated={() => void w.refresh()} />
+      <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents} onUpdated={() => void w.refresh()} reviewReference={focus?.kind==='portal_review'?focus.reference:undefined} />
     </>}
   </div>
 }

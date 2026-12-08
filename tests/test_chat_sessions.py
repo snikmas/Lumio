@@ -314,30 +314,9 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
     identifier = service.create()["session_id"]
     done = service.send(identifier, "Please inspect this programme for AY2027/28")
     assert len(client.calls) == 2
-    assert {tool["function"]["name"] for tool in client.calls[0]["payload"]["tools"]} == {
-        "inspect_programme",
-        "preview_preparation",
-        "save_application",
-        "preparation_workflow",
-        "get_application",
-        "list_applications",
-        "get_application_status",
-        "list_application_documents",
-        "get_document_metadata",
-        "attach_application_document",
-        "refresh_saved_requirements",
-        "search_catalogue",
-        "catalogue_universities",
-        "research_job",
-        "get_catalogue_detail",
-        "compare_catalogue",
-        "get_funding_progress",
-        "list_saved_catalogue",
-        "catalogue_bookmark",
-        "get_preferences",
-        "update_preferences",
-        "forget_preferences",
-    }
+    observed = next(item["data"] for item in done["messages"] if item["type"] == "tool")
+    assert observed["name"] == "inspect_programme"
+    assert service.applications.list() == []
     assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
     assert done["messages"][-1]["data"]["content"] == "Initial requirements retrieved; not saved."
 

@@ -352,8 +352,10 @@ export default function ApplicationWorkspace() {
     <div className="assistant-host" inert={mobileNavOpen}>
       <AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen}
         layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue}
-        onOpenApplication={applicationId=>{
-          if(openApplicationRecord(applicationId)&&modalOpen){assistantOpener.current=null;setAssistantOpen(false)}
+        onOpenApplication={(applicationId,portalReview)=>{
+          if(portalReview&&portalReview.application_id!==applicationId)return
+          const opened=portalReview?openApplication('records',applicationId,{kind:'portal_review',reference:portalReview}):openApplicationRecord(applicationId)
+          if(opened&&(portalReview||modalOpen)){assistantOpener.current=null;setAssistantOpen(false)}
         }}/>
     </div>
   </div></ChineseDisplayProvider>

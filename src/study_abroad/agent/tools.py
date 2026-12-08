@@ -6,8 +6,10 @@ from uuid import UUID
 from langchain_core.tools import BaseTool
 
 from study_abroad.agent.application_tools import build_application_tools
+from study_abroad.agent.portal_tools import build_portal_tools
 from study_abroad.agent.preparation_tools import build_preparation_tools
 from study_abroad.agent.saved_preparation_tools import build_saved_preparation_tools
+from study_abroad.application.portal_assistant import TOOL_NAME as PORTAL_REVIEW_TOOL
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
 from study_abroad.application.programme_inspection import LiveProgrammeInspectionService
 from study_abroad.application.saved_preparation import REQUESTS
@@ -22,6 +24,7 @@ TOOL_NAMES = (
     "list_applications",
     "get_application_status",
     *REQUESTS,
+    PORTAL_REVIEW_TOOL,
 )
 
 
@@ -34,6 +37,7 @@ def build_tools(
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
     review_reader: Callable[[UUID, int], list[dict]] | None = None,
     saved_preparation_access: Callable | None = None,
+    portal_review_access: Callable | None = None,
 ) -> list[BaseTool]:
     """Select a source mode once; tool arguments cannot switch provider or storage."""
     if (source_adapter is None) == (inspection_service is None):
@@ -53,4 +57,5 @@ def build_tools(
             if saved_preparation_access is not None
             else []
         ),
+        *(build_portal_tools(portal_review_access) if portal_review_access is not None else []),
     ]

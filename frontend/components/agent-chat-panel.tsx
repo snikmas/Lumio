@@ -13,7 +13,7 @@ import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {chatDate, messageTime} from '@/lib/assistant-history'
 import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
-import {modelChoice, reasoningLabel, type ChatSummary} from '@/lib/workspace-api'
+import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
@@ -30,7 +30,7 @@ type Props = {
   viewedApplicationKey?: string
   onOpenChange: (open: boolean) => void
   layout: AssistantLayout
-  onOpenApplication: (applicationId: string) => void
+  onOpenApplication: (applicationId: string, portalReview?:PortalReviewReference) => void
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
   onOpenCatalogue?: () => boolean
@@ -429,6 +429,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               {item.role === 'ai' && <>
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
+                {item.portal_review && <button type="button" className="outline-button"
+                  disabled={targetBlocked || selectedId!==item.portal_review.application_id}
+                  onClick={()=>onOpenApplication(item.portal_review!.application_id,item.portal_review)}>
+                  {currentLanguage()==='en'?'Open saved portal review':'打开已保存的门户准备审阅'}
+                </button>}
               </>}
               <div className={styles.messageMeta}>
                 {sentTime && <time dateTime={item.created_at} title={chatDate(item.created_at)}>{sentTime}</time>}

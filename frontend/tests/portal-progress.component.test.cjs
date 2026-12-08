@@ -36,9 +36,10 @@ const bundle=browserBundle(`
   }
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(root,'tests/portal-progress-entry.cjs'))
-for(const width of [1440,390])test(`canonical H1 sequential direct/assistant progress and reopening at ${width}px`,{timeout:25000},async()=>{
+for(const width of [1440,390])for(const mountedReopen of [false,true])test(`${mountedReopen?'same-mounted H1 fresh/old assistant reference':'canonical H1 sequential direct/assistant progress and reopening'} at ${width}px`,{timeout:25000},async()=>{
   const browser=await chromium.launch({headless:true})
   let index=0
+  let navigations=0
   const requests=[],errors=[]
   try{
     const page=await browser.newPage({viewport:{width,height:1000},serviceWorkers:'block'})
@@ -49,7 +50,7 @@ for(const width of [1440,390])test(`canonical H1 sequential direct/assistant pro
       const request=intercepted.request(),url=new URL(request.url()),p=url.pathname
       assert.equal(url.origin,origin,'No external request is permitted')
       const ok=data=>intercepted.fulfill({json:{ok:true,data}})
-      if(p==='/')return intercepted.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><div id="root"></div></html>'})
+      if(p==='/'){navigations++;return intercepted.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><div id="root"></div></html>'})}
       if(p==='/api/bootstrap')return ok({csrf:'synthetic-progress',route:'fixture',mode:'fixture'})
       if(p==='/api/portal-pilot/route')return ok(route)
       if(p===`/api/applications/${target}/portal-preparation`){
@@ -82,6 +83,29 @@ for(const width of [1440,390])test(`canonical H1 sequential direct/assistant pro
     const name=step=>route.human_steps.find(item=>item.step===step).label
     await mount()
     await page.getByRole('heading',{name:name('registration'),exact:true}).waitFor()
+    if(mountedReopen){
+      assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'registration')
+      // Another local client already completed registration in the actual service.
+      // Only update the reference prop; keep this exact editor instance mounted.
+      index=1
+      await page.evaluate(reference=>window.openReview(reference),evidence.frames[index].reference)
+      await page.getByRole('heading',{name:name('authentication'),exact:true}).waitFor()
+      assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'authentication')
+      assert.equal(await page.getByRole('button',{name:'Read the current saved review',exact:true}).count(),0)
+      await page.evaluate(reference=>window.openReview(reference),initial.reference)
+      await page.getByRole('heading',{name:'Check the changed saved review',exact:true}).waitFor()
+      await page.getByRole('button',{name:'Read the current saved review',exact:true}).click()
+      await page.getByRole('heading',{name:name('authentication'),exact:true}).waitFor()
+      assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'authentication')
+      assert.equal(await page.getByLabel('Handoff to update',{exact:true}).inputValue(),initial.view.record.handoff_id)
+      assert.equal(await page.getByLabel('Handoff to update',{exact:true}).locator('option').count(),1)
+      assert.equal(await page.getByRole('button',{name:'Approve this handoff',exact:true}).count(),0)
+      assert.equal(navigations,1,'Fresh/old reference opens must not remount through page navigation')
+      assert.deepEqual(requests,[],'Mounted reopening only reads canonical state')
+      assert.deepEqual(errors,[])
+      if(process.env.LUMIO_PORTAL_MOUNTED_PROGRESS_REPORT_DIR)await page.screenshot({path:path.join(process.env.LUMIO_PORTAL_MOUNTED_PROGRESS_REPORT_DIR,`mounted-progress-h1-${width}.png`),animations:'disabled',fullPage:true})
+      return
+    }
     for(const [step,following] of [['registration','authentication'],['authentication','verification'],['verification','form_entry'],['form_entry','upload']]){
       assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),step)
       await page.getByRole('button',{name:'Save my progress',exact:true}).click()

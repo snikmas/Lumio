@@ -149,6 +149,8 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
   const stepControl=useRef<HTMLSelectElement>(null)
   const [acceptedReference,setAcceptedReference]=useState('')
   const expectedReview=referenceKey(reviewReference)
+  const selectedHandoff=useRef(handoffId),selectedStep=useRef(step)
+  selectedHandoff.current=handoffId;selectedStep.current=step
   const lock=useRef(false),mounted=useRef(true),pending=useRef<Record<string,unknown>|null>(null),readSequence=useRef(0)
   const path=`/applications/${encodeURIComponent(application.application_id)}/portal-preparation`
   async function load(reset=false) {
@@ -158,9 +160,12 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
     if(next.record){
       setHandoffId(previous=>next.handoffs.some(h=>h.handoff_id===previous)?previous:next.pending_steps[0]?.handoff_id??next.record.handoff_id??'')
       if(reset){
-        if(!handoffId&&next.package_current){
-          const following=nextHumanStep(next.handoffs.find(item=>item.handoff_id===next.record.handoff_id))
-          if(following)setStep(following.step)
+        if(next.package_current&&!next.pending_steps.length&&(!selectedHandoff.current||selectedHandoff.current===next.record.handoff_id)){
+          const current=next.handoffs.find(item=>item.handoff_id===next.record.handoff_id&&item.package.package_id===next.package?.package_id)
+          const following=nextHumanStep(current)
+          if(following&&following.step!==selectedStep.current){
+            setStep(following.step);setReconciliation('');setCheckedOfficial(false)
+          }
         }
         setEditing(!next.package&&!next.handoffs.length&&!next.lifecycle.applicant_reported_at)
         // Shared facts are authoritative; linked facts are suggestions requiring confirmation.

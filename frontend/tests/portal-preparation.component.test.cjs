@@ -272,11 +272,75 @@ test('an earlier uncertain payment is selectable and reconciliation addresses on
     await page.waitForFunction(()=>document.activeElement===document.querySelector('select[aria-label="Step to update"]'))
     await page.getByLabel('What did you find?',{exact:true}).selectOption('reported_complete')
     await page.getByLabel(/^I checked this step for this handoff/).check()
+    await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
+    assert.equal(await page.getByLabel('Handoff to update',{exact:true}).inputValue(),first.handoff_id)
+    assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'fee')
+    assert.equal(await page.getByLabel('What did you find?',{exact:true}).inputValue(),'reported_complete')
+    assert.equal(await page.getByLabel(/^I checked this step for this handoff/).isChecked(),true)
     await page.getByRole('button',{name:'Save this step’s reconciliation',exact:true}).click()
     await page.getByLabel('Your update',{exact:true}).waitFor()
     const command=requests.at(-1).body
     assert.equal(command.handoff_id,first.handoff_id);assert.equal(command.step,'fee')
     assert.equal(Object.keys(second.progress).length,0)
+    assert.equal(view().lifecycle.applicant_reported_at,null)
+  })
+})
+
+test('reopening a current review preserves a deliberately selected historical step',{timeout:15000},async()=>{
+  await scenario(async({page,view})=>{
+    await create(page);await edit(page);await freeze(page);await handoff(page)
+    const first=view().handoffs[0],second=structuredClone(first)
+    second.handoff_id='2a5be909-18bc-4773-8c62-000000000874';second.number=2
+    second.package.package_id='synthetic-replacement-package'
+    second.progress.registration={state:'user_reported',recorded_at:now,provenance:'applicant_report'}
+    view().handoffs.push(second);view().record.handoff_id=second.handoff_id
+    view().package=structuredClone(second.package);view().package_current=true
+    await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
+    await page.getByLabel('Handoff to update',{exact:true}).selectOption(first.handoff_id)
+    await page.getByLabel('Step to update',{exact:true}).selectOption('fee')
+    await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
+    assert.equal(await page.getByLabel('Handoff to update',{exact:true}).inputValue(),first.handoff_id)
+    assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'fee')
+    await page.getByText('This handoff is history only; it does not authorize further portal work.',{exact:true}).waitFor()
+    // A choice made while the canonical reread is pending must also win over its old closure.
+    await page.getByLabel('Handoff to update',{exact:true}).selectOption(second.handoff_id)
+    let entered,release
+    const started=new Promise(resolve=>{entered=resolve}),paused=new Promise(resolve=>{release=resolve})
+    await page.route(`**/api/applications/${id}/portal-preparation`,async intercepted=>{entered();await paused;await intercepted.fallback()},{times:1})
+    await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
+    await started
+    const response=page.waitForResponse(reply=>reply.url().endsWith(`/applications/${id}/portal-preparation`)&&reply.request().method()==='GET')
+    try{
+      await page.getByLabel('Handoff to update',{exact:true}).selectOption(first.handoff_id)
+      await page.getByLabel('Step to update',{exact:true}).selectOption('fee')
+    }finally{release()}
+    await response
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))
+    assert.equal(await page.getByLabel('Handoff to update',{exact:true}).inputValue(),first.handoff_id)
+    assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'fee')
+  })
+})
+
+test('reopening the active uncertain handoff preserves its selected reconciliation identity',{timeout:15000},async()=>{
+  await scenario(async({page,view,requests})=>{
+    await create(page);await edit(page);await freeze(page);await handoff(page)
+    const active=view().handoffs[0]
+    active.progress.fee={state:'outcome_unknown',recorded_at:now,provenance:'applicant_report'};active.version++
+    view().pending_steps=[{handoff_id:active.handoff_id,step:'fee'}]
+    await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
+    await page.getByRole('button',{name:'Check pay the application fee · handoff 1',exact:true}).click()
+    await page.getByLabel('What did you find?',{exact:true}).selectOption('not_sent')
+    await page.getByLabel(/^I checked this step for this handoff/).check()
+    await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
+    assert.equal(await page.getByLabel('Handoff to update',{exact:true}).inputValue(),active.handoff_id)
+    assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'fee')
+    assert.equal(await page.getByLabel('What did you find?',{exact:true}).inputValue(),'not_sent')
+    assert.equal(await page.getByLabel(/^I checked this step for this handoff/).isChecked(),true)
+    await page.getByRole('button',{name:'Save this step’s reconciliation',exact:true}).click()
+    await page.getByLabel('Your update',{exact:true}).waitFor()
+    const command=requests.at(-1).body
+    assert.equal(command.action,'reconcile');assert.equal(command.handoff_id,active.handoff_id)
+    assert.equal(command.step,'fee');assert.equal(command.result,'not_sent')
     assert.equal(view().lifecycle.applicant_reported_at,null)
   })
 })

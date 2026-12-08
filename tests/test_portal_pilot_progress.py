@@ -41,7 +41,7 @@ def clocked_runtime(workspace):
     return runtime
 
 
-def progress_snapshots(workspace: Path):
+def progress_snapshots(workspace: Path, *, with_history=False):
     """Real service/assistant snapshots also consumed by the intercepted browser regression."""
     runtime = clocked_runtime(workspace)
     browser = BrowserWorkspace(runtime)
@@ -73,6 +73,10 @@ def progress_snapshots(workspace: Path):
         review(service, application_id)
         review(service, application_id, "approve")
         review(service, application_id, "handoff")
+        if with_history:
+            review(service, application_id)
+            review(service, application_id, "approve")
+            review(service, application_id, "handoff")
         chat = runtime.create("Synthetic current handoff progress")["session_id"]
         runtime.select(chat, str(application_id))
         capture(service, application_id, chat)

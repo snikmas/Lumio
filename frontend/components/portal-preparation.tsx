@@ -151,16 +151,18 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
   const expectedReview=referenceKey(reviewReference)
   const selectedHandoff=useRef(handoffId),selectedStep=useRef(step)
   selectedHandoff.current=handoffId;selectedStep.current=step
+  // A newer user choice supersedes deferred UI writes, even if they later return to the same step.
+  const selectionEpoch=useRef(0),pendingSelectionEpoch=useRef(0)
   const lock=useRef(false),mounted=useRef(true),pending=useRef<Record<string,unknown>|null>(null),readSequence=useRef(0)
   const path=`/applications/${encodeURIComponent(application.application_id)}/portal-preparation`
-  async function load(reset=false) {
+  async function load(reset=false,reconcileSelection=true) {
     const sequence=++readSequence.current,next=await api<View>(path)
     if(!mounted.current||sequence!==readSequence.current)return
     setView(next);setApprovedScope(false)
     if(next.record){
       setHandoffId(previous=>next.handoffs.some(h=>h.handoff_id===previous)?previous:next.pending_steps[0]?.handoff_id??next.record.handoff_id??'')
       if(reset){
-        if(next.package_current&&!next.pending_steps.length&&(!selectedHandoff.current||selectedHandoff.current===next.record.handoff_id)){
+        if(reconcileSelection&&next.package_current&&!next.pending_steps.length&&(!selectedHandoff.current||selectedHandoff.current===next.record.handoff_id)){
           const current=next.handoffs.find(item=>item.handoff_id===next.record.handoff_id&&item.package.package_id===next.package?.package_id)
           const following=nextHumanStep(current)
           if(following&&following.step!==selectedStep.current){
@@ -182,14 +184,23 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
     lock.current=true;readSequence.current++;setBusy(true);setError('')
     const historyAction=body.action==='report'||body.action==='reconcile'
     const request:Record<string,unknown>=pending.current??{...body,action_id:crypto.randomUUID(),...(historyAction?{}:{expected_revision:view.record.revision,expected_application_version:view.application_version})}
+    if(!pending.current)pendingSelectionEpoch.current=selectionEpoch.current
+    const dispatchedEpoch=pendingSelectionEpoch.current
+    const reporting=request.action==='report'||request.action==='reconcile'
+    const dispatchedHandoff=reporting?request.handoff_id:selectedHandoff.current
+    const dispatchedStep=reporting?request.step:selectedStep.current
+    const ownsSelection=()=>selectionEpoch.current===dispatchedEpoch&&selectedHandoff.current===dispatchedHandoff&&selectedStep.current===dispatchedStep
     pending.current=request
     try {
       await api<Created>(path,json(request));pending.current=null
       if(mounted.current){
-        if(request.action==='handoff')setHandoffId(String(request.action_id))
-        if(['freeze','handoff','report'].includes(String(request.action)))setEditing(false)
-        const next=await load(reset)
-        if(request.action==='report'&&request.step!=='submission'&&request.state!=='outcome_unknown'
+        if(ownsSelection()){
+          if(request.action==='handoff')setHandoffId(String(request.action_id))
+          if(['freeze','handoff','report'].includes(String(request.action)))setEditing(false)
+        }
+        // The action continuation owns auto-advance; its read must not independently reset it.
+        const next=await load(reset,false)
+        if(ownsSelection()&&request.action==='report'&&request.step!=='submission'&&request.state!=='outcome_unknown'
           &&request.handoff_id===view.record.handoff_id&&next?.package_current
           &&next.record.handoff_id===request.handoff_id&&next.application_version===view.application_version
           &&next.package?.package_id===view.package?.package_id){
@@ -197,7 +208,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
           // A changed package, historical operation or uncertain/final outcome cannot rebind it.
           setAcceptedReference(expectedReview)
           const following=nextHumanStep(next.handoffs.find(item=>item.handoff_id===request.handoff_id))
-          if(following)setStep(following.step)
+          if(following){setStep(following.step);setReconciliation('');setCheckedOfficial(false)}
         }
         onUpdated()
       }
@@ -227,7 +238,8 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
   const selectedUnknown=handoff?.progress[step]?.state==='outcome_unknown'
   const nextStep=nextHumanStep(handoff)
   const nextAction=uncertain?'Check an uncertain portal action':submitted?'Wait for an update from HIT':referenceChanged?'Check the changed saved review':!view.available?'Recheck this application’s destination':dirty?'Save your updated details':!pack?'Confirm your details and documents':packageExpired?'Review your expired package':!view.package_current?'Review your updated package':handoffCurrent?nextStep?.label??'Check your application on HIT’s portal':approvalUsable?'Save your reviewed handoff':'Review and approve your handoff'
-  function chooseHandoff(id:string) {setHandoffId(id);setReconciliation('');setCheckedOfficial(false)}
+  function chooseHandoff(id:string) {selectionEpoch.current++;setHandoffId(id);setReconciliation('');setCheckedOfficial(false)}
+  function chooseStep(value:string) {selectionEpoch.current++;setStep(value);setReconciliation('');setCheckedOfficial(false)}
   return <div className={styles.content}>
     <section aria-label="Next action" className={styles.nextAction}><small>YOUR NEXT STEP</small><h2>{nextAction}</h2>
       <p>{uncertain?'Check the exact earlier action on HIT before any retry. Other steps remain unchanged.':submitted?'Completion is recorded from your report or manually entered evidence, not independently confirmed by HIT.':historyOnly?'Review the current package before any further portal work. Earlier reporting and reconciliation remain available below.':'Lumio prepares a reference package. You complete registration, uploads and submission yourself on HIT’s portal.'}</p>
@@ -287,15 +299,15 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
         <a className="outline-button" href={handoff.package.destination} target="_blank" rel="noreferrer">{historyOnly?'Open HIT’s portal to check records':'Open HIT’s portal'}</a>
         <ul className={styles.steps}>{view.route.human_steps.map(item=><li key={item.step}><span>{item.label}</span><strong>{statusLabels[handoff.progress[item.step]?.state??'waiting']}</strong></li>)}</ul>
         <p>Updating handoff {handoff.number}</p>
-        <label>Step to update<select ref={stepControl} aria-label="Step to update" value={step} onChange={event=>{setStep(event.target.value);setReconciliation('');setCheckedOfficial(false)}}>{view.route.human_steps.map(item=><option value={item.step} key={item.step}>{item.label}</option>)}</select></label>
+        <label>Step to update<select ref={stepControl} aria-label="Step to update" value={step} onChange={event=>chooseStep(event.target.value)}>{view.route.human_steps.map(item=><option value={item.step} key={item.step}>{item.label}</option>)}</select></label>
         <p>{historyOnly?'Record what happened to this exact earlier step. This is not a request to perform or retry it.':stepInfo?.text}</p>
         {handoff.progress[step]&&<small>Your report · {dateLabel(handoff.progress[step].recorded_at)}</small>}
         {selectedUnknown?<div className={styles.notice} role="alert"><p>Check this exact step on HIT before any retry. Checking it does not resolve other uncertain steps.</p>
-          <label>What did you find?<select aria-label="What did you find?" value={reconciliation} onChange={event=>setReconciliation(event.target.value)}><option value="">Select the result of your check</option><option value="not_sent">I verified this step was not completed</option><option value="reported_complete">I found this step completed · my report only</option></select></label>
-          <label className={styles.check}><input type="checkbox" checked={checkedOfficial} onChange={event=>setCheckedOfficial(event.target.checked)}/>I checked this step for this handoff in the official portal.</label>
+          <label>What did you find?<select aria-label="What did you find?" value={reconciliation} onChange={event=>{selectionEpoch.current++;setReconciliation(event.target.value)}}><option value="">Select the result of your check</option><option value="not_sent">I verified this step was not completed</option><option value="reported_complete">I found this step completed · my report only</option></select></label>
+          <label className={styles.check}><input type="checkbox" checked={checkedOfficial} onChange={event=>{selectionEpoch.current++;setCheckedOfficial(event.target.checked)}}/>I checked this step for this handoff in the official portal.</label>
           <button type="button" className="primary-button" disabled={blocked||!reconciliation||!checkedOfficial} onClick={()=>void act({action:'reconcile',handoff_id:handoff.handoff_id,expected_handoff_version:handoff.version,step,result:reconciliation,checked_official_records:true})}>Save this step’s reconciliation</button>
         </div>:<>
-          <label>Your update<select aria-label="Your update" value={progress} onChange={event=>setProgress(event.target.value)}><option value="user_reported">I completed this step</option><option value="waiting">Waiting for me</option><option value="outcome_unknown">I do not know the outcome</option></select></label>
+          <label>Your update<select aria-label="Your update" value={progress} onChange={event=>{selectionEpoch.current++;setProgress(event.target.value)}}><option value="user_reported">I completed this step</option><option value="waiting">Waiting for me</option><option value="outcome_unknown">I do not know the outcome</option></select></label>
           <button type="button" className="outline-button" disabled={blocked} onClick={()=>void act({action:'report',handoff_id:handoff.handoff_id,expected_handoff_version:handoff.version,step,state:progress})}>Save my progress</button>
         </>}
         <details><summary>{historyOnly?'Instructions saved with this handoff':'Instructions for all portal steps'}</summary><ol>{view.route.human_steps.map(item=><li key={item.step}><strong>{item.label}</strong><p>{item.text}</p></li>)}</ol></details>

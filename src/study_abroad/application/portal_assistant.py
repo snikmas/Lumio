@@ -34,8 +34,9 @@ STATUS_TEXT = {
         "An unused local-handoff approval is saved; no external action is authorized."
     ),
     "handoff_saved": (
-        "A human handoff is saved. Continue and record progress in its direct controls."
+        "A current reference handoff is saved. Open its controls to review the next human step."
     ),
+    "history_only": "The earlier handoff is not for the current package. Review the new package.",
     "paused": (
         "This preparation is paused or archived; inspect its direct controls before continuing."
     ),
@@ -151,7 +152,15 @@ def _projection(service, tx, application_id):
             and approval.package_version == record.content_revision
         ):
             approval_state = "current"
-    pending = service._pending(service._history(tx, application_id))
+    history = service._history(tx, application_id)
+    pending = service._pending(history)
+    handoff_state = (
+        "current"
+        if package_state == "current" and any(
+            h.handoff_id == record.handoff_id and h.package_id == record.package_id for h in history
+        )
+        else "history_only" if history else "not_saved"
+    )
     status = (
         "outcome_unknown"
         if pending or state.lifecycle.submission_unknown_at
@@ -167,8 +176,6 @@ def _projection(service, tx, application_id):
         if facts_state == "unconfirmed"
         else "needs_review"
         if facts_state == "needs_review"
-        else "handoff_saved"
-        if record.handoff_id
         else "expired"
         if package_state == "expired"
         else "stale"
@@ -177,6 +184,10 @@ def _projection(service, tx, application_id):
         if package_state == "not_prepared"
         else "approval_saved"
         if approval_state == "current"
+        else "handoff_saved"
+        if handoff_state == "current"
+        else "history_only"
+        if handoff_state == "history_only"
         else "review_available"
     )
     # No fact values, filenames, receipts, source text, digests, record/document IDs or URLs.
@@ -185,6 +196,7 @@ def _projection(service, tx, application_id):
         "package": package_state,
         "facts": facts_state,
         "approval": approval_state,
+        "handoff": handoff_state,
         "application_kind": app.draft.application_kind,
         "instruction_language": record.instruction_language,
         "selected_originals": len(package.documents)
@@ -228,6 +240,11 @@ def render_portal_review(result):
             + f" Package: {packages[data['package']]}. "
             + f"Applicant details: {facts[data['facts']]}; "
             + f"selected originals: {data['selected_originals']}."
+        )
+    if data.get("handoff") == "history_only":
+        text += (
+            " Earlier handoffs are history only: report or reconcile earlier actions there, "
+            "but review and approve the current package before any further portal work."
         )
     return (
         "Saved-state snapshot: " + text + "\n"

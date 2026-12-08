@@ -132,7 +132,7 @@ export function PortalPreparationPanel(props:{application:Application;documents:
   const key=referenceKey(props.reviewReference)
   const [open,setOpen]=useState(Boolean(key))
   const panel=useRef<HTMLDetailsElement>(null)
-  useEffect(()=>{if(key){setOpen(true);requestAnimationFrame(()=>{panel.current?.scrollIntoView({block:'start'});panel.current?.focus({preventScroll:true})})}},[key])
+  useEffect(()=>{if(key){setOpen(true);requestAnimationFrame(()=>{panel.current?.scrollIntoView({block:'start'});panel.current?.focus({preventScroll:true})})}},[props.reviewReference])
   return <details ref={panel} tabIndex={-1} className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}><summary>HIT portal preparation</summary>{open&&<PreparationEditor key={props.application.application_id} {...props}/>}</details>
 }
 function PreparationEditor({application,documents,onUpdated,reviewReference}:{application:Application;documents:Document[];onUpdated:()=>void;reviewReference?:PortalReviewReference}) {
@@ -164,7 +164,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
     }
     return true
   }
-  useEffect(()=>{mounted.current=true;void load(true).catch(error=>{if(mounted.current)setError(message(error))});return()=>{mounted.current=false}},[path])
+  useEffect(()=>{mounted.current=true;setView(null);setError('');setAcceptedReference('');void load(true).catch(error=>{if(mounted.current)setError(message(error))});return()=>{mounted.current=false}},[path,reviewReference])
   async function act(body:Record<string,unknown>,reset=false) {
     if(lock.current||!view?.record)return
     lock.current=true;readSequence.current++;setBusy(true);setError('')
@@ -197,14 +197,17 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
   const contentBlocked=blocked||stale||!view.available||uncertain||submitted||referenceChanged
   const packageArgs=pack?{package_id:pack.package_id,package_digest:pack.digest}:{}
   const approvalUsable=approval&&!approval.revoked_at&&!approval.consumed_at&&new Date(approval.expires_at).getTime()>Date.now()
+  const packageExpired=Boolean(pack&&new Date(pack.expires_at).getTime()<=Date.now())
+  const handoffCurrent=Boolean(handoff&&view.package_current&&!packageExpired&&!stale&&!dirty&&!referenceChanged&&handoff.package.package_id===pack?.package_id)
+  const historyOnly=Boolean(handoff&&!handoffCurrent)
   const stepInfo=view.route.human_steps.find(item=>item.step===step)
   const selectedUnknown=handoff?.progress[step]?.state==='outcome_unknown'
   const nextStep=handoff?.package.human_steps.find(item=>!(handoff.package.scope.registration_mode==='existing_student'&&item.step==='registration')&&handoff.progress[item.step]?.state!=='user_reported')
-  const nextAction=referenceChanged?'Check the changed saved review':uncertain?'Check an uncertain portal action':submitted?'Wait for an update from HIT':!view.available?'Recheck this application’s destination':dirty?'Save your updated details':!pack?'Confirm your details and documents':!view.package_current?'Review your updated package':handoff?nextStep?.label??'Check your application on HIT’s portal':approvalUsable?'Continue yourself on HIT’s portal':'Review and approve your handoff'
+  const nextAction=uncertain?'Check an uncertain portal action':submitted?'Wait for an update from HIT':referenceChanged?'Check the changed saved review':!view.available?'Recheck this application’s destination':dirty?'Save your updated details':!pack?'Confirm your details and documents':packageExpired?'Review your expired package':!view.package_current?'Review your updated package':handoffCurrent?nextStep?.label??'Check your application on HIT’s portal':approvalUsable?'Save your reviewed handoff':'Review and approve your handoff'
   function chooseHandoff(id:string) {setHandoffId(id);setReconciliation('');setCheckedOfficial(false)}
   return <div className={styles.content}>
     <section aria-label="Next action" className={styles.nextAction}><small>YOUR NEXT STEP</small><h2>{nextAction}</h2>
-      <p>{uncertain?'Check the exact earlier action on HIT before any retry. Other steps remain unchanged.':submitted?'Completion is recorded from your report or manually entered evidence, not independently confirmed by HIT.':'Lumio prepares a reference package. You complete registration, uploads and submission yourself on HIT’s portal.'}</p>
+      <p>{uncertain?'Check the exact earlier action on HIT before any retry. Other steps remain unchanged.':submitted?'Completion is recorded from your report or manually entered evidence, not independently confirmed by HIT.':historyOnly?'Review the current package before any further portal work. Earlier reporting and reconciliation remain available below.':'Lumio prepares a reference package. You complete registration, uploads and submission yourself on HIT’s portal.'}</p>
     </section>
     <Scope kind={view.scope.application_kind} award={view.scope.award} language={view.record.instruction_language}/>
     {!view.available&&<p role="alert">{view.reason} Earlier handoffs remain available below for reporting and reconciliation.</p>}
@@ -257,11 +260,12 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
       <label>Handoff to update<select aria-label="Handoff to update" value={handoffId} onChange={event=>chooseHandoff(event.target.value)}>{view.handoffs.map(item=><option value={item.handoff_id} key={item.handoff_id}>Handoff {item.number} · {dateLabel(item.created_at)}{item.handoff_id===view.record.handoff_id?' · latest':''}</option>)}</select></label>
       {handoff&&<>
         <details><summary>Package reviewed for handoff {handoff.number}</summary><ExactPackage value={handoff.package} route={view.route}/></details>
-        <a className="outline-button" href={handoff.package.destination} target="_blank" rel="noreferrer">Open HIT’s portal</a>
+        {historyOnly&&<p role="status">This handoff is history only; it does not authorize further portal work.</p>}
+        <a className="outline-button" href={handoff.package.destination} target="_blank" rel="noreferrer">{historyOnly?'Open HIT’s portal to check records':'Open HIT’s portal'}</a>
         <ul className={styles.steps}>{view.route.human_steps.map(item=><li key={item.step}><span>{item.label}</span><strong>{statusLabels[handoff.progress[item.step]?.state??'waiting']}</strong></li>)}</ul>
         <p>Updating handoff {handoff.number}</p>
         <label>Step to update<select ref={stepControl} aria-label="Step to update" value={step} onChange={event=>{setStep(event.target.value);setReconciliation('');setCheckedOfficial(false)}}>{view.route.human_steps.map(item=><option value={item.step} key={item.step}>{item.label}</option>)}</select></label>
-        <p>{stepInfo?.text}</p>
+        <p>{historyOnly?'Record what happened to this exact earlier step. This is not a request to perform or retry it.':stepInfo?.text}</p>
         {handoff.progress[step]&&<small>Your report · {dateLabel(handoff.progress[step].recorded_at)}</small>}
         {selectedUnknown?<div className={styles.notice} role="alert"><p>Check this exact step on HIT before any retry. Checking it does not resolve other uncertain steps.</p>
           <label>What did you find?<select aria-label="What did you find?" value={reconciliation} onChange={event=>setReconciliation(event.target.value)}><option value="">Select the result of your check</option><option value="not_sent">I verified this step was not completed</option><option value="reported_complete">I found this step completed · my report only</option></select></label>
@@ -271,7 +275,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
           <label>Your update<select aria-label="Your update" value={progress} onChange={event=>setProgress(event.target.value)}><option value="user_reported">I completed this step</option><option value="waiting">Waiting for me</option><option value="outcome_unknown">I do not know the outcome</option></select></label>
           <button type="button" className="outline-button" disabled={blocked} onClick={()=>void act({action:'report',handoff_id:handoff.handoff_id,expected_handoff_version:handoff.version,step,state:progress})}>Save my progress</button>
         </>}
-        <details><summary>Instructions for all portal steps</summary><ol>{view.route.human_steps.map(item=><li key={item.step}><strong>{item.label}</strong><p>{item.text}</p></li>)}</ol></details>
+        <details><summary>{historyOnly?'Instructions saved with this handoff':'Instructions for all portal steps'}</summary><ol>{view.route.human_steps.map(item=><li key={item.step}><strong>{item.label}</strong><p>{item.text}</p></li>)}</ol></details>
       </>}
     </section>}
     {view.scope.application_kind==='scholarship'&&<details><summary>Scholarship stage and funding conditions</summary>

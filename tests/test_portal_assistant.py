@@ -16,10 +16,18 @@ from study_abroad.agent.models import SubscriptionChatModel
 from study_abroad.agent.tools import TOOL_NAMES
 from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.application.errors import WorkflowConflict
 from study_abroad.application.portal_assistant import TOOL_NAME
-from study_abroad.application.portal_pilot import PortalPilot, SavePreparation, package_digest
+from study_abroad.application.portal_pilot import (
+    PortalPilot,
+    ReconcileAction,
+    ReviewAction,
+    SavePreparation,
+    package_digest,
+)
 from study_abroad.application.tool_runtime import fixture_tools, live_tools
 from study_abroad.domain.portal_pilot import PortalPackage
+from study_abroad.domain.workflow import Document
 
 FIXTURES = Path(__file__).parent / "fixtures/programmes"
 PRIVATE_A = "SYNTHETIC-SELECTED-IDENTITY-NOT-FOR-MODEL"
@@ -341,6 +349,105 @@ def test_unknown_unconfirmed_changed_and_expired_state_is_not_continuation_autho
     assert response(answer)["data"]["package"] != "current"
     if expected == "unsupported":
         assert not answer["messages"][-1]["data"]["additional_kwargs"].get("portal_review")
+
+
+@pytest.mark.parametrize(
+    "change,expected",
+    [
+        ("expiry", "expired"),
+        ("document", "stale"),
+        ("facts", "stale"),
+        ("replaced", "history_only"),
+    ],
+)
+def test_old_handoff_cannot_authorize_changed_package_but_history_remains_reportable(
+    prepared, monkeypatch, change, expected
+):
+    rt, workspace, chat, first, _, documents = prepared
+    with workspace.workflow() as workflow:
+        package = PortalPilot(workflow).view(first)["package"]
+    clock = [datetime.fromisoformat(package["created_at"]) + timedelta(minutes=1)]
+    original_init = PortalPilot.__init__
+
+    def fixed_clock(self, workflow):
+        original_init(self, workflow)
+        self.clock = lambda: clock[0]
+
+    monkeypatch.setattr(PortalPilot, "__init__", fixed_clock)
+    model(rt, decision(), decision(), decision(), decision())
+    with workspace.workflow() as workflow:
+        service = PortalPilot(workflow)
+        review(service, first, "approve")
+        review(service, first, "handoff")
+        old = current_handoff(service.view(first))
+        initial = send(rt, chat)
+        assert response(initial)["data"]["state"] == "handoff_saved"
+        if change == "expiry":
+            clock[0] = datetime.fromisoformat(package["expires_at"])
+        elif change == "document":
+            with service.records.transaction() as tx:
+                doc = tx.get("document", documents[0].document_id, Document)
+                doc.version += 1
+                tx.put("document", doc.document_id, doc)
+        elif change == "facts":
+            workflow.confirm_applicant_facts(
+                first,
+                {"facts": [{
+                    "key": "legal_name", "value": "Synthetic corrected identity",
+                    "applicant_confirmed": True, "replace_existing": True,
+                }]},
+            )
+        else:
+            review(service, first)  # New current package, not a new approval or handoff.
+        direct = service.view(first)
+        before = snapshot(rt)
+        changed = send(rt, chat)
+        assert snapshot(rt) == before
+        assert response(changed)["data"]["state"] == expected
+        assert response(changed)["data"]["handoff"] == "history_only"
+        assert response(changed)["data"]["package"] == (
+            "current" if change == "replaced" else expected
+        )
+        assert direct["package_current"] == (change == "replaced")
+        reference = changed["messages"][-1]["data"]["additional_kwargs"]["portal_review"]
+        assert reference == {
+            "application_id": str(first),
+            "application_version": direct["application_version"],
+            "preparation_revision": direct["record"]["revision"],
+            "package_id": direct["package"]["package_id"],
+        }
+        text = changed["messages"][-1]["data"]["content"]
+        assert "Earlier handoffs are history only" in text
+        assert "before any further portal work" in text
+        assert "review the next human step" not in text
+        with pytest.raises(WorkflowConflict):
+            service.command(first, ReviewAction(
+                action="handoff", action_id=uuid4(),
+                expected_revision=direct["record"]["revision"],
+                expected_application_version=direct["application_version"],
+                package_id=old["package"]["package_id"],
+                package_digest=old["package"]["digest"], approval_id=old["approval_id"],
+            ))
+        assert snapshot(rt) == before
+        # Historical truth is still accepted for the exact old operation, not a new attempt.
+        report(service, first, "outcome_unknown", step="fee")
+        before = snapshot(rt)
+        unknown = send(rt, chat)
+        assert response(unknown)["data"]["state"] == "outcome_unknown"
+        assert snapshot(rt) == before
+        history = current_handoff(service.view(first))
+        service.command(first, ReconcileAction(
+            action="reconcile", action_id=uuid4(), handoff_id=old["handoff_id"],
+            expected_handoff_version=history["version"], step="fee",
+            result="not_sent", checked_official_records=True,
+        ))
+        assert not service.view(first)["pending_steps"]
+        report(service, first, "user_reported", step="submission")
+        before = snapshot(rt)
+        reported = send(rt, chat)
+        assert response(reported)["data"]["state"] == "applicant_reported"
+        assert not response(reported)["data"]["institution_confirmed"]
+        assert snapshot(rt) == before
 
 
 def test_unknown_and_reported_handoffs_keep_direct_control_provenance(prepared):

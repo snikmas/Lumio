@@ -75,7 +75,7 @@ async function scenario(run,{width=1440,stale=false,wrongSelection=false,forged=
     const mount=async(url)=>{await page.goto(url??`https://portal-assistant.example.invalid/#applications/records/${target}`);await page.addStyleTag({content:globals.toString()+bundle.css});await page.addScriptTag({content:bundle.script});await page.getByText('HIT portal preparation',{exact:true}).waitFor()}
     const open=async()=>{await page.locator('[aria-controls="agent-chat-panel"]:visible').first().click();await page.getByText(chat.messages[0].text,{exact:true}).waitFor()}
     await mount();await open()
-    await run({page,requests,portal,mount,chat})
+    await run({page,requests,portal,detail,mount,chat,open})
     assert.deepEqual(errors,[])
     assert.deepEqual(shared.unexpected,[])
     assert(requests.every(request=>request.method==='GET'),'Assistant navigation must not approve, edit or dispatch')
@@ -119,4 +119,67 @@ test('model prose alone cannot render the trusted portal review control',{timeou
     assert.equal(await page.getByRole('button',{name:'Open saved portal review',exact:true}).count(),0)
     assert(!requests.some(request=>request.url.endsWith('/portal-preparation')))
   },{forged:true})
+})
+for(const width of [1440,390])for(const change of ['expiry','document','facts','replaced'])test(`old assistant reference revalidates a ${change} handoff at ${width}px`,{timeout:25000},async()=>{
+  await scenario(async({page,requests,portal,detail,mount,open})=>{
+    const historical={handoff_id:'2a5be909-18bc-4773-8c62-000000000984',number:1,version:1,created_at:now,package:structuredClone(portal.package),progress:{},reconciliations:{}}
+    portal.handoffs.push(historical);portal.record.handoff_id=historical.handoff_id
+    portal.approval={approval_id:'2a5be909-18bc-4773-8c62-000000000985',expires_at:portal.package.expires_at,consumed_at:now,revoked_at:null}
+    const jump=async()=>{await page.getByRole('button',{name:'Open saved portal review',exact:true}).click();await page.getByRole('button',{name:'Open saved portal review',exact:true}).waitFor({state:'hidden'})}
+    await jump()
+    await page.getByRole('heading',{name:'Register or use your existing account',exact:true}).waitFor()
+    const reads=requests.filter(request=>request.url.endsWith('/portal-preparation')).length
+    if(change==='expiry'){
+      await page.clock.setFixedTime(new Date(portal.package.expires_at))
+      portal.package_current=false
+    }else if(change==='document'){
+      // Backend validity and document metadata change without either reference revision changing.
+      detail.documents[0].version++
+      portal.package_current=false
+    }else if(change==='facts'){
+      portal.application_version++;portal.package_current=false
+      portal.confirmed_application_facts.legal_name={key:'legal_name',value:'Synthetic corrected identity',version:2,confirmed_at:now}
+    }else{
+      portal.package=structuredClone(portal.package);portal.package.package_id=changedPackageId
+      portal.record.revision++;portal.approval=null
+    }
+    let release
+    const reread=new Promise(resolve=>{release=resolve})
+    await page.route(`**/api/applications/${target}/portal-preparation`,async intercepted=>{await reread;await intercepted.fallback()},{times:1})
+    await open();await jump() // Same old reference, with the existing panel already mounted.
+    try{
+      await page.getByText('Reading your saved preparation…',{exact:true}).waitFor()
+      assert.equal(await page.getByRole('link',{name:'Open HIT’s portal',exact:true}).count(),0,'No cached continuation while the saved state is being revalidated')
+    }finally{release()}
+    const changedReference=['facts','replaced'].includes(change)
+    const currentAction=change==='expiry'?'Review your expired package':change==='replaced'?'Review and approve your handoff':'Review your updated package'
+    await page.getByRole('heading',{name:changedReference?'Check the changed saved review':currentAction,exact:true}).waitFor()
+    assert(requests.filter(request=>request.url.endsWith('/portal-preparation')).length>reads,'Every explicit jump rereads canonical saved validity')
+    await page.getByText('This handoff is history only; it does not authorize further portal work.',{exact:true}).waitFor()
+    await page.getByText('Record what happened to this exact earlier step. This is not a request to perform or retry it.',{exact:true}).waitFor()
+    assert(!(await page.locator('body').innerText()).includes('Complete this yourself on HIT.'))
+    assert.equal(await page.getByRole('link',{name:'Open HIT’s portal',exact:true}).count(),0)
+    assert.equal(await page.getByRole('link',{name:'Open HIT’s portal to check records',exact:true}).count(),1)
+    assert.equal(await page.getByRole('button',{name:'Save my progress',exact:true}).isEnabled(),true)
+    assert.equal(await page.getByRole('button',{name:'Save handoff and continue yourself',exact:true}).count(),0)
+    if(changedReference){
+      await page.getByRole('button',{name:'Read the current saved review',exact:true}).click()
+      await page.getByRole('heading',{name:currentAction,exact:true}).waitFor()
+    }
+    if(change==='replaced')assert.equal(await page.getByRole('button',{name:'Approve this handoff',exact:true}).isDisabled(),true)
+    if(process.env.LUMIO_PORTAL_PARITY_REPORT_DIR)await page.screenshot({path:path.join(process.env.LUMIO_PORTAL_PARITY_REPORT_DIR,`portal-parity-${change}-${width}.png`),animations:'disabled',fullPage:true})
+    // Even an old navigation pin must surface uncertainty/reported truth before fresh review.
+    historical.progress.submission={state:'outcome_unknown',recorded_at:now,provenance:'applicant_report'}
+    portal.pending_steps=[{handoff_id:historical.handoff_id,step:'submission'}]
+    portal.lifecycle.submission_unknown_at=now;portal.application_version++;portal.record.revision++;portal.package_current=false
+    await mount(page.url())
+    await page.getByRole('heading',{name:'Check an uncertain portal action',exact:true}).waitFor()
+    await page.getByLabel('Step to update',{exact:true}).selectOption('submission')
+    await page.getByLabel('What did you find?',{exact:true}).waitFor()
+    historical.progress.submission.state='user_reported';portal.pending_steps=[]
+    portal.lifecycle.submission_unknown_at=null;portal.lifecycle.applicant_reported_at=now
+    await mount(page.url())
+    await page.getByRole('heading',{name:'Wait for an update from HIT',exact:true}).waitFor()
+    assert((await page.locator('body').innerText()).includes('not independently confirmed by HIT'))
+  },{width})
 })

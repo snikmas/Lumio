@@ -79,7 +79,9 @@ def read_portal_review(
     permission_check()
     try:
         with workflow_access() as workflow, workflow.records.transaction(write=False) as tx:
-            _, binding = PreparationTransaction(tx.session).binding(chat_uuid)
+            _, binding = PreparationTransaction(
+                tx.session, gmail_gates=tx.gmail_gates, workspace=tx.workspace
+            ).binding(chat_uuid)
             if binding != expected_binding_revision:
                 return failure("context_conflict", "Conversation selection changed; reload it.")
             result = _projection(PortalPilot(workflow), tx, application_id)

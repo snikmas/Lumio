@@ -5,6 +5,7 @@ import {ChineseText} from '@/lib/chinese-display'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {useApplicationLabel, useWorkflowLabel, AcademicName, OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
 import {ManualReviewHistory} from './manual-source-review'
+import {GmailApplication} from './gmail-pilot'
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
 import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
@@ -350,6 +351,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label={t("申请要求与来源")}>
           <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>
           <ManualReviewHistory reviews={detail.manual_reviews || []}/>
+          <GmailApplication key={application.application_id} detail={detail}/>
           <DraftDetails draft={application.draft} savedRecord />
           <details className={styles.reviews}>
             <summary>{t("人工核对与待处理事项")}</summary>

@@ -323,6 +323,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "list_applications",
         "get_application_status",
         "get_portal_review",
+        "prepare_inquiry_draft",
         "list_application_documents",
         "get_document_metadata",
         "attach_application_document",

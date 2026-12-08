@@ -22,6 +22,14 @@ from study_abroad.api.assessments import create_assessments_router
 from study_abroad.api.deadline_notifications import create_deadline_notifications_router
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
+from study_abroad.api.gmail import (
+    GmailCallbackRedaction,
+    callback_parameters,
+    callback_response,
+    create_gmail_router,
+    create_pilot,
+    gmail_lifespan,
+)
 from study_abroad.api.manual_source_review import create_manual_source_review_router
 from study_abroad.api.portal_pilot import create_portal_pilot_router
 from study_abroad.api.research_jobs import create_research_jobs_router
@@ -39,6 +47,7 @@ from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
 from study_abroad.infrastructure import chinese_translation
 from study_abroad.infrastructure.documents import MAX_BYTES
+from study_abroad.infrastructure.gmail_provider import CALLBACK_PATH, GmailError
 
 
 class Input(BaseModel):
@@ -188,9 +197,12 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     ):
         raise ValueError("Use exact loopback HTTP browser origins without a path.")
     workspace = BrowserWorkspace(runtime)
-    app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None,
+                  openapi_url=None, lifespan=gmail_lifespan)
     app.state.workspace = workspace
     app.include_router(create_application_documents_router(workspace, response))
+    app.state.gmail = create_pilot(workspace, api_port)
+    app.include_router(create_gmail_router(app.state.gmail))
     app.include_router(create_document_library_router(workspace, response))
     app.include_router(create_writing_router(workspace, response))
     settings = runtime_settings or RuntimeSettings(runtime)
@@ -235,10 +247,22 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         origin = request.headers.get("origin")
         if origin is not None and origin not in origins:
             return deny("Cross-origin access is not permitted.")
-        if request.headers.get("sec-fetch-site") not in {None, "same-origin", "none"}:
+        callback = request.url.path == CALLBACK_PATH and request.method == "GET"
+        if callback:
+            # Direct API callback only. One-use state + S256 replaces browser
+            # cookie/CSRF authority on this exact route, never on other APIs.
+            if (request.headers.get("host") != f"127.0.0.1:{api_port}"
+                    or forwarded is not None
+                    or not app.state.gmail.valid_callback(
+                        callback_parameters(request.scope).get("state")
+                    )):
+                return callback_response(status_code=403)
+        if not callback and request.headers.get("sec-fetch-site") not in {
+            None, "same-origin", "none"
+        }:
             return deny("Use the local workspace page.")
         bootstrap = request.url.path == "/api/bootstrap" and request.method == "GET"
-        if not bootstrap:
+        if not bootstrap and not callback:
             if not secrets.compare_digest(
                 request.cookies.get("study_abroad_browser", ""), browser_cookie
             ):
@@ -310,6 +334,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
 
     for error_type in (
         ChatError,
+        GmailError,
         ApplicationNotFound,
         ApplicationStorageError,
         RecordNotFound,
@@ -615,4 +640,5 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             content_disposition_type="attachment",
         )
 
+    app.add_middleware(GmailCallbackRedaction)
     return app

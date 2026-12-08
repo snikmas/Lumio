@@ -126,8 +126,12 @@ def workspace_lock(workspace, *, create=False):
 @contextmanager
 def _legacy_locks(workspace):
     """Also reject observed active manual workers/turns, without claiming completeness."""
-    paths = [workspace / "research-worker.lock"]
-    for directory in (workspace / "chats/locks", workspace / ".browser-action-locks"):
+    paths = [workspace / "research-worker.lock", workspace / ".gmail-connection.lock"]
+    for directory in (
+        workspace / "chats/locks",
+        workspace / ".browser-action-locks",
+        workspace / ".gmail-access",
+    ):
         safe_path(directory)
         if directory.is_dir():
             paths.extend(directory.glob("*.lock"))
@@ -152,6 +156,9 @@ def _files(workspace):
     ignored = {
         LOCK,
         "research-worker.lock",
+        ".gmail-installation",
+        ".gmail-connection.lock",
+        ".gmail-access",
         "inbox",
         "exports/.staging",
         "chats/locks",

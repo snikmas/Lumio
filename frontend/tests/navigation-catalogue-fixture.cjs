@@ -220,6 +220,9 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
     if (method === 'GET') {
       if (failing.has(path)) return fail(503, 'fixture_read_error', '合成读取失败，请重试')
       if (path === '/bootstrap') return ok({csrf: 'synthetic-navigation-token', route: fixtureRoute, mode: 'fixture'})
+      if (path === '/gmail') return ok({state:'disconnected',account:null,last_successful_check:null})
+      if (path === '/gmail/notifications') return ok([])
+      if (/^\/applications\/[a-f0-9-]+\/gmail$/.test(path)) return ok({drafts:[],attempts:[],threads:[],messages:[]})
       if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
       if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
         settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})

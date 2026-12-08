@@ -1,6 +1,7 @@
 """Short serial transactions for typed workflow records and version checks."""
 
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
+from pathlib import Path
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -17,6 +18,7 @@ from study_abroad.application.errors import (
 )
 from study_abroad.domain.models import Application, ApplicationDraft
 from study_abroad.domain.workflow import PreparationRecord, utcnow
+from study_abroad.infrastructure.gmail_access import GmailAccessBusy, access_gate
 from study_abroad.infrastructure.persistence.applications import _to_application
 from study_abroad.infrastructure.persistence.database import sqlite_storage_busy
 from study_abroad.infrastructure.persistence.mapping import draft_to_row
@@ -28,8 +30,11 @@ from study_abroad.infrastructure.persistence.models import (
 
 
 class WorkflowTransaction:
-    def __init__(self, session: Session):
+    def __init__(self, session: Session, *, gmail_gates, workspace):
         self.session = session
+        self.gmail_gates = gmail_gates
+        self.workspace = workspace
+        self.gmail_archives = session.info.setdefault("gmail_archives", set())
 
     def application(self, application_id: UUID) -> Application:
         row = self.session.get(ApplicationRow, application_id)
@@ -107,9 +112,26 @@ class WorkflowTransaction:
             query = query.where(WorkflowRecordRow.application_id == application_id)
         return [model.model_validate(row.payload) for row in self.session.scalars(query)]
 
+    def _mail_archive(self, record_id):
+        if (
+            self.workspace / ".gmail-installation"
+        ).is_file() and record_id not in self.gmail_archives:
+            # Never wait on network while holding the SQLite write reservation.
+            try:
+                self.gmail_gates.enter_context(
+                    access_gate(self.workspace, "app-" + str(record_id), exclusive=True)
+                )
+            except GmailAccessBusy:
+                raise WorkflowConflict(
+                    "A mail request is finishing. Retry archiving shortly."
+                ) from None
+            self.gmail_archives.add(record_id)
+
     def put(
         self, kind: str, record_id: UUID, value: BaseModel, application_id: UUID | None = None
     ) -> None:
+        if kind == "preparation" and value.archived:
+            self._mail_archive(record_id)
         payload = type(value).model_validate(value.model_dump()).model_dump(mode="json")
         if kind == "bookmark":
             self.remove_record("bookmark_undo", record_id)
@@ -152,6 +174,8 @@ class WorkflowTransaction:
             raise ApplicationNotFound("Application was not found.")
         if row.version != expected_version:
             raise WorkflowConflict("The application changed; reload it before editing.")
+        if state.archived:
+            self._mail_archive(state.application_id)
         row.version += 1
         row.updated_at = utcnow()
         if draft is not None:
@@ -169,9 +193,14 @@ class SQLiteWorkflowRepository:
         # Acquire the write reservation before reading approval/state, preventing
         # two workers from both claiming the same package or overwriting edits.
         try:
-            with Session(self.engine.execution_options(sqlite_immediate=write)) as session:
-                with session.begin():
-                    yield WorkflowTransaction(session)
+            with ExitStack() as gates:
+                with Session(self.engine.execution_options(sqlite_immediate=write)) as session:
+                    with session.begin():
+                        yield WorkflowTransaction(
+                            session,
+                            gmail_gates=gates,
+                            workspace=Path(self.engine.url.database).parent,
+                        )
         except SQLAlchemyError as error:
             if sqlite_storage_busy(error):
                 raise ApplicationStorageBusy("Application storage is temporarily busy.") from None

@@ -146,6 +146,11 @@ class WorkspaceApplications:
                 )
             return reviews
 
+    def prepare_inquiry_draft(self, arguments, **context):
+        from study_abroad.application.gmail_drafts import prepare_inquiry
+
+        return prepare_inquiry(self, arguments, **context)
+
     def saved_preparation(self, operation, arguments, **context):
         from study_abroad.application.saved_preparation import SavedPreparationAccess, failure
         from study_abroad.infrastructure.persistence.preparation_workflows import (
@@ -157,7 +162,9 @@ class WorkspaceApplications:
                 return SavedPreparationAccess(
                     self._workflow(repository),
                     source_mode="fixture" if self.source_adapter is not None else "live",
-                    context_transaction=lambda tx: PreparationTransaction(tx.session),
+                    context_transaction=lambda tx: PreparationTransaction(
+                        tx.session, gmail_gates=tx.gmail_gates, workspace=tx.workspace
+                    ),
                 ).perform(operation, arguments, **context)
         except ApplicationStorageError:
             return failure("application_storage_error").model_dump(mode="json")
@@ -184,6 +191,7 @@ def fixture_tools(*, database: Path, fixtures: Path):
         review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
         portal_review_access=repository.portal_review,
+        inquiry_draft_access=repository.prepare_inquiry_draft,
     )
 
 
@@ -281,4 +289,5 @@ def live_tools(
         review_reader=repository.review_findings,
         saved_preparation_access=repository.saved_preparation,
         portal_review_access=repository.portal_review,
+        inquiry_draft_access=repository.prepare_inquiry_draft,
     )

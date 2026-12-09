@@ -179,13 +179,17 @@ test('only a displayed website supported by a retrieved institution source resol
   await inBrowser(async ({page, state, mount}) => {
     await mount()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
-    const websiteGap = 'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified official website link is supplied.'
+    // Exact gap emitted by china_catalogue.universities() when the core homepage is unverified.
+    const websiteGap = 'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified university website link is supplied.'
+    const legacyWebsiteGap = 'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified official website link is supplied.'
     const militaryWarning = 'Military institution: ordinary international admission and scholarship access are unverified. Do not assume an open civilian application route.'
     const routeWarning = 'International admission routes and scholarship access have not been checked.'
     const otherWebsiteGap = 'No verified admissions website link is supplied.'
     const website = enrichment.facts.find(fact => fact.field === 'official_website')
     const cases = [
       {name: 'official', fact: website, resolved: true},
+      {name: 'legacy-official', fact: website, resolved: true, gap: legacyWebsiteGap},
+      {name: 'legacy-missing', gap: legacyWebsiteGap},
       {name: 'additional-official', fact: {...website, source_key: 'reference', additional_source_keys: ['official']}, resolved: true},
       {name: 'reference-only', fact: {...website, source_key: 'reference'}},
       {name: 'blocked-official', fact: website, sources: enrichment.sources.map(source => source.key === 'official' ? {...source, status: 'blocked'} : source)},
@@ -200,13 +204,14 @@ test('only a displayed website supported by a retrieved institution source resol
       state.enrichment = {...enrichment, sources: item.sources || enrichment.sources,
         facts: [...enrichment.facts.filter(fact => fact.field !== 'official_website'), ...(item.fact ? [item.fact] : [])]}
       const id = `website-${item.name}`
-      await page.evaluate(({id, gaps}) => window.showUniversity(id, gaps), {id, gaps: [websiteGap, militaryWarning, routeWarning, otherWebsiteGap]})
+      const testedGap = item.gap || websiteGap
+      await page.evaluate(({id, gaps}) => window.showUniversity(id, gaps), {id, gaps: [testedGap, militaryWarning, routeWarning, otherWebsiteGap]})
       await page.getByRole('heading', {name: id, exact: true}).waitFor()
       if (item.status === 'not_indexed') await page.getByText(/University background and photos have not yet been added/).waitFor()
       else if (item.status === 'unavailable') await page.getByRole('button', {name: 'Retry university information', exact: true}).waitFor()
       else await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
       for (const warning of [militaryWarning, routeWarning, otherWebsiteGap]) assert.equal(await page.getByText(warning, {exact: true}).isVisible(), true, item.name)
-      assert.equal(await page.getByText(websiteGap, {exact: true}).count(), item.resolved ? 0 : 1, item.name)
+      assert.equal(await page.getByText(testedGap, {exact: true}).count(), item.resolved ? 0 : 1, item.name)
       assert.equal(await page.getByText('Identity is sourced from the Ministry list.', {exact: true}).count(), item.resolved ? 1 : 0, item.name)
       if (item.resolved) assert.equal(await page.getByRole('link', {name: 'University website', exact: true}).getAttribute('href'), website.value)
     }

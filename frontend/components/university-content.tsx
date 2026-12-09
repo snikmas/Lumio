@@ -12,7 +12,10 @@ const labels: Record<ProfileField, [string, string]> = {
   admissions_url: ['Admissions', '招生'], about_url: ['About the university', '关于学校'], campus_url: ['Campus information', '校园信息'], contact_url: ['Contact', '联系方式'], student_life_url: ['Student life information', '学生生活信息'],
 }
 const fieldOrder = Object.keys(labels)
-const unresolvedWebsiteGap = 'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified official website link is supplied.'
+const unresolvedWebsiteGaps = new Set([
+  'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified university website link is supplied.',
+  'Homepage verification was unavailable; identity is sourced from the Ministry list. No verified official website link is supplied.',
+])
 
 function PhotoCredit({photo}: {photo: CampusPhoto}) {
   return <details className={styles.credit}><summary>
@@ -87,7 +90,7 @@ function UniversityContentRead({universityId, fallbackHero, directoryGaps, child
   const hasSourcedWebsite = enrichment?.facts.some(fact => fact.field === 'official_website' && publicHttps(String(fact.value)) &&
     enrichment.sources.some(source => source.kind === 'official' && source.status === 'retrieved' &&
       (source.key === fact.source_key || fact.additional_source_keys?.includes(source.key))))
-  const gaps = directoryGaps?.map(gap => <p key={gap}>{hasSourcedWebsite && gap === unresolvedWebsiteGap ? 'Identity is sourced from the Ministry list.' : gap}</p>)
+  const gaps = directoryGaps?.map(gap => <p key={gap}>{hasSourcedWebsite && unresolvedWebsiteGaps.has(gap) ? 'Identity is sourced from the Ministry list.' : gap}</p>)
   const unavailable = error || data?.enrichment_status === 'unavailable'
   const overview = <>
     {unavailable && <div className="connection-notice" role="alert"><p>{contentText('University background and photos could not be refreshed. Programmes and scholarships are still available below.', '暂时无法更新学校背景与照片，仍可浏览下方项目和奖学金。')}</p><button type="button" className="outline-button" onClick={() => void load()}>{contentText('Retry university information', '重试学校信息')}</button></div>}

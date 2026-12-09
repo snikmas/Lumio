@@ -12660,6 +12660,15 @@
           "excerpt": "Beijing University of Posts and Telecommunications: Wikidata P571 (inception) = 1955; P856 official website = ['http://www.bupt.edu.cn/']. This reference date may represent the historical predecessor/lineage.",
           "method": "reference-page-review",
           "scope": "Reference inception; may denote predecessor lineage rather than formation of the current legal institution."
+        },
+        {
+          "field": "official_website",
+          "value": "https://www.bupt.edu.cn/",
+          "source_key": "bupt-main-homepage-browser-20261209",
+          "additional_source_keys": [],
+          "excerpt": "版权所有 © 北京邮电大学 | 地址:北京市西土城路10号  | 邮编:100876  | 京ICP备14033833号-1  |京公网安备110402430070",
+          "method": "official-page-review",
+          "scope": "Official main homepage identity/link only, verified by normal browser on2026-12-09. No programme, intake, scholarship or broader admission eligibility inference."
         }
       ],
       "sources": [
@@ -12702,11 +12711,18 @@
           "status": "retrieved",
           "checked_at": "2026-12-05T15:34:15.534273+08:00",
           "detail": "Entity Q4881210; official website/domain and catalogue location matched; reference background only, never admissions evidence. Wikipedia contributors; CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/ ."
+        },
+        {
+          "key": "bupt-main-homepage-browser-20261209",
+          "url": "https://www.bupt.edu.cn/",
+          "kind": "official",
+          "status": "retrieved",
+          "checked_at": "2026-12-09T00:54:44.224Z",
+          "detail": "北京邮电大学 official main homepage. Normal Chromium rendered the genuine university title, news and copyright/address footer; no interstitial accepted, sign-in or challenge manipulation. ReaderHTTP412attempts are separate failed retrievals, not the supporting body."
         }
       ],
       "gaps": [
         "Not verified in this bounded snapshot: address.",
-        "Not verified in this bounded snapshot: official_website.",
         "Not verified in this bounded snapshot: campus_overview.",
         "Not verified in this bounded snapshot: student_life_overview.",
         "Not verified in this bounded snapshot: contact_url.",
@@ -26754,6 +26770,26 @@
           "subject_evidence": "ReadableNANCHANGUNIVERSITYseal and格物致新厚德泽人motto wall. Independent institute-of-technology photos excluded.",
           "verification": "Creator and licence retained from Commons API metadata checked2026-12-05. Actual bytes downloaded, JPEG/PNG fully decoded and visually reviewed8December2026; institution identity and composition checked; no duplicate local SHA256. Original-download429failures preserved in local evidence; only the exact metadata-provided public thumbnail alternative was used.",
           "local_edits": "None. Exact Wikimedia-provided thumbnail bytes; no local crop, resizing, colour change or re-encoding."
+        },
+        {
+          "storage": "local",
+          "rights_status": "reusable_licensed",
+          "id": "commons-final-gap-067f917efd7cc852",
+          "status": "ready",
+          "title": "File:Ворота Наньчанский Университета.jpg",
+          "alt": "Nanchang University entrance with historical anniversary banner; capture date and specific campus unverified",
+          "author": "Photographer not separately credited; original Commons uploader and CC0 affirmer: Александр Гурьянов",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9D%D0%B0%D0%BD%D1%8C%D1%87%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0.jpg",
+          "image_url": "https://upload.wikimedia.org/wikipedia/commons/a/a6/%D0%92%D0%BE%D1%80%D0%BE%D1%82%D0%B0_%D0%9D%D0%B0%D0%BD%D1%8C%D1%87%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%A3%D0%BD%D0%B8%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%82%D0%B5%D1%82%D0%B0.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+          "local_path": "/universities/gallery/cn-nanchang/067f917efd7cc852a8ef95fb.jpg",
+          "sha256": "067f917efd7cc852a8ef95fb07f118c915b80c30f42c67edc84b075687f7dc75",
+          "bytes": 105842,
+          "checked_at": "2026-12-09T09:10:07.086590+08:00",
+          "subject_evidence": "Visually inspected the entire photograph: gate prominently reads南昌大学, with a university90th-anniversary banner. Commons category identifiesNanchangUniversity. Not the separate institute-of-technology photographs; no claim of a specific/current main campus or capture date.",
+          "verification": "Original JPEG downloaded through normal browser with credentials omitted; full decode939x625, byte size105842matchesCommons. Original file upload and earliest page revision both17April2015byАлександрГурьянов; earliest revision already declares{{self|Cc-zero}}, and current metadata remainsCC0. Attribution identifies the rights affirmer, not an invented photographer. CC0 licence/initial declaration and Commons file bytes retained; no independent authorship certification implied.",
+          "local_edits": "None. Exact original JPEG bytes; no screenshot, crop, resizing, colour change or re-encoding."
         },
         {
           "storage": "remote_reference",

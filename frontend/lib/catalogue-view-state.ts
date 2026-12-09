@@ -12,10 +12,12 @@ export type CatalogueViewState = Readonly<{
   scholarshipQuery: string
   offset: number
   programmeOffset: number
+  limit: number
   query: string
   country: string
   degree: string
   subject: string
+  language: string
   intake: string
   funding: string
   provider: string
@@ -27,16 +29,22 @@ export type CatalogueViewState = Readonly<{
   scrollY: number
 }>
 
+/** Page sizes the Results per page control offers; the API accepts up to 100. */
+export const RESULT_PAGE_SIZES = [24, 48, 96] as const
+export const DEFAULT_RESULT_PAGE_SIZE = 24
+
 const exploreDefaults: CatalogueViewState = {
   tab: 'universities',
   savedKind: 'all',
   scholarshipQuery: '',
   offset: 0,
   programmeOffset: 0,
+  limit: DEFAULT_RESULT_PAGE_SIZE,
   query: '',
   country: '',
   degree: '',
   subject: '',
+  language: '',
   intake: '',
   funding: '',
   provider: '',
@@ -49,7 +57,7 @@ const exploreDefaults: CatalogueViewState = {
 }
 const savedDefaults = {...exploreDefaults, group: false}
 
-const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'intake', 'funding', 'provider', 'benefit'] as const
+const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'language', 'intake', 'funding', 'provider', 'benefit'] as const
 const selectionKeys = ['selectedUniversityId', 'selected', 'preparing'] as const
 const legacyExploreKey = 'jingdong-discovery-filters'
 
@@ -72,6 +80,7 @@ function restoreView(defaults: CatalogueViewState, raw: string | null): Catalogu
   if (stored.savedKind === 'programme' || stored.savedKind === 'scholarship') view.savedKind = stored.savedKind
   if (typeof stored.offset === 'number' && Number.isSafeInteger(stored.offset) && stored.offset >= 0) view.offset = stored.offset
   if (typeof stored.programmeOffset === 'number' && Number.isSafeInteger(stored.programmeOffset) && stored.programmeOffset >= 0) view.programmeOffset = stored.programmeOffset
+  if (typeof stored.limit === 'number' && (RESULT_PAGE_SIZES as readonly number[]).includes(stored.limit)) view.limit = stored.limit
   if (typeof stored.group === 'boolean') view.group = stored.group
   if (typeof stored.scrollY === 'number' && Number.isFinite(stored.scrollY) && stored.scrollY >= 0) {
     view.scrollY = stored.scrollY

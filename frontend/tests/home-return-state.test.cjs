@@ -28,11 +28,3 @@ for (const [description, journey, selected, saved, schools, expected] of [
   ['refreshing empty snapshot cannot claim fresh', 'ready', false, {...empty,loading:true}, empty, {kind:'saved-loading'}],
   ['both successful empty reads permit fresh discovery', 'ready', false, empty, empty, {kind:'fresh'}],
 ]) test(description, () => assert.deepEqual(homeReturnState(journey,selected,saved,schools),expected))
-
-test('recovery from unknown and repeated error selects the actual application without interpreting saved leads as one', () => {
-  assert.equal(homeReturnState('loading',false,unknown,unknown).kind,'journey-loading')
-  assert.equal(homeReturnState('error',false,failed,empty).kind,'journey-error')
-  assert.equal(homeReturnState('error',false,failed,empty).kind,'journey-error')
-  assert.equal(homeReturnState('ready',true,failed,empty).kind,'application')
-  assert.equal(homeReturnState('ready',false,empty,empty).kind,'fresh')
-})

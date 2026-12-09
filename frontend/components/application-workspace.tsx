@@ -2,7 +2,7 @@
 
 import {t, type Language} from '../lib/language'
 import {useEffect,useRef,useState,type CSSProperties,type FocusEvent} from 'react'
-import {Bookmark,ClipboardCheck,BookOpen,Compass,FileText,FolderCheck,GraduationCap,House,Menu,PenLine,Settings2,UserRound,X} from 'lucide-react'
+import {Bookmark,ClipboardCheck,BookOpen,Compass,FolderCheck,GraduationCap,House,Menu,PenLine,Settings2,UserRound,X} from 'lucide-react'
 import {ChineseDisplayProvider} from '@/lib/chinese-display'
 import pen from './pen-workspace.module.css'
 import PenHome from './pen-home'
@@ -27,7 +27,6 @@ import GuidePage from './guide-page'
 import {Profile} from './profile-workspace'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
-import HomeWorkspace from './home-workspace'
 import WorkspaceLanguageMenu from './workspace-language-menu'
 import WritingWorkspace from './writing-workspace'
 import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
@@ -258,13 +257,6 @@ export default function ApplicationWorkspace() {
     setAssistantOpen(false)
     w.focusResearchJob(jobId)
     return true
-  }
-  function resumeFromHome(applicationId?:string) {
-    if(typeof applicationId==='string'&&applicationId)openApplicationRecord(applicationId)
-    else if(changePage('探索'))openAssistant()
-  }
-  function navigateFromHome(next: WorkspacePage) {
-    if (changePage(next) && next === '探索') startUniversityBrowse()
   }
   const openExplore=()=>changePage('探索')
   function showAssistant(reference:CatalogueReference|null,opener:HTMLElement|null) {

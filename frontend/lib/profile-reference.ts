@@ -1,7 +1,6 @@
 import {englishLabel} from './language.ts'
 import { intendedSubjects, priorMajors, schools } from "./profile-reference-data"
 
-export { PROFILE_REFERENCE_VERSION } from "./profile-reference-data"
 export type { IntendedSubject, PriorMajorReference, SchoolAlias, SchoolReference } from "./profile-reference-data"
 
 const maxResults = 6

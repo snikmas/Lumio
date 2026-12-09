@@ -15,7 +15,6 @@ import {
   findPriorMajor, findSchool, searchIntendedSubjects, searchPriorMajors, searchSchools, suggestSchoolsFromEducation,
   type SchoolReference,
 } from '@/lib/profile-reference'
-import {Heading} from './connected-workspace'
 import {DestinationPicker, IntakePicker, ProfileLookup} from './profile-controls'
 import styles from './profile-workspace.module.css'
 

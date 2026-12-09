@@ -30,7 +30,7 @@ import {AwardDestination, ScholarshipSummary} from './scholarship-content'
 import {DirectoryAwardDetail, ScholarshipListingContent} from './directory-award-detail'
 import {ExploreControls, exploreText} from './explore-controls'
 import PhotoCredits from './photo-credits'
-import type {ExploreProgramme, ExploreResponse, ExploreScholarship, ExploreUniversity} from '@/lib/explore-catalogue'
+import type {ExploreProgramme, ExploreResponse, ExploreUniversity} from '@/lib/explore-catalogue'
 import {indexedScholarshipContext} from '@/lib/catalogue-content'
 import styles from './discovery-workspace.module.css'
 

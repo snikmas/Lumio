@@ -18,20 +18,6 @@ export function preferenceProposal(item:Chat['messages'][number]):Proposal|null 
   }catch{return null}
 }
 
-export function preferenceToolDetails(item: Chat['messages'][number]): string {
-  if (!preferenceTools.includes(item.name || '')) return item.text
-  try {
-    const result = JSON.parse(item.text)
-    const proposal = result?.data?.proposal
-    if (!proposal || typeof proposal !== 'object') return item.text
-    delete proposal.confirmation
-    delete proposal.token
-    return JSON.stringify(result, null, 2)
-  } catch {
-    return item.text
-  }
-}
-
 function display(value:unknown):string {
   if(value===null||value===''||(Array.isArray(value)&&!value.length))return t("未设置")
   if(Array.isArray(value))return value.map(display).join('、')

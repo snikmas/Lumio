@@ -389,8 +389,6 @@
   flex-shrink: 0;
 }
 
-.campusOriginalName {color:var(--ink2);font-size:14px;margin:0}
-
 
 .campusSummary {
   display: flex;
@@ -452,13 +450,6 @@
 
   .explorePage :global(.catalogue-view-switch) {
     margin-block-start: 8px;
-  }
-}
-
-
-@container workspace (min-width: 860px) {
-  .campusSections {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
   }
 }
 
@@ -767,31 +758,11 @@
   line-height: 1.2;
 }
 
-.exploreTabs,
-.exploreToolbarRow,
-.exploreChips {
+.exploreToolbarRow,.exploreChips {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
   align-items: center;
-}
-
-.exploreTabs {
-  border-bottom: 1px solid var(--border, #d7ded9);
-}
-
-.exploreTabs button {
-  background: transparent;
-  color: inherit;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  padding: .6rem .75rem;
-  cursor: pointer;
-}
-
-.exploreTabs button[aria-selected='true'] {
-  font-weight: 700;
-  border-bottom-color: currentColor;
 }
 
 .exploreToolbarRow label {

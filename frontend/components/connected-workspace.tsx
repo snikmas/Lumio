@@ -2,13 +2,13 @@
 
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {ChineseText} from '@/lib/chinese-display'
-import {catalogueText, intakeLabel} from '../lib/catalogue-display'
+import {intakeLabel} from '../lib/catalogue-display'
 import {useApplicationLabel, useWorkflowLabel, AcademicName, OriginalAcademicNames, useAcademicLabel} from '@/lib/academic-names'
 import {ManualReviewHistory} from './manual-source-review'
 import {GmailApplication} from './gmail-pilot'
 
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
-import {ArrowRight, FileText, Plus, Search} from 'lucide-react'
+import {ArrowRight, FileText, Plus} from 'lucide-react'
 import {applicationKindLabel, selectedAwardName} from '@/lib/application-label'
 import {applicationIssues, applicationStatusText, preparationStateText} from '@/lib/application-status-text'
 import type {ApplicationFocus} from '@/lib/use-workspace-navigation'
@@ -223,18 +223,6 @@ export function PreparationPanel({workspace: w, openApplication, preset, institu
   </section>
 }
 
-export function Universities({workspace: w, openApplication}: {workspace: Workspace; openApplication: (applicationId?: string) => void}) {
-  const [query, setQuery] = useState('')
-  const label = useAcademicLabel()
-  const shown = w.applications.filter(({draft: {target}}) =>
-    [target.institution, target.programme, label(target.institution), label(target.programme), target.country].join(' ').toLowerCase().includes(query.toLowerCase()))
-  return <div className="page-content"><Heading title={t("大学与项目")} description={t("从官方项目要求开始，建立你的申请名单。")}/><PreparationPanel workspace={w} openApplication={openApplication}/>
-    <div className="university-tools"><label className="search-box"><Search size={17}/><input aria-label={t("搜索已保存项目")} value={query} onChange={e => setQuery(e.target.value)} placeholder={t("搜索已保存的大学或项目…")}/></label><span>{t("已保存")} {w.applications.length} {t("个项目")}</span></div>
-    <div className="university-grid">{shown.map(app => <article className="university-card" key={app.application_id}><div className="university-image" style={{backgroundImage:'url("/campus-banner.png")'}}><span>{app.draft.target.country || t("地区待确认")}</span></div><div className="university-info"><small>{t("已保存 · 版本")} {app.version}</small><h2>{label(app.draft.target.institution) || t("院校待确认")}</h2><p><AcademicName value={app.draft.target.programme}/></p><div className="university-footer"><span>{intakeLabel(app.draft.target.intake)}</span><button onClick={() => openApplication(app.application_id)}>{t("查看申请")} <ArrowRight size={13}/></button></div></div></article>)}</div>
-    {shown.length === 0 && <div className="empty-state">{t("还没有匹配的已保存项目。研究并确认保存后，项目会出现在这里。")}</div>}
-  </div>
-}
-
 export function Applications({workspace: w, openAssistant, openPlan, openDocuments, onExplore, onSelectApplication, journey, focus}: {
   workspace: Workspace
   openAssistant: () => void
@@ -387,11 +375,6 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   </div>
 }
 
-export function Scholarships({workspace: w}: {workspace: Workspace}) {
-  const items = w.applications.flatMap(app => app.draft.scholarships.map(s => ({...s, app})))
-  return <div className="page-content"><Heading title={t("奖学金")} description={t("展示已保存项目中收集到的奖学金线索；资格与最新条款仍需核实。")}/><div className="scholarship-grid">{items.map(s => <article className="scholarship-card" key={`${s.app.application_id}-${s.scholarship_id}`}><span className="eyebrow"><AcademicName value={s.app.draft.target.institution}/></span><h2><AcademicName value={s.name}/></h2><p>{catalogueText(s.note)}</p><p>{requirementEvidence[s.evidence_state] || s.evidence_state}</p>{s.application_url && <a className="outline-button" href={s.application_url} target="_blank" rel="noreferrer">{t("来源信息")} <ArrowRight size={14}/></a>}</article>)}</div>{!items.length && <p className="empty-state">{t("已保存的项目中暂无奖学金线索。独立奖学金搜索尚未接入。")}</p>}</div>
-}
-
 export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved, scholarships=false, emptyContent}: {
   scholarships?:boolean
   emptyContent?:React.ReactNode
@@ -508,8 +491,4 @@ function Deadline({value, sourceChanged, needsReview, sourceTimezone, passed}: {
     <time dateTime={value}><strong>{value.slice(0, 10)}</strong><small>{localTime} {timeZone}</small></time>
     <small>{status}</small>
   </>
-}
-
-export function Unavailable({title}: {title: string}) {
-  return <div className="page-content"><Heading title={title} description={t("此部分尚未连接后端服务。")}/><div className="interview-card"><FileText size={30}/><h2>{t("这部分功能正在准备")}</h2><p>{t("你可以继续研究项目、查看已保存申请、管理文档，或与申请助手对话。这里不会显示虚构的个人记录或保存成功提示。")}</p></div></div>
 }

@@ -104,6 +104,28 @@ class ChatSessions:
             raise ChatError("consent_conflict", "Chat permission changed during this turn.")
         return False
 
+    def compile_graph(
+        self, *, checkpointer=None, stop_requested=lambda: False, on_model_start=None
+    ):
+        return build_chat_graph(
+            model=self.model,
+            preference_context=self.preference_context,
+            tools=self.tools,
+            checkpointer=checkpointer,
+            stop_requested=stop_requested,
+            on_model_start=on_model_start,
+            fixture_commands=self.route == "fixture",
+            interrupt_after=self.interrupt_after,
+            select_application=(
+                self.preparation_tasks.select_application if self.preparation_tasks else None
+            ),
+            workflow_context=(
+                (lambda chat_id: self.preparation_tasks.context(chat_id, recovery_allowed=True))
+                if self.preparation_tasks
+                else None
+            ),
+        )
+
     @contextmanager
     def _graph(
         self,
@@ -130,23 +152,10 @@ class ChatSessions:
                 if stop_requested():
                     raise ChatError("session_stopped", "Work stopped before publishing.")
 
-            graph = build_chat_graph(
-                model=self.model,
-                preference_context=self.preference_context,
-                tools=self.tools,
+            graph = self.compile_graph(
                 checkpointer=saver,
                 stop_requested=stop_requested,
                 on_model_start=on_model_start,
-                fixture_commands=self.route == "fixture",
-                interrupt_after=self.interrupt_after,
-                select_application=(
-                    self.preparation_tasks.select_application if self.preparation_tasks else None
-                ),
-                workflow_context=(
-                    (lambda chat_id: self.preparation_tasks.context(chat_id, recovery_allowed=True))
-                    if self.preparation_tasks
-                    else None
-                ),
             )
             # Only our explicit, redacted recorder may export chat content.
             from study_abroad.application.preparation_graph import preparation_execution

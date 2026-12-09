@@ -53,6 +53,7 @@ roadmap.*
 
 # Python environments, generated files, and tool caches
 /.venv/
+/.langgraph_api/
 /.uv-cache/
 __pycache__/
 *.py[cod]

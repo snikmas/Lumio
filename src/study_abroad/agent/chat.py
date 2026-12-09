@@ -277,12 +277,14 @@ def build_chat_graph(
         context = workflow_context(config["configurable"]["thread_id"]) if workflow_context else {}
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before the next model call.")]}
-        steps = state.get("model_steps", 0)
+        messages = state["messages"]
+        if not messages:
+            raise ChatError("invalid_message", "Supply a message to start a turn.")
+        steps = 0 if isinstance(messages[-1], HumanMessage) else state.get("model_steps", 0)
         if steps >= max_model_steps:
             raise ChatError(
                 "turn_limit", "Turn reached its step limit; stop it before a new request."
             )
-        messages = state["messages"]
         size = sum(len(message.model_dump_json().encode()) for message in messages)
         if len(messages) > 200 or size > 400_000:
             raise ChatError("context_limit", "Chat context is too large; start a new chat.")
@@ -741,10 +743,11 @@ def build_chat_graph(
         messages = state.get("messages", [])
         return "tools" if messages and getattr(messages[-1], "tool_calls", []) else END
 
-    def timestamped(node):
+    def traced_node(name, node):
         @wraps(node)
         def run(*args, **kwargs):
-            result = node(*args, **kwargs)
+            with trace_step(name):
+                result = node(*args, **kwargs)
             now = datetime.now(UTC).isoformat()
             result["messages"] = [
                 message.model_copy(
@@ -762,11 +765,14 @@ def build_chat_graph(
         return run
 
     graph = StateGraph(ChatState)
-    graph.add_node("model", timestamped(call_model))
-    graph.add_node("tools", timestamped(call_tool))
-    graph.add_node("report_failure", timestamped(report_failure))
-    graph.add_node("report_workspace_result", timestamped(report_workspace_result))
-    graph.add_node("report_saved_result", timestamped(report_saved_result))
+    for name, node in (
+        ("model", call_model),
+        ("tools", call_tool),
+        ("report_failure", report_failure),
+        ("report_workspace_result", report_workspace_result),
+        ("report_saved_result", report_saved_result),
+    ):
+        graph.add_node(name, traced_node(name, node))
     graph.add_edge(START, "model")
     graph.add_conditional_edges("model", next_node, {"tools": "tools", END: END})
     graph.add_conditional_edges(

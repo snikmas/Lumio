@@ -2,7 +2,7 @@
 
 import {useNotice} from "../lib/use-notice"
 import {t,type Language} from '../lib/language'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useRef, useState, type SyntheticEvent} from 'react'
 import {ChevronDown, Cloud, Cpu, Laptop, LayoutPanelLeft, MessageSquare, RefreshCw, ShieldCheck} from 'lucide-react'
 import './workspace-settings.css'
 import type {Workspace} from '@/lib/use-workspace'
@@ -29,6 +29,9 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
 }) {
   const [selectedRoute, setSelectedRoute] = useState(() => w.aiSettings?.route ?? '')
   const [savedNotice, setSavedNotice] = useNotice()
+  const appearancePanel = useRef<HTMLElement>(null)
+  const retryButton = useRef<HTMLButtonElement>(null)
+  const [artworkFailed, setArtworkFailed] = useState(false)
   const editing = useRef(false)
   const currentChatId = useRef(w.chatId)
   currentChatId.current = w.chatId
@@ -49,6 +52,29 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   const chatRoute = w.chat?.route ?? w.chats.find(chat => chat.session_id === w.chatId)?.route
   const currentChoice = modelChoice(w.aiSettings, chatRoute)
   const blocked = w.busy || w.uncertain
+
+  function updateArtwork(event: SyntheticEvent<HTMLElement>) {
+    const image = event.target
+    if (!(image instanceof HTMLImageElement)) return
+    image.toggleAttribute('data-load-failed', event.type === 'error')
+    const failed = Boolean(event.currentTarget.querySelector('img[data-load-failed]'))
+    if (!failed && retryButton.current && document.activeElement === retryButton.current) {
+      event.currentTarget.querySelector<HTMLInputElement>('input:checked')?.focus({preventScroll: true})
+    }
+    setArtworkFailed(failed)
+  }
+
+  function retryArtwork() {
+    for (const image of appearancePanel.current?.querySelectorAll<HTMLImageElement>('img[data-load-failed]') ?? []) {
+      const source = image.getAttribute('src')
+      if (source) image.src = source
+    }
+  }
+
+  function refreshSettings() {
+    retryArtwork()
+    void w.refresh()
+  }
 
   function chooseRoute(route: string) {
     editing.current = route !== w.aiSettings?.route
@@ -98,7 +124,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
           <h2 id="settings-models" tabIndex={-1}>{t("模型与连接")}</h2>
-          <button className="settings-text-button" onClick={() => void w.refresh()} aria-label={t("刷新连接与记录")}><RefreshCw aria-hidden="true"/>{t("刷新连接")}</button>
+          <button className="settings-text-button" onClick={refreshSettings} aria-label={t("刷新连接与记录")}><RefreshCw aria-hidden="true"/>{t("刷新连接")}</button>
         </div>
         {!w.aiSettings ? <p role="status">{w.error ? t("暂时无法读取模型设置。") : t("正在读取模型设置…")}</p> : <>
           <div className="settings-model-fields">
@@ -169,8 +195,10 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         </>}
       </section>
 
-      <section className="settings-section settings-appearance" aria-labelledby="settings-appearance">
+      <section ref={appearancePanel} className="settings-section settings-appearance" aria-labelledby="settings-appearance"
+        onLoadCapture={updateArtwork} onErrorCapture={updateArtwork}>
         <div className="avatar-studio">
+          <img className="avatar-studio-backdrop" src="/illustrations/campus-autumn-background.webp" alt=""/>
           <div className="avatar-studio-copy">
             <h2 id="settings-appearance">Your companion</h2>
             <p>{t(ASSISTANT_NAME)}</p>
@@ -181,6 +209,10 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         <fieldset className="avatar-picker" aria-describedby="avatar-description">
           <legend className="sr-only">{t("助手形象")}</legend>
           <p id="avatar-description">{t("选择{0}的形象。立即应用，仅保存在此浏览器。", t(ASSISTANT_NAME))}</p>
+          {artworkFailed && <div className="artwork-recovery">
+            <span role="status">{language === 'en' ? 'Some companion images could not load.' : '部分外观图片未能加载。'}</span>
+            <button ref={retryButton} className="settings-text-button" onClick={retryArtwork}>{language === 'en' ? 'Retry images' : '重试图片'}</button>
+          </div>}
           <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
             <CompanionArt avatar={option.id} className="avatar-choice-art"/>

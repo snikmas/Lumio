@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "key": "cn-national-defense-technology",
+  "sources": [
+    {
+      "key": "gap-unit-db1565dab7f92973",
+      "label": "国防科技大学",
+      "url": "https://www.nudt.edu.cn/",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Boundedrawnavigationexcerpt,notcompleteorganisationtree;not internationaladmissionsevidence."
+    }
+  ],
+  "units": [
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "计算机学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "电子科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "前沿交叉学科学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "智能科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "系统工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "空天科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    },
+    {
+      "name": "电子对抗学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-db1565dab7f92973",
+      "parent": null
+    }
+  ]
+}

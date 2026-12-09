@@ -1,0 +1,68 @@
+{
+  "university_id": "cn-china-mining-beijing",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://international.cumtb.edu.cn/info/1111/3133.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://international.cumtb.edu.cn/info/1039/3886.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://international.cumtb.edu.cn/info/1039/4033.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "北京市外国留学生奖学金",
+      "url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "source_url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 Chinese-taught international admission brochure: self-financed students consult the international office after admission/registration. No automatic award.",
+      "call_status": "2027_brochure_listing",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "北京市外国留学生“一带一路”奖学金",
+      "url": "https://international.cumtb.edu.cn/info/1111/3133.htm",
+      "source_url": "https://international.cumtb.edu.cn/info/1111/3133.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2022–2023 specific Belt-and-Road Beijing award listed alongside the general Beijing award; currently enrolled international degree students only.",
+      "call_status": "historical_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "中国政府奖学金",
+      "url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "source_url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 international brochure explicitly offers TypeA and TypeB routes.",
+      "call_status": "2027_brochure_listing",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "中国矿业大学校级奖学金",
+      "url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "source_url": "https://international.cumtb.edu.cn/info/1037/5303.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual2027 Beijing-campus international brochure uses this name; not a Xuzhou award. Self-funded students consult international office after registering.",
+      "call_status": "2027_brochure_listing",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

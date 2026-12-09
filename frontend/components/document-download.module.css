@@ -1,0 +1,15 @@
+.download {
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+.error {
+  display: block;
+  max-inline-size: 36ch;
+  margin-block-start: 6px;
+  color: var(--foreground);
+  font-size: .875rem;
+  white-space: normal;
+}
+
+.error button { margin-block-start: 6px; }

@@ -1,22 +1,22 @@
 # Run programme research in a local worker
 
-Use one local Linux workspace and Python 3.12. Install the locked dependencies with `uv sync --locked` before these commands. Run commands from the repository root.
+Use one local Linux workspace and Python 3.12. Install the locked dependencies with `uv sync --locked` before these commands. Run commands from the repository root. See the [public demo guide](../README.rst) for the browser setup and backup prerequisites.
 
 ## Enqueue an offline fixture job
 
 1. Create a request file and a chat namespace:
 
 	```sh
-	mkdir -p data/job-demo
+	mkdir -p data/job-demo-inputs
 	uv run --locked python - <<'PY'
 	import json
 	from pathlib import Path
 	from uuid import uuid4
 	target = json.loads(Path('tests/fixtures/programmes/manchester.json').read_text())['target']
-	Path('data/job-demo/request.json').write_text(json.dumps({
+	Path('data/job-demo-inputs/request.json').write_text(json.dumps({
 	    'source_url': target['candidate_url'], 'intake': target['intake']
 	}))
-	Path('data/job-demo/chat-id.txt').write_text(str(uuid4()))
+	Path('data/job-demo-inputs/chat-id.txt').write_text(str(uuid4()))
 	PY
 	```
 
@@ -26,8 +26,8 @@ Use one local Linux workspace and Python 3.12. Install the locked dependencies w
 	uv run --locked study-abroad research-job enqueue \
 	  --workspace data/job-demo --provider fixture \
 	  --fixtures tests/fixtures/programmes \
-	  --chat-id "$(cat data/job-demo/chat-id.txt)" \
-	  --action-id initial-research --input-file data/job-demo/request.json
+	  --chat-id "$(cat data/job-demo-inputs/chat-id.txt)" \
+	  --action-id initial-research --input-file data/job-demo-inputs/request.json
 	```
 
 	Copy `data.job_id` from the JSON reply. The state is `queued`. Enqueue performs no fetch, search, or model call. Repeating this exact command returns the original job. Reusing its action ID with different arguments returns `action_conflict`.
@@ -62,7 +62,7 @@ Use one local Linux workspace and Python 3.12. Install the locked dependencies w
 
 ## Keep the worker running
 
-Start continuous polling:
+Start continuous polling if the browser launcher is stopped:
 
 ```sh
 uv run --locked study-abroad research-worker --workspace data/job-demo
@@ -71,6 +71,37 @@ uv run --locked study-abroad research-worker --workspace data/job-demo
 Use `Ctrl+C` or `SIGTERM` to request shutdown. The current external call may finish; later boundaries stop. Restart with the same workspace. An abruptly terminated worker leaves uncertain work `interrupted`. Restart never repeats that work automatically. A preview committed before termination is reconciled as `completed`.
 
 Only one worker can own a workspace. A second worker reports `worker_busy`. Linux keeps ownership while the process sleeps, so laptop sleep does not start a replacement worker or imply progress. The queue makes no progress while its worker is stopped or the laptop is asleep. Offline fixtures and local operations can run without internet. Live fetches require a connection.
+
+The browser launcher already runs a supervised worker. Its terminal output
+reports worker states and error codes. Use the browser or the explicit
+`research-job show` command to inspect the request, preview or failure details
+privately. Standalone worker commands print their full results.
+
+## Back up and continue a fixture job after a move
+
+The input files above live alongside the workspace. Leave them there and use
+the archive commands after all clients and workers have stopped:
+
+```sh
+python3 scripts/lumio.py backup --workspace data/job-demo --archive data/job-demo-backup.zip --stopped
+python3 scripts/lumio.py restore --archive data/job-demo-backup.zip --destination data/job-restored
+```
+
+To retain a queued job, stop after the enqueue step and make the backup before
+running a worker. In a differently located checkout, restore to a fresh path.
+Launch the browser app with `--fixtures-dir tests/fixtures/programmes`, or
+continue directly with the terminal worker:
+
+```sh
+uv run --locked study-abroad research-worker --workspace data/job-restored \
+  --fixtures tests/fixtures/programmes --once
+```
+
+If you use the terminal to answer, retry or save a retained fixture job, add
+`--fixtures tests/fixtures/programmes` to that `research-job` command too.
+Relocation from the shipped fixture path requires the same fixture files and
+content fingerprint. If the files are missing or changed, restore the
+matching set before retrying.
 
 ## Cancel or retry deliberately
 
@@ -95,12 +126,12 @@ Retries preserve valid prior stages and allow at most two additional attempts. A
 
 ## Use a live origin chat
 
-Create a live chat through the existing terminal chat command with its exact provider, source hosts, optional search provider, and explicit cloud consent. Enqueue using that chat ID and the same policy. For example, an already authorized DeepSeek chat with `example.edu` and no search can use:
+Create a live chat through the existing terminal chat command with its exact provider, source hosts, optional search provider, and explicit cloud consent. Enqueue using that chat ID and the same policy. For example, an already authorized Sol subscription chat with an approved source host and no search can use:
 
 ```sh
 uv run --locked study-abroad research-job enqueue \
-  --workspace data --chat-id CHAT_ID --provider deepseek \
-  --source-host example.edu --action-id research-selected-programme \
+  --workspace data --chat-id CHAT_ID --provider codex-subscription-sol \
+  --source-host APPROVED_SOURCE_HOST --action-id research-selected-programme \
   --input-file REQUEST_JSON
 ```
 
@@ -108,4 +139,4 @@ The worker uses the captured provider, model, search route, host restrictions, a
 
 Switching the active workflow or creating a new chat leaves authorized jobs attached to their original workflows. Synchronous mutations of an owned workflow return `research_job_busy`. The original chat's explicit stop or consent revocation cancels its active jobs. Later consent restoration does not silently resume them. Changed application versions, paused applications, stale sources, and changed research policy block new dispatch.
 
-The queue, workflow records, stages, and previews share `applications.sqlite3`. Keep that database and the workspace's graph checkpoints together when moving a workspace. These controls provide a local service contract and terminal workflow. They do not add browser controls, hosted execution, institutional submission, or verified live-provider reliability.
+The queue, workflow records, stages, and previews share `applications.sqlite3`. Use an offline workspace backup to keep that database and the graph checkpoints together during a move. The browser and terminal use the same durable queue and explicit local save controls. Use the institution's own process for final submission.

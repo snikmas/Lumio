@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "key": "cn-air-force-medical",
+  "sources": [
+    {
+      "key": "gap-unit-849325bcbdaa6195",
+      "label": "基础医学院",
+      "url": "https://www.fmmu.edu.cn/info/1763/17220.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Positiveunitname,notcompletedirectory;23subunitsdescribedbutnotnamed. Currentorganisationstillneedsverification."
+    }
+  ],
+  "units": [
+    {
+      "name": "基础医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-849325bcbdaa6195",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,2166 @@
+{
+  "schema_version": 1,
+  "key": "sheffield",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses",
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Additional named degrees on the 2027 course list. Courses already recorded in the subject directory retain their original source. Excludes certificate- and diploma-only awards.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://sheffield.ac.uk/international/entry-requirements",
+        "scope": "Sheffield specifies degree entry requirements and international qualification mappings by country. Additional requirements vary by programme."
+      }
+    },
+    {
+      "key": "international-courses",
+      "label": "Study at Sheffield as an international student",
+      "url": "https://www.sheffield.ac.uk/international/study",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "International study routes and links by degree level.",
+      "audience": "international"
+    },
+    {
+      "key": "postgraduate",
+      "label": "Postgraduate taught courses",
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "Additional named degrees on the 2027 course list. Courses already recorded in the subject directory retain their original source. Excludes certificate- and diploma-only awards.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://sheffield.ac.uk/international/entry-requirements",
+        "scope": "Sheffield specifies degree entry requirements and international qualification mappings by country. Additional requirements vary by programme."
+      }
+    },
+    {
+      "key": "subject-areas",
+      "label": "Sheffield courses by subject area",
+      "url": "https://sheffield.ac.uk/courses/subjects",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree-bearing course cards found across 34 of 35 subject area pages. Individual programme pages confirm current recruitment. Research admissions and several routes have separate lists.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://sheffield.ac.uk/international/entry-requirements",
+        "scope": "Sheffield specifies degree entry requirements and international qualification mappings by country. Additional requirements vary by programme."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "Find a PhD",
+      "url": "https://sheffield.ac.uk/postgraduate/phd/search",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Sheffield provides a research project search and instructions for applying with an applicant’s own research proposal. The project search shows available opportunities across academic areas.",
+      "audience": "general"
+    },
+    {
+      "key": "standing-doctoral",
+      "label": "School of English doctoral degree",
+      "url": "https://sheffield.ac.uk/english/postgraduate/phd-study/phd-programme",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "School of English’s published PhD route. The university-wide PhD finder links to the other schools as well as individual projects.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://sheffield.ac.uk/international/applying/postgraduate-research",
+        "scope": "Sheffield publishes a postgraduate research route for international students that covers PhD applications. School-specific requirements apply."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Archaeology and Heritage MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/archaeology-and-heritage-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Cultural Heritage MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/cultural-heritage-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Architecture BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/architecture-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Architecture and Landscape BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/architecture-and-landscape-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Landscape Architecture BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/landscape-architecture-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Landscape Architecture MLA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/landscape-architecture-mla",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Architectural Design MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/architectural-design-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Landscape Architecture MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/landscape-architecture-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Landscape Design, Planning and Management MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/landscape-design-planning-and-management-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-artificial-intelligence-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) MComp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-artificial-intelligence-mcomp",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Artificial Intelligence for Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/artificial-intelligence-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Artificial Intelligence for Life Sciences MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/artificial-intelligence-life-sciences-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Cognitive Science and Philosophy of AI MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/cognitive-science-and-philosophy-ai-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Cybersecurity and Artificial Intelligence MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/cybersecurity-and-artificial-intelligence-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Data and Digital Humanities MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/data-and-digital-humanities-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Data Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/data-science-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biomedical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biomedical-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biomedical Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biomedical-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biomedical Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biomedical-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biomedical Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biomedical-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biomedical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/biomedical-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemical-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemical Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemical-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemical Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemical-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemical Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemical-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Pharmaceutical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/pharmaceutical-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biological and Bioprocess Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/biological-and-bioprocess-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Energy Engineering with Industrial Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/energy-engineering-industrial-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Process Safety and Loss Prevention MSc(Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/process-safety-and-loss-prevention-msceng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Sustainability and Energy Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/sustainability-and-energy-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemistry BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemistry-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemistry MChem",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemistry-mchem",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemistry with Biological and Medicinal Chemistry BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemistry-biological-and-medicinal-chemistry-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemistry with Biological and Medicinal Chemistry MChem",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/chemistry-biological-and-medicinal-chemistry-mchem",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biochemistry BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biochemistry-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Biochemistry MBiolSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biochemistry-mbiolsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Chemistry MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/chemistry-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Drug Discovery Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/drug-discovery-science-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Science Communication MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/science-communication-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Civil Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/civil-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Civil Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/civil-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Civil and Structural Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/civil-and-structural-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Civil and Structural Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/civil-and-structural-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Civil Engineering and Project Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/civil-engineering-and-project-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Civil and Structural Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/civil-and-structural-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science MComp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-mcomp",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Software Engineering) BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-software-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Software Engineering) MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-software-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science with a Foundation Year BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-foundation-year-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science with a Foundation Year MComp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-foundation-year-mcomp",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Software Engineering) with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-software-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Software Engineering) with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-software-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) with a Foundation Year BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-artificial-intelligence-foundation-year-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science (Artificial Intelligence) with a Foundation Year MComp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-science-artificial-intelligence-foundation-year-mcomp",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Advanced Computer Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-computer-science-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Artificial Intelligence MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/artificial-intelligence-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/computer-science-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Economics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/economics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Economics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/economics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Economics with Finance BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/economics-finance-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Economics and Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/economics-and-mathematics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Economics and Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/economics-and-politics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Financial Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/financial-mathematics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Philosophy, Politics and Economics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/philosophy-politics-and-economics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/economics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/finance-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Money, Banking and Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/money-banking-and-finance-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Business Finance and Economics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/business-finance-and-economics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Health Economics and Decision Modelling MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/health-economics-and-decision-modelling-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Education and Psychology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/education-and-psychology-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Applied Linguistics and TESOL MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/applied-linguistics-and-tesol-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Applied Professional Studies in Education MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/applied-professional-studies-education-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Education MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/education-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Psychology and Education MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/psychology-and-education-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Psychology and Education (Conversion) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/psychology-and-education-conversion-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Social Research MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/social-research-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Systems Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-systems-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Computer Systems Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-systems-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Electrical and Electronic Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/electrical-and-electronic-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Electrical and Electronic Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/electrical-and-electronic-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechatronic and Robotic Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechatronic-and-robotic-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechatronic and Robotic Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechatronic-and-robotic-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Advanced Control and Systems Engineering MSc(Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-control-and-systems-engineering-msceng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Electronic and Electrical Engineering MSc(Eng)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/electronic-and-electrical-engineering-msceng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Robotics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/robotics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English Language and Literature BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-language-and-literature-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English Literature BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-literature-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English Language and Linguistics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-language-and-linguistics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English and History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-and-history-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-and-philosophy-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English and Music BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-and-music-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English and Modern Languages & Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/english-and-modern-languages-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Linguistics and Modern Languages & Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/linguistics-and-modern-languages-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "English Literature MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/english-literature-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "General Engineering BEng (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/general-engineering-beng-hons",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "General Engineering MEng (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/general-engineering-meng-hons",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "General Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/general-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "General Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/general-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Geography BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/geography-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Geography BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/geography-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Global Sustainable Development BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/global-sustainable-development-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Environmental Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/environmental-science-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Geography and Planning BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/geography-and-planning-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Urban Planning MPlan(UG)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/urban-planning-mplanug",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Geographical Information Systems (GIS) MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/geographical-information-systems-gis-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Development MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-development-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Environmental Science and Data MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/environmental-science-and-data-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Urban and Regional Planning MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/urban-and-regional-planning-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Urban Design and Planning MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/urban-design-and-planning-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Real Estate MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/real-estate-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Health and Clinical Research Delivery MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/health-and-clinical-research-delivery-msc-pg-certificate-pg-diploma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Ophthalmology Advanced Clinical Practice (Paediatrics) MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/ophthalmology-advanced-clinical-practice-paediatrics-mmedsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Vision and Strabismus MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/vision-and-strabismus-mmedsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Dental Surgery BDS",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/dental-surgery-bds",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Dental Hygiene and Dental Therapy BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/dental-hygiene-and-dental-therapy-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Nursing (Adult) BMedSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/nursing-adult-bmedsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Orthoptics BMedSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/orthoptics-bmedsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Speech and Language Therapy BMedSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/speech-and-language-therapy-bmedsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Pharmacy MPharm",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/pharmacy-mpharm",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Medicine MBChB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/medicine-mbchb",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Graduate Entry Medicine MBChB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/graduate-entry-medicine-mbchb",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Speech and Language Therapy MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/speech-and-language-therapy-mmedsci",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Public Health MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/public-health-mph",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Public Health (Management and Leadership) MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/public-health-management-and-leadership-mph",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Public Health (Online) MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/public-health-online-mph-pg-certificate",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Cancer Biology and Therapeutics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/cancer-biology-and-therapeutics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Clinical Neurology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/clinical-neurology-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Reproductive and Developmental Medicine MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/reproductive-and-developmental-medicine-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Translational Neuroscience MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/translational-neuroscience-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "History BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/history-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "History and Politics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/history-and-politics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "History and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/history-and-philosophy-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "History and Modern Languages & Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/history-and-modern-languages-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "History MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/history-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Data Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/data-science-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Information Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/information-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Information Systems MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/information-systems-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Information Systems Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/information-systems-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Librarianship MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/librarianship-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Library and Information Services Management (Distance Learning) MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/library-and-information-services-management-distance-learning-ma-pg-certificate-pg-diploma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Journalism Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/journalism-studies-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Journalism MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/journalism-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Journalism MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-journalism-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Public and Political Communication MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-public-and-political-communication-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Digital Culture and Communication MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/digital-culture-and-communication-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Politics and Media in East Asia MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/politics-and-media-east-asia-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "East Asian Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/east-asian-studies-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Modern Languages and Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/modern-languages-and-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Music and East Asian Studies BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/music-and-east-asian-studies-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Business Management and Modern Languages & Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-and-modern-languages-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Music and Modern Languages & Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/music-and-modern-languages-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Politics and Modern Languages & Cultures BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/politics-and-modern-languages-cultures-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "East Asian Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/east-asian-business-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Translation and Intercultural Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/translation-and-intercultural-studies-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Law LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-llb",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Law (European and International) LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-european-and-international-llb",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Law and Criminology LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/law-and-criminology-llb",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Criminology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/criminology-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "LLM Corporate and Commercial Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/llm-corporate-and-commercial-law-llm",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "LLM International Law and Global Justice LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/llm-international-law-and-global-justice-llm",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Criminology MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-criminology-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Accounting and Financial Management BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/accounting-and-financial-management-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Accounting and Financial Management and Economics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/accounting-and-financial-management-and-economics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Business Management BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Business Management and Economics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/business-management-and-economics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Creative and Cultural Industries Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/creative-and-cultural-industries-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Digital Marketing MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/digital-marketing-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Finance and Accounting MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/finance-and-accounting-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Financial Technology and Innovation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/financial-technology-and-innovation-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Human Resource Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/human-resource-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Marketing and Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-marketing-and-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Management and International Business MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/management-and-international-business-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "MBA (Master of Business Administration) MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/mba-master-business-administration-mba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Strategic Marketing and Branding MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/strategic-marketing-and-branding-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Materials Science and Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/materials-science-and-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Materials Science and Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/materials-science-and-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Materials Science and Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/materials-science-and-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Materials Science and Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/materials-science-and-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Materials Science and Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/materials-science-and-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mathematics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mathematics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mathematics MMath",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mathematics-mmath",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mathematics and Philosophy BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mathematics-and-philosophy-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mathematics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/mathematics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mathematical and Theoretical Physics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/mathematical-and-theoretical-physics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechanical Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechanical-engineering-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechanical Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechanical-engineering-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechanical Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechanical-engineering-foundation-year-beng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechanical Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechanical-engineering-foundation-year-meng",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Advanced Mechanical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-mechanical-engineering-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Mechanical Engineering with Industrial Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/mechanical-engineering-industrial-management-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Music BMus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/music-bmus",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Musicology MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/musicology-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Music, Management and Innovation MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/music-management-and-innovation-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Music Performance Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/music-performance-studies-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Psychology of Music MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/psychology-music-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Cognitive and Computational Neuroscience MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/cognitive-and-computational-neuroscience-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Cognitive Neuroscience and Human Neuroimaging MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/cognitive-neuroscience-and-human-neuroimaging-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/philosophy-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Philosophy, Religion and Ethics BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/philosophy-religion-and-ethics-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Politics and Philosophy BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/politics-and-philosophy-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Philosophy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/philosophy-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/physics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics MPhys",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/physics-mphys",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics with a Foundation Year BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/physics-foundation-year-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics with a Foundation Year MPhys",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/physics-foundation-year-mphys",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics and Astrophysics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/physics-and-astrophysics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics and Astrophysics MPhys",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/physics-and-astrophysics-mphys",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Theoretical Physics BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/theoretical-physics-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Theoretical Physics MPhys",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/theoretical-physics-mphys",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Physics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/physics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Astrophysics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/astrophysics-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Politics and International Relations BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/politics-and-international-relations-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Politics and Sociology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/politics-and-sociology-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Social Sciences BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/social-sciences-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Relations MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-relations-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "International Political Economy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/international-political-economy-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Politics, Governance and Public Policy MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/politics-governance-and-public-policy-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Psychology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/psychology-bsc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Business and Organisational Psychology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/business-and-organisational-psychology-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Psychological Research Methods MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/psychological-research-methods-msc",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Digital Media and Society BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/digital-media-and-society-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Sociology BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/sociology-ba",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "Digital Media and Society MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/digital-media-and-society-ma",
+      "source_key": "subject-areas"
+    },
+    {
+      "name": "PhD in Creative Writing",
+      "level": "phd",
+      "unit": "School of English",
+      "languages": [],
+      "url": "https://sheffield.ac.uk/english/postgraduate/phd-study/phd-programme",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Aerospace Engineering MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/aerospace-engineering-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/aerospace-engineering-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/aerospace-engineering-foundation-year-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/aerospace-engineering-foundation-year-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biological-sciences-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biological Sciences MBiolSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biological-sciences-mbiolsci",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Science BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biomedical-science-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Science MBiomedSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/biomedical-science-mbiomedsci",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Systems Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-systems-engineering-foundation-year-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Systems Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/computer-systems-engineering-foundation-year-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/electrical-and-electronic-engineering-foundation-year-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electrical and Electronic Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/electrical-and-electronic-engineering-foundation-year-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronic and Robotic Engineering with a Foundation Year BEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechatronic-and-robotic-engineering-foundation-year-beng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechatronic and Robotic Engineering with a Foundation Year MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/mechatronic-and-robotic-engineering-foundation-year-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/zoology-bsc",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Zoology MBiolSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/undergraduate/courses/2027/zoology-mbiolsci",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Advanced Clinical Practice (GP) MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-clinical-practice-gp-mmedsci",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Clinical Practice (Neonatal) MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-clinical-practice-neonatal-mmedsci",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Advanced Clinical Practice (Paediatrics) MMedSci",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/advanced-clinical-practice-paediatrics-mmedsci",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Aerospace Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/aerospace-engineering-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/architecture-march",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Architecture: Collaborative Practice MArch",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/architecture-collaborative-practice-march",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biodiversity and Conservation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/biodiversity-and-conservation-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Biomedical Science MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/biomedical-science-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Business Analytics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/business-analytics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "EdD - The Sheffield EdD EdD",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/edd-sheffield-edd-edd",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Educational and Child Psychology Doctor of",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/educational-and-child-psychology-doctor",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Europubhealth: European Masters Programme in Public Health European Public Health Master",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/europubhealth-european-masters-programme-public-health-european-public-health-master",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Human and Molecular Genetics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/human-and-molecular-genetics-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Law (Graduate Programme) LLB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/law-graduate-programme-llb",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "LLM - The Sheffield LLM LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/llm-sheffield-llm-llm",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Logistics and Supply Chain Management MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/logistics-and-supply-chain-management-msc",
+      "source_key": "postgraduate"
+    },
+    {
+      "name": "Molecular Biology and Biotechnology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sheffield.ac.uk/postgraduate/taught/courses/2027/molecular-biology-and-biotechnology-msc",
+      "source_key": "postgraduate"
+    }
+  ]
+}

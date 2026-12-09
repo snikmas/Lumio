@@ -3,43 +3,63 @@
 import {useEffect, useState} from 'react'
 
 const STORAGE = 'jingdong-workspace-layout-v2'
-const DEFAULTS = {sidebar:224, assistant:380, collapsed:false, motion:false}
+type LayoutPreferences = {assistant:number;motion:boolean}
+const DEFAULTS:LayoutPreferences = {assistant:336,motion:false}
 const clamp = (value:number, minimum:number, maximum:number) => Math.max(minimum, Math.min(maximum, value))
 
-/** Both separators share the same central-space budget. Stored values are preferences,
- * while derived widths are clamped again whenever the viewport changes. */
-export function useWorkspaceLayout(assistantOpen:boolean) {
+export type AssistantLayout = {
+  width:number
+  compact:boolean
+  resizable:boolean
+  maxWidth:number
+  setWidth:(width:number)=>void
+}
+
+/** Read supported preferences from current or legacy fixed-rail layout storage. */
+export function restoreWorkspaceLayoutPreferences(raw:string|null) {
+  const saved:unknown=JSON.parse(raw??'null')
+  if(!saved||typeof saved!=='object'||Array.isArray(saved))return DEFAULTS
+  const values=saved as Record<string,unknown>
+  return {
+    assistant:typeof values.assistant==='number'&&Number.isFinite(values.assistant)?clamp(values.assistant,320,620):DEFAULTS.assistant,
+    motion:values.motion===true,
+  }
+}
+
+/** Rail widths are fixed; only Wren width and motion are stored preferences. */
+export function useWorkspaceLayout() {
   const [viewport, setViewport] = useState(0)
   const [preferences, setPreferences] = useState(DEFAULTS)
+  const [storageUnavailable, setStorageUnavailable] = useState(false)
   useEffect(() => {
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE) || 'null')
-      if (saved) setPreferences({sidebar:Number.isFinite(saved.sidebar)?clamp(saved.sidebar,192,300):224, assistant:Number.isFinite(saved.assistant)?clamp(saved.assistant,320,620):380, collapsed:saved.collapsed===true, motion:saved.motion===true})
-    } catch { /* Layout still works when storage is unavailable. */ }
+      setPreferences(restoreWorkspaceLayoutPreferences(localStorage.getItem(STORAGE)))
+    } catch { setStorageUnavailable(true) }
     const resize = () => setViewport(window.innerWidth)
     resize(); window.addEventListener('resize',resize)
     return () => window.removeEventListener('resize',resize)
   },[])
-  function update(patch:Partial<typeof DEFAULTS>) {
+  function update(patch:Partial<LayoutPreferences>) {
     setPreferences(current => {
-      const next = {...current,...patch}
-      try {localStorage.setItem(STORAGE,JSON.stringify(next))} catch { /* Optional preference. */ }
-      return next
+      const assistant=patch.assistant??current.assistant
+      const motion=patch.motion??current.motion
+      return current.assistant===assistant&&current.motion===motion?current:{assistant,motion}
     })
   }
-  const mobile = viewport <= 855
-  const automaticallyCollapsed = !mobile && assistantOpen && viewport < preferences.sidebar + 560 + 320 + 72
-  const collapsed = preferences.collapsed || automaticallyCollapsed
-  const sidebarWidth = mobile ? 0 : collapsed ? 72 : preferences.sidebar
-  const compact = viewport - sidebarWidth - 72 < 560 + 320
-  const maxAssistant = Math.max(320,Math.min(620,viewport-sidebarWidth-560-72))
-  const assistantWidth = clamp(preferences.assistant,320,maxAssistant)
-  const maxSidebar = Math.max(192,Math.min(300,viewport-560-72-(assistantOpen&&!compact?assistantWidth:0)))
+  useEffect(() => {
+    if (!viewport) return
+    try { localStorage.setItem(STORAGE, JSON.stringify(preferences)); setStorageUnavailable(false) }
+    catch { setStorageUnavailable(true) }
+  }, [preferences, viewport])
+  const mobile = viewport <= 700
+  const sidebarWidth = mobile ? 0 : viewport <= 1140 ? 76 : 92
+  const compact = viewport <= 1140
+  const maxAssistant = Math.max(320, Math.min(620, compact ? viewport - 80 : viewport - sidebarWidth - 560))
+  const assistantWidth = mobile ? viewport : clamp(preferences.assistant, 320, maxAssistant)
+  const assistant:AssistantLayout={width:assistantWidth,compact,resizable:!mobile,maxWidth:maxAssistant,
+    setWidth:(width:number)=>update({assistant:clamp(width,320,maxAssistant)})}
   return {
-    mobile, collapsed, automaticallyCollapsed, sidebarWidth, sidebarPreference:preferences.sidebar, maxSidebar,
-    setSidebarWidth:(width:number) => update({sidebar:clamp(width,192,maxSidebar)}),
-    toggleSidebar:() => update({collapsed:!collapsed}),
-    assistant:{width:assistantWidth,compact,maxWidth:maxAssistant,setWidth:(width:number) => update({assistant:clamp(width,320,maxAssistant)})},
-    motion:preferences.motion,setMotion:(motion:boolean)=>update({motion}),reset:()=>update({sidebar:DEFAULTS.sidebar,assistant:DEFAULTS.assistant,collapsed:DEFAULTS.collapsed}),
+    mobile,sidebarWidth,storageUnavailable,assistant,
+    motion:preferences.motion,setMotion:(motion:boolean)=>update({motion}),reset:()=>update({assistant:DEFAULTS.assistant}),
   }
 }

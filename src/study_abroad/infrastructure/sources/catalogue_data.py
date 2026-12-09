@@ -14,6 +14,7 @@ from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import AwareDatetime, Field, HttpUrl, model_validator
 
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.discovery import CatalogueDetails, UniversityProfile
 from study_abroad.domain.models import (
     DomainModel,
@@ -118,6 +119,7 @@ def load_catalogue(path=DATA_PATH):
         profile = UniversityProfile(
             university_id=university_id,
             name=row.name,
+            name_zh=academic_names().get(row.name),
             country=row.country,
             city=row.city,
             official_url=row.official_url,
@@ -228,9 +230,16 @@ def validate_catalogue(profiles, records):
             ]
             if item.scholarship.application_url is not None:
                 award_urls.append(item.scholarship.application_url)
+            from study_abroad.infrastructure.sources.china_catalogue import award_source_hosts
+
+            reference_hosts = award_source_hosts(item.opportunity_id)
             if not provider_host or any(
                 url.scheme != "https"
-                or not (url.host == provider_host or url.host.endswith("." + provider_host))
+                or not (
+                    url.host == provider_host
+                    or url.host.endswith("." + provider_host)
+                    or url.host in reference_hosts
+                )
                 for url in award_urls
             ):
                 raise ValueError("Award links and evidence must use official provider HTTPS hosts")
@@ -243,7 +252,9 @@ def validate_catalogue(profiles, records):
         for linked_id in item.catalogue.funding_ids:
             if items[linked_id].kind != "scholarship":
                 raise ValueError("Funding link targets a programme")
-    for university_id in universities:
+    for university_id, profile in universities.items():
+        if profile.coverage_status == "institution_directory":
+            continue
         if not any(
             item.kind == "programme" and item.university_id == university_id for item in records
         ):

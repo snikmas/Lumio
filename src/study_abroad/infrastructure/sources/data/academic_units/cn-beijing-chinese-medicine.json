@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-chinese-medicine",
+  "sources": [
+    {
+      "key": "gap-unit-a0a0c0654c19d1b2",
+      "label": "教学科研机构",
+      "url": "https://www.bucm.edu.cn/zzjg1/jxjg1/index.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Clinical teaching institutions have separate directory; no programme assignment inferred."
+    }
+  ],
+  "units": [
+    {
+      "name": "中医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "中药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "生命科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "针灸推拿学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "岐黄学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "护理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "数据科学与人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "未来医学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "国学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "体育教学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "国际教育学院（国家中医国际传播中心）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "继续教育学院（中医老年大学）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    },
+    {
+      "name": "医学实践教育中心（模拟医院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-a0a0c0654c19d1b2",
+      "parent": null
+    }
+  ]
+}

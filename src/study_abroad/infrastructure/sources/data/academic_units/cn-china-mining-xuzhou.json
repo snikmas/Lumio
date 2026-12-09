@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-mining-xuzhou",
+  "sources": [
+    {
+      "key": "directory-ec5eae48d6b2",
+      "label": "专业设置-中国矿业大学教务部",
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 74 accepted listings. Original source title: 专业设置-中国矿业大学教务部. Table/section headings: 本科专业设置. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "矿业工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "安全工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "力学与土木工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "机电工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "信息 与控制工程 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "资源与地球科学 学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "环境与测绘学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "电气工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "低碳能源与动力工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "材料与物理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "计算机科学与技术学院/人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "外国语言文化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "建筑与设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "人文与艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "能源学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-ec5eae48d6b2"
+    }
+  ]
+}

@@ -1,0 +1,889 @@
+{
+  "schema_version": 1,
+  "key": "cn-fudan",
+  "sources": [
+    {
+      "key": "directory-ec23bd63b5b9",
+      "label": "Official programme catalogue recovery lead; published cycle retained from original — 复旦大学2027年外国留学生本科生英文授课专业目录 Fudan University 2027 English-taught Undergraduate Programs CSCA测试科目 — 复旦大学2027年外国留学生本科生英文授课专业目录",
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 7 accepted listings. Original source title: Official programme catalogue recovery lead; published cycle retained from original — 复旦大学2027年外国留学生本科生英文授课专业目录 Fudan University 2027 English-taught Undergraduate Programs CSCA测试科目 — 复旦大学2027年外国留学生本科生英文授课专业目录. Table/section headings: Official programme catalogue recovery lead; published cycle retained from original — 复旦大学2027年外国留学生本科生英文授课专业目录 Fudan University 2027 English-taught Undergraduate Programs CSCA测试科目 — 复旦大学2027年外国留学生本科生英文授课专业目录; Official programme catalogue recovery lead; published cycle retained from original — 复旦大学2027年外国留学生本科生英文授课专业目录 Fudan University 2027 English-taught Undergraduate Programs CSCA测试科目 — For detailed information of Fudan University, schools and departments and the undergraduate programs, please visit: www.fudan.edu.cn.. Source link labels: Official programme catalogue recovery lead; published cycle retained from original. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-f5bbb2e94a5f",
+      "label": "Official programme catalogue recovery lead; published cycle retained from original — Fudan University 2027 Chinese-taught Undergraduate Programs No. School/Department Program Remark Duration of Study CSCA Test Subjects Tuition 1 Chinese Literature — Fudan University 2027 Chinese-taught Undergraduate Programs",
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 70 accepted listings. Original source title: Official programme catalogue recovery lead; published cycle retained from original — Fudan University 2027 Chinese-taught Undergraduate Programs No. School/Department Program Remark Duration of Study CSCA Test Subjects Tuition 1 Chinese Literature — Fudan University 2027 Chinese-taught Undergraduate Programs. Table/section headings: Official programme catalogue recovery lead; published cycle retained from original — Fudan University 2027 Chinese-taught Undergraduate Programs No. School/Department Program Remark Duration of Study CSCA Test Subjects Tuition 1 Chinese Literature — Fudan University 2027 Chinese-taught Undergraduate Programs. Source link labels: Official programme catalogue recovery lead; published cycle retained from original. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "国际组织与全球治理 International Organizations and Global Governance (IOGG)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "admissions_note": "2027 published table: CSCA测试科目 CSCA Test Subjects: 数学 （英文语种试卷） Maths (in English)",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "经济学（国际项目） Undergraduate International Program in Economics (UIPE)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "admissions_note": "2027 published table: 说明 Remark: 须高中数学成绩优良 Applicants must have excellent Maths background",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "国际经济与贸易（国际项目） Undergraduate International Program in International Economy and Trade (UIPI)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "金融科技 Global Bachelor of Fintech (GBF)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "数据科学与大数据技术 Undergraduate International Program in Data Science and Big Data Technology (UIPDB)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "admissions_note": "2027 published table: 说明 Remark: 须高中数学、物理成绩优良 Applicants must have excellent Maths and Physics background; CSCA测试科目 CSCA Test Subjects: 数学、物理 （英文语种试卷） Maths, Physics (in English)",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "人工智能（国际项目） Undergraduate International Program in Artificial Intelligence (UIPAI)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "临床医学（六年制） Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/07/37/45fe56074904993107db5420bf54/13a71a09-184f-49a7-8915-08d51320a358.pdf",
+      "admissions_note": "2027 published table: 说明 Remark: (1)色弱色盲不宜 Color weakness and color blindness are not suitable； (2)须高中数学、物理、化学 和生物成绩优良 Applicants must have excellent Maths, Physics, Chemistry and Biology background; CSCA测试科目 CSCA Test Subjects: 数学、物理、化学 （英文语种试卷） Maths, Physics, Chemistry (in English)",
+      "source_key": "directory-ec23bd63b5b9"
+    },
+    {
+      "name": "Chinese Literature",
+      "name_en": "Chinese Literature",
+      "level": "bachelor",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: CSCA Test Subjects: Chinese for Arts Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Chinese Language",
+      "name_en": "Chinese Language",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": "College of Foreign Languages and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Translation",
+      "name_en": "Translation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "French",
+      "name_en": "French",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "German",
+      "name_en": "German",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Japanese",
+      "name_en": "Japanese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Spanish",
+      "name_en": "Spanish",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Russian",
+      "name_en": "Russian",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Korean",
+      "name_en": "Korean",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "English-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "English-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remark: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math and Physics during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Translation-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "Translation-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "French-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "French-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "German-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "German-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Japanese-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "Japanese-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Spanish-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "Spanish-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Russian-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "Russian-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Korean-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "name_en": "Korean-Computer Science and Technology (Double Bachelor's Degree Program)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "History",
+      "name_en": "History",
+      "level": "bachelor",
+      "unit": "Department of History",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: CSCA Test Subjects: Chinese for Arts Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Tourism Management",
+      "name_en": "Tourism Management",
+      "level": "bachelor",
+      "unit": "Department of Tourism",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: Applicants must have good performance in Math during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Cultural Heritage and Museology",
+      "name_en": "Cultural Heritage and Museology",
+      "level": "bachelor",
+      "unit": "Department of Cultural Heritage and Museology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: Not suitable for applicants with color blindness or color weakness.; CSCA Test Subjects: Chinese for Arts Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Archaeology",
+      "name_en": "Archaeology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Philosophy",
+      "name_en": "Philosophy",
+      "level": "bachelor",
+      "unit": "School of Philosophy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Religion",
+      "name_en": "Religion",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "bachelor",
+      "unit": "Law School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Political Science and Administration",
+      "name_en": "Political Science and Administration",
+      "level": "bachelor",
+      "unit": "School of International Relations and Public Affairs",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "International Politics",
+      "name_en": "International Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: Applicants must have good performance in Math during high school.",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Sociology",
+      "name_en": "Sociology",
+      "level": "bachelor",
+      "unit": "School of Social Development and Public Policy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Social Work",
+      "name_en": "Social Work",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Journalism",
+      "name_en": "Journalism",
+      "level": "bachelor",
+      "unit": "School of Journalism",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Broadcasting",
+      "name_en": "Broadcasting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Communication",
+      "name_en": "Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Advertising",
+      "name_en": "Advertising",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Economics",
+      "name_en": "Economics",
+      "level": "bachelor",
+      "unit": "School of Economics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: Applicants must have excellent performance in Math and a solid foundation in Math and Science during high school.",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Finance",
+      "name_en": "Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Insurance",
+      "name_en": "Insurance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Public Finance",
+      "name_en": "Public Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Economics and Management Experimental Program",
+      "name_en": "Economics and Management Experimental Program",
+      "level": "bachelor",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: CSCA Test Subjects: Chinese for Science Majors, Maths, Physics (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Chinese Language for Foreigners (Language & Culture)",
+      "name_en": "Chinese Language for Foreigners (Language & Culture)",
+      "level": "bachelor",
+      "unit": "International Cultural Exchange School",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: The program is designed for international students only.; CSCA Test Subjects: Chinese for Arts Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Chinese Language for Foreigners (Business Chinese)",
+      "name_en": "Chinese Language for Foreigners (Business Chinese)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Psychology",
+      "name_en": "Psychology",
+      "level": "bachelor",
+      "unit": "School of Social Development and Public Policy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math, Physics and Biology during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "name_en": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": "School of Mathematical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: Applicants must have excellent performance in Math and Physics during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths, Physics (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": "bachelor",
+      "unit": "Department of Physics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": "bachelor",
+      "unit": "Department of Chemistry",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math, Physics, Chemistry and Biology during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths, Physics, Chemistry (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Energy Chemistry",
+      "name_en": "Energy Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Polymer Materials and Engineering",
+      "name_en": "Polymer Materials and Engineering",
+      "level": "bachelor",
+      "unit": "Department of Macromolecular Science",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Environmental Science",
+      "name_en": "Environmental Science",
+      "level": "bachelor",
+      "unit": "Department of Environmental Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Atmospheric Sciences",
+      "name_en": "Atmospheric Sciences",
+      "level": "bachelor",
+      "unit": "Department of Atmospheric and Oceanic Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Biological Sciences",
+      "name_en": "Biological Sciences",
+      "level": "bachelor",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "College of Computer Science and Artificial Intelligence",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math and Physics during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths, Physics (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Software Engineering",
+      "name_en": "Software Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "name_en": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "name_en": "Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "College of Biomedical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math, Physics, Chemistry and Biology during high school.",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Aircraft Design and Engineering",
+      "name_en": "Aircraft Design and Engineering",
+      "level": "bachelor",
+      "unit": "College of Intelligent Robotics and Advanced Manufacturing",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: Applicants must have excellent performance in Math and Physics during high school.",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Theoretical and Applied Mechanics",
+      "name_en": "Theoretical and Applied Mechanics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Intelligent Science and Technology",
+      "name_en": "Intelligent Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": "College of Smart Materials and Future Energy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math, Physics, Chemistry and Biology during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths, Physics, Chemistry (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "New Energy Science and Engineering",
+      "name_en": "New Energy Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Electronic Science and Technology",
+      "name_en": "Electronic Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: CSCA Test Subjects: Chinese for Science Majors, Maths, Physics (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Electronic Information Science and Technology",
+      "name_en": "Electronic Information Science and Technology",
+      "level": "bachelor",
+      "unit": "College of Future Information Innovation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have excellent performance in Math and Physics during high school.",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Optoelectronic Information Science and Engineering",
+      "name_en": "Optoelectronic Information Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Basic Medical Sciences",
+      "name_en": "Basic Medical Sciences",
+      "level": "bachelor",
+      "unit": "School of Basic Medical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: Remarks: (1) Not suitable for applicants with color blindness or color weakness; (2) Applicants must have good performance in Math, Physics, Chemistry and Biology during high school.; CSCA Test Subjects: Chinese for Science Majors, Maths, Physics, Chemistry (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Clinical Medicine (5 years)",
+      "name_en": "Clinical Medicine (5 years)",
+      "level": "bachelor",
+      "unit": "Zhongshan Medical College Huashan Medical College",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Preventive Medicine",
+      "name_en": "Preventive Medicine",
+      "level": "bachelor",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Public Utilities Management",
+      "name_en": "Public Utilities Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Pharmaceutical Sciences",
+      "name_en": "Pharmaceutical Sciences",
+      "level": "bachelor",
+      "unit": "School of Pharmacy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Nursing",
+      "name_en": "Nursing",
+      "level": "bachelor",
+      "unit": "School of Nursing",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: CSCA Test Subjects: Chinese for Science Majors, Maths, Chemistry (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    },
+    {
+      "name": "Stomatology",
+      "name_en": "Stomatology",
+      "level": "bachelor",
+      "unit": "School of Stomatology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/94/0a/db734e3b4af8a5f095eb13ce0771/3327b957-47a7-40d0-9da1-9ebd3497c4c2.pdf",
+      "admissions_note": "2027 published table: CSCA Test Subjects: Chinese for Science Majors, Maths, Physics, Chemistry (In Chinese)",
+      "source_key": "directory-f5bbb2e94a5f"
+    }
+  ]
+}

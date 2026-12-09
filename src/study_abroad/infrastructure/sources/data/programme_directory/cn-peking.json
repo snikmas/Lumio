@@ -1,0 +1,2115 @@
+{
+  "schema_version": 1,
+  "key": "cn-peking",
+  "sources": [
+    {
+      "key": "directory-92dc58d0db55",
+      "label": "2027 Application Information for International Students (Master's Degree and Ph.D. Degree)",
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 30 accepted listings. Original source title: 2027 Application Information for International Students (Master's Degree and Ph.D. Degree). Table/section headings: as published. Source link labels: 2027 international graduate admissions: masters and doctoral programme catalogues. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-424badb60ffa",
+      "label": "北京大学2027年香港“博雅人才培养计划”招生简章-通知公告-北京大学本科招生网",
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 39 accepted listings. Original source title: 北京大学2027年香港“博雅人才培养计划”招生简章-通知公告-北京大学本科招生网. Table/section headings: as published. Source link labels: 2026.11.23 北京大学2027年香港“博雅人才培养计划”招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-ee907af7454e",
+      "label": "北京大学外国留学生本科生招生院系及专业（2023年上传） — 北京大学外国留学生本科生招生院系及专业 1.本科生按院系志愿招生，入学时不分专业，一般在第二年后开始选择专业、分流培养，考生 申请时只填写学院即可，不用填写具体专业。 — 北京大学外国留学生本科生招生院系及专业",
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 28 accepted listings. Original source title: 北京大学外国留学生本科生招生院系及专业（2023年上传） — 北京大学外国留学生本科生招生院系及专业 1.本科生按院系志愿招生，入学时不分专业，一般在第二年后开始选择专业、分流培养，考生 申请时只填写学院即可，不用填写具体专业。 — 北京大学外国留学生本科生招生院系及专业. Table/section headings: 北京大学外国留学生本科生招生院系及专业（2023年上传） — 北京大学外国留学生本科生招生院系及专业 1.本科生按院系志愿招生，入学时不分专业，一般在第二年后开始选择专业、分流培养，考生 申请时只填写学院即可，不用填写具体专业。 — 北京大学外国留学生本科生招生院系及专业. Source link labels: 北京大学外国留学生本科生招生院系及专业（2023年上传）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-5c9abc380196",
+      "label": "北京大学本科专业目录（2021） — 截止2021.2",
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 132 accepted listings. Original source title: 北京大学本科专业目录（2021） — 截止2021.2. Table/section headings: 北京大学本科专业目录（2021） — 截止2021.2. Source link labels: 北京大学本科专业目录（2021）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "International Master of Public Administration (IMPA) Program",
+      "name_en": "International Master of Public Administration (IMPA) Program",
+      "level": "master",
+      "unit": "School of Government",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Public Administration in Comparative Public Policy and International Cooperation",
+      "name_en": "Public Administration in Comparative Public Policy and International Cooperation",
+      "level": "master",
+      "unit": "School of Government",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master in Public Policy (MPP) Program",
+      "name_en": "Master in Public Policy (MPP) Program",
+      "level": "master",
+      "unit": "School of Government",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Public Policy",
+      "name_en": "Public Policy",
+      "level": "master",
+      "unit": "School of Government",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master’s Degree Program in International Affairs (MIA Program)",
+      "name_en": "Master’s Degree Program in International Affairs (MIA Program)",
+      "level": "master",
+      "unit": "School of International Studies",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "International Affairs",
+      "name_en": "International Affairs",
+      "level": "master",
+      "unit": "School of International Studies",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "PKU-LSE Double Master’s Degree Program in International Affairs",
+      "name_en": "PKU-LSE Double Master’s Degree Program in International Affairs",
+      "level": "master",
+      "unit": "School of International Studies",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "PKU-Sciences Po Master’s Degree Program in Sustainable Development and International Relations",
+      "name_en": "PKU-Sciences Po Master’s Degree Program in Sustainable Development and International Relations",
+      "level": "master",
+      "unit": "School of International Studies",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master of Law (LLM) Program in Chinese Law",
+      "name_en": "Master of Law (LLM) Program in Chinese Law",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Juris (Chinese Law and Comparative Law)",
+      "name_en": "Juris (Chinese Law and Comparative Law)",
+      "level": "master",
+      "unit": "Law School",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "MBA Program",
+      "name_en": "MBA Program",
+      "level": "master",
+      "unit": "Guanghua School of Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master of Business Administration",
+      "name_en": "Master of Business Administration",
+      "level": "master",
+      "unit": "Guanghua School of Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Global Master in Management (MiM)",
+      "name_en": "Global Master in Management (MiM)",
+      "level": "master",
+      "unit": "Guanghua School of Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Finance (Global Master in Management)",
+      "name_en": "Finance (Global Master in Management)",
+      "level": "master",
+      "unit": "Guanghua School of Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master’s Degree in China Studies",
+      "name_en": "Master’s Degree in China Studies",
+      "level": "master",
+      "unit": "Yenching Academy",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "China Studies",
+      "name_en": "China Studies",
+      "level": "master",
+      "unit": "Yenching Academy",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "PKU-LSE Double Master’s Degree in Environmental Policy, Technology and Health",
+      "name_en": "PKU-LSE Double Master’s Degree in Environmental Policy, Technology and Health",
+      "level": "master",
+      "unit": "College of Environmental Sciences and Engineering",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Resources and Environmental Engineering",
+      "name_en": "Resources and Environmental Engineering",
+      "level": "master",
+      "unit": "College of Environmental Sciences and Engineering",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master’s Degree/Ph.D. in Computer Science",
+      "name_en": "Master’s Degree/Ph.D. in Computer Science",
+      "level": null,
+      "unit": "School of Computer Science",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": null,
+      "unit": "School of Computer Science",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master’s/Ph.D. Program in New Media",
+      "name_en": "Master’s/Ph.D. Program in New Media",
+      "level": null,
+      "unit": "School of New Media",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "New Media",
+      "name_en": "New Media",
+      "level": null,
+      "unit": "School of New Media",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Research Master’s/Ph.D.",
+      "name_en": "Research Master’s/Ph.D.",
+      "level": null,
+      "unit": "Guanghua School of Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "National Economics; Industrial Economics: Statistics; Finance; Accounting; Enterprise Management",
+      "name_en": "National Economics; Industrial Economics: Statistics; Finance; Accounting; Enterprise Management",
+      "level": null,
+      "unit": "Guanghua School of Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Master’s/Doctoral Programs",
+      "name_en": "Master’s/Doctoral Programs",
+      "level": null,
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": null,
+      "unit": "School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Ph.D. Program in the History and Theory of Art",
+      "name_en": "Ph.D. Program in the History and Theory of Art",
+      "level": "phd",
+      "unit": "School of Arts",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "History and Theory of Art",
+      "name_en": "History and Theory of Art",
+      "level": "phd",
+      "unit": "School of Arts",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Ph.D. Program in Information Science",
+      "name_en": "Ph.D. Program in Information Science",
+      "level": "phd",
+      "unit": "Department of Information Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "Information Science",
+      "name_en": "Information Science",
+      "level": "phd",
+      "unit": "Department of Information Management",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/en/detail.php?id=839",
+      "source_key": "directory-92dc58d0db55"
+    },
+    {
+      "name": "理科试验班类",
+      "name_zh": "理科试验班类",
+      "level": "bachelor",
+      "unit": "元培学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "文科试验班类",
+      "name_zh": "文科试验班类",
+      "level": "bachelor",
+      "unit": "元培学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "数学类",
+      "name_zh": "数学类",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "物理学类",
+      "name_zh": "物理学类",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "计算机类",
+      "name_zh": "计算机类",
+      "level": "bachelor",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "电子信息类",
+      "name_zh": "电子信息类",
+      "level": "bachelor",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "工科试验班类",
+      "name_zh": "工科试验班类",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息管理系",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": "bachelor",
+      "unit": "化学与分子工程学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "地质学类",
+      "name_zh": "地质学类",
+      "level": "bachelor",
+      "unit": "地球与空间科学学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "地球物理学类",
+      "name_zh": "地球物理学类",
+      "level": "bachelor",
+      "unit": "地球与空间科学学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "心理学类",
+      "name_zh": "心理学类",
+      "level": "bachelor",
+      "unit": "心理与认知科学学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "生物科学类",
+      "name_zh": "生物科学类",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "中国语言文学类",
+      "name_zh": "中国语言文学类",
+      "level": "bachelor",
+      "unit": "中国语言文学系",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "历史学类",
+      "name_zh": "历史学类",
+      "level": "bachelor",
+      "unit": "历史学系",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": "考古文博学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "社会学类",
+      "name_zh": "社会学类",
+      "level": "bachelor",
+      "unit": "社会学系",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "哲学类",
+      "name_zh": "哲学类",
+      "level": "bachelor",
+      "unit": "哲学系",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "国际关系学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "经济学类",
+      "name_zh": "经济学类",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "工商管理类",
+      "name_zh": "工商管理类",
+      "level": "bachelor",
+      "unit": "光华管理学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "公共管理类",
+      "name_zh": "公共管理类",
+      "level": "bachelor",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "新闻传播学类",
+      "name_zh": "新闻传播学类",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "人文科学试验班",
+      "name_zh": "人文科学试验班",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "阿拉伯语",
+      "name_zh": "阿拉伯语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "临床医学（五年制）",
+      "name_zh": "临床医学（五年制）",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "口腔医学（五年制）",
+      "name_zh": "口腔医学（五年制）",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "药学（六年制，本硕连读）",
+      "name_zh": "药学（六年制，本硕连读）",
+      "level": "bachelor",
+      "unit": "医学部",
+      "languages": [],
+      "url": "https://bkzs.pku.edu.cn/tzgg/64c99727e65f44ccbc287adb04391381.htm",
+      "source_key": "directory-424badb60ffa"
+    },
+    {
+      "name": "数学类",
+      "name_zh": "数学类",
+      "level": "bachelor",
+      "unit": "数学科学学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "物理学类",
+      "name_zh": "物理学类",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "计算机类",
+      "name_zh": "计算机类",
+      "level": "bachelor",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "电子信息类",
+      "name_zh": "电子信息类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "工科试验班类",
+      "name_zh": "工科试验班类",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": "bachelor",
+      "unit": "化学与分子工程学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "环境科学与工程类",
+      "name_zh": "环境科学与工程类",
+      "level": "bachelor",
+      "unit": "环境科学与工程学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "城市与环境学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "地质学类",
+      "name_zh": "地质学类",
+      "level": "bachelor",
+      "unit": "地球与空间科学学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "地球物理学类",
+      "name_zh": "地球物理学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "心理学类",
+      "name_zh": "心理学类",
+      "level": "bachelor",
+      "unit": "心理与认知科学学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "生物科学类",
+      "name_zh": "生物科学类",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息管理系",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "中国语言文学类",
+      "name_zh": "中国语言文学类",
+      "level": "bachelor",
+      "unit": "中国语言文学系",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "历史学类",
+      "name_zh": "历史学类",
+      "level": "bachelor",
+      "unit": "历史学系",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": "考古文博学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "社会学类",
+      "name_zh": "社会学类",
+      "level": "bachelor",
+      "unit": "社会学系",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "哲学类",
+      "name_zh": "哲学类",
+      "level": "bachelor",
+      "unit": "哲学系（宗教学系）",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "国际政治类",
+      "name_zh": "国际政治类",
+      "level": "bachelor",
+      "unit": "国际关系学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "经济学类",
+      "name_zh": "经济学类",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "工商管理类",
+      "name_zh": "工商管理类",
+      "level": "bachelor",
+      "unit": "光华管理学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "公共管理类",
+      "name_zh": "公共管理类",
+      "level": "bachelor",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "新闻传播学类",
+      "name_zh": "新闻传播学类",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "人文科学试验班",
+      "name_zh": "人文科学试验班",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "理科试验班类/文科试验班类",
+      "name_zh": "理科试验班类/文科试验班类",
+      "level": "bachelor",
+      "unit": "元培学院",
+      "languages": [],
+      "url": "https://www.isd.pku.edu.cn/Uploads/Bdlb/Picture/2023/11/08/u654b49958031a.pdf",
+      "source_key": "directory-ee907af7454e"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "逻辑学",
+      "name_zh": "逻辑学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "宗教学",
+      "name_zh": "宗教学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "资源与环境经济学",
+      "name_zh": "资源与环境经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “二年”为第二学士学位专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "知识产权",
+      "name_zh": "知识产权",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: 第二学士学位专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "国际事务与国际关系",
+      "name_zh": "国际事务与国际关系",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: 第二学士学位专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "政治学、经济学与哲学",
+      "name_zh": "政治学、经济学与哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "人类学",
+      "name_zh": "人类学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "科学社会主义",
+      "name_zh": "科学社会主义",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "古典文献学",
+      "name_zh": "古典文献学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "应用语言学",
+      "name_zh": "应用语言学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "阿拉伯语",
+      "name_zh": "阿拉伯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "波斯语",
+      "name_zh": "波斯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "菲律宾语",
+      "name_zh": "菲律宾语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "梵语巴利语",
+      "name_zh": "梵语巴利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "印度尼西亚语",
+      "name_zh": "印度尼西亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "印地语",
+      "name_zh": "印地语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "缅甸语",
+      "name_zh": "缅甸语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "蒙古语",
+      "name_zh": "蒙古语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "乌尔都语",
+      "name_zh": "乌尔都语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "希伯来语",
+      "name_zh": "希伯来语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "越南语",
+      "name_zh": "越南语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "葡萄牙语",
+      "name_zh": "葡萄牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "意大利语",
+      "name_zh": "意大利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "编辑出版学",
+      "name_zh": "编辑出版学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "文物与博物馆学",
+      "name_zh": "文物与博物馆学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "文物保护技术",
+      "name_zh": "文物保护技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "外国语言与外国历史",
+      "name_zh": "外国语言与外国历史",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "核物理",
+      "name_zh": "核物理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "化学生物学",
+      "name_zh": "化学生物学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "地理科学",
+      "name_zh": "地理科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "人文地理与城乡规划",
+      "name_zh": "人文地理与城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "空间科学与技术",
+      "name_zh": "空间科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "古生物学",
+      "name_zh": "古生物学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "整合科学",
+      "name_zh": "整合科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "心理学",
+      "name_zh": "心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “二年或三年”为第二学士学位专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "理论与应用力学",
+      "name_zh": "理论与应用力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "能源与环境系统工程",
+      "name_zh": "能源与环境系统工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “二年”为第二学士学位专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "航空航天工程",
+      "name_zh": "航空航天工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "核化工与核燃料工程",
+      "name_zh": "核化工与核燃料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “八年”为长学制专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “八年”为长学制专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “八年”为长学制专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “七年”为长学制专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "admissions_note": "2021 published table: 备注: “六年”为长学制专业",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "医学实验技术",
+      "name_zh": "医学实验技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "医学影像技术",
+      "name_zh": "医学影像技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "口腔医学技术",
+      "name_zh": "口腔医学技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "城市管理",
+      "name_zh": "城市管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "图书馆学",
+      "name_zh": "图书馆学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "艺术史论",
+      "name_zh": "艺术史论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    },
+    {
+      "name": "广播电视编导",
+      "name_zh": "广播电视编导",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://dean.pku.edu.cn/web/download_down.php?type=down&id=162",
+      "source_key": "directory-5c9abc380196"
+    }
+  ]
+}

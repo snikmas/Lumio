@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "key": "cn-guangxi",
+  "sources": [
+    {
+      "key": "directory-46bfd891c1d8",
+      "label": "广西大学2027年本科招生专业（类）选考科目汇总表-广西大学招生信息网",
+      "url": "https://zs.gxu.edu.cn/info/1222/2253.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 66 accepted listings. Original source title: 广西大学2027年本科招生专业（类）选考科目汇总表-广西大学招生信息网. Table/section headings:  印象西大. Source link labels: 广西大学2027年本科招生专业（类）选考科目汇总表 2026-11-30. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-cc05bd3511de",
+      "label": "广西大学2025年招生专业选考科目要求-广西大学招生信息网",
+      "url": "https://zs.gxu.edu.cn/info/1221/2086.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 63 accepted listings. Original source title: 广西大学2025年招生专业选考科目要求-广西大学招生信息网. Table/section headings:  印象西大. Source link labels: 广西大学2025年招生专业选考科目要求 2025-06-12. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "物理科学与工程技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "机械工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "电气工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "土木建筑工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "化学化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "资源环境与材料学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "海洋学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "计算机与电子信息学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "轻工与食品工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "生命科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "农学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "动物科学技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "林学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "中国—东盟经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "工商管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-46bfd891c1d8"
+    },
+    {
+      "name": "数学与信息科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "新闻传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-cc05bd3511de"
+    },
+    {
+      "name": "中国 — 东盟经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-cc05bd3511de"
+    }
+  ]
+}

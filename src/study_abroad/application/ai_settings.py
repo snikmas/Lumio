@@ -90,7 +90,7 @@ class RuntimeSettings:
                 "availability": "configured" if legacy else "unconfigured",
                 "reason": "当前启动时明确选择的适配器；授权和预算限制仍适用。"
                 if legacy
-                else "未在当前服务中配置；无需为 ChatGPT 订阅添加 API 密钥。",
+                else "当前服务未启用 DeepSeek。请在本机配置连接，并以 DeepSeek 启动服务。",
             }
         )
         return choices

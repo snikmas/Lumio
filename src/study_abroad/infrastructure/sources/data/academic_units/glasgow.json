@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "key": "glasgow",
+  "sources": [
+    {
+      "key": "schools",
+      "label": "University of Glasgow Schools",
+      "url": "https://www.gla.ac.uk/schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Named schools in the official university Schools list."
+    },
+    {
+      "key": "colleges",
+      "label": "University of Glasgow Colleges",
+      "url": "https://www.gla.ac.uk/colleges/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The four academic colleges listed by the university."
+    },
+    {
+      "key": "research-centres",
+      "label": "Glasgow New Research Centres",
+      "url": "https://www.gla.ac.uk/research/centres/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Research centres and the health innovation hub highlighted in the official new-centres register."
+    },
+    {
+      "key": "college-arts",
+      "label": "College of Arts & Humanities – Schools",
+      "url": "https://www.gla.ac.uk/colleges/arts/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "School names and affiliation from the college’s own Schools directory."
+    },
+    {
+      "key": "college-mvls",
+      "label": "College of Medical, Veterinary & Life Sciences – Schools",
+      "url": "https://www.gla.ac.uk/colleges/mvls/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "School names and affiliation from the college’s own Schools directory."
+    },
+    {
+      "key": "college-scienceengineering",
+      "label": "College of Science & Engineering – Schools",
+      "url": "https://www.gla.ac.uk/colleges/scienceengineering/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "School names and affiliation from the college’s own Schools directory."
+    },
+    {
+      "key": "college-socialsciences",
+      "label": "College of Social Sciences – Schools",
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "School names and affiliation from the college’s own Schools directory."
+    }
+  ],
+  "units": [
+    {
+      "name": "Adam Smith Business School",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/business/",
+      "source_key": "college-socialsciences",
+      "parent": "College of Social Sciences"
+    },
+    {
+      "name": "School of Biodiversity, One Health & Veterinary Medicine",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/bohvm/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Cancer Sciences",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/cancersciences/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Cardiovascular & Metabolic Health",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/cardiovascularmetabolic/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/chemistry/",
+      "source_key": "college-scienceengineering",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Computing Science",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/computing/",
+      "source_key": "college-scienceengineering",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Critical Studies",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/critical/",
+      "source_key": "college-arts",
+      "parent": "College of Arts & Humanities"
+    },
+    {
+      "name": "School of Culture & Creative Arts",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/cca/",
+      "source_key": "college-arts",
+      "parent": "College of Arts & Humanities"
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/education/",
+      "source_key": "college-socialsciences",
+      "parent": "College of Social Sciences"
+    },
+    {
+      "name": "James Watt School of Engineering",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/engineering/",
+      "source_key": "college-scienceengineering",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Geographical & Earth Sciences",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/ges/",
+      "source_key": "college-scienceengineering",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Health & Wellbeing",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/healthwellbeing/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Humanities | Sgoil nan Daonnachdan",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/humanities/",
+      "source_key": "college-arts",
+      "parent": "College of Arts & Humanities"
+    },
+    {
+      "name": "School of Infection & Immunity",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/infectionimmunity/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/law/",
+      "source_key": "college-socialsciences",
+      "parent": "College of Social Sciences"
+    },
+    {
+      "name": "School of Mathematics & Statistics",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/mathematicsstatistics/",
+      "source_key": "college-scienceengineering",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Medicine, Dentistry & Nursing",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/medicine/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Modern Languages & Cultures",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/mlc/",
+      "source_key": "college-arts",
+      "parent": "College of Arts & Humanities"
+    },
+    {
+      "name": "School of Molecular Biosciences",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/molecularbiosciences/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Physics & Astronomy",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/physics/",
+      "source_key": "college-scienceengineering",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Psychology & Neuroscience",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/psychologyneuroscience/",
+      "source_key": "college-mvls",
+      "parent": "College of Medical, Veterinary & Life Sciences"
+    },
+    {
+      "name": "School of Social & Environmental Sustainability",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/ses/",
+      "source_key": "college-socialsciences",
+      "parent": "College of Social Sciences"
+    },
+    {
+      "name": "School of Social & Political Sciences",
+      "kind": "school",
+      "url": "https://www.gla.ac.uk/schools/socialpolitical/",
+      "source_key": "college-socialsciences",
+      "parent": "College of Social Sciences"
+    },
+    {
+      "name": "College of Arts & Humanities",
+      "kind": "college",
+      "url": "https://www.gla.ac.uk/colleges/arts/",
+      "source_key": "colleges",
+      "parent": null
+    },
+    {
+      "name": "College of Medical, Veterinary & Life Sciences",
+      "kind": "college",
+      "url": "https://www.gla.ac.uk/colleges/mvls/",
+      "source_key": "colleges",
+      "parent": null
+    },
+    {
+      "name": "College of Science & Engineering",
+      "kind": "college",
+      "url": "https://www.gla.ac.uk/colleges/scienceengineering/",
+      "source_key": "colleges",
+      "parent": null
+    },
+    {
+      "name": "College of Social Sciences",
+      "kind": "college",
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/",
+      "source_key": "colleges",
+      "parent": null
+    },
+    {
+      "name": "Glasgow Centre for Sustainable Energy",
+      "kind": "centre",
+      "url": null,
+      "source_key": "research-centres",
+      "parent": null
+    },
+    {
+      "name": "Centre for Data Science and AI",
+      "kind": "centre",
+      "url": null,
+      "source_key": "research-centres",
+      "parent": null
+    },
+    {
+      "name": "Centre for Public Policy",
+      "kind": "centre",
+      "url": null,
+      "source_key": "research-centres",
+      "parent": null
+    },
+    {
+      "name": "Health Innovation Hub",
+      "kind": "other",
+      "url": null,
+      "source_key": "research-centres",
+      "parent": null
+    }
+  ]
+}

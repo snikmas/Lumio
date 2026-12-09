@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "key": "epfl",
+  "sources": [
+    {
+      "key": "epfl-bachelor",
+      "label": "EPFL Bachelor’s programmes",
+      "url": "https://www.epfl.ch/education/bachelor/programs/",
+      "scope": "All 13 entries in the Bachelor’s catalogue. French is the main teaching language, with some course options in English or German. Foreign-certificate admission requirements appear in the separate admissions source.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.epfl.ch/education/admission/admission-2/bachelor-admission-criteria-and-application/",
+        "scope": "EPFL sets entry criteria for holders of foreign school-leaving certificates, including a French requirement and capacity limits, for its Bachelor’s programmes."
+      }
+    },
+    {
+      "key": "epfl-master",
+      "label": "EPFL Master’s programmes",
+      "url": "https://www.epfl.ch/education/master/programs/",
+      "scope": "All 29 entries in the Master’s catalogue, with teaching languages from the EPFL Master’s programmes overview. Joint options can have separate partner procedures.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.epfl.ch/education/admission/admission-2/master-admission-criteria-application/",
+        "scope": "EPFL accepts applications to Master’s programmes from holders of relevant outside university degrees, with programme-specific admission requirements and separate procedures for partner routes."
+      }
+    },
+    {
+      "key": "epfl-phd",
+      "label": "EPFL Doctoral School programmes",
+      "url": "https://www.epfl.ch/education/phd/programs/",
+      "scope": "All 22 doctoral programmes in the Doctoral School’s list. Teaching and supervision language requirements are programme-specific.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.epfl.ch/education/admission/admission-2/phd-admission-criteria-and-application/",
+        "scope": "EPFL’s Doctoral School admits from external institutions and provides for visa and work-permit processing. The central application page links the doctoral programme list and each programme determines eligibility."
+      }
+    },
+    {
+      "key": "bachelor-admission",
+      "label": "Bachelor and preparatory year admissions",
+      "url": "https://www.epfl.ch/education/admission/admission-2/bachelor-admission-criteria-and-application/",
+      "scope": "Includes entry requirements for non-Swiss upper-secondary certificates.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "international"
+    },
+    {
+      "key": "master-language",
+      "label": "Master’s programme teaching languages",
+      "url": "https://www.epfl.ch/education/master/study-programs-structure/programs-overview/",
+      "scope": "Official teaching languages by master’s programme.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    },
+    {
+      "key": "phd-admission",
+      "label": "Doctoral admissions",
+      "url": "https://www.epfl.ch/education/admission/admission-2/phd-admission-criteria-and-application/",
+      "scope": "Admissions criteria and application procedure for doctoral study.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    },
+    {
+      "key": "joint-master",
+      "label": "Double degrees and joint master’s",
+      "url": "https://www.epfl.ch/education/master/double-degrees/",
+      "scope": "Partner-specific programmes and procedures outside the central Master’s catalogue may require applying through the partner institution.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Chemistry and Chemical Engineering",
+      "level": "bachelor",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/chemistry-and-chemical-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/mathematics/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/physics/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Sciences",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/computer-science/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": "School of Computer and Communication Sciences",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/artificial-intelligence/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Electrical and Electronic Engineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/electrical-and-electronic-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/mechanical-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Microengineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/microengineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/materials-science-and-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Life Sciences Engineering",
+      "level": "bachelor",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/life-sciences-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/architecture/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/civil-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Environmental Sciences and Engineering",
+      "level": "bachelor",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/bachelor/programs/environmental-sciences-and-engineering/",
+      "source_key": "epfl-bachelor"
+    },
+    {
+      "name": "Architecture",
+      "level": "master",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/architecture/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "master",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/civil-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Environmental Sciences and Engineering",
+      "level": "master",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/environmental-sciences-and-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Urban Systems",
+      "level": "master",
+      "unit": "School of Architecture, Civil and Environmental Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/urban-systems/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Electrical and Electronic Engineering",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/electrical-and-electronic-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/mechanical-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Microengineering",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/microengineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Robotics",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/robotics/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/materials-science-and-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Energy Science and Technology",
+      "level": "master",
+      "unit": "School of Engineering",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/energy-science-and-technology/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Computer Science",
+      "level": "master",
+      "unit": "School of Computer and Communication Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/computer-science/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Cyber Security",
+      "level": "master",
+      "unit": "School of Computer and Communication Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/cyber-security/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Data Science",
+      "level": "master",
+      "unit": "School of Computer and Communication Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/data-science/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Digital Humanities",
+      "level": "master",
+      "unit": "School of Computer and Communication Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/digital-humanities/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Molecular and Biological Chemistry",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/molecular-and-biological-chemistry/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Chemical Engineering and Biotechnology",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/chemical-engineering-and-biotechnology/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Mathematics",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/mathematics/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Applied Mathematics",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/applied-mathematics/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Statistics",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English",
+        "French"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/statistics/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Computational Science and Engineering",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/computational-science-and-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Physics",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/physics/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Applied Physics",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/applied-physic/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Nuclear Engineering",
+      "level": "master",
+      "unit": "School of Basic Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/nuclear-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Life Sciences Engineering",
+      "level": "master",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/life-sciences-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Financial Engineering",
+      "level": "master",
+      "unit": "College of Management of Technology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/financial-engineering/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Management, Technology and Entrepreneurship",
+      "level": "master",
+      "unit": "College of Management of Technology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/management-technology-and-entrepreneurship/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Sustainable Management and Technology",
+      "level": "master",
+      "unit": "College of Management of Technology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/sustainable-management-and-technology/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Neuro-X",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/neuro-x/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Quantum Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.epfl.ch/education/master/programs/quantum-science/",
+      "source_key": "epfl-master"
+    },
+    {
+      "name": "Advanced Manufacturing",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edam-advanced-manufacturing/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Architecture and Sciences of the City",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edar-architecture-and-sciences-of-the-city/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Biotechnology and Bioengineering",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edbb-biotechnology-and-bioengineering/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Computational and Quantitative Biology",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edcb-computational-and-quantitative-biology/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Civil and Environmental Engineering",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edce-civil-and-environmental-engineering/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Chemistry and Chemical Engineering",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edch-chemistry-and-chemical-engineering/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Digital Humanities",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/eddh-digital-humanities/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Electrical Engineering",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edee-electrical-engineering/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Energy",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edey-energy/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Finance",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edfi-finance/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Computer and Communication Sciences",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edic-computer-and-communication-sciences/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Mathematics",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edma-mathematics/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Mechanics",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edme-mechanics/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Microsystems and Microelectronics",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edmi-microsystems-and-microelectronics/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Molecular Life Sciences",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edms-molecular-life-sciences/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Management of Technology",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edmt-management-of-technology/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edmx-materials-science-and-engineering/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Neuroscience",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edne-neuroscience/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Photonics",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edpo-photonics/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Physics",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edpy-physics/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Robotics, Control and Intelligent Systems",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/edrs-robotics-control-and-intelligent-systems/",
+      "source_key": "epfl-phd"
+    },
+    {
+      "name": "Learning Sciences",
+      "level": "phd",
+      "unit": "Doctoral School",
+      "languages": [],
+      "url": "https://www.epfl.ch/education/phd/jdpls-learning-sciences/",
+      "source_key": "epfl-phd"
+    }
+  ]
+}

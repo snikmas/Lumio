@@ -1,0 +1,5588 @@
+{
+  "schema_version": 1,
+  "key": "cn-xiamen",
+  "sources": [
+    {
+      "key": "directory-3fa8482297d8",
+      "label": "厦门大学2026年本科招生专业大类设置方案-厦门大学招生网",
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 37 accepted listings. Original source title: 厦门大学2026年本科招生专业大类设置方案-厦门大学招生网. Table/section headings: as published. Source link labels: 2026本科专业类招生计划. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-74f5c9a7aa22",
+      "label": "English-Medium Bachelor's-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: English-Medium Bachelor's-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-bcd6f2a9e324",
+      "label": "Chinese-Medium Bachelor's-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 78 accepted listings. Original source title: Chinese-Medium Bachelor's-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-ca66cb5c0041",
+      "label": "Chinese-Medium Doctoral-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 166 accepted listings. Original source title: Chinese-Medium Doctoral-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/ Chinese _Medium_Doctoral.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-7d1548592f83",
+      "label": "English-Medium Doctoral-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 33 accepted listings. Original source title: English-Medium Doctoral-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-8184aee99390",
+      "label": "Chinese-Medium Master's-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 133 accepted listings. Original source title: Chinese-Medium Master's-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c1008fd9a85e",
+      "label": "English-Medium Master's-Admissions Office of Xiamen University",
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 15 accepted listings. Original source title: English-Medium Master's-Admissions Office of Xiamen University. Table/section headings: as published. Source link labels: https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "人文科学试验班",
+      "name_zh": "人文科学试验班",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入“鼓浪文兴”中国语言文学国家级拔尖学生培养基地、历史学国家级拔尖学生培养基地(傅衣凌班)、哲学省级拔尖学生培养基地。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "新闻传播学类(含双学士学位项目选拔)",
+      "name_zh": "新闻传播学类(含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入新闻学/广告学/传播学/国际新闻与传播+人工智能、新闻学+国际政治双学士学位项目。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "外国语言文学类(含双学士学位项目、外语加财会等实验班选拔)",
+      "name_zh": "外国语言文学类(含双学士学位项目、外语加财会等实验班选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入英语/法语+法学、日语/俄语/西班牙语+国际政治双学士学位项目、外国语言文学类+会计学/财务管理主辅修项目、英语(国际传播菁英班)。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "法学(含涉外法治人才基地实验班选拔)",
+      "name_zh": "法学(含涉外法治人才基地实验班选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 入校后可选拔进入涉外法治人才基地实验班。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "社会学类",
+      "name_zh": "社会学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "公共管理类(含双学士学位项目选拔)",
+      "name_zh": "公共管理类(含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入国际政治+英语双学士学位项目。; 选考科目要求: 政治",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 政治",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "经济学类(含双学士学位项目选拔)",
+      "name_zh": "经济学类(含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入王亚南经济学专业本科创新实验班、财政学国际化试验班、经济学/金融学+数据科学与大数据技术、税收学+法学双学士学位项目等特色培养项目。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 入校后可选拔进入经济学/金融学+数据科学与大数据技术、税收学+法学双学士学位项目。; 选考科目要求: 物理",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "统计学类",
+      "name_zh": "统计学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入经济学/金融学+数据科学与大数据技术、税收学+法学双学士学位项目。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "会计学(会计、财务、审计，含双学士学位项目选拔)",
+      "name_zh": "会计学(会计、财务、审计，含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入会计学/财务管理+人工智能双学士学位项目。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工商管理类(含双学士学位项目选拔)",
+      "name_zh": "工商管理类(含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入工商管理/市场营销/旅游管理+人工智能双学士学位项目。; 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "管理科学与工程类(含双学士学位项目选拔)",
+      "name_zh": "管理科学与工程类(含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入管理科学+人工智能双学士学位项目。; 选考科目要求: 物理",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "数学类",
+      "name_zh": "数学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入景润拔尖班——数学国家级拔尖学生培养基地。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "物理学类(含物理学、天文学)",
+      "name_zh": "物理学类(含物理学、天文学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入萨本栋物理学国家级拔尖学生培养基地、天文学拔尖学生培养基地。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "化学类",
+      "name_zh": "化学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入化学国家级拔尖学生培养基地。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工科试验班(化工与材料类)",
+      "name_zh": "工科试验班(化工与材料类)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "建筑类(人居科学与创新)",
+      "name_zh": "建筑类(人居科学与创新)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。; 选考科目要求: 物理",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工科试验班(智慧建造与智能结构，含双学士学位项目选拔)",
+      "name_zh": "工科试验班(智慧建造与智能结构，含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 入校后可选拔进入土木工程+法学双学士学位项目。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "能源动力类",
+      "name_zh": "能源动力类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "理科试验班(海洋与生态环境类)",
+      "name_zh": "理科试验班(海洋与生态环境类)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入海洋科学国家级拔尖学生培养基地。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工科试验班(AI与计算机)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入人工智能省级拔尖学生培养基地、计算机科学与技术拔尖学生培养基地。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工科试验班(集成电路与电子信息)",
+      "name_zh": "工科试验班(集成电路与电子信息)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工科试验班(航空航天与智能制造，含双学士学位项目选拔)",
+      "name_zh": "工科试验班(航空航天与智能制造，含双学士学位项目选拔)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入飞行器设计与工程+海洋技术双学士学位项目。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "理科试验班(生命科学与医药健康类)",
+      "name_zh": "理科试验班(生命科学与医药健康类)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。入校后可选拔进入生物科学国家级拔尖学生培养基地、博伊特勒书院、药学创新实验班、生物医药与健康大数据创新实验班。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "理科试验班(医学类)",
+      "name_zh": "理科试验班(医学类)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 分流时本专业类内专业任选。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "理科试验班(医学与生命科学双学士学位创新实验班)",
+      "name_zh": "理科试验班(医学与生命科学双学士学位创新实验班)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 院士领衔基础医学+生物科学双学士学位项目，100%进入博伊特勒书院，培养复合型医学科学家。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "视觉传达设计(中外合作办学)",
+      "name_zh": "视觉传达设计(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "环境设计(中外合作办学)",
+      "name_zh": "环境设计(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "数字媒体艺术(中外合作办学)",
+      "name_zh": "数字媒体艺术(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 选考科目要求: 不限",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "理科试验班(南强书院卓越领航班)",
+      "name_zh": "理科试验班(南强书院卓越领航班)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 全校专业任选。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "工科试验班(南强书院卓越领航班)",
+      "name_zh": "工科试验班(南强书院卓越领航班)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.xmu.edu.cn/info/1042/36552.htm",
+      "admissions_note": "2026 published table: 备注: 全校专业任选。; 选考科目要求: 物理+化学",
+      "source_key": "directory-3fa8482297d8"
+    },
+    {
+      "name": "Clinical Medicine (MBBS)",
+      "name_en": "Clinical Medicine (MBBS)",
+      "level": "bachelor",
+      "unit": "School of Medicine",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-74f5c9a7aa22"
+    },
+    {
+      "name": "Environmental Design",
+      "name_en": "Environmental Design",
+      "level": "bachelor",
+      "unit": "Institute of Creativity and Innovation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm",
+      "campus": "Zhangzhou Campus",
+      "source_key": "directory-74f5c9a7aa22"
+    },
+    {
+      "name": "Visual Communication Design",
+      "name_en": "Visual Communication Design",
+      "level": "bachelor",
+      "unit": "Institute of Creativity and Innovation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm",
+      "campus": "Zhangzhou Campus",
+      "source_key": "directory-74f5c9a7aa22"
+    },
+    {
+      "name": "Digital Media Art",
+      "name_en": "Digital Media Art",
+      "level": "bachelor",
+      "unit": "Institute of Creativity and Innovation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Bachelor_s.htm",
+      "campus": "Zhangzhou Campus",
+      "source_key": "directory-74f5c9a7aa22"
+    },
+    {
+      "name": "Chinese Language (Education)",
+      "name_en": "Chinese Language (Education)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chinese Language (Trade)",
+      "name_en": "Chinese Language (Trade)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chinese Language (Culture and Media )",
+      "name_en": "Chinese Language (Culture and Media )",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Communication",
+      "name_en": "Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Advertising",
+      "name_en": "Advertising",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "International Journalism and Communication",
+      "name_en": "International Journalism and Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Journalism",
+      "name_en": "Journalism",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Financial Management",
+      "name_en": "Financial Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Management Science",
+      "name_en": "Management Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Auditing",
+      "name_en": "Auditing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Human Resource Management",
+      "name_en": "Human Resource Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Marketing",
+      "name_en": "Marketing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Public Finance",
+      "name_en": "Public Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Taxation",
+      "name_en": "Taxation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "International Economics and Trade",
+      "name_en": "International Economics and Trade",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Financial Engineering",
+      "name_en": "Financial Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Finance",
+      "name_en": "Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Economics",
+      "name_en": "Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Software Engineering",
+      "name_en": "Software Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Communication Engineering",
+      "name_en": "Communication Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Urban and Rural Planning",
+      "name_en": "Urban and Rural Planning",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Architecture",
+      "name_en": "Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chemical Biology",
+      "name_en": "Chemical Biology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chemistry Metrology and Technology",
+      "name_en": "Chemistry Metrology and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Energy Chemistry",
+      "name_en": "Energy Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Art",
+      "name_en": "Art",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Music Performance",
+      "name_en": "Music Performance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Musicology",
+      "name_en": "Musicology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Theater, Film, and Television Literature‌",
+      "name_en": "Theater, Film, and Television Literature‌",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Electronic Information Engineering",
+      "name_en": "Electronic Information Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Electronic Information Science and Technology",
+      "name_en": "Electronic Information Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Law",
+      "name_en": "Law",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Administration Management",
+      "name_en": "Administration Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Politics and Administration",
+      "name_en": "Politics and Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Medical Laboratory Technology",
+      "name_en": "Medical Laboratory Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Preventive Medicine",
+      "name_en": "Preventive Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "International Politics",
+      "name_en": "International Politics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Marine Science",
+      "name_en": "Marine Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Marine Technology",
+      "name_en": "Marine Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Automation",
+      "name_en": "Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Environmental Science",
+      "name_en": "Environmental Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Ecology",
+      "name_en": "Ecology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Integrated Circuit Design and Integrated System",
+      "name_en": "Integrated Circuit Design and Integrated System",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Microelectronic Science and Technology",
+      "name_en": "Microelectronic Science and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Archaeology",
+      "name_en": "Archaeology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "History",
+      "name_en": "History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Energy Storage Science and Engineering",
+      "name_en": "Energy Storage Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "New Energy Science and Engineering",
+      "name_en": "New Energy Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Anthropology",
+      "name_en": "Anthropology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Sociology",
+      "name_en": "Sociology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Biological Science",
+      "name_en": "Biological Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "name_en": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Information and Computational Science",
+      "name_en": "Information and Computational Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "French",
+      "name_en": "French",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Russian",
+      "name_en": "Russian",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "German",
+      "name_en": "German",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Japanese",
+      "name_en": "Japanese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Astronomy",
+      "name_en": "Astronomy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Pharmacy",
+      "name_en": "Pharmacy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chinese Language",
+      "name_en": "Chinese Language",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Chinese Language and Literature",
+      "name_en": "Chinese Language and Literature",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Philosophy",
+      "name_en": "Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Mechanical Design and Manufacturing and Automation",
+      "name_en": "Mechanical Design and Manufacturing and Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Measuring and Control Technology and Instruments",
+      "name_en": "Measuring and Control Technology and Instruments",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Clinical Medicine",
+      "name_en": "Clinical Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Stomatology",
+      "name_en": "Stomatology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Traditional Chinese Medicine",
+      "name_en": "Traditional Chinese Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Bachelor_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-bcd6f2a9e324"
+    },
+    {
+      "name": "Fiscal and Tax Law",
+      "name_en": "Fiscal and Tax Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Jurisprudence",
+      "name_en": "Jurisprudence",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "International Law",
+      "name_en": "International Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Law of the Sea",
+      "name_en": "Law of the Sea",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Environment and Resources Protection Law",
+      "name_en": "Environment and Resources Protection Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Economic Law",
+      "name_en": "Economic Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Civil and Commercial Law",
+      "name_en": "Civil and Commercial Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Procedural Law",
+      "name_en": "Procedural Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Constitutional Law and Administrative Law",
+      "name_en": "Constitutional Law and Administrative Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Criminal Law",
+      "name_en": "Criminal Law",
+      "level": "phd",
+      "unit": "School of Law",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Finance (Degree of Management)",
+      "name_en": "Finance (Degree of Management)",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Technology Economics and Management",
+      "name_en": "Technology Economics and Management",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Tourism Management",
+      "name_en": "Tourism Management",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Entrepreneurship",
+      "name_en": "Entrepreneurship",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Corporate Management",
+      "name_en": "Corporate Management",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Marketing",
+      "name_en": "Marketing",
+      "level": "phd",
+      "unit": "School of Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Material Engineering",
+      "name_en": "Material Engineering",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Chemical Engineering",
+      "name_en": "Chemical Engineering",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Analytical Chemistry",
+      "name_en": "Analytical Chemistry",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Chemistry and Physics of Polymers",
+      "name_en": "Chemistry and Physics of Polymers",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Chemical Biology",
+      "name_en": "Chemical Biology",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Nano-materials Chemistry",
+      "name_en": "Nano-materials Chemistry",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Energy Chemistry",
+      "name_en": "Energy Chemistry",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Inorganic Chemistry",
+      "name_en": "Inorganic Chemistry",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Physical Chemistry",
+      "name_en": "Physical Chemistry",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Organic Chemistry",
+      "name_en": "Organic Chemistry",
+      "level": "phd",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Computer Technology",
+      "name_en": "Computer Technology",
+      "level": "phd",
+      "unit": "School of Informatics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "phd",
+      "unit": "School of Informatics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "phd",
+      "unit": "School of Informatics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Communication Engineering",
+      "name_en": "Communication Engineering",
+      "level": "phd",
+      "unit": "School of Informatics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Informatics and Communication Engineering",
+      "name_en": "Informatics and Communication Engineering",
+      "level": "phd",
+      "unit": "School of Informatics",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Comparative Education",
+      "name_en": "Comparative Education",
+      "level": "phd",
+      "unit": "Institute of Education",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Higher Education",
+      "name_en": "Higher Education",
+      "level": "phd",
+      "unit": "Institute of Education",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Educational Development and Governance",
+      "name_en": "Educational Development and Governance",
+      "level": "phd",
+      "unit": "Institute of Education",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "History of Education",
+      "name_en": "History of Education",
+      "level": "phd",
+      "unit": "Institute of Education",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Curriculum and Teaching Methodology",
+      "name_en": "Curriculum and Teaching Methodology",
+      "level": "phd",
+      "unit": "Institute of Education",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "French Language and Literature",
+      "name_en": "French Language and Literature",
+      "level": "phd",
+      "unit": "College of Foreign Languages and Cultures",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "German Language and Literature",
+      "name_en": "German Language and Literature",
+      "level": "phd",
+      "unit": "College of Foreign Languages and Cultures",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Russian Language and Literature",
+      "name_en": "Russian Language and Literature",
+      "level": "phd",
+      "unit": "College of Foreign Languages and Cultures",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Foreign Linguistics and Applied Linguistics",
+      "name_en": "Foreign Linguistics and Applied Linguistics",
+      "level": "phd",
+      "unit": "College of Foreign Languages and Cultures",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "English Language and Literature",
+      "name_en": "English Language and Literature",
+      "level": "phd",
+      "unit": "College of Foreign Languages and Cultures",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Comparative Literature and World Literature",
+      "name_en": "Comparative Literature and World Literature",
+      "level": "phd",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Chinese Philology",
+      "name_en": "Chinese Philology",
+      "level": "phd",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Theory of Literature and Art",
+      "name_en": "Theory of Literature and Art",
+      "level": "phd",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Linguistics and Applied Linguistics",
+      "name_en": "Linguistics and Applied Linguistics",
+      "level": "phd",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Ancient Chinese Literature",
+      "name_en": "Ancient Chinese Literature",
+      "level": "phd",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Chinese Modern Contemporary Literature",
+      "name_en": "Chinese Modern Contemporary Literature",
+      "level": "phd",
+      "unit": "Department of Chinese Language and Literature",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Material Engineering",
+      "name_en": "Material Engineering",
+      "level": "phd",
+      "unit": "College of Materials",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "phd",
+      "unit": "College of Materials",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "phd",
+      "unit": "School of Film",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Drama Film and Television",
+      "name_en": "Drama Film and Television",
+      "level": "phd",
+      "unit": "School of Film",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Art Studies",
+      "name_en": "Art Studies",
+      "level": "phd",
+      "unit": "School of Film",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Electronics Science and Technology",
+      "name_en": "Electronics Science and Technology",
+      "level": "phd",
+      "unit": "School of Electronic Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Opto-Electronic Information Engineering",
+      "name_en": "Opto-Electronic Information Engineering",
+      "level": "phd",
+      "unit": "School of Electronic Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "phd",
+      "unit": "School of Electronic Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Social Security",
+      "name_en": "Social Security",
+      "level": "phd",
+      "unit": "School of Public Affairs",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Land Resource Management",
+      "name_en": "Land Resource Management",
+      "level": "phd",
+      "unit": "School of Public Affairs",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Administration Management",
+      "name_en": "Administration Management",
+      "level": "phd",
+      "unit": "School of Public Affairs",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Emergency Management",
+      "name_en": "Emergency Management",
+      "level": "phd",
+      "unit": "School of Public Affairs",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Political Theory",
+      "name_en": "Political Theory",
+      "level": "phd",
+      "unit": "School of Public Affairs",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Maternal,Child and Adolescent Health",
+      "name_en": "Maternal,Child and Adolescent Health",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Public Health",
+      "name_en": "Public Health",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Occupational and Environmental Health",
+      "name_en": "Occupational and Environmental Health",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Clinical Laboratory Diagnostics",
+      "name_en": "Clinical Laboratory Diagnostics",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Epidemiology and Health Statistics",
+      "name_en": "Epidemiology and Health Statistics",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology",
+      "name_en": "Biochemistry and Molecular Biology",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Biological and Pharmaceutical Engineering",
+      "name_en": "Biological and Pharmaceutical Engineering",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Hygiene Toxicology",
+      "name_en": "Hygiene Toxicology",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Intelligent Instrument and Equipment",
+      "name_en": "Intelligent Instrument and Equipment",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Translational Medicine",
+      "name_en": "Translational Medicine",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Public Policy",
+      "name_en": "Public Policy",
+      "level": "phd",
+      "unit": "School of Public Policy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Cognition and Public Service",
+      "name_en": "Cognition and Public Service",
+      "level": "phd",
+      "unit": "School of Public Policy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Marine Geology",
+      "name_en": "Marine Geology",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Marine Chemistry",
+      "name_en": "Marine Chemistry",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Marine Biotechnology",
+      "name_en": "Marine Biotechnology",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Marine Biology",
+      "name_en": "Marine Biology",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Marine Physics",
+      "name_en": "Marine Physics",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Response to climate change",
+      "name_en": "Response to climate change",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Physical Oceanography",
+      "name_en": "Physical Oceanography",
+      "level": "phd",
+      "unit": "College of Ocean and Earth Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Aeronautical and Astronautical Science and Technology",
+      "name_en": "Aeronautical and Astronautical Science and Technology",
+      "level": "phd",
+      "unit": "School of Aerospace Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": "phd",
+      "unit": "College of the Environment and Ecology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Environmental Management",
+      "name_en": "Environmental Management",
+      "level": "phd",
+      "unit": "College of the Environment and Ecology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Environmental Science",
+      "name_en": "Environmental Science",
+      "level": "phd",
+      "unit": "College of the Environment and Ecology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Ecology",
+      "name_en": "Ecology",
+      "level": "phd",
+      "unit": "College of the Environment and Ecology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Integrated Circuit Engineering",
+      "name_en": "Integrated Circuit Engineering",
+      "level": "phd",
+      "unit": "School of Integrated Circuits",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Integrated Circuit Science and Engineering",
+      "name_en": "Integrated Circuit Science and Engineering",
+      "level": "phd",
+      "unit": "School of Integrated Circuits",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "phd",
+      "unit": "School of Integrated Circuits",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Architecture",
+      "name_en": "Architecture",
+      "level": "phd",
+      "unit": "School of Architecture and Civil Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Structural Engineering and Disaster Mitigation",
+      "name_en": "Structural Engineering and Disaster Mitigation",
+      "level": "phd",
+      "unit": "School of Architecture and Civil Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Archaeology",
+      "name_en": "Archaeology",
+      "level": "phd",
+      "unit": "School of History and Cultural Heritage",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "World History",
+      "name_en": "World History",
+      "level": "phd",
+      "unit": "School of History and Cultural Heritage",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Chinese History",
+      "name_en": "Chinese History",
+      "level": "phd",
+      "unit": "School of History and Cultural Heritage",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Basic Principles of Marxism",
+      "name_en": "Basic Principles of Marxism",
+      "level": "phd",
+      "unit": "School of Marxism",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Research on the Sinicization of Marxism",
+      "name_en": "Research on the Sinicization of Marxism",
+      "level": "phd",
+      "unit": "School of Marxism",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Education in Ideology and Politics",
+      "name_en": "Education in Ideology and Politics",
+      "level": "phd",
+      "unit": "School of Marxism",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Research on Basic Issues in Chinese Modern History",
+      "name_en": "Research on Basic Issues in Chinese Modern History",
+      "level": "phd",
+      "unit": "School of Marxism",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Area Studies",
+      "name_en": "Area Studies",
+      "level": "phd",
+      "unit": "Research School for Southeast Asian Studies",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Energy Storage",
+      "name_en": "Energy Storage",
+      "level": "phd",
+      "unit": "College of Energy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Nuclear Engineering",
+      "name_en": "Nuclear Engineering",
+      "level": "phd",
+      "unit": "College of Energy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Clean Energy Technology",
+      "name_en": "Clean Energy Technology",
+      "level": "phd",
+      "unit": "College of Energy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Advanced Energy",
+      "name_en": "Advanced Energy",
+      "level": "phd",
+      "unit": "College of Energy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "phd",
+      "unit": "Institute of Artificial Intelligence",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "phd",
+      "unit": "Institute of Artificial Intelligence",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Cognitive Science and Technology",
+      "name_en": "Cognitive Science and Technology",
+      "level": "phd",
+      "unit": "Institute of Artificial Intelligence",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Material Engineering",
+      "name_en": "Material Engineering",
+      "level": "phd",
+      "unit": "Institute of Flexible Electronics (IFE, Future Technologies)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Opto-Electronic Engineering",
+      "name_en": "Opto-Electronic Engineering",
+      "level": "phd",
+      "unit": "Institute of Flexible Electronics (IFE, Future Technologies)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Applied Chemistry",
+      "name_en": "Applied Chemistry",
+      "level": "phd",
+      "unit": "Institute of Flexible Electronics (IFE, Future Technologies)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Anthropology",
+      "name_en": "Anthropology",
+      "level": "phd",
+      "unit": "School of Sociology and Anthropology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Social Work",
+      "name_en": "Social Work",
+      "level": "phd",
+      "unit": "School of Sociology and Anthropology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Demography",
+      "name_en": "Demography",
+      "level": "phd",
+      "unit": "School of Sociology and Anthropology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Sociology",
+      "name_en": "Sociology",
+      "level": "phd",
+      "unit": "School of Sociology and Anthropology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Zoology",
+      "name_en": "Zoology",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Developmental Biology",
+      "name_en": "Developmental Biology",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology",
+      "name_en": "Biochemistry and Molecular Biology",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Microbiology",
+      "name_en": "Microbiology",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Cell Biology",
+      "name_en": "Cell Biology",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Genetics",
+      "name_en": "Genetics",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Botany",
+      "name_en": "Botany",
+      "level": "phd",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Probability Theory and Mathematical Statistics",
+      "name_en": "Probability Theory and Mathematical Statistics",
+      "level": "phd",
+      "unit": "School of Mathematical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Fundamental Mathematics",
+      "name_en": "Fundamental Mathematics",
+      "level": "phd",
+      "unit": "School of Mathematical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Computational Mathematics",
+      "name_en": "Computational Mathematics",
+      "level": "phd",
+      "unit": "School of Mathematical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "phd",
+      "unit": "School of Mathematical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Applied Mathematics",
+      "name_en": "Applied Mathematics",
+      "level": "phd",
+      "unit": "School of Mathematical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Astrophysics and Cosmology",
+      "name_en": "Astrophysics and Cosmology",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Opto-Electronic Information Engineering",
+      "name_en": "Opto-Electronic Information Engineering",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Optics",
+      "name_en": "Optics",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Theoretical Physics",
+      "name_en": "Theoretical Physics",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Quantum Science and Technology",
+      "name_en": "Quantum Science and Technology",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Condensed Matter Physics",
+      "name_en": "Condensed Matter Physics",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Biophysics and Soft Condensed Matter",
+      "name_en": "Biophysics and Soft Condensed Matter",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Microelectronics and Solid Electronics",
+      "name_en": "Microelectronics and Solid Electronics",
+      "level": "phd",
+      "unit": "College of Physical Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Communication",
+      "name_en": "Communication",
+      "level": "phd",
+      "unit": "School of Journalism and Communication",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Advertising",
+      "name_en": "Advertising",
+      "level": "phd",
+      "unit": "School of Journalism and Communication",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Journalism",
+      "name_en": "Journalism",
+      "level": "phd",
+      "unit": "School of Journalism and Communication",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Pharmacy",
+      "name_en": "Pharmacy",
+      "level": "phd",
+      "unit": "School of Pharmaceutical Sciences",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Pediatrics",
+      "name_en": "Pediatrics",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Otorhinolaryngology",
+      "name_en": "Otorhinolaryngology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Radiological Imaging",
+      "name_en": "Radiological Imaging",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Radiation Oncology",
+      "name_en": "Radiation Oncology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Gynecology",
+      "name_en": "Gynecology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Nuclear Medicine",
+      "name_en": "Nuclear Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Basic Medicine",
+      "name_en": "Basic Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Emergency Medicine",
+      "name_en": "Emergency Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Data Science in Health and Intellectual Medicine",
+      "name_en": "Data Science in Health and Intellectual Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Rehabilitation Medicine and Physical Therapy",
+      "name_en": "Rehabilitation Medicine and Physical Therapy",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Clinical Laboratory Diagnostics",
+      "name_en": "Clinical Laboratory Diagnostics",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Anesthesiology",
+      "name_en": "Anesthesiology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Internal Medicine",
+      "name_en": "Internal Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "General Practice",
+      "name_en": "General Practice",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Neurology",
+      "name_en": "Neurology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Surgery",
+      "name_en": "Surgery",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Ophthalmology",
+      "name_en": "Ophthalmology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Imagining and Nuclear Medicine",
+      "name_en": "Imagining and Nuclear Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Sports Medicine",
+      "name_en": "Sports Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Oncology",
+      "name_en": "Oncology",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Critical Care Medicine",
+      "name_en": "Critical Care Medicine",
+      "level": "phd",
+      "unit": "School of Medicine",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Philosophy",
+      "name_en": "Philosophy",
+      "level": "phd",
+      "unit": "Department of Philosophy",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Intellectual Property Law",
+      "name_en": "Intellectual Property Law",
+      "level": "phd",
+      "unit": "Intellectual Property Research Institute",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Vehicle Engineering",
+      "name_en": "Vehicle Engineering",
+      "level": "phd",
+      "unit": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Mechatronic Engineering",
+      "name_en": "Mechatronic Engineering",
+      "level": "phd",
+      "unit": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Mechanical Design and Theory",
+      "name_en": "Mechanical Design and Theory",
+      "level": "phd",
+      "unit": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Mechanical Manufacture and Automation",
+      "name_en": "Mechanical Manufacture and Automation",
+      "level": "phd",
+      "unit": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Control Engineering",
+      "name_en": "Control Engineering",
+      "level": "phd",
+      "unit": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Intelligent Instrument",
+      "name_en": "Intelligent Instrument",
+      "level": "phd",
+      "unit": "School of Intelligent Manufacturing (Pen-Tung Sah Institute of Micro-Nano Science and Technology)",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-ca66cb5c0041"
+    },
+    {
+      "name": "Applied Economics",
+      "name_en": "Applied Economics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://imwise.xmu.edu.cn/Programs/EGCE.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Theoretical Economics",
+      "name_en": "Theoretical Economics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://imwise.xmu.edu.cn/Programs/EGCE.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Finance (Degree of Management)",
+      "name_en": "Finance (Degree of Management)",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "International Law",
+      "name_en": "International Law",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Marine Affairs",
+      "name_en": "Marine Affairs",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Electronics Science and Technology",
+      "name_en": "Electronics Science and Technology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Marine Geology",
+      "name_en": "Marine Geology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Marine Chemistry",
+      "name_en": "Marine Chemistry",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Marine Biotechnology",
+      "name_en": "Marine Biotechnology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Marine Biology",
+      "name_en": "Marine Biology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Marine Physics",
+      "name_en": "Marine Physics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Response to climate change",
+      "name_en": "Response to climate change",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Physical Oceanography",
+      "name_en": "Physical Oceanography",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Physical Chemistry",
+      "name_en": "Physical Chemistry",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Environmental Management",
+      "name_en": "Environmental Management",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Environmental Science",
+      "name_en": "Environmental Science",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Ecology",
+      "name_en": "Ecology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Higher Education",
+      "name_en": "Higher Education",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Zoology",
+      "name_en": "Zoology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Biochemistry and Molecular Biology",
+      "name_en": "Biochemistry and Molecular Biology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Cell Biology",
+      "name_en": "Cell Biology",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Genetics",
+      "name_en": "Genetics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Probability Theory and Mathematical Statistics",
+      "name_en": "Probability Theory and Mathematical Statistics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Fundamental Mathematics",
+      "name_en": "Fundamental Mathematics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Computational Mathematics",
+      "name_en": "Computational Mathematics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Applied Mathematics",
+      "name_en": "Applied Mathematics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Foreign Linguistics and Applied Linguistics",
+      "name_en": "Foreign Linguistics and Applied Linguistics",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "English Language and Literature",
+      "name_en": "English Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "Intellectual Property Law",
+      "name_en": "Intellectual Property Law",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Doctoral.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-7d1548592f83"
+    },
+    {
+      "name": "International Chinese Language Education",
+      "name_en": "International Chinese Language Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Linguistics and Applied Linguistics",
+      "name_en": "Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Journalism and Communication (Academic Degree)",
+      "name_en": "Journalism and Communication (Academic Degree)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Journalism and Communication (Professional Degree)",
+      "name_en": "Journalism and Communication (Professional Degree)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Finance (Degree of Management)",
+      "name_en": "Finance (Degree of Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Management Science and Engineering",
+      "name_en": "Management Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Technology Economics and Management",
+      "name_en": "Technology Economics and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Auditing",
+      "name_en": "Auditing",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Tourism Management",
+      "name_en": "Tourism Management",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Entrepreneurship",
+      "name_en": "Entrepreneurship",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Corporate Management",
+      "name_en": "Corporate Management",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marketing",
+      "name_en": "Marketing",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Urban and Regional Planning",
+      "name_en": "Urban and Regional Planning",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Architecture",
+      "name_en": "Architecture",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marine Engineering",
+      "name_en": "Marine Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Civil Engineering",
+      "name_en": "Civil Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Material Engineering",
+      "name_en": "Material Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Software Engineering",
+      "name_en": "Software Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Drama Film and Television",
+      "name_en": "Drama Film and Television",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Art Studies",
+      "name_en": "Art Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Drama Film and Television (Chinese-Foreign Cooperation)",
+      "name_en": "Drama Film and Television (Chinese-Foreign Cooperation)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Electronics Science and Technology",
+      "name_en": "Electronics Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Opto-Electronic Information Engineering",
+      "name_en": "Opto-Electronic Information Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "New-generation Electronic Information Technology",
+      "name_en": "New-generation Electronic Information Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Fiscal and Tax Law",
+      "name_en": "Fiscal and Tax Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Juris Master (for B.Law Students)",
+      "name_en": "Juris Master (for B.Law Students)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Juris Master (for Non-B.Law Students)",
+      "name_en": "Juris Master (for Non-B.Law Students)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Legal History",
+      "name_en": "Legal History",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Jurisprudence",
+      "name_en": "Jurisprudence",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "International Law",
+      "name_en": "International Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Law of the Sea",
+      "name_en": "Law of the Sea",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Environment and Resources Protection Law",
+      "name_en": "Environment and Resources Protection Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Economic Law",
+      "name_en": "Economic Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Civil and Commercial Law",
+      "name_en": "Civil and Commercial Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Procedural Law",
+      "name_en": "Procedural Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Constitutional Law and Administrative Law",
+      "name_en": "Constitutional Law and Administrative Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Criminal Law",
+      "name_en": "Criminal Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Public Administration",
+      "name_en": "Public Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Political Science",
+      "name_en": "Political Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Public Health",
+      "name_en": "Public Health",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Public Health and Preventive Medicine",
+      "name_en": "Public Health and Preventive Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Clinical Laboratory Diagnostics",
+      "name_en": "Clinical Laboratory Diagnostics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Social Medicine and Health Management",
+      "name_en": "Social Medicine and Health Management",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Biological and Pharmaceutical Engineering",
+      "name_en": "Biological and Pharmaceutical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Intelligent Instrument and Equipment",
+      "name_en": "Intelligent Instrument and Equipment",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Translational Medicine",
+      "name_en": "Translational Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marine Geology",
+      "name_en": "Marine Geology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marine Chemistry",
+      "name_en": "Marine Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Ocean Technology and Engineering",
+      "name_en": "Ocean Technology and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marine Biotechnology",
+      "name_en": "Marine Biotechnology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marine Biology",
+      "name_en": "Marine Biology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Marine Physics",
+      "name_en": "Marine Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Response to climate change",
+      "name_en": "Response to climate change",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Physical Oceanography",
+      "name_en": "Physical Oceanography",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Aeronautical and Astronautical Science and Technology",
+      "name_en": "Aeronautical and Astronautical Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Chemical Engineering",
+      "name_en": "Chemical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Computer Technology",
+      "name_en": "Computer Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Software Engineering",
+      "name_en": "Software Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Communication Engineering",
+      "name_en": "Communication Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Informatics and Communication Engineering",
+      "name_en": "Informatics and Communication Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Area Studies",
+      "name_en": "Area Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Environmental Management",
+      "name_en": "Environmental Management",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Environmental Science",
+      "name_en": "Environmental Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Ecology",
+      "name_en": "Ecology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Fine Art and Calligraphy",
+      "name_en": "Fine Art and Calligraphy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Design",
+      "name_en": "Design",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Music",
+      "name_en": "Music",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Integrated Circuit Engineering",
+      "name_en": "Integrated Circuit Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Integrated Circuit Science and Engineering",
+      "name_en": "Integrated Circuit Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Comparative Education",
+      "name_en": "Comparative Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Higher Education",
+      "name_en": "Higher Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Educational Development and Governance",
+      "name_en": "Educational Development and Governance",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "History of Education",
+      "name_en": "History of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Educational Psychology",
+      "name_en": "Educational Psychology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Curriculum and Teaching Methodology",
+      "name_en": "Curriculum and Teaching Methodology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Archaeology",
+      "name_en": "Archaeology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "World History",
+      "name_en": "World History",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Chinese History",
+      "name_en": "Chinese History",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Theory of Marxism",
+      "name_en": "Theory of Marxism",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Energy Storage",
+      "name_en": "Energy Storage",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Nuclear Engineering",
+      "name_en": "Nuclear Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Clean Energy Technology",
+      "name_en": "Clean Energy Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Advanced Energy",
+      "name_en": "Advanced Energy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Artificial Intelligent",
+      "name_en": "Artificial Intelligent",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Cognitive Science and Technology",
+      "name_en": "Cognitive Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Material Engineering",
+      "name_en": "Material Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Opto-Electronic Engineering",
+      "name_en": "Opto-Electronic Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Applied Chemistry",
+      "name_en": "Applied Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Ethnology",
+      "name_en": "Ethnology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Anthropology",
+      "name_en": "Anthropology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Social Work",
+      "name_en": "Social Work",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Demography",
+      "name_en": "Demography",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Sociology",
+      "name_en": "Sociology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Biology",
+      "name_en": "Biology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Mathematics",
+      "name_en": "Mathematics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Physical Education",
+      "name_en": "Physical Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Translation and Interpreting",
+      "name_en": "Translation and Interpreting",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Foreign Languages and Literatures",
+      "name_en": "Foreign Languages and Literatures",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Astronomy",
+      "name_en": "Astronomy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Energy Storage",
+      "name_en": "Energy Storage",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Opto-Electronic Information Engineering",
+      "name_en": "Opto-Electronic Information Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Microelectronics and Solid Electronics",
+      "name_en": "Microelectronics and Solid Electronics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Physics",
+      "name_en": "Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Pharmacy",
+      "name_en": "Pharmacy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Basic Medicine",
+      "name_en": "Basic Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Data Science in Health and Intellectual Medicine",
+      "name_en": "Data Science in Health and Intellectual Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Clinical Nursing",
+      "name_en": "Clinical Nursing",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Clinical Medicine*",
+      "name_en": "Clinical Medicine*",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Neurosciences",
+      "name_en": "Neurosciences",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Pharmacology",
+      "name_en": "Pharmacology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Integrated Traditional Chinese Medicine and Western Medicine",
+      "name_en": "Integrated Traditional Chinese Medicine and Western Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Philosophy",
+      "name_en": "Philosophy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Intellectual Property",
+      "name_en": "Intellectual Property",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Intellectual Property Law",
+      "name_en": "Intellectual Property Law",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Mechanical Engineering (MEng)",
+      "name_en": "Mechanical Engineering (MEng)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "name_en": "Mechanical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Control Engineering",
+      "name_en": "Control Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Instrument and Meter Engineering",
+      "name_en": "Instrument and Meter Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Intelligent Instrument",
+      "name_en": "Intelligent Instrument",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Comparative Literature and World Literature",
+      "name_en": "Comparative Literature and World Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Chinese Philology",
+      "name_en": "Chinese Philology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Theory of Literature and Art",
+      "name_en": "Theory of Literature and Art",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Linguistics and Applied Linguistics",
+      "name_en": "Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Ancient Chinese Literature",
+      "name_en": "Ancient Chinese Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Chinese Modern Contemporary Literature",
+      "name_en": "Chinese Modern Contemporary Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/Chinese_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-8184aee99390"
+    },
+    {
+      "name": "Applied Economics",
+      "name_en": "Applied Economics",
+      "level": "master",
+      "unit": "The Wang Yanan Institute for Studies in Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://imwise.xmu.edu.cn/Programs/EGCE.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Theoretical Economics",
+      "name_en": "Theoretical Economics",
+      "level": "master",
+      "unit": "School of Economics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://imwise.xmu.edu.cn/Programs/EGCE.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Fiscal and Tax Law",
+      "name_en": "Fiscal and Tax Law",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "International Law",
+      "name_en": "International Law",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Civil and Commercial Law",
+      "name_en": "Civil and Commercial Law",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Finance (Degree of Management)",
+      "name_en": "Finance (Degree of Management)",
+      "level": "master",
+      "unit": "Institute for Financial and Accounting Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "master",
+      "unit": "Institute for Financial and Accounting Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "International Relations",
+      "name_en": "International Relations",
+      "level": "master",
+      "unit": "Research School for Southeast Asian Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Chemical Engineering and Technology",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "master",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Chemistry",
+      "name_en": "Chemistry",
+      "level": "master",
+      "unit": "College of Chemistry and Chemical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Urban and Regional Planning",
+      "name_en": "Urban and Regional Planning",
+      "level": "master",
+      "unit": "School of Architecture and Civil Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Siming Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Marine Affairs",
+      "name_en": "Marine Affairs",
+      "level": "master",
+      "unit": "Coastal and Ocean Management Institute",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Environmental Management",
+      "name_en": "Environmental Management",
+      "level": "master",
+      "unit": "College of the Environment and Ecology",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Biology",
+      "name_en": "Biology",
+      "level": "master",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Xiang'an Campus",
+      "source_key": "directory-c1008fd9a85e"
+    },
+    {
+      "name": "Design",
+      "name_en": "Design",
+      "level": "master",
+      "unit": "Institute of Creativity and Innovation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://admissions.xmu.edu.cn/Programs/English_Medium_Master_s.htm",
+      "campus": "Zhangzhou Campus",
+      "source_key": "directory-c1008fd9a85e"
+    }
+  ]
+}

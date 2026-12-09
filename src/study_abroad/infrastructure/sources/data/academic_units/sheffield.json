@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "key": "sheffield",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Academic schools and departments | Departments, schools and services | The University of Sheffield",
+      "url": "https://sheffield.ac.uk/departments/academic",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Faculties at the University of Sheffield | Faculties | The University of Sheffield",
+      "url": "https://www.sheffield.ac.uk/faculty ; rewritten summary of https://sheffield.ac.uk/faculty",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Allied Health, Pharmacy, Nursing and Midwifery, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture and Landscape, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Arts and Humanities, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Biosciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Chemical, Materials and Biological Engineering, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Clinical Dentistry, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Clinical Psychology Unit",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Computer Science",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Oncology and Metabolism",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Economics",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Education, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Electrical and Electronic Engineering, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Engineering, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "English, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Health, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "History, Philosophy and Digital Humanities, school of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Management School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Mechanical, Aerospace and Civil Engineering, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Medicine and Population Health, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Psychology",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Geography and Planning",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Information, Journalism and Communication",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Languages, Arts and Societies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Mathematical and Physical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Sociological Studies, Politics and International Relations",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Science, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sheffield Centre for Interdisciplinary Biblical Studies (SCIBS)",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Social Sciences, Faculty of",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "The Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Work Psychology, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "International Faculty - Thessaloniki",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

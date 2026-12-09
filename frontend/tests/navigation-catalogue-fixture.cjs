@@ -1,4 +1,5 @@
 const assert = require('node:assert/strict')
+const {createHash, randomUUID} = require('node:crypto')
 
 const checkedAt = '2026-11-17T09:30:00Z'
 const intake = 'September 2027'
@@ -76,24 +77,73 @@ const previewApplication = application(203, third, '核对现场机器人的官�
 const chatId = id(211)
 const fixtureRoute = 'fixture'
 const previewJob = {
-  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 3, current_workflow_revision: 3,
+  job_id: id(212), chat_id: chatId, workflow_id: id(214), workflow_revision: 5, current_workflow_revision: 5,
   workflow_phase: 'preview_ready', request_revision: 2, request: {source_url: third.target.candidate_url, intake}, state: 'completed', attempts: 1,
-  session_route: fixtureRoute, current_stage: 'present_preview', last_committed_stage: 'present_preview',
+  session_route: fixtureRoute, current_stage: null, last_committed_stage: null,
   allowed_actions: ['show', 'save'], error_code: null, result_ref: id(217), preview: {draft: previewApplication.application.draft},
   result_application_id: null,
 }
 const blockedJob = {
   ...previewJob, job_id: id(213), workflow_id: id(215), workflow_phase: 'failed', request: {source_url: `${source}/blocked`, intake},
-  state: 'failed', current_stage: 'gather_sources', last_committed_stage: 'resolve_target', allowed_actions: ['show', 'retry'],
+  state: 'failed', allowed_actions: ['show'],
   error_code: 'source_unavailable', failure: {message: '合成官方来源无法访问'}, result_ref: null, preview: undefined,
 }
 const retainedPreviewJob = {
-  ...previewJob, job_id: id(216), workflow_revision: 1, request_revision: 1,
+  ...previewJob, job_id: id(216), workflow_revision: 3, request_revision: 1,
   request: {...previewJob.request, intake: 'September 2026'}, result_ref: id(218), allowed_actions: ['show'],
   preview: {draft: {...previewJob.preview.draft, target: {...third.target, intake: 'September 2026'}}},
 }
 
-function workspaceFixture({bookmarks = [], applications = [], activeJob = null} = {}) {
+function researchChatProjection(jobs, activeWorkflowId, bindingRevision, selectedApplicationId) {
+  const workflows = jobs.map(job => {
+    const active = job.workflow_id === activeWorkflowId
+    const workflowActions = job.workflow_phase === 'preview_ready' ? ['show', 'save', 'refresh'] : ['show']
+    return {
+      workflow_id: job.workflow_id, chat_id: job.chat_id, active,
+      workflow_revision: job.current_workflow_revision, request_revision: job.request_revision,
+      phase: job.workflow_phase, request: job.request, artifact_ref: job.result_ref,
+      label: '合成项目研究任务', pending_clarification: job.clarification ?? null,
+      result_application_id: job.result_application_id, saved: Boolean(job.result_application_id),
+      progress: {allowed_actions: active ? workflowActions : ['show', 'activate'],
+        current_stage: null, execution_state: 'legacy', error_code: job.error_code},
+    }
+  })
+  const summary = workflows.find(workflow => workflow.active) ?? null
+  // The server hashes the selection, binding and active summary revision. This synthetic chat has no turns or consent changes.
+  const context = [selectedApplicationId, false, activeWorkflowId, bindingRevision, summary?.workflow_revision ?? null, null, 0]
+  const contextRevision = createHash('sha256').update(`[${context.map(value => JSON.stringify(value)).join(', ')}]`).digest('hex')
+  return {context_revision: contextRevision, active_workflow_id: activeWorkflowId, workflow_binding_revision: bindingRevision,
+    selected_application_id: selectedApplicationId, workflow_selection_required: false,
+    workflow_summary: summary, workflows}
+}
+
+function researchJobList(jobs) {
+  return {jobs: jobs.map(({preview, ...job}) => job), limit: 50, has_more: false}
+}
+
+function assertResearchSave(payload, job, chat) {
+  assert.ok(job.allowed_actions.includes('save'))
+  assert.equal(payload.expected_context, chat.context_revision)
+  assert.equal(payload.expected_attempt, job.attempts)
+  assert.equal(payload.workflow_revision, job.workflow_revision)
+  assert.equal(payload.result_ref, job.result_ref)
+  assert.match(payload.action_id, /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/)
+}
+
+function journeyRecord(detail) {
+  if (detail.journey) return detail.journey
+  const {application_id, version, draft} = detail.application
+  const requirements = draft.requirements.map(r => ({requirement_id: r.requirement_id, text: r.text, complete: false}))
+  return {application_id, version, target: draft.target, stage: 'prepare', requirements, closed: false,
+    tasks: requirements.map(({requirement_id, text}) => ({kind: 'requirement', requirement_id, text})),
+    applicant_reported: false, submission: null, follow_up_at: null, result: null}
+}
+
+function workspaceFixture({bookmarks = [], applications = [], activeJob = null, watched = [], scholarshipDirectories = {}, programmeDirectories = {}} = {}) {
+  const watchedIds = new Set(watched)
+  const removals = new Map()
+  const savedUniversities = new Map()
+  const failUniversitySaves = new Set()
   const saved = new Map(bookmarks.map(item => [item.opportunity_id, snapshot(item)]))
   const records = new Map(applications.map(detail => [detail.application.application_id, detail]))
   const remaining = activeJob === previewJob ? blockedJob : previewJob
@@ -102,13 +152,59 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
   const unexpected = []
   const failing = new Set()
   const chatSummary = {session_id: chatId, title: 'Synthetic navigation chat', route: fixtureRoute, status: 'idle'}
-  const workflow = activeJob && {workflow_id: activeJob.workflow_id, workflow_revision: activeJob.workflow_revision, label: '合成项目研究任务',
-    phase: activeJob.workflow_phase, result_application_id: null, pending_clarification: null,
-    progress: {allowed_actions: activeJob.allowed_actions, current_stage: activeJob.current_stage,
-      execution_state: activeJob.state, error_code: activeJob.error_code}}
+  let activeWorkflowId = activeJob?.workflow_id ?? null
+  let bindingRevision = activeJob ? 2 : 0
+  let selectedApplicationId = null
+  // The retained preview is a previous job for the same workflow.
+  const researchChat = () => researchChatProjection(jobs.slice(0, 2), activeWorkflowId, bindingRevision, selectedApplicationId)
 
   function snapshot(item) {
     return {opportunity_id: item.opportunity_id, snapshot: item, current: item, note: '', revision: 1, status: 'saved', stale: false}
+  }
+
+  function explore(params) {
+    const country = params.get('country')
+    const matches = (...parts) => parts.filter(Boolean).join(' ').toLowerCase().includes((params.get('query') || '').toLowerCase())
+    const universityId = params.get('university_id')
+    const programmeOffset = Number(params.get('programme_offset') || 0)
+    const schools = universities.filter(u => (!universityId || u.university_id === universityId) && (params.get('tab') === 'scholarships' || !country || u.country === country))
+    const items = []
+    if (params.get('tab') === 'scholarships') {
+      for (const school of schools) {
+        const directory = scholarshipDirectories[school.university_id]
+        const sourced = (directory?.awards || []).map(row => ({...row, opportunity_id: null}))
+        const curated = entries.filter(e => e.kind === 'scholarship' && e.university_id === school.university_id)
+          .map(e => ({title: e.name, url: e.target.candidate_url, source_url: e.target.candidate_url, opportunity_id: e.opportunity_id}))
+        for (const item of [...sourced, ...curated].filter(row => matches(row.title))) {
+          const destination = item.destination_is_external ? item.destination_country ?? null : school.country
+          if (country && country !== destination) continue
+          const details = directory?.details?.filter(detail => detail.title === item.title && detail.url === item.url && detail.source_url === item.source_url) ?? []
+          items.push({...item, id: item.opportunity_id || createHash('sha256').update(school.university_id + item.title).digest('hex'),
+            university_name: school.name, university_id: school.university_id, country: destination, listing_country: school.country,
+            checked_on: item.checked_on ?? directory?.checked_on, details: details.length === 1 ? details[0] : null,
+            details_status: directory?.details_status === 'unavailable' ? 'unavailable' : details.length === 1 ? 'available' : 'not_indexed'})
+        }
+      }
+    } else {
+      for (const school of schools) {
+        const directory = programmeDirectories[school.university_id]
+        const sourced = (directory?.programmes || []).map(row => ({...row, levels: [row.level, ...(row.additional_levels || [])],
+          source_url: directory.sources.find(s => s.key === row.source_key)?.url,
+          checked_on: directory.sources.find(s => s.key === row.source_key)?.checked_on,
+          source_scope: directory.sources.find(s => s.key === row.source_key)?.scope}))
+        const curated = entries.filter(e => e.kind === 'programme' && e.university_id === school.university_id)
+          .map(e => ({name: e.name, levels: [e.target.qualification], url: e.target.candidate_url, subject: e.catalogue.subject, opportunity_id: e.opportunity_id}))
+        const programmes = [...curated, ...sourced].filter(row => matches(school.name, school.name_zh, school.country, row.name) &&
+          (!params.get('degree') || row.levels.includes(params.get('degree'))) && (!params.get('subject') || row.subject === params.get('subject')))
+        if (programmes.length) items.push({university: {...school, programme_directory_count: directory?.programmes.length ?? null,
+          scholarship_directory_count: scholarshipDirectories[school.university_id]?.awards.length ?? null},
+          programme_contributed_match: Boolean(params.get('degree') || params.get('subject') || !matches(school.name, school.name_zh, school.country)),
+          matching_programme_count: programmes.length, matching_programme_offset: programmeOffset,
+          matching_programmes: programmes.slice(programmeOffset, programmeOffset + 20)})
+      }
+    }
+    const offset = Number(params.get('offset') || 0), limit = Number(params.get('limit') || 25)
+    return {items: items.slice(offset, offset + limit), total: items.length, offset, limit, facets: {degrees: ['master'], subjects: ['Engineering']}}
   }
 
   async function handle(route) {
@@ -124,15 +220,32 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
     if (method === 'GET') {
       if (failing.has(path)) return fail(503, 'fixture_read_error', '合成读取失败，请重试')
       if (path === '/bootstrap') return ok({csrf: 'synthetic-navigation-token', route: fixtureRoute, mode: 'fixture'})
+      if (path === '/gmail') return ok({state:'disconnected',account:null,last_successful_check:null})
+      if (path === '/gmail/notifications') return ok([])
+      if (/^\/applications\/[a-f0-9-]+\/gmail$/.test(path)) return ok({drafts:[],attempts:[],threads:[],messages:[]})
       if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
-      if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [], quiet_now: false,
+      if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
         settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
+      if (path === '/catalogue/explore') return ok(explore(searchParams))
       if (path === '/catalogue') return ok(catalogue)
-      if (path === '/catalogue/universities') return ok(universities)
+      if (path === '/catalogue/universities') return ok(universities.map(item => ({...item,
+        scholarship_directory_count: scholarshipDirectories[item.university_id]?.awards.length ?? null,
+        programme_directory_count: programmeDirectories[item.university_id]?.programmes.length ?? null,
+      })))
+      const scholarshipDirectory = path.match(/^\/catalogue\/universities\/([\da-f-]+)\/scholarship-directory$/)
+      if (scholarshipDirectory) return ok(scholarshipDirectories[scholarshipDirectory[1]] ?? {sources: [], awards: [], checked_on: null})
+      const programmeDirectory = path.match(/^\/catalogue\/universities\/([\da-f-]+)\/programme-directory$/)
+      if (programmeDirectory) return ok(programmeDirectories[programmeDirectory[1]] ?? {sources: [], programmes: []})
+      const universityDetail = path.match(/^\/catalogue\/universities\/([\da-f-]+)$/)
+      if (universityDetail) return ok({...universities.find(item => item.university_id === universityDetail[1]),
+        enrichment: null, enrichment_status: 'not_indexed'})
+      if (path === '/saved/universities') return ok([...savedUniversities.values()])
       if (path === '/saved') return ok([...saved.values()])
+      if (path === '/funding-preparations') return ok([])
       if (path === '/documents') return ok([])
       if (path === '/library') return ok({entries: [], total_count: 0})
       if (path === '/profile') return ok(emptyProfile)
+      if (path === '/home/journey') return ok([...records.values()].map(journeyRecord))
       if (path === '/applications') return ok([...records.values()].map(record => record.application))
       if (path === '/plan') return ok([...records.values()].map(({application}) => ({
         application_id: application.application_id, version: application.version, target: application.draft.target,
@@ -141,56 +254,95 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null} 
       })))
       if (path.startsWith('/applications/') && records.has(path.split('/').at(-1))) return ok(records.get(path.split('/').at(-1)))
       if (path === '/chats') return ok(activeJob ? [chatSummary] : [])
-      if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, context_revision: 'synthetic-context',
-        reservation: false, error_code: null, pending: [], selected_application_id: null, workflow_selection_required: false,
-        cloud_consent: false, consent_revision: 0, workflow_summary: workflow, messages: [], workflows: [workflow], preparation: null, actions: [],
+      if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, ...researchChat(),
+        reservation: false, error_code: null, pending: [], cloud_consent: false, consent_revision: 0,
+        messages: [], preparation: null, actions: [],
       })
-      if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok({jobs, limit: 50, has_more: false})
+      if (activeJob && path === `/chats/${chatId}/research-jobs`) return ok(researchJobList(jobs))
       const job = jobs.find(item => path === `/chats/${chatId}/research-jobs/${item.job_id}`)
       if (job) return ok(job)
     }
 
+    const university = universities.find(item => path === `/saved/universities/${item.university_id}`)
+    if (university && ['PUT', 'DELETE'].includes(method)) {
+      const university_id = university.university_id
+      if (failUniversitySaves.has(university_id)) return fail(503, 'fixture_write_error', 'Synthetic save failure')
+      if (method === 'PUT') {
+        const savedSchool = savedUniversities.get(university_id) ?? {university_id, saved_at: checkedAt}
+        savedUniversities.set(university_id, savedSchool)
+        return ok({...savedSchool, saved: true})
+      }
+      savedUniversities.delete(university_id)
+      return ok({university_id, saved: false})
+    }
+
+    const watchedItem = entries.find(item => path === `/deadline-notifications/watch/${item.opportunity_id}`)
+    if (watchedItem && method === 'PATCH') {
+      assert(saved.has(watchedItem.opportunity_id))
+      if (payload.watch) watchedIds.add(watchedItem.opportunity_id)
+      else watchedIds.delete(watchedItem.opportunity_id)
+      return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
+        settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
+    }
     const item = entries.find(item => path === `/saved/${item.opportunity_id}`)
     if (item && method === 'PUT') {
       assert.equal(payload.expected_revision, 0)
       assert.ok(payload.action_id)
       assert.equal(saved.has(item.opportunity_id), false)
+      removals.delete(item.opportunity_id)
       saved.set(item.opportunity_id, snapshot(item))
       return ok(saved.get(item.opportunity_id))
     }
     if (item && method === 'DELETE') {
       assert.equal(searchParams.get('expected_revision'), String(saved.get(item.opportunity_id)?.revision))
       assert.ok(searchParams.get('action_id'))
+      const undo_id = randomUUID()
+      removals.set(item.opportunity_id, {undo_id, item: structuredClone(saved.get(item.opportunity_id)), watched: watchedIds.has(item.opportunity_id)})
       assert.ok(saved.delete(item.opportunity_id))
-      return ok({})
+      watchedIds.delete(item.opportunity_id)
+      return ok({undo_id, undo_expires_at: new Date(Date.now() + 300_000).toISOString()})
+    }
+    const noteItem = entries.find(item => path === `/saved/${item.opportunity_id}/note`)
+    if (noteItem && method === 'PUT') {
+      const current = saved.get(noteItem.opportunity_id)
+      if (!current || current.revision !== payload.expected_revision) return fail(409, 'saved_conflict', 'Synthetic note conflict')
+      Object.assign(current, {note: payload.note, revision: current.revision + 1})
+      return ok(current)
+    }
+    const undoItem = entries.find(item => path === `/saved/${item.opportunity_id}/undo`)
+    if (undoItem && method === 'POST') {
+      const removal = removals.get(undoItem.opportunity_id)
+      if (saved.has(undoItem.opportunity_id) || !removal || removal.undo_id !== payload.undo_id) return fail(409, 'saved_conflict', 'Synthetic Undo conflict')
+      const restored = {...removal.item, revision: removal.item.revision + 1}
+      saved.set(undoItem.opportunity_id, restored)
+      if (removal.watched) watchedIds.add(undoItem.opportunity_id)
+      removals.delete(undoItem.opportunity_id)
+      return ok(restored)
     }
     if (activeJob && method === 'POST' && path === `/chats/${chatId}/research-jobs/${previewJob.job_id}/save`) {
-      assert.equal(payload.result_ref, previewJob.result_ref)
-      assert.equal(payload.workflow_revision, previewJob.workflow_revision)
-      assert.equal(payload.expected_attempt, previewJob.attempts)
-      assert.ok(payload.action_id)
       const job = jobs.find(item => item.job_id === previewJob.job_id)
+      assertResearchSave(payload, job, researchChat())
       const applicationId = previewApplication.application.application_id
       records.set(applicationId, previewApplication)
       for (const item of jobs.filter(item => item.workflow_id === job.workflow_id)) {
         Object.assign(item, {allowed_actions: ['show'], workflow_phase: 'completed',
           current_workflow_revision: job.workflow_revision + 1, result_application_id: applicationId})
       }
-      if (workflow.workflow_id === job.workflow_id) Object.assign(workflow, {
-        phase: job.workflow_phase, result_application_id: applicationId, workflow_revision: job.current_workflow_revision,
-      })
-      job.application_id = applicationId
-      return ok(job)
+      activeWorkflowId = job.workflow_id
+      bindingRevision++
+      selectedApplicationId = applicationId
+      return ok({...job, application_id: applicationId})
     }
 
     unexpected.push(`${method} ${path}`)
     return fail(404, 'fixture_route_unhandled', '合成路由没有匹配')
   }
 
-  return {handle, saved, failing, requests, unexpected}
+  return {handle, saved, savedUniversities, failUniversitySaves, failing, requests, unexpected}
 }
 
 module.exports = {
   award, blockedJob, chatId, checkedAt, degree, firstApplication, fourth, institution,
   otherUniversities, previewApplication, previewJob, retainedPreviewJob, second, secondApplication, third, workspaceFixture,
+  assertResearchSave, researchChatProjection, researchJobList, journeyRecord,
 }

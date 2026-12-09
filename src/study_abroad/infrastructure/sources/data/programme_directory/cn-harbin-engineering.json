@@ -1,0 +1,1849 @@
+{
+  "schema_version": 1,
+  "key": "cn-harbin-engineering",
+  "sources": [
+    {
+      "key": "directory-f25fa64f3f97",
+      "label": "本科教学质量报告 — 目 录 第1章 本科教育基本情况............................................. 1 1.1学校概况 .................................................... 1 — 完成了2024版本科人才培养方案修订。以专业认证为抓手，加强专业内涵认识，",
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 42 accepted listings. Original source title: 本科教学质量报告 — 目 录 第1章 本科教育基本情况............................................. 1 1.1学校概况 .................................................... 1 — 完成了2024版本科人才培养方案修订。以专业认证为抓手，加强专业内涵认识，. Table/section headings: 本科教学质量报告 — 目 录 第1章 本科教育基本情况............................................. 1 1.1学校概况 .................................................... 1 — 完成了2024版本科人才培养方案修订。以专业认证为抓手，加强专业内涵认识，. Source link labels: 本科教学质量报告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-6c54b8138610",
+      "label": "学科专业目录-哈尔滨工程大学",
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 72 accepted listings. Original source title: 学科专业目录-哈尔滨工程大学. Table/section headings: 哈尔滨工程大学博士学位授权学科; 哈尔滨工程大学硕士学位授权学科; 哈尔滨工程大学本科专业一览表. Source link labels: 学科专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Authorisation list only, not a current admissions offer; ambiguous degree levels remain unspecified.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-bb5ca7f8c207",
+      "label": "专业目录",
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 59 accepted listings. Original source title: 专业目录. Table/section headings: 导航. Source link labels: 专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-074417937aa3",
+      "label": "Master Programs-哈尔滨工程大学留学生招生网",
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 31 accepted listings. Original source title: Master Programs-哈尔滨工程大学留学生招生网. Table/section headings: Master Programs. Source link labels: Master Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "船舶与海洋工程",
+      "name_zh": "船舶与海洋工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "港口航道与海岸工程",
+      "name_zh": "港口航道与海岸工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "飞行器动力工程",
+      "name_zh": "飞行器动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "轮机工程",
+      "name_zh": "轮机工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "探测制导与控制技术",
+      "name_zh": "探测制导与控制技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "水声工程",
+      "name_zh": "水声工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "核化工与核燃料工程",
+      "name_zh": "核化工与核燃料工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "海洋机器人",
+      "name_zh": "海洋机器人",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "飞行器设计与工程",
+      "name_zh": "飞行器设计与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "海洋信息工程",
+      "name_zh": "海洋信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "智慧海洋技术",
+      "name_zh": "智慧海洋技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://xxgk.hrbeu.edu.cn/_upload/article/files/cc/17/b3f41de84ae286b52914a469bb24/8ebffaaf-fa73-4114-99dd-9eedb0fd0992.pdf",
+      "source_key": "directory-f25fa64f3f97"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "船舶与海洋工程",
+      "name_zh": "船舶与海洋工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "体育教育训练学",
+      "name_zh": "体育教育训练学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "仪器科学与技术",
+      "name_zh": "仪器科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "水利工程",
+      "name_zh": "水利工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "船舶与海洋工程",
+      "name_zh": "船舶与海洋工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "航空宇航科学与技术",
+      "name_zh": "航空宇航科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "飞行器质量与可靠性",
+      "name_zh": "飞行器质量与可靠性",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "保密管理",
+      "name_zh": "保密管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "电磁场与无线技术",
+      "name_zh": "电磁场与无线技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "信息对抗技术",
+      "name_zh": "信息对抗技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "辐射防护与核安全",
+      "name_zh": "辐射防护与核安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hrbeu.edu.cn/rcpy1/xkzyml.htm",
+      "source_key": "directory-6c54b8138610"
+    },
+    {
+      "name": "船舶与海洋工程",
+      "name_zh": "船舶与海洋工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "港口航道与海岸工程",
+      "name_zh": "港口航道与海岸工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "海洋机器人",
+      "name_zh": "海洋机器人",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "飞行器设计与工程",
+      "name_zh": "飞行器设计与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "飞行器动力工程",
+      "name_zh": "飞行器动力工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "飞行器质量与可靠性",
+      "name_zh": "飞行器质量与可靠性",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "轮机工程",
+      "name_zh": "轮机工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "探测制导与控制技术",
+      "name_zh": "探测制导与控制技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "电子信息工程（水声）",
+      "name_zh": "电子信息工程（水声）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "水声工程",
+      "name_zh": "水声工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "保密管理",
+      "name_zh": "保密管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "电磁场与无线技术",
+      "name_zh": "电磁场与无线技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "信息对抗技术",
+      "name_zh": "信息对抗技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "辐射防护与核安全",
+      "name_zh": "辐射防护与核安全",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "核化工与核燃料工程",
+      "name_zh": "核化工与核燃料工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://ugs.hrbeu.edu.cn/2819/list.htm",
+      "source_key": "directory-bb5ca7f8c207"
+    },
+    {
+      "name": "船舶与海洋结构物设计制造 Design and Construction of Naval Architecture and Ocean Structure",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "力学 Mechanics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "土木工程 Civil Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "动力工程及工程热物理 Power Engineering and Engineering Thermophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "轮机工程 Marine Engine Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "控制科学与工程 Control Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "智能科学与技术 Intelligent Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "电气工程 Electrical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "水声工程 Underwater Acoustics Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "信息与通信工程 Information and Communication Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "计算机科学与技术 Computer Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "机械 工程 Mechanical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "设计学 Design Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "电子科学与技术 Electronic Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "管理科学与工程 Management Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "应用经济学 Applied Economics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "工商管理 Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "材料科学与工程 Materials Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "化学工程与 技术 Chemical Engineering and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "数学 Mathematics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "物理学 Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "光学工程 Optical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "外国语言文学 Foreign Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "英语笔译 English Translation",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "法学 Law",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "社会学 Sociology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "应用心理学 Applied Psychology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "国际中文教育 International Chinese Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "能源动力 Energy and Power (Nuclear Energy Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "马克思主义理论 Marxist Theory",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    },
+    {
+      "name": "体育教育训练学 Physical Education and Training",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyheu.hrbeu.edu.cn/en/Admission_Programs/Master_Programs.htm",
+      "source_key": "directory-074417937aa3"
+    }
+  ]
+}

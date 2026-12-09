@@ -1,0 +1,4082 @@
+{
+  "schema_version": 1,
+  "key": "wisconsin",
+  "sources": [
+    {
+      "key": "guide-undergraduate",
+      "label": "UW–Madison Undergraduate Guide degrees",
+      "url": "https://guide.wisc.edu/undergraduate/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Bachelor’s degrees listed in the 2026–27 Undergraduate Guide. Standalone certificates, secondary majors and the non-standalone Naval Science ROTC degree are excluded.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://admissions.wisc.edu/international/",
+        "scope": "Undergraduate application details for international first-year and transfer applicants."
+      }
+    },
+    {
+      "key": "guide-graduate",
+      "label": "UW–Madison Graduate Guide degrees",
+      "url": "https://guide.wisc.edu/graduate/#degreesmajorstext",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Award-bearing degrees in the 2026–27 Graduate Guide Degrees, Majors, and Named Options tab. Doctoral minors and certificates are outside this listing.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://grad.wisc.edu/apply/",
+        "scope": "Graduate admission resources including international transcripts, language proficiency, and programme-specific application requirements."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "African American Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/african-american-studies/african-american-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "African Cultural Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/african-cultural-studies/african-cultural-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "African Cultural Studies, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/african-cultural-studies/african-cultural-studies-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Agricultural and Applied Economics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/agricultural-applied-economics/agricultural-applied-economics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Agricultural and Applied Economics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/agricultural-applied-economics/agricultural-applied-economics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Agroecology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/agroecology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Agronomy, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/agronomy-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Agronomy, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/agronomy-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Animal and Dairy Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/animal-dairy-sciences/animal-dairy-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Animal and Dairy Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/animal-dairy-sciences/animal-dairy-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Animal Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/animal-dairy-sciences/animal-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Animal Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/animal-dairy-sciences/animal-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Anthropology, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/anthropology/anthropology-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Anthropology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/anthropology/anthropology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Anthropology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/anthropology/anthropology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Applied and Computational Mathematics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mathematics/applied-computational-mathematics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Applied Biotechnology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/applied-biotechnology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Art History, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/art-history/art-history-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Art History, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/art-history/art-history-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Art, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/art/art-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Art, MFA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/art/art-mfa/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Asian Languages and Cultures, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/asian-languages-cultures/asian-languages-cultures-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Asian Languages and Cultures, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/asian-languages-cultures/asian-languages-cultures-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Astronomy, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/astronomy/astronomy-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Astronomy, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/astronomy/astronomy-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Athletic Training, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/kinesiology/athletic-training-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/atmospheric-oceanic-sciences/atmospheric-oceanic-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/atmospheric-oceanic-sciences/atmospheric-oceanic-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Audiology Consortial Program with UW-Stevens Point, AuD",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/communication-sciences-disorders/audiology-consortial-program-uw-stevens-point-aud/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Audiology, AuD",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/communication-sciences-disorders/audiology-aud/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Bacteriology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/bacteriology/bacteriology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biochemistry, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biochemistry/biochemistry-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biochemistry, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biochemistry/biochemistry-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biological Systems Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biological-systems-engineering/biological-systems-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biological Systems Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biological-systems-engineering/biological-systems-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biomedical Data Science, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biostatistics-medical-informatics/biomedical-data-science-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biomedical Data Science, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biostatistics-medical-informatics/biomedical-data-science-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biomedical Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biomedical-engineering/biomedical-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biomedical Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/biomedical-engineering/biomedical-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biophysics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/biophysics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biophysics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/biophysics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Biotechnology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/biotechnology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Botany, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/botany/botany-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Botany, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/botany/botany-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Accounting and Business Analysis, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/accounting-information-systems/business-accounting-business-analysis-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Accounting, MAcc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/accounting-information-systems/business-accounting-macc/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Administration and Management, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-administration-management-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Analytics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-analytics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Arts and Creative Enterprise Leadership, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/management-human-resources/business-arts-creative-enterprise-leadership-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Data, Insights, and Analytics MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-data-insights-analytics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Executive, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-executive-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Finance, Investment, and Banking, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/finance/business-finance-investment-banking-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Finance, Investment, and Banking, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/finance/business-finance-investment-banking-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Financial Management and Accounting, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/accounting-information-systems/business-financial-management-accounting-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: General Management, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-general-management-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Management and Human Resources, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/management-human-resources/business-management-human-resources-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Marketing, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/marketing/business-marketing-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Operations and Technology Management, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/operations-information-management/business-operations-technology-management-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Real Estate and Urban Land Economics, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/real-estate-urban-land-economics/business-real-estate-urban-land-economics-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Real Estate and Urban Land Economics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/real-estate-urban-land-economics/business-real-estate-urban-land-economics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Risk Management and Insurance, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/risk-insurance/business-risk-management-insurance-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Supply Chain Management, MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/business-school-wide/business-supply-chain-management-mba/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Business: Supply Chain Management, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/operations-information-management/business-supply-chain-management-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cancer Biology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/oncology/cancer-biology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cancer Biology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/oncology/cancer-biology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cartography and Geographic Information Systems, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/geography/cartography-geographic-information-systems-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cellular and Molecular Biology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/cellular-molecular-biology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cellular and Molecular Biology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/cellular-molecular-biology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cellular and Molecular Pathology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pathology/cellular-molecular-pathology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Cellular and Molecular Pathology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pathology/cellular-molecular-pathology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Chemical Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/chemical-biological-engineering/chemical-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Chemical Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/chemical-biological-engineering/chemical-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Chemistry, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/chemistry/chemistry-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Chemistry, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/chemistry/chemistry-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Chinese, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/asian-languages-cultures/chinese-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Chinese, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/asian-languages-cultures/chinese-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering, MEng",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/civil-environmental-engineering-meng/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/civil-environmental-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Civil and Environmental Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/civil-environmental-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Classical and Ancient Near Eastern Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/classical-ancient-near-eastern-studies/classical-ancient-near-eastern-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Classical and Ancient Near Eastern Studies, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/classical-ancient-near-eastern-studies/classical-ancient-near-eastern-studies-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Clinical and Health Informatics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/institute-clinical-translational-research/clinical-health-informatics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Clinical Investigation, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/institute-clinical-translational-research/clinical-investigation-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Clinical Investigation, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/institute-clinical-translational-research/clinical-investigation-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Clinical Nutrition, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/food-nutritional-sciences/clinical-nutrition-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Clinical Rehabilitation Counseling, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/rehabilitation-psychology-special-education/clinical-rehabilitation-counseling-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Communication Arts, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/communication-arts/communication-arts-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Communication Arts, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/communication-arts/communication-arts-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Communication Sciences and Disorders, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/communication-sciences-disorders/communication-sciences-disorders-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Communication Sciences and Disorders, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/communication-sciences-disorders/communication-sciences-disorders-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Comparative Biomedical Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/veterinary-medicine-school-wide/comparative-biomedical-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Comparative Biomedical Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/veterinary-medicine-school-wide/comparative-biomedical-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Computer Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/computer-sciences/computer-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Computer Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/computer-sciences/computer-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Counseling Psychology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/counseling-psychology/counseling-psychology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Counseling, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/counseling-psychology/counseling-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Creative Writing, MFA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/english/creative-writing-mfa/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Curriculum and Instruction, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/curriculum-instruction/curriculum-instruction-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Curriculum and Instruction, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/curriculum-instruction/curriculum-instruction-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Dairy Science, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/animal-dairy-sciences/dairy-science-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Dairy Science, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/animal-dairy-sciences/dairy-science-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Dance, MFA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/dance/dance-mfa/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Data Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/computer-sciences/data-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Data Science, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/statistics/data-science-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Design + Innovation, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/engineering-college-wide/design-plus-innovation-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Ecology and Evolutionary Biology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/entomology/ecology-evolutionary-biology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Economics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/economics/economics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Economics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/economics/economics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Education: Instructional Coaching, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/education-instructional-coaching-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Educational Leadership and Policy Analysis, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-leadership-policy-analysis/educational-leadership-policy-analysis-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Educational Leadership and Policy Analysis, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-leadership-policy-analysis/educational-leadership-policy-analysis-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Educational Policy Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-policy-studies/educational-policy-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Educational Policy Studies, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-policy-studies/educational-policy-studies-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Educational Psychology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/educational-psychology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Educational Psychology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/educational-psychology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Electrical and Computer Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/electrical-computer-engineering/electrical-computer-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Electrical and Computer Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/electrical-computer-engineering/electrical-computer-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Endocrinology-Reproductive Physiology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/endocrinology-reproductive-physiology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Endocrinology-Reproductive Physiology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/endocrinology-reproductive-physiology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Engineering Management, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/engineering-college-wide/engineering-management-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Engineering Mechanics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mechanical-engineering/engineering-mechanics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Engineering Mechanics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mechanical-engineering/engineering-mechanics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Engineering, MEng",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/engineering-college-wide/engineering-meng/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "English, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/english/english-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "English, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/english/english-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Entomology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/entomology/entomology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Entomology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/entomology/entomology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Environment and Resources, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/environmental-studies/environment-resources-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Environment and Resources, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/environmental-studies/environment-resources-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Environmental Chemistry and Technology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/environmental-chemistry-technology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Environmental Chemistry and Technology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/environmental-chemistry-technology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Environmental Conservation, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/environmental-studies/environmental-conservation-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Environmental Remediation and Management, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/soil-environmental-sciences/environmental-remediation-management-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Epidemiology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/population-health-sciences/epidemiology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Epidemiology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/population-health-sciences/epidemiology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Financial Economics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/economics/financial-economics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Food Science, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/food-nutritional-sciences/food-science-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Food Science, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/food-nutritional-sciences/food-science-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Forestry, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/forest-wildlife-ecology/forestry-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Forestry, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/forest-wildlife-ecology/forestry-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "French, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/french-italian/french-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "French, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/french-italian/french-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Freshwater and Marine Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/integrative-biology/freshwater-marine-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Freshwater and Marine Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/integrative-biology/freshwater-marine-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Gender and Women's Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/gender-womens-studies/gender-womens-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Gender and Women's Studies, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/gender-womens-studies/gender-womens-studies-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Genetics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/genetics/genetics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Genetics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/genetics/genetics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Geography, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/geography/geography-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Geography, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/geography/geography-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Geological Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/geological-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Geological Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/civil-environmental-engineering/geological-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Geoscience, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/geoscience/geoscience-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Geoscience, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/geoscience/geoscience-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "German, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/german-nordic-slavic/german-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "German, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/german-nordic-slavic/german-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Health Services Research in Pharmacy, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pharmacy-school-wide/health-sciences-research-pharmacy-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Health Services Research in Pharmacy, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pharmacy-school-wide/health-services-research-pharmacy-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "History of Science, Medicine and Technology, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/history/history-science-medicine-technology-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "History of Science, Medicine and Technology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/history/history-science-medicine-technology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "History, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/history/history-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "History, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/history/history-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Horticulture, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/horticulture-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Horticulture, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/horticulture-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Human Ecology, MFA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/human-ecology-school-wide/human-ecology-mfa/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Human Ecology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/human-ecology-school-wide/human-ecology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Human Ecology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/human-ecology-school-wide/human-ecology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Industrial Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/industrial-systems-engineering/industrial-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Industrial Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/industrial-systems-engineering/industrial-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Information, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/information/information-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Information, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/information/information-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Integrative Biology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/integrative-biology/integrative-biology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Integrative Biology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/integrative-biology/integrative-biology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Interdisciplinary Theatre Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/english/interdisciplinary-theatre-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Interdisciplinary Theatre Studies, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/english/interdisciplinary-theatre-studies-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "International Public Affairs, MIPA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/lafollette-school-public-affairs/international-public-affairs-mipa/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Italian, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/french-italian/italian-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Italian, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/french-italian/italian-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Japanese, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/asian-languages-cultures/japanese-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Japanese, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/asian-languages-cultures/japanese-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Journalism and Mass Communication, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/journalism-mass-communication/journalism-mass-communication-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Kinesiology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/kinesiology/kinesiology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Kinesiology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/kinesiology/kinesiology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Landscape Architecture, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/planning-landscape-architecture/landscape-architecture-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Latin American, Caribbean, and Iberian Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/institute-regional-international-studies/latin-american-caribbean-iberian-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Learning Analytics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/learning-analytics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Library and Information Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/information/library-information-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Life Sciences Communication, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/life-sciences-communication/life-sciences-communication-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Linguistics, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/language-sciences/linguistics-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Linguistics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/language-sciences/linguistics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Manufacturing Systems Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/engineering-college-wide/manufacturing-systems-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Mass Communications, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/journalism-mass-communication/mass-communications-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Materials Science and Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/materials-science-engineering/materials-science-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Materials Science and Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/materials-science-engineering/materials-science-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Mathematics, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mathematics/mathematics-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Mathematics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mathematics/mathematics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Mechanical Engineering, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mechanical-engineering/mechanical-engineering-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Mechanical Engineering, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/mechanical-engineering/mechanical-engineering-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Medical Physics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medical-physics/medical-physics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Medical Physics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medical-physics/medical-physics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Microbiology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/bacteriology/microbiology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Microbiology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/bacteriology/microbiology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Molecular and Cellular Pharmacology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/molecular-cellular-pharmacology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Molecular and Cellular Pharmacology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/molecular-cellular-pharmacology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Molecular and Environmental Toxicology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/molecular-environmental-toxicology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Molecular and Environmental Toxicology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/molecular-environmental-toxicology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Music, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/music/music-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Music, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/music/music-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Music: Education, MM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/music/music-education-mm/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Music: Performance, DMA",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/music/music-performance-dma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Music: Performance, MM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/music/music-performance-mm/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Neuroscience, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/neuroscience-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Neuroscience, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/medicine-public-health-school-wide/neuroscience-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nuclear Engineering and Engineering Physics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/nuclear-engineering-engineering-physics/nuclear-engineering-engineering-physics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nuclear Engineering and Engineering Physics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/nuclear-engineering-engineering-physics/nuclear-engineering-engineering-physics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nursing Practice, DNP",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/nursing-school-wide/nursing-practice-dnp/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nursing, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/nursing-school-wide/nursing-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nursing, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/nursing-school-wide/nursing-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nutrition and Metabolism, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/food-nutritional-sciences/nutrition-metabolism-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Nutrition and Metabolism, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/food-nutritional-sciences/nutrition-metabolism-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Occupational Therapy, OTD",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/kinesiology/occupational-therapy-otd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pharmacy-school-wide/pharmaceutical-sciences-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pharmacy-school-wide/pharmaceutical-sciences-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Pharmacy, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/pharmacy-school-wide/pharmacy-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Philosophy, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/philosophy/philosophy-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Philosophy, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/philosophy/philosophy-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Physics, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/physics/physics-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Physics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/physics/physics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Physics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/physics/physics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Plant Breeding and Plant Genetics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/agricultural-life-sciences-college-wide/plant-breeding-plant-genetics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Plant Breeding and Plant Genetics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/agricultural-life-sciences-college-wide/plant-breeding-plant-genetics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Plant Pathology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-pathology/plant-pathology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Plant Pathology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-pathology/plant-pathology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Plant Science and Technology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/plant-science-technology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Plant Science and Technology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/plant-agroecosystem-sciences/plant-science-technology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Political Science, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/political-science/political-science-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Political Science, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/political-science/political-science-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Population Health, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/population-health-sciences/population-health-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Population Health, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/population-health-sciences/population-health-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Portuguese and Spanish, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/spanish-portuguese/portuguese-spanish-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Portuguese and Spanish, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/spanish-portuguese/portuguese-spanish-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Psychology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/psychology/psychology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Psychology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/psychology/psychology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Public Affairs, MPA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/lafollette-school-public-affairs/public-affairs-mpa/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Quantitative Economics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/economics/quantitative-economics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Quantum Computing, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/physics/quantum-computing-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Rehabilitation Counselor Education, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/rehabilitation-psychology-special-education/rehabilitation-counselor-education-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Russian, East European and Central Asian Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/institute-regional-international-studies/russian-east-european-central-asian-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Scandinavian Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/german-nordic-slavic/scandinavian-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Scandinavian Studies, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/german-nordic-slavic/scandinavian-studies-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "School Psychology, EdS",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/school-psychology-eds/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "School Psychology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/school-psychology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "School Psychology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-psychology/school-psychology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Science Communication, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/life-sciences-communication/science-communication-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Second Language Acquisition, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/language-institute/second-language-acquisition-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Slavic Languages and Literatures, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/german-nordic-slavic/slavic-languages-literatures-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Slavic Languages and Literatures, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/german-nordic-slavic/slavic-languages-literatures-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Social Welfare, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/social-work/social-welfare-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Social Work Advanced Standing, MSW",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/social-work/social-work-advanced-standing-msw/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Social Work, MSW",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/social-work/social-work-msw/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Sociology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/sociology/sociology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Sociology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/sociology/sociology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Soil Science, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/soil-environmental-sciences/soil-science-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Soil Science, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/soil-environmental-sciences/soil-science-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Southeast Asian Studies, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/institute-regional-international-studies/southeast-asian-studies-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Spanish, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/spanish-portuguese/spanish-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Spanish, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/spanish-portuguese/spanish-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Special Education Teacher Certification, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/rehabilitation-psychology-special-education/special-education-teacher-certification-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Special Education, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/rehabilitation-psychology-special-education/special-education-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Special Education, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/rehabilitation-psychology-special-education/special-education-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Special Graduate Committee, MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/special-graduate-committee-ma/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Special Graduate Committee, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/special-graduate-committee-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Special Graduate Committee, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/graduate-school-wide/special-graduate-committee-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Sports Leadership, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-leadership-policy-analysis/sports-leadership-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Statistics, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/statistics/statistics-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Statistics, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/statistics/statistics-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Urban and Regional Planning, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/planning-landscape-architecture/urban-regional-planning-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Urban and Regional Planning, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/planning-landscape-architecture/urban-regional-planning-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Water Resources Management, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/environmental-studies/water-resources-management-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Wildlife Ecology, MS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/forest-wildlife-ecology/wildlife-ecology-ms/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Wildlife Ecology, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/forest-wildlife-ecology/wildlife-ecology-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Wisconsin Idea Executive Educational Leadership Preparation Program, EdS",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-leadership-policy-analysis/wisconsin-idea-executive-educational-leadership-preparation-program-eds/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Wisconsin Idea Executive Educational Leadership Preparation Program, PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://guide.wisc.edu/graduate/educational-leadership-policy-analysis/wisconsin-idea-executive-educational-leadership-preparation-program-phd/",
+      "source_key": "guide-graduate"
+    },
+    {
+      "name": "Agricultural and Applied Economics, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/agricultural-applied-economics/agricultural-applied-economics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Agricultural Business Management, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/agricultural-applied-economics/agricultural-business-management-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Agroecology, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/plant-agroecosystem-sciences/agroecology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Agronomy, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/plant-agroecosystem-sciences/agronomy-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Animal and Veterinary Biosciences, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/animal-dairy-sciences/animal-veterinary-biosciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Animal Sciences, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/animal-dairy-sciences/animal-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biochemistry, BS (CALS)",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/biochemistry/biochemistry-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biological Systems Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/biological-systems-engineering/biological-systems-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biology, BS (CALS)",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/bacteriology/biology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Community and Environmental Sociology, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/community-environmental-sociology/community-environmental-sociology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Dairy and Food Animal Management, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/animal-dairy-sciences/dairy-food-animal-management-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Dairy Science, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/animal-dairy-sciences/dairy-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Entomology, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/entomology/entomology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Environmental Sciences, BS (CALS)",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/soil-environmental-sciences/environmental-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Food Science, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/food-nutritional-sciences/food-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Forest Science, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/forest-wildlife-ecology/forest-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Genetics and Genomics, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/genetics/genetics-genomics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Global Health, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/entomology/global-health-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Horticulture, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/plant-agroecosystem-sciences/horticulture-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Individual Major, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/college-wide/individual-major-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Life Sciences Communication, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/life-sciences-communication/life-sciences-communication-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Microbiology, BS (CALS)",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/bacteriology/microbiology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Nutritional Sciences, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/food-nutritional-sciences/nutritional-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Nutritional Sciences, BS Nutrition and Dietetics",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/food-nutritional-sciences/nutritional-sciences-bs-nutrition-dietetics/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Plant Pathology, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/plant-pathology/plant-pathology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Plant Science and Technology, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/plant-agroecosystem-sciences/plant-science-technology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Soil Science, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/soil-environmental-sciences/soil-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Wildlife Ecology, BS",
+      "level": "bachelor",
+      "unit": "College of Agricultural and Life Sciences",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/agricultural-life-sciences/forest-wildlife-ecology/wildlife-ecology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Aerospace Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/mechanical-engineering/aerospace-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biomedical Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/biomedical-engineering/biomedical-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chemical Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/chemical-biological-engineering/chemical-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Civil Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/civil-environmental-engineering/civil-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Computer Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/electrical-computer-engineering/computer-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Electrical Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/electrical-computer-engineering/electrical-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Engineering Mechanics, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/mechanical-engineering/engineering-mechanics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Engineering Physics, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/nuclear-engineering-engineering-physics/engineering-physics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Environmental Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/civil-environmental-engineering/environmental-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Geological Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/civil-environmental-engineering/geological-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Industrial Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/industrial-systems-engineering/industrial-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/materials-science-engineering/materials-science-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/mechanical-engineering/mechanical-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Nuclear Engineering, BS",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/engineering/nuclear-engineering-engineering-physics/nuclear-engineering-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "African American Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/african-american-studies/african-american-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "African American Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/african-american-studies/african-american-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "African Cultural Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/african-cultural-studies/african-cultural-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "African Cultural Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/african-cultural-studies/african-cultural-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Anthropology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/anthropology/anthropology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Anthropology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/anthropology/anthropology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Applied Mathematics, Engineering, and Physics, BS AMEP",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/mathematics/applied-mathematics-engineering-physics-bs-amep/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Applied Social Science, BLS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/applied-social-science-bls/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Art History, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/art-history/art-history-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Art History, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/art-history/art-history-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Asian Languages and Cultures, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/asian-languages-cultures-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Asian Languages and Cultures, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/asian-languages-cultures-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Astronomy–Physics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/astronomy/astronomy-physics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Astronomy–Physics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/astronomy/astronomy-physics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/atmospheric-oceanic-sciences/atmospheric-oceanic-sciences-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/atmospheric-oceanic-sciences/atmospheric-oceanic-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biochemistry, BA (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/biochemistry-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biochemistry, BS (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/biochemistry-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biology, BA (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/biology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Biology, BS (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/biology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Botany, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/botany/botany-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Botany, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/botany/botany-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Cartography and Geographic Information Systems, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/geography/cartography-geographic-information-systems-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Cartography and Geographic Information Systems, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/geography/cartography-geographic-information-systems-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chemistry, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/chemistry/chemistry-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chemistry, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/chemistry/chemistry-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chicanx/e and Latinx/e Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/chicanxe-latinxe-studies/chicanxe-latinxe-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chicanx/e and Latinx/e Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/chicanxe-latinxe-studies/chicanxe-latinxe-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chinese, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/chinese-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Chinese, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/chinese-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Classical Humanities, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/classics-ancient-near-eastern-studies/classical-humanities-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Classical Humanities, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/classics-ancient-near-eastern-studies/classical-humanities-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Classics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/classics-ancient-near-eastern-studies/classics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Classics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/classics-ancient-near-eastern-studies/classics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Communication Arts, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/communication-arts/communication-arts-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Communication Arts, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/communication-arts/communication-arts-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Communication Sciences and Disorders, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/communication-sciences-disorders/communication-sciences-disorders-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Communication Sciences and Disorders, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/communication-sciences-disorders/communication-sciences-disorders-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Computer Sciences, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/computer-sciences/computer-sciences-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Computer Sciences, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/computer-sciences/computer-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Conservation Biology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/botany/conservation-biology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Conservation Biology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/botany/conservation-biology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Data Science, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/statistics/data-science-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Data Science, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/statistics/data-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Economics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/economics/economics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Economics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/economics/economics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "English, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/english/english-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "English, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/english/english-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Environmental Sciences, BA (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/atmospheric-oceanic-sciences/environmental-sciences-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Environmental Sciences, BS (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/atmospheric-oceanic-sciences/environmental-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "French, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/french-italian/french-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "French, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/french-italian/french-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Gender and Women's Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/gender-womens-studies/gender-womens-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Gender and Women's Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/gender-womens-studies/gender-womens-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Geography, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/geography/geography-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Geography, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/geography/geography-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Geology and Geophysics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/geoscience/geology-geophysics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Geology and Geophysics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/geoscience/geology-geophysics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "German, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/german-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "German, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/german-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "History, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/history/history-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "History, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/history/history-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Individual Major, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/individual-major-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Individual Major, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/individual-major-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Information Science, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/information/information-science-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Information Science, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/information/information-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "International Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/institute-regional-international-studies/international-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "International Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/institute-regional-international-studies/international-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Italian, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/french-italian/italian-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Italian, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/french-italian/italian-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Japanese, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/japanese-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Japanese, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/japanese-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Jewish Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/center-jewish-studies/jewish-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Jewish Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/center-jewish-studies/jewish-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Journalism, JBA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/journalism-mass-communication/journalism-mass-communication-jba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Journalism, JBS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/journalism-mass-communication/journalism-mass-communication-jbs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Korean Language and Culture, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/korean-language-culture-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Korean Language and Culture, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/asian-languages-cultures/korean-language-culture-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Landscape and Urban Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/planning-landscape-architecture/landscape-urban-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Landscape and Urban Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/planning-landscape-architecture/landscape-urban-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Landscape Architecture, BLA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/planning-landscape-architecture/landscape-architecture-bla/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Latin American, Caribbean, and Iberian Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/institute-regional-international-studies/latin-american-caribbean-iberian-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Latin American, Caribbean, and Iberian Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/institute-regional-international-studies/latin-american-caribbean-iberian-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Latin, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/classics-ancient-near-eastern-studies/latin-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Latin, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/classics-ancient-near-eastern-studies/latin-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Legal Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/center-law-society-justice/legal-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Legal Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/center-law-society-justice/legal-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Linguistics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/language-sciences/linguistics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Linguistics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/language-sciences/linguistics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Mathematics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/mathematics/mathematics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Mathematics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/mathematics/mathematics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Microbiology, BA (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/microbiology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Microbiology, BS (L&S)",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/college-wide/microbiology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Molecular and Cell Biology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/molecular-cell-biology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Molecular and Cell Biology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/molecular-cell-biology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Music, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/music/music-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Music, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/music/music-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Music: Education, BM",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/music/music-education-bm/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Music: Performance, BM",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/music/music-performance-bm/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Neurobiology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/neurobiology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Neurobiology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/neurobiology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Philosophy, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/philosophy/philosophy-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Philosophy, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/philosophy/philosophy-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Physics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/physics/physics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Physics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/physics/physics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Polish, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/polish-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Polish, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/polish-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Political Science, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/political-science/political-science-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Political Science, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/political-science/political-science-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Portuguese, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/spanish-portuguese/portuguese-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Portuguese, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/spanish-portuguese/portuguese-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Psychology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/psychology/psychology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Psychology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/psychology/psychology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Public Policy, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/lafollette-school-public-affairs/public-policy-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Public Policy, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/lafollette-school-public-affairs/public-policy-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Religious Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/religious-studies/religious-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Religious Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/religious-studies/religious-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Russian, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/russian-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Russian, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/russian-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Scandinavian Studies, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/scandinavian-studies-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Scandinavian Studies, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/german-nordic-slavic/scandinavian-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Social Welfare, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/social-work/social-welfare-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Social Welfare, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/social-work/social-welfare-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Social Work, BSW",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/social-work/social-work-bsw/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Sociology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/sociology/sociology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Sociology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/sociology/sociology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Spanish, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/spanish-portuguese/spanish-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Spanish, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/spanish-portuguese/spanish-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Statistics, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/statistics/statistics-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Statistics, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/statistics/statistics-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Zoology, BA",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/zoology-ba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Zoology, BS",
+      "level": "bachelor",
+      "unit": "College of Letters & Science",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/letters-science/integrative-biology/zoology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Art Education, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/art/art-education-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Art, BFA",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/art/art-bfa/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Art, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/art/art-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Dance, BFA",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/dance/dance-bfa/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Dance, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/dance/dance-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Educational Policy Studies, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/educational-policy-studies/educational-policy-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Elementary Education and Special Education, BSE",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/rehabilitation-psychology-special-education/elementary-education-special-education-bse/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Elementary Education, BSE",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/curriculum-instruction/elementary-education-bse/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Health Promotion and Health Equity, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/kinesiology/health-promotion-health-equity-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Individual Major, BSE",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/school-wide/individual-major-bse/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Kinesiology, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/kinesiology/kinesiology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Physical Education, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/kinesiology/physical-education-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Rehabilitation Psychology, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/rehabilitation-psychology-special-education/rehabilitation-psychology-bse/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Special Education, BSE",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/rehabilitation-psychology-special-education/special-education-bse/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Theatre and Drama, BS",
+      "level": "bachelor",
+      "unit": "School of Education",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/education/theatre-drama/theatre-drama-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Community and Organizational Development, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/civil-society-community-studies/community-organizational-development-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Consumer Behavior and Marketplace Studies, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/consumer-science/consumer-behavior-marketplace-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Consumer Finance and Financial Planning, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/consumer-science/consumer-finance-financial-planning-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Consumer Marketplace Studies, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/consumer-science/consumer-marketplace-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Design, Innovation, and Society, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/design-studies/design-innovation-society-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Human Development and Family Studies, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/human-development-family-studies/human-development-family-studies-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Individual Major, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/school-wide/individual-major-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Interior Architecture, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/design-studies/interior-architecture-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Personal Finance, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/consumer-science/personal-finance-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Textiles and Fashion Design, BS",
+      "level": "bachelor",
+      "unit": "School of Human Ecology",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/human-ecology/design-studies/textiles-fashion-design-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Nursing, BSN",
+      "level": "bachelor",
+      "unit": "School of Nursing",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/nursing/nursing/nursing-bsn/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Nursing, BSN (Accelerated Program)",
+      "level": "bachelor",
+      "unit": "School of Nursing",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/nursing/nursing/nursing-accelerated-program-bsn/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Nursing, BSN (Collaborative Program)",
+      "level": "bachelor",
+      "unit": "School of Nursing",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/nursing/nursing/nursing-collaborative-program-bsn/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Pharmaceutical Sciences, BS",
+      "level": "bachelor",
+      "unit": "School of Pharmacy",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/pharmacy/pharmacy/pharmaceutical-sciences-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Pharmacology and Toxicology, BS",
+      "level": "bachelor",
+      "unit": "School of Pharmacy",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/pharmacy/pharmacy/pharmacology-toxicology-bs/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business Administration: Human Resources, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/management-human-resources/business-administration-human-resources-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business Administration: Management, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/management-human-resources/business-administration-management-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business Administration: Marketing, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/marketing/business-administration-marketing-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Accounting, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/accounting-information-systems/business-accounting-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Actuarial Science, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/risk-insurance/business-actuarial-science-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Entrepreneurship, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/management-human-resources/business-entrepreneurship-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Finance, Investment, and Banking, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/finance/business-finance-investment-banking-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Human Resource Management, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/management-human-resources/business-human-resource-management-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Information Systems, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/operations-information-management/business-information-systems-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: International Business, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/international-business/business-international-business-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Management and Human Resources, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/management-human-resources/business-management-human-resources-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Management, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/management-human-resources/business-management-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Marketing, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/marketing/business-marketing-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Operations and Technology Management, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/operations-information-management/business-operations-technology-management-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Real Estate and Urban Land Economics, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/real-estate-urban-land-economics/business-real-estate-urban-land-economics-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Risk Management and Insurance, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/risk-insurance/business-risk-management-insurance-bba/",
+      "source_key": "guide-undergraduate"
+    },
+    {
+      "name": "Business: Supply Chain Management, BBA",
+      "level": "bachelor",
+      "unit": "Wisconsin School of Business",
+      "languages": [],
+      "url": "https://guide.wisc.edu/undergraduate/business/operations-information-management/business-supply-chain-management-bba/",
+      "source_key": "guide-undergraduate"
+    }
+  ]
+}

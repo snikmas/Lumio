@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "key": "anu",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Academic Colleges | Australian National University",
+      "url": "https://www.anu.edu.au/about/academic-colleges",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Schools & Centres | ANU College of Arts & Social Sciences",
+      "url": "https://cass.anu.edu.au/research/schools-centres",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "ANU College of Arts & Social Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Research School of Humanities & the Arts",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "Research School of Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "ANU College of Asia & the Pacific",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Australian Centre on China in the World",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Asia & the Pacific"
+    },
+    {
+      "name": "Coral Bell School of Asia Pacific Affairs",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Asia & the Pacific"
+    },
+    {
+      "name": "School of Culture, History & Language",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Asia & the Pacific"
+    },
+    {
+      "name": "ANU College of Business & Economics",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Research School of Accounting",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Business & Economics"
+    },
+    {
+      "name": "Research School of Economics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Business & Economics"
+    },
+    {
+      "name": "Research School of Finance, Actuarial Studies & Statistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Business & Economics"
+    },
+    {
+      "name": "Research School of Management",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Business & Economics"
+    },
+    {
+      "name": "ANU College of Law, Governance & Policy",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "ANU Law School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Law, Governance & Policy"
+    },
+    {
+      "name": "ANU Crawford School of Public Policy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Law, Governance & Policy"
+    },
+    {
+      "name": "School of Regulation & Global Governance (RegNet)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Law, Governance & Policy"
+    },
+    {
+      "name": "National Centre for Epidemiology & Population Health",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Law, Governance & Policy"
+    },
+    {
+      "name": "ANU College of Science & Medicine",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Medicine & Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "John Curtin School of Medical Research",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "Research School of Astronomy & Astrophysics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "Research School of Biology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "Research School of Chemistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "Research School of Earth Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "Research School of Physics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Science & Medicine"
+    },
+    {
+      "name": "ANU College of Systems & Society",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Australian National Centre for the Public Awareness of Science",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Systems & Society"
+    },
+    {
+      "name": "Fenner School of Environment & Society",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Systems & Society"
+    },
+    {
+      "name": "Mathematical Sciences Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Systems & Society"
+    },
+    {
+      "name": "School of Computing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Systems & Society"
+    },
+    {
+      "name": "School of Cybernetics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Systems & Society"
+    },
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "ANU College of Systems & Society"
+    },
+    {
+      "name": "Gender Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Global Institute for Women's Leadership",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Archaeology and Anthropology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Art and Design",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Demography",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of History",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Literature, Languages and Linguistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Philosophy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Politics & International Relations",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "School of Sociology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "Australian Centre for Indigenous History",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "Australian National Dictionary Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    },
+    {
+      "name": "Centre for Arab and Islamic Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": "ANU College of Arts & Social Sciences"
+    }
+  ]
+}

@@ -16,7 +16,13 @@ from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import urlsplit
 
+from study_abroad.infrastructure.local_activity import (
+    JsonlSummaryReader,
+    SummaryObserver,
+    summary_observation,
+)
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.providers.execution import check_execution
 from study_abroad.infrastructure.tracing import traced
 
 MODEL = "gpt-6-luna"
@@ -240,24 +246,71 @@ def _discovery_schema(schema: dict) -> bool:
     )
 
 
+class _TerminalErrors:
+    """Read only explicit failure records, never scan model/tool text for keywords."""
+
+    def __init__(self):
+        self.offsets = [0, 0]
+        self.pending = [b"", b""]
+
+    def check(self, diagnostic, events):
+        for index, stream in enumerate((diagnostic, events)):
+            size = os.fstat(stream.fileno()).st_size
+            if size == self.offsets[index]:
+                continue
+            chunk = os.pread(stream.fileno(), size - self.offsets[index], self.offsets[index])
+            self.offsets[index] += len(chunk)
+            lines = (self.pending[index] + chunk).split(b"\n")
+            self.pending[index] = lines.pop()
+            # A complete JSON error object is authoritative even without a final newline.
+            if index == 1 and self.pending[index]:
+                lines.append(self.pending[index])
+            for line in lines:
+                final = False
+                if index == 0:
+                    # Native CLI fatal diagnostics, not echoed prompts or tool output.
+                    if not line.lower().startswith(b"error:"):
+                        continue
+                    message = line
+                else:
+                    try:
+                        event = json.loads(line)
+                    except (ValueError, UnicodeError):
+                        continue
+                    if not isinstance(event, dict) or event.get("type") not in {
+                        "error", "turn.failed",
+                    }:
+                        continue
+                    final = event["type"] == "turn.failed"
+                    message = json.dumps(event.get("error", event.get("message", ""))).encode()
+                if not final and any(
+                    notice in message.lower() for notice in (b"reconnecting", b"retrying")
+                ):
+                    continue
+                raise _provider_failure(message)
+
+
 class CodexSubscriptionClient:
     """Use an explicitly selected model/high through ChatGPT login, without fallback."""
 
     def __init__(
         self,
         *,
-        timeout_seconds: float = 120,
+        timeout_seconds: float | None = None,
         login_timeout_seconds: float = 10,
         context_scope: str = "public_sources",
         model: str = MODEL,
     ) -> None:
-        if (
-            not math.isfinite(timeout_seconds)
-            or not math.isfinite(login_timeout_seconds)
-            or timeout_seconds <= 0
-            or login_timeout_seconds <= 0
-        ):
-            raise ValueError("Provider timeouts must be positive.")
+        for value, optional in ((timeout_seconds, True), (login_timeout_seconds, False)):
+            if value is None and optional:
+                continue
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, (int, float))
+                or not math.isfinite(value)
+                or value <= 0
+            ):
+                raise ValueError("Provider timeouts must be positive finite numbers.")
         self.timeout_seconds = timeout_seconds
         self.login_timeout_seconds = login_timeout_seconds
         if context_scope not in {"public_sources", "chat"}:
@@ -266,6 +319,9 @@ class CodexSubscriptionClient:
         if model not in SUBSCRIPTION_MODELS.values():
             raise ValueError("Unsupported subscription model; select Luna or GPT-6.1 Sol.")
         self.model = model
+        self.last_usage = None
+
+    usage_format = "codex"
 
     @property
     def route(self):
@@ -277,11 +333,14 @@ class CodexSubscriptionClient:
         *,
         cwd: Path,
         stdin: BinaryIO,
-        timeout: float,
+        timeout: float | None,
         output_path: Path | None = None,
     ) -> tuple[int, bytes]:
         with tempfile.TemporaryFile() as diagnostic, tempfile.TemporaryFile() as events:
             event_limit = MAX_EVENT_BYTES if output_path is not None else MAX_DIAGNOSTIC_BYTES
+            summary = SummaryObserver(self.route, "Provider reasoning summary")
+            reader = JsonlSummaryReader(summary) if output_path is not None else None
+            terminal_errors = _TerminalErrors() if output_path is not None else None
 
             def check_limits():
                 if os.fstat(diagnostic.fileno()).st_size > MAX_DIAGNOSTIC_BYTES:
@@ -312,6 +371,7 @@ class CodexSubscriptionClient:
                 # events available for safe classification, never for display.
                 return stderr + b"\n" + stdout
 
+            check_execution()
             try:
                 process = subprocess.Popen(
                     argv,
@@ -328,29 +388,58 @@ class CodexSubscriptionClient:
                     "subscription_unavailable",
                     "Could not start the selected subscription provider.",
                 ) from None
-            deadline = time.monotonic() + timeout
             try:
+                deadline = time.monotonic() + timeout if timeout is not None else None
                 while True:
+                    check_execution()
                     check_limits()
-                    remaining = deadline - time.monotonic()
-                    if remaining <= 0:
-                        failure = _provider_failure(captured_diagnostics())
-                        if failure.code != "provider_failure":
-                            raise failure
-                        raise SubscriptionError(
-                            "provider_timeout", "The selected subscription provider timed out."
-                        )
+                    if reader:
+                        reader.drain(events)
+                    if terminal_errors:
+                        terminal_errors.check(diagnostic, events)
+                    poll_timeout = 0.05
+                    if deadline is not None:
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            failure = _provider_failure(captured_diagnostics())
+                            if failure.code != "provider_failure":
+                                raise failure
+                            raise SubscriptionError(
+                                "provider_timeout", "The selected subscription provider timed out."
+                            )
+                        poll_timeout = min(poll_timeout, remaining)
                     try:
-                        returncode = process.wait(timeout=min(0.05, remaining))
+                        returncode = process.wait(timeout=poll_timeout)
                         break
                     except subprocess.TimeoutExpired:
                         continue
                 # Recheck fast-exiting children too, not only the next poll.
+                check_execution()
                 check_limits()
+                if terminal_errors:
+                    terminal_errors.check(diagnostic, events)
+                if reader:
+                    reader.drain(events)
+                    reader.finish()
                 return returncode, captured_diagnostics()
             except BaseException:
                 _terminate(process)
+                if reader:
+                    # The child is reaped: preserve already-reported usage even
+                    # when another output stream failed its bound. Never parse
+                    # an oversized event stream or replace the original failure.
+                    try:
+                        if os.fstat(events.fileno()).st_size <= event_limit:
+                            reader.drain(events)
+                            reader.finish()
+                    except Exception:
+                        pass
                 raise
+            finally:
+                if reader:
+                    self.last_usage = reader.usage
+                    if summary.enabled:
+                        summary.finish()
 
     @traced("codex.complete", "llm", provider="openai", model=lambda client: client.model)
     def complete(
@@ -370,6 +459,7 @@ class CodexSubscriptionClient:
         The CLI constrains generation with the schema. This adapter verifies a JSON
         object only; callers must validate its domain fields with their own models.
         """
+        self.last_usage = None
         try:
             return self._complete(
                 system_prompt=system_prompt, payload=payload, schema=schema, web_search=web_search
@@ -447,6 +537,8 @@ class CodexSubscriptionClient:
             schema_path.write_text(schema_text, encoding="utf-8")
             argv = [
                 binary,
+                # A bounded provider request must not inherit or wait on the app's daemon.
+                "--no-daemon",
                 "exec",
                 "--json",
                 "--ignore-user-config",
@@ -473,6 +565,8 @@ class CodexSubscriptionClient:
                 'web_search="live"' if web_search else 'web_search="disabled"',
             ):
                 argv.extend(("-c", setting))
+            if summary_observation.get():
+                argv.extend(("-c", 'model_reasoning_summary="concise"'))
             for feature in _DISABLED_FEATURES:
                 argv.extend(("--disable", feature))
             argv.append("-")

@@ -1,0 +1,188 @@
+{
+  "university_id": "ucl",
+  "sources": [
+    {
+      "url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding",
+      "coverage": "partial",
+      "note": "Explicit named awards from official indexed university page; direct public fetch returned 403. Scholarships finder is a widget placeholder, so full university/faculty coverage has not been established."
+    },
+    {
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "coverage": "partial",
+      "note": "Explicit named awards from official indexed university page; direct public fetch returned 403. Scholarships finder is a widget placeholder, so full university/faculty coverage has not been established."
+    },
+    {
+      "url": "https://www.ucl.ac.uk/study/student-finances/funding/funding-postgraduate-research-courses",
+      "coverage": "partial",
+      "note": "Explicit named awards from official indexed university page; direct public fetch returned 403. Scholarships finder is a widget placeholder, so full university/faculty coverage has not been established."
+    },
+    {
+      "url": "https://www.ucl.ac.uk/scholarships/ucl-global-scholarships",
+      "coverage": "partial",
+      "note": "Explicit named awards from official indexed university page; direct public fetch returned 403. Scholarships finder is a widget placeholder, so full university/faculty coverage has not been established."
+    },
+    {
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "coverage": "partial",
+      "note": "Explicit named awards from official indexed university page; direct public fetch returned 403. Scholarships finder is a widget placeholder, so full university/faculty coverage has not been established."
+    },
+    {
+      "url": "https://www.ucl.ac.uk/scholarships/scholarships-finder",
+      "coverage": "blocked",
+      "note": "Official indexed HTML contains Scholarships finder Widget Placeholder 2027; no award rows. Direct public HTTP fetch returned 403. No awards inferred from navigation."
+    }
+  ],
+  "awards": [
+    {
+      "title": "African Graduate Scholarship",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Aga Khan Foundation Scholarship",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "AHRC Doctoral Landscape Award",
+      "url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding"
+    },
+    {
+      "title": "Bloomfield Scholarship",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Cannon Collins Trust Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Chevening Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Commonwealth Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Commonwealth Share Scholarship scheme",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Doctoral School Fellowship",
+      "url": "https://www.ucl.ac.uk/study/student-finances/funding/funding-postgraduate-research-courses",
+      "source_url": "https://www.ucl.ac.uk/study/student-finances/funding/funding-postgraduate-research-courses"
+    },
+    {
+      "title": "Europublic Health Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Goldsmid Fund Bursary",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Goldsmith Company Bursary",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "GREAT Scholarship",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Marshall Scholarships (for US citizens)",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Open Society Institute & Soros Foundation Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Prof Sir Richard Blundell Scholarship",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Professor Sir Malcolm Grant Scholarship",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Robins Bursary",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Said Foundation Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Shephard-Phillips Scholarship",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Student Health Association Bursary",
+      "url": "https://www.ucl.ac.uk/study/student-finances/funding/funding-postgraduate-research-courses",
+      "source_url": "https://www.ucl.ac.uk/study/student-finances/funding/funding-postgraduate-research-courses"
+    },
+    {
+      "title": "The Commonwealth Shared Scholarship Scheme",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "The Leverhulme Trust Early Career Fellowship",
+      "url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding"
+    },
+    {
+      "title": "The World Bank Scholarships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "UCL Arts & Humanities PhD Scholarships",
+      "url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding"
+    },
+    {
+      "title": "UCL Global Masters Scholarship",
+      "url": "https://www.ucl.ac.uk/scholarships/ucl-global-scholarships",
+      "source_url": "https://www.ucl.ac.uk/scholarships/ucl-global-scholarships"
+    },
+    {
+      "title": "UCL Global Undergraduate Scholarship",
+      "url": "https://www.ucl.ac.uk/scholarships/ucl-global-scholarships",
+      "source_url": "https://www.ucl.ac.uk/scholarships/ucl-global-scholarships"
+    },
+    {
+      "title": "Watkins Bursary",
+      "url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards",
+      "source_url": "https://www.ucl.ac.uk/scholarships/undergraduate-funding-and-access-awards"
+    },
+    {
+      "title": "Wellcome Trust Awards & Fellowships",
+      "url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/population-health-sciences/global-health/study/scholarships-and-funding"
+    },
+    {
+      "title": "Wolfson Postgraduate Scholarships",
+      "url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding",
+      "source_url": "https://www.ucl.ac.uk/arts-humanities/study/scholarships-and-funding"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

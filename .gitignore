@@ -18,6 +18,7 @@ reports/
 *.org
 README
 README.*
+!/README.rst
 readme
 readme.*
 TODO

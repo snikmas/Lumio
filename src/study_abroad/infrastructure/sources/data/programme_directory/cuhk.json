@@ -1,0 +1,2845 @@
+{
+  "schema_version": 1,
+  "key": "cuhk",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate programme list",
+      "url": "https://admission.cuhk.edu.hk/programmes/list/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "University programme table rows marked open in the non-local International column. Mainland Gaokao has a separate admissions route. Applicants should check the requirements for their own route.",
+      "audience": "international"
+    },
+    {
+      "key": "graduate",
+      "label": "Graduate School programme filter",
+      "url": "https://www.gs.cuhk.edu.hk/programme-filter",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Degree programmes listed by division across research and taught routes. Some joint and off-campus programmes have additional admission conditions. Postgraduate diplomas are outside this degree list.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.gs.cuhk.edu.hk/admissions/documents-required",
+        "scope": "The Graduate School publishes foreign-credential documentation and requirements for applicants to its research and taught degree programmes."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Anthropology",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/anthn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bimodal Bilingual Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bmbln/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "China Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/chesc/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chinese Language and Literature",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/chlln/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/engen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Fine Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/faasn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/histn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Japanese Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/jaspn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/lingn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/muscn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/philn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Public History",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/histn-puh/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Public Humanities",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/puhsn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Religious Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/relsn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theology",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/theon/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Translation",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/trann/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "BBA(IBBA)-JD Double Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bajdn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology, Entrepreneurship and Healthcare Management",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/behmn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Business Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ibbac-gbs/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Economics and Finance",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/glefn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Hospitality and Real Estate",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/htmgb/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Insurance, Financial and Actuarial Analysis",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ifaab/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Integrated Bachelor of Business Administration Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ibbac/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Data Analytics & X Double Major Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/indan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Professional Accountancy",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/paccn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Quantitative Finance",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/qfinn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Quantitative Finance and Risk Management Science",
+      "level": "bachelor",
+      "unit": "Faculty of Business Administration",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/qfrmn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chinese Language Studies (BA) and Chinese Language Education (BEd)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/cledn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Early Childhood Education",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/becen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English Studies (BA) and English Language Education (BEd)",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/eledn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human Movement Science and Health Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/hmshn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Learning Design and Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ldten/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Mathematics Education",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bmedn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Physical Education, Exercise Science and Health",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/peshn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Science and Earth Informatics & X Double Major Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/asein/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Artificial Intelligence: Systems and Technologies",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/aistn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bmegn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computational Data Science",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/cdasn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science and Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bcsen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Electronic Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/elegn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Energy and Environmental Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/eeenn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Financial Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ftecn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Information Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/iergn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Data Analytics & X Double Major Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/indan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Learning Design and Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ldten/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/masen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Information Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/miegn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mechanical and Automation Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/maegn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Robotics",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/rosen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Systems Engineering and Engineering Management",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/seemn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Laws",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/lawsn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "BBA(IBBA)-JD Double Degree Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bajdn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Diplomacy and International Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/dipln/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Medicine and Bachelor of Surgery – Global Physician-Leadership Stream (MBChB-GPS)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/medun-gps/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Bachelor of Medicine and Bachelor of Surgery (MBChB)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/medun/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biomedical Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bmscn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology, Entrepreneurship and Healthcare Management",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/behmn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chinese Medicine",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bcmen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Nursing",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/nursn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Pharmacy",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/pharn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Public Health",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/phpcn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Science and Earth Informatics & X Double Major Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/asein/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Biotechnology, Entrepreneurship and Healthcare Management",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/behmn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computational Data Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/cdasn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Earth and Environmental Sciences",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/eescn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Enrichment Mathematics",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/mathn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Enrichment Stream in Theoretical Physics",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/physn%e2%80%90erp/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Data Analytics & X Double Major Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/indan/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Learning Design and Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ldten/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/masen/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics and Information Engineering",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/miegn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Quantitative Finance and Risk Management Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/qfrmn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Risk Management Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/rmscn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Science",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bscin/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Aerospace Science and Earth Informatics & X Double Major Programme",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/asein/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architectural Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/archn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Data Science and Policy Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/dspsn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Diplomacy and International Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/dipln/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/econn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics (CUHK-Tsinghua University Dual Undergraduate Degree Programme)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/ecotu/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Gender Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/gdrsn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography and Resource Management",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/grmdn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Communication",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/gcomn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Economics and Finance",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/glefn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Global Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/glsdn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Government and Public Administration",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/gpadn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Journalism and Communication",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/commn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/psycn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Science (Broad-based)",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/bsscn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Social Work",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/sowkn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/socin/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Urban Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Social Science",
+      "languages": [],
+      "url": "https://admission.cuhk.edu.hk/programme/urspn/",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "MA in Anthropology",
+      "level": "master",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-anthropology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Anthropology",
+      "level": "master",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-anthropology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Anthropology",
+      "level": "phd",
+      "unit": "Anthropology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-anthropology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in AI Humanities",
+      "level": "master",
+      "unit": "Arts",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-ai-humanities",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Christian Studies",
+      "level": "master",
+      "unit": "Theology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-christian-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Divinity",
+      "level": "master",
+      "unit": "Theology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/master-divinity",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Buddhist Studies",
+      "level": "master",
+      "unit": "Religious Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-buddhist-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Religious Studies",
+      "level": "master",
+      "unit": "Religious Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-religious-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Religious Studies",
+      "level": "master",
+      "unit": "Religious Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-phd-religious-studies",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in Chinese Linguistics and Language Acquisition",
+      "level": "master",
+      "unit": "Linguistics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-chinese-linguistics-and-language-acquisition",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Linguistics",
+      "level": "master",
+      "unit": "Linguistics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-linguistics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Linguistics",
+      "level": "master",
+      "unit": "Linguistics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-phd-linguistics",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in Japanese Studies",
+      "level": "master",
+      "unit": "Japanese Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-japanese-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Japanese Studies",
+      "level": "master",
+      "unit": "Japanese Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-phd-japanese-studies",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in Comparative and Public History",
+      "level": "master",
+      "unit": "History",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-comparative-and-public-history",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in History",
+      "level": "master",
+      "unit": "History",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-history",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in History",
+      "level": "phd",
+      "unit": "History",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-history",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Cultural Management",
+      "level": "master",
+      "unit": "Cultural Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-cultural-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Intercultural Studies",
+      "level": "master",
+      "unit": "Cultural Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-intercultural-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Cultural Studies",
+      "level": "master",
+      "unit": "Cultural Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-phd-cultural-studies",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in China Studies",
+      "level": "master",
+      "unit": "China Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-china-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in China Studies",
+      "level": "master",
+      "unit": "China Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-china-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in China Studies",
+      "level": "phd",
+      "unit": "China Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-china-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Translation",
+      "level": "master",
+      "unit": "Translation",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-translation",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Translation",
+      "level": "master",
+      "unit": "Translation",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-translation",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Translation",
+      "level": "phd",
+      "unit": "Translation",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-translation",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Philosophy",
+      "level": "master",
+      "unit": "Philosophy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-philosophy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Philosophy",
+      "level": "master",
+      "unit": "Philosophy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-philosophy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Philosophy",
+      "level": "phd",
+      "unit": "Philosophy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-philosophy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Doctor of Music",
+      "level": "phd",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/doctor-music",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Music",
+      "level": "master",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-music",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Music",
+      "level": "master",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/master-music",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Music",
+      "level": "master",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-music",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Music",
+      "level": "phd",
+      "unit": "Music",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-music",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in English (Applied English Linguistics)",
+      "level": "master",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-english-applied-english-linguistics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in English (Literary Studies)",
+      "level": "master",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-english-literary-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in English (Applied English Linguistics)",
+      "level": "master",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-english-applied-english-linguistics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in English (Literary Studies)",
+      "level": "master",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-english-literary-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in English (Applied English Linguistics)",
+      "level": "phd",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-english-applied-english-linguistics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in English (Literary Studies)",
+      "level": "phd",
+      "unit": "English",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-english-literary-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Chinese Language and Literature",
+      "level": "master",
+      "unit": "Chinese Language and Literature",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-chinese-language-and-literature",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Chinese Language and Literature",
+      "level": "master",
+      "unit": "Chinese Language and Literature",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-chinese-language-and-literature",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Chinese Language and Literature",
+      "level": "phd",
+      "unit": "Chinese Language and Literature",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/phd-chinese-language-and-literature",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Chinese Art History",
+      "level": "master",
+      "unit": "Fine Arts",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-chinese-art-history",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Fine Arts",
+      "level": "master",
+      "unit": "Fine Arts",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/ma-fine-arts",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Fine Arts",
+      "level": "master",
+      "unit": "Fine Arts",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/master-fine-arts",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Chinese Art",
+      "level": "master",
+      "unit": "Fine Arts",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/arts/mphil-phd-chinese-art",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "Doctor of Business Administration (Chinese)",
+      "level": "phd",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/doctor-business-administration-chinese",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Executive Master of Professional Accountancy (offered in Shanghai)",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/executive-master-professional-accountancy-offered-shanghai",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Executive MBA",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/executive-mba",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Executive MBA (Chinese)",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/executive-mba-chinese",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Juris Doctor/MBA",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/juris-doctormba",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Accountancy",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/master-accountancy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Science in Global Wealth Management",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/master-science-global-wealth-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MBA",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mba",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MBA in Finance",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mba-finance",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MBA in Technology and Innovation (offered in Shenzhen)",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mba-technology-and-innovation-offered-shenzhen",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Accountancy",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mphil-phd-accountancy",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Business Administration",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mphil-phd-business-administration",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Decisions, Operations and Technology",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mphil-phd-decisions-operations-and-technology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Finance",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mphil-phd-finance",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Management",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mphil-phd-management",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Marketing",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/mphil-phd-marketing",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Actuarial Science and Insurance Analytics",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-actuarial-science-and-insurance-analytics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Aviation Management",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-aviation-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Business Analytics",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-business-analytics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Family Business Management",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-family-business-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Finance",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-finance",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Information and Technology Management (Part-time Mode Only)",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-information-and-technology-management-part-time-mode-only",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Information Science and Technology Management (Full-time Mode Only)",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-information-science-and-technology-management-full-time-mode",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Leadership for Experience Economy",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-leadership-experience-economy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Management",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Marketing",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-marketing",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Real Estate",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-real-estate",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Sports Business Management",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-sports-business-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Sustainable Global Business",
+      "level": "master",
+      "unit": "Business Administration",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/business-administration/msc-sustainable-global-business",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Doctor of Education",
+      "level": "phd",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/doctor-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Chinese Language Education",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-chinese-language-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Early Childhood Education",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-early-childhood-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in English Language Teaching",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-english-language-teaching",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Professional Educational Psychology",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-professional-educational-psychology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in School Guidance and Counselling",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-school-guidance-and-counselling",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in School Improvement and Leadership",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-school-improvement-and-leadership",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Teaching English to Speakers of Other Languages",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/ma-teaching-english-speakers-other-languages",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/master-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Education in Teaching in Key Subject Areas (National Excellent Teacher Training Initiative)",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/master-education-teaching-key-subject-areas-national-excellent-teacher",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Mathematics Education",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/msc-mathematics-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Sports Science and Physical Activity",
+      "level": "master",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/msc-sports-science-and-physical-activity",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Education",
+      "level": "phd",
+      "unit": "Education",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/education/phd-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Systems Engineering and Engineering Management",
+      "level": "master",
+      "unit": "Systems Engineering and Engineering Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/mphil-phd-systems-engineering-and-engineering-management",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in E-Commerce and Logistics Technologies",
+      "level": "master",
+      "unit": "Systems Engineering and Engineering Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-e-commerce-and-logistics-technologies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Systems Engineering and Engineering Management",
+      "level": "master",
+      "unit": "Systems Engineering and Engineering Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-systems-engineering-and-engineering-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Mechanical and Automation Engineering",
+      "level": "master",
+      "unit": "Mechanical and Automation Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/mphil-phd-mechanical-and-automation-engineering",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Mechanical and Automation Engineering",
+      "level": "master",
+      "unit": "Mechanical and Automation Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-mechanical-and-automation-engineering",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Robotics",
+      "level": "master",
+      "unit": "Mechanical and Automation Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-robotics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Information Engineering",
+      "level": "master",
+      "unit": "Information Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/mphil-phd-information-engineering",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Information Engineering",
+      "level": "master",
+      "unit": "Information Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-information-engineering",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Information Science and Technology Management (Full-time Mode Only)",
+      "level": "master",
+      "unit": "Information Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-information-science-and-technology-management-full-time-mode-only",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Artificial Intelligence",
+      "level": "master",
+      "unit": "Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-artificial-intelligence",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Financial Technology",
+      "level": "master",
+      "unit": "Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-financial-technology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Electronic Engineering",
+      "level": "master",
+      "unit": "Electronic Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/mphil-phd-electronic-engineering",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Electronic Engineering",
+      "level": "master",
+      "unit": "Electronic Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-electronic-engineering",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Microelectronics and Integrated Circuits",
+      "level": "master",
+      "unit": "Electronic Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-microelectronics-and-integrated-circuits",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Computer Science and Engineering",
+      "level": "master",
+      "unit": "Computer Science and Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/mphil-phd-computer-science-and-engineering",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Computer Science",
+      "level": "master",
+      "unit": "Computer Science and Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-computer-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Biomedical Engineering",
+      "level": "master",
+      "unit": "Biomedical Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/mphil-phd-biomedical-engineering",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Biomedical Engineering",
+      "level": "master",
+      "unit": "Biomedical Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/engineering/msc-biomedical-engineering",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Earth System and GeoInformation Science",
+      "level": "master",
+      "unit": "Earth System and GeoInformation Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/inter-faculty/mphil-phd-earth-system-and-geoinformation-science",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in Gender Studies",
+      "level": "master",
+      "unit": "Gender Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/inter-faculty/ma-gender-studies",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Gender Studies",
+      "level": "master",
+      "unit": "Gender Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/inter-faculty/mphil-phd-gender-studies",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "Executive Master of Laws in Global Practice",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/executive-master-laws-global-practice",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "other",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/juris-doctor",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Juris Doctor/MBA",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/juris-doctormba",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Laws in AI Law",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/master-laws-ai-law",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Laws in Chinese Business Law",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/master-laws-chinese-business-law",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Laws in Common Law",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/master-laws-common-law",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Laws in Energy and Environmental Law",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/master-laws-energy-and-environmental-law",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Laws in International Economic Law",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/master-laws-international-economic-law",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Laws in Legal History",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/master-laws-legal-history",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Laws",
+      "level": "master",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/mphil-laws",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Laws",
+      "level": "phd",
+      "unit": "Law",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/law/phd-laws",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Otorhinolaryngology and Communication Sciences",
+      "level": "master",
+      "unit": "Otorhinolaryngology and Communication Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-phd-otorhinolaryngology-and-communication-sciences",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil in Surgery",
+      "level": "master",
+      "unit": "Surgery",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-surgery",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Translational Genomics",
+      "level": "master",
+      "unit": "Surgery",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-phd-translational-genomics",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Prehospital and Emergency Care",
+      "level": "master",
+      "unit": "Surgery",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-prehospital-and-emergency-care",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Surgery",
+      "level": "phd",
+      "unit": "Surgery",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-surgery",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Doctor of Public Health",
+      "level": "phd",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/doctor-public-health",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/master-public-health",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Public Health",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-phd-public-health",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Epidemiology and Biostatistics",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-epidemiology-and-biostatistics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Health Services Management",
+      "level": "master",
+      "unit": "Public Health",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-health-services-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Clinical Pharmacy",
+      "level": "master",
+      "unit": "Pharmacy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/master-clinical-pharmacy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Science in Pharmaceutical Sciences and Drug Development",
+      "level": "master",
+      "unit": "Pharmacy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/master-science-pharmaceutical-sciences-and-drug-development",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Pharmacy",
+      "level": "master",
+      "unit": "Pharmacy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-pharmacy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Pharmacy",
+      "level": "phd",
+      "unit": "Pharmacy",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-pharmacy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Orthopaedics and Traumatology",
+      "level": "master",
+      "unit": "Orthopaedics and Traumatology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-orthopaedics-and-traumatology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Musculoskeletal Medicine, Rehabilitation and Geriatric Orthopaedics",
+      "level": "master",
+      "unit": "Orthopaedics and Traumatology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-musculoskeletal-medicine-rehabilitation-and-geriatric-orthopaedics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Sports Medicine and Health Science",
+      "level": "master",
+      "unit": "Orthopaedics and Traumatology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-sports-medicine-and-health-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Orthopaedics and Traumatology",
+      "level": "phd",
+      "unit": "Orthopaedics and Traumatology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-orthopaedics-and-traumatology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Ophthalmology and Visual Sciences",
+      "level": "master",
+      "unit": "Ophthalmology and Visual Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-ophthalmology-and-visual-sciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Ophthalmology and Visual Sciences",
+      "level": "phd",
+      "unit": "Ophthalmology and Visual Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-ophthalmology-and-visual-sciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Obstetrics and Gynaecology",
+      "level": "master",
+      "unit": "Obstetrics and Gynaecology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-obstetrics-and-gynaecology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Maternal Fetal Medicine",
+      "level": "master",
+      "unit": "Obstetrics and Gynaecology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-maternal-fetal-medicine",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Obstetric and Midwifery Care",
+      "level": "master",
+      "unit": "Obstetrics and Gynaecology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-obstetric-and-midwifery-care",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Obstetrics and Gynaecology",
+      "level": "phd",
+      "unit": "Obstetrics and Gynaecology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-obstetrics-and-gynaecology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Doctor of Nursing",
+      "level": "phd",
+      "unit": "Nursing",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/doctor-nursing",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Nursing",
+      "level": "master",
+      "unit": "Nursing",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/master-nursing",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Nursing Science (Pre-registration)",
+      "level": "master",
+      "unit": "Nursing",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/master-nursing-science-pre-registration",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Nursing",
+      "level": "master",
+      "unit": "Nursing",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-phd-nursing",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil in Microbiology",
+      "level": "master",
+      "unit": "Microbiology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-microbiology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Microbiology",
+      "level": "phd",
+      "unit": "Microbiology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-microbiology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Medical Sciences",
+      "level": "master",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-medical-sciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Cardiology",
+      "level": "master",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-cardiology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Clinical Gerontology and End-of-Life Care",
+      "level": "master",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-clinical-gerontology-and-end-life-care",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Endocrinology, Diabetes and Metabolism",
+      "level": "master",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-endocrinology-diabetes-and-metabolism",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Gastroenterology",
+      "level": "master",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-gastroenterology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Stroke and Clinical Neurosciences",
+      "level": "master",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-stroke-and-clinical-neurosciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Medical Sciences",
+      "level": "phd",
+      "unit": "Medical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-medical-sciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Imaging and Interventional Radiology",
+      "level": "master",
+      "unit": "Imaging and Interventional Radiology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-imaging-and-interventional-radiology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Imaging and Interventional Radiology",
+      "level": "phd",
+      "unit": "Imaging and Interventional Radiology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-imaging-and-interventional-radiology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Chinese Medicine",
+      "level": "master",
+      "unit": "Chinese Medicine",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/master-chinese-medicine",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Chinese Medicine",
+      "level": "master",
+      "unit": "Chinese Medicine",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-chinese-medicine",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Chinese Medicine",
+      "level": "master",
+      "unit": "Chinese Medicine",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-chinese-medicine",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Chinese Medicine Pharmacology and Drug Development",
+      "level": "master",
+      "unit": "Chinese Medicine",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-chinese-medicine-pharmacology-and-drug-development",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Chinese Medicine",
+      "level": "phd",
+      "unit": "Chinese Medicine",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-chinese-medicine",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Chemical Pathology",
+      "level": "master",
+      "unit": "Chemical Pathology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-chemical-pathology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Chemical Pathology",
+      "level": "phd",
+      "unit": "Chemical Pathology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-chemical-pathology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Biomedical Sciences",
+      "level": "master",
+      "unit": "Biomedical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-phd-biomedical-sciences",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Genomics and Bioinformatics",
+      "level": "master",
+      "unit": "Biomedical Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-genomics-and-bioinformatics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Anatomical and Cellular Pathology",
+      "level": "master",
+      "unit": "Anatomical and Cellular Pathology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-anatomical-and-cellular-pathology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Medical Laboratory Sciences",
+      "level": "master",
+      "unit": "Anatomical and Cellular Pathology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/msc-medical-laboratory-sciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Anatomical and Cellular Pathology",
+      "level": "phd",
+      "unit": "Anatomical and Cellular Pathology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-anatomical-and-cellular-pathology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Anaesthesia and Intensive Care",
+      "level": "master",
+      "unit": "Anaesthesia and Intensive Care",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/mphil-anaesthesia-and-intensive-care",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Anaesthesia and Intensive Care",
+      "level": "phd",
+      "unit": "Anaesthesia and Intensive Care",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/medicine/phd-anaesthesia-and-intensive-care",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Artificial Intelligence for Science",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-artificial-intelligence-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Physics",
+      "level": "master",
+      "unit": "Physics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-physics",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Physics",
+      "level": "master",
+      "unit": "Physics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-physics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Biochemistry",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-biochemistry",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Biology",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-biology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Cell and Molecular Biology",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-cell-and-molecular-biology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Environmental Science",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-environmental-science",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Food and Nutritional Sciences",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-food-and-nutritional-sciences",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Molecular Biotechnology",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-molecular-biotechnology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Biochemical and Biomedical Sciences",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-biochemical-and-biomedical-sciences",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Biodiversity, Environmental Management, Sustainability and Technology",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-biodiversity-environmental-management-sustainability-and-technology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Nutrition, Food Science and Technology",
+      "level": "master",
+      "unit": "Life Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-nutrition-food-science-and-technology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Statistics",
+      "level": "master",
+      "unit": "Statistics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-statistics",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Advanced Studies in Statistics and Data Science",
+      "level": "master",
+      "unit": "Statistics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-advanced-studies-statistics-and-data-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Data Science and Business Statistics",
+      "level": "master",
+      "unit": "Statistics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-data-science-and-business-statistics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Risk Management Science",
+      "level": "master",
+      "unit": "Risk Management Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-risk-management-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Risk Management Science and Data Analytics",
+      "level": "master",
+      "unit": "Risk Management Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-risk-management-science-and-data-analytics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Mathematics",
+      "level": "master",
+      "unit": "Mathematics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-mathematics",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Mathematics",
+      "level": "master",
+      "unit": "Mathematics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-mathematics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Materials Science and Engineering",
+      "level": "master",
+      "unit": "Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-materials-science-and-engineering",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Advanced Materials Science",
+      "level": "master",
+      "unit": "Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-advanced-materials-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Earth and Environmental Sciences",
+      "level": "master",
+      "unit": "Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-earth-and-environmental-sciences",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Earth and Environmental Analytics for Sustainability",
+      "level": "master",
+      "unit": "Earth and Environmental Sciences",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-earth-and-environmental-analytics-sustainability",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Chemistry",
+      "level": "master",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/mphil-phd-chemistry",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Accreditation Chemistry",
+      "level": "master",
+      "unit": "Chemistry",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/science/msc-accreditation-chemistry",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Gender Studies (Inter-Faculty)",
+      "level": "master",
+      "unit": "Gender Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-gender-studies-inter-faculty",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Gender Studies (Inter-Faculty)",
+      "level": "master",
+      "unit": "Gender Studies",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-gender-studies-inter-faculty",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in Sociology",
+      "level": "master",
+      "unit": "Sociology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-sociology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Sociology",
+      "level": "master",
+      "unit": "Sociology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-sociology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MA in Family Counselling and Family Education",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-family-counselling-and-family-education",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Social Policy",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-social-policy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Social Service Management",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-social-service-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Social Work",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/master-social-work",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Social Welfare",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-social-welfare",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSSc in Social Work",
+      "level": "master",
+      "unit": "Social Work",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-social-work",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Doctor of Social Science in Applied Social Science",
+      "level": "phd",
+      "unit": "Social Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/doctor-social-science-applied-social-science",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Doctor of Social Science in Applied Social Science (Chinese)",
+      "level": "phd",
+      "unit": "Social Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/doctor-social-science-applied-social-science-chinese",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Environmental Information, Health and Public Management",
+      "level": "master",
+      "unit": "Social Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-environmental-information-health-and-public-management",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Psychology",
+      "level": "master",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-psychology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Industrial-Organizational Psychology",
+      "level": "master",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-industrial-organizational-psychology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MPhil-PhD in Psychology",
+      "level": "master",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-psychology",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSSc in Clinical Psychology",
+      "level": "master",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-clinical-psychology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSSc in Industrial-Organizational Psychology",
+      "level": "master",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-industrial-organizational-psychology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Clinical Psychology",
+      "level": "phd",
+      "unit": "Psychology",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/phd-clinical-psychology",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Government and Public Administration",
+      "level": "master",
+      "unit": "Governance and Policy Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-government-and-public-administration",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSSc in Global Political Economy",
+      "level": "master",
+      "unit": "Governance and Policy Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-global-political-economy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSSc in Government and Politics (Greater China)",
+      "level": "master",
+      "unit": "Governance and Policy Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-government-and-politics-greater-china",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSSc in Public Policy",
+      "level": "master",
+      "unit": "Governance and Policy Science",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-public-policy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Geography and Resource Management",
+      "level": "master",
+      "unit": "Geography and Resource Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-geography-and-resource-management",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in GeoInformation Science and Smart Cities",
+      "level": "master",
+      "unit": "Geography and Resource Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-geoinformation-science-and-smart-cities",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Smart Governance and City Operation",
+      "level": "master",
+      "unit": "Geography and Resource Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-smart-governance-and-city-operation",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Sustainable Urban Planning",
+      "level": "master",
+      "unit": "Geography and Resource Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-sustainable-urban-planning",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSSc in Sustainable Tourism",
+      "level": "master",
+      "unit": "Geography and Resource Management",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-sustainable-tourism",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Dual Degree - MSc in Applied Economics (CUHK) and MS in Social and Economic Policy (Northwestern University)",
+      "level": "master",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/dual-degree-msc-applied-economics-cuhk-and-ms-social-and-economic-policy",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Science in Digital Economy and Artificial Intelligence",
+      "level": "master",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/master-science-digital-economy-and-artificial-intelligence",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Economics",
+      "level": "master",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-economics",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Economics",
+      "level": "master",
+      "unit": "Economics",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-economics",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Global Communication",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-global-communication",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MA in Journalism",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/ma-journalism",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil in Communication",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-communication",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Artificial Intelligence and Communication",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-artificial-intelligence-and-communication",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in New Media",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-new-media",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSSc in Advertising",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-advertising",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSSc in Corporate Communication",
+      "level": "master",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mssc-corporate-communication",
+      "source_key": "graduate"
+    },
+    {
+      "name": "PhD in Communication",
+      "level": "phd",
+      "unit": "Communication",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/phd-communication",
+      "source_key": "graduate"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/master-architecture",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MPhil-PhD in Architecture",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/mphil-phd-architecture",
+      "source_key": "graduate",
+      "additional_levels": [
+        "phd"
+      ]
+    },
+    {
+      "name": "MSc in Landscape Architecture",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-landscape-architecture",
+      "source_key": "graduate"
+    },
+    {
+      "name": "MSc in Urban Design",
+      "level": "master",
+      "unit": "Architecture",
+      "languages": [],
+      "url": "https://www.gs.cuhk.edu.hk/programmes/social-science/msc-urban-design",
+      "source_key": "graduate"
+    }
+  ]
+}

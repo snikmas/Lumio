@@ -1,0 +1,358 @@
+{
+  "university_id": "otago",
+  "sources": [
+    {
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "coverage": "partial",
+      "note": "Named awards verified on the official indexed category page; direct public HTTP fetch blocked with 403. This is a subset; the all-scholarships search at search.otago.ac.nz also returned 403 and was not exhausted."
+    },
+    {
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "coverage": "partial",
+      "note": "Named awards verified on the official indexed category page; direct public HTTP fetch blocked with 403. This is a subset; the all-scholarships search at search.otago.ac.nz also returned 403 and was not exhausted."
+    },
+    {
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "coverage": "partial",
+      "note": "Named awards verified on the official indexed category page; direct public HTTP fetch blocked with 403. This is a subset; the all-scholarships search at search.otago.ac.nz also returned 403 and was not exhausted."
+    },
+    {
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "coverage": "partial",
+      "note": "Named awards verified on the official indexed category page; direct public HTTP fetch blocked with 403. This is a subset; the all-scholarships search at search.otago.ac.nz also returned 403 and was not exhausted."
+    },
+    {
+      "url": "https://search.otago.ac.nz/s/search.html?collection=uoot-prod~sp-course-search&f.Tabs%7Cuoot-prod~ds-university-of-otago-scholarships=Scholarships&profile=subs-and-quals-search&query=",
+      "coverage": "blocked",
+      "note": "Official All Scholarships link from https://www.otago.ac.nz/courses/scholarships returns 403; no rows inferred."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Alexander Leith Bagpipe and Drum Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Alliance Group Postgraduate Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Bee Nilson Award",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Bruggeman Postgraduate Scholarship in Classics",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Campbell-White Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Chris Burks Memorial Bursary",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Daniel Taylor Senior Scholarship in Philosophy",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "David A Grant Memorial Scholarships in Scottish Piping and Scottish Drumming",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "David Renfrew White Postgraduate Scholarship in Education",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "Donald Scott Memorial Scholarship in Freshwater Ecology",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Dr E. C. Grant and Mrs H. M. Grant Memorial Medical Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Dr Emily Hancock Siedeberg Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Dr Judith Johnston Scholarship for Women",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Dr Judith Johnston Scholarship in Geography",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Dr Nancy Butt Memorial Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Dr Sulaiman Daud 125th Jubilee Postgraduate Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Duffus Lubecki Scholarship in Applied Science",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "Dunedin Symphony Scholarship for Orchestral Performance",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "E. Rewa Begg Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Energy Education Trust NZ Undergraduate/Honours Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Fanny Evans Postgraduate Scholarship for Women",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Freemasons Scholarships",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Gilbert M. Tothill Scholarship in Psychological Medicine",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "James Henry Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "James Park Scholarship In Geology",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "John Edmond Postgraduate Scholarship for Industrial Research in Chemistry",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "Jolene Patuawa-Tuilave Māori Leadership in Law Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "June Rita Medical Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Kraft Heinz Food Science Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Laura Fergusson Brain Injury Trust Mana Tangata Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Lumino - Bachelor of Oral Health Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Macandrew-Stout Postgraduate Scholarship in Economics",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Mai Chen Legal Innovation Award",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "Manaaki New Zealand Scholarships",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "N. G. Stewart Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "New Zealand Medical Women's Association Elective Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "New Zealand Superannuation Fund Sustainable Finance Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "New Zealand Universities Awards (NZUA)",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "Otago Council Inc Scholarship in Science",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "Otago Global Master's Scholarship",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "Postgraduate Tassell Scholarship in Cancer Research",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Senior Smeaton Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Te Huarahi Scholarship",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "The Barbara Heslop Memorial Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "The Brian Hardy Memorial Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "The Elizabeth Jean Trotter 400-level Scholarship in Biomedical Sciences",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "The Elizabeth Jean Trotter Undergraduate (300-level) Scholarship in Biomedical Sciences",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "The James Hodge and Maurice and Phyllis Paykel Trust Scholarships in Medical and Health Sciences",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "The Miles and Jillian Hursthouse Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    },
+    {
+      "title": "University of Otago China Scholarship Council Doctoral Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "University of Otago City of Literature PhD Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "University of Otago Coursework Master's Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "University of Otago Doctoral Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "University of Otago Global Scholarships",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "University of Otago International Academic Excellence Scholarships",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "University of Otago International Partnership Scholarship",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "University of Otago Master's Research Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "University of Otago Māori Doctoral Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "University of Otago Māori Master's Research Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "University of Otago Pacific Islands Doctoral Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "University of Otago Pacific Islands Master's Research Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/master",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/master"
+    },
+    {
+      "title": "University of Otago Special Health Research Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Vice-Chancellor's Scholarships for International Students",
+      "url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships",
+      "source_url": "https://www.otago.ac.nz/international/future-students/fees-scholarships/international-scholarships"
+    },
+    {
+      "title": "Waddell Smith Postgraduate Scholarship in Education",
+      "url": "https://www.otago.ac.nz/courses/scholarships/phd",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/phd"
+    },
+    {
+      "title": "Āwhina Scholarship",
+      "url": "https://www.otago.ac.nz/courses/scholarships/undergraduate",
+      "source_url": "https://www.otago.ac.nz/courses/scholarships/undergraduate"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

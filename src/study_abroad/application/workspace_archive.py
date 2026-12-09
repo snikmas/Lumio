@@ -11,6 +11,8 @@ Credentials, environment files, unregistered inbox files and process locks are
 excluded. Unknown application state is refused rather than silently omitted.
 """
 
+import ctypes
+import errno
 import fcntl
 import hashlib
 import json
@@ -124,8 +126,12 @@ def workspace_lock(workspace, *, create=False):
 @contextmanager
 def _legacy_locks(workspace):
     """Also reject observed active manual workers/turns, without claiming completeness."""
-    paths = [workspace / "research-worker.lock"]
-    for directory in (workspace / "chats/locks", workspace / ".browser-action-locks"):
+    paths = [workspace / "research-worker.lock", workspace / ".gmail-connection.lock"]
+    for directory in (
+        workspace / "chats/locks",
+        workspace / ".browser-action-locks",
+        workspace / ".gmail-access",
+    ):
         safe_path(directory)
         if directory.is_dir():
             paths.extend(directory.glob("*.lock"))
@@ -150,6 +156,9 @@ def _files(workspace):
     ignored = {
         LOCK,
         "research-worker.lock",
+        ".gmail-installation",
+        ".gmail-connection.lock",
+        ".gmail-access",
         "inbox",
         "exports/.staging",
         "chats/locks",
@@ -487,6 +496,25 @@ def _manifest(source):
     return files
 
 
+def _publish_restore(staging, destination):
+    """Atomically publish a whole directory, including against a racing creator."""
+    unsupported = "Restore needs Linux and a filesystem that supports exclusive rename."
+    libc = ctypes.CDLL(None, use_errno=True)
+    rename = getattr(libc, "renameat2", None)
+    if rename is None:
+        raise ArchiveError(unsupported)
+    rename.argtypes = (ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint)
+    rename.restype = ctypes.c_int
+    at_fdcwd, rename_noreplace = -100, 1  # Linux renameat2(2)
+    if rename(at_fdcwd, os.fsencode(staging), at_fdcwd, os.fsencode(destination), rename_noreplace):
+        error = ctypes.get_errno()
+        if error == errno.EEXIST:
+            raise ArchiveError("Restore requires a NEW workspace path; destination now exists.")
+        if error in {errno.ENOSYS, errno.EINVAL, errno.EOPNOTSUPP}:
+            raise ArchiveError(unsupported)
+        raise ArchiveError(f"Restore could not publish the workspace: {os.strerror(error)}.")
+
+
 def restore(archive, destination):
     archive, destination = safe_path(archive), safe_path(destination)
     if destination.exists() or not destination.parent.is_dir():
@@ -504,7 +532,8 @@ def restore(archive, destination):
             ) as temporary,
         ):
             files = _manifest(source)
-            staging = Path(temporary)
+            staging = Path(temporary) / "workspace"
+            staging.mkdir(mode=0o700)
             for name, entry in files.items():
                 target = staging / name
                 target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -518,18 +547,7 @@ def restore(archive, destination):
                 if entry["kind"] == "sqlite":
                     _check_database(target)
             _documents(staging, files)
-            # mkdir is exclusive even if another process races the earlier check.
-            destination.mkdir(mode=0o700)
-            try:
-                for child in staging.iterdir():
-                    child.rename(destination / child.name)
-            except BaseException:
-                # This directory was exclusively created above; existing user paths
-                # were never entered. Keep partial recovery for inspection, not deletion.
-                raise ArchiveError(
-                    "Restore publication was interrupted; "
-                    "inspect the new destination before retrying."
-                ) from None
+            _publish_restore(staging, destination)
     except (
         zipfile.BadZipFile,
         json.JSONDecodeError,

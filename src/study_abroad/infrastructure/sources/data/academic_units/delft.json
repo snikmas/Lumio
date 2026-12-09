@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "key": "delft",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and institutes",
+      "url": "https://www.tudelft.nl/en/research/faculties-and-institutes",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Aerospace Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Flow Physics and Technology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Aerospace Engineering"
+    },
+    {
+      "name": "Aerospace Structures & Materials",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Aerospace Engineering"
+    },
+    {
+      "name": "Control & operations",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Aerospace Engineering"
+    },
+    {
+      "name": "Space Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Aerospace Engineering"
+    },
+    {
+      "name": "Applied Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Bionanoscience",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Biotechnology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Chemical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Imaging Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Quantum Nanoscience",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Radiation Science & Technology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Science Education and Communication",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Applied Sciences"
+    },
+    {
+      "name": "Architecture and the Built Environment",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Architecture and the Built Environment"
+    },
+    {
+      "name": "Architectural Engineering & Technology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Architecture and the Built Environment"
+    },
+    {
+      "name": "Management in the Built Environment",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Architecture and the Built Environment"
+    },
+    {
+      "name": "Urbanism",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Architecture and the Built Environment"
+    },
+    {
+      "name": "Civil Engineering and Geosciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Engineering Structures",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Geoscience & Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Geoscience & Remote Sensing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Hydraulic Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Materials, Mechanics, Management & Design (3Md)",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Transport & Planning",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Water Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Civil Engineering and Geosciences"
+    },
+    {
+      "name": "Electrical Engineering, Mathematics and Computer Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Applied Mathematics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Electrical Engineering, Mathematics and Computer Science"
+    },
+    {
+      "name": "Electrical Sustainable Energy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Electrical Engineering, Mathematics and Computer Science"
+    },
+    {
+      "name": "Intelligent Systems",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Electrical Engineering, Mathematics and Computer Science"
+    },
+    {
+      "name": "Microelectronics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Electrical Engineering, Mathematics and Computer Science"
+    },
+    {
+      "name": "Quantum & Computer Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Electrical Engineering, Mathematics and Computer Science"
+    },
+    {
+      "name": "Software Technology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Electrical Engineering, Mathematics and Computer Science"
+    },
+    {
+      "name": "Industrial Design Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sustainable Design Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Industrial Design Engineering"
+    },
+    {
+      "name": "Human-Centered Design",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Industrial Design Engineering"
+    },
+    {
+      "name": "Design, Organisation and Strategy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Industrial Design Engineering"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Biomechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Cognitive Robotics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Maritime & Transport Tech",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Materials Science & Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Precision & Microsystems Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Process & Energy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Systems & Control",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mechanical Engineering"
+    },
+    {
+      "name": "Technology, Policy and Management",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Engineering Systems & Services",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Technology, Policy and Management"
+    },
+    {
+      "name": "Multi Actor Systems",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Technology, Policy and Management"
+    },
+    {
+      "name": "Values, Technology & Innovation",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Technology, Policy and Management"
+    },
+    {
+      "name": "QuTech",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "TU Delft Reactor Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,4774 @@
+{
+  "schema_version": 1,
+  "key": "boston",
+  "sources": [
+    {
+      "key": "bulletin-undergraduate",
+      "label": "Boston University degree index, bachelor’s degrees",
+      "url": "https://www.bu.edu/academics/degree-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Bachelor’s awards explicitly linked in the alphabetical academic bulletin. Nondegree majors, minors, certificates and combined graduate awards are excluded from this view.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.bu.edu/admissions/apply/international/",
+        "scope": "International undergraduate application requirements and route."
+      }
+    },
+    {
+      "key": "bulletin-graduate",
+      "label": "Boston University degree index, graduate and professional degrees",
+      "url": "https://www.bu.edu/academics/degree-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Master’s, doctoral, professional and combined awards explicitly linked in the alphabetical academic bulletin. Internal bachelor’s-to-graduate pathways, certificates, residencies and nondegree study are excluded. Schools may have separate international admission or residency requirements.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.bu.edu/isso/international-students/student-advising/",
+        "scope": "Boston University International Students & Scholars Office directs international students to their own school’s admission process."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Business Administration & Medicine (MD/MBA)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/busm/programs/combined-md-mba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Climate Change and Health (MPH)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/academics/sph/programs/mph/climate-change-and-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Early Medical School Selection Program (EMSSP)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/busm/programs/early-medical-school-selection-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Human Physiology (MS)",
+      "level": "master",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/human-physiology/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Human Physiology (PhD)",
+      "level": "phd",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/human-physiology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medicine & Law (MD/JD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/busm/programs/combined-mdjd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medicine (MD)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/busm/programs/four-year-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medicine (MD/PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/busm/programs/md-phd-combined-degree/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medicine/Business Administration (MD/MBA)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/busm/programs/combined-md-mba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Nutrition/Dietetics (MS)",
+      "level": "master",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/nutrition-dietetics/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Occupational Therapy (OTD)",
+      "level": "other",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/occupational-therapy/doctor-of-occupational-therapy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Occupational Therapy (OTD/PhD)",
+      "level": "phd",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/occupational-therapy/otd-phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Occupational Therapy (PP-OTD)",
+      "level": "other",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/occupational-therapy/otd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pharmacology (MD/PhD)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bu.edu/academics/camed/programs/md-phd-combined-degree/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physical Therapy (DPT)",
+      "level": "other",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/physical-therapy/dpt/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physical Therapy (DPT/PhD)",
+      "level": "phd",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/physical-therapy/dpt-phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Rehabilitation Sciences (PhD)",
+      "level": "phd",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/rehabilitation-sciences/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Speech, Language & Hearing Sciences (PhD)",
+      "level": "phd",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/speech-language-hearing-sciences/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Speech-Language Pathology (MS)",
+      "level": "master",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/speech-language-hearing-sciences/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Speech-Language Pathology (MS/PhD)",
+      "level": "phd",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/speech-language-hearing-sciences/ms-phd/",
+      "source_key": "bulletin-graduate",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Advertising COM (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/advertising/advertising-ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Branded Content Production (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/branded-content/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Cinema & Media Production (MFA)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/mfa-in-cinema-and-media-production/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Emerging Media Studies (MA)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/emerging-media-studies/ma",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Emerging Media Studies (PhD)",
+      "level": "phd",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/emerging-media-studies/phd",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Film & Television Studies (MFA)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/film-television-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Film (MFA)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/film/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Journalism (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/journalism/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Media Science (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/media-science/ms-in-media-science/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Media Ventures (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Relations (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/public-relations/ms-in-public-relations/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Screenwriting (MFA)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/screenwriting/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Television (MS)",
+      "level": "master",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/television/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Artificial Intelligence, Software Engineering (Online MS) (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/ms-in-software-engineering-for-artificial-intelligence/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biomedical Engineering (MEng)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/biomedical-engineering/meng/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biomedical Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/biomedical-engineering/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biomedical Engineering (PhD)",
+      "level": "phd",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/biomedical-engineering/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/computer-engineering/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Engineering (PhD)",
+      "level": "phd",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/computer-engineering/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Electrical & Computer Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/electrical-engineering/ms-in-electrical-computer-engineering/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Electrical Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/electrical-engineering/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Electrical Engineering (PhD)",
+      "level": "phd",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/electrical-engineering/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Materials Science & Engineering (MEng)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/materials-science-engineering/meng/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Materials Science & Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/materials-science-engineering/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Materials Science & Engineering (PhD)",
+      "level": "phd",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/materials-science-engineering/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mechanical Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/mechanical-engineering/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mechanical Engineering (PhD)",
+      "level": "phd",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/mechanical-engineering/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Product Design & Manufacture (MBA/MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/product-design-manufacture/msmba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Product Design & Manufacture (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/product-design-manufacture/product-design-manufacture/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Robotics & Autonomous Systems (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/mechanical-engineering/ms-in-robotics-autonomous-systems/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Software Engineering for Artificial Intelligence (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/ms-in-software-engineering-for-artificial-intelligence/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Systems Engineering (MEng)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/systems-engineering/meng/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Systems Engineering (MS)",
+      "level": "master",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/systems-engineering/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Systems Engineering (PhD)",
+      "level": "phd",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/systems-engineering/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Art Education (MA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/art-education/online-ma-in-art-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Art Education with Initial License (MA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/art-education/art-education-with-initial-license/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Composition (DMA)",
+      "level": "other",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/composition/dma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Composition (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/composition/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Conducting (DMA)",
+      "level": "other",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/conducting/dma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Conducting (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/conducting/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Costume Design & Production (MFA–Costume Design)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/costume-design-production/mfa-design/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Costume Design & Production (MFA–Costume Production)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/costume-design-production/mfa-production/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Directing (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/directing/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Graphic Design (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/graphic-design/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Historical Performance (DMA)",
+      "level": "other",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/historical-performance/dma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Historical Performance (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/historical-performance/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Lighting Design (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/lighting-design/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Museum Education (MA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/museum-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Music Education (DMA)",
+      "level": "other",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/music-education/online-doctor-of-musical-arts-dma-in-music-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Music Education (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/music-education/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Music Performance (DMA)",
+      "level": "other",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/performance/dma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Music Performance (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/performance/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Music Theory (MA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/music-theory/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Musicology (MA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/musicology/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Musicology (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/musicology/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Musicology (PhD)",
+      "level": "phd",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/musicology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Painting (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/painting/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Performance, Music (DMA)",
+      "level": "other",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/performance/dma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Performance, Music (MM)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/performance/mm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Print Media & Photography (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/mfa-in-print-media-photography/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Production Management (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/production-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Scene Design (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/scene-design/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Sculpture (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/sculpture/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Sound Design (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/sound-design/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Technical Production (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/technical-production/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theatre Education (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/theatre-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Visual Narrative (MFA)",
+      "level": "master",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/mfa-in-visual-narrative/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Bioinformatics CDS (MS)",
+      "level": "master",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/ms-in-bioinformatics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Bioinformatics CDS (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/phd-in-bioinformatics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computing & Data Sciences (PhD)",
+      "level": "phd",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/phd-in-computing-data-sciences/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Data Science (MS)",
+      "level": "master",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/ms-in-data-science/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Data Science (Online MS)",
+      "level": "master",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/ms-in-data-science-online/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Enterprise AI (MS)",
+      "level": "master",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/ms-in-enterprise-ai/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Anatomy & Neurobiology (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/anatomy-neurobiology/mdphd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Anatomy & Neurobiology (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/anatomy-neurobiology/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Anatomy & Neurobiology (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/anatomy-neurobiology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Behavioral Neuroscience (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/behavioral-neuroscience/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biochemistry (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/biochemistry/mdphd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biochemistry (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/biochemistry/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Bioimaging (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/bioimaging/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Bioinformatics GMS (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/mdphd-in-bioinformatics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biomedical Forensic Sciences (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/biomedical-forensic-sciences/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biomedical Research Technologies (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/ms-in-biomedical-research-technologies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biomedical Sciences, Program in (PiBS) (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/pibs/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Chemistry GMS (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/chemistry/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Clinical Research (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/clinical-investigation/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dermatology (DSC)",
+      "level": "other",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/dermatology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dermatology (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/dermatology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Forensic Anthropology (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/forensic-anthropology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Genetic Counseling (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/genetic-counseling/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Genetics & Genomics (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/genetics-genomics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Genetics & Genomics (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/genetics-genomics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Care Emergency Management (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/healthcare-emergency-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Professions Education (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/ms-in-health-professions-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Immunology Training (PhD, MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/virology-immunology-microbiology-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medical Anthropology & Cross-Cultural Practice (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/medical-anthropology-and-cross-cultural-practice/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medical Sciences (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/medical-sciences/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medical Sciences and Mental Health Counseling & Behavioral Medicine (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/medical-sciences/dual-degree-masters-program-in-medical-sciences-and-mental-health-counseling-behavioral-medicine/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mental Health Counseling & Behavioral Medicine (MA)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/mental-health-counseling-behavioral-medicine-program/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Molecular Medicine (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/molecular-medicine/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Molecular Medicine (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/molecular-medicine/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Neuroscience & Computational Neuroscience (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/neuroscience/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Nutrition & Metabolism (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/nutrition-metabolism/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Nutrition & Metabolism (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/nutrition-metabolism/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral Biology GMS (MSD)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/oral-biology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral Biology GMS (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/oral-biology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral Health Sciences (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/oral-health-sciences-ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pathology & Laboratory Medicine (MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/pathology-laboratory-medicine/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pathology & Laboratory Medicine (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/pathology-laboratory-medicine/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pathology & Laboratory Medicine (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/pathology-laboratory-medicine/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pharmacology (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/pharmacology/ms",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pharmacology (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/pharmacology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physician Assistant Program (MS)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/physician-assistant/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physiology or Biophysics (MA)",
+      "level": "master",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/physiology-biophysics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physiology or Biophysics (PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/physiology-biophysics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Virology, Immunology & Microbiology, Program in Biomedical Sciences (PhD, MD/PhD)",
+      "level": "phd",
+      "unit": "Graduate Medical Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/gms/programs/virology-immunology-microbiology-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "African American & Black Diaspora Studies GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/african-american-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "American Studies GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/american-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Anthropology (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/anthropology/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Anthropology (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/anthropology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Economics & Data Science (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/economics/ms-in-applied-economics-and-data-science/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Archaeology (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/archaeology/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Archaeology (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/archaeology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Art & Architecture, History of (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/history-art-architecture/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Art & Architecture, History of (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/history-art-architecture/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Artificial Intelligence GRS (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/computer-science/ms-in-artificial-intelligence/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Astronomy (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/astronomy/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Astronomy (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/astronomy/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biology CAS/GRS (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/biology/master-of-science-in-biology//",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biology CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/biology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biostatistics (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/biostatistics/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Biostatistics (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/biostatistics/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Chemistry CAS/GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/chemistry/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Chemistry CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/chemistry/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Classical Studies (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/classical-studies/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Classical Studies (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/classical-studies/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Classical Studies/Philosophy (MA/PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/classical-studies/ma-phd-phil/",
+      "source_key": "bulletin-graduate",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Classics & Archaeology (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/classical-studies/ma-in-classics-archaeology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Classics & Philosophy (MA/PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/classical-studies/ma-phd-phil/",
+      "source_key": "bulletin-graduate",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Cognitive & Neural Systems (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/cognitive-neural-systems/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Cognitive & Neural Systems (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/cognitive-neural-systems/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Science & Artificial Intelligence (Online MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/computer-science/online-ms-in-computer-science-artificial-intelligence/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Science CAS/GRS (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/computer-science/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Science CAS/GRS (Online MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/computer-science/online-ms-in-computer-science-artificial-intelligence/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Science CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/computer-science/phd",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Creative Writing (MFA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Earth & Environment (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/earth-environment/ms-in-earth-environment/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Earth & Environment (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/earth-environment/phd-in-earth-environment/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Economic Policy & Practice (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/economics/ma-economic-policy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Economics CAS/GRS (MA/PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/economics/ma-phd/",
+      "source_key": "bulletin-graduate",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Economics CAS/GRS (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/economics/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Economics, Global Development (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/economics/ma-global-development-economics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Economics, Quantitative (MS/MBA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/economics/ma-mba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Editorial Studies (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/editorial-studies/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Editorial Studies (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/editorial-studies/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Energy & Environmental Analysis (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/earth-environment/ma-energy-environment/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Energy & Environmental Analysis (MS/MBA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/earth-environment/ma-in-energy-environment-mba-dual-degree-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "English (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/english/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "English (MFA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mfa/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "English (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/english/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "French Language & Literature (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/romance-studies/ma-french/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "French Language & Literature (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/romance-studies/phd-french/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Geoarchaeology (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/earth-environment/geoarchaeology-ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Global Policy (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/international-relations/ma-in-global-policy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Hispanic Language & Literatures (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/romance-studies/ma-hispanic/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Hispanic Language & Literatures (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/romance-studies/phd-hispanic/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "History CAS/GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/history/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "History CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/history/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "History of Art & Architecture (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/history-art-architecture/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "History of Art & Architecture (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/history-art-architecture/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "International Affairs (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/international-relations/international-affairs-ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "International Relations & Business Administration (MA/MBA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/international-relations/international-relations-ma-mba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "International Relations (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/international-relations/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Latin American Studies (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/latin-american-studies-ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Linguistics CAS/GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/linguistics/ma-in-linguistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Linguistics CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/linguistics/phd-in-linguistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Literary Translation (MFA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mfa-in-literary-translation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematics (includes Statistics) CAS/GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mathematics-statistics/ma-mathematics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematics (includes Statistics) CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mathematics-statistics/phd-mathematics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Molecular Biology, Cell Biology & Biochemistry (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/molecular-biology-cell-biology-biochemistry/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Molecular Biology, Cell Biology & Biochemistry (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/molecular-biology-cell-biology-biochemistry/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Neuroscience (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/neuroscience/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Neuroscience (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/neuroscience/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Philosophy CAS/GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/philosophy/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Philosophy CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/philosophy/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physics (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/physics/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Physics (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/physics/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Playwriting (MFA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mfa-in-playwriting/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Political Science (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/political-science/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Political Science (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/political-science/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Preservation Studies (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/preservation-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Psychology CAS/GRS (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/psychology/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Psychology CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/psychology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Anthropology (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/anthropology/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Quantum Science & Engineering (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/physics/ms-in-quantum-science-engineering/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Religion CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/religion/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Religious Studies (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/religious-studies/ma-in-religious-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Remote Sensing & Geospatial Sciences (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/earth-environment/ma-remote-sensing/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Sociology & Social Work CAS/GRS/SSW (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/sociology/sociology-social-work/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Sociology CAS/GRS (MA)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/sociology/ma/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Sociology CAS/GRS (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/sociology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Statistical Practice (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mathematics-statistics/ms-in-statistical-practice/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Statistics (MS)",
+      "level": "master",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mathematics-statistics/ma-statistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Statistics (PhD)",
+      "level": "phd",
+      "unit": "Graduate School of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/grs/programs/mathematics-statistics/phd-statistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Biomechanics (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/doctor-of-science-in-dentistry-dscd-in-applied-biomechanics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Biomechanics (DScD/CAGS)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/applied-biomechanics/dscd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Biomechanics (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/applied-biomechanics/master-of-science-in-dentistry-msd-in-applied-biomechanics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Biomechanics (MSD/CAGS)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/applied-biomechanics/msd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Biomaterials (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dscd-dental-biomaterials/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Biomaterials (DScD/CAGS)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-biomaterials/dscd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Biomaterials (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-biomaterials/master-of-science-in-dentistry-in-dental-biomaterials/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Biomaterials (MSD/CAGS)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-biomaterials/msd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Medicine (DMD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/doctor-of-dental-medicine/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Public Health (DScD/CAGS)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-public-health/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Public Health (MS)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-public-health/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Public Health (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-public-health/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Dental Public Health (MSD/CAGS)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-public-health/master-of-science-in-dentistry-and-certificate-of-advanced-graduate-study-msd-cags-in-dental-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Endodontics (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/endodontics/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Endodontics (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/endodontics/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Esthetic, Digital, and Operative Dentistry (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/operative-dentistry/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Esthetic, Digital, and Operative Dentistry (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/operative-dentistry/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral & Maxillofacial Surgery (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/oral-and-maxillofacial-surgery/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral & Maxillofacial Surgery (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/oral-and-maxillofacial-surgery/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral Biology SDM (DSc)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/oral-biology/dsc/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Oral Biology SDM (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/oral-biology/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Orofacial & Skeletal Biology (PhD)",
+      "level": "phd",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/oral-biology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Orthodontics & Dentofacial Orthopedics (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/orthodontics-dentofacial-orthopedics/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Orthodontics & Dentofacial Orthopedics (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/orthodontics-dentofacial-orthopedics/cags-msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pediatric Dentistry (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/pediatric-dentistry/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pediatric Dentistry (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/pediatric-dentistry/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Periodontology (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/periodontology/dscd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Periodontology (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/periodontology/msd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Prosthodontics (DScD (Applied Biomechanics)/CAGS)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/applied-biomechanics/dscd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Prosthodontics (DScD (Dental Biomaterials)/CAGS)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-biomaterials/dscd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Prosthodontics (DScD)",
+      "level": "other",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/prosthodontics/cags-dscd",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Prosthodontics (MSD (Applied Biomechanics)/CAGS)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/applied-biomechanics/msd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Prosthodontics (MSD (Dental Biomaterials)/CAGS)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/dental-biomaterials/msd-cags/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Prosthodontics (MSD)",
+      "level": "master",
+      "unit": "Henry M. Goldman School of Dental Medicine",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sdm/programs/prosthodontics/cags-msd",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Actuarial Science (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/actuarial-science/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Advertising MET (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/advertising/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Business Analytics (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-in-applied-business-analytics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Data Analytics (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/master-of-science-in-applied-data-analytics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Arts Administration (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/arts-administration/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "City Planning (MSCP)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/urban-affairs/city-planning/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Information Systems (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/mscis/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Computer Science MET (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Construction Management & Technology (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/construction-management-technology/ms-in-construction-management-technology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Criminal Justice (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/criminal-justice/mcj/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Enterprise Risk Management (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-enterprise-risk-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Financial Management (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-in-financial-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Gastronomy (MA)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/gastronomy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Global Marketing Management (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-in-global-marketing-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Communication (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/health-communication/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Informatics (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/ms-in-health-informatics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Innovation & Entrepreneurship MET (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Insurance Management (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-insurance-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Project Management (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-project-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Software Development (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/ms-in-software-development/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Supply Chain Management (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/ms-in-supply-chain-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Telecommunication (MS)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/telecommunication/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Urban Affairs (MSUA)",
+      "level": "master",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/urban-affairs/mua/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Artificial Intelligence in Business (MS)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/ms-in-artificial-intelligence-in-business/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration & Management (PhD)",
+      "level": "phd",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/phd-in-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration (MBA)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/mba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration (MBA/MSDT)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/msdt/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration (OMBA)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/omba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration (PTMBA)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/ptmba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Analytics (MS)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/ms-in-business-analytics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Economics (PhD)",
+      "level": "phd",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/phd-in-business-economics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Finance Questrom (MS)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/ms-in-finance/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Management (MiM)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/ms-in-management-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematical Finance & Financial Technology (MS)",
+      "level": "master",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/mathematical-finance/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematical Finance (PhD)",
+      "level": "phd",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/mathematical-finance/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Hospitality (MM)",
+      "level": "master",
+      "unit": "School of Hospitality Administration",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sha/programs/master-of-management-in-hospitality/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Hospitality Management (MS)",
+      "level": "master",
+      "unit": "School of Hospitality Administration",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sha/programs/ms-in-hospitality-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Real Estate (MS)",
+      "level": "master",
+      "unit": "School of Hospitality Administration",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sha/programs/ms/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "American Law (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/american-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "American Law (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-american-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Asian Legal Studies (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-asian-legal-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Banking & Financial Law (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/accelerated-llm-in-banking-financial-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Banking & Financial Law (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/graduate-program-in-banking-financial-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Banking & Financial Law (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-banking-financial-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration & Law (JD/MBA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdmba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "English & Law (MA/JD)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-english/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "European Business Law (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-in-international-and-european-business-law-at-icade/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "European Law (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-in-european-law-at-paris-ii/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Finance LAW (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-in-finance/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "History & Law (MA/JD)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-history/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Intellectual Property & Information Law (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/intellectual-property-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Intellectual Property & Information Law (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-intellectual-property-information-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "International Commercial & Investment Arbitration (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jd-llm-in-international-commercial-and-investment-arbitration-at-paris2/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "International Relations & Law (MA/JD)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-ir/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & Business Administration (JD/MBA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdmba/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & English (JD/MA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-english/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & History (JD/MA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-history/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & International Relations (JD/MA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-ir/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & Philosophy (JD/MA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-philosophy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & Preservation Studies (JD/MA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-preservation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law & Public Health (JD/MPH)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdmph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law (JD)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law (MSL)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/msl-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—American (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/american-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Asian Legal Studies (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-asian-legal-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Banking & Financial (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/accelerated-llm-in-banking-financial-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Banking & Financial (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/graduate-program-in-banking-financial-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Banking & Financial (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-banking-financial-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—European (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-in-european-law-at-paris-ii/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Intellectual Property & Information (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/intellectual-property-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Intellectual Property & Information (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-intellectual-property-information-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—International Business (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdllm-in-international-and-european-business-law-at-icade/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Taxation (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/accelerated-llm-in-taxation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Taxation (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/graduate-tax-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Taxation (MSL-TAX)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/master-in-the-study-of-tax-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Taxation (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-tax-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Law—Taxation (Two-Year MSL-TAX)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-tax-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Philosophy CAS/GRS (JD/MA)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-philosophy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Preservation Studies (MA/JD)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdma-preservation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health & Law (JD/MPH)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/jdmph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Tax Law (JD/LLM)",
+      "level": "other",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/accelerated-llm-in-taxation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Tax Law (LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/graduate-tax-program/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Tax Law (MSL-TAX)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/master-in-the-study-of-tax-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Tax Law (Two-Year LLM)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-tax-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Tax Law (Two-Year MSL-TAX)",
+      "level": "master",
+      "unit": "School of Law",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/law/programs/two-year-master-of-laws-llm-in-tax-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Biostatistics (MS)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/ms-in-applied-biostatistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Business Administration & Public Health (MBA/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mba-mph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Chronic & Non-Communicable Diseases (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/chronic-and-non-communicable-diseases/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Community Assessment, Program Design, Implementation & Evaluation (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/community-assessment/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Environmental Health (PhD)",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/environmental-health/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Environmental Health and Justice (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/environmental-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Epidemiology & Biostatistics (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/epidemiology-and-biostatistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Epidemiology (PhD)",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/epidemiology/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Genetic Counseling/Master of Public Health (MS/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/ms-in-genetic-counseling-master-of-public-health-ms-mph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Global Health (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/global-health-2/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Global Health Program Design, Monitoring & Evaluation (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/monitoring-and-evaluation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Communication & Promotion (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/programs/health-communication-and-promotion/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Equity (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph-in-health-equity/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Policy & Law (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/health-policy-and-law/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Health Services & Policy Research (PhD)",
+      "level": "phd",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/health-services-research/phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Healthcare Management (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/healthcare-management/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Human Rights & Social Justice (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/human-rights-and-social-justice/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Infectious Disease (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/infectious-disease/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Maternal & Child Health (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/maternal-and-child-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medical Sciences & Public Health (MS/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/medical-sciences-and-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Medicine & Public Health (MD/MPH)",
+      "level": "other",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/medicine-and-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mental Health & Substance Use (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/mental-health-and-substance-use/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Pharmaceutical Development, Delivery & Access (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/pharmaceutical-development-delivery-and-access/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Population Health Research (MS)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/ms-in-population-health-research/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Program Management (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/monitoring-and-evaluation/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health & Genetic Counseling (MS/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/ms-in-genetic-counseling-master-of-public-health-ms-mph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health & Management (MBA/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mba-mph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health & Medical Sciences (MS/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/medical-sciences-and-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health & Medicine (MD/MPH)",
+      "level": "other",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/medicine-and-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health & Social Work (MSW/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/social-work-and-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health SPH (DrPH)",
+      "level": "other",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/drph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Public Health SPH (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Sex, Sexuality & Gender (MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/mph/sex-sexuality-and-gender/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work & Public Health (MSW/MPH)",
+      "level": "master",
+      "unit": "School of Public Health",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sph/programs/social-work-and-public-health/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work & Education (MSW/EdD)",
+      "level": "other",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/dual-degree-programs-in-social-work-and-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work & Education (MSW/EdM)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/dual-degree-programs-in-social-work-and-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work & Theology (MSW/MDiv)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/dual-degree-in-theology-and-social-work/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work & Theology (MSW/MTS)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/dual-degree-in-theology-and-social-work/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work (MSW)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/msw/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work (Online MSW)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/msw/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work (PhD)",
+      "level": "phd",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/phd-in-social-work/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work, Clinical Practice (MSW)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/clinical-social-work-practice/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Work, Macro Practice (MSW)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/macro-social-work-practice/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology & Social Work (MSW/MDiv)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/dual-degree-in-theology-and-social-work/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology & Social Work (MSW/MTS)",
+      "level": "master",
+      "unit": "School of Social Work",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/ssw/programs/dual-degree-in-theology-and-social-work/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Religion & Public Leadership (MA)",
+      "level": "master",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/marpl/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology (MDiv)",
+      "level": "master",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/divinity/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology—Divinity & Sacred Music (MDiv/MSM)",
+      "level": "master",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/dual-degree-theology-music/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology—Sacred Music (MSM)",
+      "level": "master",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/master-of-sacred-music/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology—Sacred Theology (STM)",
+      "level": "master",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/sacred-theology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology—Theological Studies (MTS)",
+      "level": "master",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/theological-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology—Theological Studies (PhD)",
+      "level": "phd",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/theological-studies-phd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Theology—Transformational Leadership (DMin)",
+      "level": "other",
+      "unit": "School of Theology",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sth/programs/ministry/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Applied Human Development (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/applied-human-development/edm-applied-human-development/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Artificial Intelligence Wheelock (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/artificial-intelligence/edm-in-ai-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Bilingual Education/Teaching English to Speakers of Other Languages (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/bilingual-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Child Life & Family-Centered Care (MS)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/ms-in-child-life-family-centered-care/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Counseling (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/counseling/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Counseling Psychology & Applied Human Development (PhD)",
+      "level": "phd",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/applied-human-development/phd-counseling-psychology-applied-human-development/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Curriculum & Teaching (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/curriculum-teaching/edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Curriculum & Teaching (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/curriculum-teaching/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Deaf Studies (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/deaf-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Deaf Studies (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/deaf-studies/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Deaf Studies (PhD)",
+      "level": "phd",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/deaf-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Early Childhood Education (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/curriculum-teaching/edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Early Childhood Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/early-childhood-education/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Education & Human Development/Applied Human Development (BS-to-EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/applied-human-development/bs-edm-applied-human-development/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Education & Human Development/TESOL & Applied Linguistics (BS-to-EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/bilingual-education/bs-edm-tesol-applied-linguistics/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Education & Human Development/TESOL Multilingual Learner Education (BS-to-EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/bilingual-education/bs-ms-tesol-multilingual-learner-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Education for Equity & Social Justice (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/edm-in-education-for-equity-social-justice/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Educational Leadership & Policy Studies (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/policy-planning-administration/educational-leadership-policy/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Educational Leadership & Policy Studies (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/policy-planning-administration/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Educational Leadership & Policy Studies (MA)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/policy-planning-administration/ma-in-educational-policy-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Educational Studies (PhD)",
+      "level": "phd",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/phd-in-educational-studies/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Elementary Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/elementary-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "English Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/english-education/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "English Education (MAT)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/english-education/mat/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Higher Education Leadership (Executive EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/policy-planning-administration/executive-edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Language & Literacy Education (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/developmental-studies/edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Language & Literacy Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/developmental-studies/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Leadership, Policy & Advocacy for Early Childhood Well-Being (MA)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/early-childhood-education/ma-in-leadership-policy-advocacy-for-early-childhood-well-being/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Learning Design & Technology (MS)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/learning-design-technology/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematics Education (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/curriculum-teaching/edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematics Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/mathematics-education/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Mathematics Education (MAT)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/mathematics-education/mat/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Reading & Literacies Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/literacy-education/edm-2/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Science Education (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/curriculum-teaching/edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Science Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/science-education/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Science Education (MAT)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/science-education/mat/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Studies Education (EdD)",
+      "level": "other",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/curriculum-teaching/edd/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Studies Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/social-studies-education/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Social Studies Education (MAT)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/social-studies-education/mat/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Special Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/special-education/edm/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Teaching English to Speakers of Other Languages (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/bilingual-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "World Language Education (EdM)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/modern-foreign-language-education/edm-in-world-language-education/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "World Language Education (MAT)",
+      "level": "master",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/modern-foreign-language-education/mat/",
+      "source_key": "bulletin-graduate"
+    },
+    {
+      "name": "Behavior & Health (BS)",
+      "level": "bachelor",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/bs-in-behavior-and-health/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Computer Science & Economics (BA)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Health Science (BS)",
+      "level": "bachelor",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/health-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Human Physiology (BS)",
+      "level": "bachelor",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/human-physiology/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Linguistics and Speech, Language & Hearing Sciences SAR (BS)",
+      "level": "bachelor",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/speech-language-hearing-sciences/bs-in-linguistics-speech-language-and-hearing-sciences/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Nutrition (BS)",
+      "level": "bachelor",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/nutrition-dietetics/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Speech, Language & Hearing Sciences (BS)",
+      "level": "bachelor",
+      "unit": "Sargent College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sar/programs/speech-language-hearing-sciences/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "African American & Black Diaspora Studies CAS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/african-american-black-diaspora-studies/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "American Studies CAS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/american-new-england-studies/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Ancient Greek & Latin (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/classical-studies/ba-ancient-greek-latin/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Anthropology & Religion (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/anthropology/ba-anthropology-religion/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Anthropology with a Specialization in Anthropology, Health & Medicine (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/anthropology/anthropology-health-medicine/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Anthropology with a Specialization in Biological Anthropology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/anthropology/biological-anthropology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Anthropology with a Specialization in Sociocultural Anthropology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/anthropology/sociocultural-anthropology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Archaeological & Environmental Sciences (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/archaeology/ba-in-archaeological-environmental-sciences/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Archaeology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/archaeology/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Architectural Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/art-history/ba-architectural-studies/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Art & Architecture, History of (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/art-history/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Asian Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/asian-studies/ba-in-asian-studies/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Astronomy & Physics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/astronomy/ba-astronomy-physics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Astronomy (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/astronomy/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biochemistry & Molecular Biology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/biochemistry-molecular-biology/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biology CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/biology/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biology with a Specialization in Behavioral Biology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/biology/ba-behavioral/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biology with a Specialization in Biodiversity, Conservation & Global Change Biology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/biology/ba-in-biology-biodiversity-conservation-global-change-biology-specialization/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biology with a Specialization in Cell Biology, Molecular Biology & Genetics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/biology/ba-cell-molecular-genetics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biology with a Specialization in Neurobiology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/biology/ba-neurobiology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Chemistry & Physics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/physics/ba-in-chemistry-physics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Chemistry CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/chemistry/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Chemistry: Chemical Biology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/chemistry/ba-in-chemistry-chemical-biology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Chemistry: Materials and Nanoscience (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/chemistry/ba-in-chemistry-materials-and-nanoscience/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Chinese Language & Literature (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/ba-chinese/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Cinema & Media Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/cinema-media-studies/ba-in-cinema-media-studies/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Classical Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/classical-studies/ba-classical-civilization/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Classics & Archaeology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/classical-studies/ba-in-classics-archaeology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Classics & Philosophy (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/classical-studies/ba-classics-philosophy/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Classics & Religion (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/classical-studies/ba-classics-religion/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Comparative Literature (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/ba-comparative-literature/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Computer Science CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/computer-science/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Earth & Environmental Sciences (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/earth-environment/ba-in-earth-environmental-sciences/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Economics & Mathematics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/economics/ba-mathematics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Economics CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/economics/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "English (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/english/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Environmental Analysis & Policy (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/earth-environment/ba-environmental-analysis-policy/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "European Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/european-studies/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "French & Linguistics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-french-linguistics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "French Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/romance-studies/ba-french/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "German Language & Literature (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/ba-german/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Greek—Ancient (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/classical-studies/ba-ancient-greek/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "History CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/history/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "History of Art & Architecture (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/art-history/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Holocaust, Genocide & Human Rights Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/holocaust-genocide-human-rights-studies/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Independent Major (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/majors-and-minors/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "International Relations (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/international-relations/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Italian & Linguistics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-italian-linguistics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Italian Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/romance-studies/ba-italian/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Japanese & Linguistics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-japanese-linguistics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Japanese Language & Literature (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/ba-japanese/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Korean Language & Literature (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/korean/ba-in-korean-language-literature/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Latin American Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/latin-american-studies/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Linguistics & African Languages (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-linguistics-african-languages/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Linguistics & Computer Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-in-linguistics-computer-science/\"",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Linguistics & Philosophy (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-linguistics-philosophy/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Linguistics and Speech, Language & Hearing Sciences CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-in-linguistics-speech-language-and-hearing-sciences/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Linguistics CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-linguistics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Marine Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/marine-science/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics & Computer Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/mathematics-statistics/ba-mathematics-computer-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics & Mathematics Education (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/mathematics-statistics/ba-mathematics-education/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics & Philosophy (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/mathematics-statistics/ba-mathematics-philosophy/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics & Physics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/mathematics-statistics/ba-in-mathematics-physics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics (includes Statistics) CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/mathematics-statistics/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Middle East & North Africa Studies (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/ba-in-middle-east-north-africa-studies/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Middle Eastern and South Asian Languages & Literatures (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/bachelor-of-arts-in-middle-eastern-and-south-asian-languages-literatures/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Neuroscience (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/neuroscience/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy & Neuroscience (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/philosophy/ba-in-philosophy-neuroscience/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy & Physics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/philosophy/ba-physics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy & Political Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/philosophy/ba-political-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy & Psychology (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/philosophy/ba-psychology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy & Religion (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/philosophy/ba-philosophy-religion/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/philosophy/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Physics & Computer Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/physics/ba-in-physics-computer-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Physics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/physics/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Political Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/political-science/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Psychology CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/psychology/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Religion CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/religion/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Russian Language & Literature (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/world-languages-literatures/ba-russian/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Science Education (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/ba-in-science-education/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Sociology CAS/GRS (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/sociology/ba/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Spanish & Linguistics (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/linguistics/ba-spanish-linguistics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Spanish (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/romance-studies/ba-spanish/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Statistics & Computer Science (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/mathematics-statistics/ba-in-statistics-computer-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Teaching of Chemistry (BA)",
+      "level": "bachelor",
+      "unit": "College of Arts & Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cas/programs/chemistry/ba-teaching/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Advertising COM (BS)",
+      "level": "bachelor",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/advertising/advertising-bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Film & Television (BS)",
+      "level": "bachelor",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/film-television/film-televisionbs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Journalism (BS)",
+      "level": "bachelor",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/journalism/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Media Science (BS)",
+      "level": "bachelor",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/media-science/bs-in-media-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Public Relations (BS)",
+      "level": "bachelor",
+      "unit": "College of Communication",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/com/programs/public-relations/bs-in-public-relations/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biomedical Engineering (BS)",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/biomedical-engineering/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Computer Engineering (BS)",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/computer-engineering/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Electrical Engineering (BS)",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/electrical-engineering/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mechanical Engineering (BS)",
+      "level": "bachelor",
+      "unit": "College of Engineering",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/eng/programs/mechanical-engineering/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Acting (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/acting/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Art (BA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/ba-in-art/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Art Education (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/art-education/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Composition & Music Theory (BM)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/composition/bm/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Costume Design & Production (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/costume-design-production/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Graphic Design (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/graphic-design/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Lighting Design (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/lighting-design/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Music (BA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/music/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Music Education (BM)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/music-education/bm/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Music Performance (BM)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/performance/bm/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Painting (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/painting/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Performance, Music (BM)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-music/performance/bm/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Printmaking (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/printmaking-2/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Scene Design (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/scene-design/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Sculpture (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-visual-arts/sculpture/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Sound Design (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/sound-design/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Stage Management (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/stage-management/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Technical Production (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/technical-production/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Theatre Arts (BFA—Design & Production)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/theatre-arts/bfa-design-production/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Theatre Arts (BFA—Performance)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/theatre-arts/bfa-performance/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Theatre–Stage Management (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/stage-management/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Theatre–Technical Production (BFA)",
+      "level": "bachelor",
+      "unit": "College of Fine Arts",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cfa/programs/school-of-theatre/technical-production/bfa/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Data Science (BS)",
+      "level": "bachelor",
+      "unit": "Faculty of Computing & Data Sciences",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/cds/programs/bs-in-data-science/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Art History (BLS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/art-history/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Biology MET (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/biology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Computer Science MET (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/computer-science/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Criminal Justice (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/criminal-justice/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Economics MET (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/economics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "English & American Literature (BLS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/english-american-literature/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "History MET (BLS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/history/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Studies (BLS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/interdisciplinary-studies/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Interdisciplinary Studies (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/interdisciplinary-studies/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Management Studies (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/administrative-sciences/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics MET (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/mathematics/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Philosophy MET (BLS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/philosophy/bls-in-philosophy/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Psychology MET (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/psychology/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Urban Affairs (BS)",
+      "level": "bachelor",
+      "unit": "Metropolitan College",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/met/programs/urban-affairs/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Business Administration (BS)",
+      "level": "bachelor",
+      "unit": "Questrom School of Business",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/questrom/programs/undergrad/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Hospitality & Communication (BS)",
+      "level": "bachelor",
+      "unit": "School of Hospitality Administration",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sha/programs/bs-in-hospitality-communication/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Hospitality Administration (BS)",
+      "level": "bachelor",
+      "unit": "School of Hospitality Administration",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/sha/programs/bachelor-of-science-in-hospitality-administration/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Bilingual Education/Teaching English to Speakers of Other Languages (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/bilingual-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Deaf Studies (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/deaf-studies/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Early Childhood Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/early-childhood-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Education & Human Development (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/bs-in-education-human-development/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Elementary Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/elementary-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "English Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/english-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Mathematics Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/mathematics-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Modern Foreign Language Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/modern-foreign-language-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Science Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/science-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Social Studies Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/social-studies-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    },
+    {
+      "name": "Special Education (BS)",
+      "level": "bachelor",
+      "unit": "Wheelock College of Education & Human Development",
+      "languages": [],
+      "url": "https://www.bu.edu/academics/wheelock/programs/special-education/bs/",
+      "source_key": "bulletin-undergraduate"
+    }
+  ]
+}

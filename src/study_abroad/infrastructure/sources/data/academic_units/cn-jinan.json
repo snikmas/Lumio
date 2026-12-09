@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "key": "cn-jinan",
+  "sources": [
+    {
+      "key": "gap-unit-b56bcaa3e337b67c",
+      "label": "院系设置—学院导航",
+      "url": "https://www.jnu.edu.cn/35777/list.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Full学院导航section read across bounded windows. Preserve combined aliases, clinical units and campus-address distinctions; exact child normalization and programme joins pending."
+    }
+  ],
+  "units": [
+    {
+      "name": "文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "公共管理学院/应急管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "法学院/知识产权学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "国际关系学院/华侨华人研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "基础医学与公共卫生学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "暨南大学伯明翰大学联合学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "华文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "深圳旅游学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "四海书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "智能科学与工程学院/人工智能产业学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    },
+    {
+      "name": "国际能源学院/能源电力研究中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-b56bcaa3e337b67c",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,1198 @@
+{
+  "schema_version": 1,
+  "key": "kth",
+  "sources": [
+    {
+      "key": "masters-english",
+      "label": "KTH English-taught master’s programmes",
+      "url": "https://www.kth.se/en/studies/master/programmes",
+      "scope": "All 60 English-taught MSc entries in the KTH International Student Recruitment listing. Joint programmes can have separate application procedures.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "international"
+    },
+    {
+      "key": "bachelor-english",
+      "label": "KTH English-taught bachelor’s studies",
+      "url": "https://www.kth.se/en/studies/bachelor/bachelor-s-degree-studies-at-kth-1.437576",
+      "scope": "The university’s one English-taught bachelor’s programme. Application rounds differ by applicant category.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "international"
+    },
+    {
+      "key": "doctoral-studies",
+      "label": "Doctoral programmes and subjects",
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "scope": "Doctoral subjects and school links. KTH requires applicants to apply for a vacant position. School syllabuses and current vacancies differ.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    },
+    {
+      "key": "swedish-degree-directory",
+      "label": "KTH Swedish-taught undergraduate degrees",
+      "url": "https://www.kth.se/utbildning",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Degree entry options in five Swedish programme categories, including integrated architecture, engineering and teacher degrees at undergraduate entry. Preparatory options and the separate English ICT route are listed outside this source scope.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.kth.se/utbildning/anmalan-antagning-behorighet/behorighet/grundlaggande-och-sarskild-behorighet-1.54569",
+        "scope": "KTH accepts qualifying foreign secondary education and applies Swedish-language and programme-specific requirements to the relevant degrees."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "Doctoral programmes and subjects",
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "KTH requires candidates to apply to a vacant doctoral position, then assigns the admitted candidate to the doctoral subject and programme in the hiring school. The directory links to the official school syllabuses.",
+      "audience": "general"
+    },
+    {
+      "key": "standing-doctoral",
+      "label": "KTH doctoral programmes and subjects",
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Selected standing programmes and doctoral subjects from KTH and its school registers. Candidates apply to advertised positions and are admitted to the relevant subject after selection.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.kth.se/en/utbildning/become-a-phd-student/entry-requirements-for-doctoral-studies-1.520175",
+        "scope": "KTH publishes how applicants with foreign qualifications can assess equivalence and meet the doctoral English requirement. The specific position may have additional requirements."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Information and Communication Technology",
+      "level": "bachelor",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/bachelor/information-communication-technology",
+      "source_key": "bachelor-english"
+    },
+    {
+      "name": "Architectural Lighting Design (One year)",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/architectural-lighting-design",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Architecture",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/architecture",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Civil and Architectural Engineering",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/civil-and-architectural-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Environmental Engineering and Sustainable Infrastructure",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/environmental-engineering-sustainable-infrastructure",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Real Estate and Construction Management",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/real-estate-and-construction-management",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sustainable Technology",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/sustainable-technology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sustainable Urban Planning and Design",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/sustainable-urban-planning-and-design",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Transport and Geoinformation Technology",
+      "level": "master",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/transport-and-geoinformation-technology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Advanced Energy Systems and AI (Joint InnoEnergy)",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/advanced-energy-systems-and-ai",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Computer Science",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/computer-science",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Cybersecurity",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/cybersecurity",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Cybersecurity and Assurance (Joint Erasmus+)",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/cybersecurity-and-assurance",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Electric Power Engineering",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/electric-power-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Electromagnetics, Fusion and Space Engineering",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/electromagnetics-fusion-and-space-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Embedded Systems",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/embedded-systems",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "ICT Innovation",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/ict-innovation",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "ICT Innovation (Joint 28Digital)",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/ict-innovation-eit",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Information and Communication Engineering",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/information-and-communication-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Interactive Media Technology",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/interactive-media-technology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Machine Learning",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/machine-learning",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Nanotechnology",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/nanotechnology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Nuclear Energy (Joint InnoEnergy)",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/nuclear-energy",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Renewable Energy (Joint InnoEnergy)",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/renewable-energy",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Scalable Computing Systems",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/scalable-computing-systems",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Smart Electrical Networks and Systems (Joint InnoEnergy)",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/smart-electrical-networks-and-systems",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sustainable Digitalisation",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/sustainable-digitalisation",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Systems, Control and Robotics",
+      "level": "master",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/systems-control-robotics",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Chemical Engineering for Energy and Environment",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/chemical-engineering-for-energy-and-environment",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Data-driven Health",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/data-driven-health",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Industrial and Environmental Biotechnology",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/industrial-and-environmental-biotechnology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Macromolecular Materials",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/macromolecular-materials",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Medical Biotechnology",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/medical-biotechnology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Medical Engineering",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/medical-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Molecular Biotechnology and Bioinformatics",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/molecular-biotechnology-and-bioinformatics/msc-molecular-biotechnology-and-bioinformatics-1.1403957",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Molecular Science and Engineering",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/molecular-science-and-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Molecular Techniques in Life Science (Joint)",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/molecular-techniques-life-science",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sports Technology",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/sports-technology",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Technology, Work and Health",
+      "level": "master",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/technology-work-health",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Aerospace Engineering",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/aerospace-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Applied and Computational Mathematics",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/applied-and-computational-mathematics",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Biostatistics and Data Science (Joint)",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/biostatistics-and-data-science",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Computer Simulations for Science and Engineering (Joint)",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/computer-simulations-for-science-and-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/engineering-mechanics",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Engineering Physics",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/engineering-physics",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Mathematics (Joint)",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/mathematics",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Naval Architecture",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/navalarchitecture",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Nuclear Energy Engineering",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/nuclear-energy-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Railway Engineering",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/railway-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Vehicle Engineering",
+      "level": "master",
+      "unit": "School of Engineering Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/vehicle-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Decentralized Smart Energy Systems (Joint Erasmus+)",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/decentralized-smart-energy-systems",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Engineering Materials Science",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/engineering-materials-science",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Industrial Management",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/industrial-management",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Integrated Product Design",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/integrated-product-design",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Machine Design",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/machine-design",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Mechatronics",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/mechatronics",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Production Engineering and Management",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/production-engineering-management",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sustainable Energy Engineering",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/sustainable-energy-engineering",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sustainable Energy Systems (Joint InnoEnergy)",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/environomical-pathways-for-sustainable-energy-systems",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Sustainable Production Development",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/sustainable-production-development",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Technology-based Entrepreneurship",
+      "level": "master",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.kth.se/en/studies/master/technology-based-entrepreneurship",
+      "source_key": "masters-english"
+    },
+    {
+      "name": "Arkitektutbildningen 300 hp",
+      "level": "bachelor",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/arkitekt/arkitektutbildning",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Fastighet och finans 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/kandidatutbildning/fastighet-finans",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Fastighetsutveckling med fastighetsförmedling 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/kandidatutbildning/fastighetsutveckling-fastighetsformedling",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Bioteknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/bioteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Civilingenjör och lärare 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/civing-larare",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Datateknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/datateknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Design och produktframtagning 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/design-produktframtagning",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Elektroteknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/elektroteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Energi och miljö 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/energimiljo",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Farkostteknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/farkostteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Industriell ekonomi 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/industriell-ekonomi",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Industriell teknik och hållbarhet 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/industriell-teknik-hallbarhet",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Informationsteknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/informationsteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Maskinteknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/maskinteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Materialdesign 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/materialdesign",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Medicinsk teknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/medicinsk-teknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Medieteknik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/medieteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Samhällsbyggnad 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/samhallsbyggnad",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Teknisk fysik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/teknisk-fysik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Teknisk kemi 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/teknisk-kemi",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Teknisk kemi, Mittuniversitetet/KTH 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/teknisk-kemi-mittuniversitet-kth",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Teknisk matematik 300 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/civilingenjor/teknisk-matematik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Ämneslärarutbildning med inriktning mot teknik, årskurs 7-9, 270 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/lararutbildningar/amneslarare-hing",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Byggteknik och design 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/byggteknik-design",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Datateknik 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/datateknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Datateknik – systemutveckling och digital infrastruktur 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/datateknik-systemutveckling-digital-infrastruktur",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Elektroteknik 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/elektroteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Industriell teknik 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/industriell-teknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Kemiteknik 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/kemiteknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Medicinsk teknik 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/medicinsk-teknik",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Teknik och ekonomi 180 hp",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.kth.se/utbildning/hogskoleingenjor/teknik-ekonomi",
+      "source_key": "swedish-degree-directory"
+    },
+    {
+      "name": "Architecture",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Civil and Architectural Engineering",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Geodesy and Geoinformatics",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Studies in the Humanities and Social Sciences of Technology, Science, and the Environment",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Sustainable Development, Environmental Science and Engineering",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "The Built Environment and Society: Management, Economics and Law",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Transport Science",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Urban and Regional Planning",
+      "level": "phd",
+      "unit": "School of Architecture and the Built Environment",
+      "languages": [],
+      "url": "https://intra.kth.se/en/abe/forskutb/amnen-och-doktorspro",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Computer Science",
+      "level": "phd",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [],
+      "url": "https://intra.kth.se/en/eecs/forskarutbildning/doctoral-programmes/doctoral-programmes-1.1147713",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Electrical Engineering",
+      "level": "phd",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [],
+      "url": "https://intra.kth.se/en/eecs/forskarutbildning/doctoral-programmes/doctoral-programmes-1.1147713",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Information and Communication Technology",
+      "level": "phd",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [],
+      "url": "https://intra.kth.se/en/eecs/forskarutbildning/doctoral-programmes/doctoral-programmes-1.1147713",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Mediated Communication",
+      "level": "phd",
+      "unit": "School of Electrical Engineering and Computer Science",
+      "languages": [],
+      "url": "https://intra.kth.se/en/eecs/forskarutbildning/doctoral-programmes/doctoral-programmes-1.1147713",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Biotechnology",
+      "level": "phd",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [],
+      "url": "https://intra.kth.se/en/cbh/forskarstuderande/doktorsprogram",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Chemical Science and Engineering",
+      "level": "phd",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [],
+      "url": "https://intra.kth.se/en/cbh/forskarstuderande/doktorsprogram",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Medical Technology",
+      "level": "phd",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [],
+      "url": "https://intra.kth.se/en/cbh/forskarstuderande/doktorsprogram",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Technology and Health",
+      "level": "phd",
+      "unit": "School of Engineering Sciences in Chemistry, Biotechnology and Health",
+      "languages": [],
+      "url": "https://intra.kth.se/en/cbh/forskarstuderande/doktorsprogram",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Energy Technology",
+      "level": "phd",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [],
+      "url": "https://intra.kth.se/en/itm/forskarutbildning/studieplaner-for-doktorsprogram-itm-1.1393457",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Industrial Economics and Management",
+      "level": "phd",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [],
+      "url": "https://intra.kth.se/en/itm/forskarutbildning/studieplaner-for-doktorsprogram-itm-1.1393457",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Machine Design",
+      "level": "phd",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [],
+      "url": "https://intra.kth.se/en/itm/forskarutbildning/studieplaner-for-doktorsprogram-itm-1.1393457",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Production Engineering",
+      "level": "phd",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [],
+      "url": "https://intra.kth.se/en/itm/forskarutbildning/studieplaner-for-doktorsprogram-itm-1.1393457",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Technology and Learning",
+      "level": "phd",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [],
+      "url": "https://intra.kth.se/en/itm/forskarutbildning/studieplaner-for-doktorsprogram-itm-1.1393457",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Materials Science",
+      "level": "phd",
+      "unit": "School of Industrial Engineering and Management",
+      "languages": [],
+      "url": "https://intra.kth.se/en/itm/forskarutbildning/studieplaner-for-doktorsprogram-itm-1.1393457",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Physics",
+      "level": "phd",
+      "unit": "School of Engineering Sciences",
+      "languages": [],
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "level": "phd",
+      "unit": "School of Engineering Sciences",
+      "languages": [],
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Mathematics",
+      "level": "phd",
+      "unit": "School of Engineering Sciences",
+      "languages": [],
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Applied and Computational Mathematics",
+      "level": "phd",
+      "unit": "School of Engineering Sciences",
+      "languages": [],
+      "url": "https://www.kth.se/en/utbildning/become-a-phd-student/programmes-1.325286",
+      "source_key": "standing-doctoral"
+    }
+  ]
+}

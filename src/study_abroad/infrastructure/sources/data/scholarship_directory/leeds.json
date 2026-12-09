@@ -1,0 +1,273 @@
+{
+  "university_id": "leeds",
+  "sources": [
+    {
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "coverage": "complete",
+      "note": "All award results on this page of the four-page scholarship finder. Faculty awards outside the finder can have separate listings."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "coverage": "complete",
+      "note": "All award results on this page of the four-page scholarship finder. Faculty awards outside the finder can have separate listings."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "coverage": "complete",
+      "note": "All award results on this page of the four-page scholarship finder. Faculty awards outside the finder can have separate listings."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/scholarship/14/masters-international-regional-scholarships-2027",
+      "coverage": "partial",
+      "note": "Additional named award verified on its official indexed detail page; not a replacement for the missing second directory page."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/scholarship/12/masters-international-excellence-scholarships-2027",
+      "coverage": "partial",
+      "note": "Additional named award verified on its official indexed detail page; not a replacement for the missing second directory page."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/scholarship/15/undergraduate-international-excellence-scholarships-2027",
+      "coverage": "partial",
+      "note": "Additional named award verified on its official indexed detail page; not a replacement for the missing second directory page."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/scholarships?page=2&query=",
+      "coverage": "complete",
+      "note": "All ten named awards on the second results page."
+    },
+    {
+      "url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/international-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://sport.leeds.ac.uk/sport/performance-sport-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Academic Achievement Scholarships - BSc Textile Innovation and Sustainability 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Affordability Scholarships - BSc Textile Innovation and Sustainability 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Beit Munro — University of Leeds Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/21/beit-munro-university-of-leeds-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Bilbrough Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Chevening Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "Clothworkers' Affordability Scholarship - BA Fashion Design Innovation 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Clothworkers’ Academic Achievement Masters Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/34/clothworkers-academic-achievement-masters-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Clothworkers’ Academic Achievement Scholarship - BA Fashion Design Innovation 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Clothworkers’ Academic Achievement Scholarship – BA Sustainable Fashion 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Clothworkers’ Affordability Scholarship - BA Sustainable Fashion 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Commonwealth Masters Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "Commonwealth Shared Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Deaf Education (Teacher of the Deaf) Scholarship 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/22/deaf-education-teacher-of-the-deaf-scholarship-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Dean’s Excellence Business School Undergraduate UK Scholarship 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Environment Undergraduate Bursary 2027",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Gazan Humanitarian Scholarship 2026",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "GREAT Scholarship 2027 - Spain",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "High Performance Athlete Scholarships (Sports) 2026",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "High Performance Scholarship Programmes (cricket, netball, and triathlon) 2026",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "International Foundation Year Excellence Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/8/international-foundation-year-excellence-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "International Foundation Year Regional Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/39/international-foundation-year-regional-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Jeremy Clegg Achievement Scholarships for International Business 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Joint Japan/World Bank Graduate Scholarship Programme 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/41/joint-japan-world-bank-graduate-scholarship-programme-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Leeds alumni discount",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Leeds Bursary",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Leeds Masters Scholarships 2026",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "LLB Law Graduate Programme Merit Scholarship (Canada) 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/36/llb-law-graduate-programme-merit-scholarship-canada-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Marshall Scholarship 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Masters International Excellence Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/12/masters-international-excellence-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Masters International Regional Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/14/masters-international-regional-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Masters UK Excellence Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "MBA Excellence Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Personal circumstances scholarships 2026",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "Ray and Naomi Simpson Scholarship 2027",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "Sanctuary Scholarship 2026",
+      "url": "https://www.leeds.ac.uk/scholarships?page=3&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=3&query="
+    },
+    {
+      "title": "Saïd Foundation Scholarship 2027",
+      "url": "https://www.leeds.ac.uk/scholarships?page=4&query=",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=4&query="
+    },
+    {
+      "title": "Undergraduate International Excellence Scholarships 2027",
+      "url": "https://www.leeds.ac.uk/scholarship/15/undergraduate-international-excellence-scholarships-2027",
+      "source_url": "https://www.leeds.ac.uk/scholarships?page=2&query="
+    },
+    {
+      "title": "Undergraduate International Regional Scholarships",
+      "url": "https://www.leeds.ac.uk/scholarships",
+      "source_url": "https://www.leeds.ac.uk/scholarships"
+    },
+    {
+      "title": "International Regional Scholarships",
+      "url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/international-scholarships",
+      "source_url": "https://www.leeds.ac.uk/undergraduate-funding-university/doc/international-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sports Scholarships",
+      "url": "https://sport.leeds.ac.uk/leeds-gryphons/performance-sport-scholarships/",
+      "source_url": "https://sport.leeds.ac.uk/sport/performance-sport-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sports Bursary",
+      "url": "https://sport.leeds.ac.uk/leeds-gryphons/performance-sport-scholarships/",
+      "source_url": "https://sport.leeds.ac.uk/sport/performance-sport-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

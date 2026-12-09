@@ -3,17 +3,45 @@ import stat
 import subprocess
 import sys
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from pydantic import Field
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
+from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.infrastructure.providers.codex_subscription import SubscriptionError
 
 FIXTURES = Path(__file__).parent / "fixtures" / "programmes"
 URL = "https://www.comp.nus.edu.sg/programmes/ug/cs/"
+PRIVATE_PROGRESS_CANARY = "private-progress-canary /synthetic/private/file"
+
+
+class ProgressModel(FixtureChatModel):
+    """Deterministic provider boundary failures; never invokes a provider."""
+
+    timeout_at: str | None = None
+    tool_name: str = "search_catalogue"
+    tool_args: dict = Field(default_factory=lambda: {"q": PRIVATE_PROGRESS_CANARY})
+    calls: list = Field(default_factory=list, exclude=True)
+
+    def _generate(self, messages, **kwargs):
+        self.calls.append(1)
+        after_tool = isinstance(messages[-1], ToolMessage)
+        if self.timeout_at == "immediate" or (after_tool and self.timeout_at == "followup"):
+            raise SubscriptionError("subscription_timeout", PRIVATE_PROGRESS_CANARY)
+        reply = (
+            AIMessage(content="Retained reply.")
+            if after_tool
+            else AIMessage(content="", tool_calls=[{
+                "name": self.tool_name, "args": self.tool_args, "id": str(uuid4()),
+            }])
+        )
+        return ChatResult(generations=[ChatGeneration(message=reply)])
 
 
 def runtime(path):
@@ -160,7 +188,8 @@ def test_cloud_context_consent_is_session_scoped_and_rechecked_before_tools(tmp_
     with pytest.raises(ChatError) as error:
         service.send(identifier, f"inspect {URL} --provisional")
     assert error.value.code == "cloud_consent_required"
-    assert service.view(identifier)["pending"] == ["tools"]
+    # A decision returned after revocation never reaches the tool checkpoint.
+    assert service.view(identifier)["pending"] == []
     assert not any(m["type"] == "tool" for m in service.view(identifier)["messages"])
     fresh = service.create()["session_id"]
     assert not service.store.get(fresh)["cloud_consent"]
@@ -227,6 +256,7 @@ def test_commit_before_checkpoint_crash_replays_save_without_duplicate(tmp_path)
     script = r"""
 import os, sys
 from pathlib import Path
+from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.application.preparation_tasks import PreparationTasks
 service=create_chat_runtime(
@@ -292,6 +322,8 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "get_application",
         "list_applications",
         "get_application_status",
+        "get_portal_review",
+        "prepare_inquiry_draft",
         "list_application_documents",
         "get_document_metadata",
         "attach_application_document",
@@ -301,12 +333,16 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "research_job",
         "get_catalogue_detail",
         "compare_catalogue",
+        "get_funding_progress",
         "list_saved_catalogue",
         "catalogue_bookmark",
         "get_preferences",
         "update_preferences",
         "forget_preferences",
     }
+    observed = next(item["data"] for item in done["messages"] if item["type"] == "tool")
+    assert observed["name"] == "inspect_programme"
+    assert service.applications.list() == []
     assert client.calls[1]["payload"]["messages"][-1]["role"] == "tool"
     assert done["messages"][-1]["data"]["content"] == "Initial requirements retrieved; not saved."
 
@@ -448,6 +484,20 @@ def test_offline_greeting_explains_limits_and_starting_flow_without_actions(tmp_
     assert service.applications.list() == []
 
 
+def test_offline_first_time_planning_question_offers_local_next_steps(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    greeting = service.send(identifier, "hi")["messages"][-1]["data"]["content"]
+    view = service.send(identifier, "我第一次准备申请国外硕士，还没选国家，应该先做什么？")
+    assert [message["type"] for message in view["messages"]] == ["human", "ai", "human", "ai"]
+    reply = view["messages"][-1]["data"]["content"]
+    assert reply != greeting
+    assert "离线体验暂时无法回答" in reply
+    assert "打开「大学」" in reply
+    assert "按目标学位和学科筛选本地项目" in reply
+    assert service.applications.list() == []
+
+
 def test_chinese_offline_starters_use_existing_tools_and_preserve_selection(tmp_path):
     service = runtime(tmp_path)
     identifier = service.create()["session_id"]
@@ -463,8 +513,176 @@ def test_chinese_offline_starters_use_existing_tools_and_preserve_selection(tmp_
     assert listed["selected_application_id"] == application_id
     rows = json.loads(listed["messages"][-2]["data"]["content"])["data"]["applications"]
     assert [row["application_id"] for row in rows] == [application_id]
-    assert rows[0]["target"]["programme"] in listed["messages"][-1]["data"]["content"]
+    answer = listed["messages"][-1]["data"]["content"]
+    assert rows[0]["programme_zh"] in answer
+    assert rows[0]["target"]["programme"] not in answer
+    assert rows[0]["institution_zh"] == "新加坡国立大学"
+    assert "新加坡国立大学" in answer
     status = service.send(identifier, "查看当前申请进度")
     assert status["messages"][-2]["data"]["name"] == "get_application_status"
     assert status["selected_application_id"] == application_id
     assert len(service.applications.list()) == 1
+
+
+def test_historical_saved_list_uses_its_own_receipt():
+    rows = [
+        {"target": json.loads((FIXTURES / f"{school}.json").read_text())["target"]}
+        for school in ("manchester", "nus")
+    ]
+    data = {"total_count": 2, "applications": rows}
+    receipt = {
+        "type": "tool",
+        "data": {"name": "list_applications", "content": json.dumps({"ok": True, "data": data})},
+    }
+    old_answer = "本机已保存 2 份申请。"
+    translated = chinese_readback(old_answer, receipt, fixture=True)
+    assert "曼彻斯特大学" in translated
+    assert "计算机科学与数学理学学士" in translated
+    assert "Manchester" not in translated and "BSc" not in translated
+    assert "2027年9月" in translated and "2027/28 学年" in translated
+    assert "新加坡国立大学" in translated
+    assert chinese_readback(old_answer, receipt, fixture=False) is None
+    assert chinese_readback(old_answer, {"type": "tool"}, fixture=True) is None
+    assert chinese_readback(old_answer, {}, fixture=True) is None
+
+
+def test_reply_language_applies_to_one_turn_and_preserves_message_text(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    english = service.send(identifier, "hello", reply_language="en")["messages"]
+    assert english[0]["data"]["content"] == "hello"
+    assert english[0]["data"]["additional_kwargs"]["reply_language"] == "en"
+    assert "Hi, I’m Lumio" in english[-1]["data"]["content"]
+    listed = service.send(identifier, "View saved applications", reply_language="en")["messages"]
+    assert listed[-2]["data"]["name"] == "list_applications"
+    assert "No saved applications yet" in listed[-1]["data"]["content"]
+    chinese = service.send(identifier, "hello")["messages"]
+    assert "你好" in chinese[-1]["data"]["content"]
+    assert chinese[: len(english)] == english
+
+
+def test_supplied_message_identity_is_checkpointed_and_cannot_overwrite(tmp_path):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    message_id = "a72f42bc-8735-4f74-862e-9cb1ca4ae9f4"
+    view = service.send(identifier, "list", message_id=message_id.replace("-", "").upper())
+    assert view["messages"][0]["data"]["id"] == message_id
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "Changed text", message_id=message_id)
+    assert error.value.code == "duplicate_message_id"
+    assert service.view(identifier)["messages"] == view["messages"]
+
+
+@pytest.mark.parametrize("message_id", ["", "not-a-uuid", {}, 1])
+def test_invalid_message_identity_is_rejected_before_admission(tmp_path, message_id):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "Not accepted", message_id=message_id)
+    assert error.value.code == "invalid_message_id"
+    assert service.view(identifier)["messages"] == []
+
+
+@pytest.mark.parametrize("phase,successful", [("immediate", 0), ("followup", 1)])
+def test_turn_progress_retains_timeout_stage_after_reopen_without_private_data(
+    tmp_path, phase, successful
+):
+    service = runtime(tmp_path)
+    service.model = ProgressModel(timeout_at=phase)
+    identifier = service.create()["session_id"]
+    assert "turn_progress" not in service.view(identifier)
+    with pytest.raises(ChatError) as error:
+        service.send(identifier, "Read synthetic catalogue facts")
+    assert error.value.code == "subscription_timeout"
+    retained = service.view(identifier)
+    progress = retained["turn_progress"]
+    assert progress == {
+        "current_human_message_id": retained["messages"][0]["data"]["id"],
+        "pending_stage": "model", "successful_tool_results": successful,
+        "failed_tool_results": 0, "unknown_tool_results": 0,
+        "last_tool": {"name": "search_catalogue", "outcome": "success"} if successful else None,
+        "final_answer_retained": False,
+    }
+    reopened = runtime(tmp_path)
+    reopened.model = ProgressModel(timeout_at="immediate")
+    assert reopened.view(identifier)["turn_progress"] == progress
+    assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
+    assert reopened.model.calls == []
+    assert reopened.applications.list() == []
+    assert reopened.store.get(identifier)["cloud_consent"] == 0
+
+
+def test_turn_progress_resets_at_human_turn_and_counts_failed_and_cancelled_tools(tmp_path):
+    service = runtime(tmp_path)
+    service.model = ProgressModel()
+    identifier = service.create()["session_id"]
+    completed = service.send(identifier, "Read catalogue")
+    assert completed["turn_progress"]["successful_tool_results"] == 1
+    assert completed["turn_progress"]["final_answer_retained"]
+    service.model = ProgressModel(timeout_at="immediate")
+    with pytest.raises(ChatError):
+        service.send(identifier, "New turn")
+    fresh = runtime(tmp_path).view(identifier)["turn_progress"]
+    assert fresh["successful_tool_results"] == 0 and fresh["last_tool"] is None
+    assert not fresh["final_answer_retained"]
+    service.stop_turn(identifier)
+
+    service.model = ProgressModel(
+        timeout_at="followup", tool_name="get_catalogue_detail",
+        tool_args={"opportunity_id": str(uuid4())},
+    )
+    with pytest.raises(ChatError):
+        service.send(identifier, "Read missing curated record")
+    failed = runtime(tmp_path).view(identifier)["turn_progress"]
+    assert failed["successful_tool_results"] == 0 and failed["failed_tool_results"] == 1
+    assert failed["last_tool"] == {"name": "get_catalogue_detail", "outcome": "failed"}
+    assert failed["pending_stage"] == "model" and not failed["final_answer_retained"]
+    service.stop_turn(identifier)
+    service.model = ProgressModel()
+    service.interrupt_after = ["model"]
+    pending = service.send(identifier, "Read with explicit stop before tool")
+    assert pending["turn_progress"]["pending_stage"] == "tool"
+    stopped = service.stop_turn(identifier)["turn_progress"]
+    assert stopped["successful_tool_results"] == 0 and stopped["failed_tool_results"] == 1
+    assert stopped["last_tool"] == {"name": "search_catalogue", "outcome": "cancelled"}
+    assert stopped["pending_stage"] == "none" and stopped["final_answer_retained"]
+    assert runtime(tmp_path).view(identifier)["turn_progress"] == stopped
+    assert service.applications.list() == []
+
+
+@pytest.mark.parametrize("content", [
+    PRIVATE_PROGRESS_CANARY, "[]", '{"ok":"true"}', '{"data":{"value":"synthetic"}}',
+])
+def test_turn_progress_treats_unclassified_historical_results_as_unknown(tmp_path, content):
+    service = runtime(tmp_path)
+    identifier = service.create()["session_id"]
+    with service._graph(identifier) as (graph, config):
+        graph.update_state(config, {"messages": [
+            HumanMessage(content="Synthetic historical read"),
+            ToolMessage(
+                content=content, name=PRIVATE_PROGRESS_CANARY, tool_call_id="historical",
+            ),
+        ]}, as_node="model")
+    progress = runtime(tmp_path).view(identifier)["turn_progress"]
+    assert progress["successful_tool_results"] == progress["failed_tool_results"] == 0
+    assert progress["unknown_tool_results"] == 1
+    assert progress["last_tool"] == {"name": None, "outcome": "unknown"}
+    assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
+
+
+def test_turn_progress_does_not_guess_a_retained_local_report_stage(tmp_path):
+    service = runtime(tmp_path)
+    service.model = ProgressModel(tool_name="catalogue_bookmark", tool_args={
+        "opportunity_id": str(uuid4()), "action": "save", "expected_revision": 0,
+    })
+    service.interrupt_after = ["tools"]
+    identifier = service.create()["session_id"]
+    retained = service.send(identifier, "Do not save any record")
+    assert retained["pending"] == ["report_workspace_result"]
+    progress = retained["turn_progress"]
+    assert progress["pending_stage"] == "unknown"
+    assert progress["successful_tool_results"] == 0 and progress["failed_tool_results"] == 1
+    assert progress["last_tool"] == {"name": "catalogue_bookmark", "outcome": "failed"}
+    assert not progress["final_answer_retained"]
+    assert runtime(tmp_path).view(identifier)["turn_progress"] == progress
+    assert service.applications.list() == []

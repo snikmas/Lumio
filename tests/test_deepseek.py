@@ -8,10 +8,11 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
-from threading import Barrier
+from threading import Barrier, Event
 
 import pytest
 
+from study_abroad.infrastructure.local_activity import observe_activity
 from study_abroad.infrastructure.providers import deepseek
 from study_abroad.infrastructure.providers.deepseek import DeepSeekClient, DevelopmentBudget
 from study_abroad.infrastructure.providers.errors import ProviderError
@@ -197,10 +198,11 @@ globalThis.fetch = async (_url, init) => {
       body.max_tokens !== expected.max_tokens || 'tools' in body) process.exit(9);
   return new Response('{}');
 };
-bridge({on: (name, handler) => {handlers[name] = handler;}});
+bridge({setActiveTools: async () => {}, getActiveTools: () => [],
+  on: (name, handler) => {handlers[name] = handler;}});
 const blocked = await fetch('https://unapproved.invalid/startup', {method:'POST',body:'{}'});
 if (blocked.status !== 403 || networkCalls !== 0) process.exit(10);
-handlers.session_start();
+await handlers.session_start();
 fs.writeFileSync(new URL('./armed', import.meta.url), '1');
 await fetch('https://api.deepseek.com/chat/completions', {
   method:'POST',body:JSON.stringify({model:'deepseek-flash',tools:[{name:'unsafe'}]})
@@ -248,8 +250,10 @@ def test_rpc_dispatch_reserves_before_prompt_and_discards_incremental_events(tmp
         assert kwargs["start_new_session"] is True
         assert argv[argv.index("--model") + 1] == "deepseek/deepseek-flash"
         assert argv[argv.index("--thinking") + 1] == "high"
-        for argument in ("--no-tools", "--no-session", "--no-context-files", "--trusted-extension"):
+        for argument in ("--tools", "--no-session", "--no-context-files", "--trusted-extension"):
             assert argument in argv
+        assert argv[argv.index("--tools") + 1] == ""
+        assert "--no-tools" not in argv
         assert not {"OPENAI_API_KEY", "DEEPSEEK_API_KEY"} & kwargs["env"].keys()
         assert not ledger.exists()  # Startup handshake has not reserved or dispatched.
 
@@ -340,8 +344,9 @@ globalThis.fetch = async (url, init) => {{
   return new Response(JSON.stringify({{results: [{{url:'https://example.edu/entry',
     title:'Admission', snippet:'UNTRUSTED SNIPPET', summary:'SECRET'}}]}}), {{status:{status}}});
 }};
-bridge({{on: (name, handler) => {{handlers[name] = handler;}}}});
-handlers.session_start();
+bridge({{setActiveTools: async () => {{}}, getActiveTools: () => [],
+  on: (name, handler) => {{handlers[name] = handler;}}}});
+await handlers.session_start();
 fs.writeFileSync(new URL('./armed', import.meta.url), '1');
 const context = {{model:{{provider:'deepseek',id:'deepseek-flash'}}}};
 const replaced = handlers.before_provider_request({{}}, context);
@@ -367,3 +372,166 @@ process.exit(13);
         assert response["search"] == [{"url": "https://example.edu/entry", "title": "Admission"}]
     else:
         assert response["search"] is None
+
+
+def test_bridge_rejects_active_tools_before_ready_or_dispatch(tmp_path):
+    result = run_bridge(
+        tmp_path,
+        """
+import bridge from './bridge.mjs';
+const handlers = {};
+globalThis.fetch = async () => process.exit(9);
+bridge({setActiveTools: async () => {}, getActiveTools: () => ['bash'],
+  on: (name, handler) => {handlers[name] = handler;}});
+await handlers.session_start();
+process.exit(10);
+""",
+    )
+    assert result.returncode == 76, result.stderr
+    assert json.loads((tmp_path / "guard.json").read_text())["reason"] == "unexpected_active_tools"
+    assert not (tmp_path / "ready").exists()
+    assert not (tmp_path / "dispatched").exists()
+
+
+def test_bridge_projects_only_public_thinking_and_authoritative_end(tmp_path):
+    (tmp_path / "observe-reasoning").write_text("1")
+    (tmp_path / "dispatched").write_text("1")
+    result = run_bridge(
+        tmp_path,
+        """
+import fs from "node:fs";
+import path from "node:path";
+import {fileURLToPath} from "node:url";
+import bridge from "./bridge.mjs";
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const handlers = new Map();
+bridge({on: (name, handler) => {
+  handlers.set(name, [...(handlers.get(name) ?? []), handler]);
+}});
+const message = {role:"assistant", provider:"deepseek", model:"deepseek-flash",
+  content: [{type:"text",text:"NATIVE-PAYLOAD"}]};
+const emit = (type, delta, contentIndex = 0, route = message) => {
+  for (const fn of handlers.get("message_update") ?? []) fn({
+    message: route,
+    assistantMessageEvent: {type, delta, content:delta, contentIndex,
+      partial:{errorMessage:"RAW-ERROR",content:"RAW-PARTIAL"}},
+  });
+};
+emit("text_delta", "FINAL-TEXT");
+emit("error", "RAW-ERROR");
+emit("thinking_delta", "WRONG-ROUTE", 0, {...message, model:"other"});
+emit("thinking_delta", "Provisional public reasoning\\n");
+const first = JSON.parse(fs.readFileSync(path.join(dir,"reasoning.json")));
+if (first[0].text !== "Provisional public reasoning\\n" || first[0].final) process.exit(91);
+emit("thinking_end", "Authoritative public reasoning");
+emit("thinking_delta", "LATE-DUPLICATE");
+emit("thinking_end", "x".repeat(50000), 1);
+for (let i = 2; i < 40; i++) emit("thinking_end", "bounded", i);
+""",
+    )
+    assert result.returncode == 0, result.stderr
+    raw = (tmp_path / "reasoning.json").read_text()
+    blocks = json.loads(raw)
+    assert blocks[0]["text"] == "Authoritative public reasoning" and blocks[0]["final"]
+    assert blocks[1]["truncated"] and len(blocks[1]["text"]) == 8000
+    assert len(blocks) == 16 and sum(len(b["text"]) for b in blocks) <= 16000
+    assert len(raw.encode()) <= 131072
+    for secret in (
+        "RAW-ERROR",
+        "RAW-PARTIAL",
+        "NATIVE-PAYLOAD",
+        "FINAL-TEXT",
+        "WRONG-ROUTE",
+        "LATE-DUPLICATE",
+        "Provisional",
+    ):
+        assert secret not in raw
+    assert (tmp_path / "reasoning.json").stat().st_mode & 0o777 == 0o600
+
+
+def test_bridge_disabled_does_not_register_or_capture_thinking(tmp_path):
+    result = run_bridge(
+        tmp_path,
+        """
+import bridge from "./bridge.mjs";
+const names = [];
+bridge({on: name => names.push(name)});
+if (names.includes("message_update") || names.includes("message_start")) process.exit(92);
+""",
+    )
+    assert result.returncode == 0, result.stderr
+    assert not (tmp_path / "reasoning.json").exists()
+
+
+def test_deepseek_reasoning_arrives_while_fake_provider_is_running(tmp_path, monkeypatch):
+    ledger = tmp_path / "ledger.sqlite3"
+    arrived, release = Event(), Event()
+    observed = []
+    monkeypatch.setattr(deepseek.shutil, "which", lambda _: "/synthetic/omp")
+    monkeypatch.setattr(deepseek, "_terminate", lambda process: None)
+
+    def spawn(argv, **kwargs):
+        directory = Path(kwargs["cwd"])
+        assert (directory / "observe-reasoning").exists()
+        assert kwargs["stdout"] == subprocess.DEVNULL
+
+        def reasoning(text, final):
+            (directory / "reasoning.json").write_text(
+                json.dumps([{"block": 0, "text": text, "final": final}])
+            )
+
+        class Input(io.BytesIO):
+            def write(self, value):
+                assert (directory / "armed").exists() and rows(ledger)[0][2] == "reserved"
+                (directory / "dispatched").write_text("1")
+                reasoning("Public provider line\npassword=synthetic-secret", False)
+                return super().write(value)
+
+        class Process:
+            stdin = Input()
+
+            def poll(self):
+                if release.is_set() and (directory / "dispatched").exists():
+                    reasoning("Authoritative public reasoning\npassword=synthetic-secret", True)
+                    (directory / "response.json").write_text(
+                        json.dumps(
+                            {
+                                "provider": "deepseek",
+                                "model": "deepseek-flash",
+                                "stop_reason": "stop",
+                                "content": '{"ok":true}',
+                                "usage": {},
+                            }
+                        )
+                    )
+                return None
+
+        (directory / "ready").write_text("1")
+        return Process()
+
+    def receive(event):
+        if event.get("kind") == "reasoning":
+            observed.append(event)
+            arrived.set()
+
+    def run():
+        with observe_activity(receive, summaries=True):
+            return DeepSeekClient(ledger_path=ledger).complete(
+                system_prompt="JSON.", payload={}, schema={}
+            )
+
+    monkeypatch.setattr(deepseek.subprocess, "Popen", spawn)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(run)
+        try:
+            assert arrived.wait(3)
+            assert not pending.done()
+            assert observed[0]["phase"] == "update"
+            assert observed[0]["text"] == "Public provider line\n"
+        finally:
+            release.set()
+        assert pending.result(timeout=3) == {"ok": True}
+    assert observed[-1]["phase"] == "finish"
+    assert observed[-1]["text"].startswith("Authoritative")
+    assert "synthetic-secret" not in json.dumps(observed)
+    assert "not a summary" in observed[-1]["label"]

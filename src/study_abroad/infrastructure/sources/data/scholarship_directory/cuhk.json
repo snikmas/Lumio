@@ -1,0 +1,3118 @@
+{
+  "university_id": "cuhk",
+  "sources": [
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "coverage": "partial",
+      "note": "All named entries in the two official OAFA lists (Local Studies and Overseas Studies). The university explicitly says Colleges and Office of Academic Links administer their own schemes, so university-wide coverage remains partial; listed awards may not be open. No individual award links supplied by directory. Excluded three educational research assistantship titles because the list provides no evidence distinguishing a grant award from an employment/assistantship arrangement."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/bst-sch-upenn/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/mccall-macbain-sch/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/chiang-chen-overseas-fellow/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/chevening-sch/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/bst-sch-stanford/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/croucher-sch-doctoral/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkses/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkjc-grad-sch/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkjc-music-dance-sch/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/youde-fellow-overseas/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/rhodes-sch-hk/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/youde-sch-ug/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/cuhk-convocation-creativity-award/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/cuhk-convocation-services-award/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "A.J.R. Charitable Foundation-Li Kwok Mui Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Academic Excellence Scholarships for Non-local Fee-paying Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Academic Improvement Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "AIA Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "AIG Hong Kong Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Alumni of Faculty of Education Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "AmCham Charitable Foundation Tom Gorman Scholar Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Anna Leung-yee Tang Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Anonymous Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Anonymous Scholarship for Medical Student",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Arthur and Louise May Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Arçelik Hitachi Home Appliances Sales Hong Kong Ltd Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Asian Capital Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Asian Future Leaders Scholarship Program",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Association of Chartered Certified Accountants (HK) Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Association of China-Appointed Attesting Officers Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Au Bak Ling Charity Trust Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Au Yeung Kit Fong Education Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Au Yeung Kit Fong Physical Education Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Augustine Cheng Prize in Microbiology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bank of China (Hong Kong) Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "BDO Limited Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "BEAM Society Scholarship in Green Building Excellence",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bei Shan Tang Foundation Scholarship Tenable at Stanford University",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Indonesia)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Kazakhstan)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Malaysia)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Mongolia)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Myanmar)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Other Countries)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Research Postgraduate)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Belt and Road Scholarship (Thailand)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Biochemistry Alumni Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Biology Alumni of CUHK Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "BOC-CUHK International Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bonnie H Chan Accountancy Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Book Prize in Microbiology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bright Future Healthcare Leading Scientist Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bright Future Healthcare Research Excellence Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bright Sun Global Enterprise Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Business School Clara Cheuk Social Services Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "C N Yang Scholarship (Research Experience)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "C N Yang Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "C.K. Law Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Carol Yu Gold Medal and Scholarship in Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CC Wu Outstanding Academic Award (Orthopaedics & Traumatology, Medicine Year 4)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CC Wu Outstanding Academic Award (Orthopaedics & Traumatology, Medicine Year 6)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CCOUC Humanitarian Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CCSP Warmth Excellence Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Centaline Eagle Club Exchange Programme Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chan Sau Lan Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Charles Kao Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chemical Pathology Prize (First Prize)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chemical Pathology Prize (Second Prize)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Cheng Ming Fine Arts Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CHEST Delegation Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Cheung and Lee Scholarship (UG)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Cheung Shui Ip Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Cheung’s Fine Arts Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chiang Chen Industrial Charity Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chiang Chen Overseas Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chinese Medicine Sau Yin Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ching Chung Taoist Association of Hong Kong CUHK School of Chinese Medicine Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chiu Fuksan Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Choi Chan Po-King Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Choi Cheung-Kok Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chow Sak Ying Research Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chow Sak Ying Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Chung Chan Wai Lim Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "City Lions Club of Hong Kong Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CMA and Donors Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CMA Dr. Tse Yuen Man SARS Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CNOOC Local Student Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CU Cyke Individual Award for Patient and Team Communication",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUBBA Alumni Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUGRMAA Research Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK 1981 Biology Alumni Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK 1986 Medical Alumni Education Fund Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK 60th Anniversary Artistic Talent Development Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Convocation Outstanding Services and Creativity Student Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Convocation Postgraduate Admission Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Convocation Study Improvement Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golden Jubilee A Better Tomorrow Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golden Jubilee Celestial Civilian Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golden Jubilee Dr. & Mrs. Hung Hiu Gong Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golden Jubilee Dr. Shirley Ip Pui Seung Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golden Jubilee Imperial Museum Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golden Jubilee Ms. Manda Young Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Golf Day Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Rising Star Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Scholarship for Remarkable Endeavour for Admission",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Scholarships for School Nominations Direct Admission Scheme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHK Vice-Chancellor’s Scholarships for Excellence",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUHKMAA Dr. Tse Yuen Man Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Culture Corner Art Academy Fine Arts Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "CUSPAA Outstanding Award in Personal and Professional Development",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Cyke CU Student Prize for Communication Skills and Holistic Care",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Cyke Foundation Admission Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "D.H. Chen Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dahua Education Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "David Sung Memorial Scholarship in Ophthalmology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Deacons Prize in Law",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Academic Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Academic Award in Medicine Year 2",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Academic Award in Medicine Year 4",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Academic Awards in Medicine Year 3",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Academic Awards in Preclinical Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Educational Research Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dean’s Outstanding Research Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Department of Statistics and Data Science Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Diana LEE WONG Pui Yue Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Diana Li Award in Fine Arts",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Disney Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dominica Siu Documentary Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr David T L Liu Scholarship in Ophthalmology (Clinical and Basic Ophthalmic Research)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr Kelvin KW Liu Bronze Medal in Surgery",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr Kelvin KW Liu Silver Medal in Surgery",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr Solomon Lee Student Enrichment Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr Wilson K S Hui Family Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. & Mrs. Tzu Leung Ho Outstanding Academic Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Chan Kin Leung Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Chao Yong Chi-hsing Mathematics Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Eric Ka Cheung Li Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Karen Wat Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Kwok Pik Lin Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Li Shu Pui Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Lily Fenn Prizes for Legal Technologies",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Nancy Leung Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Ronnie Poon and Mrs. Emily Poon Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Shirley Ip Pui Seung Medical and Pharmacology Research Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Siu Wing Tai Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Tam Sai-wing Prize in Physical Geography",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Tam Sai-wing Research Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Walter Szeto Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Wong Yeuk Oi Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Dr. Woo Hon Fai Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Drs Calvin Ng Ka Yan and Sophia So Fei Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "DU Jinsong and LING Zhi Scholarship for Part-time JD Graduates",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Emperor Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Endeavour Merit Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Eversheds Sutherland Hong Kong Student Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Fan Fang Qi Ying Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Fanny M.C. Cheung Diversity Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ferring Elective Study Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Fortune Pharmacal Lai Yung Kwoon Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "G.E. Marden Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Gary French Prize in Microbiology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Genomic Medicine Prize for the Best Case Study",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Genomic Medicine Prize for the Best Genomic Project",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Genomic Science Prize for the Best Pre-Clinical Medical Student",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Genomic Science Prize for the Best Student of MSc Programme in Genomics & Bioinformatics",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Gerald Choa Memorial Fund Admissions Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Gerald Choa Memorial Fund Award for Student Activities",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Gerald Choa Memorial Fund Community Services Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Gerald Choa Memorial Fund Overseas Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Gerald Choa Memorial Fund Overseas Research Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Goodwin Nursing Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Graham H.Y. Chan & Co. Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Greater Bay Area Young Talents Association Dream Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "H. Y. Leung & Co. Prizes for Equity & Trusts",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hang Seng Bank Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HART Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Heung To Educational Fund Mathematics Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKCGI Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKCGI Foundation Subject Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKEX Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKEX Foundation Scholarship for Biotechnology and Innovation",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKMA ICT Management Club Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKPMA Best Improvement Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HKSAR Government Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ho & Ho Foundation Scholarship for Local Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ho Hoi Tin Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hogan Lovells Scholarship in Law for JD Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hoitin Concentrated Chinese Herbs Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong and Kowloon Electrical Appliances Merchants Association Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Association of the Pharmaceutical Industry Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Association of University Women Postgraduate Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Association of University Women Undergraduate Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Chiu Chow Chamber of Commerce Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong College of Family Physicians’ Prize in Family Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Financial Women’s Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Gold Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Housing Society Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Institute of Certified Public Accountants Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Liberal Studies Teachers’ Association Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Lung Foundation Dr Tse Yuen Man Community Service Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Medical Association Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong MedTech Association Student Research Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Pathology Society Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Registered Chinese Medicine Practitioners Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Society of Clinical Chemistry Book Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Society of Minimal Access Surgery Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hong Kong Translation Society Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HongKong Maker Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hongkong Zhuhai Commerce Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HSBC Global Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HSBC Greater Bay Area (Hong Kong) Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HSBC Hong Kong Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "HSBC Social Work Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hui Ming Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hung Kui She & Hung Yau Yin Ping Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Hung On To Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "ICS Mok Hing Cheong Postgraduate Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "IFA Academic Excellence Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Innovation and Technology Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "InterCham Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "J C K Lee Gold Medal in Anatomical & Cellular Pathology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "J C K Lee Silver Medal in Anatomical & Cellular Pathology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Jacobson Academic Excellence Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Jacobson Admission Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Jacobson Pharmacy Outstanding Subject Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Jacobson Undergraduate Fellowship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Janette Heung Memorial Foundation Admission Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Janette Heung Memorial Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Johnson and Johnson Thoracic Surgery Student Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Johnson Stokes & Master Prize in Ethics and Jurisprudence",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Johnson Stokes & Master Prize in Law of Contract",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Johnson Stokes & Master Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ju-Tang Chu Mathematics Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "K Y Choy Medical Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "K.M. Wong Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kai Chong Tong Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kam Ngan Stock Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kan Tong Po Gold Medal in Medical Studies",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kan Tong Po Medical Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kao Ling-mei Memorial Scholarships in Photojournalism – Academic Excellence",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kao Ling-mei Memorial Scholarships in Photojournalism – Best Photo Story",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kay Mei Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kelvyn Lo Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kevin S. Hsu Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kevin S. Hsu Scholarships (Gold Medal)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kiang Ping Fai Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kitty Fung Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kong E Suen Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "KPMG Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kwok Ching Tong Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Kwok Physical Education Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lady Kotewall Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lam Chiu Ying Final Year Thesis Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lam Chiu Ying Outstanding Student Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lam Daisy Tak See Scholarship of Law",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lam U Po Chu Scholarship in Chinese Cultural Studies",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lam’s Chinese Painting and Calligraphy Creative Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lee Hysan Foundation Postgraduate Studentships for Mainland China Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Leung Chuk Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Leung Kwok Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Leung Lai Siu Chun Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Leung Ping Chung Admission Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Leung Pui Han Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Leung Tse Wai Fong Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Li Dak Sum Yip Yio Chin Kenneth Li Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Li Ping Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Li Po Chun Charitable Trust Fund Postgraduate Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Li Po Chun Charitable Trust Fund Undergraduate Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lina Yong Yut-lin Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Linde HKO Prize in Anaesthesia and Intensive Care",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Link University Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lion Dr. Francis K. Pan Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Liu Ching-chuang Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Liu Shiming Scholarship in Fine Arts",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lord Fulton Memorial Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Loretta W.H. Fong Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "LUA Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Lui Che Woo Distinguished Young Scholars Research Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ma Man Fai Chinese Medicine Education Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mabel Churn Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Madam Jan Yun-bor Memorial Award for Chinese Painting and Calligraphy",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Madam Wong Siew Khoon Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Madam Woo Li Shiu Charm Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Madam Yeung Choi Lau Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mannings Future Pharmacist Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mannings Pharmacy Practice Subject Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Margaret Todd Prize in Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mary Sun Medical Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Maurice R. Greenberg Scholarships for Local Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Maurice R. Greenberg Scholarships for Non-local Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "MayCham UOB Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "MBA Alumni Association Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Medicine Year 4 Outstanding Orthopaedic Module Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Medicine Year 6 Outstanding Orthopaedic Module Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Meiriki Japan Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Michael E. McClellan Music Essay Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mingxi Youth Award Scheme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mizoguchi Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mong Man Wai Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Monica Y M Leung Academic Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Morrison & Foerster Prize for JD Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr Chan Kwok Ming Scholarship for Internship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. & Mrs. Law Chung Wan Prize for Distinction in Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. & Mrs. Rusy M. Shroff Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. and Mrs. Chan Kwok-Kang Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. and Mrs. Chang Un Lin Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. and Mrs. John Lo Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. and Mrs. Yang Yu Shiu Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Butt Cheuk Ming Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Chau Yan Kit Memorial Award for Student Exchange",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. David Pun Yue Wah Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Hoi Yu Lei & Mrs. Hoi Siu Tsin Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Johnny Ng Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Ko Hung Memorial Literary Prizes",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Lam On Hang Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Lam Waibiu Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Poon Tao and Mdm. Ho Fun Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Shiu Hing Tong Prizes For the Best Student Prosectors",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Tang Shiu Cho Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Wong Kim Man Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Wu Jieh Yee Prize in Chinese Linguistics",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mr. Yeung Kwoon Cheung Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mrs Catherine SW Chan-Kwok Prize in Humanitarian Field Work",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mrs Peggy Choa Humanitarian Service Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mrs. Diana Li Award in Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mrs. Reedy Beau Memorial Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mrs. Sung Cheng Pui Lan Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Mrs. Tam Chow Fung Shuet Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ms. Hoi Sai Chung and Mr. Hoi Yu Lei Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ms. Shing Shan Yau Scholarship for Mathematics",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ms. Yeung Choi Lau Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ms. Yeung Kwai Lau Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ms. Yeung Shu Ching Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Multi-faceted Excellence Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Multi-talent Development Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "My Life in Medicine Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Nestle Award in Food Science",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "New Asia 66′ Biology Alumni Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Nissin Foods Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Nong’s Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "NTK Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Nutricia Prize for Food and Nutritional Sciences Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "ONC Lawyers Prize for Commercial Law",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Osage Art Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Bachelor of Nursing Year 1",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Bachelor of Nursing Year 2",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Bachelor of Nursing Year 3",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Bachelor of Nursing Year 4",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Bachelor of Nursing Year 5",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Doctor of Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Doctor of Philosophy in Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Master of Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Master of Nursing Science (Pre-registration) Year 1",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Master of Nursing Science (Pre-registration) Year 2",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award for Master of Nursing Science (Pre-registration) Year 3",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Anatomical and Cellular Pathology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Anatomy",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Doctor and Patient I",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Doctor and Patient II",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Foundation Course for Health Sciences I",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Foundation Course for Health Sciences II",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Pharmacology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Physiology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Resilience Building in Professional and Personal Development I",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Resilience Building in Professional and Personal Development III",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Academic Award in Systemic Anatomy",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Award (Guided Research Scheme)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Award for Selected Study Modules",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Clinical Performance Award (Bachelor of Nursing Programme Year 2 and 3)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Clinical Performance Award (Master of Nursing Science (Pre-registration) Programme Year 1 and 2)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Group Award for Family Follow Up Project (Medicine Year 2)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Practicum Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Student Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Outstanding Teaching Practice Awards at Faculty of Education",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pabitra & Medha Social Responsibility & Ethical Business Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pansy Poon Miu Lan Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Patricia Wong To Research Scholarship for Biomedical Sciences",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Patrick Choi – The Choi Cheung-Kok Foundation Scholarship in Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Patrick Choi – The Choi Cheung-Kok Foundation Scholarship in Nursing for Experimental Learning",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Patrick Wong C.P.A. Limited Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Patrick Wong Jr Memorial Foundation Limited Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pearl Island Lions Club Public Health Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pearl Island Lions Club Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Peter Curzon Oram Charitable Trust Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pfizer Outstanding Performance Scholarships for Nursing Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pfizer Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pharmacists Connect Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Philips Healthcare Prizes",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Physics Prizes",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Po Leung Yam Tze Association Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Polywell Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prize for Criminal Litigation Practice",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prize for Outstanding History Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prize in Chinese Classical Texts",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prize in Criminal Law",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prizes and Project Awards for Master of Public Health Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pro-Technic Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prof. Chou Fa-kao Memorial Scholarship (PhD)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Prof. Leung Po Sing Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professional Ethics Student Essay Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Charles K. Kao Research Exchange Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Charles K. Kao Student Creativity Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Dennis Yam Kuen Lo Physics Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Gerald H Choa Memorial Award of Faculty of Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor H. Sutu Prizes",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Hsin Sutu Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Joseph J Y Sung Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Joseph Sung Scholarship in Gastroenterology and Hepatology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Kitty Y.H. Young Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Li Tung Keung John Drawing Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Li Tung Keung John Printmaking Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Mayching Kao Art History Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Omar Wing Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Salaff Mathematics Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Shih Yi-chung Elbert – CUHK Business School Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Wai-Kee Li Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Wong Hin-wah Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Professor Wong Kai Chee Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Project Rainbow Cheng Ha Yan Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Project Rainbow Cheung Sik Hin Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Project Rainbow Lau Tai Kwan Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Project Rainbow Tse Yuen Man Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Promise (Hong Kong) Scholarship for Japanese Studies",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pure Heart Academic Enrichment Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Pure Heart Overseas Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "PwC Accounting Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "QRT Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "QRT Scholarship for PhD Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Radiology Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Raphael Chan Prize in Microbiology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Reaching Out Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Resona Group Awards for Japanese Studies/Cultural Exchange Programmes in Japan",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Rev. Xiu Xing Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Rioja Group Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Royal Geographical Society – Hong Kong Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "RTCL Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sally Ng Ho Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Scholarship for CUHK Geology and Geophysics Stream Students by the Hong Kong Construction Association",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Scholarship for Prospective English Teachers",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Scholarship for Student Exchange Programme in Japan",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Scholarship in Chinese Classical Texts",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Scholarship to Pursue Master’s Degree in Nursing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Shanghai Commercial Bank Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "SHKP Kwoks’ Foundation/CUHK – Local Students Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "SHPHK Outstanding Performance Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Shun Hing Mong Man Wai Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Shun Hing Technology Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sian Griffiths Essay Prize in Global Child Health",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sik Sik Yuen Chinese Medicine Education Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sin Wai Kin CUHK Golden Jubilee Scholarships in Arts, History and Philosophy",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sing Tao Charitable Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sinno International CPA Ltd Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir Edward Youde Memorial Fellowship for Disabled Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir Edward Youde Memorial Fellowships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir Edward Youde Memorial Scholarship for Disabled Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir Edward Youde Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir Melville Arnott Prize for the Best Essay in Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir Oswald Cheung Memorial Fund PCLL Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sir William Trethowan Prize in Psychiatry",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sister Mary Aquinas and Purviz & Rusy Shroff Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Siu Kam Chan Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Solomon Systech Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sophie Wai Chee Cheng Research Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sophie Wai Chee Cheng Scholarship for Research Exchange",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "South China Venture Capital Overseas Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "SPRG Future Communicators Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "SPRG Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Squarepoint Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Staff Scholarship for BSc in Biomedical Sciences Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Staff Scholarship for Undergraduate Biomedical Sciences Internship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Study Improvement Award for Physics Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Subject Prize in Clinical Oncology",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Suga International Holdings Limited Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Sun Kwok Yuen Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "T. Y. Wu Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "T. Y. Wu Foundation Scholarships for Electronic Engineering Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "T.H. Leung Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "T.Y. Wong Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Talent Development Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Tales of Honey Film Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Tam Luen Charitable Foundation Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Tang Kee-Chan Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Tang Kwok Wah Memorial Research Scholarships in Chinese Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "TF and Alice Fok Prize in Paediatrics",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Angel Daley Law of Evidence Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Asian Patent Attorneys Association (Hong Kong Group) Prizes for Intellectual Property Law",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Bank of East Asia Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Best Presentation Prize for Resilience Building in Professional and Personal Development II",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Boase Cohen & Collins Prize for Civil Litigation Practice",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The C I Stapleton Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Chan Ho Family Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Cheng, Yeung & Co. Prize for Personal Injuries Practice",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Chiang Chen Overseas Fellowship (Hong Kong)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Chinese University of Hong Kong Alumni Association (Ontario) Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Chinese University of Hong Kong Sports Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Competition Commission Outstanding Essay Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The CTA Prize for International Taxation",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The D. H. Chen Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Davis Polk & Wardwell Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Esther Yewpick Lee Millennium Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Freshfields Community Investment Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Gwen Kao CUWO Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The HKIE Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Audit Bureau of Circulations Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Bar Association Prize for Conference Skills and Opinion Writing",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Bar Association Prize for Trial Advocacy",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Children’s Choir Music Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong College of Obstetricians and Gynaecologists Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong College of Paediatricians Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong College of Psychiatrists Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Federation of Insurers Graduate Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Federation of Insurers Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong General Chamber of Commerce Greater Bay Area Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Geriatrics Society Scholarship for Overseas Clinical Attachment in Geriatric Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Institute of Trade Mark Practitioners Prize for Intellectual Property",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Jockey Club Chairman’s Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Jockey Club Compassionate Leader Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Jockey Club Medical and Health Scholarship-cum-Fellowship for Top Talent in Mainland",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Jockey Club Striding On Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Hong Kong Society of Haematology Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Inga’s Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Kenney and William King ’64 Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Law Society of Hong Kong Prize for Professional Practice",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Medical Protection Society (MPS) Prize in Bioethics I",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Medical Protection Society (MPS) Prize in Bioethics II",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Medical Protection Society (MPS) Prize in Bioethics III",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Nethersole School of Nursing Alumni Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Nethersole School of Nursing Excellent Research Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Nethersole School of Nursing Outstanding Community Service Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The New Researcher Award (Postgraduate)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Ngai Family Foundation Medical Research Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Pharmaceutical Society of Hong Kong Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Robertsons Prize for Writing and Drafting Litigation Documents (in English)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Society of Construction Law Hong Kong Prizes",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "The Taxation Institute of Hong Kong – CTA Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Thomas Wai Kin Leung Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Timothy Loh Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ting Yen Yung Creative Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Ting Yen Yung Memorial Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "To Art Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "To Cho Fong Statistics Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "To Teuk Ki Community Health Essay Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "To Teuk Ki Public Health Research Project Outstanding Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "To Yuet Lai Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Tse Cheuk Ng Tai Prize for Global Physician-Leadership Stream of the Medicine Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Tung and Ngai Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "TUYF Full Scholarships for Top Students from Asia",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Undergraduate Mathematics Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "University Admission Scholarship for Non-JUPAS Senior Year Admission – Badge to Bachelor Scheme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "University Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "University Scholarship for Outstanding Students Admitted via Graduate Entry Track (GET)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Viatris Academic Exchange Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Viatris Public Health and Primary Care Admission Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Viatris Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Viatris School of Pharmacy Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Vinda Environmental Conservation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Vivian Karfay Cheung Admission Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "VTech Group of Companies Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Watsons Future Pharmacist Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wei Lun Foundation Exchange Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wei Lun Foundation Scholarship for Mainland Students",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wei Lun Foundation Scholarships for the Faculty of Law",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wei Lun Foundation Scholarships for the Faculty of Medicine",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "William Cheung Scholarship for Overseas Elective Studies",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "WMA Graduate Awards (Lens-based media)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wong Fook Yee MSSST Dissertation Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wong Lup Study of Classics of Chinese Medicine Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wong Tat Wai Paediatric Prizes",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wong Tat Wai Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Woo Sau Wing Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Wucius Wong New Ink Art Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Xiaoou Tang Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Y.K. Pao Foundation Nursing Excellence Scholarship Bachelor of Nursing Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Y.K. Pao Foundation Nursing Excellence Scholarship Doctor of Nursing Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Y.K. Pao Foundation Nursing Excellence Scholarship Master of Nursing Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Y.K. Pao Foundation Nursing Excellence Scholarship Master of Nursing Science (Pre-registration) Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Y.K. Pao Foundation Nursing Excellence Scholarship Master of Philosophy-Doctor of Philosophy in Nursing Programme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yam’s Chuen On Tong Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yasumoto Exchange Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Year 5 Family Follow Up Project Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yee Sui Cheong Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yeung Ming Biu Elite Sports Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yeung Sau Hang Memorial Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yip Shiu Ming Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yu Ki Cheung Sports Prize",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yu To Sang Memorial Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Yuk Kwan Education Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Zhongjian Dongfang Gao’s Scholarship for Resource Management Study",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Zhongjing Chinese Medicine Education Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "‘For Our Future Innovation and Technology Scholarship’",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "‘For Our Future Scholarship’",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "“New” Printmaking Award",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "何啟德、黃淑霞律師行獎學金",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/list-of-scholarships/"
+    },
+    {
+      "title": "Bei Shan Tang Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/bst-sch-upenn/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/bst-sch-upenn/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND University of Pennsylvania Master of Applied Positive Psychology (MAPP), not a CUHK degree.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "United States"
+    },
+    {
+      "title": "McCall MacBain Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/mccall-macbain-sch/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/mccall-macbain-sch/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND McGill master/second-entry professional programme, not CUHK tuition support.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "Canada"
+    },
+    {
+      "title": "Chiang Chen Overseas Fellowship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/chiang-chen-overseas-fellow/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/chiang-chen-overseas-fellow/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND master/doctorate at top US/European universities, first overseas year only.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "Chevening Scholarships",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/chevening-sch/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/chevening-sch/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND one-year UK master programme; university-listed external award, NOT CUHK-degree funding.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "United Kingdom"
+    },
+    {
+      "title": "Bei Shan Tang Foundation Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/bst-sch-stanford/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/bst-sch-stanford/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND designated full-time taught master at Stanford Graduate School of Education; separate destination/programme from UPenn award.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "United States"
+    },
+    {
+      "title": "Croucher Scholarships for Doctoral Study",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/croucher-sch-doctoral/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/croucher-sch-doctoral/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND full-time natural-science/technology/medicine doctorate at approved institutions OUTSIDE HongKong.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "Hong Kong Scholarship for Excellence Scheme",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkses/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkses/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND study at world-renowned universities outside HongKong; not CUHK admission funding.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "The Hong Kong Jockey Club Graduate Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkjc-grad-sch/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkjc-grad-sch/",
+      "checked_on": "2026-12-05",
+      "scope_note": "EXTERNAL worldwide target-university graduate scheme; source examples includeMIT/Peking/Tsinghua/Cambridge, not proof of CUHK-degree support.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "The Hong Kong Jockey Club Music and Dance Scholarship",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkjc-music-dance-sch/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/hkjc-music-dance-sch/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND music/dance master/doctorate at world-renowned institutions outside HongKong.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "Sir Edward Youde Memorial Fellowships for Overseas Studies",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/youde-fellow-overseas/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/youde-fellow-overseas/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND overseas postgraduate study, not funding for a CUHK programme.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": null
+    },
+    {
+      "title": "The Rhodes Scholarships for Hong Kong SAR",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/rhodes-sch-hk/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/rhodes-sch-hk/",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND Oxford postgraduate/second-bachelor study via HongKongSAR constituency, not CUHK-degree funding.",
+      "call_status": "not_established",
+      "destination_is_external": true,
+      "destination_country": "United Kingdom"
+    },
+    {
+      "title": "Sir Edward Youde Memorial Scholarships (For Undergraduate Students)",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/youde-sch-ug/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/youde-sch-ug/",
+      "checked_on": "2026-12-05",
+      "scope_note": "CURRENT local undergraduate merit scholarship, not unrestricted incoming international admission funding.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CUHK Convocation Outstanding Creativity Student Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/cuhk-convocation-creativity-award/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/cuhk-convocation-creativity-award/",
+      "checked_on": "2026-12-05",
+      "scope_note": "CURRENT CUHK year2+ undergraduate creativity award, not an admission scholarship.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CUHK Convocation Outstanding Services Student Awards",
+      "url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/cuhk-convocation-services-award/",
+      "source_url": "https://admission.cuhk.edu.hk/fees-financing-your-studies/scholarships/cuhk-convocation-services-award/",
+      "checked_on": "2026-12-05",
+      "scope_note": "CURRENT CUHK year2+ undergraduate service/leadership award, not admission funding.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

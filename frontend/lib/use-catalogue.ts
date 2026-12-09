@@ -1,16 +1,56 @@
 'use client'
 
-import {useCallback, useEffect, useRef, useState} from 'react'
+import {t} from './language'
+import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
 import {normalizeOpportunity, normalizeSaved, type Catalogue, type Opportunity, type SavedItem, type University} from './catalogue'
+
+type UndoReceipt = {undo_id: string; undo_expires_at: string}
+type RemovedBookmark = UndoReceipt & Pick<Opportunity, 'name_en' | 'name_zh'> & {opportunity_id: string; label: string}
+const noRemovedBookmarks: RemovedBookmark[] = []
+let pendingUndo: RemovedBookmark[] = noRemovedBookmarks
+const undoStorageKey = 'lumio-bookmark-undo'
+const undoIdentity = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i
+let undoRestored = false
+function undoSnapshot() {
+  if (!undoRestored && typeof window !== 'undefined') {
+    undoRestored = true
+    try {
+      const stored: unknown = JSON.parse(window.sessionStorage.getItem(undoStorageKey) ?? '[]')
+      if (Array.isArray(stored)) pendingUndo = stored.flatMap((value: unknown) => {
+        if (!value || typeof value !== 'object') return []
+        const item = value as Record<string, unknown>
+        if (typeof item.opportunity_id !== 'string' || !undoIdentity.test(item.opportunity_id)
+          || typeof item.undo_id !== 'string' || !undoIdentity.test(item.undo_id)
+          || typeof item.label !== 'string' || !item.label.trim() || item.label.length > 500
+          || typeof item.undo_expires_at !== 'string' || !Number.isFinite(Date.parse(item.undo_expires_at))
+          || Date.parse(item.undo_expires_at) <= Date.now()) return []
+        return [{opportunity_id: item.opportunity_id, label: item.label, undo_id: item.undo_id, undo_expires_at: item.undo_expires_at,
+          name_en: typeof item.name_en === 'string' ? item.name_en : null,
+          name_zh: typeof item.name_zh === 'string' ? item.name_zh : null}]
+      })
+    } catch { /* Keep the current tab usable when browser storage is unavailable. */ }
+  }
+  return pendingUndo
+}
+const undoListeners = new Set<() => void>()
+const subscribeUndo = (listener: () => void) => {undoListeners.add(listener); return () => {undoListeners.delete(listener)}}
+function replaceUndo(value: RemovedBookmark | null, id?: string) {
+  pendingUndo = value ? [...pendingUndo.filter(item => item.opportunity_id !== value.opportunity_id), value]
+    : pendingUndo.filter(item => item.opportunity_id !== id && Date.parse(item.undo_expires_at) > Date.now())
+  try {window.sessionStorage.setItem(undoStorageKey, JSON.stringify(pendingUndo))} catch { /* In-memory Undo remains available. */ }
+  undoListeners.forEach(listener => listener())
+}
+
+export const SOURCE_STATUS_REFRESH_MS = 30_000
 
 async function readCatalogue() {
   const catalogue = await api<Catalogue>('/catalogue?limit=100')
   let offset = catalogue.next_offset
   while (offset != null) {
     const page = await api<Catalogue>(`/catalogue?limit=100&offset=${offset}`)
-    if (page.next_offset != null && page.next_offset <= offset) throw new Error('目录分页异常。')
+    if (page.next_offset != null && page.next_offset <= offset) throw new Error(t("目录分页异常。"))
     catalogue.entries.push(...page.entries)
     Object.assign(catalogue.preparation_by_id, page.preparation_by_id)
     offset = page.next_offset
@@ -23,11 +63,12 @@ async function readContext() {
   return {catalogue, universities}
 }
 
-async function readSaved() {
-  return (await api<SavedItem[]>('/saved')).map(normalizeSaved)
-}
+const readSavedOpportunities = async () => (await api<SavedItem[]>('/saved')).map(normalizeSaved)
 
-export function useCatalogueRead<T>(read: () => Promise<T>) {
+export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, revisionKey}: {
+  refreshInterval?: number
+  revisionKey?: string
+} = {}) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -53,27 +94,129 @@ export function useCatalogueRead<T>(read: () => Promise<T>) {
     active.current = true
     void load()
     window.addEventListener('focus', load)
+    const loadVisible = () => {if (document.visibilityState === 'visible') void load()}
+    const timer = refreshInterval ? window.setInterval(loadVisible, refreshInterval) : undefined
+    if (refreshInterval) {
+      document.addEventListener('visibilitychange', loadVisible)
+      window.addEventListener('pageshow', loadVisible)
+    }
     return () => {
       active.current = false
       ++sequence.current
       window.removeEventListener('focus', load)
+      document.removeEventListener('visibilitychange', loadVisible)
+      window.removeEventListener('pageshow', loadVisible)
+      window.clearInterval(timer)
     }
-  }, [load])
+  }, [load, refreshInterval, revisionKey])
 
-  function replace(update: (current: T | null) => T) {
+  const replace = useCallback((update: (current: T | null) => T) => {
     if (!active.current) return
     ++sequence.current
     setData(update)
     setError(false)
     setLoading(false)
-  }
+  }, [])
 
   return {data, loading, error, load, replace}
 }
 
+type SavedUniversity = {university_id: string; saved_at: string}
+type SchoolSaveAction = {id: string; save: boolean}
+const schoolSaveChanges = new Set<(id: string, item: SavedUniversity | null) => void>()
+const readSavedUniversities = () => api<SavedUniversity[]>('/saved/universities')
+
+/** Bookmark reads only; no catalogue enrichment, onboarding writes or application inference. */
+export function useSavedOpportunities(workspace: Workspace) {
+  const saved = useCatalogueRead(readSavedOpportunities)
+  const receipt = workspace.chat?.messages.filter(message => message.role === 'tool' && message.name === 'catalogue_bookmark').at(-1)?.id
+  const previousReceipt = useRef(receipt)
+  const {load} = saved
+  useEffect(() => {
+    if (receipt && receipt !== previousReceipt.current) void load()
+    previousReceipt.current = receipt
+  }, [receipt, load])
+  return saved
+}
+
+export function useSavedReads(workspace: Workspace) {
+  const saved=useSavedOpportunities(workspace)
+  const universities=useCatalogueRead(readSavedUniversities)
+  return {saved,universities}
+}
+
+function useSchoolSaves() {
+  const resource = useCatalogueRead(readSavedUniversities)
+  const {load, replace} = resource
+  const hasData = resource.data !== null
+  const inFlight = useRef(new Set<string>())
+  const [pending, setPending] = useState<ReadonlySet<string>>(new Set())
+  const [error, setError] = useState<SchoolSaveAction | null>(null)
+
+  useEffect(() => {
+    const onChange = (id: string, item: SavedUniversity | null) => {
+      if (!hasData) {
+        void load()
+        return
+      }
+      replace(current => {
+        const remaining = (current ?? []).filter(bookmark => bookmark.university_id !== id)
+        return item ? [...remaining, item] : remaining
+      })
+    }
+    schoolSaveChanges.add(onChange)
+    return () => {schoolSaveChanges.delete(onChange)}
+  }, [hasData, load, replace])
+
+  function isSaved(id: string) {
+    return Boolean(resource.data?.some(item => item.university_id === id))
+  }
+
+  async function update(action: SchoolSaveAction) {
+    const {id, save} = action
+    if (inFlight.current.has(id)) return false
+    inFlight.current.add(id)
+    setPending(new Set(inFlight.current))
+    setError(current => current?.id === id ? null : current)
+    try {
+      const path = `/saved/universities/${encodeURIComponent(id)}`
+      let item: SavedUniversity | null = null
+      if (save) item = await api<SavedUniversity>(path, {method: 'PUT'})
+      else await api(path, {method: 'DELETE'})
+      schoolSaveChanges.forEach(listener => listener(id, item))
+      return true
+    } catch {
+      setError(action)
+      return false
+    } finally {
+      inFlight.current.delete(id)
+      setPending(new Set(inFlight.current))
+    }
+  }
+
+  function toggle(id: string) {
+    if (!hasData || resource.error) return Promise.resolve(false)
+    return update({id, save: !isSaved(id)})
+  }
+
+  return {
+    resource, isSaved, toggle, error,
+    retry: () => error ? update(error) : Promise.resolve(false),
+    busy: (id: string) => pending.has(id) || !hasData || resource.error,
+  }
+}
+
 export function useCatalogue(workspace: Workspace) {
+  const removals = useSyncExternalStore(subscribeUndo, undoSnapshot, () => noRemovedBookmarks)
+  useEffect(() => {
+    if (!removals.length) return
+    const nextExpiry = Math.min(...removals.map(removal => Date.parse(removal.undo_expires_at)))
+    const timer = window.setTimeout(() => replaceUndo(null), Math.max(0, nextExpiry - Date.now()))
+    return () => window.clearTimeout(timer)
+  }, [removals])
   const context = useCatalogueRead(readContext)
-  const saved = useCatalogueRead(readSaved)
+  const saved = useCatalogueRead(readSavedOpportunities)
+  const schoolSaves = useSchoolSaves()
   const {load: loadSaved} = saved
   const receipt = workspace.chat?.messages.filter(message => message.role === 'tool' && message.name === 'catalogue_bookmark').at(-1)?.id
   const previousReceipt = useRef(receipt)
@@ -92,14 +235,21 @@ export function useCatalogue(workspace: Workspace) {
     })
   }
 
-  async function bookmark(opportunity: Opportunity) {
+  async function bookmark(opportunity: Opportunity, confirmedRevision?: number) {
     if (blocked) return false
     const existing = saved.data?.find(item => item.opportunity_id === opportunity.opportunity_id)
+    // Never delete a newer note/watch revision than the one the applicant reviewed.
+    if ((existing && confirmedRevision === undefined) || (confirmedRevision !== undefined && existing?.revision !== confirmedRevision)) {
+      void loadSaved()
+      return false
+    }
     const path = `/saved/${opportunity.opportunity_id}`
     const action = crypto.randomUUID()
     const ok = await workspace.execute(async () => {
       if (existing) {
-        await api(`${path}?expected_revision=${existing.revision}&action_id=${action}`, {method: 'DELETE'})
+        const receipt = await api<UndoReceipt>(`${path}?expected_revision=${existing.revision}&action_id=${action}`, {method: 'DELETE'})
+        if (receipt.undo_id) replaceUndo({...receipt, opportunity_id: existing.opportunity_id,
+          label: existing.snapshot.name, name_en: existing.snapshot.name_en, name_zh: existing.snapshot.name_zh})
         updateSaved(null, opportunity.opportunity_id)
       } else {
         const item = await api<SavedItem>(path, json({action_id: action, expected_revision: 0}, 'PUT'))
@@ -109,6 +259,23 @@ export function useCatalogue(workspace: Workspace) {
     })
     if (!ok) void loadSaved()
     return ok
+  }
+
+  async function undoBookmark(id: string): Promise<SavedItem | null> {
+    const removal = removals.find(item => item.opportunity_id === id)
+    if (blocked || !removal || saved.data?.some(item => item.opportunity_id === removal.opportunity_id)) {
+      void loadSaved()
+      return null
+    }
+    let restored: SavedItem | null = null
+    const ok = await workspace.execute(async () => {
+      restored = normalizeSaved(await api<SavedItem>(`/saved/${removal.opportunity_id}/undo`, json({action_id: crypto.randomUUID(), undo_id: removal.undo_id})))
+      updateSaved(restored, removal.opportunity_id)
+      replaceUndo(null, removal.opportunity_id)
+      void loadSaved()
+    })
+    if (!ok) void loadSaved()
+    return ok ? restored : null
   }
 
   async function note(item: SavedItem, value: string, revision: number) {
@@ -123,5 +290,5 @@ export function useCatalogue(workspace: Workspace) {
     return ok
   }
 
-  return {context, saved, blocked, actionsBlocked, bookmark, note}
+  return {context, saved, schoolSaves, blocked, actionsBlocked, bookmark, note, pendingUndos: removals, undoBookmark}
 }

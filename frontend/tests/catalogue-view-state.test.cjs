@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
-const {createCatalogueViewStore, setExploreCountry} = require('../lib/catalogue-view-state.ts')
+const {createCatalogueViewStore, startUniversityBrowse, openSavedSection} = require('../lib/catalogue-view-state.ts')
 
 function sessionStorage(entries = []) {
   const data = new Map(entries)
@@ -19,7 +19,7 @@ test('Explore and Saved retain independent filters, selections and return positi
 
   explore.update({query: 'unmatched synthetic query', country: 'United Kingdom', scrollY: 410})
   explore.update({selectedUniversityId: 'synthetic-campus', selected: 'synthetic-programme', preparing: 'synthetic-programme'})
-  saved.update({funding: 'partial_tuition', selected: 'synthetic-award', scrollY: 120})
+  saved.update({funding: 'partial_tuition', savedKind: 'scholarship', selected: 'synthetic-award', scrollY: 120})
   unsubscribe()
   explore.update({selected: null, preparing: null})
 
@@ -32,6 +32,7 @@ test('Explore and Saved retain independent filters, selections and return positi
   assert.equal(explore.getSnapshot().funding, '')
   assert.equal(saved.getSnapshot().query, '')
   assert.equal(saved.getSnapshot().group, false)
+  assert.equal(saved.getSnapshot().savedKind, 'scholarship')
   assert.equal(saved.getSnapshot().selected, 'synthetic-award')
   assert.equal(saved.getSnapshot().scrollY, 120)
   assert.deepEqual(createCatalogueViewStore('explore', () => storage).getSnapshot(), explore.getSnapshot())
@@ -48,22 +49,20 @@ test('legacy shared filters restore to Explore while Saved starts independently'
   assert.equal(saved.getSnapshot().query, '')
 })
 
-test('Home opens a grouped Explore country list and preserves Saved', t => {
+test('Home opens a fresh university list and preserves the award query and Saved details', t => {
   const storage = sessionStorage()
   const open = name => createCatalogueViewStore(name, () => storage)
-  open('explore').update({query: 'old filter', group: false, selected: 'synthetic-programme', scrollY: 300})
+  open('explore').update({query: 'old filter', tab: 'scholarships', scholarshipQuery: 'award query', degree: 'masters', offset: 25, group: false, selected: 'synthetic-programme', scrollY: 300})
   open('saved').update({query: 'retained shortlist filter', selected: 'synthetic-award'})
   globalThis.window = {sessionStorage: storage}
   t.after(() => { delete globalThis.window })
 
-  setExploreCountry('Canada')
+  startUniversityBrowse()
   const explore = open('explore')
-  assert.deepEqual(explore.getSnapshot(), {...explore.getServerSnapshot(), country: 'Canada'})
+  assert.deepEqual(explore.getSnapshot(), {...explore.getServerSnapshot(), scholarshipQuery: 'award query'})
   assert.equal(open('saved').getSnapshot().query, 'retained shortlist filter')
   assert.equal(open('saved').getSnapshot().selected, 'synthetic-award')
 
-  setExploreCountry('')
-  assert.deepEqual(open('explore').getSnapshot(), explore.getServerSnapshot())
 })
 
 test('invalid stored fields or blocked storage leave the view usable', () => {
@@ -79,4 +78,18 @@ test('invalid stored fields or blocked storage leave the view usable', () => {
   blocked.update({query: 'works until the page reloads'})
   assert.equal(blocked.getSnapshot().query, 'works until the page reloads')
   assert.strictEqual(blocked.getSnapshot(), blocked.getSnapshot())
+})
+
+test('targeted Saved section clears stale detail and hiding filters without changing Explore', t => {
+  const storage = sessionStorage()
+  const open = name => createCatalogueViewStore(name, () => storage)
+  open('explore').update({query:'retained explore',selectedUniversityId:'school',scrollY:470})
+  open('saved').update({query:'hiding filter',country:'Canada',selected:'old-course',preparing:'old-course',scrollY:900})
+  globalThis.window={sessionStorage:storage}
+  t.after(()=>{delete globalThis.window})
+  openSavedSection('scholarship','exact-award')
+  assert.deepEqual(open('saved').getSnapshot(),{...open('saved').getServerSnapshot(),savedKind:'scholarship',selected:'exact-award'})
+  assert.equal(open('explore').getSnapshot().query,'retained explore')
+  assert.equal(open('explore').getSnapshot().selectedUniversityId,'school')
+  assert.equal(open('explore').getSnapshot().scrollY,470)
 })

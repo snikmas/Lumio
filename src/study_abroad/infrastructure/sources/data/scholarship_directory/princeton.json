@@ -1,0 +1,104 @@
+{
+  "university_id": "princeton",
+  "sources": [
+    {
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "coverage": "partial",
+      "note": "All explicit named fellowship/award entries in the central graduate fellowship table verified on official indexed page. Programme-only rows omitted. Direct fetch blocked with 403; departmental and external listings not exhausted."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Centennial Fellowship in the Humanities and Social Sciences",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "checked_on": "2026-12-08",
+      "scope_note": "ExactHSSCentennialrow,notNaturalSciences/Engineeringvariant; unresolved: Stipendamount; Intakeandadmissionsdeadline",
+      "call_status": "policy_current_intake_unconfirmed"
+    },
+    {
+      "title": "Centennial Fellowship in the Natural Sciences and Engineering",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "checked_on": "2026-12-08",
+      "scope_note": "ExactNSECentennialrow,notHSSrules; unresolved: Supplementamount; Cycleandadmissionsdeadline",
+      "call_status": "policy_current_intake_unconfirmed"
+    },
+    {
+      "title": "Center for Culture, Society and Religion Dissertation Completion Award",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Charles N. Hanna and Margaret T. Hanna Fund Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Cotsen Junior Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Dean's Completion Fellowship/Postgraduate Research Associate (DCF/PGRA) Program in Humanities and Social Sciences",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Donald and Mary Hyde Academic Year Research Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Donald and Mary Hyde Summer Research Award",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Francis Robbins Upton Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Gordon Wu Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "High Meadows Environmental Institute-Science, Technology, and Environmental Policy Fellowships (HMEI-STEP)",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Honorific Fellowship: Charlotte Elizabeth Procter Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Honorific Fellowship: Harold W. Dodds Fellowship",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Honorific Fellowship: Porter Ogden Jacobus Fellowships",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Honorific Fellowship: Wallace Memorial Fellowship in Engineering",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Huo Family Fellowship Fund",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    },
+    {
+      "title": "Maeder Graduate Fellowship in Energy and the Environment",
+      "url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships",
+      "source_url": "https://gradschool.princeton.edu/financial-support/fellowships/princeton-fellowships"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

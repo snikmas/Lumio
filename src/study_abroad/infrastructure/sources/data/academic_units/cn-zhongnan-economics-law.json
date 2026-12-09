@@ -1,0 +1,114 @@
+{
+  "sources": [
+    {
+      "key": "gap-c2b3a48a648da6acf1646e91",
+      "label": "ZUEL 2026 international admissions brochure—degree programme tables",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Agent-reviewed school/major tables on PDF pages4–7, with section-specific degree level and teaching language. Printed 2026 brochure, not proof of a currently open application window. Academic programmes only: language courses, scholarship schemes, document requirements and statistics are excluded. School associations were reviewed across vertically merged cells rather than forward-filled from centred text. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Philosophy",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Economics and Trade",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "Law School",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Journalism and Culture Communication",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Business Administration",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Accounting",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Public Finance and Taxation",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of International Law",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Finance",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Statistics and Mathematics",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Public Administration",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Information Engineering",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    },
+    {
+      "name": "School of Intellectual Property",
+      "kind": "school",
+      "url": "https://ies.zuel.edu.cn/_upload/article/files/bd/17/c8ac5e37498589c3114399057309/0c3d2390-5c4c-4d16-9a17-ba8b10987939.pdf",
+      "source_key": "gap-c2b3a48a648da6acf1646e91",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-zhongnan-economics-law"
+}

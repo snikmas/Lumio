@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "key": "bologna",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Departments — University of Bologna",
+      "url": "https://www.unibo.it/en/university/organisation-and-campuses/departments",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Organisations and campuses — University of Bologna",
+      "url": "https://www.unibo.it/en/university/organisation-and-campuses",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Agricultural and Food Sciences - DISTAL",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Architecture - DA",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Biological, Geological, and Environmental Sciences - BiGeA",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Biomedical and Neuromotor Sciences - DIBINEM",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Chemistry \"Giacomo Ciamician\" - CHIM",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Civil, Chemical, Environmental, and Materials Engineering - DICAM",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Classical Philology and Italian Studies - FICLIT",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Computer Science and Engineering - DISI",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Cultural Heritage - DBC",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Economics - DSE",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Education Studies \"Giovanni Maria Bertin\" - EDU",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Electrical, Electronic, and Information Engineering \"Guglielmo Marconi\" - DEI",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "for Life Quality Studies - QUVI",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "History and Cultures - DiSCi",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Industrial Chemistry \"Toso Montanari\" - CHIMIND",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Industrial Engineering - DIN",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Interpreting and Translation - DIT",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Legal Studies - DSG",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Management - DiSA",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Mathematics - MAT",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Medical and Surgical Sciences - DIMEC",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Modern Languages, Literatures, and Cultures - LILEC",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Pharmacy and Biotechnology - FaBiT",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Philosophy - FILO",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Physics and Astronomy “Augusto Righi” - DIFA",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Political and Social Sciences - SPS",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sociology and Business Law - SDE",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Statistical Sciences \"Paolo Fortunati\" - STAT",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "The Arts - DAR",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Veterinary Medical Sciences - DIMEVET",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Collegio Superiore",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute of Advanced Studies - ISA",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

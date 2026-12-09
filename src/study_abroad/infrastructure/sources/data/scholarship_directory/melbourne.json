@@ -1,0 +1,1798 @@
+{
+  "university_id": "melbourne",
+  "sources": [
+    {
+      "url": "https://scholarships.unimelb.edu.au/",
+      "coverage": "partial",
+      "note": "Five explicitly named featured awards on official scholarship homepage. The site advertises more than 1,200 scholarships/prizes; its searchable collection and sitemap returned 403 to direct/public-web retrieval. This is a small verified subset, not a comprehensive directory."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-undergraduate",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-graduate-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-graduate",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-pathway-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/ian-alexander-international-travel-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/vice-chancellors-international-program-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/education-deans-global-excellence-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/international-undergraduate-merit-scholarships",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-undergraduate-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/science-integrated-honours-excellence-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/malcolm-dh-smith-memorial-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://scholarships.unimelb.edu.au/awards/science-advanced-honours-excellence-scholarship",
+      "coverage": "partial",
+      "note": "Official individual award title verified in public web-indexed detail; included regardless of currently open/closed status. This source does not establish directory completeness."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-therapy-and-creative-art-therapy",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    },
+    {
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "coverage": "partial",
+      "note": "Named prizes, grants, scholarships and bursaries on this faculty listing. Some awards also appear in other disciplines. See the university-wide finder for other faculties."
+    }
+  ],
+  "awards": [
+    {
+      "title": "A G M Michell Prize in Mechanical Engineering",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Adolph Spivakovsky Scholarship for Composition of Music",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "AE Floyd Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "AEH Nickson Travelling Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Agilent Award for Excellence",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Agnes Robertson Undergraduate Entry Scholarship for Painting",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Agnes Robertson Undergraduate Entry Scholarship for Production",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production"
+    },
+    {
+      "title": "Agnes Robertson Undergraduate Scholarship for Piano",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation"
+    },
+    {
+      "title": "Agricultural Sciences Honours Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Alan C Rose Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition"
+    },
+    {
+      "title": "Alan C Rose Memorial Trust Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Albert H Maggs Composition Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "Alberto Zelman Violin Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Alfred Artingstall Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Allan Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Andrew Kirby Award for Research Excellence",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Angela Dhar Award for Chamber Music Performance (Piano)",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Ann and Peter Law Scholarship for Cello",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Anne Kantor First Nations Dance Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Argus Exhibition in Geology",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Art 150 Fellowship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Art Supporters Collective Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Arthur Sims Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Athenaeum Club Visual Art Traveling Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Bachelor of Music Keyboard Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Baldwin Spencer Prizes",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Barbara Bishop Hewitt Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Barbara Manning Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Bebbington Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Belinda Kendall-White Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-therapy-and-creative-art-therapy",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-therapy-and-creative-art-therapy"
+    },
+    {
+      "title": "Bertha Jorgensen Exhibition",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Binny Lum Music Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental"
+    },
+    {
+      "title": "Bob and Gladys Parry Musical Theatre Grant",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre"
+    },
+    {
+      "title": "Brian Robinson Memorial Script Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Bruce Knox Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Brunner Music Scholarship - Excellence Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Brunner Music Scholarship - Improvement Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Brunning Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Bryan Scholarship in Natural Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Bryan Scholarship in Natural Science (Biological)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "C.M. Tattam Geology Scholarships",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Calluna Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Caroline Kay Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Carolyn and Hans Varney Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Cassidy Bequest Scholarship - Interactive Composition",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition"
+    },
+    {
+      "title": "Cassidy Bequest Scholarship - Jazz Improvisation",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation"
+    },
+    {
+      "title": "Cassidy Bequest Scholarship - Music Theatre",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre"
+    },
+    {
+      "title": "Cassidy Bequest Scholarship - Production",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production"
+    },
+    {
+      "title": "Cassidy Bequest Scholarship - Theatre",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Catherine Mary Sullivan Scholarship in Music Composition",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "CD Hume Violin Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "CG McWilliam Bequest",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Charles Anthony Taylor Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Clare Leslie Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "CM Middleton Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Commerce Undergraduate International Merit Scholarships",
+      "url": "https://scholarships.unimelb.edu.au/awards/international-undergraduate-merit-scholarships",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/international-undergraduate-merit-scholarships"
+    },
+    {
+      "title": "Corinna D'Hage Mayer String Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Cranbourne Scholarship in Visual Art",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Cronin Memorial Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Cutler Prizes",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Cutler Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Dame Margaret Blackwood Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Daniel Curdie Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Daryl Wilkinson Encouragement Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production"
+    },
+    {
+      "title": "Desma Woolcock Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Dieul-Kurzweil Scholarships",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dixson Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dixson Scholarship Chemistry",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dixson Scholarship in Experimental Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Donald William Thornton Bequest Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Donovan-Johnston Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Dorcas McClean Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Dorcas McClean Travelling Scholarship for Violinists",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Dorian Le Gallienne Composition Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "Doris Chandler Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Dr Alexandra Cameron Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Dr Allan Zavod Composition Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "Dr Phillip Law Music Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition"
+    },
+    {
+      "title": "Dr Phillip Law Travel Scholarship (Dance)",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Dr Ray Marginson Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dr Rex Williamson and Family Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "DW Gardiner Fund",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Dwight Prize in Chemistry",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dwight Prize in Genetics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dwight Prize in Geography",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dwight Prize in Mathematical Statistics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Dwight Prize in Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "E&D Rogowski Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "E&L Jullyan Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "E. R. Love Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "E.F. Millar Exhibition",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "EC Wellisch Bequest",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Edmund Crampin Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Education Dean’s Global Excellence Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/education-deans-global-excellence-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/education-deans-global-excellence-scholarship"
+    },
+    {
+      "title": "Eileen Mary Harris Honours Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Eileen Mary Harris Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Elaine Vallance Mentorship Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Elizabeth Grace Woodwind Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Ellinor Gertrude Harris Bequest",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Ernie Stewart Memorial Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Erwin Rado Memorial Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Esther Rofe Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "Exhibition Prize in 1st Year Atmospheric Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 1st Year Chemistry",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 1st Year Geography",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 2nd Year Atmospheric Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 2nd Year Geography",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 2nd Year Geology",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 3rd Year Atmospheric Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 3rd Year Botany",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 3rd Year Geography",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 3rd Year Geology",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Exhibition Prize in 3rd Year Zoology",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "F.H. Drummond Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Faculty Graduate Student Assistance Grants (FGSAG)",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Fay Marles Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/",
+      "source_url": "https://scholarships.unimelb.edu.au/"
+    },
+    {
+      "title": "First Nations Dance Travel Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "First Year Prize in 'Advanced' Mathematics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "First Year Prize in Mathematics and Statistics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Florence Bradford Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Florence Menk Meyer Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Foundation Mathematics and Statistics Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Frank Barzyk Brass Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Fred Walker Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Frederick Harlock Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "FW Homewood Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Genetics Research Award",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "George Fairfax Memorial Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Georgina Sweet Exhibition",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Gerda Nicolson Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Giugni Composition Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/composition"
+    },
+    {
+      "title": "Grace Durling Encouragement Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Grace Ella Fraser Fund",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Grace Funston Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Graff Family Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Graham Coyle Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Grathelms Piano Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Greg Hjorth Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Guitar Perspectives Composition Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Gwen Prockter Violoncello Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Harold Charles Chatfield Medal",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Harold Clarke English & Elizabeth English Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology"
+    },
+    {
+      "title": "Harry Hains Memorial Film Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Harry Hains Memorial Master of Film and Television Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Harry Hains Memorial Theatre Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Harry Worthington Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "HC Forster Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Helen R Freeman Scholarship in Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Howitt Natural History Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Hutchinson Indigenous Fellowship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Ian Alexander International Travel Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/ian-alexander-international-travel-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/ian-alexander-international-travel-scholarship"
+    },
+    {
+      "title": "IFA John Chinner Medal",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "IMC Trading Prize for Women in Tech",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Indovinya Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Irene Mitchell Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Irene Rogers (Lowe) Scholarship for Agriculture",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Isaac Roberts Memorial X Conners Conners Gallery Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Ivan Oliver Listening Musician Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/jazz-and-improvisation"
+    },
+    {
+      "title": "Ivy May Pendlebury Bursaries",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "J.F.W Payne Exhibition",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "J.H. Harvey Prize (Geology)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "J.M. Higgins Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "J.S. Anderson Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "James Cuming Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Janet Cox Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Jean Laby Medal",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Jennifer Bowskill Photography Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Jim Marks Postgraduate Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "John A McKenzie/Selby Scientific Foundation Award",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "John and Mary Kerley Studio Research Travelling Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "John Hellyar Piano Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "John Hodgson Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology"
+    },
+    {
+      "title": "John Inglis Lothian Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "John Lovering Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "John Tyndall Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "John Vickery Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Joyce McKenna Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Judith Rodriguez Violin Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "June Bostock Wenker ScholarshipHarry Worthington Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "June Frances Ball Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Kate Flowers Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Kate Gordon Addison Doctor of Veterinary Medicine Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Kate Gordon Addison Doctor of Veterinary Medicine Prize (former Extramural Prize)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Katharine Ellis Memorial Fund",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Katharine Kearns Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental"
+    },
+    {
+      "title": "Keiko Hongo Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Keith & Elisabeth Murdoch Travelling Fellowship (Art)",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Keith & Elisabeth Murdoch Travelling Fellowship (Music)",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition"
+    },
+    {
+      "title": "Keith & Elisabeth Murdoch Travelling Fellowship (Theatre)",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Kingsley Rowan Botany Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Klein Prize in Experimental Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "KMTF Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Lady Turner Exhibitions in Music",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Lionel Gell Annual Student Excellence Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Lionel Gell Annual Student Excellence Award MCA",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Lionel Gell Annual Student Excellence Award Painting",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Lionel Gell Annual Student Excellence Award Visual Art",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Lionel Gell Screen Production Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Liselotte ‘Lilo’ Nassau Cello Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Liu Shiming Art Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Lizette Bentwitch Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Loxton Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Lyn Bromley-Julian Oboe Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Lyn McDowell Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "M & E Kefford Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "M L Urquhart Prize - Graduate Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "M L Urquhart Third Year Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "MacBain Research Scholarships in Biology (Genetics, Zoology, Botany)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Madeleine Orr Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Majlis Art Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Majlis Travelling Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Make It Next: FTV Production Grant",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Malcolm D H Smith Memorial Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/malcolm-dh-smith-memorial-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/malcolm-dh-smith-memorial-scholarship"
+    },
+    {
+      "title": "Margaret Lawrence Social Justice Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/film-and-television"
+    },
+    {
+      "title": "Marianna Koblos Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Marion Thomas Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition"
+    },
+    {
+      "title": "Mary Elizabeth McComas Piano Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Masson Award for Best PhD Thesis in Chemistry",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Master of Contemporary Art Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Maude Glover Fleay Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Maurice H. Belz Prizes in Statistics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "McKay Pianoforte Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "McKellar Prize in Theoretical Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Melbourne Chancellor's Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/",
+      "source_url": "https://scholarships.unimelb.edu.au/"
+    },
+    {
+      "title": "Melbourne International Excellence Scholarship (Graduate)",
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-graduate",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-graduate"
+    },
+    {
+      "title": "Melbourne International Excellence Scholarship (Undergraduate)",
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-undergraduate",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-excellence-scholarship-undergraduate"
+    },
+    {
+      "title": "Melbourne International Graduate Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-graduate-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-graduate-scholarship"
+    },
+    {
+      "title": "Melbourne International Pathway Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-pathway-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-pathway-scholarship"
+    },
+    {
+      "title": "Melbourne International Undergraduate Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-undergraduate-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/melbourne-international-undergraduate-scholarship"
+    },
+    {
+      "title": "Memorial Prize in Veterinary Surgery",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Michael and Rose Del Monaco Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Michael Webber Doctoral Prize in Geography",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Mona McCaughey Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Mona McCaughey Scholarship - Elise Weiderman",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Mona McCaughey Scholarship - Una Bourne",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Monica Elizabeth Reum Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Murial Cheek Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "N D Goldsworthy Scholarship for Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Narrm Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/",
+      "source_url": "https://scholarships.unimelb.edu.au/"
+    },
+    {
+      "title": "National Gallery of Victoria Art Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "National Gallery of Victoria Women's Association Awards",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Nordling Award for Music Theatre",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre"
+    },
+    {
+      "title": "Norma De Gruchy Award - Most Improved in Classical Ballet",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Norma De Gruchy Award - Most Talented in Classical Ballet",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Norma McArthur Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Omar Foda Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Orloff Family Charitable Trust Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/dance"
+    },
+    {
+      "title": "Ormond Exhibitions Awards",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Otti Veit Violoncello Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Patricia Kennedy Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Payne Exhibition",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Pearis Rodger Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Peers Coetmore Fund",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Peg Oldfield Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Percy Jones Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/musicology"
+    },
+    {
+      "title": "Philip Hunter Fellowship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Phyllis Judd/Therese de Kretser Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Pratt Bursaries",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/theatre"
+    },
+    {
+      "title": "Professor Chi K. Tse Prize in Electrical Engineering",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Professor Kernot Research Scholarship (Chemistry)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Professor Kernot Scholarships (Physics)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Professor Nanson Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Professor Wilson Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Quinton de Soyres Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Rae Banger Music Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Ramm Prize in Experimental Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Research Training Program Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/",
+      "source_url": "https://scholarships.unimelb.edu.au/"
+    },
+    {
+      "title": "Richard Brak Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Richard Simmie Prize for Music Theatre",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre"
+    },
+    {
+      "title": "Robert Arrol Craig Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Robert D Hill Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Ron and Margaret Dobell Foundation Music Theatre Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre"
+    },
+    {
+      "title": "Ron and Naomi Freedman Memorial Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-theatre"
+    },
+    {
+      "title": "Ronald Riseborough Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Ronald William Caporn Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental"
+    },
+    {
+      "title": "Rose Mant Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Rosemarie Kenny Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Rosemary and John Hopkins Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Sadler Prize for Visual Art",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "SAF Music Provident Fund",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/interactive-composition"
+    },
+    {
+      "title": "Schubert Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Science Advanced (Honours) Excellence Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/science-advanced-honours-excellence-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/science-advanced-honours-excellence-scholarship"
+    },
+    {
+      "title": "Science Integrated Honours Excellence Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/science-integrated-honours-excellence-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/science-integrated-honours-excellence-scholarship"
+    },
+    {
+      "title": "Second Year Prize in 'Advanced' Mathematics and Statistics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Second Year Prize in Mathematics and Statistics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Sir Samuel Wadham Medal",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Sir William McKie Travelling Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Stanley Harvey Prize (Chemistry)",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Stephen Bell Exhibition Prizes in Statistics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Stuart Black Drawing Fellowship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Stuart Black Memorial Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Stuart Black Memorial Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Susan Eileen Mahon Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "T.F. Ryan Roentgen Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Taffy Gould and Jeffrey Rosenfeld Prize",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "The James Cuming Memorial Scholarships",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "The Mary W. Wilson Prize in Veterinary Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "The Professor Kernot Research Scholarship in Earth Sciences",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Third Year Prize in Applied Mathematics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Third Year Prize in Data Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Third Year Prize in Mathematical Physics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Thomas And Effie Lothian Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Tom Roberts Painting Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/visual-art"
+    },
+    {
+      "title": "Trina Parker Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production"
+    },
+    {
+      "title": "Vam Deo Dhar Memorial Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Varney VCA Design and Production Travelling Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/production"
+    },
+    {
+      "title": "VCA Scholarship Endowment Fund - Wilin Access",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "VCA50 Creative Development Grant",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Vice-Chancellor's International Program Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/awards/vice-chancellors-international-program-scholarship",
+      "source_url": "https://scholarships.unimelb.edu.au/awards/vice-chancellors-international-program-scholarship"
+    },
+    {
+      "title": "W Bardsley Award",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "W.H. Swanton Exhibition",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Walter and Muriel McConnan Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Walter Kirby Singing Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Walter Massy-Greene Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Webster Nolan Fund Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Welsford Smithers Memorial Travelling Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "Westpac Future Leaders Scholarship",
+      "url": "https://scholarships.unimelb.edu.au/",
+      "source_url": "https://scholarships.unimelb.edu.au/"
+    },
+    {
+      "title": "WH Ferguson Memorial Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Wilin Bursary",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/non-discipline-specific"
+    },
+    {
+      "title": "Will Poskitt Piano Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/music-performance"
+    },
+    {
+      "title": "Willem Van Otterloo Fund Scholarship",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/alumni"
+    },
+    {
+      "title": "William Allan Stewart Scholarship",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "William Allan Stewart Scholarship - MVS",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "William Sutherland Prize",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Women in Physics Award",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Wright Prizes",
+      "url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental",
+      "source_url": "https://finearts-music.unimelb.edu.au/study-with-us/scholarships/scholarships-filters/instrumental"
+    },
+    {
+      "title": "Wrixon Exhibition",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Wyselaskie Scholarship in Natural Science",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    },
+    {
+      "title": "Wyselaskie Scholarships - Mathematics",
+      "url": "https://science.unimelb.edu.au/students/scholarships/prizes",
+      "source_url": "https://science.unimelb.edu.au/students/scholarships/prizes"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

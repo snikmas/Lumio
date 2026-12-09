@@ -9,6 +9,10 @@ class ApplicationStorageError(RuntimeError):
     pass
 
 
+class ApplicationStorageBusy(ApplicationStorageError):
+    """SQLite reported temporary competing-writer contention."""
+
+
 class DraftConflict(ValueError):
     pass
 

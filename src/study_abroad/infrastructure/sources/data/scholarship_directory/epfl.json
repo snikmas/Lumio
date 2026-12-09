@@ -1,0 +1,73 @@
+{
+  "university_id": "epfl",
+  "sources": [
+    {
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "coverage": "partial",
+      "note": "All concrete scholarship/support schemes named by central support page in official web snapshot; direct HTTP returned 403. Includes external/private-foundation grants explicitly described as supporting EPFL students. Cantonal provider/resource categories excluded; mobility and department schemes beyond this page remain partial. QA excluded 4 loan-only, provider-only, navigation or other non-award entries."
+    },
+    {
+      "url": "https://www.epfl.ch/education/master/double-degrees/",
+      "coverage": "partial",
+      "note": "Official double-degree page explicitly names the Swiss-European Mobility Programme (SEMP) scholarship for EPFL students spending their first double-degree year in Europe. Partner selection and prior EPFL enrolment apply. The separate non-Europe CHF 2,000 support has no distinct official award name here and is not invented as a separate award."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Bachelor excellence fellowships",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "EPFL social scholarship",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Financial emergency support",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Fondation Philanthropique des Français de Suisse scholarships",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Hans Wilsdorf Scholarship",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Master excellence fellowships",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Professor Charles Rapin scholarships",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Scholarship for study trips",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Swiss Government Excellence Scholarships",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    },
+    {
+      "title": "Swiss-European Mobility Programme (SEMP) scholarship",
+      "url": "https://www.epfl.ch/education/master/double-degrees/",
+      "source_url": "https://www.epfl.ch/education/master/double-degrees/"
+    },
+    {
+      "title": "Transitional allowance / tripling of tuition fees",
+      "url": "https://www.epfl.ch/education/studies/en/support-scholarships/",
+      "source_url": "https://www.epfl.ch/education/studies/en/support-scholarships/"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

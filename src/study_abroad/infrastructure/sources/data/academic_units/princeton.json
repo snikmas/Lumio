@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "key": "princeton",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "A. Academic Divisions | Office of the Dean of the Faculty",
+      "url": "https://dof.princeton.edu/rules-and-procedures-faculty-princeton-university-and-other-provisions-concern-faculty/chapter-iii-0",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "dean-academic-units",
+      "label": "Princeton Dean of the Faculty academic units",
+      "url": "https://dof.princeton.edu/rules-and-procedures-faculty-princeton-university-and-other-provisions-concern-faculty/chapter-iii-1",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units expressly authorized as the primary home for faculty appointments. Other programmes and research units may be administered elsewhere."
+    }
+  ],
+  "units": [
+    {
+      "name": "The Humanities",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "The Social Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "The Natural Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Engineering and Applied Science",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Public and International Affairs",
+      "kind": "school",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": "The Social Sciences"
+    },
+    {
+      "name": "Department of African American Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Anthropology",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Art and Archaeology",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Astrophysical Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Chemical and Biological Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Civil and Environmental Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Classics",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Comparative Literature",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Computer Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of East Asian Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Ecology and Evolutionary Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Electrical and Computer Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of English",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of French and Italian",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Geosciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of History",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Mathematics",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Mechanical and Aerospace Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Molecular Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Music",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Near Eastern Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Operations Research and Financial Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Politics",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Psychology",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Religion",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Slavic Languages and Literatures",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Sociology",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Department of Spanish and Portuguese",
+      "kind": "department",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Effron Center for the Study of America",
+      "kind": "centre",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Lewis Center for the Arts",
+      "kind": "centre",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Lewis Sigler Institute for Integrative Genomics",
+      "kind": "institute",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Omenn-Darling Bioengineering Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Princeton Neuroscience Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Program in Gender and Sexuality Studies",
+      "kind": "other",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "Program in Linguistics",
+      "kind": "other",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "School of Architecture",
+      "kind": "school",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    },
+    {
+      "name": "University Center for Human Values",
+      "kind": "centre",
+      "url": null,
+      "source_key": "dean-academic-units",
+      "parent": null
+    }
+  ]
+}

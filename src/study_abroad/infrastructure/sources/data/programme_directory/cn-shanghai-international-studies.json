@@ -1,0 +1,1316 @@
+{
+  "schema_version": 1,
+  "key": "cn-shanghai-international-studies",
+  "sources": [
+    {
+      "key": "directory-196b9a7cbac9",
+      "label": "上海外国语大学本科专业设置情况",
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 56 accepted listings. Original source title: 上海外国语大学本科专业设置情况. Table/section headings: 上海外国语大学本科专业设置情况. Source link labels: 2025年本科专业设置情况. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-a186874b53d9",
+      "label": "2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 1-1 上海外国语大学本科专业分布情况一览表",
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 27 accepted listings. Original source title: 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 1-1 上海外国语大学本科专业分布情况一览表. Table/section headings: 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 1-1 上海外国语大学本科专业分布情况一览表; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表1-4（续）学年在籍本科生分专业人数统计; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 业检查，专家组认为该专业达到普通高校本科新专业检查合格标准。; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 5-2 2013 届本科各院（系）各专业就业率情况; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 任。上世纪 80 年代，学校率先在全国外语院校中创建了培养复合型人才的本科专业，. Source link labels: 2012-2013学年本科教学质量报告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-bf28f5d8b619",
+      "label": "SISU | 上海外国语大学_专业列表",
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 53 accepted listings. Original source title: SISU | 上海外国语大学_专业列表. Table/section headings: 本科专业 / Bachelor's Degree Programs; 学术型硕士学位授权点 / Master's Degree Programs; 专业型硕士学位授权点 / Professional Master's Degree Programs; 博士学位授权点 / Doctoral Degree Programs. Source link labels: 专业列表 上外现有56个本科专业，50个硕士学位授权点（包括8个专业硕士），22个博士学位授权点，3个博士后科研流动站。. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Authorisation list only, not a current admissions offer; ambiguous degree levels remain unspecified.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "精算学",
+      "name_zh": "精算学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "教育技术学",
+      "name_zh": "教育技术学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "阿拉伯语",
+      "name_zh": "阿拉伯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "波斯语",
+      "name_zh": "波斯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "印度尼西亚语",
+      "name_zh": "印度尼西亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "印地语",
+      "name_zh": "印地语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "柬埔寨语",
+      "name_zh": "柬埔寨语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "希伯来语",
+      "name_zh": "希伯来语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "越南语",
+      "name_zh": "越南语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "罗马尼亚语",
+      "name_zh": "罗马尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "葡萄牙语",
+      "name_zh": "葡萄牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "瑞典语",
+      "name_zh": "瑞典语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "土耳其语",
+      "name_zh": "土耳其语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "希腊语",
+      "name_zh": "希腊语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "意大利语",
+      "name_zh": "意大利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "荷兰语",
+      "name_zh": "荷兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "乌克兰语",
+      "name_zh": "乌克兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "匈牙利语",
+      "name_zh": "匈牙利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "斯瓦希里语",
+      "name_zh": "斯瓦希里语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "波兰语",
+      "name_zh": "波兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "捷克语",
+      "name_zh": "捷克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "哈萨克语",
+      "name_zh": "哈萨克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "乌兹别克语",
+      "name_zh": "乌兹别克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "塞尔维亚语",
+      "name_zh": "塞尔维亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "语言学",
+      "name_zh": "语言学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "国际新闻与传播",
+      "name_zh": "国际新闻与传播",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "公共关系学",
+      "name_zh": "公共关系学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/8d/02/c55a36098/page.htm",
+      "source_key": "directory-196b9a7cbac9"
+    },
+    {
+      "name": "国际经济与贸易（日语）",
+      "name_zh": "国际经济与贸易（日语）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "波斯语",
+      "name_zh": "波斯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "admissions_note": "2013 published table: 备注: 隔年招生",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "印尼语",
+      "name_zh": "印尼语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "admissions_note": "2013 published table: 备注: 隔年招生",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "admissions_note": "2013 published table: 备注: 隔年招生",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "土耳其语",
+      "name_zh": "土耳其语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "admissions_note": "2013 published table: 备注: 每 4年招生",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "广播电视新闻学",
+      "name_zh": "广播电视新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "传 媒 学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "德 语 系",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": "东方语学院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "法 语 系",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "对外汉语",
+      "name_zh": "对外汉语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "国际经济与贸易（日）",
+      "name_zh": "国际经济与贸易（日）",
+      "level": "bachelor",
+      "unit": "日本文化经济",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新 闻 学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "国际金融贸易学院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "英语教育",
+      "name_zh": "英语教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "俄 语 系",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "日本文化经济",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "国际经济与贸易（日语）",
+      "name_zh": "国际经济与贸易（日语）",
+      "level": "bachelor",
+      "unit": "学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "广播电视新闻学",
+      "name_zh": "广播电视新闻学",
+      "level": "bachelor",
+      "unit": "传 媒 学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "波斯语",
+      "name_zh": "波斯语",
+      "level": "bachelor",
+      "unit": "东方语学院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "英语（教育）",
+      "name_zh": "英语（教育）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "对外汉语",
+      "name_zh": "对外汉语",
+      "level": "bachelor",
+      "unit": "国际教育学院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "希伯来语",
+      "name_zh": "希伯来语",
+      "level": "bachelor",
+      "unit": "东 方 语 学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "印尼语",
+      "name_zh": "印尼语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "波斯语",
+      "name_zh": "波斯语",
+      "level": "bachelor",
+      "unit": "东 方 语 学 院",
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "翻译（英语）",
+      "name_zh": "翻译（英语）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "国际贸易学",
+      "name_zh": "国际贸易学",
+      "name_en": "International Trade",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "name_en": "Statistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "name_en": "International Politics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "国际关系",
+      "name_zh": "国际关系",
+      "name_en": "International Relations",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "name_en": "Diplomacy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "name_en": "Education in Ideology and Politics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "课程与教学论",
+      "name_zh": "课程与教学论",
+      "name_en": "Curriculum and Teaching Methodology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "比较教育学",
+      "name_zh": "比较教育学",
+      "name_en": "Comparative Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "成人教育学",
+      "name_zh": "成人教育学",
+      "name_en": "Adult Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "教育技术学",
+      "name_zh": "教育技术学",
+      "name_en": "Educational Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "语言学及应用语言学",
+      "name_zh": "语言学及应用语言学",
+      "name_en": "Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "汉语言文字学",
+      "name_zh": "汉语言文字学",
+      "name_en": "Chinese Linguistics and Philology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "中国古代文学",
+      "name_zh": "中国古代文学",
+      "name_en": "Ancient Chinese Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "中国现当代文学",
+      "name_zh": "中国现当代文学",
+      "name_en": "Modern and Contemporary Chinese Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "比较文学与世界文学",
+      "name_zh": "比较文学与世界文学",
+      "name_en": "Comparative Literature and World Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "name_en": "English Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "俄语语言文学",
+      "name_zh": "俄语语言文学",
+      "name_en": "Russian Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "法语语言文学",
+      "name_zh": "法语语言文学",
+      "name_en": "French Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "德语语言文学",
+      "name_zh": "德语语言文学",
+      "name_en": "German Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "日语语言文学",
+      "name_zh": "日语语言文学",
+      "name_en": "Japanese Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "西班牙语语言文学",
+      "name_zh": "西班牙语语言文学",
+      "name_en": "Spanish Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "阿拉伯语语言文学",
+      "name_zh": "阿拉伯语语言文学",
+      "name_en": "Arabic Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "欧洲语言文学",
+      "name_zh": "欧洲语言文学",
+      "name_en": "European Languages and Literatures",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "亚非语言文学",
+      "name_zh": "亚非语言文学",
+      "name_en": "Asian and African Languages and Literatures",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "name_en": "Foreign Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "name_en": "Journalism",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "name_en": "Communication",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "name_en": "Corporate Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "技术经济及管理",
+      "name_zh": "技术经济及管理",
+      "name_en": "Technology Economics and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "法律（非法学）",
+      "name_zh": "法律（非法学）",
+      "name_en": "Juris Master (JM, for non LL.B.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "name_en": "Juris Master (JM, LL.M.)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "英语笔译",
+      "name_zh": "英语笔译",
+      "name_en": "Master of Translation in English",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "英语口译",
+      "name_zh": "英语口译",
+      "name_en": "Master of Interpreting in English",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "俄语口译",
+      "name_zh": "俄语口译",
+      "name_en": "Master of Interpreting in Russian",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "日语口译",
+      "name_zh": "日语口译",
+      "name_en": "Master of Interpreting in Japanese",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "法语口译",
+      "name_zh": "法语口译",
+      "name_en": "Master of Interpreting in French",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "德语口译",
+      "name_zh": "德语口译",
+      "name_en": "Master of Interpreting in German",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "朝鲜语口译",
+      "name_zh": "朝鲜语口译",
+      "name_en": "Master of Interpreting in Korean",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "西班牙语口译",
+      "name_zh": "西班牙语口译",
+      "name_en": "Master of Interpreting in Spanish",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "阿拉伯语口译",
+      "name_zh": "阿拉伯语口译",
+      "name_en": "Master of Interpreting in Arabic",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "政治学理论",
+      "name_zh": "政治学理论",
+      "name_en": "Political Science",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "name_en": "International Politics",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "国际关系",
+      "name_zh": "国际关系",
+      "name_en": "International Relations",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "name_en": "Diplomatic Studies",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "name_en": "English Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "俄语语言文学",
+      "name_zh": "俄语语言文学",
+      "name_en": "Russian Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "法语语言文学",
+      "name_zh": "法语语言文学",
+      "name_en": "French Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "德语语言文学",
+      "name_zh": "德语语言文学",
+      "name_en": "German Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "日语语言文学",
+      "name_zh": "日语语言文学",
+      "name_en": "Japanese Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "阿拉伯语语言文学",
+      "name_zh": "阿拉伯语语言文学",
+      "name_en": "Arabic Language and Literature",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "亚非语言文学",
+      "name_zh": "亚非语言文学",
+      "name_en": "Asian and African Languages and Literatures",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "name_en": "Foreign Linguistics and Applied Linguistics",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.shisu.edu.cn/academics/degree-programs/index.html",
+      "source_key": "directory-bf28f5d8b619"
+    }
+  ]
+}

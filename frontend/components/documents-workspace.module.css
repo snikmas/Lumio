@@ -14,10 +14,10 @@
 }
 
 .upload {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 16px;
+  background: var(--sheet);
+  border: 1px dashed var(--line);
+  border-radius: 20px;
+  padding: 20px;
 }
 
 .upload small {
@@ -28,6 +28,50 @@
   flex-basis: 100%;
   margin: 0;
 }
+
+.fileChooser {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.fileChooser:focus-within {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.fileChooser input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chosenName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted-foreground);
+}
+
+.attachmentTarget {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.attachmentTarget p { margin: 4px 0 0; }
 
 .notice {
   display: flex;
@@ -77,11 +121,11 @@
   inset-inline-end: 0;
   top: calc(100% + 6px);
   min-width: 148px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 4px;
-  box-shadow: 0 8px 24px #22382024;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px;
+  box-shadow: var(--shadow);
 }
 
 .menu button,
@@ -101,7 +145,7 @@
 
 .menu button:hover,
 .menu a:hover {
-  background: #eef4ec;
+  background: var(--muted);
 }
 
 .pagination {
@@ -117,14 +161,14 @@
   padding: 20px;
   overflow: auto;
   color: var(--foreground);
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  box-shadow: 0 12px 48px #22382030;
+  background: var(--sheet);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 40px 90px -40px #281C10cc;
 }
 
 .dialog::backdrop {
-  background: #1a291e70;
+  background: #2B211552;
 }
 
 .previewDialog {
@@ -213,3 +257,30 @@
     padding: 16px;
   }
 }
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:20px 24px;align-items:start}
+.workspace>.heading,.workspace>.attachmentTarget{grid-column:1/-1}
+.sourceSidebar{grid-column:2;grid-row:2;display:grid;gap:20px;min-width:0}
+.workspace:has(>.attachmentTarget)>.sourceSidebar{grid-row:3}
+.libraryColumn{grid-column:1;grid-row:2;min-width:0;display:grid;gap:16px;align-content:start}
+.workspace:has(>.attachmentTarget)>.libraryColumn{grid-row:3}
+.libraryColumn :global(.document-toolbar){margin:0;flex-wrap:wrap}
+.libraryColumn :global(.empty-state){padding:28px;min-height:170px;text-align:left;margin:0;background:#fffdf799;border:1px dashed var(--line);border-radius:24px}
+.sourceSidebar>section{position:relative;background:linear-gradient(#FDF3DA,#FAE8C1);border:0;border-radius:6px 22px 22px 22px;padding:22px;box-shadow:var(--shadow)}
+.sourceSidebar>section:first-child::before{content:'';position:absolute;left:24px;top:-8px;width:58px;height:18px;background:#E2BA7499;transform:rotate(-3deg)}
+.sourceSidebar>section+section{background:var(--sheet)}
+.sourceSidebar h2{font:italic 21px var(--display-font);margin:0 0 14px}
+.sourceSidebar p{font-size:12px;line-height:1.7;color:var(--ink2)}
+.sourceSidebar .upload{display:grid;gap:14px;border:0;padding:16px 0 0;background:none}
+.sourceSidebar .upload label{min-width:0;display:grid;gap:8px}
+.sourceSidebar .upload select{width:100%}
+.list{display:grid;gap:16px}
+.list:empty{display:none}
+.list :global(.document-row){position:relative;padding:22px;background:var(--sheet);border:0;border-radius:20px;align-items:center;margin:0;min-height:116px;box-shadow:var(--shadow);flex-wrap:wrap}
+.list :global(.document-title){min-width:0;flex:1 1 180px}
+.list :global(.document-title)>button{font:500 20px var(--display-font);overflow-wrap:anywhere;min-height:44px}
+.list :global(.document-title)>small{font-size:12px;line-height:1.6}
+.attachmentTarget{background:#FBEBC5;border:0;border-radius:20px}
+.menu,.dialog{background:var(--sheet)}
+.workspace:global(.page-content) .heading h1{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font)}
+@container workspace (max-width:760px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}}
+@media(max-width:700px){.workspace{grid-template-columns:1fr}.sourceSidebar,.libraryColumn,.workspace:has(>.attachmentTarget)>.sourceSidebar,.workspace:has(>.attachmentTarget)>.libraryColumn{grid-column:1;grid-row:auto}}

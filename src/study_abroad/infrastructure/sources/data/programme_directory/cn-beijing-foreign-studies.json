@@ -1,0 +1,1637 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-foreign-studies",
+  "sources": [
+    {
+      "key": "directory-145ec455a01b",
+      "label": "2026 BFSU Undergraduate Programs for International Students-Overseas Students Affairs Office",
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 31 accepted listings. Original source title: 2026 BFSU Undergraduate Programs for International Students-Overseas Students Affairs Office. Table/section headings: 2026 BFSU Undergraduate Programs for International Students. Source link labels: 2026本科国际学生招生专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-fa060f9261a0",
+      "label": "北京外国语大学春季学期国际学生招生专业-留学生办公室",
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 16 accepted listings. Original source title: 北京外国语大学春季学期国际学生招生专业-留学生办公室. Table/section headings: 北京外国语大学春季学期国际学生招生专业. Source link labels: 2023.10.19 北京外国语大学春季学期国际学生招生专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-2b9cc1bd34d6",
+      "label": "本科生教育-北京外国语大学",
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 122 accepted listings. Original source title: 本科生教育-北京外国语大学. Table/section headings: 本科专业一览表. Source link labels: 本科生教育. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-0c0325e815a4",
+      "label": "Graduate School of Education-Overseas Students Affairs Office",
+      "url": "https://osao.bfsu.edu.cn/info/2832/5602.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: Graduate School of Education-Overseas Students Affairs Office. Table/section headings: Graduate School of Education. Source link labels: Graduate School of Education. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "E-commerce 120801",
+      "name_en": "E-commerce 120801",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Business Administration (International Marketing) 120201K",
+      "name_en": "Business Administration (International Marketing) 120201K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Business Administration (Chinese Business Studies) 120201K",
+      "name_en": "Business Administration (Chinese Business Studies) 120201K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "International Business 120205",
+      "name_en": "International Business 120205",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Finance (InternationalFinance) 020301K",
+      "name_en": "Finance (InternationalFinance) 020301K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "International Economics and Trade 020401",
+      "name_en": "International Economics and Trade 020401",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "English 050201 (Linguistics and Applied Linguistics, English Literature, Social and Cultural Studies)",
+      "name_en": "English 050201 (Linguistics and Applied Linguistics, English Literature, Social and Cultural Studies)",
+      "level": "bachelor",
+      "unit": "School of English and International Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "English 050201 (Country and Area Studies)",
+      "name_en": "English 050201 (Country and Area Studies)",
+      "level": "bachelor",
+      "unit": "School of English and International Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "English 050201 (Foreign Language Education)",
+      "name_en": "English 050201 (Foreign Language Education)",
+      "level": "bachelor",
+      "unit": "School of English and International Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Translation & Interpreting 050261 (Advanced Translation & Interpreting in Diplomacy and Foreign Affairs)",
+      "name_en": "Translation & Interpreting 050261 (Advanced Translation & Interpreting in Diplomacy and Foreign Affairs)",
+      "level": "bachelor",
+      "unit": "School of English and International Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Diplomacy 030203",
+      "name_en": "Diplomacy 030203",
+      "level": "bachelor",
+      "unit": "School of International Relations and Diplomacy",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Computer Science and Technology (Language Intelligence) 080901",
+      "name_en": "Computer Science and Technology (Language Intelligence) 080901",
+      "level": "bachelor",
+      "unit": "School of Information Science and Technology",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Science), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "E-commerce 120801",
+      "name_en": "E-commerce 120801",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Business Administration (International Marketing) 120201K",
+      "name_en": "Business Administration (International Marketing) 120201K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Business Administration (Chinese Business Studies) 120201K",
+      "name_en": "Business Administration (Chinese Business Studies) 120201K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "International Business 120205",
+      "name_en": "International Business 120205",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Accounting 120203K",
+      "name_en": "Accounting 120203K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Information Management and Information System (Big Data and Business Analysis) 120102",
+      "name_en": "Information Management and Information System (Big Data and Business Analysis) 120102",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Finance (Financial Technology) 020301K",
+      "name_en": "Finance (Financial Technology) 020301K",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "International Economics and Trade 020401",
+      "name_en": "International Economics and Trade 020401",
+      "level": "bachelor",
+      "unit": "International Business School",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Arabic 050206",
+      "name_en": "Arabic 050206",
+      "level": "bachelor",
+      "unit": "School of Arabic Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "German 050203",
+      "name_en": "German 050203",
+      "level": "bachelor",
+      "unit": "School of German Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Russian 050202",
+      "name_en": "Russian 050202",
+      "level": "bachelor",
+      "unit": "School of Russian Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Zulu 050259",
+      "name_en": "Zulu 050259",
+      "level": "bachelor",
+      "unit": "School of African Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Swahili 050225",
+      "name_en": "Swahili 050225",
+      "level": "bachelor",
+      "unit": "School of African Studies",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Italian 050238",
+      "name_en": "Italian 050238",
+      "level": "bachelor",
+      "unit": "School of European Languages and Cultures",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Communication Studies 050301",
+      "name_en": "Communication Studies 050301",
+      "level": "bachelor",
+      "unit": "School of International Journalism and Communication",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Journalism 050304",
+      "name_en": "Journalism 050304",
+      "level": "bachelor",
+      "unit": "School of International Journalism and Communication",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Teaching Chinese to Speakers of Other Languages 050103",
+      "name_en": "Teaching Chinese to Speakers of Other Languages 050103",
+      "level": "bachelor",
+      "unit": "School of Chinese Language and Literature",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics (Applicants for Chinese-related majors may be exempted from the Chinese test if they can provide a valid HSK Level 4 score report.)",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Chinese Language and Literature 050101",
+      "name_en": "Chinese Language and Literature 050101",
+      "level": "bachelor",
+      "unit": "School of Chinese Language and Literature",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics (Applicants for Chinese-related majors may be exempted from the Chinese test if they can provide a valid HSK Level 4 score report.)",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "Chinese Language and Literature (Chinese-Foreign Language Translation) 050101",
+      "name_en": "Chinese Language and Literature (Chinese-Foreign Language Translation) 050101",
+      "level": "bachelor",
+      "unit": "School of Chinese Language and Literature",
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2612/6772.htm",
+      "admissions_note": "2026 published table: CSCA Test Subjects: Chinese (Arts), Mathematics (Applicants for Chinese-related majors may be exempted from the Chinese test if they can provide a valid HSK Level 4 score report.)",
+      "source_key": "directory-145ec455a01b"
+    },
+    {
+      "name": "外交学(本科层次)",
+      "name_zh": "外交学(本科层次)",
+      "level": "bachelor",
+      "unit": "1. 国际关系学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "中国商务研究",
+      "name_zh": "中国商务研究",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "中国电子商务",
+      "name_zh": "中国电子商务",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "大学预科",
+      "name_zh": "大学预科",
+      "level": null,
+      "unit": "2. 国际商学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": null,
+      "unit": "3. 继续教育学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "中国研究",
+      "name_zh": "中国研究",
+      "level": null,
+      "unit": "4. 英语学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": "4. 英语学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "翻译学",
+      "name_zh": "翻译学",
+      "level": null,
+      "unit": "4. 英语学院",
+      "languages": [
+        "英语/中文"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": null,
+      "unit": "5. 中国语言文学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": null,
+      "unit": "5. 中国语言文学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "大学预科",
+      "name_zh": "大学预科",
+      "level": null,
+      "unit": "5. 中国语言文学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://lb.bfsu.edu.cn/info/2612/4771.htm",
+      "source_key": "directory-fa060f9261a0"
+    },
+    {
+      "name": "桑戈语",
+      "name_zh": "桑戈语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "阿拉伯语",
+      "name_zh": "阿拉伯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "波斯语",
+      "name_zh": "波斯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "朝鲜语",
+      "name_zh": "朝鲜语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "菲律宾语",
+      "name_zh": "菲律宾语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "塔玛齐格特语",
+      "name_zh": "塔玛齐格特语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "爪哇语",
+      "name_zh": "爪哇语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "旁遮普语",
+      "name_zh": "旁遮普语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "梵语巴利语",
+      "name_zh": "梵语巴利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "印度尼西亚语",
+      "name_zh": "印度尼西亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "印地语",
+      "name_zh": "印地语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "柬埔寨语",
+      "name_zh": "柬埔寨语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "老挝语",
+      "name_zh": "老挝语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "缅甸语",
+      "name_zh": "缅甸语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "马来语",
+      "name_zh": "马来语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "蒙古语",
+      "name_zh": "蒙古语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "僧伽罗语",
+      "name_zh": "僧伽罗语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "泰语",
+      "name_zh": "泰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "乌尔都语",
+      "name_zh": "乌尔都语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "希伯来语",
+      "name_zh": "希伯来语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "越南语",
+      "name_zh": "越南语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "豪萨语",
+      "name_zh": "豪萨语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "斯瓦希里语",
+      "name_zh": "斯瓦希里语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "阿尔巴尼亚语",
+      "name_zh": "阿尔巴尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "保加利亚语",
+      "name_zh": "保加利亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "波兰语",
+      "name_zh": "波兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "捷克语",
+      "name_zh": "捷克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "斯洛伐克语",
+      "name_zh": "斯洛伐克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "罗马尼亚语",
+      "name_zh": "罗马尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "葡萄牙语",
+      "name_zh": "葡萄牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "瑞典语",
+      "name_zh": "瑞典语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "塞尔维亚语",
+      "name_zh": "塞尔维亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "土耳其语",
+      "name_zh": "土耳其语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "希腊语",
+      "name_zh": "希腊语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "匈牙利语",
+      "name_zh": "匈牙利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "意大利语",
+      "name_zh": "意大利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "泰米尔语",
+      "name_zh": "泰米尔语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "普什图语",
+      "name_zh": "普什图语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "孟加拉语",
+      "name_zh": "孟加拉语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "尼泊尔语",
+      "name_zh": "尼泊尔语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "克罗地亚语",
+      "name_zh": "克罗地亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "荷兰语",
+      "name_zh": "荷兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "芬兰语",
+      "name_zh": "芬兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "乌克兰语",
+      "name_zh": "乌克兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "挪威语",
+      "name_zh": "挪威语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "丹麦语",
+      "name_zh": "丹麦语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "冰岛语",
+      "name_zh": "冰岛语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "爱尔兰语",
+      "name_zh": "爱尔兰语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "拉脱维亚语",
+      "name_zh": "拉脱维亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "立陶宛语",
+      "name_zh": "立陶宛语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "斯洛文尼亚语",
+      "name_zh": "斯洛文尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "爱沙尼亚语",
+      "name_zh": "爱沙尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "马耳他语",
+      "name_zh": "马耳他语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "哈萨克语",
+      "name_zh": "哈萨克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "乌兹别克语",
+      "name_zh": "乌兹别克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "祖鲁语",
+      "name_zh": "祖鲁语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "拉丁语",
+      "name_zh": "拉丁语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "阿姆哈拉语",
+      "name_zh": "阿姆哈拉语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "吉尔吉斯语",
+      "name_zh": "吉尔吉斯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "索马里语",
+      "name_zh": "索马里语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "土库曼语",
+      "name_zh": "土库曼语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "加泰罗尼亚语",
+      "name_zh": "加泰罗尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "约鲁巴语",
+      "name_zh": "约鲁巴语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "亚美尼亚语",
+      "name_zh": "亚美尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "马达加斯加语",
+      "name_zh": "马达加斯加语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "格鲁吉亚语",
+      "name_zh": "格鲁吉亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "阿塞拜疆语",
+      "name_zh": "阿塞拜疆语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "阿非利卡语",
+      "name_zh": "阿非利卡语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "马其顿语",
+      "name_zh": "马其顿语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "塔吉克语",
+      "name_zh": "塔吉克语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "茨瓦纳语",
+      "name_zh": "茨瓦纳语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "恩德贝莱语",
+      "name_zh": "恩德贝莱语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "科摩罗语",
+      "name_zh": "科摩罗语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "克里奥尔语",
+      "name_zh": "克里奥尔语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "绍纳语",
+      "name_zh": "绍纳语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "提格雷尼亚语",
+      "name_zh": "提格雷尼亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "白俄罗斯语",
+      "name_zh": "白俄罗斯语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "毛利语",
+      "name_zh": "毛利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "汤加语",
+      "name_zh": "汤加语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "萨摩亚语",
+      "name_zh": "萨摩亚语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "库尔德语",
+      "name_zh": "库尔德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "比斯拉马语",
+      "name_zh": "比斯拉马语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "达里语",
+      "name_zh": "达里语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "德顿语",
+      "name_zh": "德顿语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "迪维希语",
+      "name_zh": "迪维希语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "斐济语",
+      "name_zh": "斐济语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "库克群岛毛利语",
+      "name_zh": "库克群岛毛利语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "隆迪语",
+      "name_zh": "隆迪语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "卢森堡语",
+      "name_zh": "卢森堡语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "卢旺达语",
+      "name_zh": "卢旺达语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "纽埃语",
+      "name_zh": "纽埃语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "皮金语",
+      "name_zh": "皮金语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "切瓦语",
+      "name_zh": "切瓦语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "塞苏陀语",
+      "name_zh": "塞苏陀语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "外国语言与外国历史（注：可授历史学或文学学士学位）",
+      "name_zh": "外国语言与外国历史（注：可授历史学或文学学士学位）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "信息管理与信息系统（注：可授工学或管理学学士学位）",
+      "name_zh": "信息管理与信息系统（注：可授工学或管理学学士学位）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "电子商务（注：可授管理学或经济学或工学学士学位）",
+      "name_zh": "电子商务（注：可授管理学或经济学或工学学士学位）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "计算机科学与技术（注：可授理学或工学学士学位）",
+      "name_zh": "计算机科学与技术（注：可授理学或工学学士学位）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "国际组织与全球治理",
+      "name_zh": "国际组织与全球治理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "戏剧学",
+      "name_zh": "戏剧学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "国际新闻与传播",
+      "name_zh": "国际新闻与传播",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.bfsu.edu.cn/rcpy/bksjy.htm",
+      "source_key": "directory-2b9cc1bd34d6"
+    },
+    {
+      "name": "Comparative Education Higher Education Curriculum and Instruction Educational Technology",
+      "name_en": "Comparative Education Higher Education Curriculum and Instruction Educational Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://osao.bfsu.edu.cn/info/2832/5602.htm",
+      "source_key": "directory-0c0325e815a4"
+    }
+  ]
+}

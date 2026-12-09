@@ -20,8 +20,15 @@ from sqlalchemy import select
 
 from study_abroad.application.errors import (
     ApplicationNotFound,
+    ApplicationStorageBusy,
     ApplicationStorageError,
+    SourceNotFound,
     WorkflowConflict,
+)
+from study_abroad.application.manual_source_review_eligibility import (
+    manual_review_available,
+    manual_review_candidate,
+    manual_review_edit_block,
 )
 from study_abroad.application.preparation_contracts import ContractModel, InspectProgrammeRequest
 from study_abroad.application.preparation_inspection import prepare_programme
@@ -46,8 +53,10 @@ from study_abroad.infrastructure.persistence.preparation_workflows import (
     WorkspacePreparationRepository,
 )
 from study_abroad.infrastructure.private_files import private_directory, private_file
+from study_abroad.infrastructure.providers.execution import provider_execution
 
 ACTIVE = {"queued", "running"}
+SHIPPED_FIXTURES = ("tests", "fixtures", "programmes")
 
 
 def now():
@@ -180,46 +189,105 @@ def compose_tasks(workspace, configuration):
 def policy_identity(tasks, configuration):
     if tasks.staged():
         client = tasks.inspection_service.backend.client
-        from study_abroad.infrastructure.providers import codex_subscription, deepseek
+        return _live_policy_identity(tasks, getattr(client, "timeout_seconds", None))
+    return _fixture_policy(Path(configuration.fixtures))
 
-        return "live:" + fingerprint(
+
+def _live_policy_identity(tasks, timeout_seconds):
+    """Fingerprint every current policy field, with one explicit model deadline."""
+    client = tasks.inspection_service.backend.client
+    from study_abroad.infrastructure.providers import codex_subscription, deepseek
+
+    return "live:" + fingerprint(
+        [
+            tasks.inspection_service.cache_namespace,
+            tasks.inspection_service.backend.policy_identity(),
             [
-                tasks.inspection_service.cache_namespace,
-                tasks.inspection_service.backend.policy_identity(),
-                [
-                    getattr(client, key, None)
-                    for key in ("timeout_seconds", "login_timeout_seconds", "context_scope")
-                ],
-                [
-                    getattr(client, "model", codex_subscription.MODEL),
-                    codex_subscription.REASONING_EFFORT,
-                    codex_subscription.MAX_INPUT_BYTES,
-                    codex_subscription.MAX_OUTPUT_BYTES,
-                ],
-                [deepseek.MODEL, deepseek.MAX_TOKENS, deepseek.DAILY_LIMIT_MICROCNY],
-            ]
-        )
-    return (
-        "fixture:"
-        + hashlib.sha256(
-            json.dumps(
-                [
-                    [p.name, hashlib.sha256(p.read_bytes()).hexdigest()]
-                    for p in sorted(Path(configuration.fixtures).glob("*.json"))
-                ]
-            ).encode()
-        ).hexdigest()
+                timeout_seconds,
+                getattr(client, "login_timeout_seconds", None),
+                getattr(client, "context_scope", None),
+            ],
+            [
+                getattr(client, "model", codex_subscription.MODEL),
+                codex_subscription.REASONING_EFFORT,
+                codex_subscription.MAX_INPUT_BYTES,
+                codex_subscription.MAX_OUTPUT_BYTES,
+            ],
+            [deepseek.MODEL, deepseek.MAX_TOKENS, deepseek.DAILY_LIMIT_MICROCNY],
+        ]
     )
 
 
+def _legacy_codex_policy_matches(tasks, policy):
+    from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+
+    if not tasks.staged():
+        return False
+    client = tasks.inspection_service.backend.client
+    # Only the intentional 120 -> None default change is compatible. Model,
+    # source/search/privacy policy, login timeout and limits still match exactly.
+    return (
+        isinstance(client, CodexSubscriptionClient)
+        and client.timeout_seconds is None
+        and _live_policy_identity(tasks, 120) == policy
+    )
+
+
+def _fixture_policy(directory):
+    # Retain the existing fingerprint format so saved jobs still verify.
+    files = [
+        [path.name, hashlib.sha256(path.read_bytes()).hexdigest()]
+        for path in sorted(directory.glob("*.json"))
+    ]
+    return "fixture:" + hashlib.sha256(json.dumps(files).encode()).hexdigest()
+
+
 class ResearchJobs:
-    def __init__(self, workspace: Path, configuration=None, *, tasks_factory=compose_tasks):
+    def __init__(
+        self, workspace: Path, configuration=None, *, fixtures_dir=None, tasks_factory=compose_tasks
+    ):
         self.workspace = Path(workspace).resolve()
         self.configuration = configuration
+        self.fixtures_dir = Path(fixtures_dir).resolve() if fixtures_dir else None
         self.tasks_factory = tasks_factory
         self.shutdown_requested = False
         self.applications = WorkspaceApplications(self.workspace / "applications.sqlite3")
         self.repository = WorkspacePreparationRepository(self.applications)
+
+    def _effective_configuration(self, job):
+        configuration = job.configuration
+        if configuration.provider != "fixture":
+            return configuration
+        original = Path(configuration.fixtures)
+        # Older jobs stored only the original absolute path. Relocate the
+        # shipped layout through an explicit operator setting, never a search.
+        if self.fixtures_dir is not None and original.parts[-3:] == SHIPPED_FIXTURES:
+            return configuration.model_copy(update={"fixtures": str(self.fixtures_dir)})
+        return configuration
+
+    def _check_task_policy(self, tasks, job):
+        configuration = self._effective_configuration(job)
+        if policy_identity(tasks, configuration) != configuration.policy and not (
+            _legacy_codex_policy_matches(tasks, configuration.policy)
+        ):
+            if configuration.provider == "fixture":
+                code = "fixture_snapshot_unavailable"
+                raise PreparationWorkflowError(code, safe_error(code).message)
+            raise PreparationWorkflowError(
+                "refresh_required", "Captured research policy changed; no dispatch occurred."
+            )
+
+    def _tasks_for(self, job):
+        configuration = self._effective_configuration(job)
+        if configuration.provider == "fixture":
+            try:
+                if _fixture_policy(Path(configuration.fixtures)) == configuration.policy:
+                    return self.tasks_factory(self.workspace, configuration)
+            except (OSError, SourceNotFound):
+                pass
+            code = "fixture_snapshot_unavailable"
+            raise PreparationWorkflowError(code, safe_error(code).message)
+        return self.tasks_factory(self.workspace, configuration)
 
     def _load(self, tx, job_id, chat_id=None):
         row = tx.session.get(ResearchJobRow, UUID(str(job_id)))
@@ -317,6 +385,20 @@ class ResearchJobs:
 
     def _status(self, tx, job):
         workflow = tx.load(job.chat_id, job.workflow_id)
+        active_job = tx.active_job(job.workflow_id)
+        manual_available = False
+        if manual_review_candidate(job, workflow, active=bool(active_job)):
+            from study_abroad.application.manual_source_review import review_scope
+
+            try:
+                bound_application, _, _ = review_scope(tx, job, workflow)
+            except (ApplicationNotFound, PreparationWorkflowError):
+                pass
+            else:
+                manual_available = manual_review_available(job, workflow, bound_application) and (
+                    bound_application is None
+                    or manual_review_edit_block(tx, bound_application.application_id) is None
+                )
         stages = tx.stages(workflow.model_copy(update={"request_revision": job.request_revision}))
         ordered = (
             "resolve_target",
@@ -330,6 +412,7 @@ class ResearchJobs:
         data = job.model_dump(mode="json", exclude={"owner_token", "session_policy"})
         data.update(
             request=job.request.model_dump(mode="json"),
+            manual_review_available=manual_available,
             current_stage=(
                 unfinished[0]
                 if unfinished
@@ -358,10 +441,15 @@ class ResearchJobs:
             ),
             dispatched_work_may_finish=job.state == "cancelled" and job.started_at is not None,
         )
-        if tx.active_job(job.workflow_id) and job.state not in ACTIVE:
+        if active_job and job.state not in ACTIVE:
             data["allowed_actions"] = ["show"]
         if job.error_code:
             data["failure"] = safe_error(job.error_code).model_dump(mode="json")
+            if job.error_code == "source_intake_mismatch" and "retry" in data["allowed_actions"]:
+                data["failure"].update(
+                    message="The previous intake check failed. Its source evidence is retained.",
+                    next_action="Revalidate the saved evidence for the requested intake.",
+                )
         if job.state == "completed":
             row = tx.session.get(PreparationArtifactRow, job.result_ref)
             artifact = PreparationArtifact.model_validate(row.payload) if row else None
@@ -388,7 +476,9 @@ class ResearchJobs:
         return {"ok": True, "data": data}
 
     def _can_retry(self, tx, job):
-        if not rule_for(job.error_code).retry:
+        # A previously rejected intake may now pass local validation. The
+        # exact workflow, source stages and current policy must still match.
+        if not rule_for(job.error_code).retry and job.error_code != "source_intake_mismatch":
             return False
         try:
             self._retry_context(tx, job)
@@ -411,9 +501,8 @@ class ResearchJobs:
         ):
             return False
         try:
-            tasks = self.tasks_factory(self.workspace, job.configuration)
-            if policy_identity(tasks, job.configuration) != job.configuration.policy:
-                return False
+            tasks = self._tasks_for(job)
+            self._check_task_policy(tasks, job)
             if workflow.request.application_id:
                 tasks.saves._editable(
                     tx, workflow.request.application_id, workflow.expected_application_version
@@ -761,11 +850,8 @@ class ResearchJobs:
                     raise PreparationWorkflowError(
                         "question_conflict", "The retained question changed; reload it."
                     )
-                tasks = self.tasks_factory(self.workspace, job.configuration)
-                if policy_identity(tasks, job.configuration) != job.configuration.policy:
-                    raise PreparationWorkflowError(
-                        "refresh_required", "Captured research policy changed."
-                    )
+                tasks = self._tasks_for(job)
+                self._check_task_policy(tasks, job)
                 request = tasks._answer(
                     tx, workflow, {"question_revision": question_revision, "answer": answer}
                 )
@@ -815,7 +901,7 @@ class ResearchJobs:
             raise PreparationWorkflowError(
                 "retry_limit", "Two additional research attempts have been used."
             )
-        tasks = self.tasks_factory(self.workspace, job.configuration)
+        tasks = self._tasks_for(job)
         workflow = self._validate(tx, job, tasks)
         if workflow.phase != "started":
             progress = tasks.progress(tx, workflow, recovery_allowed=True)
@@ -845,10 +931,7 @@ class ResearchJobs:
 
     def _validate(self, tx, job, tasks):
         self._permission(job)
-        if policy_identity(tasks, job.configuration) != job.configuration.policy:
-            raise PreparationWorkflowError(
-                "refresh_required", "Captured research policy changed; no dispatch occurred."
-            )
+        self._check_task_policy(tasks, job)
         workflow = tx.load(job.chat_id, job.workflow_id)
         if (
             workflow.workflow_revision != job.workflow_revision
@@ -956,8 +1039,8 @@ class ResearchJobs:
         with self.worker_lock():
             return self._run_once_locked()
 
-    def _run_once_locked(self):
-        """Internal worker loop; caller must hold the workspace process lock."""
+    def _claim_next(self):
+        """Recover and claim before any provider work; failed transactions roll back."""
         self._recover()
         with self.repository.transaction() as tx:
             row = tx.session.scalar(
@@ -967,7 +1050,7 @@ class ResearchJobs:
                 .limit(1)
             )
             if row is None:
-                return {"ok": True, "data": {"idle": True}}
+                return None
             try:
                 job = self._load(tx, row.job_id)
             except PreparationWorkflowError:
@@ -977,12 +1060,39 @@ class ResearchJobs:
                 )
             job.state, job.owner_token, job.started_at = "running", uuid4(), now()
             self._put(tx, job)
+        return job
+
+    def _poll_storage_operation(self, operation, *, poll_retry_wait=None, on_poll_retry=None):
+        """Bound contention recovery to operations that precede provider dispatch."""
+        for attempt in range(3):
+            try:
+                return operation()
+            except ApplicationStorageBusy:
+                if poll_retry_wait is None or attempt == 2:
+                    raise
+                if on_poll_retry is not None:
+                    on_poll_retry(attempt + 1)
+                poll_retry_wait(1 + attempt)
+                if self.shutdown_requested:
+                    return None
+
+    def _run_once_locked(self, *, on_running=None, poll_retry_wait=None, on_poll_retry=None):
+        """Retry only pre-dispatch contention, never in-flight provider work."""
+        job = self._poll_storage_operation(
+            self._claim_next, poll_retry_wait=poll_retry_wait, on_poll_retry=on_poll_retry
+        )
+        if job is None:
+            return {"ok": True, "data": {"idle": True}}
+        if isinstance(job, dict):
+            return job
+        if on_running is not None:
+            on_running()
         return self._execute(job)
 
     def _execute(self, job):
         token = job.owner_token
         try:
-            tasks = self.tasks_factory(self.workspace, job.configuration)
+            tasks = self._tasks_for(job)
             with self.repository.transaction() as tx:
                 current = self._load(tx, job.job_id)
                 if current.state != "running" or current.owner_token != token:
@@ -1021,7 +1131,11 @@ class ResearchJobs:
                     )
                 self._validate(tx, current, tasks)
 
-            with background_owner(job.workflow_id, check):
+            def poll_permission():
+                with self.repository.transaction(write=False) as tx:
+                    check(tx)
+
+            with background_owner(job.workflow_id, check), provider_execution(poll_permission):
                 if tasks.staged():
                     from study_abroad.application.preparation_graph import PreparationGraph
 
@@ -1119,7 +1233,7 @@ class ResearchJobs:
                     raise PreparationWorkflowError(
                         "save_not_allowed", "Inspect the current task blocker before saving."
                     )
-            tasks = self.tasks_factory(self.workspace, job.configuration)
+            tasks = self._tasks_for(job)
             if require_session:
                 tasks.save_permission_check = lambda: self._permission(job)
             if already_saved:

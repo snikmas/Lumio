@@ -1,0 +1,916 @@
+{
+  "schema_version": 1,
+  "key": "eth-zurich",
+  "sources": [
+    {
+      "key": "bachelor",
+      "label": "ETH Zurich bachelor’s degree programmes",
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes.ethz_search.html",
+      "scope": "Degree entries in the bachelor’s catalogue with admission routes for relevant non-Swiss credentials. Human Medicine has Swiss residency or equivalent special requirements. Public Policy is restricted to officer candidates employed by the Swiss Army.",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://ethz.ch/en/studies/bachelor/application/non-swiss-matriculation-certificate/how-to-apply.html",
+        "scope": "ETH Zurich has a separate application process for non-Swiss matriculation certificates. General, language and course-specific requirements apply."
+      }
+    },
+    {
+      "key": "master",
+      "label": "ETH Zurich master’s profiles of requirements",
+      "url": "https://ethz.ch/en/studies/master/application/profile-requirements.html",
+      "scope": "ETH Zurich entry programmes in the profiles of requirements. ETH’s admissions page directs applications for Applied Geophysics, Neural Systems and Computation, and Quantitative Finance to partner universities. Language listings and academic unit evidence are incomplete.",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://ethz.ch/en/studies/master/application/international-bachelor.html",
+        "scope": "ETH Zurich accepts applications from relevant holders of international bachelor’s degrees, with programme-specific requirements and applicable language evidence."
+      }
+    },
+    {
+      "key": "phd-position",
+      "label": "Finding a doctoral position",
+      "url": "https://ethz.ch/en/doctorate/finding-a-place.html",
+      "scope": "Doctoral applicant guidance for finding a suitable place and supervisor.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    },
+    {
+      "key": "medicine",
+      "label": "Bachelor in Human Medicine admission",
+      "url": "https://ethz.ch/en/studies/bachelor/application/bachelor-human-medicine/application-admission.html",
+      "scope": "This route has special citizenship, residency and qualification requirements for international applicants.",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "audience": "general"
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "Finding a doctoral position",
+      "url": "https://ethz.ch/en/doctorate/finding-a-place.html",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "ETH Zurich applicants normally need a supervisor or doctorate position. The university also publishes a set of structured doctoral opportunities.",
+      "audience": "general"
+    },
+    {
+      "key": "doctoral",
+      "label": "ETH Zurich structured doctoral programmes",
+      "url": "https://ethz.ch/en/doktorat/programme.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "University pages for three named ETH-hosted or joint structured admissions routes. Most ETH doctoral study is arranged through individual supervisors. Additional joint graduate school programmes remain to be indexed.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://ethz.ch/en/doctorate/registration-admission/zulassungsbedingungen.html",
+        "scope": "ETH Zurich can accept applicable university credentials from abroad for doctorate registration. A supervisor and programme-specific admission requirements apply."
+      }
+    },
+    {
+      "key": "joint-lszgs-programmes",
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs.html",
+      "label": "Life Science Zurich Graduate School doctoral programmes linked by ETH",
+      "scope": "Named entries from the current programme table at the joint graduate school linked by ETH doctoral-programmes page. University of Zurich-only Biomedical Ethics and Law medical track, Clinical Science, and MD-PhD gateway excluded after checking linked programme scope. The doctoral degree institution for joint routes depends on supervisor/host; programmes are not solely ETH degrees. Historical menu-only labels excluded.",
+      "coverage": "partial",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "joint-graduate-schools",
+      "url": "https://ethz.ch/en/doktorat/programme.html",
+      "label": "ETH Zurich doctoral programmes: joint graduate schools",
+      "scope": "ETH central doctoral-programmes page and linked schools explicitly verify joint Mathematics (ZGSM) and Computational Science Zurich (CSZ) PhD programmes. Degree affiliation depends on host institution and supervisor. This source is not an exhaustive list of individual-supervisor ETH doctorates.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "joint-masters-partner-admission",
+      "url": "https://ethz.ch/en/studies/master/application/profile-requirements.html",
+      "label": "ETH Zurich joint masters with admission via partner universities",
+      "scope": "Three explicitly named joint masters on ETH requirements page were absent from the prior ETH-entry-only snapshot. Neural Systems and Computation and Quantitative Finance require applications to University of Zurich; Applied Geophysics requires application to TU Delft. These are university-listed joint programmes, not direct ETH application routes.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    },
+    {
+      "key": "joint-lszgs-programmes-links-20261208",
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs.html",
+      "label": "Life Science Zurich Graduate School doctoral programmes linked by ETH",
+      "scope": "Individual destinations match exact published programme-name anchors reviewed2026-12-08. This establishes a named course link, not a current open call or international eligibility. Original directory scope: Named entries from the current programme table at the joint graduate school linked by ETH doctoral-programmes page. University of Zurich-only Biomedical Ethics and Law medical track, Clinical Science, and MD-PhD gateway excluded after checking linked programme scope. The doctoral degree institution for joint routes depends on supervisor/host; programmes are not solely ETH degrees. Historical menu-only labels excluded.",
+      "coverage": "partial",
+      "checked_on": "2026-12-08",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": "Department of Architecture",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/architecture-and-civil-engineering/architecture.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/architecture-and-civil-engineering/civil-engineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/architecture-and-civil-engineering/environmental-engineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Geospatial Engineering",
+      "level": "bachelor",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/architecture-and-civil-engineering/geospatial-engineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Electrical Engineering and Information Technology",
+      "level": "bachelor",
+      "unit": "Department of Information Technology and Electrical Engineering",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/engineering-sciences/electrical-engineering-and-information-technology.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": "Department of Computer Science",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/engineering-sciences/computer-science.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "Department of Mechanical and Process Engineering",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/engineering-sciences/mechanical-engineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Materials Science",
+      "level": "bachelor",
+      "unit": "Department of Materials",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/engineering-sciences/materials-science.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biology",
+      "level": "bachelor",
+      "unit": "Department of Biology",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/biology.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Biochemistry – Chemical Biology",
+      "level": "bachelor",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/biochemistry-chemicalbiology.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Chemistry",
+      "level": "bachelor",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/bachelor-chemistry-chemical-and-bioengineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Chemical Engineering",
+      "level": "bachelor",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/bachelor-chemistry-chemical-and-bioengineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Computational Sciences and Engineering",
+      "level": "bachelor",
+      "unit": "Department of Mathematics",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/computational-science-and-engineering.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Interdisciplinary Sciences",
+      "level": "bachelor",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/interdisciplinary-sciences.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Mathematics",
+      "level": "bachelor",
+      "unit": "Department of Mathematics",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/mathematics.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Pharmaceutical Sciences",
+      "level": "bachelor",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/pharmaceutical-sciences.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Physics",
+      "level": "bachelor",
+      "unit": "Department of Physics",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/natural-sciences-and-mathematics/physics.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Agricultural Sciences",
+      "level": "bachelor",
+      "unit": "Department of Environmental Systems Science",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/agricultural-sciences.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Food Science and Nutrition",
+      "level": "bachelor",
+      "unit": "Department of Health Sciences and Technology",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/food-science.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Earth and Climate Sciences",
+      "level": "bachelor",
+      "unit": "Department of Earth and Planetary Sciences",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/earth-and-climate-sciences.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Environmental Sciences",
+      "level": "bachelor",
+      "unit": "Department of Environmental Systems Science",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/environmental-sciences.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Health Sciences and Technology",
+      "level": "bachelor",
+      "unit": "Department of Health Sciences and Technology",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/health-sciences-and-technology.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Human Medicine",
+      "level": "bachelor",
+      "unit": "Department of Health Sciences and Technology",
+      "languages": [
+        "German"
+      ],
+      "url": "https://ethz.ch/en/studies/bachelor/bachelors-degree-programmes/system-oriented-natural-sciences/human-medicine.html",
+      "source_key": "bachelor"
+    },
+    {
+      "name": "Civil Engineering MSc",
+      "level": "master",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Environmental Engineering MSc",
+      "level": "master",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Geomatics MSc",
+      "level": "master",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Landscape Architecture MSc",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Integrated Building Systems MSc",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Spatial Development and Infrastructure Systems MSc",
+      "level": "master",
+      "unit": "Department of Civil, Environmental and Geomatic Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Architecture MSc",
+      "level": "master",
+      "unit": "Department of Architecture",
+      "languages": [
+        "German"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Biomedical Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Computational Biology and Bioinformatics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Cyber Security MSc",
+      "level": "master",
+      "unit": "Department of Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Computer Science MSc",
+      "level": "master",
+      "unit": "Department of Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Data Science MSc",
+      "level": "master",
+      "unit": "Department of Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Electrical Engineering and Information Technology MSc",
+      "level": "master",
+      "unit": "Department of Information Technology and Electrical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Energy Science and Technology MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Materials Science and Engineering MSc",
+      "level": "master",
+      "unit": "Department of Materials",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Nuclear Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Quantum Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Robotics, Systems and Control MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Mechanical Engineering MSc",
+      "level": "master",
+      "unit": "Department of Mechanical and Process Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Process Engineering MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Biology MSc",
+      "level": "master",
+      "unit": "Department of Biology",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Biotechnology MSc",
+      "level": "master",
+      "unit": "Department of Biosystems Science and Engineering",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Chemical and Bioengineering MSc",
+      "level": "master",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Chemistry MSc",
+      "level": "master",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Computational Science and Engineering MSc",
+      "level": "master",
+      "unit": "Department of Mathematics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "High Energy Physics MSc",
+      "level": "master",
+      "unit": "Department of Physics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Interdisciplinary Sciences MSc",
+      "level": "master",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Mathematics MSc",
+      "level": "master",
+      "unit": "Department of Mathematics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Applied Mathematics MSc",
+      "level": "master",
+      "unit": "Department of Mathematics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Pharmaceutical Sciences MSc",
+      "level": "master",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Pharmacy MSc",
+      "level": "master",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Physics MSc",
+      "level": "master",
+      "unit": "Department of Physics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Statistics MSc",
+      "level": "master",
+      "unit": "Department of Mathematics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Biochemistry – Chemical Biology MSc",
+      "level": "master",
+      "unit": "Department of Chemistry and Applied Biosciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Agricultural Sciences MSc",
+      "level": "master",
+      "unit": "Department of Environmental Systems Science",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Earth Sciences MSc",
+      "level": "master",
+      "unit": "Department of Earth and Planetary Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Environmental Sciences MSc",
+      "level": "master",
+      "unit": "Department of Environmental Systems Science",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Food Science and Nutrition MSc",
+      "level": "master",
+      "unit": "Department of Health Sciences and Technology",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Health Sciences and Technology MSc",
+      "level": "master",
+      "unit": "Department of Health Sciences and Technology",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Space Systems MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Atmospheric and Climate Science MSc",
+      "level": "master",
+      "unit": "Department of Earth and Planetary Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Comparative and International Studies MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "History and Philosophy of Knowledge MA",
+      "level": "master",
+      "unit": "Department of Humanities, Social and Political Sciences",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Management, Technology, and Economics MSc",
+      "level": "master",
+      "unit": "Department of Management, Technology and Economics",
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Science, Technology and Policy MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "master"
+    },
+    {
+      "name": "Architecture & Technology (A&T) Doctoral Programme",
+      "level": "phd",
+      "unit": "Institute of Technology in Architecture",
+      "languages": [],
+      "url": "https://ita.arch.ethz.ch/Doctoral-Program.html",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "gta Doctoral Programme",
+      "level": "phd",
+      "unit": "Institute for the History and Theory of Architecture",
+      "languages": [],
+      "url": "https://gta.arch.ethz.ch/en/programmes/gta-doctoral-programme.html",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Joint Doctoral Program in the Learning Sciences",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sbs.ethz.ch/joint-doctoral-program-in-the-learning-sciences.html",
+      "source_key": "doctoral"
+    },
+    {
+      "name": "Biomedicine",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Biomolecular Structure and Mechanism",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Cancer Biology",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Cancer-Biology.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
+    },
+    {
+      "name": "Drug Discovery",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Drug-Discovery.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
+    },
+    {
+      "name": "Ecology",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Epidemiology and Biostatistics",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Evolutionary Biology",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Microbiology & Immunology",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Molecular Life Sciences",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Neuroscience",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Neuroscience.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
+    },
+    {
+      "name": "Plant Sciences",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Plant-Sciences.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
+    },
+    {
+      "name": "RNA Biology",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-lszgs-programmes"
+    },
+    {
+      "name": "Science and Policy",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Science-and-Policy.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
+    },
+    {
+      "name": "Systems Biology",
+      "level": "phd",
+      "unit": "Life Science Zurich Graduate School (ETH Zurich / University of Zurich)",
+      "languages": [],
+      "url": "https://www.lifescience-graduateschool.uzh.ch/en/about-LSZGS/phd-programs/Systems-Biology.html",
+      "source_key": "joint-lszgs-programmes-links-20261208"
+    },
+    {
+      "name": "Zurich Graduate School in Mathematics (ZGSM)",
+      "level": "phd",
+      "unit": "ETH Zurich / University of Zurich",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-graduate-schools"
+    },
+    {
+      "name": "Computational Science Zurich (CSZ) PhD programme",
+      "level": "phd",
+      "unit": "ETH Zurich / University of Zurich",
+      "languages": [],
+      "url": null,
+      "source_key": "joint-graduate-schools"
+    },
+    {
+      "name": "Neural Systems and Computation MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://ethz.ch/en/studies/master/application/profile-requirements.html",
+      "source_key": "joint-masters-partner-admission"
+    },
+    {
+      "name": "Quantitative Finance MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://ethz.ch/en/studies/master/application/profile-requirements.html",
+      "source_key": "joint-masters-partner-admission"
+    },
+    {
+      "name": "Applied Geophysics MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://ethz.ch/en/studies/master/application/profile-requirements.html",
+      "source_key": "joint-masters-partner-admission"
+    }
+  ]
+}

@@ -1,0 +1,1642 @@
+{
+  "schema_version": 1,
+  "key": "cn-northeast-agricultural",
+  "sources": [
+    {
+      "key": "directory-9ef075e22f2a",
+      "label": "2026年东北农业大学中国政府奖学金“高水平研究生项目”招生简章2026 Northeast Agricultural University Chinese Government Scholarship High-Level Postgraduate Students’ Program Admission Brochure-国际文化教育学院",
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 94 accepted listings. Original source title: 2026年东北农业大学中国政府奖学金“高水平研究生项目”招生简章2026 Northeast Agricultural University Chinese Government Scholarship High-Level Postgraduate Students’ Program Admission Brochure-国际文化教育学院. Table/section headings: 2026年东北农业大学中国政府奖学金“高水平研究生项目”招生简章2026 Northeast Agricultural University Chinese Government Scholarship High-Level Postgraduate Students’ Program Admission Brochure. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-104bec61faeb",
+      "label": "2025 Admissions Guide for International Students of NEAU-国际文化教育学院_英文版",
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 87 accepted listings. Original source title: 2025 Admissions Guide for International Students of NEAU-国际文化教育学院_英文版. Table/section headings: as published. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "畜牧学 Animal husbandry",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "临床兽医学 Clinic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "食品科学 Food Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "粮食、油脂及植物蛋白工程 Grain, Grease and Botanic Protein Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "园艺学 Horticulture",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "博士学位：学制4年 Doctor's degree: 4 years education",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "博士学位：学制 4年 Doctor's degree: 4 years education"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业水土工程 Agriculture Water- Soil Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "水利水电工程 Hydraulic and Hydro-Power Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "水文学及水资源 Hydrology and Water Resources",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业资源与环境 Agricultural Resources and Environment",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "土壤学 Pedology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物营养学 Plant Nutrition Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "环境保护与修复 Environment Protection and Restoration",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业生态与气候变化 Agroecology and Climate Change",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "资源环境微生物学 Resources and Environment Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "作物栽培学与耕作学 Crop Cultivation and Farming System",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "作物遗传育种 Plant Genetics and Breeding",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "作物学 Crop Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "动物遗传育种与繁殖 Animal Genetics, Breeding and Reproduction",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "动物营养与饲料科学 Animal Nutrition and Feed Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "水生动物保护与生产 Aquatic Animal Protection and Production",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "动物生产学 Animal Production",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "草学 Grass Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "基础兽医学 Basic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "预防兽医学 Preventive Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "兽医学 Veterinary Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业机械化工程 Agriculture Mechanization Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业生物环境与能源工程 Agri-biological Environment and Energy Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业系统工程与管理工程 Agricultural System and Management Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业经济管理 Agricultural Economics and Management",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农村金融 Rural Finance",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物学 Botany",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "微生物学 Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "发育生物学 Developmental Biology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "生物化学与分子生物学 Biochemistry and Molecular Biology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农产品加工及贮藏工程 Agriculture Product Processing and Preserving Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "食品发酵工程 Food Fermentation Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "畜产品加工工程 Animal Produce Processing Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业电气化与自动化 Agriculture Electrification and Automation",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业人工智能 Artificial Intelligence in Agriculture",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农药学 Pesticide Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "昆虫学 Entomology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物病理学 Plant Pathology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物保护 Plant Protection",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "国际中文教育 International Chinese Language Education",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "水文学及水资源 Hydrology and Water Resources",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业水土工程 Agriculture Water-Soil Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "水利水电工程 Hydraulic and Hydro-Power Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "土壤学 Pedology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物营养学 Plant Nutrition Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "环境保护与修复 Environment Protection and Restoration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业生态与气候变化 Agroecology and Climate Change",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "资源环境微生物学 Resources and Environment Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业资源与环境 Agricultural Resources and Environment",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "作物栽培学与耕作学 Crop Cultivation and Farming System",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "作物遗传育种 Plant Genetics and Breeding",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "作物学 Crop Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物病理学 Plant Pathology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业昆虫与害虫防治 Agri-entomology and Pest Control",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农药学 Pesticide Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物保护 Plant Protection",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "蔬菜学 Vegetable Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "观赏园艺学 Ornamental Horticulture",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "动物遗传育种与繁殖 Animal Genetics, Breeding and Reproduction",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "动物营养与饲料科学 Animal Nutrition and Feed Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "动物生产 Animal Production",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "水生动物保护与生产 Aquatic Animal Protection and Production",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "畜牧学 Animal husbandry",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "草学 Grass Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "基础兽医学 Basic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "预防兽医学 Preventive Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "临床兽医学 Clinic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "兽医学 Veterinary Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "机械工程 Mechanical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业机械化工程 Agriculture Mechanization Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业生物环境与能源工程 Agri-biological Environment and Energy Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业系统工程与管理工程 Agricultural System and Management Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "管理科学与工程 Management Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "产业经济学 Industrial Economics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业经济管理 Agricultural Economics and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "企业管理 Enterprise Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "植物学 Botany",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "微生物学 Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "发育生物学 Developmental Biology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "生物化学与分子生物学 Biochemistry and Molecular Biology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "食品科学 Food Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "粮食、油脂及植物蛋白工程 Grain, Grease and Botanic Protein Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农产品加工及贮藏工程 Agriculture Product Processing and Preserving Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "食品发酵工程 Food Fermentation Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "畜产品加工工程 Animal Produce Processing Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "计算机科学与技术 Computer Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "农业电气化与自动化 Agriculture Electrification and Automation",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "教育经济与管理 Educational Economics and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "土地资源管理 Land Resource Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://gjxy.neau.edu.cn/info/1035/2489.htm",
+      "source_key": "directory-9ef075e22f2a"
+    },
+    {
+      "name": "临床兽医学 Clinic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "食品科学 Food Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "粮食、油脂及植物蛋白工程 Grain, Grease and Botanic Protein Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "园艺学 Horticulture",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 /英文CN/EN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "博士学位：学制 4年 Doctor's degree: 4 years education",
+      "level": "phd",
+      "unit": null,
+      "languages": [
+        "博士学位：学制 4年 Doctor's degree: 4 years education"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业水土工程 Agriculture Water- Soil Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "水利水电工程 Hydraulic and Hydro-Power Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "水文学及水资源 Hydrology and Water Resources",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "土壤学 Pedology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "植物营养学 Plant Nutrition Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "环境保护与修复 Environment Protection and Restoration",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业生态与气候变化 Agroecology and Climate Change",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "资源环境微生物学 Resources and Environment Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "作物栽培学与耕作学 Crop Cultivation and Farming System",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "作物遗传育种 Plant Genetics and Breeding",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物遗传育种与繁殖 Animal Genetics, Breeding and Reproduction",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物营养与饲料科学 Animal Nutrition and Feed Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "水生动物保护与生产 Aquatic Animal Protection and Production",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物生产学 Animal Production",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "草学 Grass Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "基础兽医学 Basic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "预防兽医学 Preventive Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业机械化工程 Agriculture Mechanization Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业生物环境与能源工程 Agri-biological Environment and Energy Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业系统工程与管理工程 Agricultural System Engineering and Management Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业经济管理 Agricultural Economics and Management",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农村金融 Rural Finance",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农村区域发展 Rural Regional Development",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "植物学 Botany",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "微生物学 Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "发育生物学 Developmental Biology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "生物化学与分子生物学 Biochemistry and Molecule Biology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农产品加工及贮藏工程 Agriculture Product Processing and Preserving Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "食品发酵工程 Food Fermentation Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "畜产品加工工程 Animal Produce Processing Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业电气化与自动化 Agriculture Electrification and Automation",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业人工智能 Artificial Intelligence in Agriculture",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农药学 Pesticide Science",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "昆虫学 Entomology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "植物病理学 Plant Pathology",
+      "level": null,
+      "unit": null,
+      "languages": [
+        "中文 CN"
+      ],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "国际中文教育 International Chinese Language Education",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "水文学及水资源 Hydrology and Water Resources",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业水土工程 Agriculture Water- Soil Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "水利水电工程 Hydraulic and Hydro-Power Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "土壤学 Pedology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "植物营养学 Plant Nutrition Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "环境保护与修复 Environment Protection and Restoration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业生态与气候变化 Agroecology and Climate Change",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "资源环境微生物学 Resources and Environment Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "作物栽培学与耕作学 Crop Cultivation and Farming System",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "作物遗传育种 Plant Genetics and Breeding",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "植物病理学 Plant Pathology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业昆虫与害虫防治 Agri-entomology and Insects Control",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农药学 Pesticide Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "蔬菜学 Vegetable Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "观赏园艺学 Ornamental Horticulture",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物遗传育种与繁殖 Animal Genetics, Breeding and Reproduction",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物营养与饲料科学 Animal Nutrition and Feed Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物生产 Animal Production",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "水生动物保护与生产 Aquatic Animal Protection and Production",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "草学 Grass Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "基础兽医学 Basic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "预防兽医学 Preventive Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "临床兽医学 Clinic Veterinary Medicine",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "动物药学 Animal Pharmacy",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "机械工程 Mechanical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业机械化工程 Agriculture Mechanization Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业生物环境与能源工程 Agri-biological Environment and Energy Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业系统工程与管理工程 Agricultural System Engineering and Management Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "管理科学与工程 Management Science and Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "产业经济学 Industrial Economics",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业经济管理 Agricultural Economics and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "企业管理 Enterprise Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "植物学 Botany",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "微生物学 Microbiology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "发育生物学 Developmental Biology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "生物化学与分子生物学 Biochemistry and Molecule Biology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "食品科学 Food Science",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "粮食、油脂及植物蛋白工程 Grain, Grease and Botanic Protein Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农产品加工及贮藏工程 Agriculture Product Processing and Preserving Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "食品发酵工程 Food Fermentation Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "畜产品加工工程 Animal Produce Processing Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "计算机科学与技术 Computer Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "农业电气化与自动化 Agriculture Electrification and Automation",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "行政管理 Public Administration",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "教育经济与管理 Educational Economics and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    },
+    {
+      "name": "土地资源管理 Land Resource Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://icec.neau.edu.cn/info/1023/1092.htm",
+      "source_key": "directory-104bec61faeb"
+    }
+  ]
+}

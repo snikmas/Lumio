@@ -1,0 +1,508 @@
+{
+  "schema_version": 1,
+  "key": "hku",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties | The University of Hong Kong (HKU)",
+      "url": "https://www.hku.hk/en/academics/faculties",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "All Faculties and Schools - Undergraduate 2026-2027 | HKU - Degree Regulations and Course Descriptions",
+      "url": "https://www4.hku.hk/pubunit/drcd/undergraduate-2026-2027/1137-all",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "All Departments (A-Z) | The University of Hong Kong (HKU)",
+      "url": "https://www.hku.hk/en/about-hku/all-department",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Architecture",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "HKU Business School",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Dentistry",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Li Ka Shing Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Biomedical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Computing and Data Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Future Media",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Innovation",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Advanced Dentistry, The Institute for",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Advanced Technologies Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Advancement in Inclusive and Special Education, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Advancement of Chinese Language Education and Research, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Ageing, Sau Po Centre on",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "AIDS Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Anaesthesiology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Applied English Studies, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Applied Spectroscopy and Analytical Sciences, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Architecture, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Art History, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Asia Case Research Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Asia Global Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Asian Institute of International Financial Law",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Behavioral Health, Centre on",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Behavioural and Decision Science, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Biological Sciences, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Biomedical Engineering Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Biomedical Sciences, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Buddhist Studies, Centre of",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Cancer Medicine, Centre of",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Cardiovascular Science and Medicine, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Chemistry, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "China Business, Institute for",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "China Development Studies, International Center for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "China Economy, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Chinese, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Chinese Architecture and Urbanism, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Chinese Law, Philip K.H. Wong Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Chinese Medicine, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Civil Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Civil Society and Governance, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Clinical Medicine, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Clinical Oncology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Clinical Trials Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Comparative and Public Law, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Comparative Education Research Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Comparative Literature, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Comparative Medicine Research (CCMR), Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Computer Science, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Construct I.T., Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Contemporary China and the World, Centre on",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Data and Systems Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Data Science, Musketeers Foundation Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Diagnostic Radiology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Digital Economy and Innovation, Institute of",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Dr Li Dak-Sum Research Centre, The University of Hong Kong-Karolinska Institutet Collaboration in Regenerative Medicine",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Earth and Planetary Sciences, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Educational Leadership, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Electrical and Computer Engineering, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Electrical Energy Systems, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Emergency Medicine, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "English, School of",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Environmental Engineering Research, Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

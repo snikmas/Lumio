@@ -15,6 +15,7 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.ports import ApplicationRepository
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.models import Application, ApplicationStatus
 
 
@@ -41,6 +42,8 @@ def _summary(application: Application, status: ApplicationStatus | None = None) 
         "application_id": str(application.application_id),
         "version": application.version,
         "target": draft.target.model_dump(mode="json"),
+        "institution_zh": academic_names().get(draft.target.institution),
+        "programme_zh": academic_names().get(draft.target.programme),
         "application_kind": draft.application_kind,
         "preparation_state": draft.preparation_state.value,
         "next_action": draft.next_action.model_dump(mode="json"),
@@ -51,6 +54,8 @@ def _summary(application: Application, status: ApplicationStatus | None = None) 
         summary["next_action"] = status.next_action.model_dump(mode="json")
         summary["blockers"] = status.blockers
         summary["unknowns"] = status.unknowns
+        if journey := getattr(status, "journey", None):
+            summary["stage"] = journey.stage
     return summary
 
 
@@ -58,6 +63,7 @@ def build_application_tools(
     *,
     repository: ApplicationRepository,
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
+    review_reader: Callable[[UUID, int], list[dict]] | None = None,
 ) -> list[BaseTool]:
     """Bind trusted storage once; model inputs cannot choose a workspace or repository.
 
@@ -80,6 +86,7 @@ def build_application_tools(
         try:
             application = preparation.get_application(application_id, repository=repository)
             status = current_status(application)
+            reviews = review_reader(application_id, application.version) if review_reader else []
         except ApplicationNotFound:
             return _failure("application_not_found", "The saved application was not found.")
         except ApplicationStorageError:
@@ -87,6 +94,8 @@ def build_application_tools(
         except WorkflowConflict:
             return _failure("application_conflict", "Application changed; reload its saved status.")
         data = application.model_dump(mode="json")
+        if reviews:
+            data["manual_reviews"] = reviews
         if status is not None:
             data["status"] = preparation.application_status_view(status)
         return {"ok": True, "data": data}
@@ -139,6 +148,7 @@ def build_application_tools(
                 "Load the authoritative saved application by ID, including stored requirements, "
                 "evidence and source labels. Current status.next_action and status.blockers, when "
                 "provided, take precedence over the draft's original suggestion. "
+                "Use status.journey to report saved stage and submission provenance. "
                 "Does not research, refresh, or create "
                 "a record; missing records and storage failures are errors."
             ),
@@ -159,9 +169,9 @@ def build_application_tools(
         make_tool(
             name="get_application_status",
             description=(
-                "Summarize persisted preparation, evidence gaps, unknowns and next action "
-                "for a saved application ID. This is stored preparation status, not live "
-                "admission status, eligibility or submission readiness. Does not refresh sources."
+                "Summarize saved journey stage, recorded submission, follow-up, result, "
+                "preparation evidence and next action for a saved application ID. "
+                "It does not check live admissions portals or refresh sources."
             ),
             args_schema=ApplicationIdInput,
             func=get_application_status,

@@ -1,0 +1,388 @@
+{
+  "university_id": "berkeley",
+  "sources": [
+    {
+      "url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/",
+      "coverage": "partial",
+      "note": "All four named awards on central undergraduate scholarship overview; department-specific awards not exhausted."
+    },
+    {
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "coverage": "partial",
+      "note": "Direct HTTP requests blocked (403); read official web snapshot. Directory states 71 results; captured the visible table entries plus verified named flyouts in available response. Curated selection and partial extraction; not all graduate or school awards."
+    },
+    {
+      "url": "https://pbk.berkeley.edu/fellowships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ieas.berkeley.edu/ieas-home/fellowships-grants/graduate-students/ieas-graduate-fellowships-east-asian-studies-and",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://chowdhurycenter.berkeley.edu/fellowships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "American Association of University Women (AAUW) Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Art Rosenfeld Award for Energy Efficiency",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Bancroft Library Study Awards",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Berkeley Undergraduate Scholarship",
+      "url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/berkeley-undergraduate-scholarship/",
+      "source_url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/"
+    },
+    {
+      "title": "Birgeneau Perelman Fund for Undocumented Graduate Students",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Center Emerging & Neglected Diseases (CEND) Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Chowdhury Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Collective Continuance: Indigenous Knowledge Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Conference Travel Grants",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "DAAD for Study and/or for Research in Germany",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Department of Defense – National Defense and Science Engineering Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Diversity & Community Fellows Program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Doctoral Fellowship – Berkeley Center for Private Law Theory – School of Law",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "DOE Office of Science Graduate Student Research (SCGSR) program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Fannie and John Hertz Foundation Graduate Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Fiat Lux Scholarship",
+      "url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/fiat-lux-scholarship/",
+      "source_url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/"
+    },
+    {
+      "title": "Fulbright U.S. Student Program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Gabriel Trujillo Field Work Scholarship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Gardner Research Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Georges Lurcy Fellowship for Study in France",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Global International and Area Studies Grants",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Global International and Area Studies Unit Grants",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Graduate Division Caregiver Grant",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Graduate Division Student Parent Grant",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Graduate Fellowship in STEM Diversity (Formerly National Physical Science Consortium Fellowship)",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Greater Good Science Center Graduate Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Institute for the Study of Societal Issues Graduate Fellows Program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Institute of East Asian Studies Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Institute of European Studies Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Institute of International Studies (IIS) Dissertation Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "International House Gateway Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "International Need-Based Tuition Awards and Graduate Student Family Grants",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Knowles Science Teaching Foundation – Teaching Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Latinxs and the Environment (L&E) Program Graduate Mentor Fellow",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Luce Indigenous Knowledge Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Middle Class Scholarship",
+      "url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/middle-class-scholarship/",
+      "source_url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/"
+    },
+    {
+      "title": "Mildred E. Mathias Graduate Student Research Grants",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "National Institute of Justice’s Graduate Research Fellowship Program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "NSF Graduate Research Fellowship Programs",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Partner University Grants for Study in Western Europe",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Paul J. Alexander Memorial Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Phi Beta Kappa Graduate Fellowships for Academic Distinction",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Philip Brett LGBT Studies Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "President’s Postdoctoral Fellowship Program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Ramanathan Million Climate Champion",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Regents’ & Chancellor’s Scholarship",
+      "url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/regents-and-chancellors-scholarship/",
+      "source_url": "https://financialaid.berkeley.edu/types-of-aid-at-berkeley/scholarships/"
+    },
+    {
+      "title": "Roselyn Lindheim Award",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Soroptomist International Founder Region Women’s Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Summer Dissertation Writing Grants for Advanced Arts and Humanities Students",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Taiwan-UC Berkeley Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "The Charlotte W. Newcombe Doctoral Dissertation Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "The David N. Keightley Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "The Frank E. Ratliff Fellowship in Classical Antiquity",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "The Future of Higher Education Postdoctoral Fellowship Program",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "The Paul & Daisy Soros Fellowships for New Americans",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Townsend Dissertation Fellowships",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Transcending Beyond Berkeley (TBB) Fellowship: Summer Institute for Preparing Future Faculty",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "U.S. Google Public Policy Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "UC Noyce Graduate Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "UC-HBCU Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "UC-National Laboratory In-Residence Graduate Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Undocumented Student Program – Transcending Beyond Berkeley Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Undocumented Student Program – Transcending Beyond Berkeley Spring Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "University of California Dissertation-Year Fellowship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Winston Churchill Foundation Scholarship",
+      "url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/",
+      "source_url": "https://grad.berkeley.edu/financial/options-for-financial-support/fellowships/"
+    },
+    {
+      "title": "Fellowships for PBK Doctoral Students",
+      "url": "https://pbk.berkeley.edu/fellowships/",
+      "source_url": "https://pbk.berkeley.edu/fellowships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual chapter fellowship for current Berkeley doctoral students who are Phi Beta Kappa members, not a generic fellowship directory.",
+      "call_status": "dated_2027_2028_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "IEAS Fellowships",
+      "url": "https://ieas.berkeley.edu/ieas-home/fellowships-grants/graduate-students/ieas-graduate-fellowships-east-asian-studies-and",
+      "source_url": "https://ieas.berkeley.edu/ieas-home/fellowships-grants/graduate-students/ieas-graduate-fellowships-east-asian-studies-and",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual competitive IEAS research/study awards for CONTINUING Berkeley graduate students in East/Southeast Asian studies, not general living support.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Subir and Malini Chowdhury Fellowships",
+      "url": "https://chowdhurycenter.berkeley.edu/fellowships",
+      "source_url": "https://chowdhurycenter.berkeley.edu/fellowships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

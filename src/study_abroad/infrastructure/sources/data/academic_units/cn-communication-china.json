@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "key": "cn-communication-china",
+  "sources": [
+    {
+      "key": "gap-raw-e86a49252d437088",
+      "label": "中国传媒大学教学科研单位",
+      "url": "https://www.cuc.edu.cn/9996/list.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Visible named divs in教学科研单位section, excluding the three administrative sections. Raw published labels, including research/teaching units, are not all classified as faculties."
+    }
+  ],
+  "units": [
+    {
+      "name": "新闻学院",
+      "kind": "other",
+      "url": "https://xinwenxueyuan.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "电视学院（出版学院）",
+      "kind": "other",
+      "url": "https://tvs.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "信息传播学院",
+      "kind": "other",
+      "url": "https://sic.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "国际传播学院",
+      "kind": "other",
+      "url": "https://sis.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "戏剧影视学院",
+      "kind": "other",
+      "url": "https://tft.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "播音主持艺术学院",
+      "kind": "other",
+      "url": "https://boyin.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "动画与数字艺术学院",
+      "kind": "other",
+      "url": "https://animation.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "音乐与录音艺术学院",
+      "kind": "other",
+      "url": "https://mra.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "艺术研究院",
+      "kind": "other",
+      "url": "https://ysyjy.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "信息与通信工程学院",
+      "kind": "other",
+      "url": "https://ices.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "计算机与网络空间安全学院",
+      "kind": "other",
+      "url": "https://ccs.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "数据科学与智能媒体学院",
+      "kind": "other",
+      "url": "https://dsmi.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": "https://mkszyxy.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": "https://rwxy.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "经济与管理学院（创新创业学院）",
+      "kind": "other",
+      "url": "https://sem.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "广告与品牌学院",
+      "kind": "other",
+      "url": "https://ggxy.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "文化产业管理学院",
+      "kind": "other",
+      "url": "https://scim.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "政府与公共事务学院",
+      "kind": "other",
+      "url": "https://sgpa.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "海南国际学院",
+      "kind": "other",
+      "url": "https://hainan.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    },
+    {
+      "name": "媒体融合与传播国家重点实验室",
+      "kind": "other",
+      "url": "https://mcc.cuc.edu.cn/",
+      "source_key": "gap-raw-e86a49252d437088",
+      "parent": null
+    }
+  ]
+}

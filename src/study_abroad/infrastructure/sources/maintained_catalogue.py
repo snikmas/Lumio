@@ -26,7 +26,9 @@ from study_abroad.domain.models import (
 )
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.catalogue_data import load_catalogue, validate_catalogue
+from study_abroad.infrastructure.sources.catalogue_names import enrich_opportunity
 from study_abroad.infrastructure.sources.catalogue_routes import enrich_routes
+from study_abroad.infrastructure.sources.china_catalogue import china_awards, china_universities
 
 CHECKED_AT = datetime.fromisoformat("2026-11-17T01:38:00+00:00")
 PROGRAMME_URL = (
@@ -37,7 +39,8 @@ AWARD_URL = (
     "manchester-alumni-loyalty-discount/"
 )
 COVERAGE = (
-    "Selected official-source programmes at 50 universities, plus separately sourced awards. "
+    "Selected official-source programmes, Chinese 985/211 institution identities, "
+    "and sourced awards. "
     "Programme identity coverage is distinct from intake-specific route verification. "
     "Official funding directories do not imply indexed awards or applicant eligibility. "
     "Not a complete university directory or a submission service."
@@ -269,16 +272,16 @@ def universities() -> list[UniversityProfile]:
         "not all Manchester programmes or scholarships.",
         gaps=["Staged admission deadlines and personal award eligibility require fresh checks."],
     )
-    return [manchester, *profiles]
+    return [manchester, *profiles, *china_universities()]
 
 
 def entries() -> list[Opportunity]:
     _, programmes = load_catalogue()
-    result = [*_manchester_entries(), *programmes, *award_entries()]
+    result = [*_manchester_entries(), *programmes, *award_entries(), *china_awards()]
     profiles = universities()
     result = enrich_routes(result, profiles)
     validate_catalogue(profiles, result)
-    return result
+    return [enrich_opportunity(item) for item in result]
 
 
 def award_entries():

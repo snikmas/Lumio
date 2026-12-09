@@ -112,6 +112,102 @@ def test_browser_auth_validation_and_new_workspace(tmp_path, clock):
         assert response.status_code == 413
 
 
+def test_browser_can_confirm_reopen_and_repair_exact_sourced_deadline(tmp_path, clock, monkeypatch):
+    rt = runtime(tmp_path)
+    application_id, source = save_application(rt)
+    path = f"{BASE}/applications/{application_id}"
+    with client(rt) as api:
+        original = data(api.get(path))
+        assert original["deadline"] is None and original["application_id"] == str(application_id)
+        assert original["evidence"][0]["evidence_id"] == str(source.evidence_id)
+        body = {
+            "expected_version": original["version"],
+            "evidence_id": str(source.evidence_id),
+            "date": "2026-11-20",
+            "time": "23:15:30",
+            "timezone": "Asia/Shanghai",
+            "applicant_confirmed": True,
+        }
+        assert api.put(path, json=body, headers={"X-CSRF-Token": "bad"}).status_code == 403
+        for invalid in (
+            {"applicant_confirmed": False},
+            {"evidence_id": str(uuid4())},
+            {"timezone": "Invented/Zone"},
+            {"date": "2026-03-08", "time": "02:30", "timezone": "America/New_York"},
+            {"date": "2026-11-01", "time": "01:30", "timezone": "America/New_York"},
+        ):
+            assert api.put(path, json={**body, **invalid}).status_code == 422
+        assert data(api.get(path))["version"] == original["version"]
+        assert data(api.put(path, json=body))["application_id"] == str(application_id)
+        assert api.put(path, json=body).status_code == 409
+
+    with client(runtime(tmp_path)) as reopened:
+        confirmed = data(reopened.get(path))
+        (plan,) = data(reopened.get("/api/plan"))
+        (notice,) = data(reopened.get(BASE))["items"]
+        assert plan["application_id"] == notice["application_id"] == str(application_id)
+        assert plan["deadline"] == notice["due_at"] == "2026-11-20T23:15:30+08:00"
+        assert confirmed["deadline_timezone"] == plan["deadline_timezone"] == "Asia/Shanghai"
+        assert notice["kind"] == "deadline_due"
+
+        # A clock change alone ages the deadline's retained source in both views.
+        clock[0] += timedelta(hours=24, seconds=1)
+        assert data(reopened.get("/api/plan"))[0]["deadline_source_needs_review"] is True
+        assert data(reopened.get(BASE))["items"][0]["kind"] == "source_review"
+
+        refreshed_draft = preview_preparation(fixture_data("manchester"))
+        refreshed_source = refreshed_draft.evidence[0]
+        refreshed_source.checked_at = clock[0]
+        refreshed_source.mode = SourceMode.LIVE
+        refreshed_source.excerpt = "Synthetic revised source deadline: November 21 at 21:30 UTC+8."
+        with BrowserWorkspace(rt).workflow() as workflow:
+            monkeypatch.setattr(
+                workflow, "_inspect_programme_draft", lambda *a, **kw: refreshed_draft
+            )
+            workflow.refresh_requirements(application_id, expected_version=confirmed["version"])
+
+        assert data(reopened.get("/api/plan"))[0]["deadline_needs_review"] is True
+        assert data(reopened.get(BASE))["items"] == []
+        assert (
+            reopened.put(path, json={**body, "expected_version": confirmed["version"]}).status_code
+            == 409
+        )
+        newest = data(reopened.get(path))
+        assert newest["deadline_needs_review"] is True
+        data(
+            reopened.put(
+                path,
+                json={
+                    **body,
+                    "expected_version": newest["version"],
+                    "evidence_id": str(refreshed_source.evidence_id),
+                    "date": "2026-11-21",
+                    "time": "21:30",
+                    "timezone": "+08:00",
+                },
+            )
+        )
+        assert not data(reopened.get("/api/plan"))[0]["deadline_needs_review"]
+        assert data(reopened.get(BASE))["items"][0]["due_at"] == "2026-11-21T21:30:00+08:00"
+
+
+def test_independent_browser_notification_settings_edits_merge(tmp_path, clock):
+    rt = runtime(tmp_path)
+    path = f"{BASE}/settings"
+    with client(rt) as first, client(rt) as second:
+        assert data(second.get(BASE))["settings"]["timezone"] == "UTC"
+        data(first.patch(path, json={"timezone": "Asia/Shanghai"}))
+        data(second.patch(path, json={"urgent_override": True}))
+        data(second.patch(path, json={"quiet_hours_start": "21:00", "quiet_hours_end": "06:30"}))
+    with client(runtime(tmp_path)) as reopened:
+        assert data(reopened.get(BASE))["settings"] == {
+            "timezone": "Asia/Shanghai",
+            "quiet_hours_start": "21:00",
+            "quiet_hours_end": "06:30",
+            "urgent_override": True,
+        }
+
+
 def test_application_windows_durable_actions_and_overdue_wake_catchup(tmp_path, clock):
     rt = runtime(tmp_path)
     workspace = BrowserWorkspace(rt)
@@ -301,6 +397,80 @@ def save_opportunity(api, opportunity_id):
     )
 
 
+@pytest.mark.parametrize("confirmed", [False, True])
+def test_princeton_catalogue_date_does_not_confirm_or_replace_personal_deadline(
+    tmp_path, clock, monkeypatch, confirmed
+):
+    rt = runtime(tmp_path)
+    current = next(o for o in entries() if o.name == "PhD Mathematics")
+    assert current.catalogue.deadlines[0].date == date(2026, 12, 15)
+    draft = preview_preparation(fixture_data("manchester"))
+    draft.target = current.target.model_copy(deep=True)
+    source = draft.evidence[0]
+    source.checked_at = clock[0]
+    source.mode = SourceMode.LIVE
+    application_id = rt.applications.save(draft)
+    workspace = BrowserWorkspace(rt)
+    personal_deadline = NOW + timedelta(days=3)
+    if confirmed:
+        confirm(workspace, application_id, source, personal_deadline)
+    before = rt.applications.get(application_id).model_dump(mode="json")
+    monkeypatch.setattr(discovery, "entries", lambda: [current])
+    with client(rt) as api:
+        save_opportunity(api, str(current.opportunity_id))
+        # Merely saving or viewing public route evidence never opts into reminders.
+        notices = data(api.get(BASE))["items"]
+        assert all(row["application_id"] == str(application_id) for row in notices)
+        if confirmed:
+            assert notices and all(
+                row["due_at"] == personal_deadline.isoformat() for row in notices
+            )
+        else:
+            assert notices == []
+        (plan,) = data(api.get("/api/plan"))
+        assert plan["deadline"] == (personal_deadline.isoformat() if confirmed else None)
+        assert rt.applications.get(application_id).model_dump(mode="json") == before
+
+
+def test_existing_monash_watch_survives_faculty_evidence_refresh(tmp_path, clock, monkeypatch):
+    rt = runtime(tmp_path)
+    current = next(o for o in entries() if o.target.institution == "Monash University")
+    assert current.target.intake == "2027 R1: July–December commencement window"
+    previous = current.model_copy(deep=True)
+    cutoff = previous.catalogue.deadlines[0]
+    cutoff.label = "InternationalR1scholarship application closes"
+    cutoff.source_text = "28 February 2027 — international R1; faculty commencement to confirm."
+    cutoff.evidence_ids = [
+        row.evidence_id
+        for row in previous.evidence
+        if str(row.url) == "https://www.monash.edu/graduate-research/study/apply"
+    ]
+    clock[0] = datetime(2027, 2, 26, 12, tzinfo=UTC)
+    # Only advance source dates here to isolate watch identity from source ageing.
+    freshen_catalogue(previous, clock[0])
+    freshen_catalogue(current, clock[0])
+    monkeypatch.setattr(discovery, "entries", lambda: [previous])
+    identifier = str(current.opportunity_id)
+    with client(rt) as api:
+        saved = save_opportunity(api, identifier)
+        old_inbox = data(api.patch(f"{BASE}/watch/{identifier}", json={"watch": True}))
+        assert old_inbox["items"][0]["due_at"] == "2027-02-28"
+    monkeypatch.setattr(discovery, "entries", lambda: [current])
+    with client(runtime(tmp_path)) as api:
+        inbox = data(api.get(BASE))
+        (notice,) = inbox["items"]
+        assert inbox["watched_saved_ids"] == [identifier]
+        assert notice["saved_id"] == identifier and notice["application_id"] is None
+        assert notice["event"] == "funding_application" and notice["due_at"] == "2027-02-28"
+        assert notice["source_url"] == (
+            "https://www.monash.edu/law/future-students/research-degrees/scholarships"
+        )
+        (history,) = data(api.get("/api/saved"))
+        assert history["status"] == "changed"
+        assert history["snapshot"] == saved["snapshot"]
+        assert history["revision"] == saved["revision"]
+
+
 def test_programme_funding_dates_distinguish_admission_and_require_fresh_sources(
     tmp_path, clock, monkeypatch
 ):
@@ -473,7 +643,7 @@ def test_saved_open_close_excludes_unknown_and_irrelevant_dates(tmp_path, clock,
         assert closed["kind"] == "opportunity_closed" and closed["days_remaining"] == -1
     with client(runtime(tmp_path)) as restarted:
         assert data(restarted.get(BASE))["items"] == [closed]
-        data(
+        removal = data(
             restarted.delete(
                 f"/api/saved/{opportunity_id}",
                 params={
@@ -483,6 +653,21 @@ def test_saved_open_close_excludes_unknown_and_irrelevant_dates(tmp_path, clock,
             )
         )
         assert restarted.patch(watch, json={"watch": True}).status_code == 404
+        restored = data(
+            restarted.post(
+                f"/api/saved/{opportunity_id}/undo",
+                json={"action_id": str(uuid4()), "undo_id": removal["undo_id"]},
+            )
+        )
+        # Undo restores the watch, then derives current events again; it must not
+        # resurrect the superseded opening or seven-day reminder after closing.
+        assert data(restarted.get(BASE))["items"] == [closed]
+        data(
+            restarted.delete(
+                f"/api/saved/{opportunity_id}",
+                params={"action_id": str(uuid4()), "expected_revision": restored["revision"]},
+            )
+        )
         save_opportunity(restarted, opportunity_id)
         inbox = data(restarted.get(BASE))
         assert inbox["items"] == [] and inbox["watched_saved_ids"] == []

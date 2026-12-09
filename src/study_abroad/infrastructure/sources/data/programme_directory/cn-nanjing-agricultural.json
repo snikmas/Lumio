@@ -1,0 +1,904 @@
+{
+  "schema_version": 1,
+  "key": "cn-nanjing-agricultural",
+  "sources": [
+    {
+      "key": "directory-22c2ff297b5e",
+      "label": "南京农业大学2026年第二学士学位招生简章-南京农业大学本科招生网",
+      "url": "https://zsxx.njau.edu.cn/info/1016/4109.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 南京农业大学2026年第二学士学位招生简章-南京农业大学本科招生网. Table/section headings: 通知公告. Source link labels: 下一条：南京农业大学2026年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-ff116c77e2cc",
+      "label": "南京农业大学学科专业目录（学术学位）-南京农业大学研究生院",
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 30 accepted listings. Original source title: 南京农业大学学科专业目录（学术学位）-南京农业大学研究生院. Table/section headings: as published. Source link labels: 01/09 2025 南京农业大学学科专业目录（学术学位）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-8089f4a77eeb",
+      "label": "本科专业设置一览-南京农业大学——信息公开网",
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 61 accepted listings. Original source title: 本科专业设置一览-南京农业大学——信息公开网. Table/section headings: as published. Source link labels: 本科专业设置一览. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsxx.njau.edu.cn/info/1016/4109.htm",
+      "admissions_note": "2026 published table: 限报条件: 行政管理、土地资源管理、劳动与社会保障专业不得报考",
+      "source_key": "directory-22c2ff297b5e"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsxx.njau.edu.cn/info/1016/4109.htm",
+      "admissions_note": "2026 published table: 限报条件: 英语、日语专业不得报考",
+      "source_key": "directory-22c2ff297b5e"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsxx.njau.edu.cn/info/1016/4109.htm",
+      "admissions_note": "2026 published table: 限报条件: 农林经济管理、农村区域发展专业不得报考",
+      "source_key": "directory-22c2ff297b5e"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsxx.njau.edu.cn/info/1016/4109.htm",
+      "admissions_note": "2026 published table: 限报条件: 会计学、工商管理、市场营销、人力资源管理专业不得报考",
+      "source_key": "directory-22c2ff297b5e"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zsxx.njau.edu.cn/info/1016/4109.htm",
+      "admissions_note": "2026 published table: 限报条件: 英语、日语专业不得报考",
+      "source_key": "directory-22c2ff297b5e"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "科学技术史",
+      "name_zh": "科学技术史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "农业工程",
+      "name_zh": "农业工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "作物学",
+      "name_zh": "作物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "园艺学",
+      "name_zh": "园艺学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "畜牧学",
+      "name_zh": "畜牧学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "兽医学",
+      "name_zh": "兽医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "水产",
+      "name_zh": "水产",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "信息资源管理",
+      "name_zh": "信息资源管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://grasch.njau.edu.cn/info/1084/3232.htm",
+      "source_key": "directory-ff116c77e2cc"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生科院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生科院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "农学",
+      "name_zh": "农学",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "种子科学与工程",
+      "name_zh": "种子科学与工程",
+      "level": "bachelor",
+      "unit": "农学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": "bachelor",
+      "unit": "植保院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "资环院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": "bachelor",
+      "unit": "资环院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "资环院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "资环院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "园艺",
+      "name_zh": "园艺",
+      "level": "bachelor",
+      "unit": "园艺院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": "bachelor",
+      "unit": "园艺院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "bachelor",
+      "unit": "园艺院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "设施农业科学与工程",
+      "name_zh": "设施农业科学与工程",
+      "level": "bachelor",
+      "unit": "园艺院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "园艺院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": "bachelor",
+      "unit": "动科院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "草业科学",
+      "name_zh": "草业科学",
+      "level": "bachelor",
+      "unit": "草业院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "水产养殖学",
+      "name_zh": "水产养殖学",
+      "level": "bachelor",
+      "unit": "渔业院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": "经管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "经管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "经管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": "bachelor",
+      "unit": "动医院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "动物药学",
+      "name_zh": "动物药学",
+      "level": "bachelor",
+      "unit": "动医院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "食品院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": "bachelor",
+      "unit": "食品院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "食品院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": "信息院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": "公管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "人文地理与城乡规划",
+      "name_zh": "人文地理与城乡规划",
+      "level": "bachelor",
+      "unit": "公管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "公管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "公管院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外语院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外语院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "人文院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "人文院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "人文院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "表演",
+      "name_zh": "表演",
+      "level": "bachelor",
+      "unit": "人文院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "农发院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "农村区域发展",
+      "name_zh": "农村区域发展",
+      "level": "bachelor",
+      "unit": "农发院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "金融院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "金融院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "投资学",
+      "name_zh": "投资学",
+      "level": "bachelor",
+      "unit": "金融院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "农业机械化及其自动化",
+      "name_zh": "农业机械化及其自动化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "农业电气化",
+      "name_zh": "农业电气化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "物流工程",
+      "name_zh": "物流工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://xxgk.njau.edu.cn/info/1102/1240.htm",
+      "source_key": "directory-8089f4a77eeb"
+    }
+  ]
+}

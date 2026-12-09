@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "key": "oxford",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Divisions and departments | Oxford University",
+      "url": "https://www.ox.ac.uk/divisions-and-departments",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Colleges | Oxford University",
+      "url": "https://www.ox.ac.uk/colleges",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Humanities Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Voltaire Foundation",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Humanities Division"
+    },
+    {
+      "name": "Mathematical, Physical and Life Sciences Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Mathematical Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Mathematical, Physical and Life Sciences Division"
+    },
+    {
+      "name": "Medical Sciences Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Social Sciences Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Oxford Martin School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Social Sciences Division"
+    },
+    {
+      "name": "Department for Continuing Education",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "All Souls College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Balliol College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Brasenose College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Christ Church",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Corpus Christi College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Exeter College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Green Templeton College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Harris Manchester College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Hertford College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Jesus College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Keble College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Kellogg College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Lady Margaret Hall",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Linacre College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Lincoln College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Magdalen College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Mansfield College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Merton College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "New College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Nuffield College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Oriel College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Pembroke College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "The Queen's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Regent's Park College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Reuben College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Anne's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Antony's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Catherine's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Cross College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Edmund Hall",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Hilda's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Hugh's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St John's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "St Peter's College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Somerville College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Trinity College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "University College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Wadham College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Wolfson College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Worcester College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

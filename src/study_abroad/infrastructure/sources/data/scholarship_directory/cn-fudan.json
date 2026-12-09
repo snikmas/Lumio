@@ -1,0 +1,78 @@
+{
+  "university_id": "cn-fudan",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/55/2b/b61f12f94f4fab42344eeb677d76/670585e6-d006-4e82-8ac8-c7052ac92a70.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://iso.fudan.edu.cn/isoenglish/33/8b/c17458a799627/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/8c/de/dc8163524c1bb590ba10311cae48/f30d2bda-bd99-433b-99cc-a3b378113677.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "source_url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 Chinese-taught postgraduate brochure: High-Level Postgraduate/Silk Road university routes, with a separately described bilateral route. Programme/route eligibility must not be generalized to all Fudan applicants.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Shanghai Government Scholarship",
+      "url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "source_url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 postgraduate scholarship table; non-Chinese master/doctoral applicants, not a universal incoming award.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "复旦大学国际学生新生奖学金",
+      "url": "https://iso.fudan.edu.cn/_upload/article/files/55/2b/b61f12f94f4fab42344eeb677d76/670585e6-d006-4e82-8ac8-c7052ac92a70.pdf",
+      "source_url": "https://iso.fudan.edu.cn/_upload/article/files/55/2b/b61f12f94f4fab42344eeb677d76/670585e6-d006-4e82-8ac8-c7052ac92a70.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 Chinese-taught international undergraduate freshman award; name wraps across PDF table cells, not a generic scholarship category.",
+      "call_status": "2027_brochure_selection",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Fudan University International Students' Scholarship",
+      "url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "source_url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 Chinese-taught postgraduate brochure: institutional merit scholarship for eligible admitted applicants; not the undergraduate first-year award.",
+      "call_status": "2027_brochure_selection",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teachers Scholarship",
+      "url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "source_url": "https://newsroom.fudan.edu.cn/_upload/article/files/a6/a6/f41bf39948ffba43eed34707711b/cdcc3ea2-693a-449d-ba35-f92af2cc4c95.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027 postgraduate brochure: programmes related to International Chinese Language Education, not all postgraduate programmes.",
+      "call_status": "2027_brochure_expected_deadline",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

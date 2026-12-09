@@ -19,14 +19,18 @@ based on unchanged confirmed fact versions survive requirement changes.
 import hashlib
 import json
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from uuid import UUID
 
 from study_abroad.application import preparation
 from study_abroad.application.errors import ApplicationStorageError, DraftConflict, WorkflowConflict
 from study_abroad.application.preparation_contracts import PreparationResult
-from study_abroad.application.preparation_inspection import prepare_programme
+from study_abroad.application.preparation_inspection import (
+    has_requested_intake_evidence_task,
+    prepare_programme,
+)
+from study_abroad.application.source_dates import source_timezone
 from study_abroad.application.target_resolution import (
     CORE_FIELDS,
     IDENTITY_FIELDS,
@@ -483,11 +487,25 @@ class WorkflowService:
 
     def application_status(self, tx, app):
         """Derive current status for an application loaded in the caller's transaction."""
+        from study_abroad.application.home_journey import journey_status
+
         state = tx.preparation(app.application_id)
         readiness = self._readiness(tx, app, state)
         unresolved_target = bool(self._blocking_target_choices(tx, app))
+        journey = journey_status(
+            tx,
+            app,
+            state,
+            unresolved_target=(
+                unresolved_target
+                or not app.draft.target.has_core_identity
+                or app.draft.preparation_state == "needs_target_clarification"
+            ),
+            ready_for_review=readiness.ready_for_review,
+        )
         status = WorkflowStatus(
             **preparation.build_application_status(app).model_dump(),
+            journey=journey,
             paused=state.paused,
             pause_reason=state.pause_reason,
             sources=app.draft.evidence,
@@ -500,12 +518,43 @@ class WorkflowService:
         )
         status.blockers = list(dict.fromkeys([*status.blockers, *readiness.blockers]))
         status.unknowns = list(dict.fromkeys([*status.unknowns, *readiness.unknowns]))
-        if state.paused:
+        next_action = app.draft.next_action
+        owner = "applicant"
+        reason = "Derived from the durable preparation state."
+        blocker = status.blockers[0] if status.blockers else None
+        if journey.stage == "result":
+            status.progress = "An application result is recorded."
+            description = "Review the recorded application result."
+            blocker = None
+        elif (
+            not journey.closed and journey.submission
+            and journey.submission.state == "outcome_unknown"
+        ):
+            status.progress = "The submission outcome is unknown; no retry is authorized."
+            description = "Check the exact portal handoff and reconcile the uncertain action."
+            blocker = "Reconcile the uncertain submission before retrying."
+        elif journey.closed:
+            status.progress = "This application record is archived."
+            description = "Review the archived application record."
+            blocker = None
+        elif journey.stage == "waiting":
+            status.progress = "Submission is recorded. An application result is pending."
+            description = (
+                "Follow up with the institution on the recorded date."
+                if journey.follow_up_at
+                else "Check the institution application portal for an update."
+            )
+            blocker = None
+        elif state.paused:
             description = "Resume this paused application before starting preparation work."
         elif state.refresh_error:
             description = (
                 "Recheck the official source or provide an allowed excerpt for human review."
             )
+        elif not unresolved_target and has_requested_intake_evidence_task(app.draft):
+            description = next_action.description
+            owner = next_action.owner
+            reason = next_action.reason
         elif not app.draft.target.has_core_identity or unresolved_target:
             description = (
                 "Resolve the consequential target choice before route-specific preparation."
@@ -519,9 +568,9 @@ class WorkflowService:
         status.next_action = NextAction(
             action_id=app.draft.next_action.action_id,
             description=description,
-            owner="applicant",
-            reason="Derived from the durable preparation state.",
-            blocker=status.blockers[0] if status.blockers else None,
+            owner=owner,
+            reason=reason,
+            blocker=blocker,
         )
         return status
 
@@ -654,7 +703,14 @@ class WorkflowService:
         return self.get_application_status(application_id)
 
     def confirm_application_deadline(
-        self, application_id, deadline, evidence_id, *, applicant_confirmed, expected_version=None
+        self,
+        application_id,
+        deadline,
+        evidence_id,
+        *,
+        applicant_confirmed,
+        expected_version=None,
+        timezone_label=None,
     ):
         from pydantic import AwareDatetime, TypeAdapter
 
@@ -674,12 +730,45 @@ class WorkflowService:
                     "actor": self.actor,
                     "at": self.clock().isoformat(),
                     "previous_deadline": (state.deadline.isoformat() if state.deadline else None),
+                    "previous_deadline_timezone": state.deadline_timezone,
                 }
             )
             state.deadline, state.deadline_evidence_id = deadline, evidence_id
+            state.deadline_timezone = timezone_label
             state.deadline_needs_review = False
             tx.save_preparation(state, app.version)
         return self.get_application_status(application_id)
+
+    def confirm_local_application_deadline(
+        self,
+        application_id,
+        *,
+        date_text,
+        time_text,
+        timezone,
+        evidence_id,
+        applicant_confirmed,
+        expected_version,
+    ):
+        zone = source_timezone(timezone)
+        if zone is None:
+            raise ValueError("Use an IANA zone or the source's explicit UTC offset.")
+        deadline = datetime.combine(
+            date.fromisoformat(date_text), time.fromisoformat(time_text), zone
+        )
+        if deadline.utcoffset() != deadline.replace(fold=1).utcoffset():
+            raise ValueError("This local time needs an explicit offset from the source.")
+        # Preserve the source offset through serialization. Comparing instants across a
+        # repeated hour must not use Python's same-ZoneInfo wall-clock comparison.
+        deadline = datetime.fromisoformat(deadline.isoformat())
+        return self.confirm_application_deadline(
+            application_id,
+            deadline,
+            evidence_id,
+            applicant_confirmed=applicant_confirmed,
+            expected_version=expected_version,
+            timezone_label=timezone,
+        )
 
     def attach_document(
         self, application_id, document_id, *, expected_version=None, expected_document_version=None
@@ -703,6 +792,37 @@ class WorkflowService:
             state.answers = []
             tx.save_preparation(state, app.version)
 
+    def _confirm_facts(self, state, facts):
+        """Apply the same fact/provenance conflict rules inside an existing transaction."""
+        for fact in facts:
+            if fact.document_id is not None and fact.document_id not in state.document_ids:
+                raise ValueError("A fact's source document must be attached to this application.")
+            existing = state.facts.get(fact.key)
+            changed = existing and (
+                existing.value != fact.value or existing.document_id != fact.document_id
+            )
+            if changed and not fact.replace_existing:
+                state.conflicts[fact.key] = [
+                    f"{existing.value} (source: {existing.document_id})",
+                    f"{fact.value} (source: {fact.document_id})",
+                ]
+                for rid in list(state.confirmations):
+                    if fact.key in state.confirmations[rid].fact_keys:
+                        del state.confirmations[rid]
+                continue
+            state.facts[fact.key] = ConfirmedFact(
+                key=fact.key,
+                value=fact.value,
+                version=existing.version + 1 if existing else 1,
+                confirmed_at=self.clock(),
+                document_id=fact.document_id,
+            )
+            state.conflicts.pop(fact.key, None)
+            if changed:
+                for rid in list(state.confirmations):
+                    if fact.key in state.confirmations[rid].fact_keys:
+                        del state.confirmations[rid]
+
     def confirm_applicant_facts(self, application_id, confirmations, *, expected_version=None):
         data = Confirmations.model_validate(
             confirmations.model_dump()
@@ -712,38 +832,7 @@ class WorkflowService:
         with self.records.transaction() as tx:
             app, state = self._editable(tx, application_id, expected_version)
             previous = state.model_dump(mode="json", exclude={"history"})
-            for fact in data.facts:
-                if fact.document_id is not None and fact.document_id not in state.document_ids:
-                    raise ValueError(
-                        "A fact's source document must be attached to this application."
-                    )
-                existing = state.facts.get(fact.key)
-                changed = existing and (
-                    existing.value != fact.value or existing.document_id != fact.document_id
-                )
-                if changed and not fact.replace_existing:
-                    state.conflicts[fact.key] = [
-                        f"{existing.value} (source: {existing.document_id})",
-                        f"{fact.value} (source: {fact.document_id})",
-                    ]
-                    for rid in list(state.confirmations):
-                        if fact.key in state.confirmations[rid].fact_keys:
-                            del state.confirmations[rid]
-                    continue
-                state.facts[fact.key] = ConfirmedFact(
-                    key=fact.key,
-                    value=fact.value,
-                    version=existing.version + 1 if existing else 1,
-                    confirmed_at=self.clock(),
-                    document_id=fact.document_id,
-                )
-                state.conflicts.pop(fact.key, None)
-                if existing and (
-                    existing.value != fact.value or existing.document_id != fact.document_id
-                ):
-                    for rid in list(state.confirmations):
-                        if fact.key in state.confirmations[rid].fact_keys:
-                            del state.confirmations[rid]
+            self._confirm_facts(state, data.facts)
             requirements = {item.requirement_id for item in app.draft.requirements}
             for item in data.requirements:
                 if item.requirement_id not in requirements:
@@ -972,9 +1061,65 @@ class WorkflowService:
             if action_callback:
                 action_callback(tx, code)
 
-    def _readiness(self, tx, app, state):
+    def _original_integrity(self, tx, document_id, integrity):
+        if document_id not in integrity:
+            document = tx.maybe("document", document_id, Document)
+            problem = None
+            if document is None:
+                problem = "The registered document is missing or unreadable."
+            else:
+                try:
+                    self.documents.verify(document)
+                except ValueError as exc:
+                    problem = str(exc)
+            integrity[document_id] = (document, problem)
+        return integrity[document_id]
+
+    def _requirement_blockers(self, tx, app, state, requirement, integrity):
+        evidence = []
+        fulfilment = []
+        if any(
+            value and normalized(value) not in normalized(requirement.applicable_scope)
+            for value in (app.draft.target.programme, app.draft.target.intake)
+        ):
+            evidence.append(
+                f"Requirement scope does not establish this programme/intake: {requirement.text}"
+            )
+        if requirement.evidence_state != EvidenceState.SUPPORTED:
+            evidence.append(f"Requirement evidence needs review: {requirement.text}")
+            return evidence, fulfilment
+
+        confirmation = state.confirmations.get(str(requirement.requirement_id))
+        if not confirmation:
+            fulfilment.append(f"Applicant fulfilment is unconfirmed: {requirement.text}")
+        if requirement.fulfilment in {"unassessed", "human"}:
+            fulfilment.append(
+                f"Requirement needs source review or human action: {requirement.text}"
+            )
+        elif confirmation and requirement.fulfilment == "fact" and not confirmation.fact_keys:
+            fulfilment.append(f"Required confirmed facts are missing: {requirement.text}")
+        elif confirmation and requirement.fulfilment == "document":
+            originals = (
+                self._original_integrity(tx, did, integrity) for did in confirmation.document_ids
+            )
+            if not any(
+                document is not None and document.kind == requirement.document_kind and not problem
+                for document, problem in originals
+            ):
+                fulfilment.append(f"Required original is missing: {requirement.text}")
+        return evidence, fulfilment
+
+    def _readiness(self, tx, app, state, requirement_blockers=None, *, integrity=None):
+        integrity = integrity if integrity is not None else {}
         blockers = []
-        unknowns = [*app.draft.source_gaps, "No verified live submission route is configured."]
+        if state.lifecycle.applicant_reported_at or state.lifecycle.institution_receipt:
+            blockers.append("Submission is already recorded; no new dispatch is authorized.")
+        if state.lifecycle.submission_unknown_at:
+            blockers.append("Reconcile the uncertain submission before any retry.")
+        unknowns = [
+            *app.draft.source_gaps,
+            "No verified live submission route is configured.",
+        ]
         if state.paused:
             blockers.append("Application preparation is paused; explicitly resume it to continue.")
         if state.refresh_error:
@@ -1015,40 +1160,22 @@ class WorkflowService:
             )
         if not app.draft.requirements:
             blockers.append("No sourced requirements have been established.")
-        for requirement in app.draft.requirements:
-            if any(
-                value and normalized(value) not in normalized(requirement.applicable_scope)
-                for value in (app.draft.target.programme, app.draft.target.intake)
-            ):
-                blockers.append(
-                    f"Requirement scope does not establish this programme/intake: "
-                    f"{requirement.text}"
+        if requirement_blockers is None:
+            requirement_blockers = []
+            for requirement in app.draft.requirements:
+                evidence, fulfilment = self._requirement_blockers(
+                    tx, app, state, requirement, integrity
                 )
-            if requirement.evidence_state != EvidenceState.SUPPORTED:
-                blockers.append(f"Requirement evidence needs review: {requirement.text}")
-            if str(requirement.requirement_id) not in state.confirmations:
-                blockers.append(f"Applicant fulfilment is unconfirmed: {requirement.text}")
-            confirmation = state.confirmations.get(str(requirement.requirement_id))
-            if requirement.fulfilment in {"unassessed", "human"}:
-                blockers.append(
-                    f"Requirement needs source review or human action: {requirement.text}"
-                )
-            elif confirmation and requirement.fulfilment == "fact" and not confirmation.fact_keys:
-                blockers.append(f"Required confirmed facts are missing: {requirement.text}")
-            elif confirmation and requirement.fulfilment == "document":
-                documents = [tx.get("document", did, Document) for did in confirmation.document_ids]
-                if not any(doc.kind == requirement.document_kind for doc in documents):
-                    blockers.append(f"Required original is missing: {requirement.text}")
+                requirement_blockers.extend(evidence + fulfilment)
+        blockers.extend(requirement_blockers)
         if self._sources_stale(app.draft):
             blockers.append("Source checks are stale or future-dated; refresh the requirements.")
         if state.conflicts:
             blockers.append("Conflicting applicant facts require resolution.")
         for document_id in state.document_ids:
-            document = tx.get("document", document_id, Document)
-            try:
-                self.documents.verify(document)
-            except ValueError as exc:
-                blockers.append(str(exc))
+            _, problem = self._original_integrity(tx, document_id, integrity)
+            if problem:
+                blockers.append(problem)
         if not app.draft.fees:
             unknowns.append("Fees and other costs are unknown.")
         for fee in app.draft.fees:
@@ -1287,6 +1414,13 @@ class WorkflowService:
             )
             state = submissions[-1].state if submissions else "not_submitted"
             if state == "dispatching":
+                state = "outcome_unknown"
+            lifecycle = tx.preparation(app.application_id).lifecycle
+            if lifecycle.institution_receipt:
+                state = "institution_acknowledged"
+            elif lifecycle.applicant_reported_at:
+                state = "applicant_reported"
+            elif lifecycle.submission_unknown_at:
                 state = "outcome_unknown"
             return SubmissionStatus(
                 application_id=app.application_id, submissions=submissions, state=state

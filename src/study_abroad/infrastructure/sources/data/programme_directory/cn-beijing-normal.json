@@ -1,0 +1,881 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-normal",
+  "sources": [
+    {
+      "key": "directory-02588b80fc2e",
+      "label": "北京师范大学本科专业设置一览表（2026） — 北京师范大学本科专业设置一览表（2026） 修业年 学位授予门 序号 专业代码 专业名称 备注 — 北京师范大学本科专业设置一览表（2026）",
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 77 accepted listings. Original source title: 北京师范大学本科专业设置一览表（2026） — 北京师范大学本科专业设置一览表（2026） 修业年 学位授予门 序号 专业代码 专业名称 备注 — 北京师范大学本科专业设置一览表（2026）. Table/section headings: 北京师范大学本科专业设置一览表（2026） — 北京师范大学本科专业设置一览表（2026） 修业年 学位授予门 序号 专业代码 专业名称 备注 — 北京师范大学本科专业设置一览表（2026）. Source link labels: 北京师范大学本科专业设置一览表（2026）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9efa2eaf840b",
+      "label": "北京师范大学本科生招生网",
+      "url": "https://admission.bnu.edu.cn/tslx/qjjh/92f152d9b1594ff082b72498f95f2588.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 北京师范大学本科生招生网. Table/section headings: 北京师范大学2026年强基计划招生简章. Source link labels: 北京师范大学2026年强基计划招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-09f73236b70b",
+      "label": "本科专业 — 北京师范大学本科专业设置一览表（2019） 修业年 学位授予 序号 专业代码 专业名称 专业英文名称 备注 — 北京师范大学本科专业设置一览表（2019）",
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 10 accepted listings. Original source title: 本科专业 — 北京师范大学本科专业设置一览表（2019） 修业年 学位授予 序号 专业代码 专业名称 专业英文名称 备注 — 北京师范大学本科专业设置一览表（2019）. Table/section headings: 本科专业 — 北京师范大学本科专业设置一览表（2019） 修业年 学位授予 序号 专业代码 专业名称 专业英文名称 备注 — 北京师范大学本科专业设置一览表（2019）. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "金融科技",
+      "name_zh": "金融科技",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "政治学、经济学与哲学",
+      "name_zh": "政治学、经济学与哲学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "教育技术学",
+      "name_zh": "教育技术学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "学前教育",
+      "name_zh": "学前教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "特殊教育",
+      "name_zh": "特殊教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 仅招留学生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 仅招留学生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "中国语言与文化",
+      "name_zh": "中国语言与文化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 仅招留学生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 不招，用于辅修双学位",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 不招，用于辅修双学位",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 不招，用于辅修双学位",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "葡萄牙语",
+      "name_zh": "葡萄牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 不招，用于辅修双学位",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "系统科学与工程",
+      "name_zh": "系统科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "天文学",
+      "name_zh": "天文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "地理科学",
+      "name_zh": "地理科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "人文地理与城乡规划",
+      "name_zh": "人文地理与城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "心理学",
+      "name_zh": "心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "环境生态工程",
+      "name_zh": "环境生态工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "资源环境科学",
+      "name_zh": "资源环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "舞蹈学",
+      "name_zh": "舞蹈学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "美术学",
+      "name_zh": "美术学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "书法学",
+      "name_zh": "书法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "艺术设计学",
+      "name_zh": "艺术设计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "人工智能教育",
+      "name_zh": "人工智能教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "生物统计学",
+      "name_zh": "生物统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "碳中和科学与工程",
+      "name_zh": "碳中和科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "艺术与科技",
+      "name_zh": "艺术与科技",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "遥感科学与技术",
+      "name_zh": "遥感科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "应急技术与管理",
+      "name_zh": "应急技术与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2026-05/f8d2539e85d04b93b6770bdc09c972a5.pdf",
+      "admissions_note": "2026 published table: 备注: 暂停招生",
+      "source_key": "directory-02588b80fc2e"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admission.bnu.edu.cn/tslx/qjjh/92f152d9b1594ff082b72498f95f2588.html",
+      "admissions_note": "2026 published table: 非 高考 改革省份 科类 要求: 理工; 高考改革省份 选考科目 要求: 物理和化学",
+      "source_key": "directory-9efa2eaf840b"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admission.bnu.edu.cn/tslx/qjjh/92f152d9b1594ff082b72498f95f2588.html",
+      "admissions_note": "2026 published table: 非 高考 改革省份 科类 要求: 理工; 高考改革省份 选考科目 要求: 物理和化学",
+      "source_key": "directory-9efa2eaf840b"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admission.bnu.edu.cn/tslx/qjjh/92f152d9b1594ff082b72498f95f2588.html",
+      "admissions_note": "2026 published table: 非 高考 改革省份 科类 要求: 理工; 高考改革省份 选考科目 要求: 物理和化学",
+      "source_key": "directory-9efa2eaf840b"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://admission.bnu.edu.cn/tslx/qjjh/92f152d9b1594ff082b72498f95f2588.html",
+      "admissions_note": "2026 published table: 非 高考 改革省份 科类 要求: 理工; 高考改革省份 选考科目 要求: 物理和化学",
+      "source_key": "directory-9efa2eaf840b"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，有在校生",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 仅招留学生",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "中国语言与文化",
+      "name_zh": "中国语言与文化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 仅招留学生",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，用于辅修双学位",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，用于辅修双学位",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，用于辅修双学位",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "葡萄牙语",
+      "name_zh": "葡萄牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，用于辅修双学位",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "电影学",
+      "name_zh": "电影学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，有在校生",
+      "source_key": "directory-09f73236b70b"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwb.bnu.edu.cn/docs/2021-11/7ef65cc5f9104cbab0ce9e54be8a3d28.pdf",
+      "admissions_note": "2019 published table: 备注: 暂停招生，有在校生",
+      "source_key": "directory-09f73236b70b"
+    }
+  ]
+}

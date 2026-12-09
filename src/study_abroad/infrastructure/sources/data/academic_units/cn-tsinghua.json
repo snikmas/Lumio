@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "key": "cn-tsinghua",
+  "sources": [
+    {
+      "key": "directory-98e2a3bef852",
+      "label": "本科专业-清华大学",
+      "url": "https://www.tsinghua.edu.cn/jyjx/bksjy/bkzy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 157 accepted listings. Original source title: 本科专业-清华大学. Table/section headings: 2026年清华大学本科专业设置; 双学士学位项目; 2026年本科辅修学位专业. Source link labels: 2026年清华大学本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "建筑学院 、 紫荆书院 、 秀钟书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "自强书院 、 未央书院 、 建筑学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "土木水利学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "水木书院 、 土木水利学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "水木书院 、 紫荆书院 、 土木水利学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "水木书院 、 未央书院 、 行健书院 、 紫荆书院 、 土木水利学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "秀钟书院 、 未央书院 、 探微书院 、 环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "秀钟书院 、 探微书院 、 环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "机械工程学院机械工程系 、 未央书院 、 紫荆书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "为先书院 、 未央书院 、 紫荆书院 、 机械工程学院精密仪器系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "机械工程学院精密仪器系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "自强书院 、 笃实书院 、 未央书院、 行健书院 、 机械工程学院能源与动力工程系 、 航天航空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "机械工程学院车辆与运载学院 、 行健书院 、 紫荆书院 、 自强书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "笃实书院 、 水木书院 、 未央书院 、 机械工程学院工业工程系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "自强书院 、 紫荆书院 、 未央书院 、 电机工程与应用电子技术系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "信息科学技术学院电子工程系 、 紫荆书院 、 水木书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "信息科学技术学院电子工程系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "未央书院 、 信息科学技术学院集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "信息科学技术学院计算机科学与技术系 、 交叉信息研究院 、 经济管理学院（双学位）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "信息科学技术学院自动化系 、 秀钟书院 、 求真书院（数学与人工智能实验班）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "笃实书院 、 未央书院 、 水木书院 、 信息科学技术学院软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "无穹书院 、 交叉信息研究院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "笃实书院 、 航天航空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "笃实书院 、 行健书院 、 航天航空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工程物理系 、 未央书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工程物理系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "化学工程系 、 探微书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "为先书院 、 未央书院 、 材料学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院数学科学系 、 致理书院 、 求真书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "致理书院 、 理学院数学科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院物理系 、 致理书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院物理系 、 致理书院 、 未央书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院物理系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院化学系 、 致理书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院化学系 、 致理书院 、 探微书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院天文系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生命科学学院 、 致理书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生命科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "理学院地球系统科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济管理学院 、 计算机科学与技术系（双学位）",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济管理学院 、 至善学院 、 秀钟书院 、 社会科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "至善学院 、 社会科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "社会科学学院 、 心理与认知科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "日新书院 、 人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "日新书院 、 外国语言文学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "日新书院 、 马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "经济管理学院（双学位） 、 体育部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "美术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "统计与数据科学系 、 至善书院 、 秀钟书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "医学院药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "探微书院 、 为先书院 、 医学院生物医学工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "医学院 、北京协和医学院－清华大学医学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "新雅书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "行健书院 、 航天航空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "为先书院 、 秀钟书院 、 笃实书院 、 未央书院 、 探微书院 、 行健书院 、 紫荆书院 、 自强书院 、 水木书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "新雅书院 、 心理与认知科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "计算机科学与技术系 ， 经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "未央书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "探微书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "行健书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "日新书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "建筑学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "机械工程系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "精密仪器系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "能源与动力工程系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "车辆与运载学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "工业工程系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "计算机科学与技术系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "自动化系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "软件学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "航天航空学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "物理系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "数学科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "地球系统科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "外国语言文学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "社会科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "统计与数据科学系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "天文系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "生物医学工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    },
+    {
+      "name": "无穹书院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-98e2a3bef852"
+    }
+  ]
+}

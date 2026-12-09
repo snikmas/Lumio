@@ -1,6 +1,8 @@
 """Real POSIX lifecycle checks, using offline jobs and a synthetic provider CLI."""
 
+import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -9,9 +11,10 @@ from pathlib import Path
 
 import pytest
 from research_job_support import origin, staged_jobs
-from test_preparation_graph import REQUEST, counts
+from test_preparation_graph import FIXTURES, REQUEST, counts
+from test_research_jobs import FIXTURE_REQUEST
 
-from study_abroad.application.research_jobs import ResearchJobs
+from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
 from study_abroad.application.workspace_archive import ArchiveError
 from study_abroad.clients import local
 
@@ -60,6 +63,8 @@ def worker(workspace, *, in_flight=False):
             "research-worker",
             "--workspace",
             str(workspace),
+            "--poll-seconds",
+            "0.1",
             "--supervised-ready-fd",
             str(write_fd),
         ]
@@ -119,6 +124,76 @@ def test_startup_failure_and_missing_acknowledgement_are_rejected(tmp_path):
     finally:
         os.close(read_fd)
         os.close(write_fd)
+
+
+def test_supervised_poll_reports_states_and_keeps_details_in_explicit_show(tmp_path):
+    workspace = tmp_path / "workspace"
+    fixtures = tmp_path / "fixtures"
+    shutil.copytree(FIXTURES, fixtures)
+    preview_marker = "fixture-preview-privacy-marker"
+    fixture_file = fixtures / "manchester.json"
+    fixture = json.loads(fixture_file.read_text())
+    fixture["evidence"][0]["excerpt"] += f" {preview_marker}"
+    fixture_file.write_text(json.dumps(fixture))
+    jobs = ResearchJobs(workspace, ResearchConfiguration.capture(workspace, fixtures=fixtures))
+    request_marker = "fixture-request-privacy-marker"
+    chat_id = "00000000-0000-4000-8000-000000000157"
+    request = FIXTURE_REQUEST
+    queued = jobs.perform("enqueue", chat_id=chat_id, action_id="private-preview", request=request)[
+        "data"
+    ]
+    failing = jobs.perform(
+        "enqueue",
+        chat_id=chat_id,
+        action_id="unsupported-fixture",
+        request={**request, "source_url": request["source_url"] + request_marker},
+    )["data"]
+    child, fd = worker(workspace)
+    try:
+        ready(fd, child)
+        deadline = time.monotonic() + 10
+        while jobs.perform("show", job_id=failing["job_id"])["data"]["state"] != "failed":
+            assert child.poll() is None, child.communicate(timeout=2)
+            assert time.monotonic() < deadline, "Worker did not finish"
+            time.sleep(0.025)
+        # Have the process poll an empty queue after both transitions.
+        time.sleep(0.2)
+    finally:
+        local._stop([child], worker=child, grace=2)
+        output, stderr = child.communicate(timeout=2)
+    assert child.returncode == 0, (output, stderr)
+    assert request_marker not in output + stderr
+    assert preview_marker not in output + stderr
+    assert request["intake"] not in output + stderr
+    assert "BSc Computer Science and Mathematics" not in output + stderr
+    events = [json.loads(line) for line in output.splitlines()]
+    assert events == [
+        {"research_worker": "running"},
+        {"research_worker": "completed"},
+        {"research_worker": "running"},
+        {"research_worker": "failed", "error_code": "source_not_found"},
+    ]
+    detail = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            CLI,
+            "research-job",
+            "show",
+            queued["job_id"],
+            "--workspace",
+            str(workspace),
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    shown = json.loads(detail.stdout)["data"]
+    assert shown["request"]["intake"] == request["intake"]
+    assert shown["preview"]["draft"]["target"]["programme"] == (
+        "BSc Computer Science and Mathematics"
+    )
+    assert preview_marker in shown["preview"]["draft"]["evidence"][0]["excerpt"]
 
 
 def test_in_flight_shutdown_reaps_separate_provider_session_and_retains_recovery(
@@ -269,3 +344,32 @@ local.run(checkout, argparse.Namespace(workspace=workspace,
         if launcher.poll() is None:
             launcher.terminate()
         launcher.communicate(timeout=15)
+
+
+def test_supervised_readiness_waits_for_transient_startup_contention(tmp_path):
+    import select
+    import sqlite3
+    from contextlib import closing
+
+    from study_abroad.infrastructure.persistence.database import initialize_database
+
+    database = tmp_path / "applications.sqlite3"
+    initialize_database(database)
+    with closing(sqlite3.connect(database)) as lock:
+        lock.execute("BEGIN EXCLUSIVE")
+        child, fd = worker(tmp_path)
+        try:
+            # Keep the lock until the worker has actually encountered contention.
+            readable, _, _ = select.select([child.stdout], [], [], 15)
+            assert readable, "Worker did not report its first storage retry"
+            event = json.loads(child.stdout.readline())
+            assert event["error_code"] == "storage_busy"
+            assert event["retry"] == 1
+            lock.rollback()
+            local._worker_ready(fd, child, timeout=15)
+            assert child.poll() is None
+        finally:
+            os.close(fd)
+            local._stop([child], worker=child, grace=2)
+            output, stderr = child.communicate(timeout=3)
+    assert child.returncode == 0, (output, stderr)

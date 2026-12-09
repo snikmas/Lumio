@@ -1,0 +1,48 @@
+{
+  "university_id": "cn-shandong",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ipo.wh.sdu.edu.cn/cnistudy/info/1004/1898.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2251.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.istudy.sdu.edu.cn/info/1291/4046.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+      "source_url": "https://ipo.wh.sdu.edu.cn/enistudy/info/1004/2253.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027host-specific Weihai campus TypeB call; not all SDU campuses/routes generalized.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "山东大学优秀国际学生奖学金",
+      "url": "https://ipo.wh.sdu.edu.cn/cnistudy/info/1004/1898.htm",
+      "source_url": "https://ipo.wh.sdu.edu.cn/cnistudy/info/1004/1898.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027Weihai degree-admission call for admitted-but-not-yet-enrolled non-Chinese bachelor/master/doctorate applicants.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

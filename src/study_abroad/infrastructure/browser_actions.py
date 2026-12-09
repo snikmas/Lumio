@@ -53,16 +53,17 @@ class BrowserActions:
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
-    def interrupt_abandoned(self, scope):
+    def interrupt_abandoned(self, scope, *, operations=None):
         """Explicit stop can settle unowned intents without replaying their work."""
         if not self.path.exists():
             return
         with self.connection() as db:
             identifiers = [
-                row[0]
+                row["id"]
                 for row in db.execute(
-                    "SELECT id FROM actions WHERE scope=? AND state='pending'", (scope,)
+                    "SELECT id,operation FROM actions WHERE scope=? AND state='pending'", (scope,)
                 )
+                if operations is None or row["operation"] in operations
             ]
         for identifier in identifiers:
             try:

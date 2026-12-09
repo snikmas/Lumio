@@ -1,5 +1,6 @@
 """Guarded first-send and recovery behavior with synthetic adapters and SQLite."""
 
+import json
 import sqlite3
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
@@ -21,8 +22,12 @@ from test_browser_workspace import (
     save_payload,
     view,
 )
+from test_catalogue_memory_tools import Decisions
+from test_chat_sessions import PRIVATE_PROGRESS_CANARY, ProgressModel
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.browser import BrowserWorkspace
+from study_abroad.application.discovery import DiscoveryService
 from study_abroad.infrastructure.browser_actions import BrowserActions
 
 
@@ -175,8 +180,8 @@ def test_reserve_decline_and_same_send_replay_have_one_turn(tmp_path):
         assert c.get(f"{path}/actions/{body['action_id']}").status_code == 404
 
 
-@pytest.mark.parametrize("control", ["stop", "revoke"])
-def test_stop_and_revoke_prevent_replay_and_old_messages_after_regrant(tmp_path, control):
+@pytest.mark.parametrize("control", ["cancel-work", "revoke"])
+def test_cancel_work_and_revoke_prevent_replay_after_regrant(tmp_path, control):
     rt = live(tmp_path)
     with client(rt) as c:
         _, result = reserve(c, title="Named reservation")
@@ -188,8 +193,8 @@ def test_stop_and_revoke_prevent_replay_and_old_messages_after_regrant(tmp_path,
         assert approval["ok"]
         unsent = send_body(approval["data"]["context_revision"])
 
-        if control == "stop":
-            assert c.post(f"{path}/stop").status_code == 200
+        if control == "cancel-work":
+            assert c.post(f"{path}/cancel-work").status_code == 200
         else:
             assert c.put(f"{path}/consent", json={"granted": False}).status_code == 200
         revoked = view(c, chat)
@@ -361,3 +366,117 @@ def test_v1_backup_migrates_and_stopped_reservation_stays_hidden_after_restart(t
     assert restarted.view(hidden)["reservation"]
     assert restarted.view(hidden)["status"] == "stopped"
     assert restarted.view(hidden)["messages"] == []
+
+
+@pytest.mark.parametrize("phase,stage,successful", [
+    ("immediate", "model", 0), ("followup", "model", 1), ("pending_tool", "tool", 0),
+])
+def test_browser_timeout_progress_survives_reload_without_dispatch_or_permission_changes(
+    tmp_path, phase, stage, successful
+):
+    rt = live(tmp_path)
+    rt.model = ProgressModel(timeout_at=None if phase == "pending_tool" else phase)
+    if phase == "pending_tool":
+        rt.interrupt_after = ["model"]
+    with client(rt) as c:
+        chat = create(c)
+        assert "turn_progress" not in view(c, chat)
+        consent = grant_consent(c, chat)
+        action = send_body(consent["context_revision"])
+        response = c.post(f"/api/chats/{chat}/actions", json=action)
+        if phase == "pending_tool":
+            assert response.status_code == 200, response.text
+        else:
+            assert response.json()["error"]["code"] == "subscription_timeout"
+        retained = view(c, chat)
+        progress = retained["turn_progress"]
+        assert progress["pending_stage"] == stage
+        assert progress["successful_tool_results"] == successful
+        assert progress["failed_tool_results"] == progress["unknown_tool_results"] == 0
+        assert not progress["final_answer_retained"]
+        assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
+        assert len(rt.model.calls) == (2 if phase == "followup" else 1)
+
+    reopened = live(tmp_path)
+    reopened.model = ProgressModel(timeout_at="immediate")
+    with client(reopened) as c:
+        loaded = view(c, chat)
+        assert loaded["turn_progress"] == progress
+        assert loaded["messages"] == retained["messages"]
+        assert loaded["actions"] == retained["actions"]
+        assert loaded["cloud_consent"] is True
+        assert loaded["consent_revision"] == consent["consent_revision"]
+        receipt = c.get(f"/api/chats/{chat}/actions/{action['action_id']}").json()["data"]
+        assert receipt["state"] == "done"
+        assert reopened.model.calls == []
+        assert c.get("/api/applications").json()["data"] == []
+
+
+def test_progress_readback_and_stop_do_not_replay_an_unconfirmed_committed_bookmark(
+    tmp_path, monkeypatch
+):
+    rt = live(tmp_path)
+    shared = DiscoveryService(BrowserWorkspace(rt))
+    programme = shared.search(kind="programme")[0]
+    rt.model = Decisions(decision=lambda _: ("catalogue_bookmark", {
+        "opportunity_id": str(programme.opportunity_id), "expected_revision": 0,
+        "action": "save", "note": PRIVATE_PROGRESS_CANARY,
+    }))
+    original = BrowserActions.perform
+    tool_receipts = []
+
+    def interrupt_before_receipt(self, action_id, scope, operation, payload, execute, **kwargs):
+        if operation not in {"message", "save"}:
+            return original(self, action_id, scope, operation, payload, execute, **kwargs)
+        if operation == "save":
+            tool_receipts.append((action_id, scope))
+
+        def committed_then_interrupted():
+            execute()
+            raise RuntimeError(PRIVATE_PROGRESS_CANARY)
+
+        return original(
+            self, action_id, scope, operation, payload, committed_then_interrupted, **kwargs
+        )
+
+    with client(rt) as c:
+        chat = create(c)
+        consent = grant_consent(c, chat)
+        action = send_body(consent["context_revision"])
+        action["message"] = "Save this programme with the synthetic note"
+        monkeypatch.setattr(BrowserActions, "perform", interrupt_before_receipt)
+        with pytest.raises(RuntimeError, match="private-progress-canary"):
+            c.post(f"/api/chats/{chat}/actions", json=action)
+    monkeypatch.setattr(BrowserActions, "perform", original)
+    saved = shared.saved()
+    assert len(saved) == 1 and saved[0]["note"] == PRIVATE_PROGRESS_CANARY
+    revision = saved[0]["revision"]
+    tool_action, tool_scope = tool_receipts[0]
+    assert BrowserActions(tmp_path).lookup(tool_action, tool_scope)["state"] == "pending"
+
+    reopened = live(tmp_path)
+    reopened.model = ProgressModel(timeout_at="immediate")
+    with client(reopened) as c:
+        retained = view(c, chat)
+        progress = retained["turn_progress"]
+        assert progress["pending_stage"] == "tool"
+        assert progress["successful_tool_results"] == progress["failed_tool_results"] == 0
+        assert progress["last_tool"] is None and not progress["final_answer_retained"]
+        assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
+        path = f"/api/chats/{chat}"
+        receipt = c.get(f"{path}/actions/{action['action_id']}").json()["data"]
+        assert receipt["state"] == "pending" and receipt["result"] is None
+        assert c.post(f"{path}/actions", json=action).json()["error"]["code"] == "outcome_unknown"
+        assert c.post(f"{path}/stop").status_code == 200
+        stopped = view(c, chat)
+        assert stopped["cloud_consent"] is True
+        assert stopped["consent_revision"] == consent["consent_revision"]
+        assert stopped["turn_progress"]["last_tool"]["outcome"] == "cancelled"
+        assert stopped["turn_progress"]["successful_tool_results"] == 0
+        assert c.post(f"{path}/actions", json=action).json()["error"]["code"] == "outcome_unknown"
+        assert reopened.model.calls == []
+        assert c.get("/api/applications").json()["data"] == []
+    current = DiscoveryService(BrowserWorkspace(reopened)).saved()
+    assert len(current) == 1 and current[0]["revision"] == revision
+    assert current[0]["note"] == PRIVATE_PROGRESS_CANARY
+    assert BrowserActions(tmp_path).lookup(tool_action, tool_scope)["state"] == "pending"

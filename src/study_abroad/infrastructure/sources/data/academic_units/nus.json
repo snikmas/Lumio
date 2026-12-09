@@ -1,0 +1,381 @@
+{
+  "schema_version": 1,
+  "key": "nus",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Programmes - NUS Bulletin AY2026/27",
+      "url": "https://www.nus.edu.sg/nusbulletin/ay202627/programmes/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "NUS Campus Map",
+      "url": "https://map.nus.edu.sg/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts & Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Computing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Continuing & Lifelong Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Dentistry",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Design and Engineering",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Duke-NUS Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Humanities and Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "NUS College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "NUS Graduate School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Yong Loo Lin School of Medicine (including Nursing)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Yong Siew Toh Conservatory of Music",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Saw Swee Hock School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Lee Kuan Yew School of Public Policy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Institute of Systems Science",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Cancer Science Institute of Singapore",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Centre for Quantum Technologies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Mechanobiology Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Asia Research Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Biomedical Institute for Global Health Research and Technology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Centre for Advanced 2D Materials",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Centre for Healthcare Innovation and Medical Engineering",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Centre for International Law",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Centre for Maritime Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Centre for Remote Imaging, Sensing and Processing",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "East Asian Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Energy Studies Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute for Mathematical Sciences",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute for the Application of Learning Science and Educational Technology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute of Data Science",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute of Operations Research and Analytics",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute of Policy Studies (IPS)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute of Real Estate & Urban Studies",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Institute of South Asian Studies",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Interactive & Digital Media Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Life Sciences Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Lloyd's Register Foundation Institute for the Public Understanding of Risk",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Middle East Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "NUS Environmental Research Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "NUS Global Asia Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "NUS Nanoscience and Nanotechnology Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "NUS Risk Management Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Singapore Institute for Neurotechnology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Singapore Nuclear Research and Safety Initiative",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Singapore Synchrotron Light Source",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Solar Energy Research Institute of Singapore",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Temasek Laboratories",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "The Logistics Institute - Asia Pacific",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Tropical Marine Science Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

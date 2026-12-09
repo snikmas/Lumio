@@ -1,0 +1,1607 @@
+{
+  "schema_version": 1,
+  "key": "uppsala",
+  "sources": [
+    {
+      "key": "all-degrees",
+      "label": "Courses and programmes",
+      "url": "https://www.uu.se/en/study/search.html",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Degree search across teaching languages and levels.",
+      "audience": "general"
+    },
+    {
+      "key": "international-undergraduate",
+      "label": "International bachelor’s programmes",
+      "url": "https://www.uu.se/en/study/bachelors-studies/bachelors-programmes?semester=Autumn+2027",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "All nine undergraduate degree results in the university’s autumn 2027 international English-language programme finder. Swedish-taught programmes use the Swedish admissions channel.",
+      "audience": "international"
+    },
+    {
+      "key": "international-masters",
+      "label": "Master’s programmes by subject",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "English-taught master’s results from 17 checked subjects in the international degree directory. Programme choices and teaching-language routes outside this listing are pending.",
+      "audience": "international"
+    },
+    {
+      "key": "swedish-admission",
+      "label": "Admissions after foreign education",
+      "url": "https://www.uu.se/utbildning/anmalan-och-antagning/utlandsk-utbildning",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Uppsala’s Swedish-language admissions guidance for applicants educated outside Sweden. It covers degree entry and how to document foreign qualifications.",
+      "audience": "international"
+    },
+    {
+      "key": "swedish-catalogue",
+      "label": "Kurser och program",
+      "url": "https://www.uu.se/utbildning/sok",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "The university’s Swedish programme search. The public page queried does not expose the filtered results in its initial response. Further Swedish-taught degree records are pending.",
+      "audience": "general"
+    },
+    {
+      "key": "swedish-svenska",
+      "label": "Ämneslärarprogrammet med inriktning mot arbete i gymnasieskolan – Svenska",
+      "url": "https://www.uu.se/utbildning/program/amneslararprogrammet-svenska",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The 300-credit teacher education award has multiple Swedish-taught intakes. Entry requirements include Swedish and subject-specific qualifications.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.uu.se/utbildning/anmalan-och-antagning/utlandsk-utbildning",
+        "scope": "Uppsala’s official international credential guidance explains undergraduate entry on the basis of foreign education."
+      }
+    },
+    {
+      "key": "swedish-svenska-som-andrasprak",
+      "label": "Ämneslärarprogrammet med inriktning mot arbete i gymnasieskolan – Svenska som andraspråk",
+      "url": "https://www.uu.se/utbildning/program/amneslararprogrammet-svenska-som-andrasprak",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The 300-credit teacher education award has multiple Swedish-taught intakes. Entry requirements include Swedish and subject-specific qualifications.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.uu.se/utbildning/anmalan-och-antagning/utlandsk-utbildning",
+        "scope": "Uppsala’s official international credential guidance explains undergraduate entry on the basis of foreign education."
+      }
+    },
+    {
+      "key": "doctoral-entry",
+      "label": "PhD studies",
+      "url": "https://www.uu.se/en/study/phd-studies",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Uppsala fills most doctorate places through publicly advertised doctoral positions. Departments provide subject-specific requirements, and accepted candidates may have equivalent qualifications from another country.",
+      "audience": "general"
+    },
+    {
+      "key": "standing-doctoral",
+      "label": "Doctoral subjects in law and educational sciences",
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named doctoral subjects from Uppsala’s Department of Law and Faculty of Educational Sciences. Candidates apply to advertised departmental positions. Other Uppsala doctoral subjects are covered by faculty pages.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.uu.se/en/study/phd-studies",
+        "scope": "Uppsala provides doctoral application information for international candidates. Eligibility and available positions are handled by the recruiting department."
+      }
+    },
+    {
+      "key": "uppsala-subject-0",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/sustainability",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-1",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/energy",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-2",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/earth-science",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-3",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/biology",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-4",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/chemistry",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-5",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/medicine-and-pharmacy",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-6",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/physics",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-7",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/mathematics-and-statistics",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-8",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/engineering",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-9",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/information-technology-and-data-science",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-10",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/game-design",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-11",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/business-and-management",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-12",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/political-and-social-sciences",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-13",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/peace-and-conflict",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-14",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/law",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-15",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/arts-and-philosophy",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-16",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/history-and-archaeology",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    },
+    {
+      "key": "uppsala-subject-17",
+      "url": "https://www.uu.se/en/study/masters-studies/masters-programmes/subjects/language-and-literature",
+      "label": "Uppsala master programme subject list",
+      "checked_on": "2026-11-24",
+      "coverage": "linked",
+      "scope": "All programme links on this subject page inspected; existing programme evidence retained. Bachelor sections excluded. Page is a cross-disciplinary subject list, not an exhaustive university-wide degree declaration. Degree-specific international conditions remain unverified.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor's Programme in Egyptology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-egyptology",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Energy Transition – Sustainability and Leadership",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-energy-transition-sustainability-and-leadership",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Game Design and Graphics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-game-design-and-graphics",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Game Design and Level Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-game-design-and-level-design",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Game Design and Programming",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-game-design-and-programming",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Game Design and Project Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-game-design-and-project-management",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Holocaust and Genocide Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-holocaust-and-genocide-studies",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Leadership – Quality Management – Improvement",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-leadership-quality-management-improvement",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Bachelor's Programme in Theoretical Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/bachelors-programme-theoretical-philosophy",
+      "source_key": "international-undergraduate"
+    },
+    {
+      "name": "Cultural Anthropology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-cultural-anthropology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Ethnology and Folkloristics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-ethnology-and-folkloristics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Sociology of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-sociology-of-education",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Gender Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-gender-studies",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Philosophy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-philosophy",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Aesthetics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-aesthetics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Musicology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-musicology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Digital Humanities",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-digital-humanities",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Digital media and society",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-digital-media-and-society",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Game Design (Gotland)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-game-design",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Experimental Game Design and Development (Gotland)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-experimental-game-design-and-development",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Transformative Game Design",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-transformative-game-design",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Cultural Heritage and Sustainability (Gotland)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-cultural-heritage-and-sustainability",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Ecology and Conservation",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-ecology-and-conservation",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Ecosystems and Aquatic Ecology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-ecosystems-and-aquatic-ecology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Evolutionary Biology - MEME",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-evolutionary-biology-meme",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Nordic Master in Biodiversity and Systematics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-nabis-nordic-master-biodiversity-and-systematics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Cell and Molecular Biology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-cell-and-molecular-biology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Molecular Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-molecular-medicine",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Medical Research",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-medical-research",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Precision Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-precision-medicine",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Infection Biology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-infection-biology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Immunology and Microbiology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-immunology-and-microbiology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Pharmaceutical Modelling",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-pharmaceutical-modelling",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Bioinformatics - Biology Background",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-bioinformatics-biology-background",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Bioinformatics - Computer Science Background ",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-bioinformatics-computer-science-background",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Environmental Toxicology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-environmental-toxicology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biology - Evolutionary Biology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biology-evolutionary-biology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biomedicine",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biomedicine",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Biopharmaceuticals",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-biopharmaceuticals",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Forensic Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-forensic-science",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Medical Nuclide Techniques",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-medical-nuclide-techniques",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Organisation",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-business-and-management-organisation",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Strategic Management Control",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-accounting-and-financial-management-strategic-management-control",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Sustainable Management (Gotland)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-sustainable-management",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Entrepreneurship",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-business-and-management-entrepreneurship",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Industrial Management and Innovation",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-industrial-management-and-innovation",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Accounting, Governance and Financial Analysis",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-accounting-and-financial-management-accounting-governance-and-financial-analysis",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Economics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-economics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "International Business",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-business-and-management-international-business",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Marketing",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-business-and-management-marketing",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Global Markets, Local Creativities (joint programme)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-global-markets-local-creativities",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Battery Technology and Energy Storage",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-battery-technology-and-energy-storage",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Chemistry for Renewable Energy",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-chemistry-for-renewable-energy",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Physical and Computational Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-physical-and-computational-chemistry",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Biochemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-biochemistry",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Chemical Biology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-chemical-biology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Organic Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-organic-chemistry",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Bio and Nano Materials",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-bio-and-nano-materials",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Materials Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-materials-science",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Analytic Chemistry (EACH)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-analytical-chemistry-each",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Chemistry - Analytical Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-chemistry-analytical-chemistry",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physical Geography",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-earth-science-physical-geography",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Hydrology/Hydrogeology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-earth-science-hydrology-hydrogeology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Geology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-earth-science-geology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Palaeobiology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-earth-science-palaeobiology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Palaeobiology (PANGEA) - joint programme",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-palaeobiology-pangea",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Renewable Electricity Production",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-renewable-electricity-production",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "All-Electric Propulsion Systems",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-all-electric-propulsion-systems",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physics – Physics of Sustainable Energy and Complex Systems",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-sustainable-energy",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Wind Power Project Management (Gotland, one year)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-wind-power-project-management-60",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Wind Power Project Management (Gotland, two years)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-wind-power-project-management-120",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Data Science - Data Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-data-science-data-engineering",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Quantum Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-quantum-technology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Additive Manufacturing",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-additive-manufacturing",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Archaeology (Gotland or Uppsala)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-archaeology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Classical Archaeology and Ancient History",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-classical-archaeology-and-ancient-history",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Early Modern History",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-early-modern-history",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Egyptology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-egyptology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "English - English Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-english-english-literature",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "English - American Literature and Culture",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-english-american-literature-and-culture",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Languages - General Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-languages-general-linguistics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Language Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-language-technology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Russian and Eurasian Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-russian-and-eurasian-studies",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Scandinavian Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-scandinavian-studies",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "English - English Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-english-english-linguistics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Investment Treaty Arbitration",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-investment-treaty-arbitration",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Mathematics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-mathematics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Mathematical physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-mathematical-physics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Statistics and data science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-statistics-and-data-science",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Data Science - Machine Learning and Statistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-data-science-machine-learning-and-statistics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Drug Discovery and Development",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-drug-discovery-and-development",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Global Health",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-global-health",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Implementation, Transformative Learning and Sustainability",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-implementation-transformative-learning-and-sustainability",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physics - Nuclear and Particle Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-nuclear-and-particle-physics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physics - Theoretical Physics - Quantum Fields and Strings",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-theoretical-physics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physics - Geophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-geophysics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physics - Specialisation in Meteorology and Climate Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-meteorology-climate-physics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Physics - Astronomy and Space Physics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-physics-astronomy-and-space-physics",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Political Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-political-science",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Euroculture",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-euroculture",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Religion and European Public Life",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-religion-and-european-public-life",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Peace and Conflict Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-peace-and-conflict-studies",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Holocaust and Genocide Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-holocaust-and-genocide-studies",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Sociology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-sociology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Psychology (will not provide a clinical psychologist license)",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-psychology",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Human Geography",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-human-geography",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Great transformations - past, present and future",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-great-transformations",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Sustainable Development of Coastal Areas",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-sustainable-development-of-costal-areas",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Sustainable Development",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-sustainable-development",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Computer Science",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-computer-science",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Data Science – Image Analysis and Machine Learning",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-data-science-image-analysis-and-machine-learning",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Embedded Systems",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-embedded-systems",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Human-Computer Interaction",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-human-computer-interaction",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Information Systems",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-information-systems",
+      "source_key": "international-masters"
+    },
+    {
+      "name": "Ämneslärarprogrammet med inriktning mot arbete i gymnasieskolan – Svenska",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.uu.se/utbildning/program/amneslararprogrammet-svenska",
+      "source_key": "swedish-svenska"
+    },
+    {
+      "name": "Ämneslärarprogrammet med inriktning mot arbete i gymnasieskolan – Svenska som andraspråk",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Swedish"
+      ],
+      "url": "https://www.uu.se/utbildning/program/amneslararprogrammet-svenska-som-andrasprak",
+      "source_key": "swedish-svenska-som-andrasprak"
+    },
+    {
+      "name": "Administrative Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Business Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Civil and Criminal Procedural Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Constitutional Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Criminal Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Environmental Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "European Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Fiscal Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Jurisprudence",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Legal History",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Medical Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Private Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Private International Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Public International Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Public Law",
+      "level": "phd",
+      "unit": "Department of Law",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Education",
+      "level": "phd",
+      "unit": "Faculty of Educational Sciences",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Curriculum Studies",
+      "level": "phd",
+      "unit": "Faculty of Educational Sciences",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Sociology of Education",
+      "level": "phd",
+      "unit": "Faculty of Educational Sciences",
+      "languages": [],
+      "url": "https://www.uu.se/en/disciplinary-domain/humanities-and-social-sciences/study/phd-studies",
+      "source_key": "standing-doctoral"
+    },
+    {
+      "name": "Environmental Law",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uu.se/en/study/programme/joint-nordic-masters-programme-environmental-law",
+      "source_key": "uppsala-subject-0"
+    },
+    {
+      "name": "Innovative Medicine",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uu.se/en/study/programme/international-masters-programme-innovative-medicine",
+      "source_key": "uppsala-subject-5"
+    },
+    {
+      "name": "Religion in Peace and Conflict",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-religion-peace-conflict",
+      "source_key": "uppsala-subject-13"
+    },
+    {
+      "name": "Humanitarian Action and Conflict",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-humanitarian-action-and-conflict",
+      "source_key": "uppsala-subject-13"
+    },
+    {
+      "name": "International Humanitarian Action",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.uu.se/en/study/programme/masters-programme-international-humanitarian-action",
+      "source_key": "uppsala-subject-13"
+    }
+  ]
+}

@@ -1071,7 +1071,7 @@
     {
       "opportunity_id": "732fd66c-c133-59ea-837b-f7aea813419e",
       "kind": "programme",
-      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "checked_at": "2026-11-19T02:39:59Z",
       "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
       "identity": {
         "intake": "Fall 2027",
@@ -1127,6 +1127,15 @@
           "checked_at": "2026-11-17T15:53:19.882645+00:00",
           "applicable_scope": "Graduate enrolment and funding conditions",
           "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "ba6c5775-834e-556c-811e-bd6b9a48efd8",
+          "url": "https://gradschool.princeton.edu/admission-onboarding/prepare/application-deadlines",
+          "excerpt": "Maintainer paraphrase (not a quotation): The Fall 2027 application schedule places Mathematics in the December 15 group. All deadlines for that intake are in calendar year 2026, with applications and required supporting materials due by 11:59 p.m. Eastern Time.",
+          "checked_at": "2026-11-19T02:39:59Z",
+          "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
+          "source_version": "official-public-page-text-review:2026-11-19; maintainer-paraphrase",
           "mode": "live"
         }
       ],
@@ -1240,13 +1249,14 @@
         {
           "applicable_scope": "Mathematics PhD, fall 2027, full-time regular enrolment; international applicant",
           "evidence_ids": [
-            "88a18239-794c-5c38-b1bc-441c9c572e14"
+            "88a18239-794c-5c38-b1bc-441c9c572e14",
+            "ba6c5775-834e-556c-811e-bd6b9a48efd8"
           ],
           "evidence_state": "supported",
           "label": "Mathematics application cutoff",
           "event": "application",
-          "source_text": "December 15, 11:59 p.m. Eastern Standard Time \u2014 for enrolment beginning fall 2027. Calendar year of December 15 requires confirmation before scheduling.",
-          "date": null,
+          "source_text": "15 December 2026, 11:59 p.m. Eastern Standard Time \u2014 Mathematics application and required supporting materials for fall 2027 enrolment; calendar year confirmed by the central application schedule.",
+          "date": "2026-12-15",
           "time": "23:59:00",
           "timezone": "EST"
         }
@@ -1258,24 +1268,24 @@
       ],
       "funding_note": "For admitted PhD students in regular enrolment, policy covers full tuition, health plan and base living stipend, conditional on satisfactory progress. Assistantship obligations and the individual package require review.",
       "funding_ids": null,
-      "application_method": "Prepare the departmental application materials and applicable English evidence; verify the calendar year of the published December 15 cutoff before human submission/payment.",
+      "application_method": "Prepare the departmental application materials and applicable English evidence for the 15 December 2026, 11:59 p.m. Eastern Standard Time cutoff. Review the current application and fee-waiver conditions before human submission/payment.",
       "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
       "unknowns": [
         "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
-        "The programme page states December 15 and fall 2027 enrolment but does not separately print the deadline year; no calendar year is silently inferred.",
         "No 2027/28 gross tuition or stipend amount is asserted from 2026/27 rates.",
         "Degree equivalence, mathematical preparation, competitive selection and individual support terms remain unassessed."
       ],
       "application_evidence_ids": [
         "88a18239-794c-5c38-b1bc-441c9c572e14",
-        "d6b8f2e0-e859-5764-a0aa-692db35f5055"
+        "d6b8f2e0-e859-5764-a0aa-692db35f5055",
+        "ba6c5775-834e-556c-811e-bd6b9a48efd8"
       ],
       "benefit_type": "full"
     },
     {
       "opportunity_id": "9d01fced-fa0a-532c-8eac-a9e172a8b2b6",
       "kind": "programme",
-      "checked_at": "2026-11-17T15:53:19.882645+00:00",
+      "checked_at": "2026-11-19T02:39:59Z",
       "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
       "identity": {
         "intake": "2027 R1: July\u2013December commencement window",
@@ -1285,7 +1295,8 @@
       },
       "identity_evidence_ids": [
         "cd16ea25-e12c-5b05-8eb8-b1d88edb05d4",
-        "993f5611-6521-50b7-8b98-b355c233c982"
+        "993f5611-6521-50b7-8b98-b355c233c982",
+        "fc81e24e-4f62-58ab-8355-6358d2f94741"
       ],
       "evidence": [
         {
@@ -1340,6 +1351,24 @@
           "checked_at": "2026-11-17T15:53:19.882645+00:00",
           "applicable_scope": "MGS 2027 published stipend; personal award and tuition support unassessed",
           "source_version": "official-public-page-text-review:2026-11-17; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "fc81e24e-4f62-58ab-8355-6358d2f94741",
+          "url": "https://www.monash.edu/graduate-research/study/accept/commencement-date",
+          "excerpt": "Maintainer paraphrase (not a quotation): The Law table for R1/2027 and R2/2027 gives a preferred commencement window of 2 August to 26 November 2027. The faculty may adjust a proposed date; the approved start is specified in the offer of admission.",
+          "checked_at": "2026-11-19T02:39:59Z",
+          "applicable_scope": "Law graduate research; faculty-preferred commencement for R1/2027 and R2/2027, not an individual offer",
+          "source_version": "official-public-page-text-review:2026-11-19; maintainer-paraphrase",
+          "mode": "live"
+        },
+        {
+          "evidence_id": "c635084c-dfe0-5a1b-8c08-4223a64f3afe",
+          "url": "https://www.monash.edu/law/future-students/research-degrees/scholarships",
+          "excerpt": "Maintainer paraphrase (not a quotation): For international round 1, the Law scholarship timeline closes on 28 February and specifically flags the earlier 2027 R1 closing date. It gives an approximate mid-May outcome and August\u2013November commencement. Course and scholarship applications share myApp; scholarship consideration requires an open round and remains competitive.",
+          "checked_at": "2026-11-19T02:39:59Z",
+          "applicable_scope": "Law PhD/MPhil scholarships, international R1 2027; approximate outcome is not an individual decision date",
+          "source_version": "official-public-page-text-review:2026-11-19; maintainer-paraphrase",
           "mode": "live"
         }
       ],
@@ -1434,13 +1463,13 @@
         {
           "applicable_scope": "Law PhD, Australian campus, international 2027 R1 scholarship/admission route; preferred commencement to confirm",
           "evidence_ids": [
-            "993f5611-6521-50b7-8b98-b355c233c982",
-            "d85c6101-2e39-542c-98de-20e2d4de07d4"
+            "c635084c-dfe0-5a1b-8c08-4223a64f3afe",
+            "993f5611-6521-50b7-8b98-b355c233c982"
           ],
           "evidence_state": "supported",
-          "label": "InternationalR1scholarship application closes",
+          "label": "International R1 scholarship application closes",
           "event": "funding_application",
-          "source_text": "28 February 2027 \u2014 international R1 closing date brought forward; time/timezone not stated. Faculty and preferred commencement must be confirmed.",
+          "source_text": "28 February 2027 \u2014 international R1 scholarship closing date brought forward, confirmed by the Law scholarship timeline; time/timezone not stated. Preferred Law commencement is 2 August\u201326 November 2027; the approved date depends on the offer.",
           "date": "2027-02-28",
           "time": null,
           "timezone": null
@@ -1453,18 +1482,20 @@
       ],
       "funding_note": "Law scholarship selection requires H1 equivalence. MGS 2027 publishes AUD 41100 annual living stipend; international tuition support is a separate competitive scholarship. No combined full-cost award is inferred.",
       "funding_ids": null,
-      "application_method": "Confirm the Law faculty, exact Australian campus, supervisor and commencement first. Submit the combined admission/scholarship materials through myAppwithin the relevant round; no fee/payment/submission is performed here.",
+      "application_method": "Confirm the exact Australian campus and supervisor, and propose a Law commencement within 2 August\u201326 November 2027 for international R1. Submit the combined admission/scholarship materials through myApp within the relevant round. The faculty may adjust the start; the approved date is on the offer. No fee/payment/submission is performed here.",
       "coverage_note": "Selected intake/source facts reviewed; this is a bounded source dossier, not complete admission or funding eligibility verification and not a passed application workflow.",
       "unknowns": [
         "Bounded public-source dossier only: personal eligibility, document suitability, portal execution and end-to-end acceptance have not been assessed.",
-        "Current handbook rendering requires JavaScript; exact delivery campus and preferred Law commencement were not established.",
-        "Published general course February/July starts differ from scholarship-round July\u2013December window; confirm faculty preference.",
+        "Exact delivery campus, supervisor approval and the individual commencement date remain unconfirmed. The Law faculty preferred window is 2 August\u201326 November 2027 for R1/R2 2027; broader February/July course starts and July\u2013December round descriptions do not establish an individual start.",
+        "The Law timeline gives an approximate mid-May outcome for international R1, not an exact offer date or a guarantee of admission or scholarship.",
         "International tuition and insurance amount remain unknown; domestic fee offset is not used as international funding.",
         "Admission 2A equivalence and scholarship H1 equivalence are distinct, and neither establishes personal acceptance."
       ],
       "application_evidence_ids": [
         "cd16ea25-e12c-5b05-8eb8-b1d88edb05d4",
-        "993f5611-6521-50b7-8b98-b355c233c982"
+        "993f5611-6521-50b7-8b98-b355c233c982",
+        "fc81e24e-4f62-58ab-8355-6358d2f94741",
+        "c635084c-dfe0-5a1b-8c08-4223a64f3afe"
       ]
     },
     {

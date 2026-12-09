@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-agricultural",
+  "sources": [
+    {
+      "key": "gap-unit-2473baf5e5491a27",
+      "label": "学院部门",
+      "url": "https://www.cau.edu.cn/xybm/index.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. 23teaching/research headings plus parenthesized institute retrieved; management-service and affiliated sections excluded from faculty claim. Programme joins pending."
+    }
+  ],
+  "units": [
+    {
+      "name": "农学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "园艺学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "植物保护学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "生物学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "资源与环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "动物科学技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "动物医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "食品科学与营养工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "水利与智能工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "生命科学前沿交叉学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "营养与健康系（营养与健康研究院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    },
+    {
+      "name": "中国农业大学萨里大学联合学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-2473baf5e5491a27",
+      "parent": null
+    }
+  ]
+}

@@ -1,26 +1,57 @@
 """Isolated browser profile QA with real records and a deterministic assistant."""
 
 import argparse
+from collections.abc import Callable
 from pathlib import Path
+from uuid import uuid4
 
 import uvicorn
-from test_catalogue_memory_tools import Decisions, runtime
+from langchain_core.messages import AIMessage, HumanMessage
+from langchain_core.outputs import ChatGeneration, ChatResult
+from pydantic import Field
+from test_catalogue_memory_tools import runtime
 
+from study_abroad.agent.models import FixtureChatModel
 from study_abroad.api.browser import create_browser_app
 from study_abroad.application.browser import BrowserWorkspace
+
+PREFERENCE_REQUEST = (
+    "Please remember that my degree goal is PhD and my study preference is "
+    "Synthetic assistant preference."
+)
+PREFERENCE_PATCH = {"degree_goal": "phd", "study_preferences": "Synthetic assistant preference"}
+
+
+class ProfileFixtureModel(FixtureChatModel):
+    preference_version: Callable[[], int] = Field(exclude=True)
+
+    def _generate(self, messages, **kwargs):
+        latest = messages[-1]
+        if not isinstance(latest, HumanMessage) or latest.content.strip() != PREFERENCE_REQUEST:
+            return super()._generate(messages, **kwargs)
+
+        reply = AIMessage(
+            content="",
+            tool_calls=[
+                {
+                    "name": "update_preferences",
+                    "args": {
+                        "patch": PREFERENCE_PATCH,
+                        "expected_version": self.preference_version(),
+                    },
+                    "id": str(uuid4()),
+                }
+            ],
+        )
+        return ChatResult(generations=[ChatGeneration(message=reply)])
 
 
 def profile_app(workspace, api_port, frontend_port):
     fixture = runtime(workspace)
     profile = BrowserWorkspace(fixture).profile
-
-    def suggest_preferences(_messages):
-        return "update_preferences", {
-            "patch": {"degree_goal": "phd", "study_preferences": "Synthetic assistant preference"},
-            "expected_version": profile.preferences([])["version"],
-        }
-
-    fixture.model = Decisions(decision=suggest_preferences)
+    fixture.model = ProfileFixtureModel(
+        preference_version=lambda: profile.preferences([])["version"]
+    )
     app = create_browser_app(
         fixture, origins={f"http://127.0.0.1:{frontend_port}"}, api_port=api_port
     )

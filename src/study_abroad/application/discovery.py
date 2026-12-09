@@ -3,15 +3,28 @@
 from datetime import timedelta
 from secrets import randbelow
 from urllib.parse import urlsplit
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.catalogue_matching import (
+    country_key,
+    country_label,
+    intake_matches,
+    query_matches,
+    search_key,
+    subject_key,
+    subject_matches,
+    university_matches,
+)
 from study_abroad.application.preparation_contracts import normalize_intake
-from study_abroad.domain.workflow import Opportunity, utcnow
+from study_abroad.domain.workflow import BookmarkRemoval, Opportunity, UniversityBookmark, utcnow
+from study_abroad.infrastructure.sources.catalogue_names import enrich_opportunity
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
 
+BOOKMARK_UNDO_WINDOW = timedelta(minutes=5)
 SNAPSHOT_MAX_AGE = timedelta(days=30)
 BOOKMARK_FIELDS = {"bookmark_note", "bookmark_saved_at", "bookmark_revision", "bookmark_watched"}
+DISPLAY_FIELDS = {"name_en", "name_zh", "name_translation_reference"}
 
 
 class DiscoveryService:
@@ -19,7 +32,7 @@ class DiscoveryService:
         self.workspace = workspace
         self.clock = clock
         records = entries() if catalogue is None else catalogue
-        self.catalogue = {item.opportunity_id: item for item in records}
+        self.catalogue = {item.opportunity_id: enrich_opportunity(item) for item in records}
         if len(self.catalogue) != len(records):
             raise ValueError("Duplicate catalogue identity")
         profiles = universities() if university_profiles is None else university_profiles
@@ -38,6 +51,7 @@ class DiscoveryService:
         *,
         q="",
         country=None,
+        countries=(),
         qualification=None,
         subject=None,
         intake=None,
@@ -48,45 +62,67 @@ class DiscoveryService:
         benefit_type=None,
     ):
         matches = []
-        needle = q.strip().casefold()
+        needle = search_key(q)
+        destination_keys = {country_key(country)} if country else set(map(country_key, countries))
         for item in self.catalogue.values():
             target, details = item.target, item.catalogue
+            if destination_keys and country_key(target.country) not in destination_keys:
+                continue
+            if qualification and target.qualification != qualification:
+                continue
+            if intake and not intake_matches(intake, target.intake):
+                continue
+            if kind and item.kind != kind:
+                continue
+            if university_id and item.university_id != university_id:
+                continue
             related_awards = (
                 [self.catalogue.get(key) for key in details.funding_ids] if details else []
             )
             related_programmes = (
                 [self.catalogue.get(key) for key in details.programme_ids] if details else []
             )
-            text = " ".join(
-                [
-                    item.name,
-                    target.institution or "",
-                    target.programme or "",
-                    target.major or "",
-                    details.subject if details else "",
-                    *[award.name for award in related_awards if award is not None],
-                ]
-            ).casefold()
-            if needle and needle not in text:
+            subjects = [
+                details.subject if details else None,
+                target.major,
+                *[
+                    programme.catalogue.subject
+                    for programme in related_programmes
+                    if programme is not None and programme.catalogue is not None
+                ],
+            ]
+            if subject and not any(subject_matches(subject, value) for value in subjects):
                 continue
-            if country and (target.country or "").casefold() != country.casefold():
-                continue
-            if qualification and target.qualification != qualification:
-                continue
-            if subject and not any(
-                subject.casefold() in value.casefold()
-                for value in [
-                    details.subject if details else "",
-                    target.major or "",
-                    *[
-                        programme.catalogue.subject
-                        for programme in related_programmes
-                        if programme is not None and programme.catalogue is not None
+            university = self.university_profiles.get(item.university_id)
+            if needle and not (
+                (
+                    university
+                    and university_matches(
+                        needle, university.name, university.name_zh, university.aliases
+                    )
+                )
+                or query_matches(
+                    needle,
+                    [
+                        item.name,
+                        item.name_en,
+                        item.name_zh,
+                        target.institution,
+                        target.programme,
+                        target.campus,
+                        target.country,
+                        country_label(target.country),
+                        *subjects,
+                        *[name for award in related_awards if award is not None
+                          for name in (award.name, award.name_en, award.name_zh)],
                     ],
-                ]
+                )
+                or country_key(needle) == country_key(target.country)
+                or (
+                    subject_key(needle) != needle
+                    and any(subject_matches(needle, value) for value in subjects)
+                )
             ):
-                continue
-            if intake and target.intake != intake:
                 continue
             funding_candidates = [
                 candidate.catalogue
@@ -102,15 +138,16 @@ class DiscoveryService:
                 for candidate in funding_candidates
             ):
                 continue
-            if kind and item.kind != kind:
-                continue
-            if university_id and item.university_id != university_id:
-                continue
             matches.append(item.model_copy(deep=True))
         return matches
 
     def universities(self):
-        results = {}
+        results = {
+            profile.university_id: {
+                **profile.model_dump(mode="json"), "programme_ids": [], "award_ids": [],
+            }
+            for profile in self.university_profiles.values()
+        }
         for item in self.catalogue.values():
             if item.kind != "programme" or item.university_id is None:
                 continue
@@ -139,11 +176,15 @@ class DiscoveryService:
             record["programme_count"] = len(record["programme_ids"])
             record["award_count"] = len(record["award_ids"])
             record["funding_coverage"] = (
-                "indexed_awards" if record["award_ids"] else "directory_only"
+                "indexed_awards" if record["award_ids"] else (
+                    "directory_only" if record.get("funding_directory_url") else "unassessed"
+                )
             )
         return list(results.values())
 
     def preparation_capability(self, opportunity_id=None):
+        from study_abroad.application.funding_preparation import reviewed_handoff
+
         runtime = self.workspace.chat
         fixture = runtime.route == "fixture"
         hosts = {host.casefold() for host in runtime.policy.get("source_hosts", [])}
@@ -152,11 +193,15 @@ class DiscoveryService:
             if opportunity_id is not None
             else list(self.catalogue.values())
         )
+        programme_only = bool(selected) and all(item.kind == "programme" for item in selected)
+        funding_checklist_available = (
+            opportunity_id is not None and reviewed_handoff(selected[0]) is not None
+        )
         # A global hint may be true only if every record is permitted. Selecting
         # the first entry here would authorize other universities by accident.
         available = (
             not fixture
-            and bool(selected)
+            and programme_only
             and all(urlsplit(str(item.target.candidate_url)).hostname in hosts for item in selected)
         )
         intake = selected[0].target.intake if opportunity_id is not None else None
@@ -166,18 +211,26 @@ class DiscoveryService:
             # A catalogue may describe a round/window in prose. Keep that source
             # label visible, but require an explicit applicant choice before use.
             preparation_intake = None
+        reason = None
+        if not available:
+            if opportunity_id is not None and not programme_only:
+                reason = "Programme research is available for programme records."
+            elif fixture:
+                reason = (
+                    "离线样例模式无法研究目录中的真实项目。"
+                    "可在「探索」的「手动准备」中试用标注的样例。"
+                )
+            elif not programme_only:
+                reason = "Select an individual programme to check its research availability."
+            else:
+                reason = "The programme's official source host is not enabled for this runtime."
         return {
             "available": available,
+            "funding_checklist_available": funding_checklist_available,
             "mode": "fixture" if fixture else "live",
             "intake": preparation_intake,
             "intake_note": intake if intake and preparation_intake is None else None,
-            "reason": None
-            if available
-            else (
-                "离线样例模式无法研究目录中的真实项目。可在「探索」的「手动准备」中试用标注的样例。"
-                if fixture
-                else "The programme's official source host is not enabled for this runtime."
-            ),
+            "reason": reason,
         }
 
     def stale(self, item):
@@ -186,13 +239,14 @@ class DiscoveryService:
 
     def view(self, snapshot):
         current = self.catalogue.get(snapshot.opportunity_id)
+        snapshot = enrich_opportunity(snapshot)
         status = (
             "unavailable"
             if current is None
             else (
                 "current"
-                if current.model_dump(exclude=BOOKMARK_FIELDS)
-                == snapshot.model_dump(exclude=BOOKMARK_FIELDS)
+                if current.model_dump(exclude=BOOKMARK_FIELDS | DISPLAY_FIELDS)
+                == snapshot.model_dump(exclude=BOOKMARK_FIELDS | DISPLAY_FIELDS)
                 else "changed"
             )
         )
@@ -211,14 +265,81 @@ class DiscoveryService:
             "stale": status != "current" or self.stale(snapshot),
         }
 
-    def saved(self):
+    def prune_removals(self, tx):
+        for removal in tx.list("bookmark_undo", BookmarkRemoval):
+            if removal.expires_at <= self.clock():
+                tx.remove_record("bookmark_undo", removal.snapshot.opportunity_id)
+
+    def saved_universities(self):
         if not self.workspace.applications.path.exists():
             return []
         with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+            return sorted(
+                tx.list("university_bookmark", UniversityBookmark),
+                key=lambda item: (item.saved_at, item.university_id),
+                reverse=True,
+            )
+
+    def save_university(self, university_id: UUID):
+        if university_id not in self.university_profiles:
+            raise ChatError(
+                "university_not_found", "This university is no longer in the covered catalogue."
+            )
+        with (
+            self.workspace.workflow(initialize=True) as workflow,
+            workflow.records.transaction() as tx,
+        ):
+            bookmark = tx.maybe("university_bookmark", university_id, UniversityBookmark)
+            if bookmark is None:
+                bookmark = UniversityBookmark(university_id=university_id, saved_at=self.clock())
+                tx.put("university_bookmark", university_id, bookmark)
+            return bookmark
+
+    def unsave_university(self, university_id: UUID):
+        if self.workspace.applications.path.exists():
+            with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
+                tx.remove_record("university_bookmark", university_id)
+
+    def saved(self):
+        if not self.workspace.applications.path.exists():
+            return []
+        with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
+            self.prune_removals(tx)
             return [
                 self.view(item)
                 for item in sorted(tx.list("bookmark", Opportunity), key=lambda item: item.name)
             ]
+
+    def saved_catalogue(self):
+        """Read both bookmark kinds in one snapshot, without changing browser saved views."""
+        if not self.workspace.applications.path.exists():
+            return []
+        with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+            opportunities = tx.list("bookmark", Opportunity)
+            institutions = tx.list("university_bookmark", UniversityBookmark)
+        rows = [{"entity_type": "opportunity", **self.view(item)} for item in opportunities]
+        for bookmark in institutions:
+            profile = self.university_profiles.get(bookmark.university_id)
+            rows.append(
+                {
+                    "entity_type": "institution",
+                    "university_id": str(bookmark.university_id),
+                    "saved_at": bookmark.saved_at.isoformat(),
+                    "available": profile is not None,
+                    "current": profile.model_dump(mode="json") if profile else None,
+                }
+            )
+
+        def ordering(row):
+            if row["entity_type"] == "opportunity":
+                label, identifier = row["snapshot"]["name"], row["opportunity_id"]
+            else:
+                identifier = row["university_id"]
+                label = row["current"]["name"] if row["current"] else identifier
+            return label.casefold(), row["entity_type"], identifier
+
+        rows.sort(key=ordering)
+        return rows
 
     @staticmethod
     def check_revision(snapshot, expected_revision):
@@ -235,6 +356,7 @@ class DiscoveryService:
             self.workspace.workflow(initialize=True) as workflow,
             workflow.records.transaction() as tx,
         ):
+            self.prune_removals(tx)
             existing = tx.maybe("bookmark", opportunity_id, Opportunity)
             self.check_revision(existing, expected_revision)
             if note_only and existing is None:
@@ -252,6 +374,7 @@ class DiscoveryService:
                 }
             )
             tx.put("bookmark", opportunity_id, snapshot)
+            tx.remove_record("bookmark_undo", opportunity_id)
             return self.view(snapshot)
 
     def unsave(self, opportunity_id, *, expected_revision):
@@ -259,10 +382,47 @@ class DiscoveryService:
             self.check_revision(None, expected_revision)
             return {"opportunity_id": str(opportunity_id), "saved": False}
         with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
+            self.prune_removals(tx)
             existing = tx.maybe("bookmark", opportunity_id, Opportunity)
             self.check_revision(existing, expected_revision)
+            removal = (
+                BookmarkRemoval(
+                    snapshot=existing,
+                    undo_id=uuid4(),
+                    expires_at=self.clock() + BOOKMARK_UNDO_WINDOW,
+                )
+                if existing
+                else None
+            )
             tx.remove_bookmark(opportunity_id)
-        return {"opportunity_id": str(opportunity_id), "saved": False}
+            if removal:
+                tx.put("bookmark_undo", opportunity_id, removal)
+        return {
+            "opportunity_id": str(opportunity_id),
+            "saved": False,
+            "undo_id": str(removal.undo_id) if removal else None,
+            "undo_expires_at": removal.expires_at.isoformat() if removal else None,
+        }
+
+    def undo_unsave(self, opportunity_id, *, undo_id):
+        with (
+            self.workspace.workflow(initialize=True) as workflow,
+            workflow.records.transaction() as tx,
+        ):
+            # A later save, including another tab's note/watch, always wins.
+            self.check_revision(tx.maybe("bookmark", opportunity_id, Opportunity), 0)
+            removal = tx.maybe("bookmark_undo", opportunity_id, BookmarkRemoval)
+            if not removal or removal.undo_id != undo_id or removal.expires_at <= self.clock():
+                raise ChatError(
+                    "saved_undo_expired",
+                    "This removal can no longer be undone. Reload Saved before saving again.",
+                )
+            restored = removal.snapshot.model_copy(
+                update={"bookmark_revision": randbelow(2**53 - 1) + 1}
+            )
+            tx.put("bookmark", opportunity_id, restored)
+            tx.remove_record("bookmark_undo", opportunity_id)
+            return self.view(restored)
 
     def listing(self, *, offset=0, limit=25, **filters):
         if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:

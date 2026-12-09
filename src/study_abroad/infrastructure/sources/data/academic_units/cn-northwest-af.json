@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "key": "cn-northwest-af",
+  "sources": [
+    {
+      "key": "directory-da3b0dbad88d",
+      "label": "西北农林科技大学本科招生网",
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 8 accepted listings. Original source title: 西北农林科技大学本科招生网. Table/section headings: 西北农林科技大学2026年第二学士学位招生简章. Source link labels: 西北农林科技大学2026年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "资源环境学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "水利与建筑工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "机械与电子工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "葡萄酒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "人文社会发展学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-da3b0dbad88d"
+    }
+  ]
+}

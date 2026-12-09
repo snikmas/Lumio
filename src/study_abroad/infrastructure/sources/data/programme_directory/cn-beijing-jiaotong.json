@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-jiaotong",
+  "sources": [
+    {
+      "key": "gap-reader-bjtu",
+      "label": "Beijing Jiaotong University—Undergraduate Programs (official English table)",
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Actual institution-specific undergraduate programme table retrieved through the read tool's headless-browser reader after certificate-verified direct HTTP failed. Direct TLS verification was never disabled. This is an undated English directory referencing the2012national catalogue for classification; it is not the national catalogue itself. All51named BJTU programme/school associations are transcribed. English page language is not teaching-language evidence. No current intake, international eligibility or current accreditation is inferred. HTTP detail/school links are not promoted to unverified HTTPS targets; rows use the successfully read HTTPS directory URL.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Communication Engineering",
+      "level": "bachelor",
+      "unit": "School of Electronic and Information Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Communication Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Automation",
+      "level": "bachelor",
+      "unit": "School of Electronic and Information Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Automation",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Rail Traffic Signaling and Control",
+      "level": "bachelor",
+      "unit": "School of Electronic and Information Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Rail Traffic Signaling and Control",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Electronic Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Electronic and Information Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Electronic Science and Technology",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical, Electronic and Control Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Mechanical Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Vehicle Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical, Electronic and Control Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Vehicle Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Measurement, Control Technology and Instrumentation",
+      "level": "bachelor",
+      "unit": "School of Mechanical, Electronic and Control Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Measurement, Control Technology and Instrumentation",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Energy and Power Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical, Electronic and Control Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Energy and Power Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Industrial Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical, Electronic and Control Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Industrial Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Mechatronics Engineering",
+      "level": "bachelor",
+      "unit": "School of Mechanical, Electronic and Control Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Mechatronics Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": "School of Civil Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Civil Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": "School of Civil Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Environmental Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Water Supply and Drainage Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Civil Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Water Supply and Drainage Science and Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Engineering Mechanics",
+      "level": "bachelor",
+      "unit": "School of Civil Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Engineering Mechanics",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Traffic and Transportation",
+      "level": "bachelor",
+      "unit": "School of Traffic and Transportation",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Traffic and Transportation",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Logistics Engineering",
+      "level": "bachelor",
+      "unit": "School of Traffic and Transportation",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Logistics Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Traffic Engineering",
+      "level": "bachelor",
+      "unit": "School of Traffic and Transportation",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Traffic Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "E-Commerce",
+      "level": "bachelor",
+      "unit": "School of Traffic and Transportation",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "E-Commerce",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Nano-materials and Technology",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Nano-materials and Technology",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Information and Computation Science",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Information and Computation Science",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Opto-electronic Information Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Opto-electronic Information Science and Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Materials Chemistry",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Materials Chemistry",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Mathematics and Applied Mathematics",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Mathematics and Applied Mathematics",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Statistics",
+      "level": "bachelor",
+      "unit": "School of Science",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Statistics",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Computer and Information Technology",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Computer Science and Technology",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Biomedical Engineering",
+      "level": "bachelor",
+      "unit": "School of Computer and Information Technology",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Biomedical Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Internet of Things Engineering",
+      "level": "bachelor",
+      "unit": "School of Computer and Information Technology",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Internet of Things Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Information Security",
+      "level": "bachelor",
+      "unit": "School of Computer and Information Technology",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Information Security",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Electrical Engineering and Automation",
+      "level": "bachelor",
+      "unit": "School of Electrical Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Electrical Engineering and Automation",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Software Engineering",
+      "level": "bachelor",
+      "unit": "School of Software Engineering",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Software Engineering",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Urban and Rural Planning",
+      "level": "bachelor",
+      "unit": "School of Architecture and Design",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Urban and Rural Planning",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Architecture",
+      "level": "bachelor",
+      "unit": "School of Architecture and Design",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Architecture",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Graphic Design",
+      "level": "bachelor",
+      "unit": "School of Architecture and Design",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Graphic Design",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Environmental Design",
+      "level": "bachelor",
+      "unit": "School of Architecture and Design",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Environmental Design",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Digital Media Arts",
+      "level": "bachelor",
+      "unit": "School of Architecture and Design",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Digital Media Arts",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Economics",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Finance",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Finance",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Labor and Social Security",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Labor and Social Security",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Business Administration",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Business Administration",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Marketing",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Marketing",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Financial Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Financial Management",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Accounting",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Accounting",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Logistics Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Logistics Management",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Information Management and Information System",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Information Management and Information System",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Engineering Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Engineering Management",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Tourism Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Tourism Management",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Security Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Security Management",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "English Language",
+      "level": "bachelor",
+      "unit": "School of Languages &Communication Studies",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "English Language",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Communication",
+      "level": "bachelor",
+      "unit": "School of Languages &Communication Studies",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Communication",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Spanish Philology",
+      "level": "bachelor",
+      "unit": "School of Languages &Communication Studies",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Spanish Philology",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    },
+    {
+      "name": "Law",
+      "level": "bachelor",
+      "unit": "Law School",
+      "languages": [],
+      "url": "https://en.bjtu.edu.cn/academics/undergraduate/specialty/index.htm",
+      "source_key": "gap-reader-bjtu",
+      "name_en": "Law",
+      "admissions_note": "Undated official undergraduate directory referencing2012classification; no current intake or teaching-language inference. Asterisks in the source refer to its accreditation note, not a separately verified current status."
+    }
+  ]
+}

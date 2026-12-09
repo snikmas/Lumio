@@ -3,7 +3,7 @@
   max-width: 1120px;
 }
 .settings-heading { margin-bottom: 24px; }
-.settings-heading h1, .settings-default strong, .avatar-studio-copy p {
+.settings-heading h1, .avatar-studio-copy p {
   font-family: var(--display-font);
   font-weight: 720;
   line-height: 1.25;
@@ -22,7 +22,7 @@
   padding: var(--settings-pad);
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 24px;
 }
 .settings-section h2 { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 650; }
 .settings-section svg { width: 18px; height: 18px; flex: none; }
@@ -45,52 +45,30 @@
   font-size: 14px;
 }
 .settings-text-button:hover { background: var(--muted); }
-.settings-default {
-  margin-block: 16px 20px;
-  padding: 16px 20px;
-  background: #eaf0e6;
-  border-inline-start: 3px solid var(--primary);
-  border-radius: 0 10px 10px 0;
-  color: var(--primary);
-}
-.settings-default span, .settings-default small { display: block; font-size: 13px; }
-.settings-default strong { display: block; margin-block: 4px; font-size: clamp(24px, 3cqi, 34px); overflow-wrap: anywhere; }
-.provider-picker, .avatar-picker { margin: 0; padding: 0; border: 0; min-width: 0; }
-.provider-picker legend, .settings-model-fields label, .settings-model-fields > div > span { font-size: 14px; font-weight: 600; }
-.provider-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
-  gap: 8px;
-  margin-top: 6px;
-}
-.provider-option, .avatar-option {
-  position: relative;
-  min-width: 0;
-  border: 1px solid var(--input);
-  border-radius: 8px;
-  background: var(--card);
-  cursor: pointer;
-}
-.provider-option { display: grid; padding: 8px 26px 8px 10px; }
-.provider-option input, .avatar-option input {
-  position: absolute;
-  inset: 10px 8px auto auto;
-  width: 15px;
-  height: 15px;
-  accent-color: var(--primary);
-}
-.provider-option small { font-size: 12px; color: var(--muted-foreground); }
-.provider-option:has(:disabled) { color: var(--muted-foreground); background: #f5f5f0; border-color: var(--border); cursor: not-allowed; }
-.provider-option:has(:checked), .avatar-option:has(:checked) { background: #edf3e9; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
-.provider-option:has(:focus-visible), .avatar-option:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
-.provider-option input:focus-visible, .avatar-option input:focus-visible { outline: none; }
-.settings-model-fields {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 16px;
-  margin-top: 16px;
-}
+.avatar-picker { margin: 0; border: 0; min-width: 0; }
+.avatar-option { position: relative; min-width: 0; border: 1px solid var(--input); border-radius: 8px; background: var(--card); cursor: pointer; }
+.avatar-option input { position: absolute; inset: 10px 8px auto auto; accent-color: var(--primary); }
+.avatar-option:has(:checked) { background: #FBE6D5; border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.avatar-option:has(:focus-visible) { outline: 2px solid var(--ring); outline-offset: 3px; }
+.avatar-option input:focus-visible { outline: none; }
+.settings-model-fields { margin-top: 20px; }
+.settings-model-fields label, .provider-list h3 { font-size: 15px; font-weight: 650; }
+.settings-model-meta { font-size: 13px; color: var(--muted-foreground); }
+.provider-list { margin-top: 24px; }
+.provider-list h3 { margin: 0 0 6px; }
+.provider-connection { border-bottom: 1px solid var(--border); }
+.provider-connection summary { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 2px; list-style: none; cursor: pointer; }
+.provider-connection summary::-webkit-details-marker { display: none; }
+.provider-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: none; background: var(--muted); border-radius: 8px; color: var(--primary); }
+.provider-identity { flex: 1; min-width: 0; }
+.provider-identity strong, .provider-identity small { display: block; }
+.provider-identity small, .provider-guidance { font-size: 13px; color: var(--muted-foreground); }
+.connection-state { font-size: 12px; color: var(--muted-foreground); }
+.connection-state[data-available="true"] { color: var(--primary); font-weight: 650; }
+.provider-chevron { width: 15px; color: var(--muted-foreground); }
+.provider-connection[open] .provider-chevron { transform: rotate(180deg); }
+.provider-guidance { padding: 0 0 12px 48px; }
+.provider-guidance p { margin: 2px 0 0; }
 .settings-select { position: relative; display: block; margin-top: 6px; }
 .settings-select select {
   width: 100%;
@@ -104,7 +82,6 @@
   font-weight: 500;
 }
 .settings-select svg { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); pointer-events: none; }
-.settings-model-fields strong { display: flex; align-items: center; min-height: 44px; margin-top: 6px; font-size: 15px; font-weight: 500; }
 .settings-help, .settings-details p, .settings-chat p, .avatar-picker > p, .setting-toggle small { font-size: 14px; }
 .settings-help { margin-top: 8px; }
 .settings-details { margin-top: 6px; }
@@ -182,6 +159,10 @@
 .settings-privacy .privacy-note, .privacy-permission { padding: 10px 12px; background: var(--muted); border-radius: 8px; color: var(--primary); }
 .privacy-permission { margin-top: 12px; }
 .privacy-permission .privacy-note { padding: 0; }
+.privacy-permission strong, .privacy-permission span { display: block; }
+.privacy-receipt { flex-basis: 100%; margin: 0; }
+.privacy-error { color: #8a3b29; }
+.settings-browser-notice { color: var(--primary); font-size: 14px; }
 .setting-toggle small { display: block; margin-top: 2px; }
 .setting-toggle input { width: 20px; height: 20px; }
 .layout-reset { border-top: 1px solid var(--border); padding-top: 14px; }
@@ -190,14 +171,42 @@
   .settings-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .avatar-options { grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr)); }
 }
-@container workspace (max-width: 440px) {
-  .provider-options { grid-template-columns: 1fr; }
-  .provider-option { display: flex; align-items: center; gap: 8px; min-height: 42px; }
-  .provider-option input { top: 50%; transform: translateY(-50%); }
-  .settings-model-fields { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 8px; }
-}
 @media (forced-colors: active) {
-  .provider-option:has(:checked), .avatar-option:has(:checked) { outline: 1px solid Highlight; }
+  .avatar-option:has(:checked) { outline: 1px solid Highlight; }
   .settings-select select { appearance: auto; }
   .settings-select svg { display: none; }
 }
+/* Supplied settings: quiet grouped rows. */
+.settings-content{max-width:1000px}
+.settings-heading{padding:12px 0 28px;background:none;border-radius:0;min-height:0;display:block}
+.settings-heading h1{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font);letter-spacing:-.026em}
+.settings-heading p{font-size:13px;max-width:60ch}
+.source-settings-form{background:var(--sheet);border:0;border-radius:24px;padding:12px 26px;margin-bottom:22px;box-shadow:var(--shadow)}
+.source-settings-form section+section{border-top:1px dashed var(--line);margin-top:16px;padding-top:22px}
+.source-settings-form h2,.settings-section h2{font:500 23px var(--display-font);margin:12px 0 8px}
+.source-settings-form p{font-size:12px;line-height:1.7;color:var(--ink2);margin:4px 0 12px}
+.source-setting-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:17px 6px;border-bottom:1px dashed var(--line)}
+.source-setting-row:last-child{border:0}
+.source-setting-row h3{font-size:13px;font-weight:600;margin:0}
+.source-setting-row p{margin-bottom:0}
+.source-setting-row>span,.source-setting-row>select{font-size:12px;max-width:240px;text-align:right;overflow-wrap:anywhere}
+.source-setting-row select{padding:10px 12px;border:1px solid var(--input);border-radius:12px;background:var(--sheet)}
+.settings-grid{gap:20px}
+.settings-section{border:0;box-shadow:var(--shadow)}
+.settings-content[data-section=general] .settings-appearance{display:none}
+.settings-content[data-section=agent] .settings-grid{display:block;background:var(--sheet);border-radius:24px;padding:4px 26px;box-shadow:var(--shadow)}
+.settings-content[data-section=agent] .settings-section{width:100%;border:0;border-radius:0;padding:22px 0;box-shadow:none}
+.settings-content[data-section=agent] .settings-section+.settings-section{border-top:1px dashed var(--line)}
+.settings-content[data-section=agent] .settings-layout{display:none}
+.settings-content[data-section=agent] .avatar-studio{min-height:100px;padding:0;background:none;display:flex;align-items:center;justify-content:space-between}
+.settings-content[data-section=agent] .avatar-studio::before{display:none}
+.settings-content[data-section=agent] .studio-character{position:static;width:76px;height:76px;border-radius:50%;object-fit:cover;transform:none}
+.settings-content[data-section=agent] .avatar-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.settings-content[data-section=agent] .avatar-choice-art{width:64px;height:64px;object-fit:cover;margin:14px auto 8px}
+.settings-content[data-section=agent] .avatar-option{border-radius:18px;padding:12px;font-size:12px}
+.settings-content[data-section=agent] .settings-model-fields{display:grid;grid-template-columns:1fr minmax(180px,360px);align-items:center;gap:8px 24px}
+.settings-model-fields .settings-help{grid-column:1/-1}
+.source-conversation{padding-block:22px}
+.layout-reset,.settings-chat,.provider-connection{border-color:var(--line)}
+@container workspace (max-width:650px){.settings-grid{grid-template-columns:1fr}.settings-content[data-section=agent] .settings-model-fields{grid-template-columns:1fr}.settings-content[data-section=agent] .avatar-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.source-settings-form{padding:16px 18px}.source-setting-row{grid-template-columns:minmax(0,1fr);gap:12px}.source-setting-row>span,.source-setting-row>select{max-width:100%;text-align:left}.settings-grid{grid-template-columns:1fr}.settings-content[data-section=agent] .avatar-options{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-content[data-section=agent] .settings-model-fields{grid-template-columns:1fr}}

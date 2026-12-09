@@ -1,0 +1,2695 @@
+{
+  "schema_version": 1,
+  "key": "massey",
+  "sources": [
+    {
+      "key": "degree-list",
+      "label": "Massey University All Qualifications and Degrees",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Bachelor’s, honours, master’s and doctoral degree listings from Massey’s official qualification directory. Clinical psychology and veterinary pre-selection entries requiring a separate route check are outside this snapshot. The index supplies degree names and level. Teaching language and academic unit require the linked detail page.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.massey.ac.nz/study/entry-requirements-to-study-at-massey/entry-requirements-for-international-students/",
+        "scope": "Massey publishes entry requirements for international students and explains that requirements vary by undergraduate or postgraduate qualification."
+      }
+    },
+    {
+      "key": "public-degree-specialisations-1",
+      "label": "Massey published degree qualifications and specialisations",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All degree-bearing entries and named degree specialisations in the public qualification search API (570 total catalogue hits across all credential types, all hits retrieved; certificates and diplomas excluded). This source group contains entries whose public is_international_available flag equals 1. That flag describes advertising/availability in this index, and does not establish visa eligibility. Academic unit, teaching language and current intake require individual verification.",
+      "audience": "international"
+    },
+    {
+      "key": "public-degree-specialisations-0",
+      "label": "Massey degree listings not advertised for international students",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All degree-bearing entries and named degree specialisations in the public qualification search API (570 total catalogue hits across all credential types, all hits retrieved; certificates and diplomas excluded). This source group contains entries whose public is_international_available flag equals 0. That flag describes advertising/availability in this index, and does not establish visa eligibility. Academic unit, teaching language and current intake require individual verification.",
+      "audience": "general"
+    },
+    {
+      "key": "bachelor-applied-economics-20261205",
+      "label": "Bachelor of Applied Economics – BApplEcon",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-applied-economics-UBAPE",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official qualification page explicitly identifies a bachelor's degree, undergraduate study, NZQF level 7, three years full-time and 360 credits. It lists Auckland campus and distance/online study overall, and separately states that the qualification is open to international students on campus in New Zealand; international availability of the distance/online route is not inferred. The page publishes 2027 tuition estimates, not a university-wide current-intake guarantee. This single qualification supplements the previously collected directory/API entries; other qualifications are not exhausted by this source.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Accountancy – BAcc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-accountancy-UBACC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Agribusiness – BAgribusiness",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-agribusiness-UBAGC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Agricultural Science – BAgSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-agricultural-science-UBAGS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Animal Science – BAnSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) – BA(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Arts – BA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Aviation Management – BAvMan",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-aviation-management-UBAVM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Aviation – BAv",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-aviation-UBAVT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Business – BBus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Commercial Music (Honours) – BCommMus(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-commercial-music-honours-PHCMS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Commercial Music – BCommMus",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-commercial-music-UBCMS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Communication – BC",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-communication-UBCMM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Construction (Honours) – BConst (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-honours-PHCNS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Construction – BConst",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-UBCNS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Design with Honours – BDes(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Design – BDes",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Earth and Environmental Science – BEarthEnvSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-earth-and-environmental-science-UBERE/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Fine Arts with Honours – BFA(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-fine-arts-with-honours-UHFNA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Fine Arts – BFA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-fine-arts-UBFNA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Food Technology with Honours – BFoodTech(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-food-technology-with-honours-UHFDT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Health Science – BHlthSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Horticultural and Plant Systems – BHort&PlantSys",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-horticultural-and-plant-systems-UBHRC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Impact and Innovation – BII",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-impact-and-innovation-UBIMI/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Information Sciences – BInfSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Māori Visual Arts – BMVA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-maori-visual-arts-UBMRV/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Nursing – BN",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-nursing-UBNRS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Resource and Environmental Planning – BRP",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-resource-and-environmental-planning-UBRSE/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Science (Honours) – BSc(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-honours-PHSCN/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Science – BSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Screen Arts with Honours – BSA(Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Screen Arts – BSA",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Social Work – BSW",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-social-work-UBSCW/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Speech and Language Therapy with Honours – BSpchLngThHons",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-speech-and-language-therapy-with-honours-UHSPL/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Sport and Exercise – BSpEx",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-sport-and-exercise-UBSPE/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Veterinary Science – BVSc",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-veterinary-science-UBVTS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Doctor of Philosophy – PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/doctor-of-philosophy-PLPHD/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Executive Master of Business Administration – EMBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/executive-master-of-business-administration-PMBSA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Agribusiness – MAgribus",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-agribusiness-PMAGC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Analytics – MAnalyt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-analytics-PMANL/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Applied Linguistics – MAppLing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-applied-linguistics-PMAPL/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Applied Social Work – MAppSW",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-applied-social-work-PMAPC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Arts – MA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Aviation – MAv",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-aviation-PMAVT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Business Administration – MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-administration-PMBSM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Business Studies – MBS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-studies-PMBSS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Clinical Practice (Nursing) – MClinPrac",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-clinical-practice-nursing-PMCLR/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Commercial Music – MCommMus",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-commercial-music-PMCMS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Communication – MC",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-communication-PMCMM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Construction – MConstr",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Counselling – MCouns",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-counselling-PMCNS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Creative Writing – MCW",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-creative-writing-PMCRW/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Dairy Science and Technology – MDairyScTech",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-dairy-science-and-technology-PMDRS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Design – MDes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-design-PMDSG/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Education – MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Educational and Developmental Psychology – MEdDevPsych",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-educational-and-developmental-psychology-PMEDV/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Emergency Management – MEmergMgt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-emergency-management-PMEMM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Environmental Management – MEnvMgmt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-environmental-management-PMENM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Finance – MFin",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-finance-PMFNN/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Fine Arts – MFA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-fine-arts-PMFNA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Food Safety and Quality – MFoodSafQual",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-food-safety-and-quality-PMFDS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Food Technology – MFoodTech",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-food-technology-PMFDT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Health Science – MHlthSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Health Service Management – MHSM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-service-management-PMHLM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Impact and Innovation – MII",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-impact-and-innovation-PMIMI/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Information Sciences – MInfSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-information-sciences-PMINS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of International Development – MIntDev",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-international-development-PMIND/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of International Security – MIntlSy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-international-security-PMINC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Management – MMgt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Māori Studies – MMāoriS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-maori-studies-PMMRS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Māori Visual Arts – MMVA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-maori-visual-arts-PMMRV/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Nursing – MN",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-nursing-PMNRS/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Nutrition and Dietetics – MND",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-nutrition-and-dietetics-PMNTD/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Accountancy (Chartered Accountant) – MPAcc(CA)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-professional-accountancy-chartered-accountant-PMPRA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Accountancy – MPAcc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-professional-accountancy-PMPRC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Public Health – MPH",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-public-health-PMPBH/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Resource and Environmental Planning – MRP",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-resource-and-environmental-planning-PMRSE/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Science – MSc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Screen Arts – MSA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-screen-arts-PMSCA/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Social Work – MSW",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-social-work-PMSCW/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Specialist Teaching – MSpecTchg",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Speech and Language Therapy – MSpchLangTher",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-speech-and-language-therapy-PMSPL/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Supply Chain Management – MSCM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-supply-chain-management-PMSPC/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Sustainable Development Goals – MSDG",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Veterinary Medicine – MVM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-veterinary-medicine-PMVTM/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Veterinary Studies – MVS",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-veterinary-studies-PMVTT/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Te Aho Tātairangi: Bachelor of Teaching and Learning Kura Kaupapa Māori – BTchgLrnKKM",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/te-aho-tatairangi-bachelor-of-teaching-and-learning-kura-kaupapa-maori-UBTCL/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Financial Planning and Advice – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/financial-planning-and-advice-UBBSS1JFNPL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Management – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/management-UBBSS1JMNGM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/psychology-UBHLS2JPSYC1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "English – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/english-PHART1SENGL1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Media Studies – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/media-studies-PHART1SMDST1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Sociology – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/sociology-PHART1SSCLG1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Microbiology – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/microbiology-UBSCN2JMCRB1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of Veterinary Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-veterinary-studies-PMVTT/without-specialisation-PMVTT1SWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Food Process Engineering – Bachelor of Food Technology with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-food-technology-with-honours-UHFDT/food-process-engineering-UHFDT1JFDPE1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Economics – Master of Business Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-studies-PMBSS/economics-PMBSS1SECNM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Chinese – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/chinese-UBART2JCHNS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Creative Writing – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/creative-writing-UBART2JCRWR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Economics – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/economics-UBART2JECNM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Media Studies – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/media-studies-UBART2JMDST1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sociology – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/sociology-UBART2JSCLG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Spanish – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/spanish-UBART2JSPNS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-administration-PMBSM/without-specialisation-PMBSM1SWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Māori Health – Master of Health Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/maori-health-PMHLS1SMRHL2/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Horticultural Science – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/horticultural-science-PMSCN1SHRSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Zoology – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/zoology-PMSCN1SZLGY2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Museum Studies – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/museum-studies-PMART1SMSST1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Animal Genetics and Breeding – Bachelor of Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/animal-genetics-and-breeding-UBANS1JANGB1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Animal Welfare – Bachelor of Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/animal-welfare-UBANS1JANWL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Business and Sustainability – Master of Sustainable Development Goals",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/business-and-sustainability-PMSSD1SBSST1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Quantity Surveying – Bachelor of Construction (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-honours-PHCNS/quantity-surveying-PHCNS1SQNSR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Geoscience – Bachelor of Earth and Environmental Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-earth-and-environmental-science-UBERE/geoscience-UBERE1JGSCN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Fashion Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/fashion-design-UHDSG2JFSDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Integrated Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/integrated-design-UHDSG2JINDG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Fine Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-fine-arts-with-honours-UHFNA/matauranga-toi-maori-UHFNA1JMTMR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Visual Communication Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/visual-communication-design-UBDSG2JVSCD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Fashion Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/fashion-design-UBDSG2JFSDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/matauranga-toi-maori-UBCRM2JMTMR1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Horticultural Production – Bachelor of Horticultural and Plant Systems",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-horticultural-and-plant-systems-UBHRC/horticultural-production-UBHRC1JHRPR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Artificial Intelligence – Bachelor of Information Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/artificial-intelligence-UBINS1JARIN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Design Management – Bachelor of Construction",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-UBCNS/design-management-UBCNS2JDSMN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Creative Communication and Social Change – Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-communication-UBCMM/creative-communication-and-social-change-UBCMM1JCRCS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Climate Action – Bachelor of Impact and Innovation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-impact-and-innovation-UBIMI/climate-action-UBIMI1JCLAC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Public Relations and Digital Promotion – Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-communication-UBCMM/public-relations-and-digital-promotion-UBCMM1JPBRD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Bachelor of Sport and Exercise",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-sport-and-exercise-UBSPE/without-specialisation-UBSPE2JWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Master of Clinical Psychology – MClinPsych",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-clinical-psychology-PMCLP/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Human Resource Management and Employment Relations – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/human-resource-management-and-employment-relations-UBBSS1JHRME1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Deaf and Hard of Hearing – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/deaf-and-hard-of-hearing-PMSPT1SDFHH1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Mental Health and Addiction – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/mental-health-and-addiction-UBHLS2JMNHL1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "History – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/history-PHART1SHSTR1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Psychology – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/psychology-PHART1SPSYC1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Philosophy – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/philosophy-PHART1SPHLS1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Computer Science – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/computer-science-UBSCN2JCMSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Earth Science – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/earth-science-UBSCN2JERSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mathematics – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/mathematics-UBSCN2JMTHM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Statistics – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/statistics-UBSCN2JSTTS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Bachelor of Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-honours-PHSCN/psychology-PHSCN1SPSYC1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Quantity Surveying – Master of Construction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/quantity-surveying-PMCNT2SQNSR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Educational Psychology – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/educational-psychology-UBART2JEDPS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Environmental Studies – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/environmental-studies-UBART2JENST1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mathematics – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/mathematics-UBART2JMTHM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "English – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/english-UBART2JENGL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mathematics – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/mathematics-PMSCN1SMTHM2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Software Engineering – Bachelor of Information Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/software-engineering-UBINS1JSFEN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Doctor of Clinical Psychology – DClinPsych",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/doctor-of-clinical-psychology-PTCLP/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Defence and Security Studies – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/defence-and-security-studies-PMART1SDFSS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sociology – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/sociology-PMART1SSCLG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "International Business – Master of Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/international-business-PMMNG2SINBS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Management – Master of Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/management-PMMNG2SMNGM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Teaching English to Speakers of Other Languages – Master of Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-applied-linguistics-PMAPL/teaching-english-to-speakers-of-other-languages-PMAPL1STCES1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/psychology-PMSCN1SPSYC2/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Film Production – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/film-production-UHSCA1JFLPR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Visual Effects – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/visual-effects-UHSCA1JVSEF1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Early Years – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/early-years-PMEDC2SERYR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mathematics Education – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/mathematics-education-PMEDC2SMTED1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Industrial Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/industrial-design-UHDSG2JINDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Textile Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/textile-design-UHDSG2JTXDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/matauranga-toi-maori-UHDSG2JMTMR1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Textile Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/textile-design-UBDSG2JTXDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Integrated Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/integrated-design-UBDSG2JINDG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Māori Studies – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/maori-studies-UBART2JMRSD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Emerging Creative Technologies – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/emerging-creative-technologies-UBCRM2JEMCT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Documentary and Factual – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/documentary-and-factual-UHSCA1JDCFC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Animal Agri-Technology – Bachelor of Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/animal-agri-technology-UBANS1JANAT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Physical Education – Bachelor of Sport and Exercise",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-sport-and-exercise-UBSPE/physical-education-UBSPE2JPHED1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Marketing – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/marketing-UBBSS1JMRKT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Property – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/property-UBBSS1JPRPR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Complex Educational Needs – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/complex-educational-needs-PMSPT1SCMEN1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Gifted Education – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/gifted-education-PMSPT1SGFED1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Integrated Human Health – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/integrated-human-health-UBHLS2JINHH1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Geography – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/geography-PHART1SGGRP1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Zoology – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/zoology-UBSCN2JZLGY1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Molecular Cell Biology – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/molecular-cell-biology-UBSCN2JMLCL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Plant Science – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/plant-science-UBSCN2JPLSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Human Nutrition – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/human-nutrition-UBSCN2JHMNT1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Construction Project Management – Master of Construction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/construction-project-management-PMCNT2SCNPM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Classical Studies – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/classical-studies-UBART2JCLST1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "History – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/history-UBART2JHSTR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Japanese – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/japanese-UBART2JJPNS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Politics and International Relations – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/politics-and-international-relations-UBART2JPLIR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Statistics – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/statistics-UBART2JSTTS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Master of Health Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/psychology-PMHLS1SPSYC1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Nursing – Master of Health Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/nursing-PMHLS1SNRSN1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Agricultural Science – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/agricultural-science-PMSCN1SAGSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Animal Science – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/animal-science-PMSCN1SANSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Information Technology – Bachelor of Information Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/information-technology-UBINS1JINTC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Education – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/education-PMART1SEDCT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Philosophy – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/philosophy-PMART1SPHLS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "History – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/history-PMART1SHSTR2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sustainability – Master of Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/sustainability-PMMNG2SSSTN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Risk Analytics – Master of Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-finance-PMFNN/risk-analytics-PMFNN1SRSAN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Counter-Terrorism – Master of International Security",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-international-security-PMINC/counter-terrorism-PMINC1SCNTR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Farm Management – Bachelor of Agribusiness",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-agribusiness-UBAGC/farm-management-UBAGC2JFRMN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Air Transport Pilot – Bachelor of Aviation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-aviation-UBAVT/air-transport-pilot-UBAVT1JARTP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Climate Action – Master of Sustainable Development Goals",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/climate-action-PMSSD1SCLCR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/without-specialisation-PMEDC2SWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Land and Water Science – Bachelor of Earth and Environmental Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-earth-and-environmental-science-UBERE/land-and-water-science-UBERE1JLNWS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Photography – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/photography-UHDSG2JPHTG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/matauranga-toi-maori-UHSCA1JMTMR1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Ecology and Conservation – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/ecology-and-conservation-PMSCN1SECCN2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Te Reo – Master of Māori Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-maori-studies-PMMRS/te-reo-PMMRS1STERE1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Critical Studies in Māori Development – Master of Māori Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-maori-studies-PMMRS/critical-studies-in-maori-development-PMMRS1SCRSM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sustainable Climate Systems – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/sustainable-climate-systems-UBSCN2JSSCS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Resilient Communities – Bachelor of Impact and Innovation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-impact-and-innovation-UBIMI/resilient-communities-UBIMI1JRSCM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Bachelor of Veterinary Science Pre-Selection – BVScPre-Sel",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-veterinary-science-pre-selection-UBVSP/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sport Development – Bachelor of Sport and Exercise",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-sport-and-exercise-UBSPE/sport-development-UBSPE2JSPDV1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Finance – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/finance-UBBSS1JFNNC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "International Business – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/international-business-UBBSS1JINBS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Learning and Behaviour – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/learning-and-behaviour-PMSPT1SLRBH1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Early Intervention – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/early-intervention-PMSPT1SERIN1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Without Specialisation – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/without-specialisation-PMSPT1SWOSP1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Social Anthropology – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/social-anthropology-PHART1SSCAN1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Digital Built Environment – Master of Construction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/digital-built-environment-PMCNT2SDGBL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Education – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/education-UBART2JEDCT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Philosophy – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/philosophy-UBART2JPHLS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/psychology-UBART2JPSYC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Business Psychology – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/business-psychology-UBART2JBSPS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Global Business – Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-administration-PMBSM/global-business-PMBSM1SGLBS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Chemistry – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/chemistry-PMSCN1SCHMS2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Statistics – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/statistics-PMSCN1SSTTS2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Computer Science – Bachelor of Information Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/computer-science-UBINS1JCMSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Data Science – Bachelor of Information Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/data-science-UBINS1JDTSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Economics – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/economics-PMART1SECNM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Media Studies – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/media-studies-PMART1SMDST1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/psychology-PMART1SPSYC1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Social Anthropology – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/social-anthropology-PMART1SSCAN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Quantity Surveying – Bachelor of Construction",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-UBCNS/quantity-surveying-UBCNS2JQNSR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Human Resource Management – Master of Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/human-resource-management-PMMNG2SHMRM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Environmental Sustainability – Master of Sustainable Development Goals",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/environmental-sustainability-PMSSD1SENSS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Global Development – Master of Sustainable Development Goals",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/global-development-PMSSD1SGLDE1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Financial Analytics and Research – Master of Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-finance-PMFNN/financial-analytics-and-research-PMFNN1SFNAN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Intelligence – Master of International Security",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-international-security-PMINC/intelligence-PMINC1SINTL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of International Security",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-international-security-PMINC/without-specialisation-PMINC1SWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology - Health Psychology – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/psychology-health-psychology-PMSCN1SPSHP2/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Media Technology – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/media-technology-UHSCA1JMDTC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Game Development – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/game-development-UHSCA1JGMDV1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Construction Management – Bachelor of Construction (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-honours-PHCNS/construction-management-PHCNS1SCNMN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Digital Education – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/digital-education-PMEDC2SDGED1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Literacy Education – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/literacy-education-PMEDC2SLTED1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Horticultural Management – Bachelor of Agribusiness",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-agribusiness-UBAGC/horticultural-management-UBAGC2JHRMN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Concept Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/concept-design-UHDSG2JCNDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Photography – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/photography-UBDSG2JPHTG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/matauranga-toi-maori-UBDSG2JMTMR1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Concept Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/concept-design-UBDSG2JCNDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Fine Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-fine-arts-UBFNA/matauranga-toi-maori-UBFNA1JMTMR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Game Development – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/game-development-UBCRM2JGMDV1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Educational Equity – Master of Sustainable Development Goals",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/educational-equity-PMSSD1SEDEQ1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Integrative Plant Biology – Bachelor of Horticultural and Plant Systems",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-horticultural-and-plant-systems-UBHRC/integrative-plant-biology-UBHRC1JINPB1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Māori Education – Master of Māori Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-maori-studies-PMMRS/maori-education-PMMRS1SMRED1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Journalism – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/journalism-PMART1SJRNL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Climate Futures – Master of Impact and Innovation",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-impact-and-innovation-PMIMI/climate-futures-PMIMI1SCLFT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "AI in Strategic Decision-Making – Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-administration-PMBSM/ai-in-strategic-decision-making-PMBSM1SAISD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Digital Business and Innovation – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/digital-business-and-innovation-UBBSS1JDGBI1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Exercise Science – Bachelor of Sport and Exercise",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-sport-and-exercise-UBSPE/exercise-science-UBSPE2JEXSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Accountancy – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/accountancy-UBBSS1JACCN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Blind and Low Vision – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/blind-and-low-vision-PMSPT1SBLLV1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Adviser on Deaf Children – Master of Specialist Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-specialist-teaching-PMSPT/adviser-on-deaf-children-PMSPT1SADDC1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Occupational Health and Safety – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/occupational-health-and-safety-UBHLS2JOCHS1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Defence and Security Studies – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/defence-and-security-studies-PHART1SDFSS1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Chemistry – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/chemistry-UBSCN2JCHMS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Environmental Science – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/environmental-science-UBSCN2JENSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Psychology – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/psychology-UBSCN2JPSYC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Food Product Technology – Bachelor of Food Technology with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-food-technology-with-honours-UHFDT/food-product-technology-UHFDT1JFDPT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sustainable Built Environment – Master of Construction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/sustainable-built-environment-PMCNT2SSSBL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of Construction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/without-specialisation-PMCNT2SWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Marketing – Master of Business Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-studies-PMBSS/marketing-PMBSS1SMRKT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Finance – Master of Business Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-studies-PMBSS/finance-PMBSS1SFNNC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Social Anthropology – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/social-anthropology-UBART2JSCAN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Security Studies – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/security-studies-UBART2JSCST1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Te Reo Māori – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/te-reo-maori-UBART2JTERM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Linguistics – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/linguistics-UBART2JLNGS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Business Sustainability – Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-administration-PMBSM/business-sustainability-PMBSM1SBSSS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Plant Breeding – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/plant-breeding-PMSCN1SPLBR2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Information Systems – Bachelor of Information Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-information-sciences-UBINS/information-systems-UBINS1JINSY1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Journalism – Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-communication-UBCMM/journalism-UBCMM1JJRNL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Equine Science – Bachelor of Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/equine-science-UBANS1JEQSC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Construction Management – Bachelor of Construction",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-construction-UBCNS/construction-management-UBCNS2JCNMN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Business – Master of Analytics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-analytics-PMANL/business-PMANL1SBSNS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-applied-linguistics-PMAPL/without-specialisation-PMAPL1SWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Animation – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/animation-UHSCA1JANMT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Spatial Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/spatial-design-UHDSG2JSPDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Sport and Exercise – Master of Health Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/sport-and-exercise-PMHLS1SSPEX2/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Without Specialisation – Bachelor of Fine Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-fine-arts-with-honours-UHFNA/without-specialisation-UHFNA1JWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Animation – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/animation-UBCRM2JANMT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Spatial Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/spatial-design-UBDSG2JSPDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Visual Effects – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/visual-effects-UBCRM2JVSEF1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Industrial Design – Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-UBDSG/industrial-design-UBDSG2JINDS1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Human Nutrition – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/human-nutrition-UBHLS2JHMNT1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Emerging Creative Technologies – Bachelor of Screen Arts with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-with-honours-UHSCA/emerging-creative-technologies-UHSCA1JEMCT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Hauora – Master of Māori Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-maori-studies-PMMRS/hauora-PMMRS1SHAUR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Food Systems – Bachelor of Impact and Innovation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-impact-and-innovation-UBIMI/food-systems-UBIMI1JFDSY1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Future Food – Master of Impact and Innovation",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-impact-and-innovation-PMIMI/future-food-PMIMI1SFTFD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Pastoral Livestock Production – Bachelor of Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/pastoral-livestock-production-UBANS1JPSLP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Mātauranga Toi Māori – Bachelor of Commercial Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-commercial-music-UBCMS/matauranga-toi-maori-UBCMS1JMATM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Economics – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/economics-UBBSS1JECNM2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Environmental Health – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/environmental-health-UBHLS2JENHL1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Health Promotion – Bachelor of Health Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-health-science-UBHLS/health-promotion-UBHLS2JHLPR1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Economics – Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-honours-PHART/economics-PHART1SECNM1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Ecology and Conservation – Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-science-UBSCN/ecology-and-conservation-UBSCN2JECCN1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Construction Law – Master of Construction",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-construction-PMCNT/construction-law-PMCNT2SCNLW1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Human Resource Management – Master of Business Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-studies-PMBSS/human-resource-management-PMBSS1SHMRM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Management – Master of Business Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-business-studies-PMBSS/management-PMBSS1SMNGM1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Geography – Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-arts-UBART/geography-UBART2JGGRP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Biological Sciences – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/biological-sciences-PMSCN1SBLSC2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Earth Science – Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-science-PMSCN/earth-science-PMSCN1SERSC2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Geography – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/geography-PMART1SGGRP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Animal Nutrition and Growth – Bachelor of Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-animal-science-UBANS/animal-nutrition-and-growth-UBANS1JANNG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Marketing – Master of Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-management-PMMNG/marketing-PMMNG2SMRKT1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Disaster Management – Master of Sustainable Development Goals",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-sustainable-development-goals-PMSSD/disaster-management-PMSSD1SDSMN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "International Agribusiness – Bachelor of Agribusiness",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-agribusiness-UBAGC/international-agribusiness-UBAGC2JINAG1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Business Analytics – Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-business-UBBSS/business-analytics-UBBSS1JBSAN1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Occupational Health and Safety – Master of Health Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/occupational-health-and-safety-PMHLS1SOCHS2/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Educational Administration and Leadership – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/educational-administration-and-leadership-PMEDC2SEDAL1/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Inclusive Education – Master of Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-education-PMEDC/inclusive-education-PMEDC2SINED1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Visual Communication Design – Bachelor of Design with Honours",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-design-with-honours-UHDSG/visual-communication-design-UHDSG2JVSCD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Master of Health Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-health-science-PMHLS/without-specialisation-PMHLS1SWOSP2/",
+      "source_key": "public-degree-specialisations-0",
+      "applicant_scope": "not_listed_for_international"
+    },
+    {
+      "name": "Without Specialisation – Bachelor of Fine Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-fine-arts-UBFNA/without-specialisation-UBFNA1JWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Film Production – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/film-production-UBCRM2JFLPR1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Financial Technology – Master of Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-finance-PMFNN/financial-technology-PMFNN1SFNTC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Documentary and Factual – Bachelor of Screen Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-screen-arts-UBCRM/documentary-and-factual-UBCRM2JDCFC1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Planetary Health – Master of Impact and Innovation",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-impact-and-innovation-PMIMI/planetary-health-PMIMI1SPLHL1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Without Specialisation – Bachelor of Commercial Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-commercial-music-UBCMS/without-specialisation-UBCMS1JWOSP1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Digital Media – Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-communication-UBCMM/digital-media-UBCMM1JDGMD1/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "English – Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/master-of-arts-PMART/english-PMART1SENGL2/",
+      "source_key": "public-degree-specialisations-1"
+    },
+    {
+      "name": "Bachelor of Applied Economics – BApplEcon",
+      "level": "bachelor",
+      "campus": "Auckland campus",
+      "unit": null,
+      "languages": [],
+      "admissions_note": "Qualification page checked 2026-12-05: open to international students on campus in New Zealand. International availability of the separately listed distance/online route is not established; programme-specific entry requirements still apply.",
+      "url": "https://www.massey.ac.nz/study/all-qualifications-and-degrees/bachelor-of-applied-economics-UBAPE",
+      "source_key": "bachelor-applied-economics-20261205"
+    }
+  ]
+}

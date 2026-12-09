@@ -1,0 +1,23 @@
+{
+  "university_id": "cn-beijing-science-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://isc.ustb.edu.cn/jxj/b7cd62237a544da6aa8a79c1cb450723.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国际中文教师奖学金",
+      "url": "https://isc.ustb.edu.cn/jxj/b7cd62237a544da6aa8a79c1cb450723.htm",
+      "source_url": "https://isc.ustb.edu.cn/jxj/b7cd62237a544da6aa8a79c1cb450723.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Host-specific USTB language-teacher scholarship guide dated2023-11-01; not merely navigation.",
+      "call_status": "2023_standing_guide_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

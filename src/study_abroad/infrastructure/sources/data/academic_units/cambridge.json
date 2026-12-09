@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "key": "cambridge",
+  "sources": [
+    {
+      "key": "coordinating-schools",
+      "label": "University of Cambridge Schools",
+      "url": "https://www.academic.admin.cam.ac.uk/schools",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The six coordinating Schools named by the University’s academic administration. This is the coordinating School layer; faculties, departments, colleges and institutions have separate listings."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Arts and Humanities",
+      "kind": "school",
+      "url": null,
+      "source_key": "coordinating-schools",
+      "parent": null
+    },
+    {
+      "name": "School of the Biological Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "coordinating-schools",
+      "parent": null
+    },
+    {
+      "name": "School of Clinical Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "coordinating-schools",
+      "parent": null
+    },
+    {
+      "name": "School of the Humanities and Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "coordinating-schools",
+      "parent": null
+    },
+    {
+      "name": "School of the Physical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "coordinating-schools",
+      "parent": null
+    },
+    {
+      "name": "School of Technology",
+      "kind": "school",
+      "url": null,
+      "source_key": "coordinating-schools",
+      "parent": null
+    }
+  ]
+}

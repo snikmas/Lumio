@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "key": "cn-sichuan",
+  "sources": [
+    {
+      "key": "directory-663bca55917b",
+      "label": "Undergraduate Program Tuition Fees - Overseas Students Office, Sichuan University",
+      "url": "https://global.scu.edu.cn/oso/article/index/1095",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: Undergraduate Program Tuition Fees - Overseas Students Office, Sichuan University. Table/section headings: Undergraduate Program Tuition Fees. Source link labels: Undergraduate Program Tuition Fees. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "All",
+      "name_en": "All",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://global.scu.edu.cn/oso/article/index/1095",
+      "source_key": "directory-663bca55917b"
+    },
+    {
+      "name": "Pharmacy / public health",
+      "name_en": "Pharmacy / public health",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://global.scu.edu.cn/oso/article/index/1095",
+      "source_key": "directory-663bca55917b"
+    },
+    {
+      "name": "Stomatology",
+      "name_en": "Stomatology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://global.scu.edu.cn/oso/article/index/1095",
+      "source_key": "directory-663bca55917b"
+    },
+    {
+      "name": "Clinical medicine (MBBS)",
+      "name_en": "Clinical medicine (MBBS)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://global.scu.edu.cn/oso/article/index/1095",
+      "source_key": "directory-663bca55917b"
+    }
+  ]
+}

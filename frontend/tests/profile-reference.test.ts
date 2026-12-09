@@ -2,7 +2,6 @@ import assert from "node:assert/strict"
 import { test } from "node:test"
 import { intendedSubjects, priorMajors, schools } from "../lib/profile-reference-data"
 import {
-  PROFILE_REFERENCE_VERSION,
   findPriorMajor,
   findSchool,
   searchIntendedSubjects,
@@ -82,7 +81,6 @@ test("missing entries and invalid queries return no references", () => {
 })
 
 test("each dataset record has a stable unique ID and traceable source where applicable", () => {
-  assert.match(PROFILE_REFERENCE_VERSION, /^\d{4}-\d{2}-\d{2}\.\d+$/)
   const all = [...schools, ...priorMajors, ...intendedSubjects]
   assert.equal(new Set(all.map(({ id }) => id)).size, all.length)
   for (const reference of [...schools, ...priorMajors]) {

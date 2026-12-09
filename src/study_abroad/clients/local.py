@@ -1,18 +1,18 @@
 r"""Set up, run, back up, or restore a local Lumio checkout.
 
 From a fresh checkout: python3 scripts/lumio.py setup
-Then: python3 scripts/lumio.py run --workspace /absolute/new/workspace \
-      --provider codex-subscription-sol --source-host www.manchester.ac.uk \
-      --api-port 8769 --web-port 3000
+Then: python3 scripts/lumio.py run --workspace ./judge-demo \
+      --provider fixture --fixtures-dir tests/fixtures/programmes
 
-Install Python 3.12, uv, Node.js >=22, and the package.json pnpm version first.
-Authenticate the Codex CLI using its own login flow for subscription calls.
-The launcher never reads authentication files or installs global tools.
-Backups exclude authentication, environment files, unregistered inbox and locks.
-Stop all clients and manual workers before backup; restore always uses a NEW path.
+On Linux, install Python 3.12, uv, Node.js >=22.13.0 and pnpm 11.15.1 first.
+Setup builds the frontend and installs the 67 MiB offline English–Chinese display pack.
+Open the printed loopback URL for 知渡. Fixture mode needs no provider login.
+Ctrl+C stops the launcher. Rerun the same command to reopen your workspace.
+Stop all clients and workers before backup. Restore requires a NEW workspace path.
 """
 
 import argparse
+import errno
 import json
 import os
 import re
@@ -63,9 +63,12 @@ def _executable(name):
 def _frontend_tools(project):
     node, pnpm = _executable("node"), _executable("pnpm")
     version = subprocess.check_output([node, "--version"], text=True, timeout=10).strip()
-    if not re.fullmatch(r"v\d+\.\d+\.\d+", version) or int(version[1:].split(".")[0]) < 22:
-        raise ArchiveError("Node.js 22 or newer is required.")
-    expected = json.loads((project / "frontend/package.json").read_text())["packageManager"]
+    manifest = json.loads((project / "frontend/package.json").read_text())
+    minimum = manifest["engines"]["node"].removeprefix(">=")
+    stable = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)", version)
+    if stable is None or tuple(map(int, stable.groups())) < tuple(map(int, minimum.split("."))):
+        raise ArchiveError(f"Node.js {minimum} or newer is required.")
+    expected = manifest["packageManager"]
     actual = subprocess.check_output([pnpm, "--version"], text=True, timeout=10).strip()
     if expected != f"pnpm@{actual}":
         raise ArchiveError(f"Use the pnpm version declared in package.json ({expected}).")
@@ -92,20 +95,37 @@ def setup(project):
         check=True,
     )
     subprocess.run(
+        [str(project / ".venv/bin/python"), "-m", "study_abroad.clients.local_render_check"],
+        cwd=project,
+        env=environment,
+        check=True,
+    )
+    subprocess.run(
         [pnpm, "install", "--frozen-lockfile"],
         cwd=project / "frontend",
         env=environment,
         check=True,
     )
     subprocess.run([pnpm, "build"], cwd=project / "frontend", env=environment, check=True)
+    subprocess.run(
+        [str(project / ".venv/bin/python"), "-m", "study_abroad.clients.local_translation_setup"],
+        cwd=project,
+        env=environment,
+        check=True,
+    )
     print("Local dependencies and production frontend are ready. No provider login was performed.")
 
 
 def _available_port(port):
     with socket.socket() as listener:
+        # Linux permits reuse after a clean shutdown with residual TIME_WAIT.
+        # A listening socket still prevents this bind, even with SO_REUSEADDR.
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         try:
             listener.bind(("127.0.0.1", port))
-        except OSError:
+        except OSError as error:
+            if error.errno != errno.EADDRINUSE:
+                raise
             raise ArchiveError(
                 f"Loopback port {port} is already in use; choose another port."
             ) from None
@@ -224,8 +244,11 @@ def run(project, args):
         "--frontend-port",
         str(args.web_port),
     ]
+    worker_fixtures = []
     if args.fixtures_dir:
-        backend += ["--fixtures-dir", str(args.fixtures_dir.absolute())]
+        fixtures_dir = str(args.fixtures_dir.absolute())
+        backend += ["--fixtures-dir", fixtures_dir]
+        worker_fixtures = ["--fixtures", fixtures_dir]
     for host in args.source_host or []:
         backend += ["--source-host", host]
     frontend = [pnpm, "dev" if args.dev else "start", "--port", str(args.web_port)]
@@ -275,6 +298,7 @@ def run(project, args):
                                 "research-worker",
                                 "--workspace",
                                 str(args.workspace.absolute()),
+                                *worker_fixtures,
                                 "--supervised-ready-fd",
                                 str(ready_write),
                             ],

@@ -1,0 +1,33 @@
+{
+  "university_id": "cn-jilin",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://cie.jlu.edu.cn/info/1079/3850.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://cie.jlu.edu.cn/info/1047/3599.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://cie.jlu.edu.cn/info/1079/3602.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://cie.jlu.edu.cn/info/1079/3850.htm",
+      "source_url": "https://cie.jlu.edu.cn/info/1079/3850.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2027–2028 High-Level Graduate call, full-time master/doctoral programmes only, not all international routes.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

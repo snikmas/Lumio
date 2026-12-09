@@ -22,9 +22,11 @@ from study_abroad.domain.models import (
     Requirement,
     SourceEvidence,
 )
+from study_abroad.domain.structured_output import strict_schema
 from study_abroad.infrastructure.sources.public_web import (
     PublicWebError,
     PublicWebFetcher,
+    is_access_denial_notice,
     public_url,
 )
 from study_abroad.infrastructure.sources.search import (
@@ -91,22 +93,7 @@ class ProgrammeExtraction(ExtractedModel):
     @classmethod
     def response_schema(cls):
         """Require nullable citation fields on the wire; retain historical domain defaults."""
-        schema = cls.model_json_schema()
-
-        def strict(node):
-            if isinstance(node, dict):
-                node.pop("default", None)
-                if node.get("type") == "object":
-                    node["required"] = list(node.get("properties", {}))
-                    node["additionalProperties"] = False
-                for value in node.values():
-                    strict(value)
-            elif isinstance(node, list):
-                for value in node:
-                    strict(value)
-
-        strict(schema)
-        return schema
+        return strict_schema(cls.model_json_schema())
 
 
 class SourceManifest(ExtractedModel):
@@ -431,6 +418,11 @@ class LiveProgrammeResearch:
         manifest = SourceManifest.model_validate(manifest.model_dump())
         pages = list(manifest.pages)
         guard()
+        if any(is_access_denial_notice(page.text) for page in pages):
+            # Previously gathered pages can resume directly at extraction.
+            raise ResearchFailure(
+                "source_access_denied", "The retained source contains an access denial."
+            )
         try:
             raw = self.client.complete(
                 system_prompt=EXTRACTION_PROMPT,

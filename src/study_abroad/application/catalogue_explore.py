@@ -1,0 +1,504 @@
+"""Search sourced directory records and indexed opportunities across Explore."""
+
+import re
+from dataclasses import dataclass
+from functools import lru_cache
+from typing import NamedTuple
+from uuid import NAMESPACE_URL, uuid5
+
+from study_abroad.application.catalogue_matching import (
+    COUNTRIES,
+    SUBJECTS,
+    country_key,
+    search_key,
+    subject_key,
+    subject_matches,
+)
+from study_abroad.domain.academic_display import academic_names
+from study_abroad.infrastructure.sources.programme_directory import (
+    ProgrammeDirectory,
+    read_programme_directory,
+)
+from study_abroad.infrastructure.sources.scholarship_details import (
+    ScholarshipDetail,
+    public_scholarship_detail,
+    read_scholarship_details,
+)
+from study_abroad.infrastructure.sources.scholarship_directory import (
+    ListedScholarship,
+    ScholarshipDirectory,
+    read_scholarship_directory,
+    scholarship_directory_counts,
+)
+
+DEGREES = ("bachelor", "master", "phd", "other")
+PROGRAMME_PREVIEW_LIMIT = 20
+SUBJECT_LABELS = {search_key(label): label for label in SUBJECTS}
+DEGREE_PREFIX = re.compile(
+    r"^(?:bachelor|master|doctor)(?:'s)? (?:of|in) (?:science in |arts in |philosophy in )?"
+)
+DEGREE_SUFFIX = re.compile(
+    r"(?:[, ]+\(?(?:b\.?s\.?c?\.?|b\.?a\.?|m\.?s\.?c?\.?|m\.?a\.?|ph\.?d\.?)\)?)$"
+)
+PROGRAMME_VARIANT = re.compile(
+    r"\s+[-–—]\s+(?=(?:bachelor|master|doctor)\b)"
+    r"|\s+and\s+(?:concentration|specialization)\b"
+)
+PARENTHETICAL_FOCUS = re.compile(r" \([^()]+\)$")
+LOCALIZED_SUBJECTS = {
+    search_key(alias): search_key(label)
+    for label, aliases in SUBJECTS.items()
+    for alias in aliases
+    if re.search(r"[\u3400-\u9fff]", alias)
+}
+LOCALIZED_SUBJECT = re.compile(
+    "|".join(re.escape(alias) for alias in sorted(LOCALIZED_SUBJECTS, key=len, reverse=True))
+)
+
+
+@lru_cache(maxsize=4096)
+def _directory_subject(name):
+    """Use an explicit title or degree-decorated title matching a reviewed term."""
+    title = DEGREE_PREFIX.sub("", search_key(name))
+    # Explicit focus and degree suffixes do not change the named subject before them.
+    title = PROGRAMME_VARIANT.split(title, maxsplit=1)[0]
+    title = DEGREE_SUFFIX.sub("", title).strip()
+    direct = SUBJECT_LABELS.get(subject_key(title))
+    return direct or SUBJECT_LABELS.get(subject_key(PARENTHETICAL_FOCUS.sub("", title)))
+
+
+def _display_subject(value):
+    return SUBJECT_LABELS.get(subject_key(value), value)
+
+
+_search_value = lru_cache(maxsize=65536)(search_key)
+
+
+def _text_matches(terms, *values):
+    available = " ".join(_search_value(value) for value in values if value)
+    return all(term in available for term in terms)
+
+
+@lru_cache(maxsize=65536)
+def _programme_search_value(value):
+    # Translate reviewed labels in queries and searchable source text. Tagging
+    # remains separate: a partial title match is evidence for search, not a facet.
+    return LOCALIZED_SUBJECT.sub(
+        lambda match: f" {LOCALIZED_SUBJECTS[match[0]]} ", _search_value(value)
+    )
+
+
+def _programme_matches(terms, *values):
+    available = " ".join(_programme_search_value(value) for value in values if value)
+    return all(term in available for term in terms)
+
+
+def _url(link):
+    return str(link) if link else None
+
+
+@dataclass(frozen=True, eq=False)
+class _SnapshotKey:
+    """Use the validated snapshot object's identity as its data revision."""
+
+    directory: ProgrammeDirectory | ScholarshipDirectory
+
+    def __hash__(self):
+        return id(self.directory)
+
+    def __eq__(self, other):
+        if not isinstance(other, _SnapshotKey):
+            return NotImplemented
+        return self.directory is other.directory
+
+
+@lru_cache(maxsize=256)
+def _programme_rows(snapshot):
+    directory = snapshot.directory
+    sources = {source.key: source for source in directory.sources}
+    rows = []
+    for row in directory.programmes:
+        source = sources[row.source_key]
+        rows.append(
+            (
+                {
+                    "name_en": row.name_en,
+                    "name_zh": row.name_zh,
+                    "name": row.name,
+                    "levels": list(
+                        dict.fromkeys(
+                            level for level in (row.level, *row.additional_levels) if level
+                        )
+                    ),
+                    "url": _url(row.url),
+                    "source_key": source.key,
+                    "source_url": str(source.url),
+                    "applicant_scope": row.applicant_scope,
+                    "admissions_note": row.admissions_note,
+                    "checked_on": source.checked_on.isoformat(),
+                    "source_scope": source.scope,
+                    "opportunity_id": None,
+                },
+                _directory_subject(row.name),
+                (row.unit, row.campus),
+            )
+        )
+    return tuple(rows)
+
+
+def _curated_programme(item):
+    target = item.target
+    subject = item.catalogue.subject if item.catalogue else target.major
+    return (
+        {
+            "name": item.name,
+            "name_en": item.name_en,
+            "name_zh": item.name_zh,
+            "levels": [target.qualification] if target.qualification else [],
+            "url": str(target.candidate_url),
+            "source_key": None,
+            "source_url": str(target.candidate_url),
+            "applicant_scope": None,
+            "admissions_note": None,
+            "opportunity_id": str(item.opportunity_id),
+        },
+        _display_subject(subject) if subject else None,
+        (target.programme, target.major, target.campus),
+    )
+
+
+def _programme_identity(row):
+    return (search_key(row["name"]), (row["url"] or "").rstrip("/"), tuple(row["levels"]))
+
+
+def _country_options(service):
+    destinations = {
+        country_key(profile.country): profile.country
+        for profile in service.university_profiles.values()
+    }
+    for item in service.catalogue.values():
+        destination = item.target.country
+        key = country_key(destination)
+        if key in COUNTRIES:
+            destinations.setdefault(key, COUNTRIES[key][0])
+    return sorted(destinations.values(), key=search_key)
+
+
+def _university_groups(service, country, selected_id):
+    award_counts = scholarship_directory_counts(service.university_profiles.values())
+    summaries = {row["university_id"]: row for row in service.universities()}
+    curated = {}
+    for item in service.catalogue.values():
+        if item.kind == "programme":
+            curated.setdefault(item.university_id, []).append(item)
+    for university_id, profile in service.university_profiles.items():
+        indexed_rows = curated.pop(university_id, [])
+        if selected_id and university_id != selected_id:
+            continue
+        if country and country != country_key(profile.country):
+            continue
+        directory = read_programme_directory(profile, copy=False)
+        rows = list(_programme_rows(_SnapshotKey(directory)))
+        # An explicitly restricted directory route must retain that restriction even
+        # if an indexed opportunity uses the same official link and degree.
+        directory_indices = {
+            _programme_identity(row): index for index, (row, _, _) in enumerate(rows) if row["url"]
+        }
+        for item in indexed_rows:
+            row, subject, extra = _curated_programme(item)
+            index = directory_indices.get(_programme_identity(row))
+            if index is None:
+                rows.append((row, subject, extra))
+            else:
+                directory_row, directory_subject, directory_extra = rows[index]
+                rows[index] = (
+                    {
+                        **directory_row,
+                        "opportunity_id": row["opportunity_id"],
+                        "name_en": directory_row.get("name_en") or row.get("name_en"),
+                        "name_zh": directory_row.get("name_zh") or row.get("name_zh"),
+                    },
+                    subject or directory_subject,
+                    (*directory_extra, *extra),
+                )
+        summary = summaries.get(str(university_id)) or {
+            **profile.model_dump(mode="json"),
+            "programme_ids": [],
+            "award_ids": [],
+            "programme_count": 0,
+            "award_count": 0,
+        }
+        summary["scholarship_directory_count"] = award_counts.get(university_id)
+        yield summary, profile.country, rows, len(directory.programmes)
+    for university_id, items in curated.items():
+        if selected_id and university_id != selected_id:
+            continue
+        if university_id is not None:
+            summary = summaries[str(university_id)]
+            if not country or country == country_key(summary["country"]):
+                yield summary, summary["country"], list(map(_curated_programme, items)), None
+        else:
+            for item in items:
+                destination = item.target.country
+                if not country or country == country_key(destination):
+                    yield None, destination, [_curated_programme(item)], None
+
+
+def _university_results(service, query, country, degree, subject, university_id, programme_offset):
+    degrees, subjects, results = set(), set(), []
+    translations = academic_names()
+    for university, destination, rows, directory_count in _university_groups(
+        service, country, university_id
+    ):
+        identity = (
+            (university["name"], university.get("name_zh"), *university.get("aliases", ()))
+            if university
+            else ()
+        )
+        institution_terms = (*identity, *COUNTRIES.get(country_key(destination), (destination,)))
+        institution_match = _programme_matches(query, *institution_terms)
+        matches = []
+        for row, row_subject, extra in rows:
+            degrees.update(row["levels"])
+            if row_subject:
+                subjects.add(row_subject)
+            if degree and degree not in row["levels"]:
+                continue
+            if subject and (not row_subject or not subject_matches(subject, row_subject)):
+                continue
+            if query and not _programme_matches(
+                query,
+                *institution_terms,
+                row["name"],
+                translations.get(row["name"]),
+                row.get("name_en"),
+                row.get("name_zh"),
+                *extra,
+                row_subject,
+                *SUBJECTS.get(row_subject, ()),
+            ):
+                continue
+            matches.append(row)
+        if matches or (university and not degree and not subject and institution_match):
+            results.append(
+                (
+                    search_key(university["name"] if university else matches[0]["name"]),
+                    {
+                        "university": {
+                            **university,
+                            "programme_directory_count": directory_count,
+                        }
+                        if university
+                        else None,
+                        "country": destination,
+                        "programme_contributed_match": bool(
+                            matches
+                            and (degree or subject or not institution_match or not university)
+                        ),
+                        "matching_programme_offset": programme_offset,
+                        "matching_programmes": matches[
+                            programme_offset : programme_offset + PROGRAMME_PREVIEW_LIMIT
+                        ],
+                        "matching_programme_count": len(matches),
+                    },
+                )
+            )
+    results.sort(key=lambda result: result[0])
+    return [result for _, result in results], {
+        "degrees": [degree for degree in DEGREES if degree in degrees],
+        "subjects": sorted(subjects, key=search_key),
+    }
+
+
+class _AwardMatch(NamedTuple):
+    title: str
+    url: str
+    university_id: str | None
+    university_name: str | None
+    country: str | None
+    checked_on: str | None
+    listing: ListedScholarship | None = None
+    opportunity_id: str | None = None
+    title_en: str | None = None
+    title_zh: str | None = None
+    detail: ScholarshipDetail | None = None
+    details_status: str = "not_indexed"
+    listing_country: str | None = None
+
+    def result(self, key):
+        return {
+            "id": str(uuid5(NAMESPACE_URL, f"lumio:explore:award:{key}")),
+            "title": self.title,
+            "title_en": self.title_en,
+            "title_zh": self.title_zh,
+            "url": self.url,
+            "source_url": str(self.listing.source_url) if self.listing else self.url,
+            "university_id": self.university_id,
+            "university_name": self.university_name,
+            "country": self.country,
+            "listing_country": self.listing_country or self.country,
+            "scope_note": self.listing.scope_note if self.listing else None,
+            "call_status": self.listing.call_status if self.listing else None,
+            "destination_is_external": (
+                self.listing.destination_is_external if self.listing else False
+            ),
+            "applicant_scope": self.listing.applicant_scope if self.listing else None,
+            "not_expected_for_new_entrants_in": (
+                self.listing.not_expected_for_new_entrants_in if self.listing else None
+            ),
+            "closes_on": (
+                self.listing.closes_on.isoformat()
+                if self.listing and self.listing.closes_on
+                else None
+            ),
+            "opportunity_id": self.opportunity_id,
+            "checked_on": self.checked_on,
+            "details": public_scholarship_detail(self.detail) if self.detail else None,
+            "details_status": self.details_status,
+        }
+
+
+@lru_cache(maxsize=256)
+def _scholarship_rows(snapshot, university_id, university_name, country):
+    directory = snapshot.directory
+    checked_on = directory.checked_on.isoformat()
+    rows = []
+    for listing in directory.awards:
+        url = str(listing.url)
+        key = (_search_value(listing.title), url.rstrip("/"), university_id)
+        rows.append(
+            (
+                key,
+                _AwardMatch(
+                    listing.title,
+                    url,
+                    university_id,
+                    university_name,
+                    listing.destination_country if listing.destination_is_external else country,
+                    listing.checked_on.isoformat() if listing.checked_on else checked_on,
+                    listing,
+                    title_en=listing.title_en,
+                    title_zh=listing.title_zh,
+                    listing_country=country,
+                ),
+            )
+        )
+    return tuple(rows)
+
+
+def _scholarship_results(service, query, country):
+    awards = {}
+    directory_awards = {}
+    translations = academic_names()
+    for profile in service.university_profiles.values():
+        directory = read_scholarship_directory(profile)
+        if directory is None:
+            continue
+        try:
+            details = {
+                (row.title, str(row.url), str(row.source_url)): row
+                for row in read_scholarship_details(profile)
+            }
+            missing_status = "not_indexed"
+        except (OSError, ValueError):
+            details = {}
+            missing_status = "unavailable"
+        rows = _scholarship_rows(
+            _SnapshotKey(directory), str(profile.university_id), profile.name, profile.country
+        )
+        for key, award in rows:
+            detail = details.get((award.title, award.url, str(award.listing.source_url)))
+            if detail:
+                award = award._replace(
+                    detail=detail,
+                    details_status="available",
+                )
+            elif missing_status == "unavailable":
+                award = award._replace(details_status=missing_status)
+            directory_awards[key] = award
+            if country and country != country_key(award.country):
+                continue
+            if query and not _text_matches(
+                query, award.title, award.title_en, award.title_zh,
+                translations.get(award.title),
+            ):
+                continue
+            awards[key] = award
+    for item in service.catalogue.values():
+        if item.kind != "scholarship" or (
+            query
+            and not _text_matches(
+                query, item.name, item.name_en, item.name_zh, translations.get(item.name)
+            )
+        ):
+            continue
+        profile = service.university_profiles.get(item.university_id)
+        university_id = str(item.university_id) if item.university_id else None
+        url = str(item.target.candidate_url)
+        key = (_search_value(item.name), url.rstrip("/"), university_id or "")
+        record = directory_awards.get(key)
+        # "Multiple countries" is an unstructured scope label.
+        destination = (
+            record.country if record is not None
+            else profile.country if profile else item.target.country
+        )
+        if not profile and country_key(destination) not in COUNTRIES:
+            destination = None
+        if country and country != country_key(destination):
+            continue
+        if record is None:
+            name = profile.name if profile else item.target.institution if university_id else None
+            checked_on = item.catalogue.checked_at.date().isoformat() if item.catalogue else None
+            record = _AwardMatch(
+                item.name,
+                url,
+                university_id,
+                name,
+                destination,
+                checked_on,
+                title_en=item.name_en,
+                title_zh=item.name_zh,
+            )
+        awards[key] = record._replace(
+            opportunity_id=str(item.opportunity_id),
+            title_en=record.title_en or item.name_en,
+            title_zh=record.title_zh or item.name_zh,
+        )
+    return sorted(awards.items())
+
+
+def explore(
+    service,
+    *,
+    tab,
+    query="",
+    country=None,
+    degree=None,
+    subject=None,
+    offset=0,
+    limit=25,
+    university_id=None,
+    programme_offset=0,
+):
+    country = country_key(country)
+    if tab == "universities":
+        items, facets = _university_results(
+            service,
+            _programme_search_value(query).split(),
+            country,
+            degree,
+            subject,
+            university_id,
+            programme_offset,
+        )
+    else:
+        items = _scholarship_results(service, search_key(query).split(), country)
+        facets = {"degrees": [], "subjects": []}
+    page = items[offset : offset + limit]
+    return {
+        "items": page if tab == "universities" else [row.result(key) for key, row in page],
+        "total": len(items),
+        "offset": offset,
+        "limit": limit,
+        "facets": {**facets, "countries": _country_options(service)},
+    }

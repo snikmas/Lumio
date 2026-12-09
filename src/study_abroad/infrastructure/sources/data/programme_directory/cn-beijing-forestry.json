@@ -1,0 +1,3121 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-forestry",
+  "sources": [
+    {
+      "key": "directory-08186eecc0b5",
+      "label": "北京林业大学教务处→专业培养",
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 69 accepted listings. Original source title: 北京林业大学教务处→专业培养. Table/section headings: as published. Source link labels: 北京林业大学本科专业设置一览表 （2022年）按学科门类. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-895f5b983c35",
+      "label": "北京林业大学教务处→专业培养",
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 69 accepted listings. Original source title: 北京林业大学教务处→专业培养. Table/section headings: as published. Source link labels: 北京林业大学本科专业设置一览表（2022年）按学院. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-db1ea83e99d4",
+      "label": "BFU International College Official Website",
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 46 accepted listings. Original source title: BFU International College Official Website. Table/section headings: as published. Source link labels: Undergraduate. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-a20d15d32c81",
+      "label": "协同培养专项合作单位招生专业目录.xlsx — Sheet1",
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 10 accepted listings. Original source title: 协同培养专项合作单位招生专业目录.xlsx — Sheet1. Table/section headings: 协同培养专项合作单位招生专业目录.xlsx — Sheet1. Source link labels: 协同培养专项合作单位招生专业目录.xlsx. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-65c263405df4",
+      "label": "BFU International College Official Website",
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 75 accepted listings. Original source title: BFU International College Official Website. Table/section headings: as published. Source link labels: · Master's Degree Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-b6c589ff6c32",
+      "label": "BFU International College Official Website",
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 33 accepted listings. Original source title: BFU International College Official Website. Table/section headings: as published. Source link labels: · Ph.D Degree Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2021年新增，2022年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 原“计算机科学与技术（物联网）”2017年实体化，2018年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "数字媒体技术",
+      "name_zh": "数字媒体技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2018年新增，2019年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "包装工程",
+      "name_zh": "包装工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2020级取消大类招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "木材科学与工程",
+      "name_zh": "木材科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "木材科学与工程（木结构材料与工程）",
+      "name_zh": "木材科学与工程（木结构材料与工程）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林产化工",
+      "name_zh": "林产化工",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林产化工（制浆造纸方向）",
+      "name_zh": "林产化工（制浆造纸方向）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林产化工（生物质能源科学与工程）",
+      "name_zh": "林产化工（生物质能源科学与工程）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2017年新增，2018年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "家具设计与工程",
+      "name_zh": "家具设计与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2021年实体化，2022年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2021年实体化，2022年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "园艺（观赏园艺）",
+      "name_zh": "园艺（观赏园艺）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "野生动物与自然保护区管理",
+      "name_zh": "野生动物与自然保护区管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "野生动物与自然保护区管理（森林康养方向）",
+      "name_zh": "野生动物与自然保护区管理（森林康养方向）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2017年新增，2018年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "水土保持与荒漠化防治",
+      "name_zh": "水土保持与荒漠化防治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林学（城市林业）",
+      "name_zh": "林学（城市林业）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "森林保护",
+      "name_zh": "森林保护",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "经济林",
+      "name_zh": "经济林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2018年新增，2019年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "草业科学(草坪科学与管理)",
+      "name_zh": "草业科学(草坪科学与管理)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "草坪科学与工程",
+      "name_zh": "草坪科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2021年新增，2022年开始招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "信息管理与信息系统（管理信息）",
+      "name_zh": "信息管理与信息系统（管理信息）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2018级起归入工商管理类",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "物业管理",
+      "name_zh": "物业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2018年按梁希班培养",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2021级取消大类招生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2013级工学学位",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "生物技术（中加合作办学）",
+      "name_zh": "生物技术（中加合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "木材科学与工程（中加合作办学）",
+      "name_zh": "木材科学与工程（中加合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林学（森林防火）",
+      "name_zh": "林学（森林防火）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 已停招，无在校生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "草业科学(中美合作办学)",
+      "name_zh": "草业科学(中美合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 已停招，无在校生",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391870.html",
+      "admissions_note": "2022 published table: 备注: 2021年申请撤销",
+      "source_key": "directory-08186eecc0b5"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "林学（城市林业）",
+      "name_zh": "林学（城市林业）",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "森林保护",
+      "name_zh": "森林保护",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "经济林",
+      "name_zh": "经济林",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2018年新增，2019年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "园艺（观赏园艺）",
+      "name_zh": "园艺（观赏园艺）",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "园林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "水土保持与荒漠化防治",
+      "name_zh": "水土保持与荒漠化防治",
+      "level": "bachelor",
+      "unit": "水保学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": "水保学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "水保学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "物业管理",
+      "name_zh": "物业管理",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2018级起归入工商管理类",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "信息管理与信息系统（管理信息）",
+      "name_zh": "信息管理与信息系统（管理信息）",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2018年按梁希班培养",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经管学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生物学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生物学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": "生物学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "木材科学与工程",
+      "name_zh": "木材科学与工程",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "木材科学与工程（木结构材料与工程）",
+      "name_zh": "木材科学与工程（木结构材料与工程）",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "家具设计与工程",
+      "name_zh": "家具设计与工程",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2021年实体化，2022年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "包装工程",
+      "name_zh": "包装工程",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2020级取消大类招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "林产化工",
+      "name_zh": "林产化工",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "林产化工（制浆造纸方向）",
+      "name_zh": "林产化工（制浆造纸方向）",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "林产化工（生物质能源科学与工程）",
+      "name_zh": "林产化工（生物质能源科学与工程）",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2017年新增，2018年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外语学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": "外语学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外语学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 原“计算机科学与技术（物联网）”2017年实体化，2018年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "数字媒体技术",
+      "name_zh": "数字媒体技术",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2018年新增，2019年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "野生动物与自然保护区管理",
+      "name_zh": "野生动物与自然保护区管理",
+      "level": "bachelor",
+      "unit": "保护学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "野生动物与自然保护区管理（森林康养方向）",
+      "name_zh": "野生动物与自然保护区管理（森林康养方向）",
+      "level": "bachelor",
+      "unit": "保护学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2017年新增，2018年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "保护学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2021年新增，2022年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": "环境学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2013级工学学位",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2021级取消大类招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "草业科学(草坪科学与管理)",
+      "name_zh": "草业科学(草坪科学与管理)",
+      "level": "bachelor",
+      "unit": "草学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "草坪科学与工程",
+      "name_zh": "草坪科学与工程",
+      "level": "bachelor",
+      "unit": "草学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2021年新增，2022年开始招生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "生物技术（中加合作办学）",
+      "name_zh": "生物技术（中加合作办学）",
+      "level": "bachelor",
+      "unit": "生物学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "木材科学与工程（中加合作办学）",
+      "name_zh": "木材科学与工程（中加合作办学）",
+      "level": "bachelor",
+      "unit": "材料学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "草业科学(中美合作办学)",
+      "name_zh": "草业科学(中美合作办学)",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 已停招，无在校生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "林学（森林防火）",
+      "name_zh": "林学（森林防火）",
+      "level": "bachelor",
+      "unit": "林学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 已停招，无在校生",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://jwc.bjfu.edu.cn/jxjh/391868.html",
+      "admissions_note": "2022 published table: 备注: 2021年申请撤销",
+      "source_key": "directory-895f5b983c35"
+    },
+    {
+      "name": "Network Engineering",
+      "name_en": "Network Engineering",
+      "level": "bachelor",
+      "unit": "School of Information Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Digital Media",
+      "name_en": "Digital Media",
+      "level": "bachelor",
+      "unit": "School of Information Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Technology",
+      "name_en": "Technology",
+      "level": "bachelor",
+      "unit": "School of Information Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Landscape Gardening",
+      "name_en": "Landscape Gardening",
+      "level": "bachelor",
+      "unit": "School of Landscape Architecture",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Horticulture（Integration of Science and Education）",
+      "name_en": "Horticulture（Integration of Science and Education）",
+      "level": "bachelor",
+      "unit": "School of Landscape Architecture",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Urban and Rural Planning",
+      "name_en": "Urban and Rural Planning",
+      "level": "bachelor",
+      "unit": "School of Landscape Architecture",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Landscape Architecture",
+      "name_en": "Landscape Architecture",
+      "level": "bachelor",
+      "unit": "School of Landscape Architecture",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Mechanical Design, Manufacturing and Automation",
+      "name_en": "Mechanical Design, Manufacturing and Automation",
+      "level": "bachelor",
+      "unit": "School of Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Electrical Engineering and Automation",
+      "name_en": "Electrical Engineering and Automation",
+      "level": "bachelor",
+      "unit": "School of Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Vehicle Engineering",
+      "name_en": "Vehicle Engineering",
+      "level": "bachelor",
+      "unit": "School of Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Automation",
+      "name_en": "Automation",
+      "level": "bachelor",
+      "unit": "School of Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Wood Science and Engineering",
+      "name_en": "Wood Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Materials Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Furniture Design and",
+      "name_en": "Furniture Design and",
+      "level": "bachelor",
+      "unit": "School of Materials Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Engineering",
+      "name_en": "Engineering",
+      "level": "bachelor",
+      "unit": "School of Materials Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Geographic Information Science (GIS)",
+      "name_en": "Geographic Information Science (GIS)",
+      "level": "bachelor",
+      "unit": "School of Forestry",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Forestry",
+      "name_en": "Forestry",
+      "level": "bachelor",
+      "unit": "School of Forestry",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Forest Protection",
+      "name_en": "Forest Protection",
+      "level": "bachelor",
+      "unit": "School of Forestry",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Water Supply and Drainage Science and Engineering",
+      "name_en": "Water Supply and Drainage Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Environmental Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Environmental Engineering",
+      "name_en": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": "School of Environmental Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Carbon Storage Science and Engineering",
+      "name_en": "Carbon Storage Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Environmental Science and Engineering",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Wild Animals and Nature Reserve Management",
+      "name_en": "Wild Animals and Nature Reserve Management",
+      "level": "bachelor",
+      "unit": "School of Ecology and Nature Conservation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": "bachelor",
+      "unit": "School of Biological Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Biosciencal Science",
+      "name_en": "Biosciencal Science",
+      "level": "bachelor",
+      "unit": "School of Biological Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Food Science and Engineering",
+      "name_en": "Food Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Biological Science and Technology",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Agriculture and",
+      "name_en": "Agriculture and",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Forest Economics",
+      "name_en": "Forest Economics",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Management",
+      "name_en": "Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "International Economics and Trade",
+      "name_en": "International Economics and Trade",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Accounting",
+      "name_en": "Accounting",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Human Resource Management",
+      "name_en": "Human Resource Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Property Management",
+      "name_en": "Property Management",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Statistics",
+      "name_en": "Statistics",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Finance",
+      "name_en": "Finance",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Digital Economy",
+      "name_en": "Digital Economy",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Big Data Management And Application",
+      "name_en": "Big Data Management And Application",
+      "level": "bachelor",
+      "unit": "School of Economics and Management",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Grassland Science",
+      "name_en": "Grassland Science",
+      "level": "bachelor",
+      "unit": "School of Grassland Science",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Art Design",
+      "name_en": "Art Design",
+      "level": "bachelor",
+      "unit": "School of Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Product Design",
+      "name_en": "Product Design",
+      "level": "bachelor",
+      "unit": "School of Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Environmental Design",
+      "name_en": "Environmental Design",
+      "level": "bachelor",
+      "unit": "School of Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Visual Communication Design",
+      "name_en": "Visual Communication Design",
+      "level": "bachelor",
+      "unit": "School of Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Digital Media Art",
+      "name_en": "Digital Media Art",
+      "level": "bachelor",
+      "unit": "School of Art",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Soil & Water",
+      "name_en": "Soil & Water",
+      "level": "bachelor",
+      "unit": "School of Soil and Water Conservation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Conservation",
+      "name_en": "Conservation",
+      "level": "bachelor",
+      "unit": "School of Soil and Water Conservation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "and Desertification",
+      "name_en": "and Desertification",
+      "level": "bachelor",
+      "unit": "School of Soil and Water Conservation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "Combating",
+      "name_en": "Combating",
+      "level": "bachelor",
+      "unit": "School of Soil and Water Conservation",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/UndergraduatePrograms1/index.htm",
+      "source_key": "directory-db1ea83e99d4"
+    },
+    {
+      "name": "农业工程与信息技术（全日制专业学位）",
+      "name_zh": "农业工程与信息技术（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "林业（全日制专业学位）",
+      "name_zh": "林业（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "生物与医药（全日制专业学位）",
+      "name_zh": "生物与医药（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "食品与营养（全日制专业学位）",
+      "name_zh": "食品与营养（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "电子信息（全日制专业学位）",
+      "name_zh": "电子信息（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "机械（全日制专业学位）",
+      "name_zh": "机械（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "材料与化工（全日制专业学位）",
+      "name_zh": "材料与化工（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "农村发展（全日制专业学位）",
+      "name_zh": "农村发展（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "资源与环境（全日制专业学位）",
+      "name_zh": "资源与环境（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "农艺与种业（全日制专业学位）",
+      "name_zh": "农艺与种业（全日制专业学位）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://graduate.bjfu.edu.cn/docs/2026-10/776c8e11076449dda277700e6b0e767f.xlsx",
+      "source_key": "directory-a20d15d32c81"
+    },
+    {
+      "name": "林业经济管理",
+      "name_zh": "林业经济管理",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "自然保护区学",
+      "name_zh": "自然保护区学",
+      "level": "master",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "野生动植物保护与利用",
+      "name_zh": "野生动植物保护与利用",
+      "level": "master",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "水土保持与荒漠化防治学",
+      "name_zh": "水土保持与荒漠化防治学",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "风景园林（专业学位）",
+      "name_zh": "风景园林（专业学位）",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "城乡规划（专业学位）",
+      "name_zh": "城乡规划（专业学位）",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": "master",
+      "unit": "草业与草原学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "材料与化工（全日制专业学位）",
+      "name_zh": "材料与化工（全日制专业学位）",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "木材科学与技术",
+      "name_zh": "木材科学与技术",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林产化学加工工程",
+      "name_zh": "林产化学加工工程",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生物质能源与材料",
+      "name_zh": "生物质能源与材料",
+      "level": "master",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "农艺与种业（全日制专业学位）",
+      "name_zh": "农艺与种业（全日制专业学位）",
+      "level": "master",
+      "unit": "草业与草原学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": "master",
+      "unit": "草业与草原学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "master",
+      "unit": "环境科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "资源与环境（全日制专业学位）",
+      "name_zh": "资源与环境（全日制专业学位）",
+      "level": "master",
+      "unit": "环境科学与工程学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "会计（专业学位）",
+      "name_zh": "会计（专业学位）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "国际商务（专业学位）",
+      "name_zh": "国际商务（专业学位）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "农村发展（专业学位）",
+      "name_zh": "农村发展（专业学位）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "应用统计（专业学位）",
+      "name_zh": "应用统计（专业学位）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "金融（专业学位）",
+      "name_zh": "金融（专业学位）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "农业工程与信息技术（专业学位）",
+      "name_zh": "农业工程与信息技术（专业学位）",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "土壤学",
+      "name_zh": "土壤学",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "城市林业",
+      "name_zh": "城市林业",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "森林保护学",
+      "name_zh": "森林保护学",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "森林培育",
+      "name_zh": "森林培育",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "森林学",
+      "name_zh": "森林学",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "森林经理学",
+      "name_zh": "森林经理学",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "地图学与地理信息系统",
+      "name_zh": "地图学与地理信息系统",
+      "level": "master",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "应用心理（专业学位）",
+      "name_zh": "应用心理（专业学位）",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "心理学",
+      "name_zh": "心理学",
+      "level": "master",
+      "unit": "人文社会科学学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "自然保护区学",
+      "name_zh": "自然保护区学",
+      "level": "master",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "野生动植物保护与利用",
+      "name_zh": "野生动植物保护与利用",
+      "level": "master",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "食品与营养（专业学位）",
+      "name_zh": "食品与营养（专业学位）",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林木遗传育种",
+      "name_zh": "林木遗传育种",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "动物学",
+      "name_zh": "动物学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "植物学",
+      "name_zh": "植物学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "计算生物学与生物信息学",
+      "name_zh": "计算生物学与生物信息学",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "生物与医药（专业学位）",
+      "name_zh": "生物与医药（专业学位）",
+      "level": "master",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "水土保持与荒漠化防治学",
+      "name_zh": "水土保持与荒漠化防治学",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "地理学",
+      "name_zh": "地理学",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "土木水利（专业学位）",
+      "name_zh": "土木水利（专业学位）",
+      "level": "master",
+      "unit": "水土保持学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "信息科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "电子信息（专业学位）",
+      "name_zh": "电子信息（专业学位）",
+      "level": "master",
+      "unit": "信息科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "大数据工程",
+      "name_zh": "大数据工程",
+      "level": "master",
+      "unit": "信息科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "大数据技术与工程",
+      "name_zh": "大数据技术与工程",
+      "level": "master",
+      "unit": "信息科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "风景园林（专业学位）",
+      "name_zh": "风景园林（专业学位）",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "城乡规划（专业学位）",
+      "name_zh": "城乡规划（专业学位）",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "园林植物与观赏园艺",
+      "name_zh": "园林植物与观赏园艺",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "城乡规划学",
+      "name_zh": "城乡规划学",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "master",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "level": "master",
+      "unit": "艺术设计学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "设计（专业学位）",
+      "name_zh": "设计（专业学位）",
+      "level": "master",
+      "unit": "艺术设计学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "美术与书法（专业学位）",
+      "name_zh": "美术与书法（专业学位）",
+      "level": "master",
+      "unit": "艺术设计学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业装备与信息化",
+      "name_zh": "林业装备与信息化",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "林业电气化与自动化",
+      "name_zh": "林业电气化与自动化",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "电子信息（全日制专业学位）",
+      "name_zh": "电子信息（全日制专业学位）",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "机械（全日制专业学位）",
+      "name_zh": "机械（全日制专业学位）",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/MastersDegreePrograms1/index.htm",
+      "source_key": "directory-65c263405df4"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "phd",
+      "unit": "经济管理学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "自然保护区学",
+      "name_zh": "自然保护区学",
+      "level": "phd",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "野生动植物保护与利用",
+      "name_zh": "野生动植物保护与利用",
+      "level": "phd",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "phd",
+      "unit": "生态与自然保护学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "水土保持与荒漠化防治学",
+      "name_zh": "水土保持与荒漠化防治学",
+      "level": "phd",
+      "unit": "水土保持学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "phd",
+      "unit": "水土保持学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": "phd",
+      "unit": "草业与草原学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "生态环境工程",
+      "name_zh": "生态环境工程",
+      "level": "phd",
+      "unit": "环境科学与工程学院",
+      "languages": [
+        "英语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "风景园林（专业）",
+      "name_zh": "风景园林（专业）",
+      "level": "phd",
+      "unit": "园林学院",
+      "languages": [
+        "英语、汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "木材科学与技术",
+      "name_zh": "木材科学与技术",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林产化学加工工程",
+      "name_zh": "林产化学加工工程",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "生物质能源与材料",
+      "name_zh": "生物质能源与材料",
+      "level": "phd",
+      "unit": "材料科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "城市林业",
+      "name_zh": "城市林业",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "森林保护学",
+      "name_zh": "森林保护学",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "森林土壤学",
+      "name_zh": "森林土壤学",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "森林培育",
+      "name_zh": "森林培育",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "森林学",
+      "name_zh": "森林学",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "森林经理学",
+      "name_zh": "森林经理学",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "智慧林业",
+      "name_zh": "智慧林业",
+      "level": "phd",
+      "unit": "林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林木遗传育种",
+      "name_zh": "林木遗传育种",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "森林生物资源利用",
+      "name_zh": "森林生物资源利用",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "植物学",
+      "name_zh": "植物学",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "计算生物学与生物信息学",
+      "name_zh": "计算生物学与生物信息学",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林业（专业学位）",
+      "name_zh": "林业（专业学位）",
+      "level": "phd",
+      "unit": "生物科学与技术学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "园林植物与观赏园艺",
+      "name_zh": "园林植物与观赏园艺",
+      "level": "phd",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "城乡人居生态环境学",
+      "name_zh": "城乡人居生态环境学",
+      "level": "phd",
+      "unit": "园林学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "phd",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林业电气化与自动化",
+      "name_zh": "林业电气化与自动化",
+      "level": "phd",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    },
+    {
+      "name": "林业装备与信息化",
+      "name_zh": "林业装备与信息化",
+      "level": "phd",
+      "unit": "工学院",
+      "languages": [
+        "汉语"
+      ],
+      "url": "https://ic.bjfu.edu.cn/Programs/DegreePrograms/DegreePrograms1/index.htm",
+      "source_key": "directory-b6c589ff6c32"
+    }
+  ]
+}

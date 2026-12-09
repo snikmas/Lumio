@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-science-technology",
+  "sources": [
+    {
+      "key": "directory-04a5895b8155",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/7a574bf57214495aa87b81647650f3da.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 39 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Undergraduate Admission Brochure for International Students. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-41fa14db5da8",
+      "label": "Beijing University of science and technology International Student Center",
+      "url": "https://iscen.ustb.edu.cn/Admissions/951ee6d7c57f450c8f9781e85e333e5f.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 47 accepted listings. Original source title: Beijing University of science and technology International Student Center. Table/section headings: 2027 Master's Programs. Source link labels: 2027 Master's Programs. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Resources and Safety Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Future Urban Studies",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Metallurgical and Ecological Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Materials Science and Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Mechanical Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Energy and Environmental Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Automation and Electrical Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Intelligent Science and Technology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Computer and Communication Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Mathematics and Physics",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Chemical and Biological Engineering",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Economics and Management",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Humanities and Social Science",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Foreign Studies",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-04a5895b8155"
+    },
+    {
+      "name": "School of Marxism",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Institute for Cultural Heritage and History of Science & Technology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "School of Advanced Agricultural Sciences",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-41fa14db5da8"
+    },
+    {
+      "name": "Collaborative Innovation Center of Steel Technology",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-41fa14db5da8"
+    }
+  ]
+}

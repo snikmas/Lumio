@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-mining-beijing",
+  "sources": [
+    {
+      "key": "gap-unit-9d261926e3d46672",
+      "label": "学院设置",
+      "url": "https://www.cumtb.edu.cn/xysz.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. These13labels are not an exhaustiveprogrammecatalogue. Existing2PhDrows are a jointlytrainedroute,not universitywide coverage."
+    }
+  ],
+  "units": [
+    {
+      "name": "能源与矿业学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "应急管理与安全工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "地球科学与测绘工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "化学与环境工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "机械与电气工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "力学与土木工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "文法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "体育教研部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    },
+    {
+      "name": "继续教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-9d261926e3d46672",
+      "parent": null
+    }
+  ]
+}

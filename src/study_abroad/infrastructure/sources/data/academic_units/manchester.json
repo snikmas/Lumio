@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "key": "manchester",
+  "sources": [
+    {
+      "key": "faculties-schools",
+      "label": "Manchester Faculties and Schools",
+      "url": "https://www.manchester.ac.uk/about/structure/faculties-schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The published three faculties and their named schools, with listed departments and divisions where available."
+    },
+    {
+      "key": "research-institutes",
+      "label": "Manchester Research Institutes",
+      "url": "https://www.manchester.ac.uk/research/structure/institutes/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Named interdisciplinary institutes and centres listed on the university research structure page."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Biology, Medicine and Health",
+      "kind": "faculty",
+      "url": "https://www.bmh.manchester.ac.uk/",
+      "source_key": "faculties-schools",
+      "parent": null
+    },
+    {
+      "name": "School of Biological Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Biology, Medicine and Health"
+    },
+    {
+      "name": "Division of Cell Matrix Biology and Regenerative Medicine",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-cell-matrix-biology--regenerative-medicine(3a367b53-51f1-424b-9351-7f1a5f561fed).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Biological Sciences"
+    },
+    {
+      "name": "Division of Evolution, Infection and Genomics",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-evolution--genomic-sciences(87cfa5ff-5660-41e2-9a3a-308bc423f75a).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Biological Sciences"
+    },
+    {
+      "name": "Division of Immunology, Immunity to Infection and Respiratory Medicine",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-infection-immunity--respiratory-medicine(7973f195-20f8-4d58-9b84-c45c7b26880c).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Biological Sciences"
+    },
+    {
+      "name": "Division of Molecular and Cellular Function",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-molecular--cellular-function(9e72f880-7672-4a20-8287-274f88f17f5f).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Biological Sciences"
+    },
+    {
+      "name": "Division of Musculoskeletal and Dermatological Sciences",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-musculoskeletal--dermatological-sciences(4040da72-b4fc-41f8-86f4-bea0a665a52a).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Biological Sciences"
+    },
+    {
+      "name": "Division of Neuroscience",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-neuroscience--experimental-psychology(56df8793-4074-4d32-b197-a40989cfefc7).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Biological Sciences"
+    },
+    {
+      "name": "School of Medical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Biology, Medicine and Health"
+    },
+    {
+      "name": "Division of Cancer Sciences",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-cancer-sciences(0b0cf147-3dc8-4f46-a374-27dd6cca92f3).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Medical Sciences"
+    },
+    {
+      "name": "Division of Cardiovascular Sciences",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-cardiovascular-sciences(1b40ba1a-2d60-4471-9531-a1b4ab2aa1ba).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Medical Sciences"
+    },
+    {
+      "name": "Division of Dentistry",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-dentistry(2c1c06cf-571b-4ad2-a72a-a5f92a78681e).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Medical Sciences"
+    },
+    {
+      "name": "Division of Developmental Biology and Medicine",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-developmental-biology--medicine(cbb929a8-5dfb-4bf1-aadf-77ae97d6cabe).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Medical Sciences"
+    },
+    {
+      "name": "Division of Integrative Physiology",
+      "kind": "division",
+      "url": "https://research.manchester.ac.uk/en/organisations/division-of-integrative-physiology/",
+      "source_key": "faculties-schools",
+      "parent": "School of Medical Sciences"
+    },
+    {
+      "name": "Division of Medical Education",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-medical-education(e9587e0f-8a87-486c-a108-9e5f3b88e496).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Medical Sciences"
+    },
+    {
+      "name": "School of Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Biology, Medicine and Health"
+    },
+    {
+      "name": "Division of Psychology, Communication and Human Neuroscience",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-human-communication-development--hearing(99281489-4997-4a79-83bd-9d2ad66510c1).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Health Sciences"
+    },
+    {
+      "name": "Division of Informatics, Imaging and Data Sciences",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-informatics-imaging--data-sciences(3508b831-4d64-4f79-8790-a50df943742c).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Health Sciences"
+    },
+    {
+      "name": "Division of Nursing, Midwifery and Social Work",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-nursing-midwifery--social-work(49b5608c-437f-4d6d-8352-d44739565a52).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Health Sciences"
+    },
+    {
+      "name": "Division of Pharmacy and Optometry",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-pharmacy--optometry(92ec216d-1e7a-411b-aaae-317c29e3cf88).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Health Sciences"
+    },
+    {
+      "name": "Division of Population Health, Health Services Research and Primary Care",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-population-health-health-services-research--primary-care(19db7129-c98b-4029-a819-8c5ffe20e845).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Health Sciences"
+    },
+    {
+      "name": "Division of Psychology and Mental Health",
+      "kind": "division",
+      "url": "https://www.research.manchester.ac.uk/portal/en/facultiesandschools/division-of-psychology--mental-health(cf85ad37-263c-4ff9-8bfc-951018e094da).html",
+      "source_key": "faculties-schools",
+      "parent": "School of Health Sciences"
+    },
+    {
+      "name": "Faculty of Science and Engineering",
+      "kind": "faculty",
+      "url": "https://www.se.manchester.ac.uk/",
+      "source_key": "faculties-schools",
+      "parent": null
+    },
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Science and Engineering"
+    },
+    {
+      "name": "Department of Civil Engineering and Management",
+      "kind": "department",
+      "url": "https://www.se.manchester.ac.uk/cem/",
+      "source_key": "faculties-schools",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Chemical Engineering",
+      "kind": "department",
+      "url": "https://www.se.manchester.ac.uk/ce/",
+      "source_key": "faculties-schools",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Computer Science",
+      "kind": "department",
+      "url": "https://www.manchester.ac.uk/cs",
+      "source_key": "faculties-schools",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Electrical and Electronic Engineering",
+      "kind": "department",
+      "url": "https://www.se.manchester.ac.uk/eee/",
+      "source_key": "faculties-schools",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Department of Mechanical and Aerospace Engineering",
+      "kind": "department",
+      "url": "https://www.se.manchester.ac.uk/mae/",
+      "source_key": "faculties-schools",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "School of Natural Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Science and Engineering"
+    },
+    {
+      "name": "Department of Chemistry",
+      "kind": "department",
+      "url": "https://www.chemistry.manchester.ac.uk/",
+      "source_key": "faculties-schools",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "Department of Earth and Environmental Sciences",
+      "kind": "department",
+      "url": "https://www.ees.manchester.ac.uk/",
+      "source_key": "faculties-schools",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "Department of Materials",
+      "kind": "department",
+      "url": "https://www.manchester.ac.uk/materials",
+      "source_key": "faculties-schools",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "Department of Mathematics",
+      "kind": "department",
+      "url": "https://www.manchester.ac.uk/maths",
+      "source_key": "faculties-schools",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "Department of Physics and Astronomy",
+      "kind": "department",
+      "url": "https://www.manchester.ac.uk/physics",
+      "source_key": "faculties-schools",
+      "parent": "School of Natural Sciences"
+    },
+    {
+      "name": "Faculty of Humanities",
+      "kind": "faculty",
+      "url": "https://www.manchester.ac.uk/humanities",
+      "source_key": "faculties-schools",
+      "parent": null
+    },
+    {
+      "name": "Alliance Manchester Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "School of Arts, Languages and Cultures",
+      "kind": "school",
+      "url": "https://www.alc.manchester.ac.uk/",
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "School of Environment, Education and Development",
+      "kind": "school",
+      "url": "https://www.manchester.ac.uk/seed",
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "School of Social Sciences",
+      "kind": "school",
+      "url": "https://www.manchester.ac.uk/socialsciences",
+      "source_key": "faculties-schools",
+      "parent": "Faculty of Humanities"
+    },
+    {
+      "name": "Cancer Research UK Manchester Institute",
+      "kind": "institute",
+      "url": "https://www.cruk.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Cathie Marsh Institute for Social Research",
+      "kind": "institute",
+      "url": "https://www.cmi.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Christabel Pankhurst Institute for Health Technology Research and Innovation",
+      "kind": "institute",
+      "url": "https://www.pankhurst.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Dalton Nuclear Institute",
+      "kind": "institute",
+      "url": "https://www.dalton.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Global Development Institute",
+      "kind": "institute",
+      "url": "https://www.gdi.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Henry Royce Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Humanitarian and Conflict Response Institute",
+      "kind": "institute",
+      "url": "https://www.hcri.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Institute for Data Science and Artificial Intelligence",
+      "kind": "institute",
+      "url": "https://www.idsai.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "John Rylands Research Institute and Library",
+      "kind": "institute",
+      "url": "https://www.jrri.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Lydia Becker Institute of Immunology and Inflammation",
+      "kind": "institute",
+      "url": "https://www.bmh.manchester.ac.uk/research/domains/infection-immunity-inflammation-repair/immunology/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Manchester Cancer Research Centre",
+      "kind": "centre",
+      "url": "https://www.mcrc.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Manchester Environmental Research Institute",
+      "kind": "institute",
+      "url": "https://www.meri.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Manchester Institute of Biotechnology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Manchester Institute of Innovation Research",
+      "kind": "institute",
+      "url": "https://www.mioir.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Manchester Urban Institute",
+      "kind": "institute",
+      "url": "https://www.mui.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "National Graphene Institute",
+      "kind": "institute",
+      "url": "https://www.graphene.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Photon Science Institute",
+      "kind": "institute",
+      "url": "https://www.psi.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "The Productivity Institute",
+      "kind": "institute",
+      "url": "https://www.alliancembs.manchester.ac.uk/research/productivity/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Sustainable Consumption Institute",
+      "kind": "institute",
+      "url": "https://www.sci.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Thomas Ashton Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Work and Equalities Institute",
+      "kind": "institute",
+      "url": "https://www.wei.manchester.ac.uk/",
+      "source_key": "research-institutes",
+      "parent": null
+    }
+  ]
+}

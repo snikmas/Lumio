@@ -1,0 +1,33 @@
+{
+  "university_id": "cn-hefei-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iec.hfut.edu.cn/2025/1110/c11686a316205/page.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://iec.hfut.edu.cn/2025/1127/c11686a316542/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://admission.hfut.edu.cn/html/article_content/202511/BBE8AB232B8E4821946363DD6DE8C6B3.shtml",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'admission.hfut.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://iec.hfut.edu.cn/2025/1110/c11686a316205/page.htm",
+      "source_url": "https://iec.hfut.edu.cn/2025/1110/c11686a316205/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2026 TypeB High-Level Postgraduate programme, not a current2027 call.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

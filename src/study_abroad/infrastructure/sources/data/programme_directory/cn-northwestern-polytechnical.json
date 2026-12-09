@@ -1,0 +1,1162 @@
+{
+  "schema_version": 1,
+  "key": "cn-northwestern-polytechnical",
+  "sources": [
+    {
+      "key": "directory-3138a17ca896",
+      "label": "2027学年硕士招生专业-国际教育学院",
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 42 accepted listings. Original source title: 2027学年硕士招生专业-国际教育学院. Table/section headings: 2027学年硕士招生专业. Source link labels: 2027学年硕士招生专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-0547e3ef762b",
+      "label": "2027学年博士招生专业-国际教育学院",
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 32 accepted listings. Original source title: 2027学年博士招生专业-国际教育学院. Table/section headings: 2027学年博士招生专业. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-2e61e80b7dba",
+      "label": "2027 NPU Undergraduate Program Guide -国际教育学院英文版",
+      "url": "https://studyat.nwpu.edu.cn/info/1089/2124.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 15 accepted listings. Original source title: 2027 NPU Undergraduate Program Guide -国际教育学院英文版. Table/section headings: 2027 NPU Undergraduate Program Guide. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "飞行器设计✭",
+      "name_zh": "飞行器设计✭",
+      "name_en": "Flight Vehicle Design ✭",
+      "level": "master",
+      "unit": "航空学院 School of Aeronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "航空器结构与适航技术✭",
+      "name_zh": "航空器结构与适航技术✭",
+      "name_en": "Aircraft Structures and Airworthiness Technology ✭",
+      "level": "master",
+      "unit": "航空学院 School of Aeronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "流体力学✭",
+      "name_zh": "流体力学✭",
+      "name_en": "Fluid Mechanics ✭",
+      "level": "master",
+      "unit": "航空学院 School of Aeronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "航空宇航科学与技术✭",
+      "name_zh": "航空宇航科学与技术✭",
+      "name_en": "Aeronautical and Astronautical Science and Technology ✭",
+      "level": "master",
+      "unit": "航天学院 School of Astronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "材料加工工程✭",
+      "name_zh": "材料加工工程✭",
+      "name_en": "Materials Processing Engineering ✭",
+      "level": "master",
+      "unit": "材料学院 School of Materials Science and Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "材料学✭",
+      "name_zh": "材料学✭",
+      "name_en": "Materials Science ✭",
+      "level": "master",
+      "unit": "材料学院 School of Materials Science and Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "机械工程✭",
+      "name_zh": "机械工程✭",
+      "name_en": "Mechanical Engineering ✭",
+      "level": "master",
+      "unit": "机电学院 School of Mechanical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "name_en": "Design Science",
+      "level": "master",
+      "unit": "机电学院 School of Mechanical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "name_en": "Mechanics",
+      "level": "master",
+      "unit": "力学与交通运载工程学院 School of Mechanics and Transportation Engineering",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "name_en": "Architecture",
+      "level": "master",
+      "unit": "力学与交通运载工程学院 School of Mechanics and Transportation Engineering",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "name_en": "power Engineering and Engineering Thermalphysics",
+      "level": "master",
+      "unit": "航空发动机学院",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "信息与通信工程✭",
+      "name_zh": "信息与通信工程✭",
+      "name_en": "Information and Communication Engineering ✭",
+      "level": "master",
+      "unit": "电子信息学院 School of Electronics and Information",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "name_en": "Electronics Science and Technology",
+      "level": "master",
+      "unit": "电子信息学院 School of Electronics and Information",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "控制科学与工程✭",
+      "name_zh": "控制科学与工程✭",
+      "name_en": "Control Science and Engineering ✭",
+      "level": "master",
+      "unit": "自动化学院 School of Automation",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "name_en": "Electrical Engineering",
+      "level": "master",
+      "unit": "自动化学院 School of Automation",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "计算机科学与技术✭",
+      "name_zh": "计算机科学与技术✭",
+      "name_en": "Computer Science and Technology✭",
+      "level": "master",
+      "unit": "计算机学院 School of Computer Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "name_en": "Mathematics",
+      "level": "master",
+      "unit": "数学与统计学院 School of Mathematics and Statistics",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 精通编程，有相关专业基础 Proficient in programming with solid relevant academic background",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "材料物理与化学",
+      "name_zh": "材料物理与化学",
+      "name_en": "Materials Physics and Chemistry",
+      "level": "master",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "name_en": "Optical Engineering",
+      "level": "master",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "光学",
+      "name_zh": "光学",
+      "name_en": "Optics",
+      "level": "master",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "凝聚态物理",
+      "name_zh": "凝聚态物理",
+      "name_en": "Condensed Matter Physics",
+      "level": "master",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "化学工艺",
+      "name_zh": "化学工艺",
+      "name_en": "Chemical Technology",
+      "level": "master",
+      "unit": "化学与化工学院 School of Chemistry and Chemical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "name_en": "Applied Chemistry",
+      "level": "master",
+      "unit": "化学与化工学院 School of Chemistry and Chemical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "高分子化学与物理",
+      "name_zh": "高分子化学与物理",
+      "name_en": "Polymer chemistry and physics",
+      "level": "master",
+      "unit": "化学与化工学院 School of Chemistry and Chemical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "有机化学",
+      "name_zh": "有机化学",
+      "name_en": "Organic chemistry",
+      "level": "master",
+      "unit": "化学与化工学院 School of Chemistry and Chemical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "材料学✭",
+      "name_zh": "材料学✭",
+      "name_en": "Materials Science ✭",
+      "level": "master",
+      "unit": "化学与化工学院 School of Chemistry and Chemical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "管理科学与工程✭",
+      "name_zh": "管理科学与工程✭",
+      "name_en": "Management Science and Engineering✭",
+      "level": "master",
+      "unit": "管理学院 School of Management",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: GPA 80/100 有硕士导师接收函优先录取",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "name_en": "Business Administration",
+      "level": "master",
+      "unit": "管理学院 School of Management",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: GPA 80/100 有硕士导师接收函优先录取",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "name_en": "Public Administration",
+      "level": "master",
+      "unit": "公共政策与管理学院 School of Public Policy and Administration",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: HSK 六级",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "name_en": "Applied Economics",
+      "level": "master",
+      "unit": "公共政策与管理学院 School of Public Policy and Administration",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: HSK 六级",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "name_en": "Science of Law",
+      "level": "master",
+      "unit": "公共政策与管理学院 School of Public Policy and Administration",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: HSK 六级",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "软件工程✭",
+      "name_zh": "软件工程✭",
+      "name_en": "Software Engineering✭",
+      "level": "master",
+      "unit": "软件学院 School of Software",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "name_en": "Biology",
+      "level": "master",
+      "unit": "生命科学与技术学院 School of Life Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "name_en": "Biomedical Engineering",
+      "level": "master",
+      "unit": "生命科学与技术学院 School of Life Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "name_en": "Foreign Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": "外国语学院 School of Foreign Studies",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "name_en": "English Language and Literature",
+      "level": "master",
+      "unit": "外国语学院 School of Foreign Studies",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "马克思主义基本原理",
+      "name_zh": "马克思主义基本原理",
+      "name_en": "The basic principles of Marxism",
+      "level": "master",
+      "unit": "马克思主义学院 School of Marxism",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "name_en": "Ideological and Political Education",
+      "level": "master",
+      "unit": "马克思主义学院 School of Marxism",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "name_en": "Cybersecurity",
+      "level": "master",
+      "unit": "网络空间安全学院 School of Cybersecurity",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "航空宇航科学与技术✭",
+      "name_zh": "航空宇航科学与技术✭",
+      "name_en": "Aeronautical and Astronautical Science and Technology ✭",
+      "level": "master",
+      "unit": "民航学院 School of Civil Aviation",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "材料学✭",
+      "name_zh": "材料学✭",
+      "name_en": "Materials Science✭",
+      "level": "master",
+      "unit": "柔性电子学院 School of Flexible Electronics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "name_en": "Biomedical Engineering",
+      "level": "master",
+      "unit": "柔性电子学院 School of Flexible Electronics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10428.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 硕士需要导师邀请函 Acceptance letter is mandatory for Master application",
+      "source_key": "directory-3138a17ca896"
+    },
+    {
+      "name": "飞行器设计✭",
+      "name_zh": "飞行器设计✭",
+      "name_en": "Flight Vehicle Design ✭",
+      "level": "phd",
+      "unit": "航空学院 School of Aeronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "航空器结构与适航技术✭",
+      "name_zh": "航空器结构与适航技术✭",
+      "name_en": "Aircraft Structures and Airworthiness Technology✭",
+      "level": "phd",
+      "unit": "航空学院 School of Aeronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "流体力学✭",
+      "name_zh": "流体力学✭",
+      "name_en": "Fluid Mechanics ✭",
+      "level": "phd",
+      "unit": "航空学院 School of Aeronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "航空宇航科学与技术✭",
+      "name_zh": "航空宇航科学与技术✭",
+      "name_en": "Aeronautical and Astronautical Science and Technology ✭",
+      "level": "phd",
+      "unit": "航天学院 School of Astronautics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "材料加工工程✭",
+      "name_zh": "材料加工工程✭",
+      "name_en": "Materials Processing Engineering ✭",
+      "level": "phd",
+      "unit": "材料学院 School of Materials Science and Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "材料学✭",
+      "name_zh": "材料学✭",
+      "name_en": "Materials Science ✭",
+      "level": "phd",
+      "unit": "材料学院 School of Materials Science and Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "机械工程✭",
+      "name_zh": "机械工程✭",
+      "name_en": "Mechanical Engineering ✭",
+      "level": "phd",
+      "unit": "机电学院 School of Mechanical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "name_en": "Design Science",
+      "level": "phd",
+      "unit": "机电学院 School of Mechanical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "name_en": "Mechanics",
+      "level": "phd",
+      "unit": "力学与交通运载工程学院 School of Mechanics and Transportation Engineering",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "信息与通信工程✭",
+      "name_zh": "信息与通信工程✭",
+      "name_en": "Information and Communication Engineering ✭",
+      "level": "phd",
+      "unit": "电子信息学院 School of Electronics and Information",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "name_en": "Electronics Science and Technology✭",
+      "level": "phd",
+      "unit": "电子信息学院 School of Electronics and Information",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "控制科学与工程✭",
+      "name_zh": "控制科学与工程✭",
+      "name_en": "Control Science and Engineering ✭",
+      "level": "phd",
+      "unit": "自动化学院 School of Automation",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "name_en": "Electrical Engineering",
+      "level": "phd",
+      "unit": "自动化学院 School of Automation",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "计算机科学与技术✭",
+      "name_zh": "计算机科学与技术✭",
+      "name_en": "Computer Science and Technology✭",
+      "level": "phd",
+      "unit": "计算机学院 School of Computer Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "name_en": "Mathematics",
+      "level": "phd",
+      "unit": "数学与统计学院 School of Mathematics and Statistics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: 精通编程，有相关专业基础 Proficient in programming with solid relevant academic background",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "name_en": "Physics",
+      "level": "phd",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "name_en": "Optical Engineering",
+      "level": "phd",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "材料物理与化学",
+      "name_zh": "材料物理与化学",
+      "name_en": "Materials Physics and Chemistry",
+      "level": "phd",
+      "unit": "物理科学与技术学院 School of Physical Science and Technology",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "name_en": "Chemistry",
+      "level": "phd",
+      "unit": "化学与化工学院 School of Chemistry and Chemical Engineering",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "管理科学与工程✭",
+      "name_zh": "管理科学与工程✭",
+      "name_en": "Management Science and Engineering ✭",
+      "level": "phd",
+      "unit": "管理学院 School of Management",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: GPA 80/100",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "name_en": "Business Administration",
+      "level": "phd",
+      "unit": "管理学院 School of Management",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: GPA 80/100",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "name_en": "Public Administration",
+      "level": "phd",
+      "unit": "公共政策与管理学院 School of Public Policy and Administration",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "软件工程✭",
+      "name_zh": "软件工程✭",
+      "name_en": "Software Engineering✭",
+      "level": "phd",
+      "unit": "软件学院 School of Software",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "name_en": "Biomedical Engineering",
+      "level": "phd",
+      "unit": "生命科学与技术学院 School of Life Science and Technology",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "name_en": "Foreign Linguistics and Literature",
+      "level": "phd",
+      "unit": "外国语学院 School of Foreign Studies",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "马克思主义基本原理",
+      "name_zh": "马克思主义基本原理",
+      "name_en": "The basic principles of Marxism",
+      "level": "phd",
+      "unit": "马克思主义学院 School of Marxism",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "name_en": "Ideological and Political Education",
+      "level": "phd",
+      "unit": "马克思主义学院 School of Marxism",
+      "languages": [
+        "中文 Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "name_en": "Cybersecurity",
+      "level": "phd",
+      "unit": "网络空间安全学院 School of Cybersecurity",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "航空宇航科学与技术✭",
+      "name_zh": "航空宇航科学与技术✭",
+      "name_en": "Aeronautical and Astronautical Science and Technology ✭",
+      "level": "phd",
+      "unit": "民航学院 School of Civil Aviation",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "材料学✭",
+      "name_zh": "材料学✭",
+      "name_en": "Materials Science✭",
+      "level": "phd",
+      "unit": "柔性电子学院 School of Flexible Electronics",
+      "languages": [
+        "英文 / 中文 English/Chinese"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "name_en": "Chemistry",
+      "level": "phd",
+      "unit": "柔性电子学院 School of Flexible Electronics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "name_en": "Biomedical Engineering",
+      "level": "phd",
+      "unit": "柔性电子学院 School of Flexible Electronics",
+      "languages": [
+        "英文 English"
+      ],
+      "url": "https://npuinternationalcollege.nwpu.edu.cn/info/1212/10438.htm",
+      "admissions_note": "2027 published table: 申请特殊要求: /",
+      "source_key": "directory-0547e3ef762b"
+    },
+    {
+      "name": "Aerospace Engineering (0112)",
+      "name_en": "Aerospace Engineering (0112)",
+      "level": "bachelor",
+      "unit": "School of Aeronautics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1660.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Aerospace Engineering",
+      "name_en": "Aerospace Engineering",
+      "level": "bachelor",
+      "unit": "School of Astronautics",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1659.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "name_en": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": "School of Materials Science and Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1657.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "* Mechanical Design & Manufacturing",
+      "name_en": "* Mechanical Design & Manufacturing",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1656.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "and its Automation",
+      "name_en": "and its Automation",
+      "level": "bachelor",
+      "unit": "School of Mechanical Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1656.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Engineering Mechanics",
+      "name_en": "Engineering Mechanics",
+      "level": "bachelor",
+      "unit": "School of Mechanics and Transportation Engineering",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/8371.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "* Electronics and Information Engineering",
+      "name_en": "* Electronics and Information Engineering",
+      "level": "bachelor",
+      "unit": "School of Electronics and Information",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1654.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Electrical Engineering and Automation",
+      "name_en": "Electrical Engineering and Automation",
+      "level": "bachelor",
+      "unit": "School of Automation",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1652.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Computer Science and Technology",
+      "name_en": "Computer Science and Technology",
+      "level": "bachelor",
+      "unit": "School of Computer Science",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1651.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": "bachelor",
+      "unit": "School of Management",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1650.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "* International Economics and Trade",
+      "name_en": "* International Economics and Trade",
+      "level": "bachelor",
+      "unit": "School of Public Policy and Administration",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1648.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "* Software Engineering",
+      "name_en": "* Software Engineering",
+      "level": "bachelor",
+      "unit": "School of Software",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1643.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "Biotechnology",
+      "name_en": "Biotechnology",
+      "level": "bachelor",
+      "unit": "School of Life Sciences",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1646.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "English",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [
+        "English"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1645.htm",
+      "source_key": "directory-2e61e80b7dba"
+    },
+    {
+      "name": "* G erman",
+      "name_en": "* G erman",
+      "level": "bachelor",
+      "unit": "School of Foreign Studies",
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://studyat.nwpu.edu.cn/info/1089/1645.htm",
+      "source_key": "directory-2e61e80b7dba"
+    }
+  ]
+}

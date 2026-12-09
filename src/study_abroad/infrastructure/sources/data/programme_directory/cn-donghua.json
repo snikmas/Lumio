@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "key": "cn-donghua",
+  "sources": [
+    {
+      "key": "directory-eacbf94e3cb4",
+      "label": "东华大学2026年第二学士学位招生简章",
+      "url": "https://zs.dhu.edu.cn/2026/0603/c9563a376852/page.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 2 accepted listings. Original source title: 东华大学2026年第二学士学位招生简章. Table/section headings: as published. Source link labels: 东华大学2026年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "纺织工程专业（智能纺织与设计）",
+      "name_zh": "纺织工程专业（智能纺织与设计）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.dhu.edu.cn/2026/0603/c9563a376852/page.htm",
+      "source_key": "directory-eacbf94e3cb4",
+      "admissions_note": "2026 second-bachelor route only: limited to2026 Donghua full-time undergraduate graduates with bachelor's degree and cross-major category conditions; two years full-time; tuition CNY7700/year, accommodation CNY1200/year. Apply by8June2026,17:00Beijing; interview12June2026. Closed historical call. Teaching language unverified."
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.dhu.edu.cn/2026/0603/c9563a376852/page.htm",
+      "source_key": "directory-eacbf94e3cb4",
+      "admissions_note": "2026 second-bachelor route only: limited to2026 Donghua full-time undergraduate graduates with bachelor's degree and cross-major category conditions; two years full-time; tuition CNY7000/year, accommodation CNY1200/year. Apply by8June2026,17:00Beijing; interview12June2026. Closed historical call. Teaching language unverified."
+    }
+  ]
+}

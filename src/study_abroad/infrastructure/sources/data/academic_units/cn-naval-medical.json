@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "key": "cn-naval-medical",
+  "sources": [
+    {
+      "key": "directory-432e5fdc1158",
+      "label": "【招生简章】海军军医大学2026年招收攻读硕士学位研究生简章",
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 136 accepted listings. Original source title: 【招生简章】海军军医大学2026年招收攻读硕士学位研究生简章. Table/section headings: as published. Source link labels: 【招生简章】海军军医大学2026年招收攻读硕士学位研究生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Military institution: no open international eligibility is inferred. The separately cited master admissions brochure requires PRC citizenship for its stated cycle: https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm; this restriction is not extrapolated to other levels/cycles."
+    }
+  ],
+  "units": [
+    {
+      "name": "校直院系中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "海军特色医学中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-432e5fdc1158"
+    }
+  ]
+}

@@ -1,0 +1,2656 @@
+{
+  "schema_version": 1,
+  "key": "cn-naval-medical",
+  "sources": [
+    {
+      "key": "directory-432e5fdc1158",
+      "label": "【招生简章】海军军医大学2026年招收攻读硕士学位研究生简章",
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 136 accepted listings. Original source title: 【招生简章】海军军医大学2026年招收攻读硕士学位研究生简章. Table/section headings: as published. Source link labels: 【招生简章】海军军医大学2026年招收攻读硕士学位研究生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Military institution: no open international eligibility is inferred. The separately cited master admissions brochure requires PRC citizenship for its stated cycle: https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm; this restriction is not extrapolated to other levels/cycles.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-6fd13a2db1ce",
+      "label": "2026年博士研究生招生专业目录（含导师简介）.xls — 博士招生专业目录",
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 56 accepted listings. Original source title: 2026年博士研究生招生专业目录（含导师简介）.xls — 博士招生专业目录. Table/section headings: 2026年博士研究生招生专业目录（含导师简介）.xls — 博士招生专业目录. Source link labels: 2026年博士研究生招生专业目录（含导师简介）.xls. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Military institution: no open international eligibility is inferred. The separately cited master admissions brochure requires PRC citizenship for its stated cycle: https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm; this restriction is not extrapolated to other levels/cycles.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-17f0de6e76e4",
+      "label": "2025年硕士研究生招生专业目录（含导师简介）.xlsx — Sheet1 (2)",
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 69 accepted listings. Original source title: 2025年硕士研究生招生专业目录（含导师简介）.xlsx — Sheet1 (2). Table/section headings: 2025年硕士研究生招生专业目录（含导师简介）.xlsx — Sheet1 (2). Source link labels: 2025年硕士研究生招生专业目录（含导师简介）.xlsx. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Military institution: no open international eligibility is inferred. The separately cited master admissions brochure requires PRC citizenship for its stated cycle: https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm; this restriction is not extrapolated to other levels/cycles.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "动物学",
+      "name_zh": "动物学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "神经生物学",
+      "name_zh": "神经生物学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生物物理学",
+      "name_zh": "生物物理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "海洋生物技术",
+      "name_zh": "海洋生物技术",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "放射医学",
+      "name_zh": "放射医学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "再生医学",
+      "name_zh": "再生医学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床遗传学",
+      "name_zh": "临床遗传学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生殖医学",
+      "name_zh": "生殖医学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "医学心理学",
+      "name_zh": "医学心理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "卫生毒理学",
+      "name_zh": "卫生毒理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "军事预防医学",
+      "name_zh": "军事预防医学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "中西医结合基础",
+      "name_zh": "中西医结合基础",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药剂学",
+      "name_zh": "药剂学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "微生物与生化药学",
+      "name_zh": "微生物与生化药学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "社会与管理药学",
+      "name_zh": "社会与管理药学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "特种医学",
+      "name_zh": "特种医学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "中药",
+      "name_zh": "中药",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "军事后勤学",
+      "name_zh": "军事后勤学",
+      "level": "master",
+      "unit": "校直院系中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "运动医学",
+      "name_zh": "运动医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生殖医学",
+      "name_zh": "生殖医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "高压氧医学",
+      "name_zh": "高压氧医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "特种医学",
+      "name_zh": "特种医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "全科医学",
+      "name_zh": "全科医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床病理",
+      "name_zh": "临床病理",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "长海医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "精神病与精神卫生学",
+      "name_zh": "精神病与精神卫生学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "血管病学",
+      "name_zh": "血管病学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "特种医学",
+      "name_zh": "特种医学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": "master",
+      "unit": "长征医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": "东方肝胆外科医院",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "海洋生物技术",
+      "name_zh": "海洋生物技术",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "血管病学",
+      "name_zh": "血管病学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "医学心理学",
+      "name_zh": "医学心理学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "军事预防医学",
+      "name_zh": "军事预防医学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "特种医学",
+      "name_zh": "特种医学",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": "海军特色医学中心",
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/2025/0930/c464a4929/page.htm",
+      "applicant_scope": "domestic_only",
+      "admissions_note": "2026 master admissions brochure: PRC citizenship is required; military/service and civilian-plan conditions differ. No unrestricted international admission is asserted.",
+      "source_key": "directory-432e5fdc1158"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "神经生物学",
+      "name_zh": "神经生物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "生物物理学",
+      "name_zh": "生物物理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "海洋生物技术",
+      "name_zh": "海洋生物技术",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "放射医学",
+      "name_zh": "放射医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "再生医学",
+      "name_zh": "再生医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "临床遗传学",
+      "name_zh": "临床遗传学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "生殖医学",
+      "name_zh": "生殖医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "医学心理学",
+      "name_zh": "医学心理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "卫生毒理学",
+      "name_zh": "卫生毒理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "军事预防医学",
+      "name_zh": "军事预防医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "中西医结合基础",
+      "name_zh": "中西医结合基础",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "药剂学",
+      "name_zh": "药剂学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "社会与管理药学",
+      "name_zh": "社会与管理药学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "特种医学",
+      "name_zh": "特种医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "军事后勤学",
+      "name_zh": "军事后勤学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "运动医学",
+      "name_zh": "运动医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "临床病理",
+      "name_zh": "临床病理",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "精神病与精神卫生学",
+      "name_zh": "精神病与精神卫生学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "血管病学",
+      "name_zh": "血管病学",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/62/bf/7aff09054cee876d1d4d88f44e5d/119d8e05-c339-40ba-9bc9-b94376e5f665.xls",
+      "source_key": "directory-6fd13a2db1ce"
+    },
+    {
+      "name": "动物学",
+      "name_zh": "动物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "神经生物学",
+      "name_zh": "神经生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "生物物理学",
+      "name_zh": "生物物理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "海洋生物技术",
+      "name_zh": "海洋生物技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "人体解剖与组织胚胎学",
+      "name_zh": "人体解剖与组织胚胎学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "免疫学",
+      "name_zh": "免疫学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "病原生物学",
+      "name_zh": "病原生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "病理学与病理生理学",
+      "name_zh": "病理学与病理生理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "再生医学",
+      "name_zh": "再生医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "临床遗传学",
+      "name_zh": "临床遗传学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "生殖医学",
+      "name_zh": "生殖医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "放射医学",
+      "name_zh": "放射医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "流行病与卫生统计学",
+      "name_zh": "流行病与卫生统计学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "劳动卫生与环境卫生学",
+      "name_zh": "劳动卫生与环境卫生学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "营养与食品卫生学",
+      "name_zh": "营养与食品卫生学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "卫生毒理学",
+      "name_zh": "卫生毒理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "军事预防医学",
+      "name_zh": "军事预防医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "特种医学",
+      "name_zh": "特种医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "公共卫生",
+      "name_zh": "公共卫生",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "军事后勤学",
+      "name_zh": "军事后勤学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "药物化学",
+      "name_zh": "药物化学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "药剂学",
+      "name_zh": "药剂学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "生药学",
+      "name_zh": "生药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "药物分析学",
+      "name_zh": "药物分析学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "微生物与生化药学",
+      "name_zh": "微生物与生化药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "药理学",
+      "name_zh": "药理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "军事药学",
+      "name_zh": "军事药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "社会与管理药学",
+      "name_zh": "社会与管理药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "护理",
+      "name_zh": "护理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "中西医结合基础",
+      "name_zh": "中西医结合基础",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "中西医结合临床",
+      "name_zh": "中西医结合临床",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "应用心理",
+      "name_zh": "应用心理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "医学心理学",
+      "name_zh": "医学心理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "内科学",
+      "name_zh": "内科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "皮肤病与性病学",
+      "name_zh": "皮肤病与性病学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "外科学",
+      "name_zh": "外科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "血管病学",
+      "name_zh": "血管病学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "肿瘤学",
+      "name_zh": "肿瘤学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "老年医学",
+      "name_zh": "老年医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "神经病学",
+      "name_zh": "神经病学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "影像医学与核医学",
+      "name_zh": "影像医学与核医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "临床检验诊断学",
+      "name_zh": "临床检验诊断学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "妇产科学",
+      "name_zh": "妇产科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "眼科学",
+      "name_zh": "眼科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "name_zh": "耳鼻咽喉科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "康复医学与理疗学",
+      "name_zh": "康复医学与理疗学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "运动医学",
+      "name_zh": "运动医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "急诊医学",
+      "name_zh": "急诊医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "输血医学",
+      "name_zh": "输血医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "高压氧医学",
+      "name_zh": "高压氧医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "全科医学",
+      "name_zh": "全科医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "临床病理",
+      "name_zh": "临床病理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "放射影像学",
+      "name_zh": "放射影像学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "核医学",
+      "name_zh": "核医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    },
+    {
+      "name": "精神病与精神卫生学",
+      "name_zh": "精神病与精神卫生学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.smmu.edu.cn/_upload/article/files/94/6e/43710bf746448f4f467af662ab77/5e39f327-3e4a-4290-833e-d6350fa47bb9.xlsx",
+      "source_key": "directory-17f0de6e76e4"
+    }
+  ]
+}

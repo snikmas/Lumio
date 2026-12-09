@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "key": "cn-minzu",
+  "sources": [
+    {
+      "key": "gap-unit-5907608915dc2f45",
+      "label": "教学和科研单位",
+      "url": "https://www.muc.edu.cn/zzjg/jxhkydw1.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Additional16research/platform entries were retrieved but are not copied into this teaching-label subset. Not all42entries are faculties."
+    }
+  ],
+  "units": [
+    {
+      "name": "中华民族共同体学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "民族学与社会学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "中国语言文学学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "中国少数民族语言文学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "历史文化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "哲学与宗教学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "新闻与传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "生命与环境科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "音乐学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "舞蹈学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "美术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "体育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "国际教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "海南国际学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "预科教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    },
+    {
+      "name": "继续教育学院（干部培训部）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-5907608915dc2f45",
+      "parent": null
+    }
+  ]
+}

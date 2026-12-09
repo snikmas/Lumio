@@ -12,8 +12,8 @@ const requirementId = '10000000-0000-4000-8000-000000000007'
 const document = {document_id: '10000000-0000-4000-8000-000000000008', version: 1, filename: 'synthetic-transcript.pdf', kind: 'transcript', mode: 'local'}
 const button = (scope, name) => scope.getByRole('button', {name, exact: true})
 const nav = (page, name) => button(page.getByRole('navigation', {name: '主导航'}), name)
-const panel = page => page.getByRole('region', {name: '资助申请准备'})
-const handoff = page => panel(page).getByRole('link', {name: '打开官方申请公告（新标签页）'})
+const panel = page => page.getByRole('region', {name: '资助申请准备', exact: true})
+const handoff = page => button(panel(page), '打开官方申请公告（新标签页）')
 const title = app => `${app.application.draft.target.institution} · ${app.application.draft.target.programme}`
 
 function fixture({bookmarked = false} = {}) {
@@ -30,15 +30,21 @@ function fixture({bookmarked = false} = {}) {
   }}
 }
 
-async function visit(state, run) {
+async function visit(state, run, {selectApplication = true, editable = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
   try {
     const context = await browser.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block'})
     const errors = []
-    await context.addInitScript(id => sessionStorage.setItem('jingdong-application-id', id), firstApplication.application.application_id)
+    if (selectApplication) {
+      await context.addInitScript(id => sessionStorage.setItem('jingdong-application-id', id), firstApplication.application.application_id)
+    }
     await context.route('**/*', async route => {
       const request = route.request(), url = new URL(request.url()), path = url.pathname
+      if (request.url() === source && state.externalNavigations) {
+        state.externalNavigations.push(request.headers())
+        return route.fulfill({contentType: 'text/html', body: '<h1>Synthetic blank funding form</h1>'})
+      }
       if (url.origin !== origin) return route.abort()
       if (!path.startsWith('/api/')) return route.continue()
       const success = data => route.fulfill({json: {ok: true, data}})
@@ -47,15 +53,40 @@ async function visit(state, run) {
       if (path === '/api/documents') return success([document])
       if (path === '/api/deadline-notifications') return success({items: [], unread_count: 0, watched_saved_ids: [], quiet_now: false,
         settings: {timezone: 'Asia/Shanghai', quiet_hours_start: null, quiet_hours_end: null, urgent_override: false}})
+      if (path === '/api/funding-preparations') return success(state.record ? [{
+        opportunity_id: id, name: state.record.snapshot.name, intake: state.record.snapshot.target.intake,
+        catalogue_present: Boolean(state.current),
+      }] : [])
+      if (path === `/api/funding-preparations/${id}/handoff`) {
+        assert.equal(url.searchParams.get('funding_preparation_id'), state.record.funding_preparation_id)
+        assert.equal(url.searchParams.get('expected_revision'), String(state.record.revision))
+        ++state.handoffChecks
+        if (state.status === 'current') return success({handoff_url: source})
+        return route.fulfill({status: 409, json: {ok: false, error: {code: 'funding_unavailable', message: 'expired'}}})
+      }
       if (path.startsWith(`/api/funding-preparations/${id}`)) {
         if (request.method() === 'GET') {
           if (state.hold) await state.hold
           if (state.fail) return route.fulfill({status: 503, json: {ok: false, error: {code: 'offline', message: 'offline'}}})
           return success({available: state.status !== 'unavailable', source_status: state.status,
+            catalogue_present: Boolean(state.current),
             handoff_url: state.status === 'current' ? source : null, record: state.record,
             refresh: state.status === 'changed' ? state.refresh : undefined})
         }
         state.writes.push({path, body: request.postDataJSON()})
+        if (editable && path === `/api/funding-preparations/${id}`) {
+          assert.ok(request.postDataJSON().action_id)
+          state.record = {...state.creationRecord, revision: 1, reviewed_requirement_ids: [], document_links: []}
+          return success(state.record)
+        }
+        if (editable && path === `/api/funding-preparations/${id}/checklist/${requirementId}/documents/${document.document_id}`) {
+          const body = request.postDataJSON()
+          assert.equal(body.funding_preparation_id, state.record.funding_preparation_id)
+          assert.equal(body.expected_revision, state.record.revision)
+          assert.equal(body.expected_document_version, document.version)
+          state.record = {...state.record, revision: 2, document_links: state.creationRecord.document_links}
+          return success(state.record)
+        }
         if (state.refresh && path === `/api/funding-preparations/${id}/refresh`) {
           const previous = state.record
           state.record = {...previous, snapshot: state.current, revision: previous.revision + 1,
@@ -74,18 +105,19 @@ async function visit(state, run) {
     page.on('console', message => {
       if (message.type() === 'error' && message.text().includes('Encountered two children with the same key')) errors.push(message.text())
     })
+    if (state.timerTest) await page.clock.install({time: new Date('2027-01-22T22:59:59Z')})
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
     await run(page)
     assert.deepEqual(errors, [])
     assert.deepEqual(state.base.unexpected, [])
-    if (!state.refresh) assert.deepEqual(state.writes, [])
+    if (!state.refresh && !editable && !state.creationRecord) assert.deepEqual(state.writes, [])
   } finally { await browser.close() }
 }
 
 async function openFunding(page) {
   await nav(page, '探索').click()
-  await button(page, '查看详情').click()
+  await page.locator('#title-' + id).click()
   await button(panel(page), '继续准备这项资助').click()
   await panel(page).getByText('准备记录编号', {exact: false}).waitFor()
 }
@@ -197,7 +229,7 @@ test('source reload hides actionable handoff and blocks cached checklist until r
     const request = page.waitForRequest(request => new URL(request.url()).pathname === `/api/funding-preparations/${id}`)
     await page.evaluate(() => window.dispatchEvent(new Event('focus')))
     await request
-    await page.waitForFunction(() => ![...document.querySelectorAll('a')].some(a => a.textContent === '打开官方申请公告（新标签页）'))
+    await handoff(page).waitFor({state: 'hidden'})
     assert.equal(await panel(page).getByRole('checkbox').isDisabled(), true)
     state.status = 'changed'
     release()
@@ -225,6 +257,83 @@ test('restored CDE selection reaches withdrawn preparation without current catal
     await panel(page).getByText('准备记录编号', {exact: false}).waitFor()
     await panel(page).getByRole('alert').waitFor()
     assert.equal(await panel(page).getByRole('checkbox').isChecked(), true)
+    assert.equal(await handoff(page).count(), 0)
+  })
+})
+
+test('fresh Plan reaches a withdrawn checklist and linked original without bookmarking or selecting the award', options, async () => {
+  const state = fixture()
+  state.creationRecord = state.record
+  state.record = null
+  await visit(state, async page => {
+    await nav(page, '探索').click()
+    await page.locator('#title-' + id).click()
+    const funding = panel(page)
+    await button(funding, '开始准备这项资助').click()
+    await funding.getByText('准备记录编号', {exact: false}).waitFor()
+    assert.equal(await funding.count(), 1, 'Explore opens exactly one funding checklist')
+    await funding.getByLabel('关联到材料要求').selectOption(requirementId)
+    await funding.getByLabel('本地文档原件').selectOption(`${document.document_id}:${document.version}`)
+    await button(funding, '保存本地关联').click()
+    await funding.getByRole('link', {name: '下载原件'}).waitFor()
+    assert.deepEqual(state.base.saved.size, 0)
+  }, {selectApplication: false, editable: true})
+
+  state.status = 'unavailable'
+  state.current = null
+  await visit(state, async page => {
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('lumio-catalogue-view:explore')), null)
+    await nav(page, '申请').click()
+    await button(page, '计划与下一步').click()
+    const list = page.getByRole('region', {name: '资助申请准备记录', exact: true})
+    await list.getByText('已从目录撤下', {exact: true}).waitFor()
+    const openRecord = list.getByRole('button', {name: /^Synthetic independent funding/})
+    assert.equal(await panel(page).count(), 0)
+    await openRecord.click()
+    const funding = panel(page)
+    await funding.getByText('此资助已从当前目录撤下。', {exact: true}).waitFor()
+    assert.equal(await funding.count(), 1, 'Plan opens exactly one funding checklist')
+    assert.equal(await panel(list).count(), 1, 'the checklist belongs to the funding history list')
+    assert.match(await funding.textContent(), new RegExp(state.record.funding_preparation_id))
+    assert.equal(await funding.getByRole('checkbox').isDisabled(), true)
+    assert.equal(await funding.getByRole('link', {name: '下载原件'}).getAttribute('href'), `/api/documents/${document.document_id}/download`)
+    assert.equal(await handoff(page).count(), 0)
+    await openRecord.click()
+    await funding.waitFor({state: 'detached'})
+  }, {selectApplication: false})
+})
+
+test('funding handoff checks current authority on click and refreshes across the cutoff in view', options, async () => {
+  const state = fixture()
+  state.timerTest = true
+  state.handoffChecks = 0
+  state.externalNavigations = []
+  await visit(state, async page => {
+    await openFunding(page)
+    const reservedTab = page.context().waitForEvent('page')
+    await handoff(page).click()
+    const popup = await reservedTab
+    await popup.getByRole('heading', {name: 'Synthetic blank funding form'}).waitFor()
+    assert.equal(await popup.evaluate(() => window.opener), null)
+    assert.equal(state.handoffChecks, 1)
+    assert.equal(state.externalNavigations.length, 1)
+    assert.equal(state.externalNavigations[0].referer, undefined)
+    await popup.close()
+
+    // Change authoritative status while the current control is still visible.
+    await handoff(page).waitFor()
+    state.status = 'closed'
+    await handoff(page).click()
+    await panel(page).getByText('暂时无法确认当前申请入口。', {exact: false}).waitFor()
+    assert.equal(state.handoffChecks, 2)
+    assert.equal(state.externalNavigations.length, 1)
+
+    state.status = 'current'
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted: true})))
+    await handoff(page).waitFor()
+    state.status = 'closed'
+    await page.clock.runFor(30_100)
+    await panel(page).getByText('此轮资助申请已截止。', {exact: true}).waitFor()
     assert.equal(await handoff(page).count(), 0)
   })
 })

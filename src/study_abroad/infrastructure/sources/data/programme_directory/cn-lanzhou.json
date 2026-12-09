@@ -1,0 +1,1727 @@
+{
+  "schema_version": 1,
+  "key": "cn-lanzhou",
+  "sources": [
+    {
+      "key": "directory-d962791c88e2",
+      "label": "兰州大学2027年“少数民族高层次骨干人才计划“研究生招生简章 - 兰州大学研究生招生",
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 20 accepted listings. Original source title: 兰州大学2027年“少数民族高层次骨干人才计划“研究生招生简章 - 兰州大学研究生招生. Table/section headings: 兰州大学2027年“少数民族高层次骨干人才计划“研究生招生简章. Source link labels: 兰州大学2027年“少数民族高层次骨干人才计划“研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c3e5112193a4",
+      "label": "兰州大学2027年“退役大学生士兵计划”硕士研究生招生简章 - 兰州大学研究生招生",
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 11 accepted listings. Original source title: 兰州大学2027年“退役大学生士兵计划”硕士研究生招生简章 - 兰州大学研究生招生. Table/section headings: 兰州大学2027年“退役大学生士兵计划”硕士研究生招生简章. Source link labels: 兰州大学2027年“退役大学生士兵计划”硕士研究生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-903e34d0488e",
+      "label": "学科建设-兰州大学 - 自强不息，独树一帜！",
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 157 accepted listings. Original source title: 学科建设-兰州大学 - 自强不息，独树一帜！. Table/section headings: 博士、硕士学位授权学科 展开; 国家重点学科 展开; 国家重点（培育）学科 展开; 省级重点学科 展开; 本科专业 展开. Source link labels: 人才培养. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Authorisation list only, not a current admissions offer; ambiguous degree levels remain unspecified.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "自然地理学",
+      "name_zh": "自然地理学",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "资源与环境",
+      "name_zh": "资源与环境",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "地图学与地理信息系统",
+      "name_zh": "地图学与地理信息系统",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "城市与区域规划",
+      "name_zh": "城市与区域规划",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "地球系统科学",
+      "name_zh": "地球系统科学",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "第四纪地质学",
+      "name_zh": "第四纪地质学",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "文物科学与技术",
+      "name_zh": "文物科学与技术",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "水利工程",
+      "name_zh": "水利工程",
+      "level": null,
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "公共卫生与预防医学",
+      "name_zh": "公共卫生与预防医学",
+      "level": null,
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "所有专业均不接收",
+      "name_zh": "所有专业均不接收",
+      "level": null,
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": null,
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "俄语语言文学",
+      "name_zh": "俄语语言文学",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": null,
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338209.html",
+      "source_key": "directory-d962791c88e2"
+    },
+    {
+      "name": "人文地理学",
+      "name_zh": "人文地理学",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "地图学与地理信息系统",
+      "name_zh": "地图学与地理信息系统",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "城市与区域规划",
+      "name_zh": "城市与区域规划",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "地球系统科学",
+      "name_zh": "地球系统科学",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "第四纪地质学",
+      "name_zh": "第四纪地质学",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "水利工程",
+      "name_zh": "水利工程",
+      "level": "master",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "公共卫生与预防医学",
+      "name_zh": "公共卫生与预防医学",
+      "level": "master",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": "master",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": "master",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://yz.lzu.edu.cn/shuoshishengzhaosheng/shuoshijianzhang/2026/1009/338210.html",
+      "source_key": "directory-c3e5112193a4"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "理论经济学",
+      "name_zh": "理论经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "政治学",
+      "name_zh": "政治学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "民族学",
+      "name_zh": "民族学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "中国语言文学",
+      "name_zh": "中国语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "新闻传播学",
+      "name_zh": "新闻传播学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "中国史",
+      "name_zh": "中国史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "地理学",
+      "name_zh": "地理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "水利工程",
+      "name_zh": "水利工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "核科学与技术",
+      "name_zh": "核科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "畜牧学",
+      "name_zh": "畜牧学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "公共卫生与预防医学",
+      "name_zh": "公共卫生与预防医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "中西医结合",
+      "name_zh": "中西医结合",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "工商管理学",
+      "name_zh": "工商管理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "农业经济管理",
+      "name_zh": "农业经济管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "艺术学",
+      "name_zh": "艺术学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "区域国别学",
+      "name_zh": "区域国别学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "区域经济学",
+      "name_zh": "区域经济学",
+      "level": null,
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "民族学",
+      "name_zh": "民族学",
+      "level": null,
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "粒子物理与原子核物理",
+      "name_zh": "粒子物理与原子核物理",
+      "level": null,
+      "unit": "核科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "有机化学",
+      "name_zh": "有机化学",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "植物学",
+      "name_zh": "植物学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": null,
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "固体力学",
+      "name_zh": "固体力学",
+      "level": null,
+      "unit": "土木工程与力学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "历史文献学",
+      "name_zh": "历史文献学",
+      "level": null,
+      "unit": "历史文献学",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "大气物理学与大气环境",
+      "name_zh": "大气物理学与大气环境",
+      "level": null,
+      "unit": "大气科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "高等教育学（二级学科）",
+      "name_zh": "高等教育学（二级学科）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "哲学社会学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "哲学社会学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "知识产权",
+      "name_zh": "知识产权",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "政治与国际关系学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "数字媒体技术",
+      "name_zh": "数字媒体技术",
+      "level": "bachelor",
+      "unit": "新闻与传播学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "民族学",
+      "name_zh": "民族学",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "文物与博物馆学",
+      "name_zh": "文物与博物馆学",
+      "level": "bachelor",
+      "unit": "历史文化学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": "管理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺术学院 威尔士学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺术学院 威尔士学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学与统计学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学与统计学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学与统计学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": "物理科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "能源化学工程",
+      "name_zh": "能源化学工程",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化学化工学院 核科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "人文地理与城乡规划",
+      "name_zh": "人文地理与城乡规划",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "自然地理与资源环境",
+      "name_zh": "自然地理与资源环境",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "应用气象学",
+      "name_zh": "应用气象学",
+      "level": "bachelor",
+      "unit": "大气科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "大气科学",
+      "name_zh": "大气科学",
+      "level": "bachelor",
+      "unit": "大气科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "level": "bachelor",
+      "unit": "地质科学与矿产资源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "level": "bachelor",
+      "unit": "地质科学与矿产资源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "地质科学与矿产资源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": "生命科学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "理论与应用力学",
+      "name_zh": "理论与应用力学",
+      "level": "bachelor",
+      "unit": "土木工程与力学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "土木工程与力学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木工程与力学学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "材料与能源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": "材料与能源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "功能材料",
+      "name_zh": "功能材料",
+      "level": "bachelor",
+      "unit": "材料与能源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": "材料与能源学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "信息科学与工程学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "核化工与核燃料工程",
+      "name_zh": "核化工与核燃料工程",
+      "level": "bachelor",
+      "unit": "核科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "辐射防护与核安全",
+      "name_zh": "辐射防护与核安全",
+      "level": "bachelor",
+      "unit": "核科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": "核科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "核科学与技术学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "草业科学",
+      "name_zh": "草业科学",
+      "level": "bachelor",
+      "unit": "草地农业科技学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": "bachelor",
+      "unit": "草地农业科技学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": "草地农业科技学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生物制药",
+      "name_zh": "生物制药",
+      "level": "bachelor",
+      "unit": "动物医学与生物安全学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": "bachelor",
+      "unit": "基础医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": "口腔医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "药物制剂",
+      "name_zh": "药物制剂",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "bachelor",
+      "unit": "药学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": "护理学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "bachelor",
+      "unit": "第一临床医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "第一、第二临床医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": "bachelor",
+      "unit": "第一、第二临床医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "医学影像学",
+      "name_zh": "医学影像学",
+      "level": "bachelor",
+      "unit": "第一、第二临床医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "麻醉学",
+      "name_zh": "麻醉学",
+      "level": "bachelor",
+      "unit": "第一、第二临床医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "儿科学",
+      "name_zh": "儿科学",
+      "level": "bachelor",
+      "unit": "第一、第二临床医学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": "国际文化交流学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "国际文化交流学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": "生态学院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": "bachelor",
+      "unit": "高等教育研究院",
+      "languages": [],
+      "url": "https://www.lzu.edu.cn/rcpy/xkjs.htm",
+      "source_key": "directory-903e34d0488e"
+    }
+  ]
+}

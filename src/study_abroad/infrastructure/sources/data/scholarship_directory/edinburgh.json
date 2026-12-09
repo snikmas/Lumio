@@ -1,0 +1,378 @@
+{
+  "university_id": "edinburgh",
+  "sources": [
+    {
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "coverage": "complete",
+      "note": "Unfiltered search submitted with all filters set to Any; all six result pages (page 0 through 5) read. Complete within central Scholarship Search directory scope; department-only studentships outside index are not established. QA excluded 39 loan-only, provider-only, navigation or other non-award entries."
+    },
+    {
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-25",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-19",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Access Edinburgh Scholarships",
+      "url": "https://www.ed.ac.uk/student-funding/undergraduate/uk-eu/access-awards/access-edinburgh",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "AHRC Doctoral Landscape Collaborative PhD Studentship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/research-0",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Arts and Humanities Research Council - Doctoral Landscape Awards",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/research",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Business School MBA scholarship schemes",
+      "url": "https://www.business-school.ed.ac.uk/mba/full-time/scholarships-funding/school",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Business School MSc scholarship schemes",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/business/bs-msc",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Business School PhD Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/business/phdscholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Carnegie-Morgan Scholarships",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-28",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Chemistry Tercentenary Access Bursary",
+      "url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/uk-eu/access-awards/chemistry-access",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Chevening Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "China Merit Scholarship – School of Chemistry and School of Engineering",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-41",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Chinese Language Awards",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Claes Isacson Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "College of Arts, Humanities and Social Sciences Research Awards",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/cross-disciplinary/college-awards",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "College of Medicine and Veterinary Medicine PhD Studentships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Commonwealth Shared Scholarship Scheme",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/other-funding/commonwealth-shared",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Creative Writing PG Bursary Award supported by the Baird Education Trust",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-7",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "East Asian Studies MSc Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/literatures-languages-cultures/east-asian-studies-msc-scholarship",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Edinburgh College of Art PhD Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/edinburgh-college-of-art/school",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Edinburgh Doctoral College Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/other-funding/doctoral-college",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Edinburgh Global Undergraduate Mathematics Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/international/mathematics",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Edinburgh Law School and Ewen Cameron Studentships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/law/law-cameron",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "European Merit Scholarship (France, Germany, Spain)",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-4",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Family Action Grants",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "G-Research PhD Scholarships",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-4",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Gardner Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/gardner-scholarship",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Gen Foundation Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Global Talent Fund BIG Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-undergraduates/uk-students/merit-based-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "India Merit Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/region/asia/india-merit-scholarship",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "John Orr Award",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/john-orr-award",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Kathleen Meek PhD Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-13",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Leverhulme Trade Charities Trust Undergraduate Bursaries",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Margaret Campbell Scott Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Mathematics Access Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/uk-eu/access-awards/maths-access",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Muriel Smith Award",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/literatures-languages-cultures/muriel-smith-scholarship",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Optical Medical Imaging Studentships (OPTIMA CDT)",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Saint Andrew's Society of the State of New York Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/current-students/travel/postgraduate/usa/st-andrews-society",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "School of Biological Sciences South and South-East Asia Academic Excellence Masters Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-3",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "School of Divinity PhD Research Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/divinity/school-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "School of Engineering Research Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "School of Law Scholarships",
+      "url": "https://www.law.ed.ac.uk/community/scholarships-prizes-and-awards/edinburgh-law-school-prizes-and-awards",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "School of Mathematics Masters Scholarships",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-37",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "School of Physics and Astronomy Awards",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "STEM Teacher Education Bursaries",
+      "url": "https://www.ed.ac.uk/student-funding/postgraduate/uk-eu/other-funding/stem-teacher",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Study a Master's in Europe Scholarship 2026",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Alistair Henderson Bursary",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-undergraduates/uk-students/access-awards/the-alistair",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Burdett Fellows Studentship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-30",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Business School Dean's Excellence Scholarship",
+      "url": "https://www.business-school.ed.ac.uk/scholarships/deans-excellence",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Business School EU Regional Scholarship",
+      "url": "https://www.business-school.ed.ac.uk/scholarships/eu-regional",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Business School Home Fee Scholarship",
+      "url": "https://www.business-school.ed.ac.uk/scholarships/home-fee",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Business School LATAM Regional Scholarship",
+      "url": "https://www.business-school.ed.ac.uk/scholarships/latin-american",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Business School Sustainability and Social Impact Scholarships",
+      "url": "https://www.business-school.ed.ac.uk/scholarships/sustainability-and-social-impact",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Kenneth Denbigh Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/science-engineering/engineering/denbigh",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Luksic Scholarship for Sustainability & Data at the Edinburgh Futures Institute",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/international/humanities/edinburgh-futures-institute/the-luksic-scholarship-fat-edinburgh-future",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Northcote Postgraduate Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Robertson Trust Scholarship",
+      "url": "https://registryservices.ed.ac.uk/student-funding/undergraduate/uk-eu/access-awards/robertson-trust-scholarship",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The Sibbald Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-47",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "The William R McFarlane Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-19",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Thouron Award of the University of Pennsylvania",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "UKRI Doctoral Training Funds (Informatics)",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "UNESCO Scholarships",
+      "url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "William Hunter Sharpe Memorial Award",
+      "url": "https://registryservices.ed.ac.uk/student-funding/postgraduate/uk-eu/humanities/literatures-languages-cultures/sharpe",
+      "source_url": "https://registryservices.ed.ac.uk/student-funding/search-scholarships"
+    },
+    {
+      "title": "Rosedale OSSD University of Edinburgh Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-undergraduates/international-and-eu-students/rosedale",
+      "source_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-25",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Bseisu-University of Edinburgh Scholarships",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-12",
+      "source_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-25",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Rogers Stirk Harbour + Partners Scholarship 2026",
+      "url": "https://registryservices.ed.ac.uk/student-funding/current-students/rshp-scholarship",
+      "source_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-international-students-25",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Business School Positive Action for LGBTQ+ MSc Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-19",
+      "source_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-19",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "The Business School Daya Analytics (Online) Scholarship",
+      "url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-19",
+      "source_url": "https://registryservices.ed.ac.uk/scholarships-and-student-funding/prospective-postgraduates/funding-for-uk-students/college-of-19",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "key": "uppsala",
+  "sources": [
+    {
+      "key": "official-structure-3",
+      "label": "Organisational structure – Uppsala University",
+      "url": "https://www.uu.se/en/contact-and-organisation/organisational-structure",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Uppsala University Future Institutes (UUniFI)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Swedish Collegium for Advanced Study (SCAS)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Disciplinary Domain of Humanities and Social Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Theology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Languages",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Educational Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Disciplinary Domain of Medicine and Pharmacy",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Pharmacy",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "National Centre for Knowledge on Men's Violence Against Women",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Disciplinary Domain of Science and Technology",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science and Technology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Disciplinary Domain of Science and Technology"
+    },
+    {
+      "name": "Mathematics and Computer Science Section",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Physics Section",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Technology Section",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Chemistry Section",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Biology Section",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Earth Sciences Section",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "key": "lund",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties, departments and centres | Lund University",
+      "url": "https://www.lunduniversity.lu.se/node/50",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Departments | Lund University",
+      "url": "https://www.lunduniversity.lu.se/lucat/group/v1000041",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Engineering, LTH",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Fine and Performing Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Malmö Art Academy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Fine and Performing Arts"
+    },
+    {
+      "name": "Malmö Academy of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Fine and Performing Arts"
+    },
+    {
+      "name": "Malmö Theatre Academy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Fine and Performing Arts"
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Law",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Law"
+    },
+    {
+      "name": "Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Joint Faculties of Humanities and Theology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Economics and Management, LUSEM",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Department of Aviation and Aeronautical Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Centre for Languages and Literature",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    },
+    {
+      "name": "Centre for Theology and Religious Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    },
+    {
+      "name": "Department of Archaeology and Ancient History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    },
+    {
+      "name": "Department of Arts and Cultural Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    },
+    {
+      "name": "Department of Educational Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    },
+    {
+      "name": "Department of History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    },
+    {
+      "name": "Department of Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Joint Faculties of Humanities and Theology"
+    }
+  ]
+}

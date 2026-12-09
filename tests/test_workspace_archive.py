@@ -11,6 +11,7 @@ from uuid import UUID, uuid4
 
 import pytest
 
+from study_abroad.application import workspace_archive
 from study_abroad.application.workspace_archive import (
     ArchiveError,
     backup,
@@ -33,6 +34,50 @@ def archive(path):
     target = path / "backup.zip"
     backup(source, target, stopped=True)
     return source, target
+
+
+def test_interruption_before_restore_publish_leaves_no_destination(tmp_path, monkeypatch):
+    _, target = archive(tmp_path)
+    destination = tmp_path / "restored"
+
+    def interrupt(staging, received_destination):
+        assert (staging / "applications.sqlite3").is_file()
+        assert received_destination == destination
+        assert not destination.exists()
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as context:
+        context.setattr(workspace_archive, "_publish_restore", interrupt)
+        with pytest.raises(KeyboardInterrupt):
+            restore(target, destination)
+    assert not destination.exists()
+    assert not list(tmp_path.glob(".lumio-restore-*"))
+    retry = tmp_path / "restore-retry"
+    restore(target, retry)
+    assert (retry / "applications.sqlite3").is_file()
+
+
+@pytest.mark.parametrize("occupied", [False, True])
+def test_restore_does_not_replace_racing_destination(tmp_path, monkeypatch, occupied):
+    _, target = archive(tmp_path)
+    destination = tmp_path / "restored"
+    publish = workspace_archive._publish_restore
+
+    def race(staging, received_destination):
+        assert received_destination == destination
+        destination.mkdir()
+        if occupied:
+            (destination / "sentinel").write_text("competing data")
+        publish(staging, destination)
+
+    monkeypatch.setattr(workspace_archive, "_publish_restore", race)
+    with pytest.raises(ArchiveError, match="destination now exists"):
+        restore(target, destination)
+    assert destination.is_dir()
+    assert sorted(path.name for path in destination.iterdir()) == (["sentinel"] if occupied else [])
+    if occupied:
+        assert (destination / "sentinel").read_text() == "competing data"
+    assert not list(tmp_path.glob(".lumio-restore-*"))
 
 
 def rewrite(path, *, modify=None, extra=None):

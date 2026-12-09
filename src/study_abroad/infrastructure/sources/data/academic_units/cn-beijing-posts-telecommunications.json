@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-posts-telecommunications",
+  "sources": [
+    {
+      "key": "gap-unit-fd7c7ed4dfb127ae",
+      "label": "北京邮电大学2026年部门预算（2026年4月）：教学单位",
+      "url": "https://xxgk.bupt.edu.cn/__local/C/6F/2B/70AB935839E7BCE9DB55E5D4ABC_5FC2CCC5_8AB62.pdf",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "21 teaching units explicitly named in the April2026 department budget overview, printed pages1–2/PDFpages3–4. Dated organisational snapshot, not proof of open programmes or international admissions."
+    }
+  ],
+  "units": [
+    {
+      "name": "信息与通信工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "电子工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "计算机学院（国家示范性软件学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "网络空间安全学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "智能工程与自动化学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "数学科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "物理科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "未来学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "卓越工程师学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "数字媒体与设计艺术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "国际学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "应急管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "网络教育学院（继续教育学院）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "玛丽女王海南学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "体育部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    },
+    {
+      "name": "国际教育中心",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-fd7c7ed4dfb127ae",
+      "parent": null
+    }
+  ]
+}

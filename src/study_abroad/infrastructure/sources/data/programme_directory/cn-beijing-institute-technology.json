@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "key": "cn-beijing-institute-technology",
+  "sources": [
+    {
+      "key": "gap-96c34f73d7335ba7285d651f",
+      "label": "北京理工大学2027国际学生本科生招生简章—专业设置",
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "PDF page3 Beijing/Zhuhai undergraduate major-direction tables. Actual named undergraduate majors/tracks are retained, not graduate research directions. School cells covering several schools are not assigned to individual majors. Instruction language is populated only where explicitly marked 中/英文、中、英; unmarked entries remain unknown. Each major requires at least15 applicants to run. Broader levels and eligibility conditions remain outside this listing.",
+      "audience": "international",
+      "international_admissions": {
+        "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+        "scope": "PDF page3 Beijing/Zhuhai undergraduate major-direction tables. Actual named undergraduate majors/tracks are retained, not graduate research directions. School cells covering several schools are not assigned to individual majors. Instruction language is populated only where explicitly marked 中/英文、中、英; unmarked entries remain unknown. Each major requires at least15 applicants to run. Broader levels and eligibility conditions remain outside this listing."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "航空航天工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "航空航天工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "机械电子工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "机械电子工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "机械工程",
+      "level": "bachelor",
+      "unit": "机械与车辆学院",
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "机械工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "工业工程",
+      "level": "bachelor",
+      "unit": "机械与车辆学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "工业工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "车辆工程",
+      "level": "bachelor",
+      "unit": "机械与车辆学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "车辆工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "机械与车辆学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "能源与动力工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "光电信息科学与工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "测控技术与仪器",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "电子信息工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "通信工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "电子科学与技术",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "自动化",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "电气工程及其自动化",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "计算机科学与技术",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "软件工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "数据科学与大数据技术",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "网络空间安全",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "人工智能",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "具身智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "具身智能",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "材料科学与工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "材料化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "材料化学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "化学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "应用化学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "化学工程与工艺",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "制药工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "能源化学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "能源化学工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "生物技术",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "生物医学工程",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "应用物理学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "量子信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "量子信息科学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "工商管理",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "会计学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "信息管理与信息系统",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese",
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "国际经济与贸易",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "人工智能教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "人工智能教育",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "社会工作",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "法学",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "英语",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "日语",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "德语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "德语",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "西班牙语",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "工业设计",
+      "level": "bachelor",
+      "unit": "设计与艺术学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "工业设计",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "产品设计",
+      "level": "bachelor",
+      "unit": "设计与艺术学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "产品设计",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "设计与艺术学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "视觉传达设计",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "环境设计",
+      "level": "bachelor",
+      "unit": "设计与艺术学院",
+      "languages": [],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "环境设计",
+      "campus": "北京校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "航空航天工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "航空航天工程",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "车辆工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "车辆工程",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "能源与动力工程",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "智能制造工程",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "自动化",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "Chinese"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "光电信息科学与工程",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "人工智能",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "金融科技",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "金融科技",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    },
+    {
+      "name": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://isc.bit.edu.cn/docs/2026-11/2d5964942eb34ccba9cd079dff7b9f83.pdf",
+      "source_key": "gap-96c34f73d7335ba7285d651f",
+      "name_zh": "会计学",
+      "campus": "珠海校区",
+      "admissions_note": "2027 international UG major-direction listing; cohort requires15 applicants. Unmarked teaching language is not inferred."
+    }
+  ]
+}

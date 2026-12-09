@@ -1,0 +1,863 @@
+{
+  "schema_version": 1,
+  "key": "cn-central-finance-economics",
+  "sources": [
+    {
+      "key": "directory-6129c5520938",
+      "label": "2027年中央财经大学来华留学博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 7 accepted listings. Original source title: 2027年中央财经大学来华留学博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 2027年中央财经大学来华留学博士研究生招生专业目录. Source link labels: 04 2026.12 2027年中央财经大学来华留学博士研究生招生专业目录 2027年中央财经大学来华留学博士研究生招生专业目录 学院专业学制（年）学费（RMB/人/年）中文授课英文授课创新发展学院财政学4/50,000国民经济学4/41,000保险学院保险学435,000/商学院企业管理435,000/信息学院财经智能科学与技术435,000/国家财经战略研究院区域经济学（中国经济）480,000100,000中国财政发展协同创新中心财政学（基础理论与财税政策）435,000. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-91bea5173027",
+      "label": "2027年中央财经大学来华留学硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 36 accepted listings. Original source title: 2027年中央财经大学来华留学硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 2027年中央财经大学来华留学硕士研究生招生专业目录. Source link labels: 04 2026.12 2027年中央财经大学来华留学硕士研究生招生专业目录 2027年中央财经大学来华留学硕士研究生招生专业目录学院专业学制（年）学费（RMB/人/年）中文授课英文授课创新发展学院金融*2/48,000财政学3/38,000区域经济学3/38,000国民经济学3/36,000劳动经济学3/36,000管理科学与工程学院投资学2/36,000工程与项目管理230,000/法学院国际法学3/50,000法律硕士（法学）*230,000/法律硕士（非法学）*230,000/国家财经战略研究院区域经济学（中国经济）340,00060,000财政税务学院税务*230,000.... Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-d5f51c3deb65",
+      "label": "2027年中央财经大学来华留学本科生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 29 accepted listings. Original source title: 2027年中央财经大学来华留学本科生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 2027年中央财经大学来华留学本科生招生专业目录. Source link labels: 2027年中央财经大学来华留学本科生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-4ca71985fe9a",
+      "label": "Application Guide for 2027 CSC Scholarship High Level Graduate Programs-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1061/3470.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: Application Guide for 2027 CSC Scholarship High Level Graduate Programs-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: Application Guide for 2027 CSC Scholarship High Level Graduate Programs. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-a0ac41e223f2",
+      "label": "中央财经大学2026年国际学生硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 7 accepted listings. Original source title: 中央财经大学2026年国际学生硕士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 中央财经大学2026年国际学生硕士研究生招生专业目录. Source link labels: 中央财经大学2026年国际学生硕士研究生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-58e3f713d073",
+      "label": "中央财经大学2026年国际学生博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3430.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 4 accepted listings. Original source title: 中央财经大学2026年国际学生博士研究生招生专业目录-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: 中央财经大学2026年国际学生博士研究生招生专业目录. Source link labels: 中央财经大学2026年国际学生博士研究生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-66e08b5a6c34",
+      "label": "Application Guide for 2026 CSC Scholarship High Level Graduate Programs-中央财经大学-国际文化交流学院、留学生工作办公室",
+      "url": "https://sice.cufe.edu.cn/admissions/info/1023/3454.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: Application Guide for 2026 CSC Scholarship High Level Graduate Programs-中央财经大学-国际文化交流学院、留学生工作办公室. Table/section headings: Application Guide for 2026 CSC Scholarship High Level Graduate Programs. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "phd",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "国民经济学",
+      "name_zh": "国民经济学",
+      "level": "phd",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "phd",
+      "unit": "保险学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": "phd",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "财经智能科学与技术",
+      "name_zh": "财经智能科学与技术",
+      "level": "phd",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "区域经济学（中国经济）",
+      "name_zh": "区域经济学（中国经济）",
+      "level": "phd",
+      "unit": "国家财经战略研究院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "财政学（基础理论与财税政策）",
+      "name_zh": "财政学（基础理论与财税政策）",
+      "level": "phd",
+      "unit": "中国财政发展协同创新中心",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3514.htm",
+      "source_key": "directory-6129c5520938"
+    },
+    {
+      "name": "金融",
+      "name_zh": "金融",
+      "level": "master",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "master",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "区域经济学",
+      "name_zh": "区域经济学",
+      "level": "master",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "国民经济学",
+      "name_zh": "国民经济学",
+      "level": "master",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "劳动经济学",
+      "name_zh": "劳动经济学",
+      "level": "master",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "投资学",
+      "name_zh": "投资学",
+      "level": "master",
+      "unit": "管理科学与工程学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "工程与项目管理",
+      "name_zh": "工程与项目管理",
+      "level": "master",
+      "unit": "管理科学与工程学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "国际法学",
+      "name_zh": "国际法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "法律硕士（法学）",
+      "name_zh": "法律硕士（法学）",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "法律硕士（非法学）",
+      "name_zh": "法律硕士（非法学）",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "区域经济学（中国经济）",
+      "name_zh": "区域经济学（中国经济）",
+      "level": "master",
+      "unit": "国家财经战略研究院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "税务",
+      "name_zh": "税务",
+      "level": "master",
+      "unit": "财政税务学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "资产评估",
+      "name_zh": "资产评估",
+      "level": "master",
+      "unit": "财政税务学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "金融",
+      "name_zh": "金融",
+      "level": "master",
+      "unit": "金融学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": "master",
+      "unit": "会计学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "master",
+      "unit": "国际经济与贸易学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "master",
+      "unit": "保险学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "精算学",
+      "name_zh": "精算学",
+      "level": "master",
+      "unit": "保险学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "保险",
+      "name_zh": "保险",
+      "level": "master",
+      "unit": "保险学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "MBA*",
+      "name_en": "MBA*",
+      "level": "master",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "master",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "level": "master",
+      "unit": "体育经济与管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "master",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "城乡公共治理",
+      "name_zh": "城乡公共治理",
+      "level": "master",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "master",
+      "unit": "社会与心理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "心理学",
+      "name_zh": "心理学",
+      "level": "master",
+      "unit": "社会与心理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "master",
+      "unit": "社会与心理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "新闻与传播",
+      "name_zh": "新闻与传播",
+      "level": "master",
+      "unit": "文化与传媒学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "财经智能科学与技术",
+      "name_zh": "财经智能科学与技术",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "信息系统与信息管理",
+      "name_zh": "信息系统与信息管理",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "财政学（财政基础理论与政策）",
+      "name_zh": "财政学（财政基础理论与政策）",
+      "level": "master",
+      "unit": "中国财政发展协同创新中心",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "金融统计与风险管理",
+      "name_zh": "金融统计与风险管理",
+      "level": "master",
+      "unit": "统计与数学学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "国际中文教育",
+      "name_zh": "国际中文教育",
+      "level": "master",
+      "unit": "国际文化交流学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3513.htm",
+      "source_key": "directory-91bea5173027"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "创新发展学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": "财政税务学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "金融学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "审计学",
+      "name_zh": "审计学",
+      "level": "bachelor",
+      "unit": "会计学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "bachelor",
+      "unit": "保险学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "精算学",
+      "name_zh": "精算学",
+      "level": "bachelor",
+      "unit": "保险学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": "统计与数学学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "统计与数学学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "国际经济与贸易学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "城市管理",
+      "name_zh": "城市管理",
+      "level": "bachelor",
+      "unit": "政府管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "体育经济与管理",
+      "name_zh": "体育经济与管理",
+      "level": "bachelor",
+      "unit": "体育经济与管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": "体育经济与管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "英语（财经英语）",
+      "name_zh": "英语（财经英语）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "翻译（财经翻译）",
+      "name_zh": "翻译（财经翻译）",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "国民经济管理",
+      "name_zh": "国民经济管理",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "社会与心理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": "社会与心理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1045/3512.htm",
+      "source_key": "directory-d5f51c3deb65"
+    },
+    {
+      "name": "Finance*",
+      "name_en": "Finance*",
+      "level": "master",
+      "unit": "School of Innovation and Development",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1061/3470.htm",
+      "source_key": "directory-4ca71985fe9a"
+    },
+    {
+      "name": "School of Finance",
+      "name_en": "School of Finance",
+      "level": "master",
+      "unit": "Chinese",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1061/3470.htm",
+      "source_key": "directory-4ca71985fe9a"
+    },
+    {
+      "name": "Regional Economics",
+      "name_en": "Regional Economics",
+      "level": "phd",
+      "unit": "National Academy of Financial and Economic Strategy",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1061/3470.htm",
+      "source_key": "directory-4ca71985fe9a"
+    },
+    {
+      "name": "(China ’ s Economy)",
+      "name_en": "(China ’ s Economy)",
+      "level": "phd",
+      "unit": "National Academy of Financial and Economic Strategy",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1061/3470.htm",
+      "source_key": "directory-4ca71985fe9a"
+    },
+    {
+      "name": "金融",
+      "name_zh": "金融",
+      "level": "master",
+      "unit": "创新发展学院-中国金融发展研究院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "区域经济学",
+      "name_zh": "区域经济学",
+      "level": "master",
+      "unit": "创新发展学院- 中国公共财政与政策研究院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "劳动经济学",
+      "name_zh": "劳动经济学",
+      "level": "master",
+      "unit": "创新发展学院- 人力资本与劳动经济研究中心",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "法律",
+      "name_zh": "法律",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "体育",
+      "name_zh": "体育",
+      "level": "master",
+      "unit": "体育经济与管理学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "master",
+      "unit": "中国财政发展协同创新中心",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1046/3427.htm",
+      "source_key": "directory-a0ac41e223f2"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "phd",
+      "unit": "创新发展学院-中国公共财政与政策研究院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3430.htm",
+      "source_key": "directory-58e3f713d073"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "phd",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3430.htm",
+      "source_key": "directory-58e3f713d073"
+    },
+    {
+      "name": "经济信息管理",
+      "name_zh": "经济信息管理",
+      "level": "phd",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3430.htm",
+      "source_key": "directory-58e3f713d073"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "phd",
+      "unit": "中国财政发展协同创新中心",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1047/3430.htm",
+      "source_key": "directory-58e3f713d073"
+    },
+    {
+      "name": "Finance*",
+      "name_en": "Finance*",
+      "level": "master",
+      "unit": "Chinese Academy of Finance and Development",
+      "languages": [],
+      "url": "https://sice.cufe.edu.cn/admissions/info/1023/3454.htm",
+      "source_key": "directory-66e08b5a6c34"
+    }
+  ]
+}

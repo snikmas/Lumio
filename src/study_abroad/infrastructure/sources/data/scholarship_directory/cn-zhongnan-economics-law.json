@@ -1,0 +1,43 @@
+{
+  "university_id": "cn-zhongnan-economics-law",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ies-en.zuel.edu.cn/_upload/article/files/fe/94/5165c2f640888930a3ff0bac5650/31d6d361-7b6e-4fd7-8403-70bde7a6ed13.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ies.zuel.edu.cn/2021/0604/c768a272695/page.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iesmis.zuel.edu.cn/html/article_content/202411/B80E6DE87C7D43ED95386BB4679FF64D.shtml",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'iesmis.zuel.edu.cn'. (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "“Study in ZUEL” Freshman Scholarship",
+      "url": "https://ies-en.zuel.edu.cn/_upload/article/files/fe/94/5165c2f640888930a3ff0bac5650/31d6d361-7b6e-4fd7-8403-70bde7a6ed13.pdf",
+      "source_url": "https://ies-en.zuel.edu.cn/_upload/article/files/fe/94/5165c2f640888930a3ff0bac5650/31d6d361-7b6e-4fd7-8403-70bde7a6ed13.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2022first-year incominginternational award, not current2027funding.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "“Study in ZUEL” Current Students Scholarship",
+      "url": "https://ies-en.zuel.edu.cn/_upload/article/files/fe/94/5165c2f640888930a3ff0bac5650/31d6d361-7b6e-4fd7-8403-70bde7a6ed13.pdf",
+      "source_url": "https://ies-en.zuel.edu.cn/_upload/article/files/fe/94/5165c2f640888930a3ff0bac5650/31d6d361-7b6e-4fd7-8403-70bde7a6ed13.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2022brochure describes continuing-student annual award, separatefromfreshmanprogramme; normalstudydurationonly.",
+      "call_status": "historical_2022_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

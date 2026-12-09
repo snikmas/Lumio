@@ -13,7 +13,7 @@ export function resolveAvatar(value: unknown): AssistantAvatar {
   return ASSISTANT_AVATARS.find(avatar => avatar.id === value)?.id ?? DEFAULT_AVATAR
 }
 
-export function avatarSource(avatar: AssistantAvatar, pose: AssistantPose): string {
-  if (avatar === DEFAULT_AVATAR && pose !== 'welcome') return `/avatars/girl-02-${pose}.png`
+export function avatarSource(avatar: AssistantAvatar): string {
+  if (avatar === DEFAULT_AVATAR) return '/workspace/art/scout.webp'
   return (ASSISTANT_AVATARS.find(option => option.id === avatar) ?? ASSISTANT_AVATARS[0]).source
 }

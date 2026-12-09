@@ -1,8 +1,10 @@
 """Loopback browser API. Fixed routes, bounded requests, and explicit session/CSRF checks."""
 
+import hashlib
 import secrets
+from datetime import date
 from functools import partial
-from typing import Literal
+from typing import Annotated, Literal
 from urllib.parse import unquote, urlsplit
 from uuid import NAMESPACE_URL, UUID, uuid5
 
@@ -10,30 +12,80 @@ from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.api.ai_settings import create_settings_router
 from study_abroad.api.application_documents import create_application_documents_router
+from study_abroad.api.assessments import create_assessments_router
 from study_abroad.api.deadline_notifications import create_deadline_notifications_router
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
+from study_abroad.api.gmail import (
+    GmailCallbackRedaction,
+    callback_parameters,
+    callback_response,
+    create_gmail_router,
+    create_pilot,
+    gmail_lifespan,
+)
+from study_abroad.api.manual_source_review import create_manual_source_review_router
+from study_abroad.api.portal_pilot import create_portal_pilot_router
 from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
+from study_abroad.application.chat_reference import CatalogueReference
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
     RecordNotFound,
 )
+from study_abroad.application.home_journey import update_lifecycle
+from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
+from study_abroad.infrastructure import chinese_translation
 from study_abroad.infrastructure.documents import MAX_BYTES
+from study_abroad.infrastructure.gmail_provider import CALLBACK_PATH, GmailError
 
 
 class Input(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
+
+
+class LifecycleUpdate(Input):
+    action_id: UUID
+    expected_version: int = Field(ge=1, strict=True)
+    operation: Literal[
+        "applicant_reported", "institution_acknowledged", "follow_up", "result", "award_phase"
+    ]
+    value: Annotated[str, Field(max_length=1000)] | bool | None
+
+    @model_validator(mode="after")
+    def validate_value(self):
+        if self.operation == "applicant_reported":
+            if type(self.value) is not bool:
+                raise ValueError("Applicant report requires a boolean.")
+            return self
+        if self.operation == "award_phase":
+            if self.value not in {"unknown", "inactive", "applying", "accepting", "holding"}:
+                raise ValueError("Select a valid scholarship phase.")
+            return self
+        if self.value is None:
+            return self
+        if not isinstance(self.value, str) or not self.value.strip():
+            raise ValueError("Enter text or clear this field.")
+        self.value = self.value.strip()
+        if self.operation == "follow_up":
+            parsed = date.fromisoformat(self.value)
+            if parsed.isoformat() != self.value:
+                raise ValueError("Follow-up requires a YYYY-MM-DD date.")
+        return self
+
+
+class DisplayTranslation(Input):
+    texts: list[Annotated[str, Field(max_length=24000)]] = Field(min_length=1, max_length=8)
 
 
 class CreateChat(Input):
@@ -45,14 +97,31 @@ class CreateChat(Input):
 class ChatAction(Input):
     action_id: UUID
     expected_context: str = Field(pattern=r"^[a-f0-9]{64}$")
-    operation: Literal["message", "continue", "select", "preparation", "attach"]
+    operation: Literal[
+        "message",
+        "continue",
+        "select",
+        "preparation",
+        "attach",
+        "confirm_preference",
+        "dismiss_preference",
+    ]
     message: str | None = Field(default=None, min_length=1, max_length=20000)
+    reply_language: Literal["en", "zh-CN"] | None = None
+    catalogue_reference: CatalogueReference | None = None
     application_id: UUID | None = None
     preparation_operation: (
         Literal["start", "activate", "answer", "retry", "save", "revise", "continue", "refresh"]
         | None
     ) = None
     arguments: dict = Field(default_factory=dict)
+
+    @field_validator("arguments")
+    @classmethod
+    def validate_preference_arguments(cls, value, info):
+        if info.data.get("operation") in {"confirm_preference", "dismiss_preference"}:
+            return PreferenceReview.model_validate(value).model_dump()
+        return value
 
 
 class Consent(Input):
@@ -61,6 +130,11 @@ class Consent(Input):
     expected_route: str | None = Field(default=None, min_length=1, max_length=120)
     expected_consent_revision: int | None = Field(default=None, ge=0, le=2**63 - 1, strict=True)
     expected_context: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
+
+
+class PreferenceReview(Input):
+    token: str = Field(pattern=r"^[a-f0-9]{20}$")
+    proposal_message_id: str = Field(min_length=1, max_length=128)
 
 
 class ConfirmedInput(Input):
@@ -123,15 +197,21 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     ):
         raise ValueError("Use exact loopback HTTP browser origins without a path.")
     workspace = BrowserWorkspace(runtime)
-    app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None, openapi_url=None)
+    app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None,
+                  openapi_url=None, lifespan=gmail_lifespan)
     app.state.workspace = workspace
     app.include_router(create_application_documents_router(workspace, response))
+    app.state.gmail = create_pilot(workspace, api_port)
+    app.include_router(create_gmail_router(app.state.gmail))
     app.include_router(create_document_library_router(workspace, response))
     app.include_router(create_writing_router(workspace, response))
     settings = runtime_settings or RuntimeSettings(runtime)
     app.state.runtime_settings = settings
+    app.include_router(create_assessments_router(workspace, settings, response))
     app.include_router(create_settings_router(settings, workspace, response))
     app.include_router(create_research_jobs_router(settings, workspace, response))
+    app.include_router(create_manual_source_review_router(settings, workspace, response))
+    app.include_router(create_portal_pilot_router(workspace, response))
 
     def chat_workspace(identifier):
         return BrowserWorkspace(settings.for_chat(identifier))
@@ -167,10 +247,22 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         origin = request.headers.get("origin")
         if origin is not None and origin not in origins:
             return deny("Cross-origin access is not permitted.")
-        if request.headers.get("sec-fetch-site") not in {None, "same-origin", "none"}:
+        callback = request.url.path == CALLBACK_PATH and request.method == "GET"
+        if callback:
+            # Direct API callback only. One-use state + S256 replaces browser
+            # cookie/CSRF authority on this exact route, never on other APIs.
+            if (request.headers.get("host") != f"127.0.0.1:{api_port}"
+                    or forwarded is not None
+                    or not app.state.gmail.valid_callback(
+                        callback_parameters(request.scope).get("state")
+                    )):
+                return callback_response(status_code=403)
+        if not callback and request.headers.get("sec-fetch-site") not in {
+            None, "same-origin", "none"
+        }:
             return deny("Use the local workspace page.")
         bootstrap = request.url.path == "/api/bootstrap" and request.method == "GET"
-        if not bootstrap:
+        if not bootstrap and not callback:
             if not secrets.compare_digest(
                 request.cookies.get("study_abroad_browser", ""), browser_cookie
             ):
@@ -209,7 +301,23 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         return result
 
     @app.exception_handler(RequestValidationError)
-    async def invalid(_request, _error):
+    async def invalid(request, error):
+        if request.url.path.endswith("/research-jobs") and any(
+            item["loc"] == ("body", "request", "intake") for item in error.errors()
+        ):
+            return JSONResponse(
+                {
+                    "ok": False,
+                    "error": {
+                        "code": "invalid_intake",
+                        "message": (
+                            "请填写一个入学时间，例如 September 2027 或 Round 1 2027。"
+                            "其他偏好请写入个人资料。"
+                        ),
+                    },
+                },
+                status_code=422,
+            )
         return JSONResponse(
             {
                 "ok": False,
@@ -226,6 +334,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
 
     for error_type in (
         ChatError,
+        GmailError,
         ApplicationNotFound,
         ApplicationStorageError,
         RecordNotFound,
@@ -256,6 +365,8 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                 "ok": True,
                 "data": {
                     "csrf": csrf,
+                    "academic_names": academic_names(),
+                    "local_translation": chinese_translation.installed(),
                     "route": runtime.route,
                     "mode": "fixture" if runtime.route == "fixture" else "live",
                 },
@@ -265,6 +376,32 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             "study_abroad_browser", browser_cookie, httponly=True, samesite="strict", path="/api"
         )
         return result
+
+    @app.post("/api/display/chinese")
+    def display_chinese(body: DisplayTranslation):
+        return {"ok": True, "data": chinese_translation.translate_display(body.texts)}
+
+    @app.get("/api/home/journey")
+    def home_journey():
+        return {"ok": True, "data": workspace.home_journey()}
+
+    @app.put("/api/applications/{identifier}/lifecycle")
+    def application_lifecycle(identifier: UUID, body: LifecycleUpdate):
+        value = body.value
+        if body.operation == "follow_up" and isinstance(value, str):
+            value = date.fromisoformat(value)
+        fingerprint = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
+        with workspace.workflow() as service:
+            row = update_lifecycle(
+                service,
+                identifier,
+                body.action_id,
+                body.expected_version,
+                body.operation,
+                value,
+                fingerprint,
+            )
+        return {"ok": True, "data": row}
 
     @app.get("/api/applications")
     def applications():
@@ -327,9 +464,13 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.get("/api/chats")
-    def chats():
-        # Old chats retain their route; opening with the wrong runtime fails explicitly.
-        return {"ok": True, "data": runtime.list()}
+    def chats(application_id: UUID | None = None):
+        return {
+            "ok": True,
+            "data": runtime.browser_summaries(
+                application_id=str(application_id) if application_id is not None else None
+            ),
+        }
 
     @app.post("/api/chats")
     def create_chat(body: CreateChat):
@@ -373,6 +514,15 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     def act(identifier: UUID, body: ChatAction):
         payload = body.model_dump(mode="json")
         operation = payload.pop("operation")
+        # Omit the new optional field for unchanged request fingerprints.
+        if body.reply_language is None:
+            payload.pop("reply_language")
+        elif operation != "message":
+            raise ChatError("invalid_request", "Only messages carry a reply language.")
+        if body.catalogue_reference is None:
+            payload.pop("catalogue_reference")
+        elif operation != "message":
+            raise ChatError("invalid_catalogue_reference", "Only messages carry catalogue context.")
         if operation == "message" and body.message is None:
             raise ChatError("invalid_message", "Supply a message.")
         if operation == "select" and body.application_id is None:
@@ -381,6 +531,8 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             if body.preparation_operation is None:
                 raise ChatError("invalid_request", "Supply a preparation operation.")
             payload["operation"] = body.preparation_operation
+        if operation in {"confirm_preference", "dismiss_preference"} and not body.arguments:
+            raise ChatError("invalid_request", "Supply the exact preference proposal.")
         return response(
             workspace.mutate(
                 str(body.action_id),
@@ -396,6 +548,15 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     @app.post("/api/chats/{identifier}/stop")
     def stop(identifier: UUID):
         # Stopping is a repeatable control and must remain reachable during a turn.
+        stopped = settings.for_chat(str(identifier)).stop_turn(str(identifier))
+        if stopped["status"] != "stopping":
+            workspace.actions.interrupt_abandoned(
+                str(identifier), operations=("message", "continue")
+            )
+        return {"ok": True, "data": {"session_id": str(identifier)}}
+
+    @app.post("/api/chats/{identifier}/cancel-work")
+    def cancel_work(identifier: UUID):
         stopped = settings.for_chat(str(identifier)).stop(str(identifier))
         if stopped["status"] != "stopping":
             workspace.actions.interrupt_abandoned(str(identifier))
@@ -479,4 +640,5 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             content_disposition_type="attachment",
         )
 
+    app.add_middleware(GmailCallbackRedaction)
     return app

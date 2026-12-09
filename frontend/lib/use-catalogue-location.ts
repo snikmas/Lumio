@@ -1,10 +1,13 @@
 'use client'
 
-import {useEffect, useLayoutEffect, useRef} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {useCatalogueViewState} from './catalogue-view-state'
 import {filters} from './catalogue'
+import type {ExploreScholarship} from './explore-catalogue'
 
 type Location = 'list' | 'university' | 'opportunity'
+type Position = {y: number; returnId: string}
+type ProgrammeReturn = {programme: string; award: string; preparing: string | null; position: Position}
 
 export function useCatalogueLocation(name: 'explore' | 'saved') {
   const [view, update] = useCatalogueViewState(name)
@@ -12,8 +15,18 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
   const body = useRef<HTMLDivElement>(null)
   const list = useRef({y: view.scrollY, returnId: ''})
   const university = useRef({y: 0, returnId: ''})
+  const linkedAwardOrigin = useRef<ProgrammeReturn | null>(null)
+  const restoredProgramme = useRef<string | null>(null)
+  const pendingReturn = useRef<Position | null>(null)
   const activeLocation = useRef<string | null>(null)
   const shouldFocus = useRef(false)
+  const fromProgramme = linkedAwardOrigin.current?.award === view.selected
+  const [awardSelection, setAwardSelection] = useState<{award: ExploreScholarship; universityId: string | null} | null>(null)
+  const awardContext = awardSelection?.award.opportunity_id === view.selected &&
+    awardSelection?.universityId === view.selectedUniversityId ? awardSelection?.award : undefined
+  useEffect(() => {
+    if (awardSelection && !awardContext) setAwardSelection(null)
+  }, [awardSelection, awardContext])
 
   function rememberPosition(eventTarget?: HTMLElement) {
     const position = location === 'list' ? list.current : location === 'university' ? university.current : null
@@ -25,17 +38,47 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
   }
 
   function openUniversity(id: string, target: HTMLElement) {
-    update({...rememberPosition(target), selectedUniversityId: id, selected: null, preparing: null})
+    setAwardSelection(null)
+    linkedAwardOrigin.current = null
+    restoredProgramme.current = null
+    update({...rememberPosition(target), selectedUniversityId: id, programmeOffset: 0, selected: null, preparing: null})
   }
 
-  function openOpportunity(id: string, target?: HTMLElement, prepare = false) {
+  function openOpportunity(id: string, target?: HTMLElement, prepare = false, award?: ExploreScholarship) {
+    setAwardSelection(award?.opportunity_id === id ? {award, universityId: view.selectedUniversityId} : null)
     if (id === view.selected) return
+    linkedAwardOrigin.current = null
+    restoredProgramme.current = null
     shouldFocus.current = true
     update({...rememberPosition(target), selected: id, preparing: prepare ? id : null})
   }
 
-  function back() {
+  function openLinkedAward(id: string, target: HTMLElement) {
+    if (!view.selected || id === view.selected) return
+    setAwardSelection(null)
+    linkedAwardOrigin.current = {
+      programme: view.selected,
+      award: id,
+      preparing: view.preparing,
+      position: {y: window.scrollY, returnId: target.id},
+    }
+    restoredProgramme.current = null
     shouldFocus.current = true
+    update({selected: id, preparing: null})
+  }
+
+  function back() {
+    setAwardSelection(null)
+    shouldFocus.current = true
+    const origin = linkedAwardOrigin.current
+    linkedAwardOrigin.current = null
+    restoredProgramme.current = null
+    if (origin?.award === view.selected) {
+      pendingReturn.current = origin.position
+      restoredProgramme.current = origin.programme
+      update({selected: origin.programme, preparing: origin.preparing})
+      return
+    }
     if (location === 'opportunity') {
       const position = view.selectedUniversityId ? university.current : list.current
       if (!position.returnId && view.selected) position.returnId = `title-${view.selected}`
@@ -50,12 +93,16 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     const current = view.selected ?? view.selectedUniversityId ?? 'list'
     if (!body.current || activeLocation.current === current) return
     activeLocation.current = current
-    const position = location === 'list' ? list.current : location === 'university' ? university.current : null
+    const position = pendingReturn.current ??
+      (location === 'list' ? list.current : location === 'university' ? university.current : null)
+    pendingReturn.current = null
     if (location === 'list') list.current.y = view.scrollY
-    const opener = position?.returnId && document.getElementById(position.returnId)
+    const opener = position?.returnId ? document.getElementById(position.returnId) : null
 
     if (shouldFocus.current) {
-      const target = opener || body.current.querySelector<HTMLElement>('[data-catalogue-title]') || body.current
+      const title = Array.from(body.current.querySelectorAll<HTMLElement>('[data-catalogue-title]'))
+        .find(element => !element.closest('[hidden]'))
+      const target = opener && !opener.closest('[hidden]') ? opener : title || body.current
       target.focus({preventScroll: true})
       shouldFocus.current = false
     }
@@ -85,8 +132,12 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     location,
     body,
     back,
+    fromProgramme,
+    awardContext,
+    restoredProgramme: restoredProgramme.current === view.selected,
     openUniversity,
     openOpportunity,
+    openLinkedAward,
     clearFilters: () => update(filters),
   }
 }

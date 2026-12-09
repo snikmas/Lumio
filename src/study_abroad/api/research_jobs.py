@@ -59,6 +59,7 @@ def create_research_jobs_router(settings, workspace, respond):
             if not result.get("ok"):
                 error = result["error"]
                 raise PreparationWorkflowError(error["code"], error["message"])
+            # A save receipt can be complete even when its job projection needs a new read.
             return result["data"]
 
         return respond(

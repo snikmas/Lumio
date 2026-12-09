@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "key": "cn-electronic-science-technology",
+  "sources": [
+    {
+      "key": "directory-ad5d025fb7b6",
+      "label": "电子科技大学2026年强基计划招生简章-电子科技大学本科招生网",
+      "url": "https://zs.uestc.edu.cn/view/2098.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 3 accepted listings. Original source title: 电子科技大学2026年强基计划招生简章-电子科技大学本科招生网. Table/section headings: as published. Source link labels: 电子科技大学2026年强基计划招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.uestc.edu.cn/view/2098.html",
+      "admissions_note": "2026 published table: 选科要求: 物理、化学 （2门科目考生均须选考方可报考）",
+      "source_key": "directory-ad5d025fb7b6"
+    },
+    {
+      "name": "数理基础科学",
+      "name_zh": "数理基础科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.uestc.edu.cn/view/2098.html",
+      "admissions_note": "2026 published table: 选科要求: 物理、化学 （2门科目考生均须选考方可报考）",
+      "source_key": "directory-ad5d025fb7b6"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.uestc.edu.cn/view/2098.html",
+      "admissions_note": "2026 published table: 选科要求: 物理、化学 （2门科目考生均须选考方可报考）",
+      "source_key": "directory-ad5d025fb7b6"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "university_id": "cn-shihezi",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://istudy.shzu.edu.cn/cn/user_guide/index",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.shzu.edu.cn/xxzc_13289/list.htm",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "本专科生国家奖学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026-07-24welcome-siteactualfinancial-aidlist. Particularlyexcellentfull-timeundergraduate/junior-collegestudents.",
+      "call_status": "2026_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本专科生国家励志奖学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026-07-24welcome-siteactualfinancial-aidlist. Meritandfinancialneed;displayedcoverageroughly3%undergraduates/3.3%vocationalstudents.",
+      "call_status": "2026_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "本专科生国家助学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026-07-24welcome-siteactualfinancial-aidlist. Financial-needfull-timeundergraduate/junior-college;retiredservicemen3700asstated.",
+      "call_status": "2026_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "优秀奖学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026-07-24welcome-siteactualfinancial-aidlist. Currentstudents,notautomaticincomingoffer.",
+      "call_status": "2026_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "专业奖学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026-07-24welcome-siteactualfinancial-aidlist. Specifiedagriculture/forestry,teacher-trainingandphysical-educationhardshipmajors.",
+      "call_status": "2026_policy_guidance",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "宝钢优秀学生奖",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actualnamed socialawards/aidin2026studentfinancial-aidpage. Jointnamespreservedasprinted;donotcreateawardsfromeachdonororfromunlisted10+total.",
+      "call_status": "2026_named_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "应善良助学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actualnamed socialawards/aidin2026studentfinancial-aidpage. Jointnamespreservedasprinted;donotcreateawardsfromeachdonororfromunlisted10+total.",
+      "call_status": "2026_named_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "张仲瀚、潘世征奖学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actualnamed socialawards/aidin2026studentfinancial-aidpage. Jointnamespreservedasprinted;donotcreateawardsfromeachdonororfromunlisted10+total.",
+      "call_status": "2026_named_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "感恩中国近现代科学家奖助学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actualnamed socialawards/aidin2026studentfinancial-aidpage. Jointnamespreservedasprinted;donotcreateawardsfromeachdonororfromunlisted10+total.",
+      "call_status": "2026_named_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "七八奖学金",
+      "url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "source_url": "https://yx.shzu.edu.cn/2026/0724/c14747a234534/page.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actualnamed socialawards/aidin2026studentfinancial-aidpage. Jointnamespreservedasprinted;donotcreateawardsfromeachdonororfromunlisted10+total.",
+      "call_status": "2026_named_award_list",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

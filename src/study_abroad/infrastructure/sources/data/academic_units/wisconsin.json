@@ -1,0 +1,978 @@
+{
+  "schema_version": 1,
+  "key": "wisconsin",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Schools and colleges - University of Wisconsin–Madison",
+      "url": "https://www.wisc.edu/academics/schools-and-colleges/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named schools, colleges and divisions, excluding superseded units. See the College of Computing & Artificial Intelligence’s separate reorganization source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Departments and programs - University of Wisconsin–Madison",
+      "url": "https://www.wisc.edu/academics/departments-and-programs/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Selected departments, centres, and institutes from the university index. Standalone fields of study and officer-training listings are outside this extract."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Organizational chart - University of Wisconsin–Madison",
+      "url": "https://www.wisc.edu/about/leadership/organizational-chart/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "computing-ai-college",
+      "label": "College of Computing & Artificial Intelligence reorganization",
+      "url": "https://cai.wisc.edu/about/faqs/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The college launched July 1, 2026 and lists its three departments. Their degree programmes stay under Letters & Science for the 2026–27 academic year pending a planned 2027–28 transition."
+    }
+  ],
+  "units": [
+    {
+      "name": "College of Agricultural & Life Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Division of the Arts",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Wisconsin School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Computing & Artificial Intelligence",
+      "kind": "college",
+      "url": null,
+      "source_key": "computing-ai-college",
+      "parent": null
+    },
+    {
+      "name": "Division of Continuing Studies",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Engineering",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Nelson Institute for Environmental Studies",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Graduate School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Human Ecology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Information School",
+      "kind": "school",
+      "url": null,
+      "source_key": "computing-ai-college",
+      "parent": "College of Computing & Artificial Intelligence"
+    },
+    {
+      "name": "International Division",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Journalism and Mass Communication",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Language Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Law School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "College of Letters & Science",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Medicine and Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Mead Witter School of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Nursing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Pharmacy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "La Follette School of Public Affairs",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sandra Rosenbaum School of Social Work",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Veterinary Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Accounting and Information Systems",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "African Cultural Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Afro-American Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Agricultural and Applied Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Anesthesiology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Animal & Dairy Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Anthropology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Art",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Art History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Asian Languages and Cultures",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Asian Studies—East Asian Studies, Center for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Asian Studies—South Asian Studies, Center for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Asian Studies—Southeast Asian Studies, Center for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Astronomy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Atmospheric and Oceanic Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Bacteriology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biochemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biological Systems Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biomedical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biomolecular Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Biostatistics and Medical Informatics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Cell and Regenerative Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Chemical & Biological Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Civil Society and Community Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Civil and Environmental Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Classical and Ancient Near Eastern Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Communication Arts",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Communication Sciences and Disorders",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Community and Environmental Sociology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Comparative Biosciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Computer Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "computing-ai-college",
+      "parent": "College of Computing & Artificial Intelligence"
+    },
+    {
+      "name": "Consumer Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Counseling Psychology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Curriculum and Instruction",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Dance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Dermatology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Design Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Education Leadership and Policy Analysis",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Educational Policy Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Educational Psychology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Electrical and Computer Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Emergency Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "English",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Entomology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Family Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Finance, Investment and Banking",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Food Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Forest and Wildlife Ecology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "French and Italian",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Gender and Women's Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Genetics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Geography",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Geoscience",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "German, Nordic, and Slavic",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Human Development and Family Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Human Oncology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Industrial and Systems Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Kinesiology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Life Sciences Communication",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Management and Human Resources",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Marketing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Mathematics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Mechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medical Genetics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medical History and Bioethics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medical Microbiology and Immunology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medical Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Neurological Surgery",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Neurology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Neuroscience",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Nuclear Engineering and Engineering Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Nutritional Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Obstetrics and Gynecology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Oncology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Operations and Information Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Ophthalmology and Visual Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Orthopedics and Rehabilitation",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Otolaryngology-Head and Neck Surgery",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Pathobiological Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Pathology and Laboratory Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Pediatrics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Planning and Landscape Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Plant Pathology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Plant and Agroecosystem Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Political Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Population Health Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Psychiatry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Psychology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Radiology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Real Estate and Urban Land Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Rehabilitation Psychology and Special Education",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Risk and Insurance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Russia, East Europe and Central Asia, Center for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Science and Technology Studies, Holtz Center for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Sociology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Soil Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Spanish and Portuguese",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Statistics",
+      "kind": "department",
+      "url": null,
+      "source_key": "computing-ai-college",
+      "parent": "College of Computing & Artificial Intelligence"
+    },
+    {
+      "name": "Surgery",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Surgical Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Theatre and Drama",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Urology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Wisconsin Institute for Science Education and Community Engagement",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Division of Extension",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    }
+  ]
+}

@@ -9,7 +9,7 @@ from uuid import UUID, uuid4
 from pydantic import AwareDatetime, Field, HttpUrl
 
 from study_abroad.agent.chat import ChatError
-from study_abroad.application.discovery import BOOKMARK_FIELDS, SNAPSHOT_MAX_AGE
+from study_abroad.application.discovery import BOOKMARK_FIELDS, DISPLAY_FIELDS, SNAPSHOT_MAX_AGE
 from study_abroad.application.source_dates import catalogue_date
 from study_abroad.domain.models import DomainModel
 from study_abroad.domain.workflow import Document, Opportunity
@@ -67,11 +67,11 @@ def preparation_evidence_ids(item: Opportunity):
 
 
 def preparation_terms(item: Opportunity):
-    """Compare material terms and cited evidence, ignoring routine check metadata."""
+    """Compare material terms and cited evidence, ignoring display and check metadata."""
     terms = item.model_dump(
         mode="json",
         exclude={
-            **dict.fromkeys(BOOKMARK_FIELDS, True),
+            **dict.fromkeys(BOOKMARK_FIELDS | DISPLAY_FIELDS, True),
             "evidence": True,
             "target": {"target_id"},
             "scholarship": {"scholarship_id"},
@@ -253,8 +253,41 @@ class FundingPreparationService:
             "record": record,
             "source_status": status,
             "handoff_url": record.handoff_url if record and status == "current" else None,
+            **({"catalogue_present": False} if record and item is None else {}),
             **({"refresh": refresh_preview(item, record)} if status == "changed" else {}),
         }
+
+    def list_preparations(self):
+        if not self.workspace.applications.path.exists():
+            return []
+        with (
+            self.workspace.workflow() as workflow,
+            workflow.records.transaction(write=False) as tx,
+        ):
+            records = tx.list(RECORD_KIND, FundingPreparation)
+        return [
+            {
+                "opportunity_id": record.snapshot.opportunity_id,
+                "name": record.snapshot.name,
+                "intake": record.snapshot.target.intake,
+                "catalogue_present": record.snapshot.opportunity_id in self.discovery.catalogue,
+            }
+            for record in sorted(records, key=lambda record: record.snapshot.name.casefold())
+        ]
+
+    def handoff(self, opportunity_id, *, funding_preparation_id, expected_revision):
+        view = self.read(opportunity_id)
+        record = view["record"]
+        if record is None:
+            self.raise_record_missing()
+        if (record.funding_preparation_id, record.revision) != (
+            funding_preparation_id,
+            expected_revision,
+        ):
+            self.raise_conflict()
+        if view["handoff_url"] is None:
+            self.raise_source_unavailable()
+        return str(view["handoff_url"])
 
     def source_status(self, item, record=None):
         now = self.discovery.clock()

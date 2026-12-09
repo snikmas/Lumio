@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "key": "cn-east-china-science-technology",
+  "sources": [
+    {
+      "key": "directory-209b887e1c0a",
+      "label": "华东理工大学2026年招生专业(类)及体检受限要求、招生科类及选考科目要求",
+      "url": "https://zsb.ecust.edu.cn/2026/0605/c2307a190989/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 37 accepted listings. Original source title: 华东理工大学2026年招生专业(类)及体检受限要求、招生科类及选考科目要求. Table/section headings: as published. Source link labels: 2026 06.05 华东理工大学2026年招生专业(类)及体检受限要求、招生科类及选考科目要求 06.05. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "信息科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "生物工程学院、药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "化工学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "资源与环境工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "化学与分子工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "生物工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "药学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "材料科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "机械与动力工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "数学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "物理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "社会与公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "艺术设计与传媒学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "国际卓越工程师学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "化工学院、商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "信息科学与工程学院、商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "化学与分子工程学院、生物工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "资源与环境工程学院、社会与公共管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "资源与环境工程学院、商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "化学与分子工程学院、信息科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    },
+    {
+      "name": "体育科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-209b887e1c0a"
+    }
+  ]
+}

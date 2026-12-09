@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "key": "cn-central-conservatory",
+  "sources": [
+    {
+      "key": "directory-7cfe2cf1d7c9",
+      "label": "2023-2024学年度中央音乐学院本科专业设置-中央音乐学院信息公开网",
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/3092.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 3 accepted listings. Original source title: 2023-2024学年度中央音乐学院本科专业设置-中央音乐学院信息公开网. Table/section headings: 2023-2024学年度本科专业设置（3个专业；51个方向未展开）. Source link labels: 2023-2024学年度本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Three primary majors are separately enumerated; 51 undergraduate directions remain a coverage gap.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-4e8ce2bc7072",
+      "label": "2020-2021学年度中央音乐学院本科专业设置-中央音乐学院信息公开网",
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/2381.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 2020-2021学年度中央音乐学院本科专业设置-中央音乐学院信息公开网. Table/section headings: 2020-2021学年度中央音乐学院本科专业设置-中央音乐学院信息公开网. Source link labels: 2020-2021学年度中央音乐学院本科专业设置-中央音乐学院信息公开网. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Three primary majors are separately enumerated; 51 undergraduate directions remain a coverage gap. 2020-2021 table: five retained named historical components/directions, not five additional independent bachelor awards. The named 音乐学 cell is already represented by the later primary-major enumeration and is provenance only. Whole-cell 各专业方向/各专业 wildcards and the secondary 方向 header do not name programmes; their unresolved specialisations remain a gap. Original department labels are historical flat labels, not a current organisation tree.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/3092.htm",
+      "source_key": "directory-7cfe2cf1d7c9"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/3092.htm",
+      "source_key": "directory-7cfe2cf1d7c9"
+    },
+    {
+      "name": "作曲与作曲技术理论",
+      "name_zh": "作曲与作曲技术理论",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/3092.htm",
+      "source_key": "directory-7cfe2cf1d7c9"
+    },
+    {
+      "name": "作曲",
+      "name_zh": "作曲",
+      "level": "bachelor",
+      "unit": "作曲系",
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/2381.htm",
+      "admissions_note": "2020-2021 undergraduate table: named component/direction under 作曲系; not an additional independently awarded bachelor degree. Historical terminology only.",
+      "source_key": "directory-4e8ce2bc7072"
+    },
+    {
+      "name": "视唱练耳",
+      "name_zh": "视唱练耳",
+      "level": "bachelor",
+      "unit": "作曲系",
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/2381.htm",
+      "admissions_note": "2020-2021 undergraduate table: named component/direction under 作曲系; not an additional independently awarded bachelor degree. Historical terminology only.",
+      "source_key": "directory-4e8ce2bc7072"
+    },
+    {
+      "name": "音乐艺术管理",
+      "name_zh": "音乐艺术管理",
+      "level": "bachelor",
+      "unit": "音乐学系",
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/2381.htm",
+      "admissions_note": "2020-2021 undergraduate table: named component/direction under 音乐学系; not an additional independently awarded bachelor degree. Historical terminology only.",
+      "source_key": "directory-4e8ce2bc7072"
+    },
+    {
+      "name": "音乐教育",
+      "name_zh": "音乐教育",
+      "level": "bachelor",
+      "unit": "音乐教育学院",
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/2381.htm",
+      "admissions_note": "2020-2021 undergraduate table: named component/direction under 音乐教育学院; not an additional independently awarded bachelor degree. Historical terminology only.",
+      "source_key": "directory-4e8ce2bc7072"
+    },
+    {
+      "name": "提琴制作",
+      "name_zh": "提琴制作",
+      "level": "bachelor",
+      "unit": "提琴制作研究中心",
+      "languages": [],
+      "url": "https://zhuanti.ccom.edu.cn/xxgkwnew/info/1331/2381.htm",
+      "admissions_note": "2020-2021 undergraduate table: named component/direction under 提琴制作研究中心; not an additional independently awarded bachelor degree. Historical terminology only.",
+      "source_key": "directory-4e8ce2bc7072"
+    }
+  ]
+}

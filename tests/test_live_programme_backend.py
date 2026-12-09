@@ -311,3 +311,23 @@ def test_exhausted_fetch_budget_does_not_start_an_unusable_search():
     assert len(fetcher.calls) == 5
     assert len(client.calls) == 1
     assert not client.calls[0].get("web_search", False)
+
+
+def test_preserved_denial_notice_never_dispatches_extraction():
+    from study_abroad.application.programme_inspection import RetrievedPage
+    from study_abroad.infrastructure.sources.live_programme import SourceManifest
+
+    page = RetrievedPage(
+        url=URL,
+        text="Request unsuccessful.\nIncapsula incident ID: 12345-67890",
+        checked_at=datetime.now(UTC),
+    )
+    manifest = SourceManifest(
+        source_url=URL, pages=[page], hashes=[page.source_version], warnings=[]
+    )
+    client = Client()
+    backend = LiveProgrammeResearch(fetcher=Fetcher(), client=client, allow_search=False)
+    with pytest.raises(ResearchFailure) as failure:
+        backend.extract_requirements(manifest)
+    assert failure.value.code == "source_access_denied"
+    assert client.calls == []

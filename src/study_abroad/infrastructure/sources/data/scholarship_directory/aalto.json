@@ -1,0 +1,281 @@
+{
+  "university_id": "aalto",
+  "sources": [
+    {
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "coverage": "partial",
+      "note": "All named university-wide scholarship types on current tuition-fee-student page; international double-degree programmes have separate scholarship schemes and are not exhausted. QA excluded 4 loan-only, provider-only, navigation or other non-award entries."
+    },
+    {
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "coverage": "partial",
+      "note": "Named scholarship/grant schemes from the complete external-scholarships page. Loan-only funding and databases/providers without a concrete scholarship scheme excluded. Includes external funding; not proof of eligibility or current availability. QA additionally excluded SENESCYT, SENACYT and ANII generic provider programme families because no concrete named award was established."
+    },
+    {
+      "url": "https://www.aalto.fi/node/30591/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.aalto.fi/en/node/1300580",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Aalto Reserve Scholarships",
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025"
+    },
+    {
+      "title": "Aalto University Excellence Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "checked_on": "2026-12-08",
+      "scope_note": "University-wideExcellenceScholarship,notinternationaljoint/double-degreescholarshipsorPekkaMattilavariant; unresolved: Intake-specificdate; ApplicationURL; Fullrenewalconditions",
+      "call_status": "policy_for_study_rights_from_2025-08-01"
+    },
+    {
+      "title": "Adult Learners Scholarship 2026",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Aga Khan Foundation International Scholarship Programme",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "AIWA Scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Amelia Earhart Fellowship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Björn Savén & Stig Gustavson Finnish American Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Canada Initiative for Nordic Studies (CINS) Master's Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "COLFUTURO scholarship for master students from Colombia",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "CONAHCYT Scholarship Program",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Education Future International Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "European Central Bank Scholarship for Women",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Firstrand Laurie Dippenaar Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Fulbright-Aalto University Graduate Award",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "FUNED scholarship for master students from Mexico",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Generation Google Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Inlaks Shivdasani Foundation Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Jean Monnet Scholarship Programme",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "John Monash Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "K. C. Mahindra Scholarship for Post Graduate Studies Abroad",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Khazanah Global Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "La Caixa Foundation scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Leverhulme Trust Study Abroad Studentships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Lideres Estudar Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "LPDP Regular Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Mackenzie King Open Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "NDDC Foreign Post-Graduate Scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Nokia Scholarship (ICT PhD students only)",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Omani Government Scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Pekka Mattila Excellence Scholarship for applicants to Master's Programme in Marketing and Master's Programme in International Management",
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025"
+    },
+    {
+      "title": "Qalaa scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Ramsay Postgraduate Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Rotary Global Grants",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Scholarship for one additional term following the standard period of study (5th or 7th term scholarship)",
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025"
+    },
+    {
+      "title": "Scholarships for Aalto bachelor's programme graduates continuing in Aalto master's programmes",
+      "url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025",
+      "source_url": "https://www.aalto.fi/en/international-students/scholarships-study-right-started-on-or-after-1-august-2025"
+    },
+    {
+      "title": "SFA Postgraduate Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "SOCAR scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Study a Master's in Europe Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "SU Scholarship (Danish State Educational Grant)",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "The Bolashak Scholarship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "The CONICYT Becas Chile",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "The Fondo Don Carlos Antonio López scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "The Rick Blight Leadership in Action Scholarship for Athletes",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Tobitate! Study Abroad JAPAN (MEXT)",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "UAE Government Scholarships- Betha",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Vuolteenaho Fellowship",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Women's Scholarship for International Students",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "World Bank Scholarships",
+      "url": "https://www.aalto.fi/en/international-students/external-scholarships",
+      "source_url": "https://www.aalto.fi/en/international-students/external-scholarships"
+    },
+    {
+      "title": "Fulbright-Aalto University Graduate Award for master students from the United States",
+      "url": "https://www.aalto.fi/en/admission-services/scholarships-and-tuition-fees?redirectFrom=node%2F30591%2F",
+      "source_url": "https://www.aalto.fi/node/30591/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

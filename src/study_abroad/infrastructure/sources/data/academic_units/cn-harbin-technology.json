@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "key": "cn-harbin-technology",
+  "sources": [
+    {
+      "key": "gap-unit-586ae83386a00f8d",
+      "label": "教学与科研机构",
+      "url": "https://www.hit.edu.cn/11589/list.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Original academic-unit labels explicitly read in official source; coverage limited to retained labels. Mixed school/department/research/campus labels remain type other; not a full organisation tree or admissions claim. Actual teaching directory retrieved after rejecting party-organisation page. Preserve nested schools and campus identities; source does not establish programme eligibility."
+    }
+  ],
+  "units": [
+    {
+      "name": "航天学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "电子与信息工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "计算学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "计算机科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "人工智能学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "生命科学和医学学部",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "医学与健康学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "生命科学与技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "哈尔滨工业大学（威海）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    },
+    {
+      "name": "哈尔滨工业大学（深圳）",
+      "kind": "other",
+      "url": null,
+      "source_key": "gap-unit-586ae83386a00f8d",
+      "parent": null
+    }
+  ]
+}

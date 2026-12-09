@@ -5,25 +5,30 @@ build-backend = "hatchling.build"
 [project]
 name = "study-abroad-cn"
 version = "0.1.0"
-description = "A local study-abroad application agent for Chinese applicants."
+description = "A local study-abroad application agent for international applicants."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.14,<2",
-    "chromadb>=1,<2",
     "fastapi>=0.115,<1",
-    "langchain>=1,<2",
+    "langchain-core>=1,<2",
     "langgraph>=1,<2",
     "langgraph-checkpoint-sqlite>=3,<4",
     "langsmith>=0.14.17,<1",
     "pydantic>=2.10,<3",
     "pydantic-settings>=2.6,<3",
+    "rich>=14,<16",
     "sqlalchemy>=2.0,<2.1",
     "socksio>=1,<2",
     "uvicorn>=0.30,<1",
+    "ctranslate2>=4.5,<5",
+    "sentencepiece>=0.2,<0.3",
+    "httpx>=0.28,<1",
+    "SecretStorage>=3.3,<4; sys_platform == 'linux'",
 ]
 
 [project.scripts]
 study-abroad = "study_abroad.clients.terminal.cli:main"
+lumio = "study_abroad.clients.lumio:main"
 
 [dependency-groups]
 dev = [

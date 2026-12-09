@@ -1,0 +1,1418 @@
+{
+  "university_id": "monash",
+  "sources": [
+    {
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "coverage": "partial",
+      "note": "282 distinct finder result links were observed in overlapping web-rendered windows from a published total of 283; repeated award titles are deduplicated. Includes closed and no-longer-offered awards still published by Monash. Direct bulk requests were blocked with HTTP 403. The last result was corroborated via the official indexed search output, but campus/faculty lists may add awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "21st Century Weather Honours Scholarship.",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Accounting Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Achieving Potential Care Leaver Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Achieving Potential Indigenous Support Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Achieving Potential Placement Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Achieving Potential Support Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Alan and Joyce Wood Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Alex Raydon Scholarship for Refugee or Migrant Students",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Alfred Research Alliance Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Alistair Lloyd Excellence and Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Allan Bower Jazz Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Allen Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Alter Family Foundation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Amplifying UNCLOUD Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Anna Chmiel Memorial Clarinet Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Anna Chmiel Memorial Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Anton Hermann Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Aquametro Industry Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Arts Coursework Masters Equity Research Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Arts Coursework Masters Research Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Arts Equity Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Asahi Study Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ashton Nixon Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Aunty Diane Singh Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Avant Foundation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "BAE Systems Aust First Nations Scholarship in Engineering",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Bank First Indigenous Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Bank First Indigenous Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "BDI Honours Industry Research Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Benjamin Arthur Frary Botanical Sciences Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Betty Amsden AO Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Biomedicine Discovery Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "BMYG Postgraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "BMYG Undergraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Bowness Family Foundation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Brian M Davis Industrial Design Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Brian Norton Community Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Calleo Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Cameron Roberts Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Chris Wardlaw PSM OLY Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Christopher Freeland AM and Nicole McKenna Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Clive Weeks Community Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Co-funded Monash Graduate Scholarship (CF-MGS)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Cochrane Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Colin and Eleanor Bourke Indigenous Postgraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Commonwealth Indigenous Access Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Commonwealth Indigenous Relocation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Commonwealth Indigenous Support Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Cross Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "CSIRO Indigenous Scholarship in STEM and Medicine",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "David Shugg Professionalism Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "de Wijn Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dee Barnett Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Department of Economics Honours Merit Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Department of Marketing Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "DEPM Prostate Cancer Research Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dodson Indigenous Juris Doctor Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Donovan-Johnston Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dr Aunty Doris Paton Indigenous Accommodation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dr Gilbert M Davis Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dr Herbert Gibson Rural Health Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dr Marie-Faith Fiawoo Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dr Marie-Faith Fiawoo Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Dr Pierre Gorman Undergraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "East Gippsland Medical Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Econometrics Honours Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Eliezer Benedykt Scholarship in Music",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Elsa and Dante Cicuttini Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Emeritus Professor Codner Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Engineering",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Engineering Excellence Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Engineering Indigenous Excellence Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Engineering International High Achievers Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Engineering Masters Pathway Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Engineering Student Teams Indigenous Student Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Eric Dubsky Memorial Engineering Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Evelyn Yong & Henry Ly - Women in Business Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Evelyn Yong and Henry Ly Family Scholarship (MNHS)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Faculty of Arts Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Faculty of Education Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Faculty of IT Indigenous Accommodation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Faculty of IT International Merit Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Faculty of IT Postgraduate Fee Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Faculty of Law Robert French Equity Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Finance Honours Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "FIT Indigenous Student Guarantee Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Freemasons Foundation Victoria Music Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Freemasons Foundation Victoria Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Freemasons John Dann Music Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Gama-gji Indigenous Masters Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Gan Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Gandel Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Genea Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Geoff Bentley Pharmacology Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Geoffrey Whitelaw Jazz Brass Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Geraldine Johns Putra Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Graduate Accommodation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Graeme Dyer OAM Gippsland Community Medical Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Harold Carroll Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "HMC Capital Indigenous Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Homer Le Grand Student Assistance Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ian Little Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ian Urquhart Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Indigenous Leadership Pathway Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Indonesian Women Impact Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Industry Innovation Program Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Information Technology Excellence Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Information Technology Indigenous Merit Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Information Technology Indigenous Study Support Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Information Technology Industry-Based Learning Placement Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Information Technology Postgraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ivy May Frary Mathematical Sciences Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "J.L. William Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "J.L. William Scholarship (Equity)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Jemena Industry Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Jenkins Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Jim & Anne Blair Student Accommodation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "John Bush Memorial Top-Up Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "John Renison Indigenous Support Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "June Howqua Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "K.C. Kuok Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Kath Byer Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Kenneth Hunt Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Killen Family Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Klaus Abbink Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Kyle Pearson Business Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Lady Alice Northcote Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Law in Prato Equity Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Leonie Thompson and Arnold Bloch Leibler Medicine Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Leonie Thompson, Ray Finkelstein and Arnold Bloch Leibler Law Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Lorna Lippmann Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Mabel Kent Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "MADA Indigenous Undergraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Margaret and John Crutch Indigenous Midwifery or Nursing Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Maria Barbayannis Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Master of Applied Econometrics PHD Pathway Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Master of Commerce Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Master of Global Medicines Development Pioneers Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Max and Riva Radunski Scholarship for Refugee or Migrant Students",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Maxwell King PhD Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "MD-PhD Industry Leaders Scholarship (for returning MD-PhD students)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Medical Science Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Medicine and Artificial Intelligence Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Medicine, Nursing and Health Sciences Equity Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Medicine, Nursing and Health Sciences Scholars Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Mediserve Indigenous Nursing Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Menon Dahl Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Michael John Smith Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Michael Keith Halprin Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Microbiology in Water Engineering Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "MMG Women in Engineering Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Academy of Performing Arts Orchestral Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Art Design and Architecture Equity Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Art, Design and Architecture Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Business School Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Business School Indigenous Study Support Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash College Equity Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Dean's Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Equity Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Equity, Diversity and Inclusion Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Graduate Excellence Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Graduate Impact 2030 Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Graduate Research Equity Supplement",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Graduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Hardship Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Humanitarian Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Indigenous Pathway Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Indigenous Research Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Indigenous Research Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash International Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash International Merit Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash International Student Excellence Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash International Student Excellence Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash International Tuition Scholarship (MITS)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Jazz Music Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Juris Doctor Law Dean's Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Kickstart Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Leaders Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Mauritius Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Peer Mentoring Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Philippines Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash PSA Insurance Medical Science Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash PSA Insurance Rural Medical Scholarship (End to End Rural Cohort)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash PSA Insurance Rural Medical Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Relocation Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Resident Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash School Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Silver Jubilee PhD Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Thailand Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash University - Museums Victoria Honours Research Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash University - Museums Victoria PhD Research Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash University Indonesia Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash University-China Scholarship Council (CSC) Joint Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash University-Pakistan Higher Education Commission (HEC) Joint Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash University-Vietnam Government PhD Scholarship (Project 89)",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash Yoshida Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Monash-Pratt Musician Performance Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Motorola Solutions Leap Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Motorola Solutions STEM Equity Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Mr and Mrs Chor Kim Ng Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Natural Beauty Care Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Newmont Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ng Kong Lin Family Intercampus Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ng Kong Lin Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Nicholas Auden International Study Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Nick Apostolidis Community Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Northcote Trust Indigenous Australian Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Nutrition Science Scholars Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Orica Engineering Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Outstanding Pre-service Teacher of Japanese Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Pauline Glass Memorial Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Peoplebank Australia Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Peter Beaumont Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Pharmacy and Pharmaceutical Science International Merit Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Pharmacy and Pharmaceutical Sciences Relocation Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Pharmacy MGCI Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Phillips-Gilmore Biomedicine Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Pinewood Community Financial Services Limited Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Pride Community Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ray Finkelstein AO KC Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Raydon Graduate Research Scholarships",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Research Training Program (RTP) Fees-Offset",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Research Training Program (RTP) Stipend",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Resident Advisor Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ric (Frederic) Bouvier Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Robin and Roger Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ross Booth Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Rowe Scientific Foundation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ryvka and Mordechai Lewin Yiddish Language Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Sam and Nina Narodowski Scholarship for Refugee or Migrant Students",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Santa Singh and Balwant Kaur Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "School of Nursing and Midwifery Honours Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Sir James McNeill Postgraduate Research Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Sir John Monash Research Honours Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Sir John Monash Scholarships for Distinction",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Sir John Monash Scholarships for Excellence",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Skilled Industry Placement Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Sonia Narodowski Scholarship for Refugee or Migrant Students",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Southcity GP Services Scholars Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Stan Robson Pharmacy Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Stark and Geals Science Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Tali Sklan Refugee Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Team Monash Elite Student Performer Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Technology Equipment Study Support Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Tess Hill and Bill Hawtin Fine Art Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Tess Hill and Bill Hawtin Jazz Music Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Tess Hill and Bill Hawtin Jazz Music Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "The Imagine Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "The Koto Dream Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "The Lyle Foundation Law Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "The Pinnacle Science Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "The Victorian Bar Foundation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Thea Parnamae Rural Pharmacy Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Thomas Shadrach James Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Tim McArdle Memorial Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "TNE Engineering Achievement Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ton and Vo Family Access Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "UEC Excellence Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Uncle Henry and Bernadette Atkinson Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Undergraduate Accommodation Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "V. and R.A. Massaro Family Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vallejo Gantner Memorial Travel Grant",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Ventia Scholarship for Women in Engineering",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Verrocchi Charity Fund Pharmacy Prato Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vice Chancellor's ASEAN Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vice-Chancellor ASEAN Award for Onshore School Leavers",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vice-Chancellor ASEAN Pathway Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vice-Chancellor VCE International School Leaver Award",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vice-Chancellor's Concertmaster Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Vice-Chancellor's Ensemble Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Walter and Eliza Hall Trust Opportunity Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Westpac Future Leaders Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "William Cooper Indigenous Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Wilson Family Indigenous Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Wilson Transformer Company Engineering Leadership Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Women in Engineering Excellence Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Women in Engineering Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Women in Finance, Economics and Actuarial Science Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Women in Information Technology Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Yiaga-yagila Indigenous Undergraduate Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    },
+    {
+      "title": "Zema Energy Studies Scholarship",
+      "url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship",
+      "source_url": "https://www.monash.edu/study/fees-scholarships/scholarships/find-a-scholarship"
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

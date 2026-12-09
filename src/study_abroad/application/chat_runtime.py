@@ -6,9 +6,12 @@ from pathlib import Path
 
 from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.agent.chat import ChatError
+from study_abroad.agent.gmail_draft_tools import build_gmail_draft_tools
 from study_abroad.agent.models import FixtureChatModel, SubscriptionChatModel
+from study_abroad.agent.portal_tools import build_portal_tools
 from study_abroad.agent.preparation_task_tools import build_preparation_task_tools
 from study_abroad.agent.saved_preparation_tools import build_saved_preparation_tools
+from study_abroad.application.chat_reference import CatalogueReference
 from study_abroad.application.preparation_tasks import PreparationTasks
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.application.tool_runtime import (
@@ -111,8 +114,14 @@ def create_chat_runtime(
     applications.inspection_service = tasks.inspection_service
     tools = [
         *build_preparation_task_tools(tasks),
-        *build_application_tools(repository=applications, status_reader=applications.status),
+        *build_application_tools(
+            repository=applications,
+            status_reader=applications.status,
+            review_reader=applications.review_findings,
+        ),
         *build_saved_preparation_tools(applications.saved_preparation),
+        *build_portal_tools(applications.portal_review),
+        *build_gmail_draft_tools(applications.prepare_inquiry_draft),
     ]
     runtime = ChatSessions(
         preparation_tasks=tasks,
@@ -133,6 +142,9 @@ def create_chat_runtime(
 
     browser = BrowserWorkspace(runtime)
     discovery = DiscoveryService(browser)
+    runtime.catalogue_reference_resolver = lambda reference: CatalogueReference.model_validate(
+        reference
+    ).resolve(discovery)
     runtime.tools.extend(
         [
             *build_catalogue_tools(browser, discovery),

@@ -1,0 +1,665 @@
+{
+  "schema_version": 1,
+  "key": "cn-tianjin",
+  "sources": [
+    {
+      "key": "directory-3521140fa7f6",
+      "label": "天津大学2027年香港地区中学文凭考试学生招生简章-本科招生网",
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 70 accepted listings. Original source title: 天津大学2027年香港地区中学文凭考试学生招生简章-本科招生网. Table/section headings: 天津大学2027年香港地区中学文凭考试学生招生简章. Source link labels: 11/26 天津大学2027年香港地区中学文凭考试学生招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-7e28293404b1",
+      "label": "天津大学2026年艺术类招生简章-本科招生网",
+      "url": "https://zs.tju.edu.cn/info/1116/4579.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 天津大学2026年艺术类招生简章-本科招生网. Table/section headings: 天津大学2026年艺术类招生简章. Source link labels: 06/04 天津大学2026年艺术类招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "智能电网信息工程",
+      "name_zh": "智能电网信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "电子科学与技术（微电子）",
+      "name_zh": "电子科学与技术（微电子）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "电子科学与技术（光电子技术）",
+      "name_zh": "电子科学与技术（光电子技术）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "智能感知工程",
+      "name_zh": "智能感知工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "精细化工",
+      "name_zh": "精细化工",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "合成生物学",
+      "name_zh": "合成生物学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "生物制造",
+      "name_zh": "生物制造",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "功能材料",
+      "name_zh": "功能材料",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "海洋技术",
+      "name_zh": "海洋技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "船舶与海洋工程",
+      "name_zh": "船舶与海洋工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "港口航道与海岸工程",
+      "name_zh": "港口航道与海岸工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "地理科学",
+      "name_zh": "地理科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "金融数学",
+      "name_zh": "金融数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "临床医学（5年制）",
+      "name_zh": "临床医学（5年制）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "预防医学（5年制）",
+      "name_zh": "预防医学（5年制）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "保密管理",
+      "name_zh": "保密管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "供应链管理",
+      "name_zh": "供应链管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "建筑学（5年制）",
+      "name_zh": "建筑学（5年制）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "智慧建筑与建造",
+      "name_zh": "智慧建筑与建造",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "教育学",
+      "name_zh": "教育学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4929.htm",
+      "source_key": "directory-3521140fa7f6"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zs.tju.edu.cn/info/1116/4579.htm",
+      "source_key": "directory-7e28293404b1"
+    }
+  ]
+}

@@ -1,0 +1,801 @@
+{
+  "schema_version": 1,
+  "key": "monash",
+  "sources": [
+    {
+      "key": "official-structure-2",
+      "label": "A-Z organisational units, faculties, departments and schools - Monash University",
+      "url": "https://www.monash.edu/about/contact-us/departments",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Australian academic units listed by this governance source. Overseas branch-campus units and named entries that are not academic units are outside this snapshot."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Academic structure - Monash University",
+      "url": "https://www.monash.edu/about/structure/academic-organisation-structure",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Australian academic units listed by this governance source. Overseas branch-campus units and named entries that are not academic units are outside this snapshot."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Art, Design and Architecture",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Department of Architecture",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Art, Design and Architecture"
+    },
+    {
+      "name": "Department of Design",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Art, Design and Architecture"
+    },
+    {
+      "name": "Department of Fine Art",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Art, Design and Architecture"
+    },
+    {
+      "name": "Faculty of Arts",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Philosophical, Historical and Indigenous Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Sir Zelman Cowen School of Music and Performance",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Languages, Literatures, Cultures and Linguistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "School of Media, Film and Journalism",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Better Governance and Policy",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts"
+    },
+    {
+      "name": "Faculty of Business and Economics",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Monash Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Accounting",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Banking and Finance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Business Law and Taxation",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Econometrics and Business Statistics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Management",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Department of Marketing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Centre for Development Economics and Sustainability",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Centre for Global Business",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Centre for Health Economics",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Monash Centre for Financial Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Business and Economics"
+    },
+    {
+      "name": "Faculty of Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Educational Psychology and Counselling",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Education"
+    },
+    {
+      "name": "School of Curriculum, Teaching and Inclusive Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Education"
+    },
+    {
+      "name": "School of Education, Culture and Society",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Education"
+    },
+    {
+      "name": "Faculty of Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Department of Chemical and Biological Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Civil Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Electrical and Computer Systems Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Materials Science and Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Department of Mechanical and Aerospace Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Institute of Railway Technology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Maintenance Technology Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Monash Institute of Medical Engineering",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering"
+    },
+    {
+      "name": "Faculty of Information Technology",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Department of Data Science & Artificial Intelligence",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Information Technology"
+    },
+    {
+      "name": "Department of Human-Centred Computing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Information Technology"
+    },
+    {
+      "name": "Department of Software Systems & Cybersecurity",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Information Technology"
+    },
+    {
+      "name": "Faculty of Law",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Castan Centre for Human Rights Law",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Law"
+    },
+    {
+      "name": "Centre for Commercial Law and Regulatory Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Law"
+    },
+    {
+      "name": "The Australian Centre for Justice Innovation",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Law"
+    },
+    {
+      "name": "Faculty of Medicine, Nursing and Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Eastern Health Clinical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Medicine, Nursing and Health Sciences"
+    },
+    {
+      "name": "Monash Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Medicine, Nursing and Health Sciences"
+    },
+    {
+      "name": "Sub-Faculty of Biomedical and Psychological Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Medicine, Nursing and Health Sciences"
+    },
+    {
+      "name": "School of Biomedical Sciences (Monash Biomedicine Discovery Institute)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Biomedical and Psychological Sciences"
+    },
+    {
+      "name": "Department of Anatomy and Developmental Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Biomedical Sciences (Monash Biomedicine Discovery Institute)"
+    },
+    {
+      "name": "Department of Microbiology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Biomedical Sciences (Monash Biomedicine Discovery Institute)"
+    },
+    {
+      "name": "Department of Biochemistry and Molecular Biology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Biomedical Sciences (Monash Biomedicine Discovery Institute)"
+    },
+    {
+      "name": "Department of Pharmacology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Biomedical Sciences (Monash Biomedicine Discovery Institute)"
+    },
+    {
+      "name": "Department of Physiology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Biomedical Sciences (Monash Biomedicine Discovery Institute)"
+    },
+    {
+      "name": "School of Psychological Sciences (Turner Institute for Brain and Mental Health)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Biomedical and Psychological Sciences"
+    },
+    {
+      "name": "ARMI (Australian Regenerative Medicine Institute)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Biomedical and Psychological Sciences"
+    },
+    {
+      "name": "Sub-Faculty of Translational Medicine and Public Health",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Medicine, Nursing and Health Sciences"
+    },
+    {
+      "name": "School of Translational Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Translational Medicine and Public Health"
+    },
+    {
+      "name": "Department of Anaesthesia",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Cancer Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Diabetes",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Immunology - Alfred Hospital",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Infectious Diseases - Alfred Hospital",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Gastroenterology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Psychiatry - Alfred Hospital",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Medicine - Alfred Hospital",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Neuroscience",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "Department of Surgery - Alfred Hospital",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Translational Medicine"
+    },
+    {
+      "name": "School of Public Health and Preventive Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Translational Medicine and Public Health"
+    },
+    {
+      "name": "Department of Epidemiology and Preventive Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Public Health and Preventive Medicine"
+    },
+    {
+      "name": "Department of Forensic Medicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Public Health and Preventive Medicine"
+    },
+    {
+      "name": "Department of General Practice",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Public Health and Preventive Medicine"
+    },
+    {
+      "name": "Sub-faculty of Health Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Medicine, Nursing and Health Sciences"
+    },
+    {
+      "name": "School of Primary and Allied Health Care",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-faculty of Health Sciences"
+    },
+    {
+      "name": "Department of Medical Imaging and Radiation Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Primary and Allied Health Care"
+    },
+    {
+      "name": "Department of Occupational Therapy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Primary and Allied Health Care"
+    },
+    {
+      "name": "Department of Paramedicine",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Primary and Allied Health Care"
+    },
+    {
+      "name": "Department of Physiotherapy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Primary and Allied Health Care"
+    },
+    {
+      "name": "Department of Social Work",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Primary and Allied Health Care"
+    },
+    {
+      "name": "School of Nursing and Midwifery",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-faculty of Health Sciences"
+    },
+    {
+      "name": "School of Rural Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-faculty of Health Sciences"
+    },
+    {
+      "name": "Sub-Faculty of Clinical and Molecular Medicine",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Medicine, Nursing and Health Sciences"
+    },
+    {
+      "name": "School of Clinical Sciences at Monash Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Clinical and Molecular Medicine"
+    },
+    {
+      "name": "Department of Haematology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Medicine - Monash Health",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Molecular and Translational Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Nutrition, Dietetics and Food",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Obstetrics and Gynaecology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Paediatrics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Psychiatry - Monash Health",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Radiology and Radiological Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Department of Surgery - Monash Health",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "School of Clinical Sciences at Monash Health"
+    },
+    {
+      "name": "Hudson Institute of Medical Research",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Clinical and Molecular Medicine"
+    },
+    {
+      "name": "Victorian Heart Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Sub-Faculty of Clinical and Molecular Medicine"
+    },
+    {
+      "name": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Pharmacy and Pharmaceutical Science Education",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Pharmacy and Pharmaceutical Sciences"
+    },
+    {
+      "name": "Monash Institute of Pharmaceutical Sciences",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Pharmacy and Pharmaceutical Sciences"
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "School of Earth, Atmosphere and Environment",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Biological Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Mathematics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Physics and Astronomy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "Institute for Safety, Compensation and Recovery Research (ISCRR)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "William Cooper Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Medicine Use and Safety (CMUS), Centre for",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Medicines Manufacturing Innovation Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Monash Indigenous Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Monash Sustainable Development Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "National Centre for Australian Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

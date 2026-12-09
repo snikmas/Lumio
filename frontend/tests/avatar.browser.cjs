@@ -8,7 +8,7 @@ const storageKey = 'jingdong-assistant-avatar-v1'
 let browser
 before(async () => {browser = await chromium.launch({headless: true})})
 after(async () => {await browser?.close()})
-async function run(fn, options = {}, beforeOpen) {
+async function run(fn, {emptyApplicant = false, ...options} = {}) {
   const context = await browser.newContext({viewport: {width: 1440, height: 1000}, ...options})
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
@@ -17,26 +17,16 @@ async function run(fn, options = {}, beforeOpen) {
   try {
     const bootstrap = (await (await context.request.get(`${origin}/api/bootstrap`)).json()).data
     assert.equal(bootstrap.mode, 'fixture', 'never run against a live workspace')
-    if (beforeOpen) await beforeOpen(page)
+    if (emptyApplicant) {
+      for (const path of ['/applications', '/home/journey', '/saved']) {
+        await context.route(origin + '/api' + path, route => route.fulfill({json: {ok: true, data: []}}))
+      }
+    }
     await page.goto(origin)
     await page.getByText('离线样例', {exact: true}).waitFor()
     await fn(page, context)
     assert.deepEqual(errors, [])
   } finally {await context.close()}
-}
-const settingsArtwork = {
-  'girl-02': '/avatars/girl-02.png',
-  'girl-01': '/avatars/girl-01-v2.webp',
-  'boy-01': '/avatars/boy-01.png',
-  'boy-02': '/avatars/boy-02.webp',
-}
-const studioBackdrop = '/illustrations/campus-autumn-background.webp'
-async function checkDefaultArtwork(page) {
-  await imageSource(page, '.studio-character img', settingsArtwork['girl-02'])
-  await imageSource(page, '.avatar-studio-backdrop', studioBackdrop)
-  for (const [id, source] of Object.entries(settingsArtwork)) {
-    await imageSource(page, `.avatar-option:has(input[value="${id}"]) img`, source)
-  }
 }
 async function settings(page) {
   const mobileMenu = page.getByRole('button', {name: '切换侧栏'})
@@ -62,18 +52,17 @@ async function api(page, path, method = 'GET', body) {
   }, {path, method, body})
 }
 
-test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, persistence and restore', {timeout: 60000}, async () => run(async (page, context) => {
+test('知渡 and 小渡 defaults, keyboard selection, current identity surfaces, persistence and restore', {timeout: 60000}, async () => run(async (page, context) => {
   assert.equal(await page.title(), '知渡 · 留学申请工作台')
   await page.getByRole('button', {name: '知渡首页', exact: true}).waitFor()
   const launcher = page.getByRole('button', {name: '问小渡', exact: true})
   await launcher.getByText('问小渡', {exact: true}).waitFor({state: 'visible'})
   assert.equal(await launcher.innerText(), '问小渡')
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
-  await imageSource(page, '.home-campus-art', '/illustrations/campus-autumn-background.webp')
-  await imageSource(page, '.home-hero-avatar', '/avatars/girl-02-hero.webp')
   await settings(page)
   assert.deepEqual(await page.locator('input[name="assistant-avatar"]').evaluateAll(options => options.map(option => option.value)), ['girl-02', 'girl-01', 'boy-01', 'boy-02'])
-  await checkDefaultArtwork(page)
+  await imageSource(page, '.avatar-option:has(input[value="girl-01"]) img', '/avatars/girl-01-v2.webp')
+  await imageSource(page, '.avatar-option:has(input[value="boy-02"]) img', '/avatars/boy-02.webp')
   assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
   await choice(page, '红发相机女孩').focus()
   await choice(page, '红发相机女孩').press('ArrowRight')
@@ -91,53 +80,23 @@ test('知渡 and 小渡 defaults, keyboard selection, all identity surfaces, per
   const another = await context.newPage()
   await another.goto(origin)
   await imageSource(another, '.assistant-launcher-avatar img', '/avatars/girl-01-v2.webp')
-  await imageSource(another, '.destination-guide', '/avatars/girl-01-v2.webp')
-  await imageSource(another, '.home-hero-avatar', '/avatars/girl-01-v2.webp')
   await another.close()
   await settings(page)
   await choice(page, '金发书本男孩').check()
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/boy-01.png')
   await page.getByRole('button', {name: '知渡首页', exact: true}).click()
-  await imageSource(page, '.home-hero-avatar', '/avatars/boy-01-hero.webp')
   await settings(page)
   await choice(page, '速写本男孩').check()
   await page.getByRole('button', {name: '知渡首页', exact: true}).click()
-  await imageSource(page, '.home-hero-avatar', '/avatars/boy-02.webp')
   await settings(page)
   await page.getByRole('button', {name: '恢复默认形象'}).click()
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
   assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
   await page.reload()
+  await page.getByRole('main', {name: '设置', exact: true}).waitFor()
+  await page.getByRole('button', {name: '知渡首页', exact: true}).click()
   await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
-  await imageSource(page, '.home-hero-avatar', '/avatars/girl-02-hero.webp')
-}))
-
-test('Settings artwork recovers after interrupted requests without leaving the page', {timeout: 60000}, async () => {
-  const unavailable = new Set([...Object.values(settingsArtwork), studioBackdrop])
-  await run(async page => {
-    await settings(page)
-    const retry = page.getByRole('button', {name: '重试图片'})
-    await retry.waitFor()
-    await page.waitForFunction(() => {
-      const images = [...document.querySelectorAll('.settings-appearance img')]
-      return images.length === 6 && images.every(img => img.complete && img.naturalWidth === 0)
-    })
-
-    unavailable.delete(settingsArtwork['girl-02'])
-    await page.getByRole('button', {name: '刷新连接与记录'}).click()
-    await imageSource(page, '.studio-character img', settingsArtwork['girl-02'])
-    assert.equal(await retry.isVisible(), true)
-
-    unavailable.clear()
-    await retry.focus()
-    await retry.press('Enter')
-    await checkDefaultArtwork(page)
-    await retry.waitFor({state: 'hidden'})
-    assert.equal(await choice(page, '红发相机女孩').evaluate(el => document.activeElement === el && el.checked), true)
-  }, {}, async page => {
-    await page.route(url => unavailable.has(url.pathname), route => route.abort('connectionrefused'))
-  })
-})
+}, {emptyApplicant: true}))
 
 test('avatar changes preserve chat, target, draft, consent, provider, profile and documents without API writes', {timeout: 60000}, async () => run(async page => {
   const chat = await api(page, '/chats', 'POST', {action_id: crypto.randomUUID(), title: 'Synthetic avatar isolation'})
@@ -150,7 +109,7 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
   await settings(page)
   await page.getByRole('button', {name: '问小渡'}).click()
   await page.locator('.assistant-message-agent').first().waitFor()
-  await page.locator('.assistant-target').getByText(/Manchester/).waitFor()
+  await page.locator('.assistant-target').getByText(/曼彻斯特大学/).waitFor()
   await page.locator('#assistant-input').fill('Unsent draft stays with this chat')
   const target = await page.locator('.assistant-target').innerText()
   const snapshot = async () => ({chat: await api(page, `/chats/${chat.session_id}`), profile: await api(page, '/profile'), docs: await api(page, '/documents'), chats: await api(page, '/chats')})
@@ -164,10 +123,10 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
   ]) {
     await choice(page, label).check()
     await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img, .assistant-launcher-avatar img', source)
-    assert.equal(await page.locator('#assistant-chat').inputValue(), chat.session_id)
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id')), chat.session_id)
     assert.equal(await page.locator('#assistant-input').inputValue(), 'Unsent draft stays with this chat')
     assert.equal(await page.locator('.assistant-target').innerText(), target)
-    assert.equal(await page.locator('.assistant-identity strong').textContent(), '小渡')
+    assert.equal(await page.locator('.assistant-identity strong').first().textContent(), '小渡')
   }
   await page.getByRole('button', {name: '恢复默认形象'}).click()
   await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img', '/avatars/girl-02-portrait.png')

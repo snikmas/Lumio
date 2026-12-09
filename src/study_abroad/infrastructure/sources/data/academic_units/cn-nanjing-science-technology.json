@@ -1,0 +1,121 @@
+{
+  "sources": [
+    {
+      "key": "gap-991f872146e2d20f02681005",
+      "label": "2027 NJUST international undergraduate programme catalogue and CSCA subjects",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Complete four-page international undergraduate major table; degree and language come from explicit headings/columns. Agent inspected page images to resolve merged school cells crossing pages: Chemistry on p1–2, Foreign Studies on p2–3, Mathematics on p3–4. English-taught cohorts require at least8 students, with final programme determined by the admission notice. Other levels/routes are not asserted exhausted. Academic-unit coverage is limited to the names actually associated with these programme rows."
+    }
+  ],
+  "units": [
+    {
+      "name": "机械工程学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "化学与化工学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "计算机科学与工程学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "经济管理学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "能源与动力工程学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "自动化学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "外国语学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "公共事务学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "材料科学与工程学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "环境与生物工程学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "设计科学与艺术学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "知识产权学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "数学与统计学院",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "集成电路学院（微电子学院）",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    },
+    {
+      "name": "安全科学与工程学院（应急管理学院）",
+      "kind": "school",
+      "url": "https://sie.njust.edu.cn/_upload/article/files/a6/ce/a22e25dd4ad4b2340f823545e707/19c1b109-67ad-4a1a-854f-8b8e8634e195.pdf",
+      "source_key": "gap-991f872146e2d20f02681005",
+      "parent": null
+    }
+  ],
+  "schema_version": 1,
+  "key": "cn-nanjing-science-technology"
+}

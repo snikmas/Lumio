@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "key": "indiana",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Academic Units",
+      "url": "https://bulletin.college.indiana.edu/departments/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Schools + Colleges: Discover Your Academic Home | IU Bloomington",
+      "url": "https://lab.indiana.edu/academics/schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "luddy-bloomington",
+      "label": "Academic departments of Luddy Bloomington",
+      "url": "https://luddy.iu.edu/about/index.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic departments explicitly named by the Luddy School at Bloomington."
+    },
+    {
+      "key": "college-profile",
+      "label": "About the College of Arts and Sciences",
+      "url": "https://college.indiana.edu/about/index.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The three constituent schools of the College of Arts and Sciences."
+    },
+    {
+      "key": "bloomington-health-academics",
+      "label": "Health science education at IU Bloomington",
+      "url": "https://www.healthsciences.indiana.edu/education/index.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named academic schools with teaching at Indiana University Bloomington, including health schools that also serve other campuses."
+    }
+  ],
+  "units": [
+    {
+      "name": "College of Arts and Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Eskenazi School of Art, Architecture, and Design",
+      "kind": "school",
+      "url": null,
+      "source_key": "college-profile",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Graduate School Bloomington",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Hamilton Lugar School of Global and International Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "college-profile",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Hutton Honors College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Jacobs School of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Kelley School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Luddy School of Informatics, Computing, and Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Maurer School of Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "The Media School",
+      "kind": "school",
+      "url": null,
+      "source_key": "college-profile",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "O’Neill School of Public and Environmental Affairs",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "African American and African Diaspora Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Anthropology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Art History, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Astronomy, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Biology, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Central Eurasian Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Chemistry, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Classical Studies, Department of",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "College of Arts and Sciences"
+    },
+    {
+      "name": "Department of Computer Science",
+      "kind": "department",
+      "url": "https://luddy.iu.edu/academics/units/computer-science.html",
+      "source_key": "luddy-bloomington",
+      "parent": "Luddy School of Informatics, Computing, and Engineering"
+    },
+    {
+      "name": "IU School of Medicine–Bloomington",
+      "kind": "school",
+      "url": null,
+      "source_key": "bloomington-health-academics",
+      "parent": null
+    },
+    {
+      "name": "IU School of Nursing–Bloomington",
+      "kind": "school",
+      "url": null,
+      "source_key": "bloomington-health-academics",
+      "parent": null
+    },
+    {
+      "name": "IU School of Public Health–Bloomington",
+      "kind": "school",
+      "url": null,
+      "source_key": "bloomington-health-academics",
+      "parent": null
+    },
+    {
+      "name": "IU School of Social Work–Bloomington",
+      "kind": "school",
+      "url": null,
+      "source_key": "bloomington-health-academics",
+      "parent": null
+    },
+    {
+      "name": "School of Optometry",
+      "kind": "school",
+      "url": null,
+      "source_key": "bloomington-health-academics",
+      "parent": null
+    }
+  ]
+}

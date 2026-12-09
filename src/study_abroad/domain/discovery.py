@@ -48,15 +48,17 @@ class UniversityProfile(DomainModel):
     university_id: UUID
     name: NonEmptyText
     name_zh: NonEmptyText | None = None
+    aliases: list[NonEmptyText] = Field(default_factory=list)
     country: NonEmptyText
     city: NonEmptyText | None = None
-    official_url: HttpUrl
-    official_domains: list[NonEmptyText] = Field(min_length=1)
-    degree_offerings: list[Qualification] = Field(min_length=1)
-    subject_areas: list[NonEmptyText] = Field(min_length=1)
-    admissions_url: HttpUrl
-    programme_directory_url: HttpUrl
-    funding_directory_url: HttpUrl
+    official_url: HttpUrl | None = None
+    official_domains: list[NonEmptyText] = Field(default_factory=list)
+    degree_offerings: list[Qualification] = Field(default_factory=list)
+    subject_areas: list[NonEmptyText] = Field(default_factory=list)
+    admissions_url: HttpUrl | None = None
+    programme_directory_url: HttpUrl | None = None
+    funding_directory_url: HttpUrl | None = None
+    designations: list[Literal["985", "211"]] = Field(default_factory=list)
     programme_resource_kind: Literal["directory", "programme_page", "programme_brochure"] = (
         "programme_page"
     )
@@ -64,14 +66,31 @@ class UniversityProfile(DomainModel):
         "directory", "programme_page", "award_page", "funding_overview"
     ] = "funding_overview"
     checked_at: AwareDatetime
-    evidence: list[SourceEvidence] = Field(min_length=2)
-    coverage_status: Literal["selected_programmes"] = "selected_programmes"
-    funding_coverage: Literal["directory_only", "indexed_awards"] = "directory_only"
+    evidence: list[SourceEvidence] = Field(min_length=1)
+    coverage_status: Literal["selected_programmes", "institution_directory"] = "selected_programmes"
+    funding_coverage: Literal["directory_only", "indexed_awards", "unassessed"] = "directory_only"
     coverage_note: NonEmptyText
     gaps: list[NonEmptyText] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def official_sources(self):
+        if self.coverage_status == "selected_programmes" and not all(
+            (
+                self.official_url,
+                self.official_domains,
+                self.degree_offerings,
+                self.subject_areas,
+                self.admissions_url,
+                self.programme_directory_url,
+                self.funding_directory_url,
+                len(self.evidence) >= 2,
+            )
+        ):
+            raise ValueError("Selected programme profiles require programme and funding evidence")
+        if self.coverage_status == "institution_directory" and (
+            self.degree_offerings or self.subject_areas
+        ):
+            raise ValueError("Institution-only records cannot claim indexed degrees or subjects")
         domains = [domain.casefold() for domain in self.official_domains]
         if any("/" in domain or ":" in domain or domain.startswith(".") for domain in domains):
             raise ValueError("Official domains must be bare host names")
@@ -80,14 +99,32 @@ class UniversityProfile(DomainModel):
             self.admissions_url,
             self.programme_directory_url,
             self.funding_directory_url,
-            *[source.url for source in self.evidence],
         ]:
+            if url is None:
+                continue
             if url.scheme != "https" or not any(
                 url.host == domain or url.host.endswith("." + domain) for domain in domains
             ):
                 raise ValueError("University links and evidence must use its official HTTPS hosts")
+        registry_urls = (
+            {
+                "https://www.moe.gov.cn/srcsite/A22/s7065/200512/t20051223_82762.html",
+                "https://www.moe.gov.cn/srcsite/A22/s7065/200612/t20061206_128833.html",
+                "https://www.moe.gov.cn/moe_879/moe_1252/s8447/201412/t20141204_180158.html",
+            }
+            if self.coverage_status == "institution_directory"
+            else set()
+        )
+        for source in self.evidence:
+            url = source.url
+            if str(url) in registry_urls:
+                continue
+            if url.scheme != "https" or not any(
+                url.host == domain or url.host.endswith("." + domain) for domain in domains
+            ):
+                raise ValueError("University evidence must use official or reviewed registry hosts")
         urls = {str(source.url) for source in self.evidence}
-        if str(self.funding_directory_url) not in urls:
+        if self.funding_directory_url and str(self.funding_directory_url) not in urls:
             raise ValueError("Funding directory requires its own checked provenance")
         return self
 

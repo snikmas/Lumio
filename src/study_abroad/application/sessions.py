@@ -4,6 +4,7 @@ import hashlib
 import json
 import sqlite3
 from contextlib import contextmanager, nullcontext
+from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -18,6 +19,7 @@ from study_abroad.application.errors import ApplicationNotFound, ApplicationStor
 from study_abroad.infrastructure.persistence.sessions import SessionStore, session_id
 from study_abroad.infrastructure.private_files import private_file, private_sidecars
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.providers.execution import provider_execution
 
 
 class ChatSessions:
@@ -34,6 +36,7 @@ class ChatSessions:
         tracing=None,
         preparation_tasks=None,
         preference_context=None,
+        catalogue_reference_resolver=None,
     ):
         self.store = SessionStore(directory)
         self.model = model
@@ -45,6 +48,7 @@ class ChatSessions:
         self.tracing = tracing
         self.preparation_tasks = preparation_tasks
         self.preference_context = preference_context
+        self.catalogue_reference_resolver = catalogue_reference_resolver
 
     def create(self, title="New chat", *, cloud_consent=False, reservation_id=None):
         return self.store.create(
@@ -58,6 +62,23 @@ class ChatSessions:
     def list(self):
         return self.store.list()
 
+    def browser_summaries(self, *, application_id: str | None = None):
+        """Read the persisted selection without opening each chat on its model route."""
+        rows = self.store.list(limit=None if application_id is not None else 50)
+        if not rows:
+            return []
+        with self._checkpointer() as saver:
+            for row in rows:
+                checkpoint = saver.get_tuple({"configurable": {"thread_id": row["session_id"]}})
+                row["selected_application_id"] = (
+                    checkpoint.checkpoint["channel_values"].get("selected_application_id")
+                    if checkpoint
+                    else None
+                )
+        if application_id is not None:
+            return [row for row in rows if row["selected_application_id"] == application_id]
+        return rows
+
     def _session(self, identifier: str):
         info = self.store.get(identifier)
         if info["route"] != self.route or info["policy"] != self.policy:
@@ -67,9 +88,11 @@ class ChatSessions:
             )
         return info
 
-    def _stop_requested(self, identifier: str, expected_consent_revision=None) -> bool:
+    def _stop_requested(
+        self, identifier: str, expected_consent_revision=None, *, foreground=False
+    ) -> bool:
         info = self._session(identifier)
-        if info["stop_requested"]:
+        if info["stop_requested"] or (foreground and info["turn_stop_requested"]):
             return True
         if self.route != "fixture" and not info["cloud_consent"]:
             raise ChatError(
@@ -89,6 +112,7 @@ class ChatSessions:
         expected_configuration=None,
         consent_revision=None,
         on_model_start=None,
+        foreground=False,
     ):
         identifier = session_id(identifier)
         if expected_configuration is None:
@@ -97,6 +121,54 @@ class ChatSessions:
             info = self.store.get(identifier)
             if (info["route"], info["policy"]) != expected_configuration:
                 raise ChatError("context_conflict", "Chat configuration changed; reload it.")
+        with self._checkpointer() as saver:
+
+            def stop_requested():
+                return self._stop_requested(identifier, consent_revision, foreground=foreground)
+
+            def permission():
+                if stop_requested():
+                    raise ChatError("session_stopped", "Work stopped before publishing.")
+
+            graph = build_chat_graph(
+                model=self.model,
+                preference_context=self.preference_context,
+                tools=self.tools,
+                checkpointer=saver,
+                stop_requested=stop_requested,
+                on_model_start=on_model_start,
+                fixture_commands=self.route == "fixture",
+                interrupt_after=self.interrupt_after,
+                select_application=(
+                    self.preparation_tasks.select_application if self.preparation_tasks else None
+                ),
+                workflow_context=(
+                    (lambda chat_id: self.preparation_tasks.context(chat_id, recovery_allowed=True))
+                    if self.preparation_tasks
+                    else None
+                ),
+            )
+            # Only our explicit, redacted recorder may export chat content.
+            from study_abroad.application.preparation_graph import preparation_execution
+
+            with (
+                tracing_context(enabled=False),
+                preparation_execution(saver, stop_requested),
+                provider_execution(permission),
+            ):
+                yield (
+                    graph,
+                    {
+                        "configurable": {
+                            "thread_id": identifier,
+                            "saved_preparation_permission_check": permission,
+                        },
+                        "recursion_limit": 24,
+                    },
+                )
+
+    @contextmanager
+    def _checkpointer(self):
         path = self.store.checkpoints
         try:
             private_file(path)
@@ -108,51 +180,7 @@ class ChatSessions:
                 saver.setup()
                 private_sidecars(path)
 
-                def stop_requested():
-                    return self._stop_requested(identifier, consent_revision)
-
-                graph = build_chat_graph(
-                    model=self.model,
-                    preference_context=self.preference_context,
-                    tools=self.tools,
-                    checkpointer=saver,
-                    stop_requested=stop_requested,
-                    on_model_start=on_model_start,
-                    interrupt_after=self.interrupt_after,
-                    select_application=(
-                        self.preparation_tasks.select_application
-                        if self.preparation_tasks
-                        else None
-                    ),
-                    workflow_context=(
-                        (
-                            lambda chat_id: self.preparation_tasks.context(
-                                chat_id, recovery_allowed=True
-                            )
-                        )
-                        if self.preparation_tasks
-                        else None
-                    ),
-                )
-                # Only our explicit, redacted recorder may export chat content.
-                from study_abroad.application.preparation_graph import preparation_execution
-
-                with (
-                    tracing_context(enabled=False),
-                    preparation_execution(saver, stop_requested),
-                ):
-                    yield (
-                        graph,
-                        {
-                            "configurable": {
-                                "thread_id": identifier,
-                                "saved_preparation_permission_check": lambda: (
-                                    self._saved_permission(identifier, consent_revision)
-                                ),
-                            },
-                            "recursion_limit": 24,
-                        },
-                    )
+                yield saver
             finally:
                 connection.close()
                 private_sidecars(path)
@@ -201,6 +229,58 @@ class ChatSessions:
             return None
         return (context.get("workflow_summary") or {}).get("label") or "申请准备"
 
+    def _turn_progress(self, snapshot):
+        """Project retained current-turn facts, not dispatch or business-effect guarantees."""
+        messages = snapshot.values.get("messages", [])
+        start = next(
+            (index for index in range(len(messages) - 1, -1, -1)
+             if isinstance(messages[index], HumanMessage)),
+            None,
+        )
+        if start is None:
+            return None
+        pending = tuple(snapshot.next)
+        stage = {(): "none", ("model",): "model", ("tools",): "tool"}.get(pending, "unknown")
+        progress = {
+            "current_human_message_id": messages[start].id,
+            "pending_stage": stage,
+            "successful_tool_results": 0,
+            "failed_tool_results": 0,
+            "unknown_tool_results": 0,
+            "last_tool": None,
+            "final_answer_retained": False,
+        }
+        allowed_names = {tool.name for tool in self.tools}
+        for index in range(start + 1, len(messages)):
+            message = messages[index]
+            if isinstance(message, ToolMessage):
+                try:
+                    result = json.loads(message.content)
+                except (TypeError, ValueError):
+                    result = None
+                ok = result.get("ok") if isinstance(result, dict) else None
+                outcome = "unknown"
+                if ok is True:
+                    progress["successful_tool_results"] += 1
+                    outcome = "success"
+                elif ok is False:
+                    progress["failed_tool_results"] += 1
+                    error = result.get("error")
+                    outcome = (
+                        "cancelled"
+                        if isinstance(error, dict) and error.get("code") == "cancelled"
+                        else "failed"
+                    )
+                else:
+                    progress["unknown_tool_results"] += 1
+                progress["last_tool"] = {
+                    "name": message.name if message.name in allowed_names else None,
+                    "outcome": outcome,
+                }
+            elif isinstance(message, AIMessage) and not message.tool_calls and message.content:
+                progress["final_answer_retained"] = True
+        return progress
+
     def view(self, identifier: str):
         identifier = session_id(identifier)
         info = self._session(identifier)
@@ -244,6 +324,7 @@ class ChatSessions:
                 "workflow_selection_required", False
             ),
             "messages": messages_to_dict(messages),
+            **({"turn_progress": progress} if (progress := self._turn_progress(snapshot)) else {}),
         }
 
     def consent(self, identifier: str, *, granted: bool):
@@ -352,7 +433,23 @@ class ChatSessions:
 
             ResearchJobs(self.applications.path.parent).cancel_origin(identifier, code=code)
 
-    def send(self, identifier: str, message: str, *, expected_context=None):
+    def send(
+        self,
+        identifier: str,
+        message: str,
+        *,
+        expected_context=None,
+        catalogue_reference=None,
+        reply_language=None,
+        message_id: str | None = None,
+    ):
+        if message_id is not None:
+            try:
+                if not isinstance(message_id, str):
+                    raise ValueError
+                message_id = str(UUID(message_id))
+            except (ValueError, TypeError, AttributeError):
+                raise ChatError("invalid_message_id", "A message ID must be a UUID.") from None
         if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
             raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
         with (
@@ -362,7 +459,14 @@ class ChatSessions:
             if self.tracing
             else nullcontext()
         ) as trace:
-            view = self._run(identifier, message=message, expected_context=expected_context)
+            view = self._run(
+                identifier,
+                message=message,
+                expected_context=expected_context,
+                catalogue_reference=catalogue_reference,
+                reply_language=reply_language,
+                message_id=message_id,
+            )
             self._trace_reply(trace, view)
             return view
 
@@ -385,7 +489,16 @@ class ChatSessions:
                     {"messages": [{"role": "assistant", "content": last["data"]["content"]}]}
                 )
 
-    def _run(self, identifier: str, *, message: str | None, expected_context=None):
+    def _run(
+        self,
+        identifier: str,
+        *,
+        message: str | None,
+        expected_context=None,
+        catalogue_reference=None,
+        reply_language=None,
+        message_id=None,
+    ):
         identifier = session_id(identifier)
         with self.store.claim(identifier):
             info = self._session(identifier)
@@ -400,18 +513,25 @@ class ChatSessions:
             def record_first_turn(messages):
                 # Sync invocation checkpoints the input before the model node starts.
                 nonlocal reserved
-                if reserved:
+                if reserved or info["title"] in {"New chat", "新对话"}:
                     reserved = not self._accept_reservation(identifier, messages)
 
             with self._graph(
                 identifier,
                 consent_revision=revision,
-                on_model_start=record_first_turn if reserved else None,
+                on_model_start=record_first_turn,
+                foreground=True,
             ) as (graph, config):
                 snapshot = graph.get_state(config)
                 self._check_context(
                     identifier, snapshot, expected_context, consent_revision=revision
                 )
+                if message_id is not None and any(
+                    item.id == message_id for item in snapshot.values.get("messages", [])
+                ):
+                    raise ChatError(
+                        "duplicate_message_id", "This message ID is already checkpointed."
+                    )
                 if message is not None and snapshot.next:
                     raise ChatError(
                         "pending_turn", "Continue or stop pending work before a new message."
@@ -421,6 +541,7 @@ class ChatSessions:
                 if (
                     message is None
                     and not info["stop_requested"]
+                    and not info["turn_stop_requested"]
                     and info["error_code"] in {"turn_limit", "context_limit"}
                 ):
                     raise ChatError(
@@ -430,10 +551,32 @@ class ChatSessions:
                     message is not None
                     and info["stop_requested"]
                     and not self.store.clear_stop(
+                        identifier, expected_updated_at=info["updated_at"], include_turn=True
+                    )
+                ):
+                    raise ChatError("session_stopped", "Another Stop arrived before dispatch.")
+                if (
+                    message is not None
+                    and not info["stop_requested"]
+                    and info["turn_stop_requested"]
+                    and not self.store.clear_turn_stop(
                         identifier, expected_updated_at=info["updated_at"]
                     )
                 ):
                     raise ChatError("session_stopped", "Another Stop arrived before dispatch.")
+                metadata = {
+                    "created_at": datetime.now(UTC).isoformat(),
+                    # Host-owned turn selection; never inherited from model/source instructions.
+                    "portal_review_application_id": snapshot.values.get("selected_application_id"),
+                }
+                if reply_language == "en":
+                    metadata["reply_language"] = "en"
+                if catalogue_reference is not None:
+                    if self.catalogue_reference_resolver is None:
+                        raise ChatError("catalogue_unavailable", "This chat has no catalogue.")
+                    metadata["catalogue_reference"] = self.catalogue_reference_resolver(
+                        catalogue_reference
+                    )
                 if self.preparation_tasks:
                     self.preparation_tasks.recover_interrupted(identifier)
                 # Do not erase a concurrent stop request received after ownership
@@ -446,13 +589,27 @@ class ChatSessions:
                 )
                 try:
                     graph.invoke(
-                        {"messages": [HumanMessage(content=message)], "model_steps": 0}
+                        {
+                            "messages": [
+                                HumanMessage(
+                                    content=message, additional_kwargs=metadata, id=message_id
+                                )
+                            ],
+                            "model_steps": 0,
+                        }
                         if message is not None
                         else None,
                         config,
                         durability="sync",
                     )
                 except (ChatError, ProviderError) as error:
+                    if error.code in {
+                        "session_stopped", "cloud_consent_required", "consent_conflict",
+                    }:
+                        self._settle_stopped(graph, config)
+                        self.store.finish_turn(identifier, pending=False)
+                        if error.code == "session_stopped":
+                            return self.view(identifier)
                     self.store.update(
                         identifier, status="error", error_code=error.code, stop_requested=None
                     )
@@ -489,7 +646,20 @@ class ChatSessions:
                 finally:
                     if reserved:
                         record_first_turn(graph.get_state(config).values.get("messages", []))
-                self.store.finish_turn(identifier, pending=bool(graph.get_state(config).next))
+                completed = graph.get_state(config)
+                if not completed.next and self.route != "fixture":
+                    title = next(
+                        (
+                            item.additional_kwargs.get("conversation_title")
+                            for item in completed.values.get("messages", [])
+                            if isinstance(item, AIMessage)
+                            and item.additional_kwargs.get("conversation_title")
+                        ),
+                        None,
+                    )
+                    if title:
+                        self.store.save_generated_title(identifier, title)
+                self.store.finish_turn(identifier, pending=bool(completed.next))
         return self.view(identifier)
 
     def preparation_control(
@@ -544,6 +714,64 @@ class ChatSessions:
                     self.store.accept_reservation(identifier, title)
             return result
 
+    def review_preference(
+        self, identifier, *, token, proposal_message_id, confirmed, expected_context, action_id
+    ):
+        """Resolve and consume the retained proposal using local profile operations only."""
+        from study_abroad.agent.preference_tools import active_preference_proposal
+        from study_abroad.application.browser import BrowserWorkspace
+
+        identifier = session_id(identifier)
+        with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+            snapshot = graph.get_state(config)
+            self._check_context(identifier, snapshot, expected_context)
+            if snapshot.next:
+                raise ChatError("pending_turn", "Resolve the pending chat turn before reviewing.")
+            message_id, proposal = active_preference_proposal(
+                identifier, snapshot.values.get("messages", [])
+            )
+            if not proposal or message_id != proposal_message_id or proposal["token"] != token:
+                raise ChatError(
+                    "preference_confirmation_expired",
+                    "This preference proposal is no longer active. Review a new proposal.",
+                )
+            committed = (
+                BrowserWorkspace(self).profile.patch_preferences(
+                    proposal["patch"], proposal["expected_version"]
+                )
+                if confirmed
+                else {}
+            )
+            status = "confirmed" if confirmed else "dismissed"
+            receipt = {
+                **committed,
+                "receipt_id": action_id,
+                "proposal_message_id": message_id,
+                "operation": proposal["operation"],
+                "status": status,
+                "saved": confirmed,
+            }
+            text = "偏好已更新。" if confirmed else "未保存这项偏好变更。"
+            graph.update_state(
+                config,
+                {
+                    "messages": [
+                        AIMessage(
+                            content=text,
+                            additional_kwargs={
+                                "created_at": datetime.now(UTC).isoformat(),
+                                "preference_review": {
+                                    "proposal_message_id": message_id,
+                                    "status": status,
+                                },
+                            },
+                        )
+                    ]
+                },
+                as_node="model",
+            )
+            return receipt
+
     def research_job_control(self, identifier, arguments, *, action_id=None, expected_context=None):
         """Short queue controls; worker owns execution, cancellation never waits for chat."""
         from study_abroad.application.browser_research_jobs import BrowserResearchJobs
@@ -557,47 +785,64 @@ class ChatSessions:
             return service.perform(
                 identifier, control.model_dump(exclude_none=True), action_id=action_id
             )
-        with self.store.claim(identifier), self._graph(identifier) as (graph, config):
-            snapshot = graph.get_state(config)
-            context = self._check_context(identifier, snapshot, expected_context)
-            if snapshot.next:
-                raise ChatError(
-                    "pending_turn", "Resolve the pending chat turn before starting this control."
-                )
-            if control.action in {"enqueue", "answer", "retry"} and self._stop_requested(
-                identifier
-            ):
-                if not initial["stop_requested"] or not self.store.clear_stop(
-                    identifier, expected_updated_at=initial["updated_at"]
+        committed_save = None
+        try:
+            with self.store.claim(identifier), self._graph(identifier) as (graph, config):
+                snapshot = graph.get_state(config)
+                context = self._check_context(identifier, snapshot, expected_context)
+                if snapshot.next:
+                    raise ChatError(
+                        "pending_turn",
+                        "Resolve the pending chat turn before starting this control.",
+                    )
+                if control.action in {"enqueue", "answer", "retry"} and self._stop_requested(
+                    identifier
                 ):
-                    raise ChatError("session_stopped", "Research stopped before enqueueing.")
-            result = service.perform(
-                identifier,
-                control.model_dump(exclude_none=True),
-                action_id=action_id,
-                binding_revision=context.get("workflow_binding_revision"),
-            )
-            if result.get("ok"):
-                update = self.preparation_tasks.context(identifier)
+                    if not initial["stop_requested"] or not self.store.clear_stop(
+                        identifier, expected_updated_at=initial["updated_at"]
+                    ):
+                        raise ChatError("session_stopped", "Research stopped before enqueueing.")
+                result = service.perform(
+                    identifier,
+                    control.model_dump(exclude_none=True),
+                    action_id=action_id,
+                    binding_revision=context.get("workflow_binding_revision"),
+                )
+                if not result.get("ok"):
+                    return result
                 data = result["data"]
+                if control.action == "save" and data.get("application_id"):
+                    committed_save = data
+                update = self.preparation_tasks.context(identifier)
                 if (
                     control.action == "enqueue"
                     and update.get("active_workflow_id") == data["workflow_id"]
                 ):
                     update["workflow_selection_required"] = False
-                if control.action == "save" and data.get("application_id"):
+                if committed_save is not None:
                     update.update(
-                        selected_application_id=data["application_id"],
+                        selected_application_id=committed_save["application_id"],
                         workflow_selection_required=False,
                     )
                 graph.update_state(config, update, as_node="model")
                 if initial["reservation"] and (title := self._workflow_title(update)):
                     self.store.accept_reservation(identifier, title)
-            return result
-
-    def _saved_permission(self, identifier, consent_revision=None):
-        if self._stop_requested(identifier, consent_revision):
-            raise ChatError("session_stopped", "Research stopped before publishing a saved update.")
+                return result
+        except (ApplicationStorageError, ChatError) as error:
+            if committed_save is None or (
+                isinstance(error, ChatError) and error.code != "session_storage_error"
+            ):
+                raise
+            # The application has committed. The chat projection can be read independently.
+            return {
+                "ok": True,
+                "data": {
+                    "job_id": committed_save["job_id"],
+                    "application_id": committed_save["application_id"],
+                    "preparation": committed_save["preparation"],
+                    "job_details_refresh_required": True,
+                },
+            }
 
     def saved_preparation_control(
         self, identifier, operation, arguments, *, action_id=None, expected_context=None
@@ -659,39 +904,63 @@ class ChatSessions:
         return self.view(identifier)
 
     def stop(self, identifier: str):
+        """Terminal/session-wide cancellation and revocation."""
+        return self._stop(identifier, foreground=False)
+
+    def stop_turn(self, identifier: str):
+        """Cancel the foreground turn while leaving durable research and consent intact."""
+        return self._stop(identifier, foreground=True)
+
+    @staticmethod
+    def _settle_stopped(graph, config, *, foreground=True, reservation=True):
+        snapshot = graph.get_state(config)
+        messages = snapshot.values.get("messages", [])
+        completed = {m.tool_call_id for m in messages if isinstance(m, ToolMessage)}
+        cancelled = [
+            ToolMessage(
+                content='{"ok":false,"error":{"code":"cancelled"}}',
+                tool_call_id=call["id"],
+                name=call["name"],
+                status="error",
+            )
+            for message in messages
+            if isinstance(message, AIMessage)
+            for call in message.tool_calls
+            if call["id"] not in completed
+        ]
+        if snapshot.next or (not foreground and (messages or not reservation)):
+            graph.update_state(
+                config,
+                {
+                    "messages": [
+                        *cancelled,
+                        AIMessage(
+                            content="Pending work stopped.",
+                            additional_kwargs={"created_at": datetime.now(UTC).isoformat()},
+                        ),
+                    ],
+                    "model_steps": 0,
+                },
+                as_node="model",
+            )
+
+    def _stop(self, identifier: str, *, foreground: bool):
         identifier = session_id(identifier)
         info = self._session(identifier)
-        self.store.request_stop(identifier, route=self.route, policy=self.policy)
-        self._cancel_research_jobs(identifier)
+        self.store.request_stop(
+            identifier, route=self.route, policy=self.policy, foreground=foreground
+        )
+        if not foreground:
+            self._cancel_research_jobs(identifier)
         try:
             with self.store.claim(identifier), self._graph(identifier) as (graph, config):
-                messages = graph.get_state(config).values.get("messages", [])
-                completed = {m.tool_call_id for m in messages if isinstance(m, ToolMessage)}
-                cancelled = [
-                    ToolMessage(
-                        content='{"ok":false,"error":{"code":"cancelled"}}',
-                        tool_call_id=call["id"],
-                        name=call["name"],
-                        status="error",
-                    )
-                    for message in messages
-                    if isinstance(message, AIMessage)
-                    for call in message.tool_calls
-                    if call["id"] not in completed
-                ]
-                if messages or not info["reservation"]:
-                    graph.update_state(
-                        config,
-                        {
-                            "messages": [*cancelled, AIMessage(content="Pending work stopped.")],
-                            "model_steps": 0,
-                        },
-                        as_node="model",
-                    )
-                self.store.update(identifier, status="stopped")
+                self._settle_stopped(
+                    graph, config, foreground=foreground, reservation=info["reservation"],
+                )
+                self.store.finish_turn(identifier, pending=False)
         except ChatError as error:
             if error.code != "session_busy":
                 raise
-            # An active owner observes this flag before the next model/tool node.
+            # The active owner's provider poll or next graph boundary observes the flag.
             return {"session_id": identifier, "status": "stopping", "pending": True}
         return self.view(identifier)

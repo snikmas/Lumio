@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "key": "cn-international-business-economics",
+  "sources": [
+    {
+      "key": "directory-5fba746a36d7",
+      "label": "2026年招生专业（类）",
+      "url": "https://aeo.uibe.edu.cn/front/showContent.jspa?channelId=905&contentId=109397&parentId=852",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 43 accepted listings. Original source title: 2026年招生专业（类）. Table/section headings: 2026年招生专业（类）. Source link labels: 2026年招生专业（类）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "国际经济贸易学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "中国金融学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "国际商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "外语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "人工智能与数据科学学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "保险学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "政府管理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "国际关系学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "文学与国际传播学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "统计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "国际发展合作学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    },
+    {
+      "name": "经济学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-5fba746a36d7"
+    }
+  ]
+}

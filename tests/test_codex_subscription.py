@@ -1,10 +1,14 @@
 import json
 import signal
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Event
+from types import SimpleNamespace
 
 import pytest
 
+from study_abroad.infrastructure.local_activity import observe_activity
 from study_abroad.infrastructure.providers import codex_subscription as provider
 from study_abroad.infrastructure.providers.codex_subscription import (
     CodexSubscriptionClient,
@@ -61,6 +65,8 @@ def fake_cli(monkeypatch):
                 output = Path(argv[argv.index("--output-last-message") + 1])
                 output.write_bytes(settings["content"])
             call["schema"] = json.loads(Path(argv[argv.index("--output-schema") + 1]).read_text())
+        kwargs["stdout"].flush()
+        kwargs["stderr"].flush()
 
         class Process:
             pid = 424242
@@ -76,12 +82,42 @@ def fake_cli(monkeypatch):
                             Path(argv[argv.index("--output-last-message") + 1]).write_bytes(content)
                         else:
                             kwargs["stdout" if stream == "events" else "stderr"].write(content)
+                    kwargs["stdout"].flush()
+                    kwargs["stderr"].flush()
                 return settings["login_status"] if is_login else settings["status"]
 
         return Process()
 
     monkeypatch.setattr(provider.subprocess, "Popen", popen)
     return settings, calls, killed
+
+
+@pytest.fixture
+def cli_clock(fake_cli, monkeypatch):
+    clock = SimpleNamespace(now=0.0, model_delay=0.0, login_delay=0.0)
+    monkeypatch.setattr(provider, "time", SimpleNamespace(monotonic=lambda: clock.now))
+    original = provider.subprocess.Popen
+
+    def spawn(argv, **kwargs):
+        process = original(argv, **kwargs)
+        wait = process.wait
+        elapsed = 0.0
+        delay = clock.login_delay if "login" in argv else clock.model_delay
+
+        def delayed_wait(timeout):
+            nonlocal elapsed
+            advance = min(timeout, max(0, delay - elapsed))
+            clock.now += advance
+            elapsed += advance
+            if elapsed < delay:
+                raise subprocess.TimeoutExpired(argv, timeout)
+            return wait(timeout)
+
+        process.wait = delayed_wait
+        return process
+
+    monkeypatch.setattr(provider.subprocess, "Popen", spawn)
+    return clock
 
 
 def complete(client=None, **kwargs):
@@ -91,6 +127,53 @@ def complete(client=None, **kwargs):
         schema=SCHEMA,
         **kwargs,
     )
+
+
+@pytest.mark.parametrize("model", ["gpt-6-luna", "gpt-6.1-sol"])
+def test_default_response_wait_completes_past_both_old_deadlines(fake_cli, cli_clock, model):
+    _, calls, killed = fake_cli
+    cli_clock.model_delay = 601
+    client = CodexSubscriptionClient(model=model)
+    assert client.timeout_seconds is None
+    assert complete(client) == {"institution": "Example University"}
+    assert cli_clock.now == 601
+    assert len(calls) == 2
+    assert killed == []
+
+
+@pytest.mark.parametrize("field", ["timeout_seconds", "login_timeout_seconds"])
+@pytest.mark.parametrize(
+    "value", [0, -1, float("nan"), float("inf"), -float("inf"), True, False, "120", []]
+)
+def test_timeouts_reject_invalid_numeric_values(field, value):
+    with pytest.raises(ValueError):
+        CodexSubscriptionClient(**{field: value})
+
+
+def test_only_model_timeout_accepts_none():
+    assert CodexSubscriptionClient(timeout_seconds=None).timeout_seconds is None
+    with pytest.raises(ValueError):
+        CodexSubscriptionClient(login_timeout_seconds=None)
+
+
+@pytest.mark.parametrize("timeout", [1, 0.5])
+def test_deliberate_positive_deadline_overrides_complete(fake_cli, cli_clock, timeout):
+    cli_clock.model_delay = 0.1
+    assert complete(CodexSubscriptionClient(timeout_seconds=timeout)) == {
+        "institution": "Example University"
+    }
+
+
+def test_login_remains_bounded_with_unlimited_model_wait(fake_cli, cli_clock):
+    _, calls, killed = fake_cli
+    cli_clock.login_delay = 11
+    with pytest.raises(SubscriptionError) as error:
+        complete()
+    assert error.value.code == "provider_timeout"
+    assert len(calls) == 1
+    assert "login" in calls[0]["argv"]
+    assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
+    assert cli_clock.now == 11
 
 
 @pytest.mark.parametrize("selected_model", ["gpt-6-luna", "gpt-6.1-sol"])
@@ -123,6 +206,7 @@ def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(
     assert 'web_search="disabled"' in argv
     assert "project_doc_max_bytes=0" in argv
     assert argv[argv.index("-s") + 1] == "read-only"
+    assert argv[1:3] == ["--no-daemon", "exec"]
     assert "--ignore-user-config" in argv
     assert "--ignore-rules" not in argv
     assert "--ephemeral" in argv
@@ -368,12 +452,94 @@ def test_stdout_only_machine_failure_classified_at_timeout(fake_cli, marker, cod
     assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
 
 
-def test_timeout_terminates_the_owned_process_group(fake_cli):
-    settings, _, killed = fake_cli
-    settings["wait_error"] = subprocess.TimeoutExpired("codex", 0.01)
+@pytest.mark.parametrize("stream", ["events", "diagnostic"])
+@pytest.mark.parametrize(
+    "marker,code",
+    [
+        ("usage_limit", "subscription_quota_exceeded"),
+        ("model_not_found", "subscription_model_unavailable"),
+        ("invalid config", "provider_configuration_error"),
+        ("error sending request", "provider_network_error"),
+    ],
+)
+def test_terminal_failure_ends_unlimited_wait_without_retry(fake_cli, stream, marker, code):
+    settings, calls, killed = fake_cli
+    settings[stream] = (
+        json.dumps({"type": "turn.failed", "error": {"message": "private " + marker}}).encode()
+        if stream == "events"
+        else ("error: private " + marker + "\n").encode()
+    )
+    settings["wait_error"] = subprocess.TimeoutExpired("synthetic", 0.05)
     with pytest.raises(SubscriptionError) as error:
-        complete(CodexSubscriptionClient(timeout_seconds=0.01))
+        complete()
+    assert error.value.code == code
+    assert "private" not in str(error.value)
+    assert len(calls) == 2
+    assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
+
+
+@pytest.mark.parametrize("kind", ["agent_message", "reasoning", "command_execution"])
+def test_error_words_in_ordinary_output_do_not_end_unlimited_wait(fake_cli, cli_clock, kind):
+    settings, calls, killed = fake_cli
+    text = "usage limit; model_not_found; invalid config; error sending request"
+    settings["events"] = json.dumps({
+        "type": "item.completed", "item": {"type": kind, "text": text, "output": text},
+    }).encode() + b"\n"
+    settings["diagnostic"] = ("user prompt: " + text + "\ntool output: " + text + "\n").encode()
+    cli_clock.model_delay = 601
+    assert complete() == {"institution": "Example University"}
+    assert cli_clock.now == 601
+    assert len(calls) == 2 and killed == []
+
+
+def test_recoverable_reconnect_is_not_a_terminal_failure(fake_cli, cli_clock):
+    settings, _, killed = fake_cli
+    settings["events"] = json.dumps({
+        "type": "error", "message": "Reconnecting... 1/5 (stream disconnected before completion)",
+    }).encode() + b"\n"
+    settings["diagnostic"] = b"error: error sending request; reconnecting 1/5\n"
+    cli_clock.model_delay = 601
+    assert complete() == {"institution": "Example University"}
+    assert killed == []
+
+
+def test_fragmented_terminal_event_after_a_poll_is_detected(fake_cli, monkeypatch):
+    settings, calls, killed = fake_cli
+    settings["events"] = b'{"type":"error","message":"usage_'
+    original = provider.subprocess.Popen
+
+    def spawn(argv, **kwargs):
+        child = original(argv, **kwargs)
+        if "login" in argv:
+            return child
+        waits = 0
+
+        def wait(timeout):
+            nonlocal waits
+            waits += 1
+            if waits == 1:
+                kwargs["stdout"].write(b'limit"}')
+                kwargs["stdout"].flush()
+            raise subprocess.TimeoutExpired("synthetic", timeout)
+
+        child.wait = wait
+        return child
+
+    monkeypatch.setattr(provider.subprocess, "Popen", spawn)
+    with pytest.raises(SubscriptionError) as error:
+        complete()
+    assert error.value.code == "subscription_quota_exceeded"
+    assert len(calls) == 2
+    assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
+
+
+def test_timeout_terminates_the_owned_process_group(fake_cli, cli_clock):
+    _, calls, killed = fake_cli
+    cli_clock.model_delay = 121
+    with pytest.raises(SubscriptionError) as error:
+        complete(CodexSubscriptionClient(timeout_seconds=120))
     assert error.value.code == "provider_timeout"
+    assert len(calls) == 2
     assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
 
 
@@ -388,8 +554,9 @@ def test_repeated_network_failures_classified_when_cli_hangs_until_timeout(fake_
     assert killed == [(424242, signal.SIGTERM), (424242, signal.SIGKILL)]
 
 
-def test_cancellation_terminates_owned_tree_and_propagates(fake_cli):
+def test_cancellation_terminates_owned_tree_and_propagates(fake_cli, cli_clock):
     settings, _, killed = fake_cli
+    cli_clock.model_delay = 601
     settings["wait_error"] = KeyboardInterrupt()
     # Reaping must not be interrupted again by the test double.
     original_terminate = provider._terminate
@@ -457,3 +624,98 @@ def test_oversize_and_non_json_input_do_not_dispatch(fake_cli):
             )
         assert error.value.code == "invalid_provider_request"
     assert calls == []
+
+
+def test_only_recognized_summaries_arrive_before_provider_exits(fake_cli, monkeypatch):
+    settings, calls, _ = fake_cli
+    events = [
+        {"type": "diagnostic", "text": "NATIVE-SECRET"},
+        {"type": "item.updated", "item": {"type": "reasoning", "text": "UNSUPPORTED"}},
+        {"type": "item.completed", "item": {"type": "command_execution", "text": "TOOL-SECRET"}},
+        {
+            "type": "item.completed",
+            "item": {
+                "id": "summary-1",
+                "type": "reasoning",
+                "text": "Provider summary\npassword=synthetic-secret\nsafe\x1b[2J",
+                "content": "RAW-REASONING",
+            },
+        },
+    ]
+    settings["events"] = b"\n".join(json.dumps(e).encode() for e in events) + b"\n"
+    arrived, release = Event(), Event()
+    observed = []
+    original = provider.subprocess.Popen
+
+    def spawn(argv, **kwargs):
+        process = original(argv, **kwargs)
+        if "login" not in argv:
+            wait = process.wait
+
+            def blocked_wait(timeout):
+                if not release.wait(timeout):
+                    raise subprocess.TimeoutExpired(argv, timeout)
+                return wait(timeout)
+
+            process.wait = blocked_wait
+        return process
+
+    def receive(event):
+        if event.get("kind") == "reasoning":
+            observed.append(event)
+            arrived.set()
+
+    def run():
+        with observe_activity(receive, summaries=True):
+            return complete()
+
+    monkeypatch.setattr(provider.subprocess, "Popen", spawn)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        pending = pool.submit(run)
+        try:
+            assert arrived.wait(3)
+            assert not pending.done()
+            assert observed[0]["text"].startswith("Provider summary")
+            assert "\\u001b" in observed[0]["text"]
+            assert "[REDACTED]" in observed[0]["text"]
+            assert all(
+                secret not in json.dumps(observed)
+                for secret in (
+                    "NATIVE-SECRET",
+                    "UNSUPPORTED",
+                    "TOOL-SECRET",
+                    "RAW-REASONING",
+                    "synthetic-secret",
+                )
+            )
+        finally:
+            release.set()
+        assert pending.result(timeout=3) == {"institution": "Example University"}
+    assert 'model_reasoning_summary="concise"' in calls[-1]["argv"]
+
+
+def test_summary_observation_disabled_keeps_normal_request_and_return(fake_cli):
+    settings, calls, _ = fake_cli
+    settings["events"] = (
+        b'{"type":"item.completed","item":{"type":"reasoning","id":"r","text":"hidden"}}\n'
+    )
+    observed = []
+    with observe_activity(observed.append):
+        assert complete() == {"institution": "Example University"}
+    assert not any(event["kind"] == "reasoning" for event in observed)
+    assert not any("model_reasoning_summary" in arg for arg in calls[-1]["argv"])
+
+
+def test_absent_summary_is_explicit_and_never_reflects_native_errors(fake_cli):
+    settings, _, _ = fake_cli
+    settings["events"] = b'{"type":"error","message":"private diagnostic"}\n'
+    observed = []
+    with observe_activity(observed.append, summaries=True):
+        with pytest.raises(SubscriptionError) as error:
+            complete()
+    assert error.value.code == "provider_failure"
+    assert "private diagnostic" not in str(error.value)
+    observed = [event for event in observed if event["kind"] == "reasoning"]
+    assert len(observed) == 1
+    assert observed[0]["phase"] == "unavailable"
+    assert "private diagnostic" not in json.dumps(observed)

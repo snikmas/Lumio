@@ -1,0 +1,145 @@
+.directory {
+  min-inline-size: 0;
+  margin-block: 8px 24px;
+  border-block-end: 1px solid var(--border);
+  padding-block-end: 20px;
+  overflow-wrap: anywhere;
+}
+
+.directory h2 {
+  margin-block: 0 8px;
+}
+
+.note,
+.sourcePanel p,
+.group p,
+.resultSummary p {
+  margin-block: 4px 0;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sourcePanel {
+  margin-block: 12px 16px;
+  padding-inline: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sourcePanel summary {
+  min-block-size: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.academicUnits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  column-gap: 16px;
+}
+
+.academicUnits button {
+  margin-block-start: 8px;
+}
+
+.unitSources {
+  border-block-start: 1px solid var(--border);
+}
+
+.directory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.directory li {
+  padding-block: 8px;
+  border-block-start: 1px solid var(--border);
+}
+
+.directory a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.directory a svg {
+  display: inline;
+  vertical-align: text-bottom;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 12px;
+}
+
+.filters > div {
+  display: grid;
+  min-inline-size: 0;
+  gap: 4px;
+}
+
+.filters input,
+.filters select {
+  inline-size: 100%;
+  min-block-size: 44px;
+  min-inline-size: 0;
+  padding-inline: 8px;
+  border: 1px solid var(--input);
+  border-radius: 8px;
+  color: var(--foreground);
+  background: var(--card);
+}
+
+.resultSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-block: 12px;
+}
+
+.group {
+  margin-block: 12px;
+}
+
+.group h3 {
+  margin: 0;
+  padding: 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.programmeLink {
+  padding: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.group > ul > li > a { display: inline-block; min-height: 44px; align-content: center; }
+.catalogueLinks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+
+.group h3.programmeTitle { padding: 0; font-size: 16px; font-weight: 500; }
+
+.admissionsDialog {
+  width: min(660px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--foreground);
+  background: var(--card);
+}
+.admissionsDialog::backdrop { background: #172c246b; }
+.admissionsDialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.admissionsDialog p { margin: 8px 0; font-size: 14px; }
+.admissionsDialog small { color: var(--muted-foreground); }

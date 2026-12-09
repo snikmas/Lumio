@@ -1,0 +1,43 @@
+{
+  "university_id": "cn-beijing-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://isa.bjut.edu.cn/en/info/1024/2473.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://isa.bjut.edu.cn/en/info/1026/1502.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://isa.bjut.edu.cn/en/info/1025/2462.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://isa.bjut.edu.cn/en/info/1024/2473.htm",
+      "source_url": "https://isa.bjut.edu.cn/en/info/1024/2473.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026 bilateral programme; BJUT explicitly accepts recommended students and provides pre-admission after review.",
+      "call_status": "2026_call_current_round_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Beijing Government Scholarship",
+      "url": "https://isa.bjut.edu.cn/en/info/1026/1502.htm",
+      "source_url": "https://isa.bjut.edu.cn/en/info/1026/1502.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026 BJUT scholarship rules: degree and specified non-degree categories, not an automatic tuition discount.",
+      "call_status": "2026_guidance_current_round_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

@@ -16,6 +16,7 @@ from study_abroad.application.discovery import DiscoveryService
 from study_abroad.application.funding_preparation import (
     CDE_AWARD_ID,
     FundingPreparationService,
+    refresh_preview,
     reviewed_handoff,
 )
 from study_abroad.domain.workflow import Opportunity
@@ -287,6 +288,66 @@ def test_recheck_metadata_and_notification_dates_do_not_invalidate_saved_checkli
     assert view["source_status"] == "current"
     assert view["handoff_url"] == record.handoff_url
     assert view["record"] == record
+
+
+@pytest.mark.parametrize("legacy", [True, False])
+def test_display_labels_preserve_preparation_progress_handoff_and_review_tokens(tmp_path, legacy):
+    workspace = BrowserWorkspace(runtime(tmp_path))
+    discovery = DiscoveryService(workspace)
+    service = FundingPreparationService(workspace, discovery)
+    current = discovery.catalogue[CDE_AWARD_ID]
+    current.name_en = None if legacy else "Previous award label"
+    current.name_zh = None if legacy else "原奖学金标签"
+    current.name_translation_reference = None if legacy else "a" * 64
+    record = service.start(CDE_AWARD_ID)
+    requirement_id = record.snapshot.catalogue.requirements[0].requirement_id
+    record = service.review(CDE_AWARD_ID, requirement_id, reviewed=True, expected_revision=1)
+    baseline_token = refresh_preview(current, record)["review_token"]
+
+    for en, zh, reference in (
+        ("Reviewed award label", "已审阅奖学金标签", "b" * 64),
+        ("Revised award label", "修订奖学金标签", "c" * 64),
+    ):
+        current.name_en, current.name_zh = en, zh
+        current.name_translation_reference = reference
+        view = service.read(CDE_AWARD_ID)
+        assert view["source_status"] == "current"
+        assert view["record"] == record
+        assert view["record"].reviewed_requirement_ids == [requirement_id]
+        assert view["handoff_url"] == record.handoff_url
+        assert service.handoff(
+            CDE_AWARD_ID, funding_preparation_id=record.funding_preparation_id,
+            expected_revision=record.revision,
+        ) == str(record.handoff_url)
+        assert refresh_preview(current, record)["review_token"] == baseline_token
+
+    # Both current labels and the saved snapshot are outside a material review hash.
+    alternate = record.model_copy(deep=True)
+    alternate.snapshot.name_en = "Different saved display"
+    alternate.snapshot.name_zh = "不同已存标签"
+    alternate.snapshot.name_translation_reference = "d" * 64
+    assert refresh_preview(current, alternate)["review_token"] == baseline_token
+    record = service.review(
+        CDE_AWARD_ID, requirement_id, reviewed=False, expected_revision=record.revision,
+    )
+    assert record.reviewed_requirement_ids == []
+    current.catalogue.requirements[0].text = "Changed official requirement."
+    view = service.read(CDE_AWARD_ID)
+    assert view["source_status"] == "changed"
+    assert view["handoff_url"] is None
+    changed_token = view["refresh"]["review_token"]
+    assert changed_token != refresh_preview(record.snapshot, record)["review_token"]
+    current.name_en = "Updated during source review"
+    assert service.read(CDE_AWARD_ID)["refresh"]["review_token"] == changed_token
+    receipt = service.refresh(
+        CDE_AWARD_ID, action_id=uuid4(), funding_preparation_id=record.funding_preparation_id,
+        expected_revision=record.revision, review_token=changed_token,
+    )
+    refreshed = service.read(CDE_AWARD_ID)
+    assert refreshed["source_status"] == "current"
+    assert refreshed["record"].revision == receipt["revision"] == record.revision + 1
+    assert refreshed["record"].snapshot.name_en == "Updated during source review"
+    assert refreshed["handoff_url"] == record.handoff_url
 
 
 @pytest.mark.parametrize("problem", ["missing", "duplicate", "unresolved_timezone"])

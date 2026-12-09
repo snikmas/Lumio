@@ -1,17 +1,20 @@
 """Browser projections and replay-safe adapters over the existing application services."""
 
 import hashlib
+import json
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import UUID, uuid4
 
-from study_abroad.agent.chat import ChatError
+from study_abroad.agent.chat import ChatError, preference_review_text
+from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.errors import (
     ApplicationNotFound,
     ApplicationStorageError,
     RecordNotFound,
     WorkflowConflict,
 )
+from study_abroad.application.home_journey import application_journey
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.application.workflow import deadline_source_needs_review
@@ -43,6 +46,37 @@ def safe_failure(error):
             ),
         },
     }
+
+
+def _preference_reply_kind(entry, text: str) -> str | None:
+    if entry["type"] != "tool":
+        return None
+    message = entry["data"]
+    if message.get("name") not in {"update_preferences", "forget_preferences"}:
+        return None
+    try:
+        result = json.loads(message.get("content", ""))
+        data = result["data"]
+        if result["ok"] is not True:
+            return None
+        proposal = data.get("proposal")
+        if (
+            proposal
+            and data["saved"] is False
+            and proposal["operation"] == message["name"]
+            and isinstance(proposal["patch"], dict)
+            and proposal["patch"]
+            and text == preference_review_text(proposal["patch"])
+        ):
+            return "proposal"
+        if text == data.get("message"):
+            if data.get("cancelled") is True:
+                return "cancelled"
+            if data.get("saved") is True and data.get("operation") == message["name"]:
+                return "forgotten" if message["name"] == "forget_preferences" else "saved"
+    except (AttributeError, KeyError, TypeError, ValueError):
+        pass  # Keep malformed or historical receipts available for readback.
+    return None
 
 
 class BrowserWorkspace:
@@ -82,6 +116,16 @@ class BrowserWorkspace:
     def application_list(self):
         return [app.model_dump(mode="json") for app in self.applications.list()]
 
+    def home_journey(self):
+        if not self.applications.path.exists():
+            return []
+        with self.workflow() as service, service.records.transaction(write=False) as tx:
+            integrity = {}
+            return [
+                application_journey(service, tx, app, integrity=integrity)
+                for app in tx.applications()
+            ]
+
     def application_plan(self):
         if not self.applications.path.exists():
             return []
@@ -95,12 +139,25 @@ class BrowserWorkspace:
                     (e for e in app.draft.evidence if e.evidence_id == state.deadline_evidence_id),
                     None,
                 )
+                award_name = next(
+                    (
+                        award.name
+                        for award in app.draft.scholarships
+                        if award.scholarship_id == app.draft.scholarship_target_id
+                    ),
+                    None,
+                )
                 result.append(
                     {
                         "application_id": str(app.application_id),
                         "version": app.version,
                         "target": app.draft.target.model_dump(mode="json"),
+                        "application_kind": app.draft.application_kind,
+                        "scholarship_name": award_name,
+                        "journey": status.journey.model_dump(mode="json"),
                         "deadline": state.deadline.isoformat() if state.deadline else None,
+                        "deadline_timezone": state.deadline_timezone,
+                        "deadline_passed": state.deadline is not None and state.deadline <= now,
                         "deadline_needs_review": state.deadline_needs_review,
                         "deadline_source_needs_review": state.deadline is not None
                         and deadline_source_needs_review(state, source, now),
@@ -166,6 +223,12 @@ class BrowserWorkspace:
                 with service.records.transaction(write=False) as tx:
                     app = tx.application(UUID(identifier))
                     state = tx.preparation(app.application_id)
+                    from study_abroad.application.manual_source_review import (
+                        application_reviews,
+                    )
+
+                    manual_reviews = application_reviews(tx, app.application_id)
+                    journey = application_journey(service, tx, app, state)
                     docs = [
                         self.document_view(tx.get("document", d, Document))
                         for d in state.document_ids
@@ -174,7 +237,9 @@ class BrowserWorkspace:
                     return {
                         "application": app.model_dump(mode="json"),
                         "status": status.model_dump(mode="json"),
+                        "journey": journey,
                         "documents": docs,
+                        "manual_reviews": manual_reviews,
                         "profile_snapshot": (
                             state.profile_snapshot.model_dump(mode="json")
                             if state.profile_snapshot
@@ -184,15 +249,62 @@ class BrowserWorkspace:
         raise ChatError("application_conflict", "Application changed while loading; reload it.")
 
     def chat_view(self, identifier):
+        from study_abroad.agent.preference_tools import PREFERENCE_OPERATIONS
+
         view = self.chat.view(identifier)
         messages = []
-        for entry in view["messages"]:
+        reviewed = {}
+        active_proposal = None
+        for index, entry in enumerate(view["messages"]):
             data = entry["data"]
             if entry["type"] in {"human", "ai"} and isinstance(data.get("content"), str):
+                meta = data.get("additional_kwargs", {})
+                preference_reply = None
+                if entry["type"] == "human":
+                    active_proposal = None
+                elif receipt := meta.get("preference_review"):
+                    proposal_id, status = receipt["proposal_message_id"], receipt["status"]
+                    reviewed[proposal_id] = status
+                    if active_proposal and active_proposal["id"] == proposal_id:
+                        if status == "dismissed":
+                            preference_reply = "cancelled"
+                        elif status == "confirmed":
+                            preference_reply = (
+                                "forgotten"
+                                if active_proposal["name"] == "forget_preferences"
+                                else "saved"
+                            )
+                    active_proposal = None
                 if data["content"]:
-                    messages.append(
-                        {"role": entry["type"], "text": data["content"], "id": data.get("id")}
-                    )
+                    item = {"role": entry["type"], "text": data["content"], "id": data.get("id")}
+                    if isinstance(meta.get("created_at"), str):
+                        item["created_at"] = meta["created_at"]
+                    if entry["type"] == "ai" and not data.get("tool_calls"):
+                        display = chinese_readback(
+                            item["text"],
+                            view["messages"][index - 1] if index else {},
+                            fixture=view.get("route") == "fixture",
+                        )
+                        if display and display != item["text"]:
+                            item["display_text"] = display
+                        if citations := meta.get("citations"):
+                            item["citations"] = citations
+                        if (
+                            meta.get("portal_review_result")
+                            and (reference := meta.get("portal_review"))
+                        ):
+                            if reference["application_id"] == view.get("selected_application_id"):
+                                item["portal_review"] = reference
+                        if job_id := meta.get("research_job_id"):
+                            item["research_job_id"] = job_id
+                        if preference_reply is None and index:
+                            # Recognize adjacent generated replies in older checkpoints too.
+                            preference_reply = _preference_reply_kind(
+                                view["messages"][index - 1], item["text"]
+                            )
+                        if preference_reply:
+                            item["preference_reply"] = preference_reply
+                    messages.append(item)
             elif entry["type"] == "tool":
                 # The human-visible transcript gets the tool result, never the
                 # graph's raw checkpoint/configuration or model call metadata.
@@ -203,6 +315,14 @@ class BrowserWorkspace:
                         "name": data.get("name"),
                         "id": data.get("id"),
                     }
+                )
+                if data.get("name") in PREFERENCE_OPERATIONS:
+                    active_proposal = messages[-1]
+        active_proposal_id = active_proposal["id"] if active_proposal else None
+        for item in messages:
+            if item.get("name") in PREFERENCE_OPERATIONS:
+                item["preference_review_status"] = reviewed.get(
+                    item["id"], "pending" if item["id"] == active_proposal_id else "expired"
                 )
         keys = (
             "session_id",
@@ -222,6 +342,8 @@ class BrowserWorkspace:
             "workflow_selection_required",
         )
         result = {key: view.get(key) for key in keys}
+        if "turn_progress" in view:
+            result["turn_progress"] = view["turn_progress"]
         result["messages"] = messages
         result["actions"] = self.actions.list(identifier)
         # Summaries and previews are domain projections, not checkpoint storage.
@@ -236,7 +358,13 @@ class BrowserWorkspace:
         expected = payload["expected_context"]
         args = payload.get("arguments", {})
         if operation == "message":
-            self.chat.send(identifier, payload["message"], expected_context=expected)
+            self.chat.send(
+                identifier,
+                payload["message"],
+                expected_context=expected,
+                catalogue_reference=payload.get("catalogue_reference"),
+                reply_language=payload.get("reply_language"),
+            )
         elif operation == "continue":
             self.chat.continue_pending(identifier, expected_context=expected)
         elif operation == "select":
@@ -260,6 +388,14 @@ class BrowserWorkspace:
                 expected_context=expected,
             )
             return {"result": result}
+        elif operation in {"confirm_preference", "dismiss_preference"}:
+            return self.chat.review_preference(
+                identifier,
+                **args,
+                confirmed=operation == "confirm_preference",
+                expected_context=expected,
+                action_id=payload["action_id"],
+            )
         return {"session_id": identifier}
 
     def register_upload(self, action_id, content, filename, kind):

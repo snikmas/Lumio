@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-south-china-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.scut.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010)"
+    },
+    {
+      "url": "https://scut.edu.cn/",
+      "coverage": "blocked",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010)"
+    },
+    {
+      "url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.scut.edu.cn/en/2025/1202/c810a60957/page.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://www.scut.edu.cn/en/608/list.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: ConnectError: [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1010) An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "source_url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "International students at SCUT; scheme-specific degree/language eligibility, not universal funding.",
+      "call_status": "named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teachers Scholarship",
+      "url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "source_url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "International students at SCUT; scheme-specific degree/language eligibility, not universal funding.",
+      "call_status": "named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Guangdong Provincial Government Outstanding International Student Scholarship",
+      "url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "source_url": "https://www.scut.edu.cn/en/2026/0113/c595a59275/page.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "International students at SCUT; scheme-specific degree/language eligibility, not universal funding.",
+      "call_status": "named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "SCUT International Student Scholarship For Excellence",
+      "url": "https://www.scut.edu.cn/en/2025/1202/c810a60957/page.htm",
+      "source_url": "https://www.scut.edu.cn/en/2025/1202/c810a60957/page.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "SCUT full-time degree applicants; non-Chinese, healthy, with the required preceding qualification.",
+      "call_status": "standing_guidance_year_unspecified",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

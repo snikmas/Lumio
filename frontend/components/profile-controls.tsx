@@ -1,5 +1,6 @@
 'use client'
 
+import {t, currentLanguage} from '../lib/language'
 import {useEffect, useId, useRef, useState, type KeyboardEvent} from 'react'
 import {
   emptyIntake, intakePreview, intakeTerms,
@@ -34,8 +35,8 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
   const visible = open && !compositionActive && !value.selected && Boolean(query || suggestionsVisible)
   const optionsVisible = visible && matches.length > 0
   const resultStatus = !visible || error ? '' : optionsVisible
-    ? `找到 ${matches.length} 条匹配结果。`
-    : '本地索引中没有匹配结果。'
+    ? t("找到 {0} 条匹配结果。", matches.length)
+    : t("本地索引中没有匹配结果。")
 
   useEffect(() => {
     if (optionsVisible && active >= 0) optionRefs.current[active]?.scrollIntoView({block: 'nearest'})
@@ -103,7 +104,7 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
       aria-describedby={error ? `${id}-error` : undefined}
       autoComplete="off"
       placeholder={placeholder}
-      value={value.query}
+      value={value.selected?.kind === 'reference' ? t(value.query) : value.query}
       maxLength={200}
       onFocus={() => setOpen(true)}
       onClick={() => setOpen(true)}
@@ -120,15 +121,12 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
         if (event.currentTarget.value !== value.query) type(event.currentTarget.value)
       }}
     />
-    {query && !value.selected && !compositionActive && <button
-      type="button" className="outline-button" onClick={() => choose({kind: 'custom', label: query})}
-    >{manualLabel}</button>}
-    {value.selected && <small>{value.selected.kind === 'custom' ? '手动填写' : selectedDetail ?? '已选参考条目'}</small>}
+    {value.selected && <small>{value.selected.kind === 'custom' ? t("手动填写") : selectedDetail ?? t("已选参考条目")}</small>}
     {error && <small role="alert" id={`${id}-error`} className={styles.fieldError}>{error}</small>}
-    <div className={styles.lookupPopup} data-open={optionsVisible || Boolean(resultStatus)}>
+    <div className={styles.lookupPopup} data-open={visible}>
       <small role="status" aria-atomic="true" className={resultStatus ? undefined : 'sr-only'}>{resultStatus}</small>
-      {visible && suggestionsVisible && <small>根据原有教育背景找到的候选学校。请选择要保留的学校。</small>}
-      <ul id={`${id}-results`} role="listbox" aria-label={`${label}匹配结果`} className={styles.listbox} hidden={!optionsVisible}>
+      {visible && suggestionsVisible && <small>{t("根据原有教育背景找到的候选学校。请选择要保留的学校。")}</small>}
+      <ul id={`${id}-results`} role="listbox" aria-label={t("{0}匹配结果", label)} className={styles.listbox} hidden={!optionsVisible}>
         {optionsVisible && matches.map((match, index) => <li
           ref={node => {optionRefs.current[index] = node}}
           id={`${id}-result-${index}`}
@@ -137,8 +135,14 @@ export function ProfileLookup({label, placeholder, value, search, onChange, manu
           aria-selected={index === active}
           onMouseDown={event => event.preventDefault()}
           onClick={() => chooseMatch(match)}
-        ><span>{match.label}</span>{match.detail && <small>{match.detail}</small>}</li>)}
+        ><span>{t(match.label)}</span>{match.detail && <small>{match.detail}</small>}</li>)}
       </ul>
+      {visible && query && <div className={styles.manualChoice}>
+        <small>{matches.length ? t("没有合适的结果？可保留你输入的内容。") : t("可保留你输入的内容，无需从索引中选择。")}</small>
+        <button type="button" className="outline-button" onClick={() => choose({kind: 'custom', label: query})}>
+          {manualLabel}
+        </button>
+      </div>}
     </div>
   </div>
 }
@@ -199,6 +203,8 @@ export function DestinationPicker({value, legacy, onChange}: {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(-1)
   const selected = value ?? legacyDestinations(legacy)
+  const regionName = (item: Destination) => currentLanguage() === 'en' && /^[A-Z]{2}$/.test(item.code)
+    ? enRegions.of(item.code) ?? item.label : item.label
   const selectedCodes = new Set(selected.map(item => item.code))
   const term = query.trim().normalize('NFKC').toLowerCase()
   const matches = destinationIndex.filter(item => item.terms.some(text => text.includes(term)))
@@ -234,31 +240,31 @@ export function DestinationPicker({value, legacy, onChange}: {
   return <div className={styles.destination} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) {setOpen(false); setActive(-1)}
   }}>
-    <label htmlFor={id}>意向国家或地区</label>
+    <label htmlFor={id}>{t("意向国家或地区")}</label>
     <div className={styles.destinationSearch}>
       <input ref={input} id={id} role="combobox" aria-autocomplete="list" aria-expanded={open}
         aria-controls={id + '-options'} aria-activedescendant={open && matches[active] ? id + '-' + active : undefined}
-        placeholder="搜索目的地，可多选" autoComplete="off" value={query}
+        placeholder={t("搜索目的地，可多选")} autoComplete="off" value={query}
         onFocus={() => setOpen(true)} onClick={() => setOpen(true)} onKeyDown={handleKeys}
         onChange={event => {setQuery(event.target.value); setActive(-1); setOpen(true)}} />
       {open && <div className={styles.destinationPopup}>
-        <small>{term ? (matches.length ? '搜索结果' : '没有找到，试试国家或地区的全称。') : '常用留学目的地排在前面'}</small>
-        <ul id={id + '-options'} ref={options} role="listbox" aria-label="可选目的地" aria-multiselectable="true">
+        <small>{term ? (matches.length ? t("搜索结果") : t("没有找到，试试国家或地区的全称。")) : t("常用留学目的地排在前面")}</small>
+        <ul id={id + '-options'} ref={options} role="listbox" aria-label={t("可选目的地")} aria-multiselectable="true">
           {matches.map(({region}, index) => <li key={region.code} id={id + '-' + index} role="option"
             aria-selected={selectedCodes.has(region.code)} aria-disabled={full && !selectedCodes.has(region.code)}
             data-active={index === active} onMouseDown={event => event.preventDefault()}
             onClick={() => {toggle(region); input.current?.focus()}}>
-            <span>{region.label}</span><span aria-hidden="true">{selectedCodes.has(region.code) ? '✓' : ''}</span>
+            <span>{currentLanguage() === 'en' ? enRegions.of(region.code) : region.label}</span><span aria-hidden="true">{selectedCodes.has(region.code) ? '✓' : ''}</span>
           </li>)}
         </ul>
-        <button type="button" className="text-action" onClick={() => {input.current?.focus(); setOpen(false); setActive(-1); setQuery('')}}>完成选择</button>
+        <button type="button" className="text-action" onClick={() => {input.current?.focus(); setOpen(false); setActive(-1); setQuery('')}}>{t("完成选择")}</button>
       </div>}
     </div>
-    {full && <small>最多可保留 20 个目的地。移除一个后可继续添加。</small>}
-    {selected.length > 0 && <ul className={styles.chips} aria-label="已选目的地">
+    {full && <small>{t("最多可保留 20 个目的地。移除一个后可继续添加。")}</small>}
+    {selected.length > 0 && <ul className={styles.chips} aria-label={t("已选目的地")}>
       {selected.map(item => <li key={item.code}>
-        <button type="button" className="outline-button" aria-label={`移除${item.label}`} onClick={() => onChange(selected.filter(choice => choice.code !== item.code))}>
-          {item.label}<span aria-hidden="true"> ×</span>
+        <button type="button" className="outline-button" aria-label={t("移除{0}", regionName(item))} onClick={() => onChange(selected.filter(choice => choice.code !== item.code))}>
+          {regionName(item)}<span aria-hidden="true"> ×</span>
         </button>
       </li>)}
     </ul>}
@@ -270,23 +276,23 @@ export function IntakePicker({value, onChange, error}: {value: IntakeEdit; onCha
   const withYear = value.kind !== '' && value.kind !== 'undecided'
   const preview = intakePreview(value)
   return <div className={styles.intake}>
-    <label>预计入学时间<select value={value.kind} onChange={event => {
+    <label>{t("预计入学时间")}<select value={value.kind} onChange={event => {
       const kind = event.target.value as IntakeKind | ''
       onChange(kind && kind !== 'undecided'
         ? {...emptyIntake, kind, year: value.year, term: kind === 'term' ? value.term : emptyIntake.term, month: kind === 'month' ? value.month : emptyIntake.month}
         : {...emptyIntake, kind})
     }}>
-      <option value="">未填写</option><option value="undecided">尚未确定</option><option value="year">年份</option>
-      <option value="term">季节</option><option value="month">月份</option><option value="academic_year">学年</option>
+      <option value="">{t("未填写")}</option><option value="undecided">{t("尚未确定")}</option><option value="year">{t("年份")}</option>
+      <option value="term">{t("季节")}</option><option value="month">{t("月份")}</option><option value="academic_year">{t("学年")}</option>
     </select></label>
     {withYear && <div className={styles.intakeParts}>
-      <label>入学年份<input value={value.year} maxLength={4} inputMode="numeric" aria-invalid={Boolean(error)}
+      <label>{t("入学年份")}<input value={value.year} maxLength={4} inputMode="numeric" aria-invalid={Boolean(error)}
         aria-describedby={error ? id : undefined} onChange={event => onChange({...value, year: event.target.value})}/></label>
-      {value.kind === 'term' && <label>入学季节<select value={value.term} onChange={event => onChange({...value, term: event.target.value as IntakeTerm})}>
+      {value.kind === 'term' && <label>{t("入学季节")}<select value={value.term} onChange={event => onChange({...value, term: event.target.value as IntakeTerm})}>
         {Object.entries(intakeTerms).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
       </select></label>}
-      {value.kind === 'month' && <label>入学月份<select value={value.month} onChange={event => onChange({...value, month: Number(event.target.value)})}>
-        {Array.from({length: 12}, (_, index) => <option value={index + 1} key={index}>{index + 1} 月</option>)}
+      {value.kind === 'month' && <label>{t("入学月份")}<select value={value.month} onChange={event => onChange({...value, month: Number(event.target.value)})}>
+        {Array.from({length: 12}, (_, index) => <option value={index + 1} key={index}>{index + 1} {t("月")}</option>)}
       </select></label>}
     </div>}
     {error ? <small id={id} role="alert" className={styles.fieldError}>{error}</small> : withYear && preview && <small>{preview}</small>}

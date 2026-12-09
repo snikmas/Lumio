@@ -13,6 +13,58 @@ export default function bridge(pi) {
   };
   const searchMode = fs.existsSync(marker("search-mode"));
   let requests = 0;
+  // Public normalized provider events only. No RPC transcript, partial message
+  // snapshots, native tool payloads or diagnostics cross this local boundary.
+  const observing = !searchMode && fs.existsSync(marker("observe-reasoning"));
+  const summaries = [];
+  let blocks = new Map();
+  let characters = 0;
+  let lastWrite = 0;
+  const onRoute = message => message?.role === "assistant"
+    && message.provider === "deepseek" && message.model === "deepseek-flash"
+    && fs.existsSync(marker("dispatched"));
+  const writeSummaries = (force = false) => {
+    if (!force && Date.now() - lastWrite < 100) return;
+    lastWrite = Date.now();
+    try {
+      fs.writeFileSync(marker("reasoning.tmp"), JSON.stringify(summaries), {mode: 0o600});
+      fs.renameSync(marker("reasoning.tmp"), marker("reasoning.json"));
+    } catch { /* Local observation failure must not affect the guarded request. */ }
+  };
+  if (observing) {
+    pi.on("message_start", event => {
+      if (onRoute(event.message)) blocks = new Map();
+    });
+    pi.on("message_update", event => {
+      if (!onRoute(event.message)) return;
+      const update = event.assistantMessageEvent;
+      if (!update || !["thinking_delta", "thinking_end"].includes(update.type)) return;
+      if (!Number.isSafeInteger(update.contentIndex) || update.contentIndex < 0) return;
+      const final = update.type === "thinking_end";
+      const text = final ? update.content : update.delta;
+      if (typeof text !== "string") return;
+      let block = blocks.get(update.contentIndex);
+      if (!block) {
+        if (summaries.length >= 16) return;
+        block = {block: summaries.length, text: "", final: false};
+        blocks.set(update.contentIndex, block);
+        summaries.push(block);
+      }
+      if (block.final) return;
+      const available = Math.min(8000, 16000 - characters + block.text.length);
+      const next = final ? text.slice(0, available)
+        : block.text + text.slice(0, Math.max(0, available - block.text.length));
+      characters += next.length - block.text.length;
+      block.truncated = final ? text.length > next.length
+        : Boolean(block.truncated) || block.text.length + text.length > next.length;
+      block.text = next;
+      block.final = final;
+      writeSummaries(final);
+    });
+    pi.on("message_end", event => {
+      if (onRoute(event.message)) writeSummaries(true);
+    });
+  }
   const nativeFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
     const url = new URL(typeof input === "string" || input instanceof URL ? input : input.url);
@@ -80,7 +132,9 @@ export default function bridge(pi) {
     }
     return searchMode ? undefined : request;
   });
-  pi.on("session_start", () => {
+  pi.on("session_start", async () => {
+    await pi.setActiveTools([]);
+    if (pi.getActiveTools().length !== 0) refuse("unexpected_active_tools");
     fs.writeFileSync(marker("ready"), "1", {mode: 0o600});
   });
   pi.on("message_end", event => {

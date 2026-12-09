@@ -40,6 +40,14 @@ def _invalid_control_arguments(_error):
 
 
 def build_preparation_task_tools(tasks):
+    def review_required(action):
+        return failure(
+            "preparation_review_required",
+            f"Review the retained task in Universities & Programmes and use its explicit "
+            f"{action.title()} control, or use /{action}-workflow in the terminal. "
+            "If a research job owns this task, open that job's review controls.",
+        )
+
     def perform(config, action, arguments):
         context = config.get("configurable", {})
         if not context.get("thread_id") or not context.get("preparation_action_id"):
@@ -106,9 +114,16 @@ def build_preparation_task_tools(tasks):
         return active_action(config, "show", draft)
 
     def save_application(config: RunnableConfig, draft=None):
+        command = config.get("configurable", {}).get("fixture_preparation_command")
+        if command not in {"save", "确认保存申请"}:
+            return review_required("save")
         return active_action(config, "save", draft)
 
     def preparation_workflow(config: RunnableConfig, action, **kwargs):
+        if action in {"retry", "refresh"}:
+            context = config.get("configurable", {})
+            if context.get("fixture_preparation_command") != action:
+                return review_required(action)
         values = {key: value for key, value in kwargs.items() if value is not None}
         if values.get("request") is not None:
             values["request"] = InspectProgrammeRequest.model_validate(
@@ -132,7 +147,7 @@ def build_preparation_task_tools(tasks):
                 "For an unsaved fresh recheck of a saved application, pass its explicit "
                 "application_id and refresh=true, including after its original task completed. "
                 "This creates a research task, not a new application. Do not omit application_id "
-                "to update an existing record. Only an explicit later save_application updates "
+                "to update an existing record. Only the applicant's direct Save control updates "
                 "that record after applicant review. "
                 "fees, funding and applicant eligibility are not assessed. This is not "
                 "a funding-research tool. Empty fields do not establish source absence."
@@ -153,10 +168,9 @@ def build_preparation_task_tools(tasks):
             name="save_application",
             args_schema=ActiveDraftArguments,
             description=(
-                "Save the active durable preview only when the applicant requests "
-                "saving. Pass no draft: code resolves the active artifact and checks "
-                "versions. Never save after an error/question or merely switching "
-                "tasks."
+                "Compatibility for exact offline fixture commands. In normal chat, "
+                "direct the applicant to the retained task's Save control. "
+                "The host resolves the active artifact and its versions."
             ),
             func=save_application,
         ),
@@ -166,8 +180,8 @@ def build_preparation_task_tools(tasks):
             description=(
                 'Action-specific arguments: list takes only {"action":"list"}. '
                 "Research mutations here are only for old tasks without a research job. "
-                "For any job-owned task use research_job answer/retry/save "
-                "with exact job revisions. "
+                "For a job-owned task, use research_job answer with exact job revisions and "
+                "direct the applicant to the local review controls for retry or save. "
                 "show takes action plus optional selector. To return to a retained task use "
                 '{"action":"activate","selector":"EXACT_TASK_ID_OR_UNAMBIGUOUS_LABEL"}. '
                 "Never pass workflow_id or revisions for list/show/activate. These actions "
@@ -177,16 +191,17 @@ def build_preparation_task_tools(tasks):
                 "Ambiguous labels require the applicant to choose. "
                 "Only answer/retry/revise/continue/refresh use the active workflow_id and "
                 "workflow_revision. Answer additionally requires question_revision and answer; "
-                "revise additionally requires request. Retry is explicit and limited to two "
-                "additional attempts. Continue reuses committed work; refresh explicitly "
+                "revise additionally requires request. Retry and refresh require direct "
+                "applicant controls, except for exact offline fixture commands. Retry is "
+                "limited to two additional attempts. Continue reuses committed work; refresh "
                 "rechecks sources only for a permitted non-completed task and takes exactly "
                 "action, workflow_id and workflow_revision, never request. Completed tasks "
                 "cannot refresh/revise: for an unsaved recheck use research_job enqueue with "
                 "request.application_id=result_application_id, request.refresh=true and the "
                 "displayed application version. Only when research_job is unavailable use "
                 "inspect_programme with application_id and refresh=true. This starts a research "
-                "task without creating/saving an application. Saving uses save_application "
-                "only after applicant review and an explicit save request."
+                "task without creating/saving an application. Direct Save applies the "
+                "reviewed preview."
                 " Retained/historical previews disclose provenance.coverage; admission "
                 "inspection does not assess fees, funding or applicant eligibility."
             ),

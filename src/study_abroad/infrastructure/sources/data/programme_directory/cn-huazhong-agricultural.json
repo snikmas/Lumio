@@ -1,0 +1,2733 @@
+{
+  "schema_version": 1,
+  "key": "cn-huazhong-agricultural",
+  "sources": [
+    {
+      "key": "directory-be38c95d56b9",
+      "label": "华中农业大学2027年硕士研究生招生专业目录 — 华中农业大学 2027 年硕士研究生招生专业目录 考试科目说明： 全国统考科目：101-思想政治理论、199-管理类综合能力、201-英语一、202-俄语、203-日语、204-英语二、301-数学一、302- — 华中农业大学 2027 年硕士研究生招生专业目录",
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 89 accepted listings. Original source title: 华中农业大学2027年硕士研究生招生专业目录 — 华中农业大学 2027 年硕士研究生招生专业目录 考试科目说明： 全国统考科目：101-思想政治理论、199-管理类综合能力、201-英语一、202-俄语、203-日语、204-英语二、301-数学一、302- — 华中农业大学 2027 年硕士研究生招生专业目录. Table/section headings: 华中农业大学2027年硕士研究生招生专业目录 — 华中农业大学 2027 年硕士研究生招生专业目录 考试科目说明： 全国统考科目：101-思想政治理论、199-管理类综合能力、201-英语一、202-俄语、203-日语、204-英语二、301-数学一、302- — 华中农业大学 2027 年硕士研究生招生专业目录. Source link labels: 华中农业大学2027年硕士研究生招生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-216467d848ff",
+      "label": "华中农业大学2026年第一志愿硕士研究生招生复试资格线-华中农业大学研究生院",
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 126 accepted listings. Original source title: 华中农业大学2026年第一志愿硕士研究生招生复试资格线-华中农业大学研究生院. Table/section headings: 就业指导. Source link labels: 华中农业大学2026年第一志愿硕士研究生招生复试资格线. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-d887be394b1c",
+      "label": "本科专业-华中农业大学",
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 71 accepted listings. Original source title: 本科专业-华中农业大学. Table/section headings: 本科专业. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "作物栽培学与耕作学",
+      "name_zh": "作物栽培学与耕作学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "作物遗传育种",
+      "name_zh": "作物遗传育种",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "药用植物学",
+      "name_zh": "药用植物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "植物病理学",
+      "name_zh": "植物病理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农业昆虫与害虫防治",
+      "name_zh": "农业昆虫与害虫防治",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农药学",
+      "name_zh": "农药学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "应用生物科学",
+      "name_zh": "应用生物科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农艺与种业",
+      "name_zh": "农艺与种业",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "资源利用与植物保护",
+      "name_zh": "资源利用与植物保护",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "动物遗传育种与繁殖",
+      "name_zh": "动物遗传育种与繁殖",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "动物营养与饲料科学",
+      "name_zh": "动物营养与饲料科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "特种经济动物饲养",
+      "name_zh": "特种经济动物饲养",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "基础兽医学",
+      "name_zh": "基础兽医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "预防兽医学",
+      "name_zh": "预防兽医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "临床兽医学",
+      "name_zh": "临床兽医学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "兽医公共卫生与食品安全",
+      "name_zh": "兽医公共卫生与食品安全",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "畜牧",
+      "name_zh": "畜牧",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "兽医",
+      "name_zh": "兽医",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "环境规划与管理",
+      "name_zh": "环境规划与管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "资源与环境",
+      "name_zh": "资源与环境",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "土壤学",
+      "name_zh": "土壤学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "植物营养学",
+      "name_zh": "植物营养学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "资源环境信息工程",
+      "name_zh": "资源环境信息工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "智能生物学",
+      "name_zh": "智能生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "主动健康生物学",
+      "name_zh": "主动健康生物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "果树学",
+      "name_zh": "果树学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "蔬菜学",
+      "name_zh": "蔬菜学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "茶学",
+      "name_zh": "茶学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "设施园艺学",
+      "name_zh": "设施园艺学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "观赏园艺学",
+      "name_zh": "观赏园艺学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "林木遗传育种",
+      "name_zh": "林木遗传育种",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "森林培育",
+      "name_zh": "森林培育",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "森林经理学",
+      "name_zh": "森林经理学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "园林植物学",
+      "name_zh": "园林植物学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "林业",
+      "name_zh": "林业",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "数量经济学",
+      "name_zh": "数量经济学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农业管理",
+      "name_zh": "农业管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农业经济管理",
+      "name_zh": "农业经济管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农业机械化工程",
+      "name_zh": "农业机械化工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农业生物环境与能源工程",
+      "name_zh": "农业生物环境与能源工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农业电气化与自动化",
+      "name_zh": "农业电气化与自动化",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "现代农业装备工程",
+      "name_zh": "现代农业装备工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "智慧农业技术与装备",
+      "name_zh": "智慧农业技术与装备",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "水产",
+      "name_zh": "水产",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "渔业发展",
+      "name_zh": "渔业发展",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "新闻传播学",
+      "name_zh": "新闻传播学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "新闻与传播",
+      "name_zh": "新闻与传播",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "农村发展",
+      "name_zh": "农村发展",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "马克思主义基本原理",
+      "name_zh": "马克思主义基本原理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "马克思主义中国化研究",
+      "name_zh": "马克思主义中国化研究",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "中国近现代史基本问题研究",
+      "name_zh": "中国近现代史基本问题研究",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "中国特色社会主义政治经济学",
+      "name_zh": "中国特色社会主义政治经济学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "计算机技术",
+      "name_zh": "计算机技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/2027sszyml.pdf",
+      "source_key": "directory-be38c95d56b9"
+    },
+    {
+      "name": "作物栽培学与耕作学",
+      "name_zh": "作物栽培学与耕作学",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "作物遗传育种",
+      "name_zh": "作物遗传育种",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "药用植物学",
+      "name_zh": "药用植物学",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "植物病理学",
+      "name_zh": "植物病理学",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业昆虫与害虫防治",
+      "name_zh": "农业昆虫与害虫防治",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农药学",
+      "name_zh": "农药学",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "应用生物科学",
+      "name_zh": "应用生物科学",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农艺与种业",
+      "name_zh": "农艺与种业",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（01方向作物栽培与生理生态）",
+      "name_zh": "（01方向作物栽培与生理生态）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "(02方向粮食作物育种)",
+      "name_zh": "(02方向粮食作物育种)",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（03方向经济作物育种）",
+      "name_zh": "（03方向经济作物育种）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（04方向智慧农业）",
+      "name_zh": "（04方向智慧农业）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（05方向药用植物栽培育种与资源利用）",
+      "name_zh": "（05方向药用植物栽培育种与资源利用）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "资源利用与植物保护",
+      "name_zh": "资源利用与植物保护",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（01方向作物病害综合治理）",
+      "name_zh": "（01方向作物病害综合治理）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（02方向作物虫害综合治理）",
+      "name_zh": "（02方向作物虫害综合治理）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（03方向农药学）",
+      "name_zh": "（03方向农药学）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（04方向应用生物科学）",
+      "name_zh": "（04方向应用生物科学）",
+      "level": "master",
+      "unit": "植物科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "动物遗传育种与繁殖（01、05方向）",
+      "name_zh": "动物遗传育种与繁殖（01、05方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "动物遗传育种与繁殖（02方向）",
+      "name_zh": "动物遗传育种与繁殖（02方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "动物遗传育种与繁殖（03方向）",
+      "name_zh": "动物遗传育种与繁殖（03方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "动物遗传育种与繁殖（04方向）",
+      "name_zh": "动物遗传育种与繁殖（04方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "动物营养与饲料科学",
+      "name_zh": "动物营养与饲料科学",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "特种经济动物饲养",
+      "name_zh": "特种经济动物饲养",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "基础兽医学",
+      "name_zh": "基础兽医学",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（01-03方向）",
+      "name_zh": "（01-03方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（04-07方向）",
+      "name_zh": "（04-07方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "预防兽医学",
+      "name_zh": "预防兽医学",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（01-05、09方向）",
+      "name_zh": "（01-05、09方向）",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "(06-07方向)",
+      "name_zh": "(06-07方向)",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "(08方向)",
+      "name_zh": "(08方向)",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "临床兽医学",
+      "name_zh": "临床兽医学",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "兽医公共卫生与食品安全",
+      "name_zh": "兽医公共卫生与食品安全",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "畜牧",
+      "name_zh": "畜牧",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "兽医",
+      "name_zh": "兽医",
+      "level": "master",
+      "unit": "动物科学技术学院、动物医 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "土壤学",
+      "name_zh": "土壤学",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "植物营养学",
+      "name_zh": "植物营养学",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "资源环境信息工程",
+      "name_zh": "资源环境信息工程",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "水土保持与荒漠化防治",
+      "name_zh": "水土保持与荒漠化防治",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "资源与环境",
+      "name_zh": "资源与环境",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "资源利用与植物保护",
+      "name_zh": "资源利用与植物保护",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业工程与信息技术",
+      "name_zh": "农业工程与信息技术",
+      "level": "master",
+      "unit": "资源与环境学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "细胞生物学",
+      "name_zh": "细胞生物学",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "肿瘤生物学",
+      "name_zh": "肿瘤生物学",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": "master",
+      "unit": "生命科学技术 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业 型; 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "果树学",
+      "name_zh": "果树学",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "蔬菜学",
+      "name_zh": "蔬菜学",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "茶学",
+      "name_zh": "茶学",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "设施园艺学",
+      "name_zh": "设施园艺学",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "观赏园艺学",
+      "name_zh": "观赏园艺学",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "林木遗传育种",
+      "name_zh": "林木遗传育种",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "森林培育",
+      "name_zh": "森林培育",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "森林经理学",
+      "name_zh": "森林经理学",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农艺与种业",
+      "name_zh": "农艺与种业",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（01方向茶学）",
+      "name_zh": "（01方向茶学）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（02方向果树）",
+      "name_zh": "（02方向果树）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（03方向蔬菜、设施园艺）",
+      "name_zh": "（03方向蔬菜、设施园艺）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（04方向观赏园艺）",
+      "name_zh": "（04方向观赏园艺）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "林业",
+      "name_zh": "林业",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（01方向林木遗传育种）",
+      "name_zh": "（01方向林木遗传育种）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（02方向森林培育）",
+      "name_zh": "（02方向森林培育）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（03方向森林经理）",
+      "name_zh": "（03方向森林经理）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "（04方向园林植物）",
+      "name_zh": "（04方向园林植物）",
+      "level": "master",
+      "unit": "园艺林学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "数量经济学",
+      "name_zh": "数量经济学",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业经济管理",
+      "name_zh": "农业经济管理",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业管理",
+      "name_zh": "农业管理",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "会计",
+      "name_zh": "会计",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "工商管理（ MBA ）",
+      "level": "master",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业机械化工程",
+      "name_zh": "农业机械化工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业生物环境与能源工程",
+      "name_zh": "农业生物环境与能源工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业电气化与自动化",
+      "name_zh": "农业电气化与自动化",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "现代农业装备工程",
+      "name_zh": "现代农业装备工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "智慧农业技术与装备",
+      "name_zh": "智慧农业技术与装备",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "机械",
+      "name_zh": "机械",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "能源动力",
+      "name_zh": "能源动力",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农业工程与信息技术",
+      "name_zh": "农业工程与信息技术",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "水生生物学",
+      "name_zh": "水生生物学",
+      "level": "master",
+      "unit": "水产学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "水产",
+      "name_zh": "水产",
+      "level": "master",
+      "unit": "水产学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "渔业发展",
+      "name_zh": "渔业发展",
+      "level": "master",
+      "unit": "水产学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "master",
+      "unit": "食品科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": "master",
+      "unit": "食品科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业 型; 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "食品与营养",
+      "name_zh": "食品与营养",
+      "level": "master",
+      "unit": "食品科学技术学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农药学",
+      "name_zh": "农药学",
+      "level": "master",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "社会保障",
+      "name_zh": "社会保障",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "法律（法学）",
+      "name_zh": "法律（法学）",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "新闻与传播",
+      "name_zh": "新闻与传播",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农村发展",
+      "name_zh": "农村发展",
+      "level": "master",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "外国语言文学",
+      "name_zh": "外国语言文学",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "master",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "马克思主义基本原理",
+      "name_zh": "马克思主义基本原理",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "马克思主义中国化研究",
+      "name_zh": "马克思主义中国化研究",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "中国近现代史基本问题研究",
+      "name_zh": "中国近现代史基本问题研究",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "中国特色社会主义政治经济学",
+      "name_zh": "中国特色社会主义政治经济学",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "master",
+      "unit": "公共管理 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "master",
+      "unit": "公共管理 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农村发展",
+      "name_zh": "农村发展",
+      "level": "master",
+      "unit": "公共管理 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "公共管理 (MPA)",
+      "level": "master",
+      "unit": "公共管理 学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "计算机系统结构",
+      "name_zh": "计算机系统结构",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "计算机软件与理论",
+      "name_zh": "计算机软件与理论",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "计算机应用技术",
+      "name_zh": "计算机应用技术",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 学术型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "应用统计",
+      "name_zh": "应用统计",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "计算机技术",
+      "name_zh": "计算机技术",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "大数据技术与工程",
+      "name_zh": "大数据技术与工程",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "生物与医药",
+      "name_zh": "生物与医药",
+      "level": "master",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://yjs.hzau.edu.cn/info/1025/862398.htm",
+      "admissions_note": "2026 published table: 备注: 专业 型; 备注: 专业型",
+      "source_key": "directory-216467d848ff"
+    },
+    {
+      "name": "农学",
+      "name_zh": "农学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "植物科学与技术",
+      "name_zh": "植物科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "种子科学与工程",
+      "name_zh": "种子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "应用生物科学",
+      "name_zh": "应用生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "智慧农业",
+      "name_zh": "智慧农业",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生物育种科学",
+      "name_zh": "生物育种科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "动物科学",
+      "name_zh": "动物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "动物医学",
+      "name_zh": "动物医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "兽医公共卫生",
+      "name_zh": "兽医公共卫生",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "环境生态工程",
+      "name_zh": "环境生态工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生物医学科学",
+      "name_zh": "生物医学科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "合成生物学",
+      "name_zh": "合成生物学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "园艺",
+      "name_zh": "园艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "设施农业科学与工程",
+      "name_zh": "设施农业科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "茶学",
+      "name_zh": "茶学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "园林",
+      "name_zh": "园林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "农村区域发展",
+      "name_zh": "农村区域发展",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "农业机械化及其自动化",
+      "name_zh": "农业机械化及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "水产养殖学",
+      "name_zh": "水产养殖学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "水族科学与技术",
+      "name_zh": "水族科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "食品营养与健康",
+      "name_zh": "食品营养与健康",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "农林经济管理（中外合作办学）",
+      "name_zh": "农林经济管理（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "生态学（中外合作办学）",
+      "name_zh": "生态学（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    },
+    {
+      "name": "园艺（中外合作办学）",
+      "name_zh": "园艺（中外合作办学）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hzau.edu.cn/info/1018/1073.htm",
+      "source_key": "directory-d887be394b1c"
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "key": "cn-renmin",
+  "sources": [
+    {
+      "key": "directory-fe5ee6d650f9",
+      "label": "中国人民大学2027年高校思想政治理论课教师队伍后备人才培养专项支持计划博士招生简章-人大研招网",
+      "url": "https://pgs.ruc.edu.cn/info/1062/3678.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: 中国人民大学2027年高校思想政治理论课教师队伍后备人才培养专项支持计划博士招生简章-人大研招网. Table/section headings: 中国人民大学2027年高校思想政治理论课教师队伍后备人才培养专项支持计划博士招生简章. Source link labels: 中国人民大学2027年高校思想政治理论课教师队伍后备人才培养专项支.... Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-aac86454c97b",
+      "label": "中国人民大学-本科生培养-专业与培养项目",
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 81 accepted listings. Original source title: 中国人民大学-本科生培养-专业与培养项目. Table/section headings: 2026年本科专业目录（在招专业）. Source link labels: 2026年本科专业目录（在招专业）. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://pgs.ruc.edu.cn/info/1062/3678.htm",
+      "source_key": "directory-fe5ee6d650f9"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "中国共产党历史",
+      "name_zh": "中国共产党历史",
+      "level": "bachelor",
+      "unit": "中共党史党建学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": "外国语学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "哲学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "宗教学",
+      "name_zh": "宗教学",
+      "level": "bachelor",
+      "unit": "哲学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "伦理学",
+      "name_zh": "伦理学",
+      "level": "bachelor",
+      "unit": "哲学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "政治学、经济学与哲学",
+      "name_zh": "政治学、经济学与哲学",
+      "level": "bachelor",
+      "unit": "哲学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "中国古典学",
+      "name_zh": "中国古典学",
+      "level": "bachelor",
+      "unit": "国学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "世界史",
+      "name_zh": "世界史",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "考古学",
+      "name_zh": "考古学",
+      "level": "bachelor",
+      "unit": "历史学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "劳动经济学",
+      "name_zh": "劳动经济学",
+      "level": "bachelor",
+      "unit": "劳动人事学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "劳动关系",
+      "name_zh": "劳动关系",
+      "level": "bachelor",
+      "unit": "劳动人事学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "劳动人事学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "劳动人事学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": "财政金融学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "税收学",
+      "name_zh": "税收学",
+      "level": "bachelor",
+      "unit": "财政金融学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": "财政金融学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "保险学",
+      "name_zh": "保险学",
+      "level": "bachelor",
+      "unit": "财政金融学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "财政金融学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": "经济学院、应用经济学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "能源经济",
+      "name_zh": "能源经济",
+      "level": "bachelor",
+      "unit": "应用经济学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "国民经济管理",
+      "name_zh": "国民经济管理",
+      "level": "bachelor",
+      "unit": "应用经济学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": "新闻学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": "新闻学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": "新闻学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "国际新闻与传播",
+      "name_zh": "国际新闻与传播",
+      "level": "bachelor",
+      "unit": "新闻学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "level": "bachelor",
+      "unit": "新闻学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "国际关系学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": "国际关系学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "外交学",
+      "name_zh": "外交学",
+      "level": "bachelor",
+      "unit": "国际关系学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "国际组织与全球治理",
+      "name_zh": "国际组织与全球治理",
+      "level": "bachelor",
+      "unit": "国际关系学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "社会工作",
+      "name_zh": "社会工作",
+      "level": "bachelor",
+      "unit": "社会学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "贸易经济",
+      "name_zh": "贸易经济",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "管理科学",
+      "name_zh": "管理科学",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": "商学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "城市管理",
+      "name_zh": "城市管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": "信息资源管理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "档案学",
+      "name_zh": "档案学",
+      "level": "bachelor",
+      "unit": "信息资源管理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "信息资源管理",
+      "name_zh": "信息资源管理",
+      "level": "bachelor",
+      "unit": "信息资源管理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "bachelor",
+      "unit": "农业与农村发展学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "农村区域发展",
+      "name_zh": "农村区域发展",
+      "level": "bachelor",
+      "unit": "农业与农村发展学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "资源与环境经济学",
+      "name_zh": "资源与环境经济学",
+      "level": "bachelor",
+      "unit": "生态环境学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": "心理学系",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "信息学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "信息学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "高瓴人工智能学院/智慧治理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": "统计学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "统计学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "应用统计学",
+      "name_zh": "应用统计学",
+      "level": "bachelor",
+      "unit": "统计学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "数据科学",
+      "name_zh": "数据科学",
+      "level": "bachelor",
+      "unit": "统计学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "量子信息科学",
+      "name_zh": "量子信息科学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学与生命资源学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "bachelor",
+      "unit": "化学与生命资源学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "数据计算及应用",
+      "name_zh": "数据计算及应用",
+      "level": "bachelor",
+      "unit": "数学学院/信息学院/高瓴人工智能学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学学院/中法学院",
+      "languages": [],
+      "url": "https://www.ruc.edu.cn/zhuanyeyupeiyangxiangmu.html",
+      "source_key": "directory-aac86454c97b"
+    }
+  ]
+}

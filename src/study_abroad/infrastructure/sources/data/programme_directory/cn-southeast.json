@@ -1,0 +1,842 @@
+{
+  "schema_version": 1,
+  "key": "cn-southeast",
+  "sources": [
+    {
+      "key": "directory-e02fe7d22f87",
+      "label": "本科生",
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 91 accepted listings. Original source title: 本科生. Table/section headings: as published. Source link labels: Official2024undergraduateprogrammetable hasstoppedadmissionsnotes, datedhistoricalscope.. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "admissions_note": "2024 published table: 备注: 2023 年开始 暂缓招生",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "智能车辆工程",
+      "name_zh": "智能车辆工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "能源与环境 学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "能源与环境 学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "能源与环境 学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": "能源与环境 学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "新能源科学与",
+      "name_zh": "新能源科学与",
+      "level": "bachelor",
+      "unit": "能源与环境 学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "工程",
+      "name_zh": "工程",
+      "level": "bachelor",
+      "unit": "能源与环境 学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "信息工程",
+      "name_zh": "信息工程",
+      "level": "bachelor",
+      "unit": "信息科学与 工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "海洋信息工程",
+      "name_zh": "海洋信息工程",
+      "level": "bachelor",
+      "unit": "信息科学与 工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "给排水科学与",
+      "name_zh": "给排水科学与",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "工程",
+      "name_zh": "工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "电子科学与 工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "自动化学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "计算机科学与",
+      "name_zh": "计算机科学与",
+      "level": "bachelor",
+      "unit": "计算机科学与工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "技术",
+      "name_zh": "技术",
+      "level": "bachelor",
+      "unit": "计算机科学与工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "计算机科学与工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "物理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": "生物科学与 医学工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "admissions_note": "2024 published table: 备注: 长学制专业",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": "生物科学与 医学工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": "bachelor",
+      "unit": "生物科学与 医学工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料科学与 工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "政治学与行政学",
+      "name_zh": "政治学与行政学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "哲学",
+      "name_zh": "哲学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "信息管理与",
+      "name_zh": "信息管理与",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "信息系统",
+      "name_zh": "信息系统",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "电气工程及其",
+      "name_zh": "电气工程及其",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "电动载运工程",
+      "name_zh": "电动载运工程",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "admissions_note": "2024 published table: 备注: 2022 年开始 暂缓招生",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "港口航道与",
+      "name_zh": "港口航道与",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "海岸工程",
+      "name_zh": "海岸工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "城市地下",
+      "name_zh": "城市地下",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "空间工程",
+      "name_zh": "空间工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "道路桥梁与",
+      "name_zh": "道路桥梁与",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "渡河工程",
+      "name_zh": "渡河工程",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "智慧交通",
+      "name_zh": "智慧交通",
+      "level": "bachelor",
+      "unit": "交通学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "仪器科学与 工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "智能感知工程",
+      "name_zh": "智能感知工程",
+      "level": "bachelor",
+      "unit": "仪器科学与 工程学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "美术学",
+      "name_zh": "美术学",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "艺术史论",
+      "name_zh": "艺术史论",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "科学教育",
+      "name_zh": "科学教育",
+      "level": "bachelor",
+      "unit": "学习科学研究中心",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "admissions_note": "2024 published table: 备注: 2017 年开始 暂缓招生",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": "无锡分校",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "admissions_note": "2024 published table: 备注: 2023 年开始 暂缓招生",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "admissions_note": "2024 published table: 备注: 长学制专业",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "医学影像学",
+      "name_zh": "医学影像学",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "医学检验技术",
+      "name_zh": "医学检验技术",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "基础医学",
+      "name_zh": "基础医学",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "劳动与社会保障",
+      "name_zh": "劳动与社会保障",
+      "level": "bachelor",
+      "unit": "公共卫生学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": "网络空间安全学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "密码科学与技术",
+      "name_zh": "密码科学与技术",
+      "level": "bachelor",
+      "unit": "网络空间安全学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": "生命科学与 技术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "生命科学与 技术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "人工智能学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "未来机器人",
+      "name_zh": "未来机器人",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": "集成电路学院",
+      "languages": [],
+      "url": "https://xxgk.seu.edu.cn/2024/1105/c10878a509242/page.htm",
+      "source_key": "directory-e02fe7d22f87"
+    }
+  ]
+}

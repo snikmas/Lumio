@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "key": "nagoya",
+  "sources": [
+    {
+      "key": "schools",
+      "label": "Nagoya University Schools",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The undergraduate schools listed in the university’s academic directory."
+    },
+    {
+      "key": "graduate-schools",
+      "label": "Nagoya Graduate Schools",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "The graduate schools listed in the university’s academic directory."
+    },
+    {
+      "key": "research-institutes",
+      "label": "Nagoya Research Institutes",
+      "url": "https://en.nagoya-u.ac.jp/research/institutes/",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Research institutes directly listed on the standalone research institute page."
+    },
+    {
+      "key": "organisations",
+      "label": "Nagoya Educational and Research Organisations",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named institutes and research centres from the educational and research organisation registry."
+    }
+  ],
+  "units": [
+    {
+      "name": "School of Humanities",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/humanities/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Education",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/education/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/law/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Informatics",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/informatics/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/economics/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Science",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/science/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Medicine",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/medicine/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/engineering/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "School of Agricultural Sciences",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/schools/agriculture/",
+      "source_key": "schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Humanities",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/humanities/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Education and Human Development",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/education/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Law",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/law/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Economics",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/economics/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Informatics",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/informatics/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Science",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/science/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Medicine",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/medicine/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Engineering",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/engineering/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Bioagricultural Sciences",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/agriculture/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of International Development",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/development/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Mathematics",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/mathematics/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Environmental Studies",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/environment/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Graduate School of Pharmaceutical Sciences",
+      "kind": "school",
+      "url": "https://en.nagoya-u.ac.jp/academics/graduate/pharmacy/",
+      "source_key": "graduate-schools",
+      "parent": null
+    },
+    {
+      "name": "Research Institute of Environmental Medicine (RIEM)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/institutes/riem/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Institute of Materials and Systems for Sustainability (IMaSS)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/institutes/imass/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Institute for Space-Earth Environmental Research (ISEE)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/institutes/isee/",
+      "source_key": "research-institutes",
+      "parent": null
+    },
+    {
+      "name": "Institute of Liberal Arts and Sciences (ILAS)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/ilas/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Asian Satellite Campuses Institute (ASCI)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/asian-satellite-campuses-institute/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Research Center of Health, Physical Fitness and Sports",
+      "kind": "centre",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/research-center-of-health-physical-fitness-and-sports/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Nagoya University Institute for Advanced Study (NAIAS)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/institute-for-advanced-study-ias/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Institute for Advanced Research (IAR)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/iar/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Institute of Transformative Bio‑Molecules (ITbM)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/itbm/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Kobayashi-Maskawa Institute for the Origin of Particles and the Universe (KMI)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/kmi/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Institutes of Innovation for Future Society (InFuS)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/institutes-of-innovation-for-future-society/",
+      "source_key": "organisations",
+      "parent": null
+    },
+    {
+      "name": "Global Multi-Campus Institute (GMC)",
+      "kind": "institute",
+      "url": "https://en.nagoya-u.ac.jp/research/organizations/global-multicampus-institute-gmc/",
+      "source_key": "organisations",
+      "parent": null
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "key": "cn-northwest-af",
+  "sources": [
+    {
+      "key": "directory-da3b0dbad88d",
+      "label": "西北农林科技大学本科招生网",
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 8 accepted listings. Original source title: 西北农林科技大学本科招生网. Table/section headings: 西北农林科技大学2026年第二学士学位招生简章. Source link labels: 西北农林科技大学2026年第二学士学位招生简章. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-de48e382c859",
+      "label": "西北农林科技大学",
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 27 accepted listings. Original source title: 西北农林科技大学. Table/section headings: as published. Source link labels: 学术型学位授权点名单. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Authorisation list only, not a current admissions offer; ambiguous degree levels remain unspecified.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "资源环境科学",
+      "name_zh": "资源环境科学",
+      "level": "bachelor",
+      "unit": "资源环境学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": "水利与建筑工程学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "机械与电子工程学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "信息工程学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "葡萄与葡萄酒工程",
+      "name_zh": "葡萄与葡萄酒工程",
+      "level": "bachelor",
+      "unit": "葡萄酒学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "人文社会发展学院",
+      "languages": [],
+      "url": "https://zhshw.nwsuaf.edu.cn/zszn/zszc/3d8e93c192254bc4b2dc5c2e13275d51.htm",
+      "source_key": "directory-da3b0dbad88d"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "生物学",
+      "name_zh": "生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "水利工程",
+      "name_zh": "水利工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "农业工程",
+      "name_zh": "农业工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "风景园林学",
+      "name_zh": "风景园林学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "作物学",
+      "name_zh": "作物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "园艺学",
+      "name_zh": "园艺学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "农业资源与环境",
+      "name_zh": "农业资源与环境",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "畜牧学",
+      "name_zh": "畜牧学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "兽医学",
+      "name_zh": "兽医学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "草学",
+      "name_zh": "草学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "应用经济学",
+      "name_zh": "应用经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "马克思主义理论",
+      "name_zh": "马克思主义理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "数学",
+      "name_zh": "数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "科学技术史",
+      "name_zh": "科学技术史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "林业工程",
+      "name_zh": "林业工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "水产",
+      "name_zh": "水产",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.nwsuaf.edu.cn/rcpy/yjsjy/xsxxwsqdmd/index.htm",
+      "source_key": "directory-de48e382c859"
+    }
+  ]
+}

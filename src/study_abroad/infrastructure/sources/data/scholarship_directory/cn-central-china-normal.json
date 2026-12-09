@@ -1,0 +1,58 @@
+{
+  "university_id": "cn-central-china-normal",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://www.ccnu.edu.cn/rcpy/lhjy.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.ccnu.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.ccnu.edu.cn/zsjy/bkszs.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://www.ccnu.edu.cn/zsjy/yjszs.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://english.ccnu.edu.cn/",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://dge.ccnu.edu.cn/info/1381/32451.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://dge.ccnu.edu.cn/info/2021/33811.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://cice.ccnu.edu.cn/info/1235/7411.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "中国政府奖学金",
+      "url": "https://dge.ccnu.edu.cn/info/2021/33811.htm",
+      "source_url": "https://dge.ccnu.edu.cn/info/2021/33811.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "2026 CCNU Silk Road graduate call; historical, not an open round.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

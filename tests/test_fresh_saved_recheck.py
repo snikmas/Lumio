@@ -63,7 +63,6 @@ class Decisions:
                 "message": "I will save the reviewed candidate to the same record.",
                 "tool_call": {"name": "save_application", "arguments_json": "{}"},
             },
-            {"message": "The existing application was updated.", "tool_call": None},
         ]
 
     def complete(self, **kwargs):
@@ -105,7 +104,9 @@ def test_completed_origin_guides_fresh_preview_then_exact_update_preserving_docu
     assert inspected["messages"][: len(messages)] == messages
     assert len(rt.applications.list()) == 1
     updated = rt.send(chat, "I reviewed the preview. Update this existing application now.")
-    result = tool_result(updated)
+    assert tool_result(updated)["error"]["code"] == "preparation_review_required"
+    assert snapshot(rt, chat, original_id, app_id) == before
+    result = rt.preparation_control(chat, "save", identity(fresh))
     assert result["ok"] and result["data"]["application_id"] == app_id
     assert result["data"]["application"]["version"] == 3
     after = snapshot(rt, chat, original_id, app_id)

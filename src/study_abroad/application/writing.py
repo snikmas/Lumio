@@ -8,6 +8,7 @@ from datetime import UTC, datetime
 from uuid import uuid4
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.domain.writing_brief import WritingBrief
 from study_abroad.domain.writing_rich_text import RichText
 from study_abroad.infrastructure.private_files import (
     private_directory,
@@ -55,7 +56,8 @@ def local_feedback(text):
 
 
 class Writing:
-    def __init__(self, workspace):
+    def __init__(self, workspace, *, resolve_opportunity=None):
+        self.resolve_opportunity = resolve_opportunity
         self.path = workspace / "writing.sqlite3"
 
     @contextmanager
@@ -68,7 +70,7 @@ class Writing:
                 db.row_factory = sqlite3.Row
                 db.execute("PRAGMA foreign_keys=ON")
                 db.execute("BEGIN IMMEDIATE" if write else "BEGIN")
-                if not self.has_rich_text(db):
+                if not self.has_rich_text(db) or not self.has_brief(db):
                     if not write:
                         # Release the read snapshot before competing for the migration lock.
                         db.rollback()
@@ -85,6 +87,12 @@ class Writing:
     def has_rich_text(db):
         return any(
             column["name"] == "rich_text" for column in db.execute("PRAGMA table_info(revisions)")
+        )
+
+    @staticmethod
+    def has_brief(db):
+        return any(
+            column["name"] == "brief_version" for column in db.execute("PRAGMA table_info(drafts)")
         )
 
     def initialize(self, db):
@@ -108,14 +116,26 @@ class Writing:
         """)
         if not self.has_rich_text(db):
             db.execute("ALTER TABLE revisions ADD COLUMN rich_text TEXT")
+        if not self.has_brief(db):
+            db.execute("ALTER TABLE drafts ADD COLUMN brief TEXT")
+            db.execute("ALTER TABLE drafts ADD COLUMN brief_version INTEGER NOT NULL DEFAULT 0")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS writing_briefs (
+                draft_id TEXT NOT NULL REFERENCES drafts(id), version INTEGER NOT NULL,
+                brief TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(draft_id,version))
+        """)
 
     @staticmethod
     def now():
         return datetime.now(UTC).isoformat()
 
     @staticmethod
-    def text(value):
-        if not isinstance(value, str) or not value.strip() or len(value) > 20000:
+    def text(value, *, allow_empty=False):
+        if (
+            not isinstance(value, str)
+            or (not value.strip() and not allow_empty)
+            or len(value) > 20000
+        ):
             raise ChatError(
                 "invalid_writing", "Enter a nonempty draft of at most 20000 characters."
             )
@@ -124,15 +144,16 @@ class Writing:
     @staticmethod
     def row(db, identifier):
         row = db.execute(
-            "SELECT id,title,version,created_at,updated_at FROM drafts WHERE id=?",
+            "SELECT id,title,version,created_at,updated_at,brief,brief_version "
+            "FROM drafts WHERE id=?",
             (str(identifier),),
         ).fetchone()
         if row is None:
             raise ChatError("writing_not_found", "This saved draft was not found.")
         return row
 
-    def document(self, text, rich_text):
-        text = self.text(text)
+    def document(self, text, rich_text, *, allow_empty=False):
+        text = self.text(text, allow_empty=allow_empty)
         if rich_text is not None:
             try:
                 rich_text = RichText.model_validate(rich_text)
@@ -158,12 +179,15 @@ class Writing:
         with self.database() as db:
             total = db.execute("SELECT COUNT(*) FROM drafts").fetchone()[0]
             rows = db.execute(
-                "SELECT id AS draft_id,title,version,updated_at FROM drafts "
+                "SELECT id AS draft_id,title,version,updated_at,brief,brief_version FROM drafts "
                 "ORDER BY updated_at DESC,id LIMIT ? OFFSET ?",
                 (limit, offset),
             ).fetchall()
             return {
-                "entries": [dict(row) for row in rows],
+                "entries": [
+                    {**dict(row), "brief": json.loads(row["brief"]) if row["brief"] else None}
+                    for row in rows
+                ],
                 "total_count": total,
                 "next_offset": offset + limit if offset + limit < total else None,
             }
@@ -175,8 +199,10 @@ class Writing:
     def view(self, db, identifier):
         draft = dict(self.row(db, identifier))
         draft["draft_id"] = draft.pop("id")
+        draft["brief"] = json.loads(draft["brief"]) if draft["brief"] else None
         current = self.revision(db, identifier, draft["version"])
         draft["text"] = current["text"]
+        draft["english_words"] = local_feedback(current["text"])["counts"]["english_words"]
         draft["rich_text"] = current["rich_text"]
         draft["original"] = current if draft["version"] == 1 else self.revision(db, identifier, 1)
         draft["versions"] = [
@@ -243,8 +269,47 @@ class Writing:
             )
             return self.revision(db, identifier, version)
 
-    def create(self, title, text, rich_text=None):
-        text, rich_text = self.document(text, rich_text)
+    def validate_brief(self, value):
+        try:
+            brief = WritingBrief.model_validate(value)
+        except ValueError:
+            raise ChatError(
+                "invalid_writing", "Enter a valid writing target, prompt and limit."
+            ) from None
+        if brief.opportunity_id is not None:
+            if self.resolve_opportunity is None:
+                raise ChatError("invalid_writing", "Catalogue targets cannot be resolved.")
+            item = self.resolve_opportunity(brief.opportunity_id)
+            brief = brief.model_copy(update={"kind": item.kind, "target_label": item.name[:200]})
+        return brief
+
+    @staticmethod
+    def record_brief(db, identifier, brief, version, now):
+        encoded = brief.model_dump_json()
+        db.execute(
+            "INSERT INTO writing_briefs (draft_id,version,brief,created_at) VALUES(?,?,?,?)",
+            (str(identifier), version, encoded, now),
+        )
+        db.execute(
+            "UPDATE drafts SET brief=?,brief_version=?,updated_at=? WHERE id=?",
+            (encoded, version, now, str(identifier)),
+        )
+
+    def update_brief(self, identifier, brief, expected):
+        brief = self.validate_brief(brief)
+        with self.database(write=True) as db:
+            row = self.row(db, identifier)
+            if row["brief_version"] != expected:
+                raise ChatError(
+                    "writing_conflict",
+                    "The saved prompt changed. Read the latest prompt before saving again.",
+                )
+            self.record_brief(db, identifier, brief, expected + 1, self.now())
+            return self.view(db, identifier)
+
+    def create(self, title, text, rich_text=None, brief=None):
+        brief = self.validate_brief(brief) if brief is not None else None
+        text, rich_text = self.document(text, rich_text, allow_empty=brief is not None)
         if not isinstance(title, str) or not 1 <= len(title.strip()) <= 120:
             raise ChatError("invalid_writing", "Choose a title of at most 120 characters.")
         identifier, now = str(uuid4()), self.now()
@@ -254,6 +319,8 @@ class Writing:
                 (identifier, title.strip(), now, now),
             )
             self.insert_revision(db, identifier, 1, text, rich_text, "original", now)
+            if brief is not None:
+                self.record_brief(db, identifier, brief, 1, now)
             return self.view(db, identifier)
 
     def revise(self, identifier, text, expected, rich_text=None):

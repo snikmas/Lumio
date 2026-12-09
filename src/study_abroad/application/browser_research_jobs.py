@@ -9,7 +9,10 @@ class BrowserResearchJobs:
     def __init__(self, runtime):
         self.runtime = runtime
         self.workspace = runtime.applications.path.parent
-        self.jobs = ResearchJobs(self.workspace)
+        self.jobs = ResearchJobs(
+            self.workspace,
+            fixtures_dir=(getattr(runtime, "runtime_configuration", None) or {}).get("fixtures"),
+        )
 
     @staticmethod
     def project(result, *, compact=False):
@@ -115,12 +118,16 @@ class BrowserResearchJobs:
             )
             if not saved.get("ok"):
                 return saved
-            result = self.project(self.jobs.perform("show", chat_id=chat_id, job_id=request.job_id))
-            if result.get("ok"):
-                result["data"].update(
-                    application_id=saved["data"].get("application_id"), preparation=saved["data"]
-                )
-            return result
+            receipt = {
+                "job_id": str(request.job_id),
+                "application_id": saved["data"]["application_id"],
+                "preparation": saved["data"],
+            }
+            # The save is already committed. The detail read only enriches its receipt.
+            detail = self.project(self.jobs.perform("show", chat_id=chat_id, job_id=request.job_id))
+            if detail.get("ok"):
+                return {"ok": True, "data": {**detail["data"], **receipt}}
+            return {"ok": True, "data": {**receipt, "job_details_refresh_required": True}}
         return self.project(
             self.jobs.perform(action, chat_id=chat_id, action_id=action_id, **values),
             compact=action == "list",

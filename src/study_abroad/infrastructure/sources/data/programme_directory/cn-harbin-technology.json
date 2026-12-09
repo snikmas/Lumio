@@ -1,0 +1,2393 @@
+{
+  "schema_version": 1,
+  "key": "cn-harbin-technology",
+  "sources": [
+    {
+      "key": "directory-956f8bdc1618",
+      "label": "本科专业设置",
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 79 accepted listings. Original source title: 本科专业设置. Table/section headings: 2025年本科招生专业汇总. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-90bf3b4f73a8",
+      "label": "学科专业",
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 178 accepted listings. Original source title: 学科专业. Table/section headings: 2025年本科招生专业汇总; 博士、硕士学位授权二级学科点名单（仅供参考）. Source link labels: 学科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Authorisation list only, not a current admissions offer; ambiguous degree levels remain unspecified.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9a3d4a1454c7",
+      "label": "HIT International Students Scholarship",
+      "url": "https://studyathit.hit.edu.cn/18367/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 3 accepted listings. Original source title: HIT International Students Scholarship. Table/section headings: HIT International Students Scholarship. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    },
+    {
+      "key": "directory-0ce2d56521a2",
+      "label": "HIT International Students Scholarship",
+      "url": "https://en.hit.edu.cn/2025/0530/c11959a238121/page.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 1 accepted listings. Original source title: HIT International Students Scholarship. Table/section headings: Harbin Institute of Technology. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "数字经济",
+      "name_zh": "数字经济",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "复合材料与工程",
+      "name_zh": "复合材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "俄语",
+      "name_zh": "俄语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能材料与结构",
+      "name_zh": "智能材料与结构",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "飞行器设计与工程",
+      "name_zh": "飞行器设计与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "微电子科学与工程",
+      "name_zh": "微电子科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能视觉工程",
+      "name_zh": "智能视觉工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "探测制导与控制技术",
+      "name_zh": "探测制导与控制技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "城市水系统工程",
+      "name_zh": "城市水系统工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能装备与系统",
+      "name_zh": "智能装备与系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "信息对抗技术",
+      "name_zh": "信息对抗技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智慧建筑与建造",
+      "name_zh": "智慧建筑与建造",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "name_zh": "道路桥梁与渡河工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "飞行器制造工程",
+      "name_zh": "飞行器制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智慧交通",
+      "name_zh": "智慧交通",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "仿生科学与工程",
+      "name_zh": "仿生科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "焊接技术与工程",
+      "name_zh": "焊接技术与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "光电信息材料与器件",
+      "name_zh": "光电信息材料与器件",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "电子封装技术",
+      "name_zh": "电子封装技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "飞行器动力工程",
+      "name_zh": "飞行器动力工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "核工程与核技术",
+      "name_zh": "核工程与核技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "储能科学与工程",
+      "name_zh": "储能科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "能源互联网工程",
+      "name_zh": "能源互联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "精密仪器",
+      "name_zh": "精密仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "智能感知工程",
+      "name_zh": "智能感知工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "国际组织与全球治理",
+      "name_zh": "国际组织与全球治理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "船舶与海洋工程",
+      "name_zh": "船舶与海洋工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "计算金融",
+      "name_zh": "计算金融",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/2015/0421/c11268a220692/page.htm",
+      "source_key": "directory-956f8bdc1618"
+    },
+    {
+      "name": "马克思主义哲学",
+      "name_zh": "马克思主义哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "中国哲学",
+      "name_zh": "中国哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "外国哲学",
+      "name_zh": "外国哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "逻辑学",
+      "name_zh": "逻辑学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "伦理学",
+      "name_zh": "伦理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "美学",
+      "name_zh": "美学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "宗教学",
+      "name_zh": "宗教学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "科学技术哲学",
+      "name_zh": "科学技术哲学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "政治经济学",
+      "name_zh": "政治经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "经济思想史",
+      "name_zh": "经济思想史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "经济史",
+      "name_zh": "经济史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "西方经济学",
+      "name_zh": "西方经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "世界经济",
+      "name_zh": "世界经济",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "人口、资源与环境经济学",
+      "name_zh": "人口、资源与环境经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "国民经济学",
+      "name_zh": "国民经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "区域经济学",
+      "name_zh": "区域经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "财政学（含：税收学）",
+      "name_zh": "财政学（含：税收学）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "金融学（含：保险学）",
+      "name_zh": "金融学（含：保险学）",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "国际贸易学",
+      "name_zh": "国际贸易学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "劳动经济学",
+      "name_zh": "劳动经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "数量经济学",
+      "name_zh": "数量经济学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "国防经济",
+      "name_zh": "国防经济",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "法学理论",
+      "name_zh": "法学理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "法律史",
+      "name_zh": "法律史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "宪法学与行政法学",
+      "name_zh": "宪法学与行政法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "刑法学",
+      "name_zh": "刑法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "民商法学",
+      "name_zh": "民商法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "诉讼法学",
+      "name_zh": "诉讼法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "经济法学",
+      "name_zh": "经济法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "环境与资源保护法学",
+      "name_zh": "环境与资源保护法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "国际法学",
+      "name_zh": "国际法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "军事法学",
+      "name_zh": "军事法学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "中共党史",
+      "name_zh": "中共党史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "社会学",
+      "name_zh": "社会学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "人口学",
+      "name_zh": "人口学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "人类学",
+      "name_zh": "人类学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "民俗学",
+      "name_zh": "民俗学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "马克思主义基本原理",
+      "name_zh": "马克思主义基本原理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "马克思主义发展史",
+      "name_zh": "马克思主义发展史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "马克思主义中国化研究",
+      "name_zh": "马克思主义中国化研究",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "国外马克思主义研究",
+      "name_zh": "国外马克思主义研究",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "中国近现代史基本问题研究",
+      "name_zh": "中国近现代史基本问题研究",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "体育教育训练学",
+      "name_zh": "体育教育训练学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "俄语语言文学",
+      "name_zh": "俄语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "法语语言文学",
+      "name_zh": "法语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "德语语言文学",
+      "name_zh": "德语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "日语语言文学",
+      "name_zh": "日语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "印度语言文学",
+      "name_zh": "印度语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "西班牙语语言文学",
+      "name_zh": "西班牙语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "阿拉伯语语言文学",
+      "name_zh": "阿拉伯语语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "欧洲语言文学",
+      "name_zh": "欧洲语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "亚非语言文学",
+      "name_zh": "亚非语言文学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "中国近现代史",
+      "name_zh": "中国近现代史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "基础数学",
+      "name_zh": "基础数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "计算数学",
+      "name_zh": "计算数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "概率论与数理统计",
+      "name_zh": "概率论与数理统计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "应用数学",
+      "name_zh": "应用数学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "运筹学与控制论",
+      "name_zh": "运筹学与控制论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "理论物理",
+      "name_zh": "理论物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "粒子物理与原子核物理",
+      "name_zh": "粒子物理与原子核物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "原子与分子物理",
+      "name_zh": "原子与分子物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "等离子体物理",
+      "name_zh": "等离子体物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "凝聚态物理",
+      "name_zh": "凝聚态物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "声学",
+      "name_zh": "声学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "光学",
+      "name_zh": "光学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "无线电物理",
+      "name_zh": "无线电物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "无机化学",
+      "name_zh": "无机化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "分析化学",
+      "name_zh": "分析化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "有机化学",
+      "name_zh": "有机化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "物理化学",
+      "name_zh": "物理化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "高分子化学与物理",
+      "name_zh": "高分子化学与物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "物理海洋学",
+      "name_zh": "物理海洋学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "海洋化学",
+      "name_zh": "海洋化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "海洋生物学",
+      "name_zh": "海洋生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "海洋地质",
+      "name_zh": "海洋地质",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "植物学",
+      "name_zh": "植物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "动物学",
+      "name_zh": "动物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "生理学",
+      "name_zh": "生理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "水生生物学",
+      "name_zh": "水生生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "微生物学",
+      "name_zh": "微生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "神经生物学",
+      "name_zh": "神经生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "遗传学",
+      "name_zh": "遗传学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "生物化学与分子生物学",
+      "name_zh": "生物化学与分子生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "生物物理学",
+      "name_zh": "生物物理学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "科学技术史",
+      "name_zh": "科学技术史",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "一般力学与力学基础",
+      "name_zh": "一般力学与力学基础",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "固体力学",
+      "name_zh": "固体力学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "流体力学",
+      "name_zh": "流体力学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "机械制造及其自动化",
+      "name_zh": "机械制造及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "机械设计及理论",
+      "name_zh": "机械设计及理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "光学工程",
+      "name_zh": "光学工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "精密仪器及机械",
+      "name_zh": "精密仪器及机械",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "测试计量技术及仪器",
+      "name_zh": "测试计量技术及仪器",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "材料物理与化学",
+      "name_zh": "材料物理与化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "材料学",
+      "name_zh": "材料学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "材料加工工程",
+      "name_zh": "材料加工工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "工程热物理",
+      "name_zh": "工程热物理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "热能工程",
+      "name_zh": "热能工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "动力机械及工程",
+      "name_zh": "动力机械及工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "流体机械及工程",
+      "name_zh": "流体机械及工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "制冷及低温工程",
+      "name_zh": "制冷及低温工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "化工过程机械",
+      "name_zh": "化工过程机械",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "电机与电器",
+      "name_zh": "电机与电器",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "电力系统及其自动化",
+      "name_zh": "电力系统及其自动化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "高电压与绝缘技术",
+      "name_zh": "高电压与绝缘技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "电力电子与电力传动",
+      "name_zh": "电力电子与电力传动",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "电工理论与新技术",
+      "name_zh": "电工理论与新技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "物理电子学",
+      "name_zh": "物理电子学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "电路与系统",
+      "name_zh": "电路与系统",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "微电子学与固体电子学",
+      "name_zh": "微电子学与固体电子学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "电磁场与微波技术",
+      "name_zh": "电磁场与微波技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "通信与信息系统",
+      "name_zh": "通信与信息系统",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "信号与信息处理",
+      "name_zh": "信号与信息处理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "控制理论与控制工程",
+      "name_zh": "控制理论与控制工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "检测技术与自动化装置",
+      "name_zh": "检测技术与自动化装置",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "系统工程",
+      "name_zh": "系统工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "模式识别与智能系统",
+      "name_zh": "模式识别与智能系统",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "导航、制导与控制",
+      "name_zh": "导航、制导与控制",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "计算机系统结构",
+      "name_zh": "计算机系统结构",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "计算机软件与理论",
+      "name_zh": "计算机软件与理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "计算机应用技术",
+      "name_zh": "计算机应用技术",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "建筑历史与理论",
+      "name_zh": "建筑历史与理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "建筑设计及其理论",
+      "name_zh": "建筑设计及其理论",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "建筑技术科学",
+      "name_zh": "建筑技术科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "岩土工程",
+      "name_zh": "岩土工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "结构工程",
+      "name_zh": "结构工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "市政工程",
+      "name_zh": "市政工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "供热、供燃气、通风及空调工程",
+      "name_zh": "供热、供燃气、通风及空调工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "防灾减灾工程及防护工程",
+      "name_zh": "防灾减灾工程及防护工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "桥梁与隧道工程",
+      "name_zh": "桥梁与隧道工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "水力学及河流动力学",
+      "name_zh": "水力学及河流动力学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "化学工程",
+      "name_zh": "化学工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "化学工艺",
+      "name_zh": "化学工艺",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "生物化工",
+      "name_zh": "生物化工",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "工业催化",
+      "name_zh": "工业催化",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "道路与铁道工程",
+      "name_zh": "道路与铁道工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "交通信息工程及控制",
+      "name_zh": "交通信息工程及控制",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "交通运输规划与管理",
+      "name_zh": "交通运输规划与管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "载运工具运用工程",
+      "name_zh": "载运工具运用工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "船舶与海洋结构物设计制造",
+      "name_zh": "船舶与海洋结构物设计制造",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "轮机工程",
+      "name_zh": "轮机工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "水声工程",
+      "name_zh": "水声工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "飞行器设计",
+      "name_zh": "飞行器设计",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "航空宇航推进理论与工程",
+      "name_zh": "航空宇航推进理论与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "航空宇航制造工程",
+      "name_zh": "航空宇航制造工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "人机与环境工程",
+      "name_zh": "人机与环境工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "环境微生物学",
+      "name_zh": "环境微生物学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "食品科学",
+      "name_zh": "食品科学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "粮食、油脂及植物蛋白工程",
+      "name_zh": "粮食、油脂及植物蛋白工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "农产品加工及贮藏工程",
+      "name_zh": "农产品加工及贮藏工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "水产品加工及贮藏工程",
+      "name_zh": "水产品加工及贮藏工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "城乡规划学",
+      "name_zh": "城乡规划学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "风景园林学",
+      "name_zh": "风景园林学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "社会工程与管理",
+      "name_zh": "社会工程与管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "技术经济及管理",
+      "name_zh": "技术经济及管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "社会医学与卫生事业管理",
+      "name_zh": "社会医学与卫生事业管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "教育经济与管理",
+      "name_zh": "教育经济与管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "社会保障",
+      "name_zh": "社会保障",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "设计艺术学",
+      "name_zh": "设计艺术学",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://www.hit.edu.cn/11575/list.htm",
+      "source_key": "directory-90bf3b4f73a8"
+    },
+    {
+      "name": "Bachelor 's Degree",
+      "name_en": "Bachelor 's Degree",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyathit.hit.edu.cn/18367/list.htm",
+      "source_key": "directory-9a3d4a1454c7"
+    },
+    {
+      "name": "Master's Degree",
+      "name_en": "Master's Degree",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyathit.hit.edu.cn/18367/list.htm",
+      "source_key": "directory-9a3d4a1454c7"
+    },
+    {
+      "name": "Doctoral Degree",
+      "name_en": "Doctoral Degree",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://studyathit.hit.edu.cn/18367/list.htm",
+      "source_key": "directory-9a3d4a1454c7"
+    },
+    {
+      "name": "Bachelor's Degree",
+      "name_en": "Bachelor's Degree",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://en.hit.edu.cn/2025/0530/c11959a238121/page.htm",
+      "source_key": "directory-0ce2d56521a2"
+    }
+  ]
+}

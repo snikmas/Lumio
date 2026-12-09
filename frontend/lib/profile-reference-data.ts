@@ -1,5 +1,3 @@
-export const PROFILE_REFERENCE_VERSION = "2026-11-18.2"
-
 export interface ReferenceSource {
   readonly namespace: string
   readonly code: string

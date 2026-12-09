@@ -1,0 +1,3939 @@
+{
+  "schema_version": 1,
+  "key": "auckland",
+  "sources": [
+    {
+      "key": "degree-list",
+      "label": "University of Auckland Find a Study Option",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Bachelor’s, honours, master’s and doctoral programme results grouped by the University’s published faculty. Clinical psychology doctoral admission and non-degree entries are outside this snapshot. The institutional PhD listing links to the available research options.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-arts-ba",
+      "label": "Bachelor of Arts study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-arts-ba.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-arts-honours-bahons",
+      "label": "Bachelor of Arts (Honours) study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-arts-honours-bahons.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-commerce-bcom",
+      "label": "Bachelor of Commerce study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-commerce-bcom.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-commerce-honours-bcomhons",
+      "label": "Bachelor of Commerce (Honours) study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-commerce-honours-bcomhons.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-engineering-honours-behons",
+      "label": "Bachelor of Engineering (Honours) study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-engineering-honours-behons.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-health-sciences-bhsc",
+      "label": "Bachelor of Health Sciences study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-health-sciences-bhsc.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-bachelor-of-pharmacy-honours-bpharmhons",
+      "label": "Bachelor of Pharmacy (Honours) study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-pharmacy-honours-bpharmhons.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-doctor-of-philosophy-phd",
+      "label": "Doctor of Philosophy study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/doctor-of-philosophy-phd.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-arts-ma",
+      "label": "Master of Arts study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-arts-ma.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-civil-engineering-mcivileng",
+      "label": "Master of Civil Engineering study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-civil-engineering-mcivileng.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-commerce-mcom",
+      "label": "Master of Commerce study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-commerce-mcom.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-conflict-and-terrorism-studies-mcts",
+      "label": "Master of Conflict and Terrorism Studies study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-conflict-and-terrorism-studies-mcts.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-design-mdes",
+      "label": "Master of Design study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-design-mdes.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-engineering-me",
+      "label": "Master of Engineering study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-me.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-engineering-studies-mengst",
+      "label": "Master of Engineering Studies study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-studies-mengst.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-indigenous-studies-mindigst",
+      "label": "Master of Indigenous Studies study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-indigenous-studies-mindigst.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-literature-mlitt",
+      "label": "Master of Literature study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-literature-mlitt.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-professional-studies-mprofstuds",
+      "label": "Master of Professional Studies study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-professional-studies-mprofstuds.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-public-policy-mpp",
+      "label": "Master of Public Policy study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-public-policy-mpp.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-science-msc",
+      "label": "Master of Science study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-science-msc.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-teaching-english-to-speakers-of-other-languages-mtesol",
+      "label": "Master of Teaching English to Speakers of Other Languages study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-teaching-english-to-speakers-of-other-languages-mtesol.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    },
+    {
+      "key": "options-master-of-wine-science-mwinesci",
+      "label": "Master of Wine Science study options",
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-wine-science-mwinesci.html",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "Named options under the programme’s majors or subjects list. A subject can have entry requirements in addition to degree admission.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.auckland.ac.nz/en/study/international-students/study-options-for-international-students.html",
+        "scope": "The University of Auckland directs international applicants to its programme search and provides separate undergraduate and postgraduate guidance. Check the international tab on the programme page."
+      }
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-arts-ba.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-arts-honours-bahons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Communication",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-communication.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Dance Studies",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-dance-studies-bdancest.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Dance Studies (Honours)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-dance-studies-honours-bdancesthons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Early Childhood Studies",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-early-childhood-studies.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Education (Teaching English to Speakers of Other Languages)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-education-tesol.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Education (Teaching)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-education-teaching-bedtchg.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Education (Teaching) (Honours)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-education-teaching-honours-bedtchghons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Fine Arts",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-fine-arts-bfa.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Fine Arts (Honours)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-fine-arts-honours-bfahons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Music",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-music-bmus.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Music (Honours)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-music-honours-bmus-hons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Social Work (Honours)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-social-work-honours-bswhons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Sport, Health and Physical Education",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-sport-health-and-physical-education-bsporthpe.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Doctor of Education",
+      "level": "other",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/doctor-of-education-edd.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Doctor of Fine Arts",
+      "level": "other",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/doctor-of-fine-arts-docfa.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Arts",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-arts-ma.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Communication",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.online.auckland.ac.nz/postgraduate-programmes/arts/master-of-communication/",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Community Dance",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-community-dance-mcommdance.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Conflict and Terrorism Studies",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-conflict-and-terrorism-studies-mcts.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Counselling",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-counselling-mcouns.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Creative Writing",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-creative-writing-mcw.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Dance Movement Therapy",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-dance-movement-therapy.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Dance Studies",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-dance-studies-mdancest.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-education-med.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Education Practice",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-education-practice-medprac.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Educational Leadership",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-educational-leadership-medld.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Fine Arts",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-fine-arts-mfa.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Indigenous Studies",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-indigenous-studies-mindigst.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Literature",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-literature-mlitt.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Music",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-music-mmus.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Supervision",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-professional-supervision-mprofsup.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Supervision Practice",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-professional-supervision-practice-mprofsupprac.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Public Policy",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-public-policy-mpp.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Social Work",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-social-work-msw.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Social Work (Professional)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-social-work-professional-mswprof.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Social and Community Leadership",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-social-and-community-leadership-mscl.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Teaching English to Speakers of Other Languages",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-teaching-english-to-speakers-of-other-languages-mtesol.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Teaching and Learning (Early Childhood)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-teaching-and-learning--early-childhood-.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Laws",
+      "level": "bachelor",
+      "unit": "Auckland Law School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-laws-llb.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Laws (Honours)",
+      "level": "bachelor",
+      "unit": "Auckland Law School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-laws-honours-llbhons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Intellectual Property",
+      "level": "master",
+      "unit": "Auckland Law School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-intellectual-property.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": "Auckland Law School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-laws-llm.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Legal Studies",
+      "level": "master",
+      "unit": "Auckland Law School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-legal-studies-mls.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Taxation Studies",
+      "level": "master",
+      "unit": "Auckland Law School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-taxation-studies-mtaxs.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-commerce-bcom.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-commerce-honours-bcomhons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Property",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-property-bprop.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Executive Master of Business Administration",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/executive-master-of-business-administration-emba.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Applied Finance",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-applied-finance.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Business Analytics",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-business-analytics.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Business Management",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-business-management.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Commerce",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-commerce-mcom.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Information Governance",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-governance-minfogov.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of International Business",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-international-business-mintbus.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Marketing",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-marketing-mmktg.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Accounting",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-professional-accounting-mprofacctg.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Property Practice",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-property-practice-mpropprac.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Creative Arts Therapy",
+      "level": "master",
+      "unit": "Creative Arts and Industries",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-creative-arts-therapy.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Architectural Studies",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-architectural-studies-bas.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-design.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-engineering-honours-behons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Urban Planning (Honours)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-urban-planning-honours-burbplanhons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Aerospace Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-aerospace-engineering-maerospaceeng.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-architecture-march.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Architecture (Professional)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-architecture-professional-marchprof.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Architecture (Professional) and Urban Design",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-architecture-professional-and-urban-design-marchprofurdes.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Architecture (Professional) and Urban Planning (Professional)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-architecture-professional-and-urban-planning-professional-marchprofurbplanprof.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Civil Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-civil-engineering-mcivileng.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Design",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-design-mdes.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Disaster Management",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-disaster-management-mdismgt.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Earthquake Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-earthquake-engineering-meqeng.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Energy",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-energy-menergy.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-me.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Engineering Management",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-management-memgt.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Engineering Project Management",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-project-management.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Engineering Studies",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-studies-mengst.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Medical Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-medical-engineering-mmedicaleng.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Operations Research and Analytics",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-operations-research-and-analytics-moran.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-professional-engineering-mprofeng.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Robotics and Automation Engineering",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-robotics-and-automation-engineering-mroboteng.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Urban Design",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-urban-design-murbdes.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Urban Planning",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-urban-planning-murbplan.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Urban Planning (Professional)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-urban-planning-professional-murbplanprof.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Urban Planning (Professional) and Urban Design",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-urban-planning-professional-and-urban-design-murbplanprofurbdes.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Biomedical Science",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-biomedical-science.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Biomedical Science (Honours)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-biomedical-science-honours-bbiomedschons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Health Sciences",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-health-sciences-bhsc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Medical Imaging (Honours)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/Medicalimaging.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Medical Science (Honours)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-medical-science-honours-bmedschons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Medicine and Bachelor of Surgery",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-medicine-and-bachelor-of-surgery-mbchb.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Nursing",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-nursing-bnurs.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Optometry",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-optometry-boptom.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Pharmacy",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-pharmacy-bpharm.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Pharmacy (Honours)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-pharmacy-honours-bpharmhons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelors of Nursing (Honours)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-nursing-honours-bnurshons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Doctor of Health Sciences",
+      "level": "other",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/doctor-of-health-sciences-dhsc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Audiology",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-audiology-maud.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Biomedical Science",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-biomedical-science-mbiomedsc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Clinical Education",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-clinical-education-mclined.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Clinical Pharmacy",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-clinical-pharmacy-mclinpharm.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Health Leadership",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-health-leadership-mhlthld.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Health Practice",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-health-practice.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Health Psychology",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-health-psychology-mhealthpsych.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Health Sciences",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-health-sciences-mhsc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Nursing",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nursing-mnurs.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Nursing Science",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nursing-science-mnsc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Nutrition and Dietetics",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-nutrition-and-dietetics.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Paediatrics",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-paediatrics-.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-public-health-mph.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Psychology",
+      "level": "bachelor",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-psychology-bpsych.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-science-bsc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Science (Honours)",
+      "level": "bachelor",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-science-honours-bschons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Artificial Intelligence",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-artificial-intelligence--mai-.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Behaviour Analysis",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-behaviour-analysis.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Bioscience Enterprise",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-bioscience-enterprise-mbioent.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Biotechnology",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-biotechnology-mbiotech.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Chemistry",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-chemistry-mchem.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Clinical Exercise Physiology",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-clinical-exercise-physiology.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Data Science",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-data-science-mdats.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Ecology",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-ecology-mecology.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Engineering Geology",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-engineering-geology-menggeol.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Environmental Science",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-environmental-science-menvsci.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Food Science",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-food-science-mfoodsci.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Information Technology",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-information-technology-minfotech.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Marine Conservation",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-marine-conservation-mmarinecons.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Marine Studies",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-marine-studies-mmarinest.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Mathematical Modelling",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-mathematical-modelling-mmathmodel.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Organisational Psychology",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-organisational-psychology-morgpsych.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Physiotherapy Practice",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-physiotherapy-practice-mphysioprac.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Science",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-science-msc.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Speech Language Therapy Practice",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-speech-language-therapy-practice-msltprac.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Wine Science",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-wine-science-mwinesci.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Global Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bachelor-of-global-studies-bglobalst.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/doctor-of-philosophy-phd.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Global Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-global-studies-mglobalst.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Master of Professional Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/master-of-professional-studies-mprofstuds.html",
+      "source_key": "degree-list"
+    },
+    {
+      "name": "Bachelor of Arts — Academic English Studies and Linguistics (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/academic-english-studies-and-linguistics/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Anthropology (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anthropology/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Art History (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/art-history/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Asian Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/asian-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Chinese (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chinese/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Classical Studies and Ancient History (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/classical-studies-and-ancient-history/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Communication (Major) (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/communication/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Criminology (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/criminology/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Drama (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/drama/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Economics (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/economics/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Education (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/education/undergraduate/ba-education.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Employment Relations and Organisation Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/employment-relations-and-organisation-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — English (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/english/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — European Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/european-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — French (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/french/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Gender Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/gender-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Geography (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geography/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — German (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/german/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — History (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/history/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Japanese (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/japanese/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Korean (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/korean/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Linguistics (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/linguistics/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Logic and Computation (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/logic-computation/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Mathematics (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mathematics/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Media and Screen Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/media-film-and-television/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Music (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/music/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Māori Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/maori-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Pacific Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pacific-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Philosophy (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/philosophy/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Politics and International Relations (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/politics-and-international-relations/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Psychology (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/psychology/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Sociology (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/sociology/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Spanish (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/spanish/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Statistics (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/statistics/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — TESOL (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/tesol/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts — Theological and Religious Studies (major)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/theological-and-religious-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-ba"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Anthropology (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anthropology/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Art History (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/art-history/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Asian Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/asian-studies/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Chinese (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chinese/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Classical Studies and Ancient History (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/classical-studies-and-ancient-history/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Criminology (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/criminology/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Development Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/development-studies/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Drama (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/drama/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Economics (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/economics/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Education (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/arts/study-with-us/study-options/pg-study/for-teachers-and-education-majors/for-postgraduates.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Employment Relations and Organisation Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/employment-relations-and-organisation-studies/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — English (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/english/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — French (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/french/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Gender Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/gender-studies/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Geography (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geography/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — German (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/german/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — History (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/history/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Italian (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/italian/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Japanese (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/japanese/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Linguistics (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/linguistics/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Media and Screen Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/media-film-and-television/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Museums and Cultural Heritage (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/museums-and-cultural-heritage/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Māori Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/maori-studies/undergraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Pacific Studies (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pacific-studies/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Philosophy (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/philosophy/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Politics and International Relations (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/politics-and-international-relations/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Screen Production (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/screen-production/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Sociology (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/sociology/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Arts (Honours) — Spanish (subject)",
+      "level": "bachelor",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/spanish/postgraduate.html",
+      "source_key": "options-bachelor-of-arts-honours-bahons"
+    },
+    {
+      "name": "Bachelor of Commerce — Accounting (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Accounting.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Business Analytics (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Business-Analytics.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Commercial Law (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Commercial-Law.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Economics (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Economics.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Finance (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Finance.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Human Resource Management (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/human-resources-management/undergraduate.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Information Systems (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Information-Systems.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Innovation and Entrepreneurship (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Innovation-and-Entrepreneurship.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — International Business (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/International-Business.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Management (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Management.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Marketing (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Marketing.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Operations and Supply Chain Management (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Operations-and-Supply-Chain-Management.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce — Taxation (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/business/study-with-us/study-options/Undergraduate-study/Majors-and-careers/Taxation.html",
+      "source_key": "options-bachelor-of-commerce-bcom"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Accounting (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/accounting/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Commercial Law (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/commercial-law/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Economics (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/economics/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Finance (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/finance/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Global Management & Innovation (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/global-management-innovation.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Information Systems (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/information-systems/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Marketing (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/marketing/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours) — Operations and Supply Chain Management (subject)",
+      "level": "bachelor",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/operations-supply-chain-management/postgraduate.html",
+      "source_key": "options-bachelor-of-commerce-honours-bcomhons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Biomedical Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/biomedical-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Chemical and Materials Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chemical-materials-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Civil Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/civil-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Computer Systems Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-systems-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Electrical and Electronic Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/electrical-electronic-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Engineering General (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/current-students/planning-your-study/engineering/compulsory-behons-degree-components.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Engineering Science (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/engineering-science/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Mechanical Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechanical-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Mechatronics Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechatronics-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Software Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/software-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) — Structural Engineering (subject)",
+      "level": "bachelor",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/structural-engineering/undergraduate.html",
+      "source_key": "options-bachelor-of-engineering-honours-behons"
+    },
+    {
+      "name": "Bachelor of Health Sciences — Community Health (subject)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/community-health/undergraduate-study-in-community-health.html",
+      "source_key": "options-bachelor-of-health-sciences-bhsc"
+    },
+    {
+      "name": "Bachelor of Health Sciences — Health Systems and Data Analytics (subject)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/health-systems-and-data-analytics.html",
+      "source_key": "options-bachelor-of-health-sciences-bhsc"
+    },
+    {
+      "name": "Bachelor of Health Sciences — Nutrition (subject)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/nutrition/undergraduate.html",
+      "source_key": "options-bachelor-of-health-sciences-bhsc"
+    },
+    {
+      "name": "Bachelor of Pharmacy (Honours) — Pharmacy (subject)",
+      "level": "bachelor",
+      "unit": "Medical and Health Sciences",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pharmacy.html",
+      "source_key": "options-bachelor-of-pharmacy-honours-bpharmhons"
+    },
+    {
+      "name": "Doctor of Philosophy — Accounting (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/accounting/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Anaesthesiology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anaesthesiology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Anatomy (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anatomy/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Ancient History (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/classical-studies-and-ancient-history/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Anthropology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anthropology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Applied Linguistics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/applied-linguistics/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Architecture (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/study-with-us/study-options/doctoral-study/arch-plan.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Art History (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/art-history/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Asian Languages and Cultures (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/asian-studies/doctoral-asian-languages-cultures.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Audiology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/audiology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Bioengineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bioengineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Biological Sciences (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/biological-sciences/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Chemical and Materials Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chemical-materials-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Chemistry (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chemistry/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Civil Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/civil-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Commercial Law (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/commercial-law/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Communication (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/communication/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Comparative Literature (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/comparative-literature/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Computer Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Computer Systems Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-systems-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Criminology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/criminology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Dance Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/dance-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Design (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/study-with-us/study-options/doctoral-study/design.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Development Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/development-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Economics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/economics/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Education (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/education/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Electrical and Electronics Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/electrical-electronic-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Engineering Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/engineering-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — English (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/english/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Environmental Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/environmental-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — European Languages and Culture (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/european-studies/doctoral-european-languages-cultures.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Exercise Sciences (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/exercise-sciences/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Finance (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/finance/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Fine Arts (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/fine-arts/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Food Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/food-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Forensic Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/forensic-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Gender Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/gender-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — General Practice (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/general-practice/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Geography (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geography/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Geology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Greek (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/greek/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Health Psychology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/health-psychology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Health Sciences (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/health-sciences/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Heritage Conservation (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/study-with-us/study-options/doctoral-study/arch-plan.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — History (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/history/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Information Systems (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/information-systems/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — International Business (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/international-business/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Latin (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/latin/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Latin American Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/latin-american-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Law (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/law/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Linguistics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/linguistics/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Management (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/management/doctoral-study-in-management.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Marine Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/marine-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Marketing (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/marketing/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Mathematics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mathematics/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Mathematics Education (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mathematics-education/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Mechanical Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechanical-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Mechatronics Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechatronics-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Media and Screen Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/media-film-and-television/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Counselling (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/counselling/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Medical Imaging (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/medical-imaging/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Medicine (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/medicine/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Molecular Medicine (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/molecular-medicine/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Music (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/music/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Māori Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/maori-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Māori and Pacific Health (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/maori-health/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Nursing (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/nursing/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Operations and Supply Chain Management (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/operations-supply-chain-management/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Operations Research (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/operations-research/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Optometry (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/optometry-vision-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Pacific Studies (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pacific-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Paediatrics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/fmhs/about-the-faculty/som/departments/dept-of-paediatrics-child-youth-health/teaching-learning-paediatrics/doctoral-study-options.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Pathology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pathology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Perinatal Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/perinatal-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Pharmacology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pharmacology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Pharmacy (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pharmacy/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Philosophy (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/philosophy/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Physics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/physics/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Physiology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/physiology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Planning (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/study-with-us/study-options/doctoral-study/arch-plan.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Politics and International Relations (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/politics-and-international-relations/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Property (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/property/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Psychology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/psychology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Public Policy (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/public-policy/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Social Work (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/social-work/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Sociology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/sociology/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Software Engineering (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/software-engineering/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Speech Science (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/speech-science/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Statistics (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/statistics/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Surgery (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/surgery/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Theology (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/theological-and-religious-studies/doctoral.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Doctor of Philosophy — Urban Design (subject)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/study-with-us/study-options/doctoral-study/arch-plan.html",
+      "source_key": "options-doctor-of-philosophy-phd"
+    },
+    {
+      "name": "Master of Arts — Ancient History (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/classical-studies-and-ancient-history/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Anthropology (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anthropology/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Applied Linguistics (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/applied-linguistics/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Art History (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/art-history/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Asian Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/asian-studies/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Chinese (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chinese/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Criminology (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/criminology/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Drama (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/drama/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Economics (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/economics/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Education (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/arts/study-with-us/study-options/pg-study/for-teachers-and-education-majors/for-postgraduates.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Employment Relations and Organisation Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/employment-relations-and-organisation-studies/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — English (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/english/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — French (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/french/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Gender Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/gender-studies/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Geography (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geography/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — German (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/german/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — History (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/history/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Italian (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/italian/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Japanese (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/japanese/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Latin (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/latin/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Linguistics (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/linguistics/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Media and Screen Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/media-film-and-television/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Museums and Cultural Heritage (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/museums-and-cultural-heritage/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Māori Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/maori-studies/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Pacific Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pacific-studies/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Philosophy (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/philosophy/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Politics and International Relations (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/politics-and-international-relations/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Psychology (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/psychology/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Screen Production (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/screen-production/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Sociology (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/sociology/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Arts — Spanish (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/spanish/postgraduate.html",
+      "source_key": "options-master-of-arts-ma"
+    },
+    {
+      "name": "Master of Civil Engineering — Civil Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/civil-engineering/postgraduate.html",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Civil Engineering — Civil Engineering (Online) (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.online.auckland.ac.nz/postgraduate-programmes/engineering/master-of-civil-engineering/",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Civil Engineering — Environmental Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/environmental-engineering/postgraduate.html",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Civil Engineering — Geotechnical Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geotechnical-engineering/postgraduate.html",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Civil Engineering — Structural Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/structural-engineering.html",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Civil Engineering — Transportation Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/transportation-engineering/postgraduate.html",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Civil Engineering — Water Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/engineering/our-research/engineering-research/research-areas-and-facilities/water-engineering.html",
+      "source_key": "options-master-of-civil-engineering-mcivileng"
+    },
+    {
+      "name": "Master of Commerce — Accounting (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/accounting/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Commercial Law (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/commercial-law/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Economics (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/economics/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Finance (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/finance/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Global Management and Innovation (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/global-management-innovation.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Information Systems (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/information-systems/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Marketing (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/marketing/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Commerce — Operations and Supply Chain Management (subject)",
+      "level": "master",
+      "unit": "Business School",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/operations-supply-chain-management/postgraduate.html",
+      "source_key": "options-master-of-commerce-mcom"
+    },
+    {
+      "name": "Master of Conflict and Terrorism Studies — Conflict and Terrorism Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/conflict-and-terrorism-studies/postgraduate.html",
+      "source_key": "options-master-of-conflict-and-terrorism-studies-mcts"
+    },
+    {
+      "name": "Master of Design — Design (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/design.html",
+      "source_key": "options-master-of-design-mdes"
+    },
+    {
+      "name": "Master of Engineering — Bioengineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/bioengineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Chemical and Materials Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chemical-materials-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Computer Systems Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-systems-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Electrical and Electronic Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/electrical-electronic-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Engineering Science (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/engineering-science/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Mechanical Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechanical-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Mechatronics Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechatronics-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering — Software Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/software-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-me"
+    },
+    {
+      "name": "Master of Engineering Studies — Chemical and Materials Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chemical-materials-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Computer Systems Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-systems-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Construction Management (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/construction-management/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Electrical and Electronic Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/electrical-electronic-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Engineering Science (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/engineering-science/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Mechanical Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechanical-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Mechatronics Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mechatronics-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Engineering Studies — Software Engineering (subject)",
+      "level": "master",
+      "unit": "Engineering and Design",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/software-engineering/postgraduate.html",
+      "source_key": "options-master-of-engineering-studies-mengst"
+    },
+    {
+      "name": "Master of Indigenous Studies — Indigenous Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/indigenous-studies/postgraduate.html",
+      "source_key": "options-master-of-indigenous-studies-mindigst"
+    },
+    {
+      "name": "Master of Literature — Ancient History (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/classical-studies-and-ancient-history/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Anthropology (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/anthropology/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Art History (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/art-history/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Asian Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/asian-studies/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Chinese (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chinese/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Development Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/development-studies/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Drama (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/drama/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Education (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/education/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Employment Relations and Organisational Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/employment-relations-and-organisation-studies/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — English (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/english/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — French (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/french/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Geography (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geography/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — German (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/german/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — History (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/history/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Italian (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/italian/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Japanese (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/japanese/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Latin (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/latin/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Linguistics (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/linguistics/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Logic and Computation (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/logic-computation/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Museums and Cultural Heritage (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/museums-and-cultural-heritage/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Māori Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/maori-studies/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Pacific Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pacific-studies/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Philosophy (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/philosophy/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Politics and International Relations (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/politics-and-international-relations/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Screen Production (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/screen-production/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Sociology (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/sociology/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Spanish (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/spanish/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Literature — Theological and Religion Studies (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/theological-and-religious-studies/postgraduate.html",
+      "source_key": "options-master-of-literature-mlitt"
+    },
+    {
+      "name": "Master of Professional Studies — Data Science (subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/data-science/postgraduate.html",
+      "source_key": "options-master-of-professional-studies-mprofstuds"
+    },
+    {
+      "name": "Master of Professional Studies — Digital Security (subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/digital-security/postgraduate.html",
+      "source_key": "options-master-of-professional-studies-mprofstuds"
+    },
+    {
+      "name": "Master of Professional Studies — Education (subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/arts/study-with-us/study-options/pg-study/for-teachers-and-education-majors/master-of-professional-studies-in-education.html",
+      "source_key": "options-master-of-professional-studies-mprofstuds"
+    },
+    {
+      "name": "Master of Professional Studies — Mathematics Education (subject)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mathematics-education/postgraduate.html",
+      "source_key": "options-master-of-professional-studies-mprofstuds"
+    },
+    {
+      "name": "Master of Public Policy — Public Policy (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/public-policy/postgraduate.html",
+      "source_key": "options-master-of-public-policy-mpp"
+    },
+    {
+      "name": "Master of Science — Applied Mathematics (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/applied-mathematics/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Biological Sciences (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/biological-sciences/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Biosecurity and Conservation (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/biosecurity-conservation/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Chemistry (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/chemistry/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Computer Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/computer-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Earth Sciences (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/earth-sciences/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Environmental Management (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/environmental-management/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Environmental Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/environmental-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Exercise Sciences (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/exercise-sciences/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Food Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/food-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Forensic Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/forensic-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Geography (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/geography/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Green Chemical Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/green-chemical-science/postgraduate-study-in-green-chemical-sciences.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Logic and Computation (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/logic-computation/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Marine Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/marine-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Mathematics (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/mathematics/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Pharmacology (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/pharmacology/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Physics (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/physics/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Physiology (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/physiology/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Psychology (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/psychology/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Speech Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/speech-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Statistics (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/statistics/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Science — Wine Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/wine-science/postgraduate.html",
+      "source_key": "options-master-of-science-msc"
+    },
+    {
+      "name": "Master of Teaching English to Speakers of Other Languages — TESOL (subject)",
+      "level": "master",
+      "unit": "Arts and Education",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/tesol/postgraduate.html",
+      "source_key": "options-master-of-teaching-english-to-speakers-of-other-languages-mtesol"
+    },
+    {
+      "name": "Master of Wine Science — Wine Science (subject)",
+      "level": "master",
+      "unit": "Science",
+      "languages": [],
+      "url": "https://www.auckland.ac.nz/en/study/study-options/find-a-study-option/wine-science.html",
+      "source_key": "options-master-of-wine-science-mwinesci"
+    }
+  ]
+}

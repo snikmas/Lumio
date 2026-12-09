@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "key": "cn-minzu",
+  "sources": [
+    {
+      "key": "directory-859679c78e77",
+      "label": "Application Guide for MUC English-taught Master’s Programs 2026-中央民族大学国际教育学院",
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "checked_on": "2026-12-08",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 10 accepted listings. Original source title: Application Guide for MUC English-taught Master’s Programs 2026-中央民族大学国际教育学院. Table/section headings: Application Guide for MUC English-taught Master’s Programs 2026. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. Reviewed admission fees, length and cycle-specific conditions on2026-12-08; see each row note. No extension to other degree/audience routes.",
+      "audience": "international"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Anthropology and Ethnology",
+      "name_en": "Anthropology and Ethnology",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Religious Studies",
+      "name_en": "Religious Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Chinese history",
+      "name_en": "Chinese history",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Linguistics and Applied Linguistics",
+      "name_en": "Linguistics and Applied Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Communication Studies",
+      "name_en": "Communication Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "International Business",
+      "name_en": "International Business",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Business Administration",
+      "name_en": "Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Chinese Language and Literature",
+      "name_en": "Chinese Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Education Studies",
+      "name_en": "Education Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    },
+    {
+      "name": "Area Studies",
+      "name_en": "Area Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [
+        "English"
+      ],
+      "url": "https://cie.muc.edu.cn/info/1826/8579.htm",
+      "source_key": "directory-859679c78e77",
+      "admissions_note": "2026 English-taught international master route: non-Chinese, bachelor degree/equivalent and good health; TOEFL80/IELTS6orapproved alternative, with stated native/previous-English-medium exceptions; statement, recommendations and document rules apply. Two years; CNY30000/year tuition, CNY600application fee. CSCTypeB/YouthExcellence deadline31January2026; self-funded31May2026; TypeAhome-country authority deadline. Closed historical call. YouthExcellence covers only3designated programmes, not all10. Apply through https://lxs.muc.edu.cn/member/login.do."
+    }
+  ]
+}

@@ -19,7 +19,12 @@ from study_abroad.domain.models import PreparationState
 
 def test_academic_year_entry_labels_preserve_exact_year_scope():
     for label in (
-        "2027/2028 entry", "AY 2027-28 admission", "2027 / 28 intake", "2027 to 2028"
+        "2027/2028 entry",
+        "AY 2027-28 admission",
+        "2027 / 28 intake",
+        "2027 to 2028",
+        "academic year 2027 to 2028",
+        "Academic year 2027/28 entry",
     ):
         assert normalize_intake(label)
         assert intake_identity(label) == "2027/2028"
@@ -30,18 +35,33 @@ def test_academic_year_entry_labels_preserve_exact_year_scope():
     assert intake_identity("2027 to 2028") != intake_identity("September 2027")
 
 
+@pytest.mark.parametrize(
+    "label",
+    [
+        "academic year 2027",
+        "academic year 202728",
+        "academic year 2027 to 2029",
+        "academic year 2027 to 2026",
+        "academic year 2027 to 2128",
+        "academic year 2027 to 2028 or September 2023",
+    ],
+)
+def test_explicit_academic_year_requires_one_consecutive_bounded_range(label):
+    with pytest.raises(ValueError):
+        normalize_intake(label)
+    assert intake_identity(label) != intake_identity("2027/2028 entry")
+
+
 def test_equivalent_source_academic_year_does_not_fail_or_resolve_separate_date_gaps(draft):
-    draft.target.intake = "2027 to 2028"
+    draft.target.intake = "academic year 2027 to 2028"
     gap = "A September 2023 banner conflicts with this cycle; exact start date needs confirmation."
     draft.source_gaps.append(gap)
     result = prepare_programme(
-        InspectProgrammeRequest(
-            source_url=draft.target.candidate_url, intake="2027/2028 entry"
-        ),
+        InspectProgrammeRequest(source_url=draft.target.candidate_url, intake="2027/2028 entry"),
         source_adapter=Source(draft),
     )
     assert result.kind == "preview"
-    assert result.data.draft.target.intake == "2027 to 2028"
+    assert result.data.draft.target.intake == "academic year 2027 to 2028"
     assert result.data.context.requested_intake == "2027/2028 entry"
     assert gap in result.data.draft.source_gaps
     assert not result.data.saved

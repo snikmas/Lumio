@@ -18,6 +18,7 @@ from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from study_abroad.infrastructure.local_activity import SummaryObserver
 from study_abroad.infrastructure.private_files import private_directory, private_file
 from study_abroad.infrastructure.providers.codex_subscription import (
     _CHAT_PREFIX,
@@ -295,6 +296,8 @@ class DeepSeekClient:
                 (directory / "overlay.json").write_text(json.dumps(overlay))
                 if self.operation == "search":
                     (directory / "search-mode").write_text("1")
+                if self.operation != "search" and SummaryObserver(ROUTE, "").enabled:
+                    (directory / "observe-reasoning").write_text("1")
                 raw = self._dispatch(binary, directory, size)
                 return raw
         except ProviderError:
@@ -316,7 +319,8 @@ class DeepSeekClient:
             "high",
             "--cwd",
             str(directory),
-            "--no-tools",
+            "--tools",
+            "",  # Empty allowlist; --no-tools forbids the required trusted bridge.
             "--no-lsp",
             "--no-pty",
             "--no-skills",
@@ -330,9 +334,38 @@ class DeepSeekClient:
             "--system-prompt",
             "Return the supplied JSON object only.",
         ]
-        # RPC emits incremental reasoning/status events; the trusted bridge writes
-        # only the completed text and usage to a separate bounded response file.
-        # Discard unused events instead of persisting a growing debug transcript.
+        # Native RPC events/diagnostics remain discarded. Only the trusted bridge's
+        # bounded, allowlisted thinking projection is observed when opted in.
+        summary = SummaryObserver(ROUTE, "Provider-returned reasoning (not a summary)")
+        observing = self.operation != "search" and summary.enabled
+
+        def drain_summary():
+            output = directory / "reasoning.json"
+            if not observing or not output.exists():
+                return
+            try:
+                with output.open("rb") as stream:
+                    content = stream.read(131073)
+                if len(content) > 131072:
+                    return
+                blocks = json.loads(content)
+                if not isinstance(blocks, list) or len(blocks) > 16:
+                    return
+                for block in blocks:
+                    if (
+                        isinstance(block, dict)
+                        and type(block.get("block")) is int
+                        and type(block.get("final")) is bool
+                    ):
+                        summary.publish(
+                            block["block"],
+                            block.get("text"),
+                            final=block["final"],
+                            truncated=block.get("truncated") is True,
+                        )
+            except (OSError, ValueError, UnicodeError, RecursionError):
+                pass  # Observation must not widen provider failures or expose raw errors.
+
         with tempfile.TemporaryFile() as diagnostics:
             process = subprocess.Popen(
                 argv,
@@ -352,6 +385,7 @@ class DeepSeekClient:
                         raise ProviderError(
                             "provider_failure", "DeepSeek diagnostic output exceeded its limit."
                         )
+                    drain_summary()
                     if process.poll() is not None:
                         guard = directory / "guard.json"
                         if guard.exists():
@@ -367,6 +401,7 @@ class DeepSeekClient:
                                 "second_request",
                                 "unexpected_payload_model",
                                 "unexpected_context_model",
+                                "unexpected_active_tools",
                             }:
                                 raise ProviderError(
                                     "provider_route_guard", f"DeepSeek guard stopped {reason}."
@@ -405,6 +440,11 @@ class DeepSeekClient:
                     time.sleep(0.02)
                 raise ProviderError("provider_timeout", "The selected DeepSeek provider timed out.")
             finally:
-                _terminate(process)
-                if process.stdin is not None:
-                    process.stdin.close()
+                try:
+                    drain_summary()
+                    if observing:
+                        summary.finish()
+                finally:
+                    _terminate(process)
+                    if process.stdin is not None:
+                        process.stdin.close()

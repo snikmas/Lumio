@@ -1,0 +1,1965 @@
+{
+  "schema_version": 1,
+  "key": "deakin",
+  "sources": [
+    {
+      "key": "international-study-options",
+      "label": "Choosing your degree as an international student",
+      "url": "https://www.deakin.edu.au/international-students/choosing-your-degree",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Study options and course search for international students.",
+      "audience": "international"
+    },
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate courses",
+      "url": "https://www.deakin.edu.au/study/find-a-course/undergraduate-courses",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Undergraduate study and course links by subject.",
+      "audience": "general"
+    },
+    {
+      "key": "international-guide-2027",
+      "label": "Deakin 2027 international course guide",
+      "url": "https://www.deakin.edu.au/__data/assets/pdf_file/0034/274669/deakin-international-course-guide.pdf",
+      "scope": "The international course guide lists bachelor’s and postgraduate awards. This extract covers identified awards with matching active CRICOS codes. Online-only awards with no CRICOS code are outside the extract. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "research-phd-international",
+      "label": "Deakin international Doctor of Philosophy programme",
+      "url": "https://www.deakin.edu.au/course/doctor-philosophy-phd-international",
+      "scope": "Deakin’s H902 joint PhD with the University of Copenhagen, including applicant eligibility and research topics. Other Deakin higher degrees by research have separate pages.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "current-course-handbook",
+      "url": "https://handbook.deakin.edu.au/courses-search/allcourses.php",
+      "label": "Deakin current-student course handbook: all courses",
+      "scope": "All five published course tables read. Added named bachelor, master and doctoral degrees with an open-ended current commencement range (including 2027 starts); selected newest applicable version per course code. Expired versions, certificates/diplomas, non-award routes excluded. The handbook is curriculum evidence for continuing students and does not establish every degree is open to new or international applicants. Combined bachelor/master degrees classified by highest named award; professional doctorates use other.",
+      "coverage": "partial",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Bachelor of Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts (Psychology)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts/Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts/Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts/Master of International Relations",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Arts/Master of Teaching (Secondary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Biomedical Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Business (Sport Management)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Business Analytics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Business/Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce / Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce / Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce/Bachelor of Business Analytics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Commerce/Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Computer Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Creative Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Criminology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Criminology / Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Criminology / Bachelor of Cyber Security",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Criminology / Bachelor of Psychological Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Criminology/Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Cyber Security",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Cyber Security (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Data Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Data Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Digital Marketing and Advertising",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Early Childhood Education",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Education (Primary)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Environmental Science (Wildlife and Conservation Biology)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Environmental Science and Sustainability",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Exercise & Sport Science/Bachelor of Business (Sport Management)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Exercise and Sport Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Exercise and Sport Science/Bachelor of Engineering (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Exercise and Sport Science/Bachelor of Nutrition Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Film, Television and Animation",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Forensic Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Forensic Science / Bachelor of Criminology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Health and Physical Education",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Health Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Health Sciences/Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Human Resource Management (Psychology)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of International Studies",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of International Studies (Global Scholar)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of International Studies / Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Laws / Bachelor of Cyber Security",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Laws / Bachelor of International Studies",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Laws/Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Marine Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Marketing (Psychology)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Medical Imaging",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing (Clinical Leadership)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing/ Bachelor of Psychological Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing/Bachelor of Midwifery",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing/Bachelor of Public Health and Health Promotion",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nutrition Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nutrition Science (Dietetics Pathway)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nutrition Science/Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Occupational Therapy",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Property & Real Estate/Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Property and Real Estate",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Property and Real Estate / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Psychological Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Public Health and Health Promotion",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Public Health and Health Promotion/Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science / Bachelor of Laws",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science/Master of Teaching (Secondary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Social Work",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Software Engineering (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Sport Development",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Vision Science / Master of Optometry",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Bachelor of Zoology and Animal Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Applied Artificial Intelligence",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Applied Artificial Intelligence (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Artificial Intelligence for Design and Creative Practice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Arts (Writing and Literature)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Biotechnology (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Business",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Business (Marketing)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Business (Sport Management)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Business Administration (International)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Business Analytics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Clinical Exercise Physiology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Communication",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Counselling",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Creative Arts",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Cyber Security",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Cyber Security (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Data Science",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Data Science (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Dietetics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Education (Research)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Engineering (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Engineering Management (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Film and Television",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Finance",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Health Economics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Health Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Health Promotion",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Humanitarianism and Development",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Information Systems",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Information Technology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Information Technology (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Information Technology Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Information Technology Management (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Nutrition and Population Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Professional Accounting",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Professional Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Psychology (Clinical)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Psychology (Organisational)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Speech Pathology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Sustainability",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Sustainability (Professional)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Teaching (Early Childhood)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Teaching (Primary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Master of Teaching (Secondary)",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-guide-2027"
+    },
+    {
+      "name": "Doctor of Philosophy (Deakin–University of Copenhagen)",
+      "level": "phd",
+      "unit": null,
+      "url": "https://www.deakin.edu.au/course/doctor-philosophy-phd-international",
+      "languages": [
+        "English"
+      ],
+      "source_key": "research-phd-international"
+    },
+    {
+      "name": "Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M370&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Business/Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D3100&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M380&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Construction Management (Honours)/Bachelor of Property and Real Estate",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D336&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Design (Architecture)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S342&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Design (Architecture)/Bachelor of Construction Management (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D364&version=4",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Design (Architecture)/Bachelor of Property and Real Estate",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D307&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Design (Architecture)/Master of Architecture",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D306&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Design/Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D3200&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Early Childhood Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=E320&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Fine Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A317&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Laws/Bachelor of Psychological Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D386&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics/Bachelor of Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D337&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Communication (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A451&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Communication and Creative Arts (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A450&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Construction Management (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S346&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Engineering (Industry) (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S466&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Environmental Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S494&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Exercise and Sport Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H442&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Exercise and Sport Science - Advanced (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H353&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Forensic Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S401&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Health Sciences (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H400&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Health and Medical Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H413&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Information Technology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S470&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Laws (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M412&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Psychological Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H452&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Psychology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H345&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Public Health and Health Promotion (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H412&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Bachelor of Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S400&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Juris Doctor",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M729&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Advanced Clinical Nursing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H771&version=4",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Advanced Nursing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H777&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Applied Artificial Intelligence (Global)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S732&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Applied Sport Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H707&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S700&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Architecture/Master of Construction Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=D764&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Biotechnology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S712&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Business (Arts and Cultural Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M785&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M701&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Child Play Therapy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H706&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Construction Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S791&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Construction Management (Professional)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S792&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Criminology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A704&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Cultural Heritage and Museum Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A768&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Data Science (Global)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S773&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Disability and Inclusion",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H709&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Education (Leadership and Learning)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=E725&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Education (Specialist Inclusive Education)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=E768&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Financial Planning",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M769&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Fine Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A759&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Health and Medical Sciences",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H720&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Human Nutrition",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H714&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Human Resource Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M782&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Humanitarian, Development and Disaster Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A756&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of International Relations",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A703&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of International Relations (Professional)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A735&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Leadership",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M797&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Mental Health Nursing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H779&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Occupational Therapy Practice",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H766&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Optometry",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H710&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Politics and Policy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A702&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Applied Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H861&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Architecture (Research)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S800&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A800&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Commerce (Research)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M800&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Construction Management (Research)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=S805&version=3",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=F805&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Laws - Major Thesis",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M810&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H800&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Research (Business)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=M820&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=F802&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Master of Surgical Research",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H801&version=1",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=A900&version=2",
+      "source_key": "current-course-handbook"
+    },
+    {
+      "name": "Doctor of Psychology (Clinical)",
+      "level": "other",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.deakin.edu.au/current-students-courses/course.php?course=H951&version=2",
+      "source_key": "current-course-handbook"
+    }
+  ]
+}

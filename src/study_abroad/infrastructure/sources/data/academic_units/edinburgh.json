@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "key": "edinburgh",
+  "sources": [
+    {
+      "key": "colleges-schools",
+      "label": "Edinburgh Colleges and Schools",
+      "url": "https://www.ed.ac.uk/schools-departments/colleges-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Academic colleges and named schools shown on the main university structure page, with parent colleges where listed."
+    },
+    {
+      "key": "subunits",
+      "label": "Edinburgh Sub-units, Centres and Institutes",
+      "url": "https://www.ed.ac.uk/schools-departments/sub-units",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Additional university sub-units and research institutes listed in a separate structure directory."
+    },
+    {
+      "key": "usher",
+      "label": "Usher Institute academic structure",
+      "url": "https://usher.ed.ac.uk/about-us",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The Usher Institute and its published academic parent. The Institute names its internal research centres separately."
+    },
+    {
+      "key": "futures",
+      "label": "About Edinburgh Futures Institute",
+      "url": "https://efi.ed.ac.uk/about/",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The University of Edinburgh’s interdisciplinary Edinburgh Futures Institute."
+    },
+    {
+      "key": "roslin",
+      "label": "About the Roslin Institute",
+      "url": "https://vet.ed.ac.uk/roslin/about",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The Roslin Institute and its published academic parent at The University of Edinburgh."
+    }
+  ],
+  "units": [
+    {
+      "name": "College of Arts, Humanities & Social Sciences",
+      "kind": "college",
+      "url": null,
+      "source_key": "colleges-schools",
+      "parent": null
+    },
+    {
+      "name": "Business School",
+      "kind": "school",
+      "url": "https://www.business-school.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Divinity",
+      "kind": "school",
+      "url": "https://divinity.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Economics",
+      "kind": "school",
+      "url": "https://economics.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "Edinburgh College of Art",
+      "kind": "college",
+      "url": "https://www.eca.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "Moray House School of Education and Sport",
+      "kind": "school",
+      "url": "https://education-sport.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Health in Social Science",
+      "kind": "school",
+      "url": "https://health.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of History, Classics and Archaeology",
+      "kind": "school",
+      "url": "https://hca.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Law",
+      "kind": "school",
+      "url": "https://www.law.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Literatures, Languages and Cultures",
+      "kind": "school",
+      "url": "https://llc.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Philosophy, Psychology and Language Sciences",
+      "kind": "school",
+      "url": "https://ppls.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "School of Social and Political Science",
+      "kind": "school",
+      "url": "https://www.sps.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "Centre for Open Learning",
+      "kind": "centre",
+      "url": "https://col.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Arts, Humanities & Social Sciences"
+    },
+    {
+      "name": "College of Medicine & Veterinary Medicine",
+      "kind": "college",
+      "url": null,
+      "source_key": "colleges-schools",
+      "parent": null
+    },
+    {
+      "name": "Edinburgh Medical School",
+      "kind": "school",
+      "url": "https://medicine-vet-medicine.ed.ac.uk/edinburgh-medical-school",
+      "source_key": "colleges-schools",
+      "parent": "College of Medicine & Veterinary Medicine"
+    },
+    {
+      "name": "Royal (Dick) School of Veterinary Studies",
+      "kind": "school",
+      "url": "https://vet.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Medicine & Veterinary Medicine"
+    },
+    {
+      "name": "School of Genetics and Cancer",
+      "kind": "school",
+      "url": "https://medicine-vet-medicine.ed.ac.uk/school-of-genetics-and-cancer",
+      "source_key": "colleges-schools",
+      "parent": "College of Medicine & Veterinary Medicine"
+    },
+    {
+      "name": "School of Population Health Sciences",
+      "kind": "school",
+      "url": "https://medicine-vet-medicine.ed.ac.uk/school-of-population-health-sciences",
+      "source_key": "colleges-schools",
+      "parent": "College of Medicine & Veterinary Medicine"
+    },
+    {
+      "name": "School of Regeneration and Repair",
+      "kind": "school",
+      "url": "https://medicine-vet-medicine.ed.ac.uk/school-of-regeneration-and-repair",
+      "source_key": "colleges-schools",
+      "parent": "College of Medicine & Veterinary Medicine"
+    },
+    {
+      "name": "School of Neurological and Cardiovascular Sciences",
+      "kind": "school",
+      "url": "https://medicine-vet-medicine.ed.ac.uk/school-of-neurological-and-cardiovascular-sciences",
+      "source_key": "colleges-schools",
+      "parent": "College of Medicine & Veterinary Medicine"
+    },
+    {
+      "name": "College of Science & Engineering",
+      "kind": "college",
+      "url": null,
+      "source_key": "colleges-schools",
+      "parent": null
+    },
+    {
+      "name": "School of Biological Sciences",
+      "kind": "school",
+      "url": "https://biology.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": "https://www.chem.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": "https://www.eng.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of GeoSciences",
+      "kind": "school",
+      "url": "https://geosciences.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Informatics",
+      "kind": "school",
+      "url": "https://informatics.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Mathematics",
+      "kind": "school",
+      "url": "https://www.maths.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "School of Physics and Astronomy",
+      "kind": "school",
+      "url": "https://www.ph.ed.ac.uk/",
+      "source_key": "colleges-schools",
+      "parent": "College of Science & Engineering"
+    },
+    {
+      "name": "Usher Institute",
+      "kind": "institute",
+      "url": "https://usher.ed.ac.uk/",
+      "source_key": "usher",
+      "parent": "School of Population Health Sciences"
+    },
+    {
+      "name": "Edinburgh Futures Institute",
+      "kind": "institute",
+      "url": "https://efi.ed.ac.uk/",
+      "source_key": "futures",
+      "parent": null
+    },
+    {
+      "name": "The Roslin Institute",
+      "kind": "institute",
+      "url": "https://vet.ed.ac.uk/roslin",
+      "source_key": "roslin",
+      "parent": "Royal (Dick) School of Veterinary Studies"
+    }
+  ]
+}

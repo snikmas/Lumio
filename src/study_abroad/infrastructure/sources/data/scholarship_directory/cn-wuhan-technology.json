@@ -1,0 +1,133 @@
+{
+  "university_id": "cn-wuhan-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://stle.whut.edu.cn/xsgz/tzgg/202510/P020251110558563328475.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202606/t20260601_1401240.shtml",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://stle.whut.edu.cn/xsgz/tzgg/202509/P020250929411592786751.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://alumni.whut.edu.cn/upload/wxb/static/2021/11/15/99e09ac7fae5429d980a37c5e00bb429.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "国家奖学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2020policy, class academic/comprehensive top6% plus conduct/grade/English requirements. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家励志奖学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2020policy, top30% and financial need plus source criteria. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "国家助学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2020financial-need grant; source academic/conduct criteria. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "卓越奖学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "School-first-grade eligible students, overall excellence and role-model selection. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "北汽奖学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Automotive/Mechanical-Electrical schools, full-time excellent undergraduate/postgraduate students. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "木兰奖学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current MarineEngineering/Navigation undergraduate students. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "烽火通信奖学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Listed materials/mechanical-information-computer-automation-science schools, current undergraduate/postgraduate students. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "慈慧春华秋实助学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Students with family financial difficulties. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "助勤帮困助学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Financial-need students through work-study support; not every student. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "张荣发助学金",
+      "url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "source_url": "https://zs.whut.edu.cn/zc/tzgg/202007/t20200729_739590.shtml",
+      "checked_on": "2026-12-05",
+      "scope_note": "Navigation-related majors, strong academics/conduct and financial need. Not a current2027rate/offer.",
+      "call_status": "historical_2020_policy",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

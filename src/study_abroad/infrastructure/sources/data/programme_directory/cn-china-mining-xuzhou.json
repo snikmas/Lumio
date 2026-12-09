@@ -1,0 +1,2383 @@
+{
+  "schema_version": 1,
+  "key": "cn-china-mining-xuzhou",
+  "sources": [
+    {
+      "key": "directory-ec5eae48d6b2",
+      "label": "专业设置-中国矿业大学教务部",
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 74 accepted listings. Original source title: 专业设置-中国矿业大学教务部. Table/section headings: 本科专业设置. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-95d5506efb5c",
+      "label": "Application Schedule-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/ADMISSION/Application/Application_Schedule.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 3 accepted listings. Original source title: Application Schedule-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-d2330acd6977",
+      "label": "Bachelor Programs Taught in English-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 8 accepted listings. Original source title: Bachelor Programs Taught in English-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Bachelor Programs Taught in English. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-520a6ae9abba",
+      "label": "Bachelor Programs Taught in Chinese-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 43 accepted listings. Original source title: Bachelor Programs Taught in Chinese-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Bachelor Programs Taught in Chinese. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-42f1ebec6197",
+      "label": "Master Programs Taught in Chinese-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 61 accepted listings. Original source title: Master Programs Taught in Chinese-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Master Programs Taught in Chinese. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-8850d7d02054",
+      "label": "Master Programs Taught in English-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 12 accepted listings. Original source title: Master Programs Taught in English-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Master Programs Taught in English. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-07afb47963d7",
+      "label": "Doctoral Programs Taught in Chinese-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 38 accepted listings. Original source title: Doctoral Programs Taught in Chinese-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Doctoral Programs Taught in Chinese. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-c82eb3a0f01a",
+      "label": "Doctoral Programs Taught in English-中国矿业大学国际学院",
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_English.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 3 accepted listings. Original source title: Doctoral Programs Taught in English-中国矿业大学国际学院. Table/section headings: as published. Source link labels: Doctoral Programs Taught in English. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "智能采矿工程",
+      "name_zh": "智能采矿工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": "安全工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "消防工程",
+      "name_zh": "消防工程",
+      "level": "bachelor",
+      "unit": "安全工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "职业卫生工程",
+      "name_zh": "职业卫生工程",
+      "level": "bachelor",
+      "unit": "安全工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "应急技术与管理",
+      "name_zh": "应急技术与管理",
+      "level": "bachelor",
+      "unit": "安全工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "力学与土木工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "力学与土木工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "力学与土木工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "力学与土木工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "智能建造",
+      "name_zh": "智能建造",
+      "level": "bachelor",
+      "unit": "力学与土木工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息 与控制工程 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "信息 与控制工程 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "集成电路设计与集成系统",
+      "name_zh": "集成电路设计与集成系统",
+      "level": "bachelor",
+      "unit": "信息 与控制工程 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "资源与地球科学 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "资源与地球科学 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "level": "bachelor",
+      "unit": "资源与地球科学 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": "资源与地球科学 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "地球信息科学与技术",
+      "name_zh": "地球信息科学与技术",
+      "level": "bachelor",
+      "unit": "资源与地球科学 学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "能源化学工程",
+      "name_zh": "能源化学工程",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "环境与测绘学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境与测绘学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "环境与测绘学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": "环境与测绘学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 停招",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "遥感科学与",
+      "name_zh": "遥感科学与",
+      "level": "bachelor",
+      "unit": "环境与测绘学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "技术",
+      "name_zh": "技术",
+      "level": "bachelor",
+      "unit": "环境与测绘学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "能源与动力",
+      "name_zh": "能源与动力",
+      "level": "bachelor",
+      "unit": "低碳能源与动力工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "工程",
+      "name_zh": "工程",
+      "level": "bachelor",
+      "unit": "低碳能源与动力工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "储能科学与",
+      "name_zh": "储能科学与",
+      "level": "bachelor",
+      "unit": "低碳能源与动力工程学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料与物理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "level": "bachelor",
+      "unit": "材料与物理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "材料与物理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": "材料与物理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院/人工智能学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院/人工智能学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院/人工智能学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院/人工智能学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "计算机科学与技术学院/人工智能学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 停招",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 停招",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 停招",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "应急管理",
+      "name_zh": "应急管理",
+      "level": "bachelor",
+      "unit": "公共管理学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语言文化学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "德语",
+      "name_zh": "德语",
+      "level": "bachelor",
+      "unit": "外国语言文化学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": "人文与艺术学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "能源科学与工程",
+      "name_zh": "能源科学与工程",
+      "level": "bachelor",
+      "unit": "能源学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 新专业",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "深地科学与工程",
+      "name_zh": "深地科学与工程",
+      "level": "bachelor",
+      "unit": "能源学院",
+      "languages": [],
+      "url": "https://jwb.cumt.edu.cn/jxsj/zyxx1/zysz.htm",
+      "admissions_note": "Undated source table, checked 2026-12-05: 备注: 新专业",
+      "source_key": "directory-ec5eae48d6b2"
+    },
+    {
+      "name": "CSC Scholarship",
+      "name_en": "CSC Scholarship",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/ADMISSION/Application/Application_Schedule.htm",
+      "source_key": "directory-95d5506efb5c"
+    },
+    {
+      "name": "CUMT Scholarship",
+      "name_en": "CUMT Scholarship",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/ADMISSION/Application/Application_Schedule.htm",
+      "source_key": "directory-95d5506efb5c"
+    },
+    {
+      "name": "Self-supporting",
+      "name_en": "Self-supporting",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/ADMISSION/Application/Application_Schedule.htm",
+      "source_key": "directory-95d5506efb5c"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "name_en": "Mining Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "name_en": "Safety Engineering（Mining）",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "消防工程",
+      "name_zh": "消防工程",
+      "name_en": "Fire Prevention Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "name_en": "Mechanical Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "name_en": "Mineral Processing Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "name_en": "Geographical Information Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "name_en": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_English.htm",
+      "source_key": "directory-d2330acd6977"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "name_en": "Engineering Mechanics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "name_en": "Civil Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Building Environment and Energy",
+      "name_en": "Building Environment and Energy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Engineering",
+      "name_en": "Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "name_en": "Construction Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "name_en": "Robotics Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "智能制造工程",
+      "name_zh": "智能制造工程",
+      "name_en": "Intelligent Manufacturing Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "name_en": "Electronic Information Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "name_en": "Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "name_en": "Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "name_en": "Geological Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Hydrology and Water Resources",
+      "name_en": "Hydrology and Water Resources",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "name_en": "Resources Prospecting Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "name_en": "Geophysics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "地球信息科学与技术",
+      "name_zh": "地球信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Earth Information Science and",
+      "name_en": "Earth Information Science and",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Technology",
+      "name_en": "Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "name_en": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "name_en": "Geomatics Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "name_en": "Environmental Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "name_en": "Electrical Engineering and Automation",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "name_en": "Energy and Power Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "name_en": "Materials Science and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "新能源材料与器件",
+      "name_zh": "新能源材料与器件",
+      "name_en": "New Energy Materials and Devices",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "name_en": "Applied Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Opto-Electronics Information Science",
+      "name_en": "Opto-Electronics Information Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "and Engineering",
+      "name_en": "and Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "name_en": "Electronic Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "市场营销学",
+      "name_zh": "市场营销学",
+      "name_en": "Marketing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "name_en": "International Economics and Trade",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "name_en": "Accounting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "大数据管理与应用",
+      "name_zh": "大数据管理与应用",
+      "name_en": "Big Data Management and Application",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "name_en": "Human Resource Management",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "name_en": "Architecture",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "name_en": "Industrial Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "name_en": "Environment Design",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "社会体育指导与管理",
+      "name_zh": "社会体育指导与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Social Sports Instruction and",
+      "name_en": "Social Sports Instruction and",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "Administration",
+      "name_en": "Administration",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Bachelor_Programs/Bachelor_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-520a6ae9abba"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "name_en": "Mining Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "资源开发规划与设计",
+      "name_zh": "资源开发规划与设计",
+      "name_en": "Design and Plan for Resource Development",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "安全科学与工程",
+      "name_zh": "安全科学与工程",
+      "name_en": "Safety Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "力学",
+      "name_zh": "力学",
+      "name_en": "Mechanics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "岩土工程",
+      "name_zh": "岩土工程",
+      "name_en": "Geotechnical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "结构工程",
+      "name_zh": "结构工程",
+      "name_en": "Structural Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "防灾减灾工程及防护工程",
+      "name_zh": "防灾减灾工程及防护工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Disaster-Prevention & Reduction Engineering",
+      "name_en": "Disaster-Prevention & Reduction Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "& Protection Engineering",
+      "name_en": "& Protection Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "name_en": "Construction Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "name_en": "Electronic Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "name_en": "Information and Communication Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "name_en": "Control Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地图学与地理信息系统",
+      "name_zh": "地图学与地理信息系统",
+      "name_en": "Cartology and Geography Information System",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地球物理学",
+      "name_zh": "地球物理学",
+      "name_en": "Geophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "矿物学、岩石学、矿床学",
+      "name_zh": "矿物学、岩石学、矿床学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Mineralogy, Petrology, Mineral Deposit",
+      "name_en": "Mineralogy, Petrology, Mineral Deposit",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Geology",
+      "name_en": "Geology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地球化学",
+      "name_zh": "地球化学",
+      "name_en": "Geochemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "水文学及水资源",
+      "name_zh": "水文学及水资源",
+      "name_en": "Hydrology and Water Resources",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "矿产普查与勘探",
+      "name_zh": "矿产普查与勘探",
+      "name_en": "Mineral Resources Survey and Exploration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地球探测与信息技术",
+      "name_zh": "地球探测与信息技术",
+      "name_en": "Geo-Exploration & Information Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "name_en": "Geological Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地球信息科学",
+      "name_zh": "地球信息科学",
+      "name_en": "Earth Information Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地下水科学与工程",
+      "name_zh": "地下水科学与工程",
+      "name_en": "Groundwater Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "name_en": "Chemistry",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "化工过程机械",
+      "name_zh": "化工过程机械",
+      "name_en": "Chemical Process Equipment",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "化学工程与技术",
+      "name_zh": "化学工程与技术",
+      "name_en": "Chemical Engineering and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "name_en": "Mineral Processing Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "洁净能源工程",
+      "name_zh": "洁净能源工程",
+      "name_en": "Clean Energy Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "矿物材料工程",
+      "name_zh": "矿物材料工程",
+      "name_en": "Mineral Materials Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "自然地理学",
+      "name_zh": "自然地理学",
+      "name_en": "Physical Geography",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "大地测量学与测量工程",
+      "name_zh": "大地测量学与测量工程",
+      "name_en": "Geodesy and Survey Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "摄影测量与遥感",
+      "name_zh": "摄影测量与遥感",
+      "name_en": "Photographical Survey and Remote Sensing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "地图制图学与地理信息工程",
+      "name_zh": "地图制图学与地理信息工程",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Cartography and Geographic Information",
+      "name_en": "Cartography and Geographic Information",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Engineering",
+      "name_en": "Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "矿山与地下测量",
+      "name_zh": "矿山与地下测量",
+      "name_en": "Mine and Underground Survey",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "国土空间生态监测与修复",
+      "name_zh": "国土空间生态监测与修复",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Territorial Ecological Monitoring and",
+      "name_en": "Territorial Ecological Monitoring and",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "Restoration",
+      "name_en": "Restoration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "name_en": "Environmental Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "name_en": "Environmental Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "name_en": "Materials Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "数学Mathematics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "and Cybernetics",
+      "name_en": "and Cybernetics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "name_en": "Computer Science and Technology",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "name_en": "Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "产业经济学",
+      "name_zh": "产业经济学",
+      "name_en": "Industrial Economics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "国际贸易学",
+      "name_zh": "国际贸易学",
+      "name_en": "International Trade",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "数量经济学",
+      "name_zh": "数量经济学",
+      "name_en": "Quantitative Economics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "name_en": "Management Science and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "企业管理",
+      "name_zh": "企业管理",
+      "name_en": "Enterprise Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "技术经济及管理",
+      "name_zh": "技术经济及管理",
+      "name_en": "Technical Economics and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "name_en": "Public Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "教育经济与管理",
+      "name_zh": "教育经济与管理",
+      "name_en": "Educational Economy and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "name_en": "Land Resources Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "城乡规划学",
+      "name_zh": "城乡规划学",
+      "name_en": "Urban and Rural Planning",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "设计学",
+      "name_zh": "设计学",
+      "name_en": "Design",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "中国语言文学",
+      "name_zh": "中国语言文学",
+      "name_en": "Chinese Language and Literature",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "体育学",
+      "name_zh": "体育学",
+      "name_en": "Sports Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-42f1ebec6197"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "name_en": "Mechanical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "name_en": "Electronical Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "流体力学",
+      "name_zh": "流体力学",
+      "name_en": "Fluid Mechanics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "动力工程及工程热物理",
+      "name_zh": "动力工程及工程热物理",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "Power Engineering and Engineering",
+      "name_en": "Power Engineering and Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "Thermophysics",
+      "name_en": "Thermophysics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "外国语言学及应用语言学",
+      "name_zh": "外国语言学及应用语言学",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "Foreign Language and Applied",
+      "name_en": "Foreign Language and Applied",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "Linguistics",
+      "name_en": "Linguistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "比较文学与跨文化研究",
+      "name_zh": "比较文学与跨文化研究",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "Comparative Literature and",
+      "name_en": "Comparative Literature and",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "Cross-cultural Research",
+      "name_en": "Cross-cultural Research",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Master_Programs/Master_Programs_Taught_in_English.htm",
+      "source_key": "directory-8850d7d02054"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "name_en": "Mining Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "资源开发规划与设计",
+      "name_zh": "资源开发规划与设计",
+      "name_en": "Design and Plan forResource Development",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "安全科学与工程",
+      "name_zh": "安全科学与工程",
+      "name_en": "Safety Science and Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "name_en": "Engineering Mechanics",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "岩土工程",
+      "name_zh": "岩土工程",
+      "name_en": "Geotechnical Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "信息与通信工程",
+      "name_zh": "信息与通信工程",
+      "name_en": "Information and Communication Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "控制科学与工程",
+      "name_zh": "控制科学与工程",
+      "name_en": "Control Science and Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "地质学",
+      "name_zh": "地质学",
+      "name_en": "Geology",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "地质资源与地质工程",
+      "name_zh": "地质资源与地质工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "Geological Resources and Geological",
+      "name_en": "Geological Resources and Geological",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "Engineering",
+      "name_en": "Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "化学工程",
+      "name_zh": "化学工程",
+      "name_en": "Chemical Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "化学工艺",
+      "name_zh": "化学工艺",
+      "name_en": "Chemical Technology",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "生物化工",
+      "name_zh": "生物化工",
+      "name_en": "Biology Chemistry",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "name_en": "Applied Chemistry",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "工业催化",
+      "name_zh": "工业催化",
+      "name_en": "Industrial Catalysis",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "name_en": "Mineral Resources Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "洁净能源工程",
+      "name_zh": "洁净能源工程",
+      "name_en": "Clean Energy Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "矿物材料工程",
+      "name_zh": "矿物材料工程",
+      "name_en": "Mineral Materials Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "大地测量学与测量工程",
+      "name_zh": "大地测量学与测量工程",
+      "name_en": "Geodesy and Survey Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "摄影测量与遥感",
+      "name_zh": "摄影测量与遥感",
+      "name_en": "Photographical Survey and Remote Sensing",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "地图制图学与地理信息工程",
+      "name_zh": "地图制图学与地理信息工程",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "Cartography and Geographic Information",
+      "name_en": "Cartography and Geographic Information",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "矿山与地下测量",
+      "name_zh": "矿山与地下测量",
+      "name_en": "Mine and Underground Survey",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "国土空间生态监测与修复",
+      "name_zh": "国土空间生态监测与修复",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "Territorial Ecological Monitoring and",
+      "name_en": "Territorial Ecological Monitoring and",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "Restoration",
+      "name_en": "Restoration",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "name_en": "Environmental Science",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "name_en": "Environmental Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "运筹学与控制论",
+      "name_zh": "运筹学与控制论",
+      "name_en": "Operational Research and Cybernetics",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "计算机软件与理论",
+      "name_zh": "计算机软件与理论",
+      "name_en": "Computer Software and Theory",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "计算机应用技术",
+      "name_zh": "计算机应用技术",
+      "name_en": "ComputerApplicaion Technology",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "管理科学与工程",
+      "name_zh": "管理科学与工程",
+      "name_en": "Management Science and Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "金融工程与风险管理",
+      "name_zh": "金融工程与风险管理",
+      "name_en": "Financial Engineering and Risk Management",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "财务管理系统工程",
+      "name_zh": "财务管理系统工程",
+      "name_en": "Financial Management System Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "name_en": "Public Administration",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "教育经济与管理",
+      "name_zh": "教育经济与管理",
+      "name_en": "Educational Economy and Management",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "土地资源管理",
+      "name_zh": "土地资源管理",
+      "name_en": "Land Resources Management",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_Chinese.htm",
+      "source_key": "directory-07afb47963d7"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "name_en": "Mechanical Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_English.htm",
+      "source_key": "directory-c82eb3a0f01a"
+    },
+    {
+      "name": "流体力学",
+      "name_zh": "流体力学",
+      "name_en": "Fluid Mechanics",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_English.htm",
+      "source_key": "directory-c82eb3a0f01a"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "name_en": "Electronical Engineering",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://sac.cumt.edu.cn/english/CHOOSE_A_COURSE/Doctoral_Programs/Doctoral_Programs_Taught_in_English.htm",
+      "source_key": "directory-c82eb3a0f01a"
+    }
+  ]
+}

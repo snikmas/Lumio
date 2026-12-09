@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "key": "sydney",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Faculties and schools - The University of Sydney",
+      "url": "https://www.sydney.edu.au/about-us/faculties-and-schools.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Faculties, schools and centres - Sydney Short Courses",
+      "url": "https://short-courses.sydney.edu.au/faculties-schools-centres",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Schools - The University of Sydney",
+      "url": "https://www.sydney.edu.au/science/schools.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "medicine-health-schools",
+      "label": "Sydney Faculty of Medicine and Health schools",
+      "url": "https://www.sydney.edu.au/medicine-health/schools.html",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The faculty’s seven named academic schools. Affiliated clinical sites are outside this extract."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts and Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sydney School of Architecture, Design and Planning",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "University of Sydney Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sydney Law School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medicine and Health",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Sydney Conservatorium of Music",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Institute of Transport and Logistics Studies",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "John Grill Institute for Project Leadership",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Sydney School of Education and Social Work",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "School of Chemistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Geosciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of History and Philosophy of Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Life and Environmental Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Mathematics and Statistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Physics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "School of Veterinary Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Science"
+    },
+    {
+      "name": "Sydney Dental School",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    },
+    {
+      "name": "Sydney School of Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    },
+    {
+      "name": "Sydney Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    },
+    {
+      "name": "School of Medical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    },
+    {
+      "name": "Susan Wakil School of Nursing and Midwifery",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    },
+    {
+      "name": "Sydney Pharmacy School",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    },
+    {
+      "name": "Sydney School of Public Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "medicine-health-schools",
+      "parent": "Faculty of Medicine and Health"
+    }
+  ]
+}

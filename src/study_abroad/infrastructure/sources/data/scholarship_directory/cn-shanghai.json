@@ -1,0 +1,63 @@
+{
+  "university_id": "cn-shanghai",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://apply.shu.edu.cn/upload/shangda/a/8/7/FAQs%20on%20Scholarship%20Application%20%E4%B8%8A%E6%B5%B7%E5%A4%A7%E5%AD%A6%E5%A5%96%E5%AD%A6%E9%87%91%E7%94%B3%E8%AF%B7%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://apply.shu.edu.cn/upload/shangda/3/6/9/2026%E5%B9%B4%E6%98%A5%E5%AD%A3%E4%B8%8A%E6%B5%B7%E5%A4%A7%E5%AD%A6%E6%B1%89%E8%AF%AD%E8%A8%80%E3%80%81%E6%B1%89%E8%AF%AD%E5%9B%BD%E9%99%85%E6%95%99%E8%82%B2%E6%9C%AC%E7%A7%91%E5%9B%BD%E9%99%85%E9%A2%84%E7%A7%91%E7%94%9F%E6%8B%9B%E7%94%9F%E7%AE%80%E7%AB%A0.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "source_url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Degree-admission FAQ names actual SHU scholarship options. Undergraduate TypeA; postgraduate full scholarship as specified.",
+      "call_status": "mixed_cycle_faq_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Shanghai Government Scholarship",
+      "url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "source_url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Degree-admission FAQ names actual SHU scholarship options. Undergraduate/postgraduate awards may be offered, not automatic.",
+      "call_status": "mixed_cycle_faq_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Shanghai University Scholarship",
+      "url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "source_url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Degree-admission FAQ names actual SHU scholarship options. Institutional undergraduate/postgraduate scholarship named as an offered scheme.",
+      "call_status": "mixed_cycle_faq_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "International Chinese Language Teacher Scholarship",
+      "url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "source_url": "https://apply.shu.edu.cn/upload/res/2026-FAQS-en.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Degree-admission FAQ names actual SHU scholarship options. Named language-teacher programme, not all degrees guaranteed.",
+      "call_status": "mixed_cycle_faq_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

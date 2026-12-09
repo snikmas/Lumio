@@ -1,0 +1,723 @@
+{
+  "university_id": "glasgow",
+  "sources": [
+    {
+      "url": "https://www.gla.ac.uk/scholarships/scholarcrawl/",
+      "coverage": "complete",
+      "note": "All 157 crawl-index entries read, yielding 153 unique award names. Includes external schemes listed by Glasgow. Complete for official scholarcrawl index, not a guarantee of every department-only award or research studentship. QA excluded 30 loan-only, provider-only, navigation or other non-award entries."
+    },
+    {
+      "url": "https://www.gla.ac.uk/scholarships/thechinascholarshipcouncil/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/schools/computing/postgraduateresearch/prospectivestudents/scholarshipsandfundingopportunities/minervascholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/chinascholarshipcouncilcscphdscholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.gla.ac.uk/colleges/arts/graduateschool/fundingopportunities/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Alexander and Dixon Scholarship - School of Critical Studies",
+      "url": "https://www.gla.ac.uk/scholarships/alexanderanddixonscholarship-schoolofcriticalstudies/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Alexander Ogilvie Postgraduate Scholarship in Scottish History",
+      "url": "https://www.gla.ac.uk/scholarships/alexanderogilviepostgraduatescholarshipinscottishhistory/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Ann Hart Buchanan Student Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/annhartbuchananstudentscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS American Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsamericanexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Bangladeshi Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsbangladeshiexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Chinese Excellence Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/asbschineseexcellencescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Entrepreneurial Leaders Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsentrepreneurialleadersaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS European Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbseuropeanexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Ghanaian Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsghanaianexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Global Impact Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/asbsglobalimpactscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Indian Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsindianexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Indonesian Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsindonesianexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Nigerian Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsnigerianexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Pakistani Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbspakistaniexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Scottish Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsscottishexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Thai Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsthaiexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ASBS Vietnamese Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/asbsvietnameseexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Beatrix Whistler and James McNeill Whistler Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/beatrixwhistlerandjamesmcneillwhistlerscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Behavioural Science Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/behaviouralsciencescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Beit-Glasgow Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/beitglasgowscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Bell Burnell Graduate Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/bellburnellgraduatescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "British Council Scholarships for Women in STEM",
+      "url": "https://www.gla.ac.uk/scholarships/britishcouncilscholarshipsforwomeninstem/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "British Marshall Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/britishmarshallscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "BUTEX Student Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/butexstudentscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Care Experienced and Estranged Student Bursary",
+      "url": "https://www.gla.ac.uk/scholarships/careexperiencedandestrangedstudentbursary/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Carnegie Masters Grants",
+      "url": "https://www.gla.ac.uk/scholarships/carnegiemastersgrants/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Carnegie Trust - Undergraduate Tuition Fee Grants",
+      "url": "https://www.gla.ac.uk/scholarships/carnegietrust-undergraduatetuitionfeegrants/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Carnegie Vacation Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/carnegievacationscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Chevening Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/cheveningscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Clark (Mile-End) Bursary Fund",
+      "url": "https://www.gla.ac.uk/scholarships/clarkmile-endbursaryfund/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Commonwealth Scholarship Schemes",
+      "url": "https://www.gla.ac.uk/scholarships/commonwealthscholarshipschemes/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Commonwealth Shared Scholarship Scheme",
+      "url": "https://www.gla.ac.uk/scholarships/commonwealthsharedscholarshipscheme/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "DAAD-University of Glasgow 1-year Master’s grant",
+      "url": "https://www.gla.ac.uk/scholarships/daad-universityofglasgow1-yearmastersgrant/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Daiwa Foundation Scholarships, Grants Awards and Prizes",
+      "url": "https://www.gla.ac.uk/scholarships/daiwafoundationscholarshipsgrantsawardsandprizes/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "David Fleming-Brown Travel Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/davidfleming-browntravelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "DM Hall Chartered Surveyors: John H Young Annual Bursary",
+      "url": "https://www.gla.ac.uk/scholarships/dmhallcharteredsurveyorsjohnhyoungannualbursary/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Dr Williams's Glasgow Bursary",
+      "url": "https://www.gla.ac.uk/scholarships/drwilliamssglasgowbursary/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ECNU Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/ecnuscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Education in Museums and Heritage (EDUMaH) Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/educationinmuseumsandheritageedumahscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Engineering Leaders Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/engineeringleadersscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "EPSRC Doctoral Landscape Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/epsrcdoctorallandscapescholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ESRC Student Led Project PhD Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/esrcstudentledprojectphdscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ESRC Supervisor Led Project PhD Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/esrcsupervisorledprojectphdscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Glasgow Excellence Award (UK)",
+      "url": "https://www.gla.ac.uk/scholarships/glasgowexcellenceawarduk/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Glasgow School of Art Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/glasgowschoolofartscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Global Leadership Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/globalleadershipscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Global Leadership Scholarship (January 2027)",
+      "url": "https://www.gla.ac.uk/scholarships/globalleadershipscholarshipjanuary2027/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Gordon Studentship in American Studies",
+      "url": "https://www.gla.ac.uk/scholarships/gordonstudentshipinamericanstudies/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "GREAT Scholarships 2027",
+      "url": "https://www.gla.ac.uk/scholarships/greatscholarships2027/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Helen & Nikolaos Ioannou Travel Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/helennikolaosioannoutravelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "IAEA Marie Sklodowska-Curie Fellowship Programme (MSCFP)",
+      "url": "https://www.gla.ac.uk/scholarships/iaeamariesklodowska-curiefellowshipprogrammemscfp/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "ICAS Foundation Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/icasfoundationscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "James McCune Smith PhD Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/jamesmccunesmithphdscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "James McCune Smith Undergraduate Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/jamesmccunesmithundergraduatescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Jerry and Joanne Haigh Wildlife Research Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/jerryandjoannehaighwildliferesearchscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Jim Gatheral Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/jimgatheralscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "John Buchanan Rankin Travel Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/johnbuchananrankintravelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Karimjee Conservation Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/karimjeeconservationscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "King Mongkuts Institute of Technology Ladkrabang (KMTIL) - Glasgow Undergraduate Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/kingmongkutsinstituteoftechnologyladkrabangkmtilglasgowundergraduatescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "LPDP Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/lpdpscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Mac Robertson Travel Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/macrobertsontravelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Marshall Sherfield Fellowship 2027",
+      "url": "https://www.gla.ac.uk/scholarships/marshallsherfieldfellowship2027/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Martingale Foundation Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/martingalefoundationscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Mary Elizabeth Rankin Travel Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/maryelizabethrankintravelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "MSc/MA Reparatory Justice Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/mscmareparatoryjusticescholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Postgrad Solutions Study Bursary",
+      "url": "https://www.gla.ac.uk/scholarships/postgradsolutionsstudybursary/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Postgraduate Access Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/postgraduateaccessscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Professor Alan Ervine Travel Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/professoralanervinetravelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "RAEng MSc Motorsport Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/raengmscmotorsportscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Saint Andrews Society of the State of New York Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/saintandrewssocietyofthestateofnewyorkscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Sanctuary Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/sanctuaryscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Saïd Foundation Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/saidfoundationscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "School of Computing Science postgraduate research excellence bursaries",
+      "url": "https://www.gla.ac.uk/scholarships/schoolofcomputingsciencepostgraduateresearchexcellencebursaries/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Scottish Literature Bursaries - School of Critical Studies",
+      "url": "https://www.gla.ac.uk/scholarships/scottishliteraturebursaries-schoolofcriticalstudies/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "STEM in Scotland Award",
+      "url": "https://www.gla.ac.uk/scholarships/steminscotlandaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Stevenson Exchange Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/stevensonexchangescholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Adi and Isca Wittenberg Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/theadiandiscawittenbergscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Ann Dodgson Foundation Grant",
+      "url": "https://www.gla.ac.uk/scholarships/theanndodgsonfoundationgrant/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Baird Educational Trust Studentship",
+      "url": "https://www.gla.ac.uk/scholarships/thebairdeducationaltruststudentship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Bseisu- University of Glasgow Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/thebseisu-universityofglasgowscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Clan Gregor Society Prize",
+      "url": "https://www.gla.ac.uk/scholarships/clangregorsocietyprize/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Colt Foundation PhD Fellowship",
+      "url": "https://www.gla.ac.uk/scholarships/thecoltfoundationphdfellowship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Data Lab Master Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/thedatalabmasterscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Dima Alhaj Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/thedimaalhajscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Education Matters Talent Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/theeducationmatterstalentscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Glasgow MBA Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/theglasgowmbascholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Glasgow MBA Scholarship for Women in collaboration with the 30% Club",
+      "url": "https://www.gla.ac.uk/scholarships/theglasgowmbascholarshipforwomenincollaborationwiththe30club/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Humanitarian Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/thehumanitarianscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The MacPhail Roxburgh Law Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/themacphailroxburghlawscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The MacPhail Roxburgh Medical Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/themacphailroxburghmedicalscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "The Snowdon Trust Master’s Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/thesnowdontrustmastersscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Thomas Scott Blackadder Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/thomasscottblackadderscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Travel Bursaries",
+      "url": "https://www.gla.ac.uk/scholarships/travelbursaries/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Travel Bursary for Forced Migrants",
+      "url": "https://www.gla.ac.uk/scholarships/travelbursaryforforcedmigrants/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "UK Study Online Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/ukstudyonlinescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Undergraduate Talent Scholarships",
+      "url": "https://www.gla.ac.uk/scholarships/undergraduatetalentscholarships/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow - UPES Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgow-upesscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow African Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowafricanexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow Caribbean Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowcaribbeanexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow KMITL Postgraduate Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowkmitlpostgraduatescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "UNIVERSITY OF GLASGOW – BUID SCHOLARSHIP",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowbuidscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow, American University of Sharjah Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowamericanuniversityofsharjahscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow, Wuhan University Scholarship, (Engineering)",
+      "url": "https://www.gla.ac.uk/scholarships/wuhan-engineering/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow, Wuhan University Scholarship, (Mathematics and Statistics I)",
+      "url": "https://www.gla.ac.uk/scholarships/wuhan-mathematics-statistics-1/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow, Wuhan University Scholarship, (Mathematics and Statistics II)",
+      "url": "https://www.gla.ac.uk/scholarships/wuhan-mathematics-statistics-2/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow- BUCT Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgow-buctscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow- ZUEL Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgow-zuelscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow/Glasgow International College University Degree Progression Scholarship PGT",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowglasgowinternationalcollegeuniversitydegreeprogressionscholarshippgt/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "University of Glasgow/Glasgow International College University Degree Progression Scholarship UG",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowglasgowinternationalcollegeuniversitydegreeprogressionscholarshipug/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "universityofglasgow CoSE-UGM alumni scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowcose-ugmalumnischolarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "universityofglasgow CoSE-UGM scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/universityofglasgowcose-ugmscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers China Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangerschinaexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers Glasgow Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangersglasgowscholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers Glasgow Scholarship PGT (EU)",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangersglasgowscholarshippgteu/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers Glasgow Scholarship UG (EU)",
+      "url": "https://www.gla.ac.uk/scholarships/euwelcomeawardug/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers Global Excellence Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangersglobalexcellencescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers India Excellence Award",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangersindiaexcellenceaward/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers Postgraduate Sport Excellence Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangerspostgraduatesportexcellencescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers RUK Access Bursary",
+      "url": "https://www.gla.ac.uk/scholarships/rukaccessbursary/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers RUK Excellence Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/rukexcellencescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "World Changers Undergraduate Sport Excellence Scholarship",
+      "url": "https://www.gla.ac.uk/scholarships/worldchangersundergraduatesportexcellencescholarship/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Wuhan University Scholarship (Physics and Astronomy I)",
+      "url": "https://www.gla.ac.uk/scholarships/wuhan-physics-astronomy-1/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "Wuhan University Scholarship (Physics and Astronomy II)",
+      "url": "https://www.gla.ac.uk/scholarships/wuhan-physics-astronomy-2/",
+      "source_url": "https://www.gla.ac.uk/scholarships/scholarcrawl/"
+    },
+    {
+      "title": "China Scholarship Council",
+      "url": "https://www.gla.ac.uk/scholarships/thechinascholarshipcouncil/",
+      "source_url": "https://www.gla.ac.uk/scholarships/thechinascholarshipcouncil/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual Glasgow/CSC joint PhD funding scheme on official detail page headed “The China Scholarship Council”, not generic provider participation.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Minerva Scholarships",
+      "url": "https://www.gla.ac.uk/schools/computing/postgraduateresearch/prospectivestudents/scholarshipsandfundingopportunities/minervascholarships/",
+      "source_url": "https://www.gla.ac.uk/schools/computing/postgraduateresearch/prospectivestudents/scholarshipsandfundingopportunities/minervascholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CoSS/UWI Collaborative PhD Scholarship",
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/cossuwicollaborativephdscholarship/",
+      "source_url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/chinascholarshipcouncilcscphdscholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "CoSS/SU Collaborative PhD Scholarship",
+      "url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/cosssucollaborativephdscholarship/",
+      "source_url": "https://www.gla.ac.uk/colleges/socialsciences/studentfundingopportunities/postgraduateresearch/chinascholarshipcouncilcscphdscholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Francesca Ball PhD Scholarship in Czech Studies 2026-2029",
+      "url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "source_url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Peter Davies PhD Scholarships in French and Francophone Studies (2026-2029)",
+      "url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "source_url": "https://www.gla.ac.uk/schools/mlc/study/postgraduatestudy/postgraduatescholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Arts & Humanities Doctoral Landscape Awards",
+      "url": "https://www.gla.ac.uk/colleges/arts/graduateschool/fundingopportunities/doctoralscholarships/",
+      "source_url": "https://www.gla.ac.uk/colleges/arts/graduateschool/fundingopportunities/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

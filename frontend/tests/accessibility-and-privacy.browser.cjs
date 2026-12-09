@@ -1,3 +1,4 @@
+const {openRecord} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {execFileSync} = require('node:child_process')
 const {createHash, generateKeyPairSync, randomUUID} = require('node:crypto')
@@ -6,6 +7,7 @@ const os = require('node:os')
 const path = require('node:path')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
+const {universitySearch} = require('./explore-navigation.cjs')
 
 // Use tests/browser_profile_fixture.py with a fresh /tmp workspace and an
 // isolated Next frontend pointed at that API. The marker is checked before UI access.
@@ -20,7 +22,7 @@ const main = page => page.getByRole('main')
 const nav = page => page.getByRole('navigation', {name: '主导航'})
 const launcher = page => button(page, '问小渡')
 const composer = scope => scope.getByRole('textbox', {name: /小渡.*消息/})
-const explore = page => button(main(page), '探索大学')
+const explore = page => button(main(page), '探索大学').first()
 
 async function fixturePage(run, settings = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
@@ -285,7 +287,9 @@ for (const {width, height, scale, compact, description} of [
 ]) {
   test(`Home and assistant remain keyboard operable at ${description}`, options, async () => fixturePage(async page => {
     assert.deepEqual(await page.evaluate(() => [innerWidth, devicePixelRatio]), [width, scale])
-    await explore(page).waitFor()
+    const journey = page.getByRole('region', {name: '申请旅程', exact: true})
+    await journey.getByRole('button', {name: /^\d+\s*收藏$/}).waitFor()
+    await journey.getByRole('list', {name: '申请里程碑'}).getByRole('button').last().waitFor()
     await tabTo(page, explore(page))
     await visibleFocus(explore(page))
     await inReach(explore(page))
@@ -380,23 +384,28 @@ test('Chromium desktop zoom at 200% preserves keyboard access after reflow', opt
   await page.getByRole('main', {name: '探索', exact: true}).waitFor()
 }, {nativeZoom: true}))
 
-test('Home destination and stage choices work with artwork blocked and reduced motion', options, async () => fixturePage(async page => {
-  const destinations = page.getByRole('region', {name: /留学目的地/})
-  const unitedKingdom = button(destinations, /英国.*所大学/)
-  await unitedKingdom.and(page.locator('button:enabled')).waitFor()
+test('Explore destination and Home stage choices work with artwork blocked and reduced motion', options, async () => fixturePage(async page => {
   assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true)
+  await openPage(page, '探索')
+  const map = button(main(page), '地图')
+  await tabTo(page, map)
+  await page.keyboard.press('Enter')
+  const destinations = page.getByRole('dialog', {name: '留学目的地地图', exact: true})
+  const unitedKingdom = button(destinations, '英国')
+  await unitedKingdom.waitFor()
   await tabTo(page, unitedKingdom)
   await visibleFocus(unitedKingdom)
   await page.keyboard.press('Enter')
-  await page.getByRole('main', {name: '探索', exact: true}).waitFor()
+  await destinations.waitFor({state: 'hidden'})
+  assert.equal(await main(page).getByRole('combobox', {name: '国家或地区', exact: true}).inputValue(), 'United Kingdom')
   await openPage(page, '首页')
   const journey = page.getByRole('region', {name: /申请旅程/})
-  const nextStep = button(journey, /核对下一步/)
+  const nextStep = button(journey.getByRole('list', {name: '申请里程碑'}), '等待')
   await tabTo(page, nextStep)
+  await visibleFocus(nextStep)
   await page.keyboard.press('Enter')
-  const plan = button(main(page), '计划与下一步')
-  await plan.waitFor()
-  assert.equal(await plan.getAttribute('aria-pressed'), 'true')
+  assert.equal(await nextStep.getAttribute('aria-expanded'), 'true')
+  await journey.locator('#home-milestone-detail').getByRole('heading', {name: '等待', exact: true}).waitFor()
 
   const workspaceMenu = page.locator('summary[aria-label="打开工作台菜单"]')
   await tabTo(page, workspaceMenu)
@@ -464,7 +473,7 @@ test('school lookup keeps typed queries local, exposes match status, and require
   assert.equal(await school.inputValue(), '郑州大学')
   await school.and(page.locator(':focus')).waitFor()
   await list.waitFor({state: 'hidden'})
-  await main(page).getByText(/Zhengzhou University.*河南.*郑州/).waitFor()
+  await main(page).getByText('河南 · 郑州 · 公办本科', {exact: true}).waitFor()
   assert.deepEqual(requests.slice(start).filter(path => !/^GET \/(?:_next|api\/profile)(?:\/|$)/.test(path)), [],
     'typing and selecting a local reference must not fetch resources or submit data')
   assert.deepEqual(lookupLeaks, [], 'typed school queries must not appear in local request paths, query strings, or bodies')
@@ -601,15 +610,18 @@ test('failed library requests and saved drafts expose text status without relyin
 
 test('catalogue labels distinguish unknown funding from the selected comparison row', options, async () => fixturePage(async page => {
   await openPage(page, '探索')
-  const search = main(page).getByRole('textbox', {name: '搜索大学、项目、学科或资助'})
+  const search = universitySearch(page)
   await search.waitFor()
   await contrast(search, '::placeholder')
-  await button(main(page), '项目与资助').press('Enter')
-  const row = main(page).getByRole('article').filter({hasText: '资助情况待核实'}).first()
-  const funding = row.getByText('资助情况待核实', {exact: true})
+  const {data} = await page.evaluate(async () => (await fetch('/api/catalogue?limit=100')).json())
+  const opportunity = data.entries.find(item => (item.catalogue?.funding_state ?? 'unknown') === 'unknown')
+  assert.ok(opportunity, 'Expected a catalogue opportunity with unknown funding')
+  await openRecord(page, opportunity)
+  const row = page.locator('.opportunity-detail')
+  const funding = row.getByText('资助情况待核实', {exact: true}).first()
   await funding.waitFor()
   await contrast(funding)
-  const bookmark = button(row, '收藏')
+  const bookmark = button(row, '收藏这个条目')
   const addedToShortlist = await bookmark.count() > 0
   if (addedToShortlist) await bookmark.press('Enter')
   await button(row, '取消收藏').waitFor()

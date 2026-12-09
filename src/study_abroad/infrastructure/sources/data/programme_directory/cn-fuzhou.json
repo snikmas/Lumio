@@ -1,0 +1,901 @@
+{
+  "schema_version": 1,
+  "key": "cn-fuzhou",
+  "sources": [
+    {
+      "key": "directory-f966753e7dd5",
+      "label": "福州大学招生考试中心：学院专业",
+      "url": "https://zsks.fzu.edu.cn/xyzy.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 99 accepted listings. Original source title: 福州大学招生考试中心：学院专业. Table/section headings: 福州大学招生考试中心：学院专业. Source link labels: 福州大学招生考试中心：学院专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. All named programme anchors in the 23 college groups were extracted, including named double-bachelor/joint-college and Quanzhou variants. Undergraduate admissions context only; no international eligibility or current intake is inferred. Undated list.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "电气工程及其自动化专业",
+      "name_zh": "电气工程及其自动化专业",
+      "level": "bachelor",
+      "unit": "电气工程与自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1022/1289.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "自动化专业",
+      "name_zh": "自动化专业",
+      "level": "bachelor",
+      "unit": "电气工程与自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1022/1290.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "智能电网信息工程专业",
+      "name_zh": "智能电网信息工程专业",
+      "level": "bachelor",
+      "unit": "电气工程与自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1022/1291.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "机器人工程专业",
+      "name_zh": "机器人工程专业",
+      "level": "bachelor",
+      "unit": "机械工程及自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1023/1287.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "材料成型及控制工程专业",
+      "name_zh": "材料成型及控制工程专业",
+      "level": "bachelor",
+      "unit": "机械工程及自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1023/1286.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "车辆工程专业",
+      "name_zh": "车辆工程专业",
+      "level": "bachelor",
+      "unit": "机械工程及自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1023/1285.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "机械设计制造及其自动化专业",
+      "name_zh": "机械设计制造及其自动化专业",
+      "level": "bachelor",
+      "unit": "机械工程及自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1023/1284.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "相关视频",
+      "name_zh": "相关视频",
+      "level": "bachelor",
+      "unit": "机械工程及自动化学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1023/1437.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "软件工程专业",
+      "name_zh": "软件工程专业",
+      "level": "bachelor",
+      "unit": "计算机与大数据学院（软件学院）",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1024/1282.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "人工智能专业",
+      "name_zh": "人工智能专业",
+      "level": "bachelor",
+      "unit": "计算机与大数据学院（软件学院）",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1024/1281.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "数据科学与大数据技术专业",
+      "name_zh": "数据科学与大数据技术专业",
+      "level": "bachelor",
+      "unit": "计算机与大数据学院（软件学院）",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1024/1280.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "信息安全专业",
+      "name_zh": "信息安全专业",
+      "level": "bachelor",
+      "unit": "计算机与大数据学院（软件学院）",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1024/1279.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "计算机科学与技术专业",
+      "name_zh": "计算机科学与技术专业",
+      "level": "bachelor",
+      "unit": "计算机与大数据学院（软件学院）",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1024/1278.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "数学与应用数学专业",
+      "name_zh": "数学与应用数学专业",
+      "level": "bachelor",
+      "unit": "数学与统计学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1041/1181.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "信息与计算科学专业",
+      "name_zh": "信息与计算科学专业",
+      "level": "bachelor",
+      "unit": "数学与统计学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1041/1180.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "统计学专业",
+      "name_zh": "统计学专业",
+      "level": "bachelor",
+      "unit": "数学与统计学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1041/1179.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "“给排水科学与工程+法学”双学士学位复合型人才培养项目",
+      "name_zh": "“给排水科学与工程+法学”双学士学位复合型人才培养项目",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/2654.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "智能建造专业",
+      "name_zh": "智能建造专业",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1276.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "交通工程专业",
+      "name_zh": "交通工程专业",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1275.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "工程管理专业",
+      "name_zh": "工程管理专业",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1274.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "给排水科学与工程专业",
+      "name_zh": "给排水科学与工程专业",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1273.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "水利水电工程专业",
+      "name_zh": "水利水电工程专业",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1271.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "土木工程专业",
+      "name_zh": "土木工程专业",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1270.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "相关视频",
+      "name_zh": "相关视频",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1025/1269.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "资源循环科学与工程专业",
+      "name_zh": "资源循环科学与工程专业",
+      "level": "bachelor",
+      "unit": "环境与安全工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1026/1267.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "人文地理与城乡规划专业",
+      "name_zh": "人文地理与城乡规划专业",
+      "level": "bachelor",
+      "unit": "环境与安全工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1026/1266.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "安全工程专业",
+      "name_zh": "安全工程专业",
+      "level": "bachelor",
+      "unit": "环境与安全工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1026/1264.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "环境工程专业",
+      "name_zh": "环境工程专业",
+      "level": "bachelor",
+      "unit": "环境与安全工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1026/1263.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "相关视频",
+      "name_zh": "相关视频",
+      "level": "bachelor",
+      "unit": "环境与安全工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1026/1262.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "生物医学工程专业",
+      "name_zh": "生物医学工程专业",
+      "level": "bachelor",
+      "unit": "生物科学与工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1027/1260.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "食品科学与工程专业",
+      "name_zh": "食品科学与工程专业",
+      "level": "bachelor",
+      "unit": "生物科学与工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1027/1259.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "生物工程专业",
+      "name_zh": "生物工程专业",
+      "level": "bachelor",
+      "unit": "生物科学与工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1027/1258.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "德语专业",
+      "name_zh": "德语专业",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1028/1256.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "日语专业",
+      "name_zh": "日语专业",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1028/1255.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "英语专业",
+      "name_zh": "英语专业",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1028/1254.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "量子信息科学专业",
+      "name_zh": "量子信息科学专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/2182.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "电子信息工程专业",
+      "name_zh": "电子信息工程专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/2181.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "应用物理学专业",
+      "name_zh": "应用物理学专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/1250.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "光电信息科学与工程专业",
+      "name_zh": "光电信息科学与工程专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/1249.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "集成电路设计与集成系统专业",
+      "name_zh": "集成电路设计与集成系统专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/1248.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "微电子科学与工程专业",
+      "name_zh": "微电子科学与工程专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/1247.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "电子科学与技术专业",
+      "name_zh": "电子科学与技术专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/1246.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "通信工程专业",
+      "name_zh": "通信工程专业",
+      "level": "bachelor",
+      "unit": "物理与信息工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1029/1245.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "风景园林专业",
+      "name_zh": "风景园林专业",
+      "level": "bachelor",
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1030/1243.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "城乡规划专业",
+      "name_zh": "城乡规划专业",
+      "level": "bachelor",
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1030/1242.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "建筑学专业",
+      "name_zh": "建筑学专业",
+      "level": "bachelor",
+      "unit": "建筑与城乡规划学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1030/1241.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "地质工程专业",
+      "name_zh": "地质工程专业",
+      "level": "bachelor",
+      "unit": "紫金地质与矿业学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1031/1239.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "矿物加工工程专业",
+      "name_zh": "矿物加工工程专业",
+      "level": "bachelor",
+      "unit": "紫金地质与矿业学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1031/1238.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "采矿工程专业",
+      "name_zh": "采矿工程专业",
+      "level": "bachelor",
+      "unit": "紫金地质与矿业学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1031/1237.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "资源勘查工程专业",
+      "name_zh": "资源勘查工程专业",
+      "level": "bachelor",
+      "unit": "紫金地质与矿业学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1031/1236.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "绘画专业",
+      "name_zh": "绘画专业",
+      "level": "bachelor",
+      "unit": "厦门工艺美术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1032/1232.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "工艺美术专业",
+      "name_zh": "工艺美术专业",
+      "level": "bachelor",
+      "unit": "厦门工艺美术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1032/1231.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "数字媒体艺术专业",
+      "name_zh": "数字媒体艺术专业",
+      "level": "bachelor",
+      "unit": "厦门工艺美术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1032/1230.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "产品设计专业",
+      "name_zh": "产品设计专业",
+      "level": "bachelor",
+      "unit": "厦门工艺美术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1032/1228.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "环境设计专业",
+      "name_zh": "环境设计专业",
+      "level": "bachelor",
+      "unit": "厦门工艺美术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1032/1227.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "视觉传达设计专业",
+      "name_zh": "视觉传达设计专业",
+      "level": "bachelor",
+      "unit": "厦门工艺美术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1032/1226.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "可持续能源专业",
+      "name_zh": "可持续能源专业",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1033/1723.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "高分子材料与工程专业",
+      "name_zh": "高分子材料与工程专业",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1033/1224.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "材料科学与工程专业",
+      "name_zh": "材料科学与工程专业",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1033/1223.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "知识产权专业",
+      "name_zh": "知识产权专业",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1034/2191.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "法学专业",
+      "name_zh": "法学专业",
+      "level": "bachelor",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1034/1221.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "音乐学专业",
+      "name_zh": "音乐学专业",
+      "level": "bachelor",
+      "unit": "人文社会科学学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1035/1220.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "应用心理学专业",
+      "name_zh": "应用心理学专业",
+      "level": "bachelor",
+      "unit": "人文社会科学学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1035/1219.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "汉语言文学专业",
+      "name_zh": "汉语言文学专业",
+      "level": "bachelor",
+      "unit": "人文社会科学学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1035/1218.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "社会学专业",
+      "name_zh": "社会学专业",
+      "level": "bachelor",
+      "unit": "人文社会科学学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1035/1217.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "“金融学+数据科学与大数据技术”双学士学位复合型人才培养项目",
+      "name_zh": "“金融学+数据科学与大数据技术”双学士学位复合型人才培养项目",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/2663.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "“会计学+数据科学与大数据技术”双学士学位复合型人才培养项目",
+      "name_zh": "“会计学+数据科学与大数据技术”双学士学位复合型人才培养项目",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/2662.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "“物流管理+数据科学与大数据技术”双学士学位复合型人才培养项目",
+      "name_zh": "“物流管理+数据科学与大数据技术”双学士学位复合型人才培养项目",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/2661.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "公共事业管理专业",
+      "name_zh": "公共事业管理专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1942.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "行政管理专业",
+      "name_zh": "行政管理专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1215.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "物流管理专业",
+      "name_zh": "物流管理专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1213.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "工业工程专业",
+      "name_zh": "工业工程专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1211.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "电子商务专业",
+      "name_zh": "电子商务专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1210.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "信息管理与信息系统专业",
+      "name_zh": "信息管理与信息系统专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1209.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "经济学专业",
+      "name_zh": "经济学专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1207.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "金融学专业",
+      "name_zh": "金融学专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1206.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "会计学专业",
+      "name_zh": "会计学专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1203.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "市场营销专业",
+      "name_zh": "市场营销专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1202.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "工商管理专业",
+      "name_zh": "工商管理专业",
+      "level": "bachelor",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1036/1201.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "过程装备与控制工程专业",
+      "name_zh": "过程装备与控制工程专业",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1037/1198.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "化学工程与工艺专业",
+      "name_zh": "化学工程与工艺专业",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1037/1197.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "相关视频",
+      "name_zh": "相关视频",
+      "level": "bachelor",
+      "unit": "化工学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1037/1196.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "制药工程专业",
+      "name_zh": "制药工程专业",
+      "level": "bachelor",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1038/1194.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "化学专业",
+      "name_zh": "化学专业",
+      "level": "bachelor",
+      "unit": "化学学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1038/1193.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "数字媒体技术（Multimedia, Mobile and Web Development）",
+      "level": "bachelor",
+      "unit": "梅努斯国际工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1039/1191.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "电子信息工程（Electronic Engineering）",
+      "level": "bachelor",
+      "unit": "梅努斯国际工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1039/1190.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "软件工程（Computer Science and Software Engineering）",
+      "level": "bachelor",
+      "unit": "梅努斯国际工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1039/1189.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "自动化（Robotics and Intelligent Devices）",
+      "level": "bachelor",
+      "unit": "梅努斯国际工程学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1039/1188.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1040/2664.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "微电子科学与工程专业（面向泉州）",
+      "name_zh": "微电子科学与工程专业（面向泉州）",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1040/2350.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "生物工程专业",
+      "name_zh": "生物工程专业",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1040/1495.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "物流管理专业",
+      "name_zh": "物流管理专业",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1040/1186.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "电子信息工程专业",
+      "name_zh": "电子信息工程专业",
+      "level": "bachelor",
+      "unit": "先进制造学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1040/1184.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "药学专业",
+      "name_zh": "药学专业",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1141/2352.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "临床医学专业",
+      "name_zh": "临床医学专业",
+      "level": "bachelor",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1141/2351.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "储能科学与工程专业",
+      "name_zh": "储能科学与工程专业",
+      "level": "bachelor",
+      "unit": "未来技术学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1161/2666.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "环境设计专业（中外合作办学，130503H）",
+      "level": "bachelor",
+      "unit": "中俄艺术与科技国际学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1181/2693.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "产品设计专业（中外合作办学，130504H）",
+      "level": "bachelor",
+      "unit": "中俄艺术与科技国际学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1181/2692.htm",
+      "source_key": "directory-f966753e7dd5"
+    },
+    {
+      "name": "数字媒体艺术专业（中外合作办学，130508H）",
+      "level": "bachelor",
+      "unit": "中俄艺术与科技国际学院",
+      "languages": [],
+      "url": "https://zsks.fzu.edu.cn/info/1181/2691.htm",
+      "source_key": "directory-f966753e7dd5"
+    }
+  ]
+}

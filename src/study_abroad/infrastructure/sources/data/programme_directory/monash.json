@@ -1,0 +1,5247 @@
+{
+  "schema_version": 1,
+  "key": "monash",
+  "sources": [
+    {
+      "key": "international-degree-finder",
+      "label": "Course finder for international students",
+      "url": "https://www.monash.edu/study/courses/find-a-course?international=true",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Course finder with the international-student filter selected.",
+      "audience": "international"
+    },
+    {
+      "key": "international-guidance",
+      "label": "International students",
+      "url": "https://www.monash.edu/study/international",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Course, admissions and student guidance for international applicants.",
+      "audience": "international"
+    },
+    {
+      "key": "international-ug-guide-2027",
+      "label": "Monash 2027 international undergraduate course guide",
+      "url": "https://www.monash.edu/__data/assets/pdf_file/0005/3941744/undergraduate-international-course-guide.pdf",
+      "scope": "Bachelor’s and named combined awards retrieved from the international undergraduate guide and matched to active CRICOS codes. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "international-grad-guide-2027",
+      "label": "Monash 2027 international graduate course guide",
+      "url": "https://www.monash.edu/__data/assets/pdf_file/0010/3945205/graduate-international-course-guide.pdf",
+      "scope": "Master’s and professional awards retrieved from the international graduate guide and matched to active CRICOS codes. Language and registration were checked against the Australian Department of Education’s CRICOS Courses.csv snapshot of 2 November 2026 where an exact course registration matched. Check the university for current availability.",
+      "audience": "international",
+      "checked_on": "2026-11-19",
+      "coverage": "partial"
+    },
+    {
+      "key": "graduate-research-apply",
+      "label": "Monash graduate research degree applications",
+      "url": "https://www.monash.edu/graduate-research/study/apply",
+      "scope": "Monash’s official master’s and PhD research pathways include faculty-specific entry routes and international graduate research advice.",
+      "audience": "general",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "international_admissions": {
+        "url": "https://www.monash.edu/study/international/graduate",
+        "scope": "Monash offers postgraduate coursework and research applications for international applicants."
+      }
+    },
+    {
+      "key": "handbook-2027-degrees",
+      "label": "Monash 2027 handbook degree entries",
+      "url": "https://handbook.monash.edu/sitemap.xml",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All 525 published 2027 course sitemap URLs were checked, with normal lowercase official URL variants also tried when uppercase sitemap requests failed. Degree-bearing titles and faculty/type metadata were retrieved where public responses succeeded; certificates, diplomas, non-award pathways and honorary/higher doctorates excluded. Some entries remain blocked or unavailable. Sitemap updates were published through 19 November 2026. Published handbook entries do not establish new-intake availability, international advertising or visa eligibility.",
+      "audience": "general"
+    },
+    {
+      "key": "handbook-2027-majors",
+      "label": "Monash 2027 handbook majors and specialisations",
+      "url": "https://handbook.monash.edu/sitemap.xml",
+      "checked_on": "2026-11-24",
+      "coverage": "partial",
+      "scope": "All 275 non-minor 2027 area-of-study sitemap URLs were checked. Exact Major, Extended major, UG specialisation, PG specialisation, Honours research area and named research-program titles are included. PG specialisations were checked against descriptions explicitly associating them with master’s awards; generic HDR programs without an identifiable degree level excluded. These are options within degrees and may have campus, cohort and prerequisite restrictions. Published handbook listing alone does not establish new-intake or applicant eligibility.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": null,
+      "url": null,
+      "languages": [],
+      "source_key": "graduate-research-apply"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "graduate-research-apply"
+    },
+    {
+      "name": "Doctor of Physiotherapy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Doctor of Podiatric Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Accounting",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Advanced Engineering",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Advanced Finance",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Advanced Nursing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Applied Econometrics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Applied Econometrics and Master of Advanced Finance",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Applied Marketing",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Bioinformatics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Business Analytics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Business Information Systems and Master of Global Business",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Business Information Systems and Master of Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Clinical Embryology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Commerce",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Communications and Media Studies",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Cultural and Creative Industries",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Economics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Educational and Developmental Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Educational Leadership",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Environment and Sustainability",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Financial Mathematics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Food Science and Agribusiness",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Genome Analytics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Geographical Information Science and Technology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Global Business and Master of Accounting",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Global Business and Master of Advanced Finance",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Global Business and Master of Applied Econometrics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Green Chemistry and Sustainable Technologies",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Health Data Analytics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Health Management",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of International Development Practice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Interpreting and Translation Studies",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Mathematics",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Occupational Therapy Practice",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Professional Psychology",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Regulation and Compliance",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Master of Social Work",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-grad-guide-2027"
+    },
+    {
+      "name": "Bachelor of Agentic Software Engineering (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Data Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Applied Data Science Advanced (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Art History and Curating",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence Advanced (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Biomedical Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Computer Science Advanced (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Criminology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Cybersecurity",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Digital Business",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Finance",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Fine Art",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Global Studies",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Health Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of International Relations",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Laws (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Learning Design and Technology",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Marketing",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Media Communication",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Medical Science and Doctor of Medicine",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Music",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nursing and Bachelor of Midwifery (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Nutrition Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Occupational Therapy (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Pharmaceutical Science Advanced (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Pharmacy (Honours) and Doctor of Pharmacy",
+      "level": "master",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Public Health",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Radiography and Medical Imaging (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science Advanced - Global Challenges (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Science Advanced - Research (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Bachelor of Speech Pathology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "url": null,
+      "languages": [
+        "English"
+      ],
+      "source_key": "international-ug-guide-2027"
+    },
+    {
+      "name": "Archaeology and ancient history (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACAH-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Archaeology and ancient history (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACAH-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Actuarial analytics (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACAN-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Accounting (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACCT-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Accounting (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACCT-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Accounting (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACCT-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Accountancy (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACCY-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Applied and computational mathematics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACMT-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Actuarial studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACTU-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Actuarial studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACTU-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Actuarial studies (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ACTU-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Anatomy and developmental biology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ADBG-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Anatomy and developmental biology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ADBG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Aerospace engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/AEEG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Agentic software engineering (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/AGSE-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Artificial intelligence algorithms and models (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/AIAM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Artificial intelligence (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/AINT-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Algorithms and software (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ALSO-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Anthropology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ANTH-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Applied artificial intelligence (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/APAI-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Applied microbiology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/APMB-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Astrophysics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ASPH-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Astrophysics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ASPH-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Astrophysics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ASPH-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Astrophysics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ASPH-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Atmospheric science (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ATMS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Atmospheric science (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ATMS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business administration studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BADS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business AI systems (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BAIS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business analytics for economics (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BALE-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business analytics and statistics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BAST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Bilingual business translation and communication (Chinese and English) (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BBTC-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business economics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BECO-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biomedical engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BENG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Banking and financial management (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BFMG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Behavioural commerce (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BHCM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Behavioural studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BHST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biochemistry (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BICH-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biochemistry (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BICH-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biochemistry (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BICH-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biotechnology (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BIOT-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biotechnology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BIOT-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Biotechnology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BIOT-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business law and taxation PhD program",
+      "level": "phd",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BLAWTAXP02",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business law, governance and regulatory risk (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BLGR-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business management (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BMAN-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Banking and finance (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BNFN-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Banking and finance (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BNFN-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business analytics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BUAN-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business analytics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BUAN-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business and commerce studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BUCO-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business law (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BULW-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BUST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Business studies (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/BUST-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Communications and media studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CAMS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Colloids and polymer technology (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CAPT-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Climate and atmospheric science (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CASC-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Climate and atmospheric science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CASC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Corporate environmental and sustainability management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CESM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemical engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHEG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemistry (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHEM-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemistry (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHEM-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemistry (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHEM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemistry for energy (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHEN-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemistry for health (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHHE-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chinese studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHIS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chinese studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHIS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Chemistry for sustainability (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CHSU-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Criminal law and forensics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CLAF-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Contemporary management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CMGM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Commercial and corporate law (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/COLW-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Communication (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/COMM-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Communication (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/COMM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Composition and music technology (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CPMT-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Computer science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CPSC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Computational science (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CPTL-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Computational science (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CPTL-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Computational science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CPTL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Criminology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CRIM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Civil engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CVEN-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Cybersecurity (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CYSC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Cybersecurity (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/CYSC-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Data analytics for business (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DABS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Data science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DASC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Data science (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DASC-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Decarbonisation and net zero (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DCNZ-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Digital learning (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DGLN-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Digital economy (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DIEC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Dispute resolution (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DIRE-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Digital marketing (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/DMKT-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics and business strategy (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EBST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economic analysis (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECAN-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Ecology and conservation biology (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECBI-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Ecology and conservation biology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECBI-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Ecology and conservation biology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECBI-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Early childhood education (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECED-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics and health (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECHT-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Econometrics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECNM-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Econometrics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECNM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECOS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECOS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECOS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Electrical and computer systems engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ECSE-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics and economic policy (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EECP-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Environmental earth science (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EESC-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Environmental earth science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EESC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Econometrics and business statistics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EMBS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Econometrics and business statistics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EMBS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Environmental engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ENEG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Master of Advanced Study (Engineering Research) program",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ENGP03",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Environment and governance (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ENGV-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Environmental science (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ENSC-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Environmental security (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ENSE-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Entrepreneurship (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ENTR-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Economics and strategy for business (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ESBU-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Earth science (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ESCN-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Earth science (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ESCN-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "European languages (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EURL-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "European languages (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EURL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Executive Health Management PhD program",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/EXECHTHP01",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Finance and economics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FECO-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "French and Francophone studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FFST-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Finance (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FINC-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Finance (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FINC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Financial analytics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FNAN-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Financial econometrics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FNET-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Financial and risk management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FNRM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "FinTech (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FNTC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Food science and business (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FSBS-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Film and screen studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FSST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Food science and technology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FSTC-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Film, television and screen studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FTVS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Film, television and screen studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/FTVS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Genomics and bioinformatics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GENB-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "General education studies (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GENEDSTU01",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Genetics and genomics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GENG-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Genetics and genomics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GENG-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Genetics and genomics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GENG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Geoscience (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GEOS-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Geoscience (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GEOS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Geography and sustainable societies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GESS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Geographical science (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GGSC-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Geographical science (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GGSC-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Geographical science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GGSC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Games and immersive media (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GIMM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Global Asia (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GLAS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Global Asia (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GLAS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Global studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GLBL-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Global studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GLBL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Gender studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GNST-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Gender studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GNST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "German studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GRMS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Global society and human rights (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/GSHR-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Health economics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HECO-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Health humanities (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HHUM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "History (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HIST-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "History (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HIST-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Health law and community (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HLAC-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Human pathology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HPTH-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Human pathology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HPTH-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Human resource management (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HRMG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Human rights and social justice (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/HRSJ-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Industrial AI and robotics engineering (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/IAIR-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Innovation and leadership (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/IALE-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Immunology (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/IMMU-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Immunology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/IMMU-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Immunology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/IMMU-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Indigenous studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/INDG-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Indigenous studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/INDG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Indonesian studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/INDO-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Indonesian studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/INDO-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Inclusive and special education (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/INSE-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "International studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/INTL-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "IoT systems and technologies (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ISTC-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "International business management (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ITBM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "International business (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ITBS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "International business (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ITBS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "International development and environment (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ITDE-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "International relations (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ITRL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Italian studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ITST-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Japanese studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/JPAN-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Japanese studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/JPAN-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Journalism (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/JRNL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Journalism (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/JRNL-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Korean studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/KORS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Korean studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/KORS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Linguistics and English language (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/LENL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Labour and employment law (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/LEPL-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Literary studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/LITR-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Literary studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/LITR-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Leadership for sustainable development (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/LSDV-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Materials engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MATE-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Mathematics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MATH-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Mathematics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MATH-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Medical bioscience (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MBSC-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Mechanical engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MCEG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Medicinal chemistry (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MCHM-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Medicinal chemistry (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MCHM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Marketing and communications (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MCMS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Media (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MDIA-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Macroeconomics and financial markets (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MEFM-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Management practice (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MGMP-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Management studies (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MGMS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Management (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MGMT-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Management (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MGMT-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MGMT-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Microbiology (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MICB-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Microbiology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MICB-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Microbiology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MICB-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Marketing science (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MKSC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Marketing (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MKTG-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Marketing (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MKTG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Marketing (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MKTG-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Marketing studies (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MKTS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Philosophy research master's program",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MPHILP01",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Mathematics and statistics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MTAS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Mathematical economics and econometrics (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MTEE-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Mathematical foundations of econometrics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MTFE-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Malaysia business and economics PhD program",
+      "level": "phd",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MUMBUSEC01",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Music (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MUSC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Music performance (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/MUSP-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Public relations (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PBRL-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physics of climate and weather (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PCAW-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Philosophy (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHIL-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Philosophy (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHIL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Philosophy (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHIL-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Public health and preventive medicine PhD program",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHPMP01",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Pharmacology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHRM-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Pharmacology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHRM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physiology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHSG-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physiology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHSG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHYS-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physics (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHYS-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHYS-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Physics (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PHYS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Plant sciences (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PLSC-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Plant sciences (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PLSC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Politics (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PLTC-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Politics and governance (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PLTG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Project management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PMGM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Pure mathematics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PMTH-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Popular music (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PPMS-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Probability and statistics (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PRST-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Public sector governance and regulation (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PSGR-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Psychology (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PSYG-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Psychology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/PSYG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Robotics and mechatronics engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/RBME-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Regenerative medicine (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/RMED-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Sociology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SCLG-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Screen (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SCRN-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Sustainable energy engineering (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SEEG-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Semiconductor and microsystems engineering (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SMEG-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Supply chain management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SPCM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Spanish and Latin American studies (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SPLA-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Sustainable business (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SSBS-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Sustainability and responsible management (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SSRM-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Smart and sustainable mobility (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SSSM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Strategic communications management (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/STCM-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Strategic management accounting (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/STMA-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Strategic marketing (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/STMK-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Strategic public relations (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/STPR-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Strategic public relations (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/STPR-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Software development (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SWDV-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Software engineering (UG specialisation)",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/SWEG-USPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Taxation (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TAXT-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Technology and innovation (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TCIV-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Transnational economic regulation (PG specialisation)",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TNER-PSPEC",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Tropical environmental biology (Extended major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TPEB-EXTN",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Tropical environmental biology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TPEB-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Tropical environmental biology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TPEB-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Theatre and performance (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TPMC-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Translational research PhD program",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/TRNSNLP01",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Zoology (Honours research area)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ZOOL-HRA",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Zoology (Major)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/aos/ZOOL-MAJ",
+      "source_key": "handbook-2027-majors"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0020",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia); Indonesia (Jakarta campus); Malaysia"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0029",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Peninsula (Australia); Clayton (Australia); Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0047",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Southbank; Clayton (Australia); Monash Medical Centre; Murdoch Children's Research Institute; Baker Institute; Peninsula (Australia); Warragul; Alfred Hospital (Australia); Burnet Institute; Bendigo; Caulfield (Australia); Peter MacCallum Cancer Centre; Notting Hill; Malaysia; Box Hill; Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0057",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0069",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0079",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Peninsula (Australia)"
+    },
+    {
+      "name": "Master of Reproductive Sciences",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0100",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Monash Medical Centre; Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0190",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia); Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Arts",
+      "level": "master",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/0498",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/1322",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia); Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/2625",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Parkville (Australia); Malaysia"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/2627",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Parkville (Australia)"
+    },
+    {
+      "name": "Master of Arts",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/2695",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia)"
+    },
+    {
+      "name": "Master of Science (Research)",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/2700",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Master of Fine Art",
+      "level": "master",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/2953",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Biomedical Science",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/2977",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Baker Institute; Monash Medical Centre; Clayton (Australia); Caulfield (Australia); Peter MacCallum Cancer Centre; Alfred Hospital (Australia); Box Hill; Southbank; Burnet Institute; Malaysia"
+    },
+    {
+      "name": "Master of Design (by Research)",
+      "level": "master",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3111",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3194",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia); Clayton (Australia); Caulfield (Australia); Malaysia"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3291",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia)"
+    },
+    {
+      "name": "Master of Engineering Science (Research)",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3292",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Malaysia"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3337",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3379",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3438",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Southbank; Caulfield (Australia); Notting Hill; Clayton (Australia); Peninsula (Australia); Box Hill; Peter MacCallum Cancer Centre; Baker Institute; Burnet Institute; Monash Medical Centre; Bendigo; Alfred Hospital (Australia); Warragul"
+    },
+    {
+      "name": "Master of Surgery",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3443",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia); Alfred Hospital (Australia); Clayton (Australia); Box Hill; Monash Medical Centre"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Warwick)",
+      "level": "phd",
+      "unit": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3471",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Parkville (Australia); Off campus: Australia (Other)"
+    },
+    {
+      "name": "Master of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3521",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Warwick)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3547",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Off campus: Australia (Other)"
+    },
+    {
+      "name": "Master of Educational and Developmental Psychology and Doctor of Philosophy",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/3736",
+      "source_key": "handbook-2027-degrees",
+      "additional_levels": [
+        "phd"
+      ],
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-Warwick)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4105",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Caulfield (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-Bologna)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4113",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-Southeast University)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4124",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-Warwick)",
+      "level": "phd",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4315",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Caulfield (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Warwick)",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4522",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Off campus: Australia (Other)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Southeast)",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4551",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Clinical Psychology)",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4585",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Clinical Neuropsychology)",
+      "level": "phd",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4586",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-Warwick)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4621",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-IITB)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4625",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - IITB)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4706",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash-Bayreuth)",
+      "level": "phd",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/4714",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Music",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a2003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Arts and Bachelor of Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A2004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Arts and Social Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A2006",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a2010",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Politics, Philosophy and Economics and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A2013",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Criminology and Policing",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a2014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Global Studies and Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A2015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Arts and Bachelor of Media Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A2019",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Media Communication and Bachelor of Music",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A2021",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Climate, Society and Economy",
+      "level": "bachelor",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a2023",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Bioethics",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Online: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Cultural and Creative Industries",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Journalism",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6008",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of International Relations and Master of Journalism",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A6011",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of International Sustainable Tourism Management",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6012",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Executive Master of Public Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A6014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Journalism (Double Masters with University of Warwick)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Interpreting and Translation Studies (Double Masters International)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6023",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Strategic Communications Management",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6030",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Public Policy and Management",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6033",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Public Policy (Double Masters with O.P. Jindal Global University)",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6037",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of International Development Practice (Double Masters with Tata Institute of Social Sciences)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A6038",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Marketing and Digital Communications",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6039",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Marketing and Digital Communications and Master of Cultural and Creative Industries",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A6041",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Public Policy and Management and Master of International Development Practice",
+      "level": "master",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a6043",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Public Policy and Management and Master of International Relations",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A6044",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus); Clayton (Australia)"
+    },
+    {
+      "name": "Master of Arts Research Training",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A7001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia); Malaysia"
+    },
+    {
+      "name": "Master of Arts (Research Training) (Monash - Southeast University)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/A7002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Suzhou (China, Southeast University–Monash joint school); Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Practice-based)",
+      "level": "phd",
+      "unit": "Faculty of Arts",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/a8001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Business Administration",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2008",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Business and Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2017",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Business and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2019",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Biomedical Science",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2021",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Music",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2022",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Business and Commerce and Bachelor of Digital Media and Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2027",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Accounting",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2029",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Actuarial Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2030",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2031",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2032",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Actuarial Science",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2033",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Finance",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2034",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Marketing and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2039",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Business and Bachelor of Accounting",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2040",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Marketing and Bachelor of Media Communication",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2044",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce and Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2047",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Business and Commerce and Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2048",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Digital Business",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b2049",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Malaysia"
+    },
+    {
+      "name": "Bachelor in Actuarial Analytics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2052",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2054",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Bachelor of Business and Bachelor of International Relations",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B2056",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Commerce (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b3701",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Clayton (Australia)"
+    },
+    {
+      "name": "Master of Banking and Finance",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of International Business",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6008",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Suzhou (China, Southeast University–Monash joint school)"
+    },
+    {
+      "name": "Master of Commerce",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6023",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Analytics",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6028",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Monash Online"
+    },
+    {
+      "name": "Master of Economics",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6030",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Applied Econometrics",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6036",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Management",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6041",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Regulation and Compliance",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6044",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Multi-modal: Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Applied Marketing",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6047",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Advanced Finance",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6048",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Management",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6049",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Management and Master of Regulation and Compliance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6050",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Multi-modal: Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Management and Master of Advanced Finance",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6051",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Management and Master of Accounting",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6053",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Business Management and Master of Human Resource Management",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6056",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Monash Online"
+    },
+    {
+      "name": "Master of Business Management and Master of Marketing and Digital Communications",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6058",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Monash Online"
+    },
+    {
+      "name": "Bachelor of Actuarial Science and Master of Actuarial Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6060",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Global Business",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6061",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Global Business and Master of Behaviour and Systemic Change",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6062",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Public Policy",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6065",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Accounting",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6066",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Applied Marketing",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6068",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Management and Master of Marketing and Digital Communications",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6072",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Management and Master of Public Policy and Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B6073",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Public Policy and Management",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6074",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Global Business and Master of Marketing and Digital Communications",
+      "level": "master",
+      "unit": "Faculty of Business and Economics",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/b6075",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus); Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Philosophy (Monash - Southeast University)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/B7001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Suzhou (China, Southeast University–Monash joint school); Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2000",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Information Technology and Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/C2003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence and Bachelor of Design",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2009",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence and Bachelor of Science",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2010",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of CyberAI (Industry Co-Lab)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Artificial Intelligence and Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c2015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Computer Science Advanced (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c3001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Computer Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/C3702",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Information Technology (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/C3703",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Information Technology",
+      "level": "master",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c6001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Cybersecurity",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/C6002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Business Information Systems",
+      "level": "master",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c6003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia)"
+    },
+    {
+      "name": "Master of Data Science",
+      "level": "master",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c6004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Clayton (Australia)"
+    },
+    {
+      "name": "Master of Applied Data Science",
+      "level": "master",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c6011",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Monash Online"
+    },
+    {
+      "name": "Master of Business Information Systems and Master of Global Business",
+      "level": "master",
+      "unit": "Faculty of Information Technology",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/c6015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education in Early Childhood",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d2002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Multi-modal: Singapore"
+    },
+    {
+      "name": "Bachelor of Learning Design and Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d2003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D30013",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary and Secondary Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D30014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary and Secondary Inclusive and Special Education",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d30015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary and Secondary Health and Physical Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D30016",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Secondary Health and Physical Education",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d30017",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Early Childhood and Primary Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D30018",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Secondary Education and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d30022",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary Education and Bachelor of Music",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d30041",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary Education and Bachelor of Science",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d30051",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Education (Honours) in Primary Education and Bachelor of Fine Art",
+      "level": "bachelor",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d30061",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Teaching in Early Childhood Education",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d60011",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Teaching in Primary and Secondary Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D60014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Teaching in Secondary Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D60016",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Education",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d6002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Online: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Counselling",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d6003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Multi-modal: Hong Kong, Singapore, Clayton (Australia)"
+    },
+    {
+      "name": "Master of Educational and Developmental Psychology",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d6007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Professional Psychology",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d6008",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Multi-modal: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Inclusive Education",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d6014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Online: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Applied Behaviour Analysis",
+      "level": "master",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d6015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Online: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Educational and Developmental Psychology Advanced",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/D6016",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Multi-modal: Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Education-focused creative work)",
+      "level": "phd",
+      "unit": "Faculty of Education",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/d8001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/E2000",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/E3005",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Science",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e3007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Architectural Design",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e3009",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e3010",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Engineering (Honours) and Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/E3011",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Industrial Chemical Engineering",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e6009",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Suzhou (China, Southeast University–Monash joint school); Clayton (Australia)"
+    },
+    {
+      "name": "Master of Professional Engineering",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e6011",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Advanced Materials and Manufacturing Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/E6012",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Suzhou (China, Southeast University–Monash joint school); Clayton (Australia)"
+    },
+    {
+      "name": "Master of Engineering",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e6014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Transport and Mobility Planning",
+      "level": "master",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e6016",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Bayreuth)",
+      "level": "phd",
+      "unit": "Faculty of Engineering",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/e8009",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Fine Art",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Fine Art and Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2006",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Fine Art and Bachelor of Business",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Design",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2010",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Bachelor of Design and Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/F2012",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Design and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/F2014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Architectural Studies and Bachelor of Fine Art",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2018",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Art History and Curating",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2021",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Art History and Curating and Bachelor of Media Communication",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/F2023",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Design and Bachelor of Global Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f2025",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Fine Art (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/F3701",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Architecture",
+      "level": "master",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f6001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Design",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/F6002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Design by Research (Monash – Southeast University)",
+      "level": "master",
+      "unit": "Faculty of Art, Design and Architecture",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/f7001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Suzhou (China, Southeast University–Monash joint school)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Warwick)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/F8001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/l3003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Biomedical Science",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/l3004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Commerce",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L3005",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L3007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Global Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/l3009",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Information Technology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L3010",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Politics, Philosophy and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L3013",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L3014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Art History and Curating",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L3016",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Laws (Honours) and Bachelor of Architectural Studies",
+      "level": "bachelor",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/l3017",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Laws",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/l6004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Monash Law Chambers"
+    },
+    {
+      "name": "Master of Laws and Master of Management",
+      "level": "master",
+      "unit": "Faculty of Law",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/l6015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Monash Law Chambers"
+    },
+    {
+      "name": "Master of Philosophy (Monash - Southeast)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L7001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Suzhou (China, Southeast University–Monash joint school); Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Philosophy (Monash - Southeast)",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/L8001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Psychology and Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/M2015",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Psychology and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m2019",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Allied Health",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m2022",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Wonthaggi; Mildura; Bairnsdale"
+    },
+    {
+      "name": "Bachelor of Occupational Therapy (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m3001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Nursing and Bachelor of Midwifery (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m3007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Biomedical Science (Honours)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/M3702",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Health Sciences (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m3706",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Alfred Hospital (Australia); Malaysia"
+    },
+    {
+      "name": "Bachelor of Paramedicine (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m3707",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia); Online: Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Psychology (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m3708",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Malaysia"
+    },
+    {
+      "name": "Bachelor of Midwifery Research (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m3709",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Peninsula (Australia)"
+    },
+    {
+      "name": "Master of Nutrition and Dietetics",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Radiation Therapy",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Medical Science and Doctor of Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/M6011 M6019",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Malaysia"
+    },
+    {
+      "name": "Master of Social Work",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6012",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Caulfield (Australia); Multi-modal: Caulfield (Australia)"
+    },
+    {
+      "name": "Master of Addictive Behaviours",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6014",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Occupational Therapy Practice",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6017",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Bachelor of Medical Science and Doctor of Medicine",
+      "level": "bachelor",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6018",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Mildura; Gippsland"
+    },
+    {
+      "name": "Master of Public Health",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6021",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Monash Online"
+    },
+    {
+      "name": "Master of Biostatistics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/M6025",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Alfred Hospital (Australia)"
+    },
+    {
+      "name": "Master of Clinical Research",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6028",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Alfred Hospital (Australia); Multi-modal: Alfred Hospital (Australia)"
+    },
+    {
+      "name": "Master of Biotechnology",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6030",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Malaysia; Suzhou (China, Southeast University–Monash joint school)"
+    },
+    {
+      "name": "Master of Advanced Clinical Nursing",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6031",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia); Peninsula (Australia); Multi-modal: Clayton (Australia), Peninsula (Australia)"
+    },
+    {
+      "name": "Master of Health Professions Education",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6038",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Clayton (Australia)"
+    },
+    {
+      "name": "Master of Clinical Simulation",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6039",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Clayton (Australia)"
+    },
+    {
+      "name": "Doctor of Podiatric Medicine",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/M6043",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Peninsula (Australia)"
+    },
+    {
+      "name": "Master of Paramedic Practitioner",
+      "level": "master",
+      "unit": "Faculty of Medicine, Nursing and Health Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/m6048",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Multi-modal: Peninsula (Australia)"
+    },
+    {
+      "name": "Master of Cardiovascular Perfusion",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/M6050",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Online: Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Pharmaceutical Science Advanced (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/p3002",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Parkville (Australia)"
+    },
+    {
+      "name": "Bachelor of Pharmaceutical Science (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/p3701",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia; Parkville (Australia)"
+    },
+    {
+      "name": "Bachelor of Pharmacy (Honours) and Doctor of Pharmacy",
+      "level": "bachelor",
+      "unit": "Faculty of Pharmacy and Pharmaceutical Sciences",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/p6007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Parkville (Australia)"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/S2004",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Science and Bachelor of Arts",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/S2006",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Medical Bioscience",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/s2008",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Food Science and Technology",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/s2009",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Malaysia"
+    },
+    {
+      "name": "Bachelor of Science Advanced - Global Challenges (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/s3001",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Bachelor of Applied Data Science Advanced (Honours)",
+      "level": "bachelor",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/s3003",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/S6000",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Geographical Information Science and Technology",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/s6007",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    },
+    {
+      "name": "Master of Sustainability",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/S6010",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Indonesia (Jakarta campus)"
+    },
+    {
+      "name": "Master of Behaviour and Systemic Change",
+      "level": "master",
+      "unit": "Faculty of Science",
+      "languages": [],
+      "url": "https://handbook.monash.edu/2027/courses/s6011",
+      "source_key": "handbook-2027-degrees",
+      "campus": "Clayton (Australia)"
+    }
+  ]
+}

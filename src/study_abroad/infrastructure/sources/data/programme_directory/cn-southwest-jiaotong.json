@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "key": "cn-southwest-jiaotong",
+  "sources": [
+    {
+      "key": "directory-819513b28bc9",
+      "label": "西南交通大学2026/2027学年“丝绸之路”中国政府奖学金项目招生简章（CSC Type B） Southwest Jiaotong University Chinese Government Scholarship Program for the 2026/2027 Academic Year - Silk Road Scholarship Program（CSC Type B）-西南交通大学国际教育学院",
+      "url": "https://sie.swjtu.edu.cn/info/1029/3192.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 西南交通大学2026/2027学年“丝绸之路”中国政府奖学金项目招生简章（CSC Type B） Southwest Jiaotong University Chinese Government Scholarship Program for the 2026/2027 Academic Year - Silk Road Scholarship Program（CSC Type B）-西南交通大学国际教育学院. Table/section headings: as published. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9232ad30d4f9",
+      "label": "西南交通大学2026年全日制普通本科招生章程-西南交通大学本科招生网",
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 12 accepted listings. Original source title: 西南交通大学2026年全日制普通本科招生章程-西南交通大学本科招生网. Table/section headings: 西南交通大学2026年全日制普通本科招生章程. Source link labels: 西南交通大学2026年全日制普通本科招生章程 2026-05-28. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-6026058ae329",
+      "label": "西南交通大学2026年第二学士学位招生简章-西南交通大学本科招生网",
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2759.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 5 accepted listings. Original source title: 西南交通大学2026年第二学士学位招生简章-西南交通大学本科招生网. Table/section headings: 西南交通大学2026年第二学士学位招生简章. Source link labels: 西南交通大学2026年第二学士学位招生简章 2026-05-17. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-39aae7094c8d",
+      "label": "西南交通大学2025年全日制普通本科招生章程-西南交通大学本科招生网",
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 15 accepted listings. Original source title: 西南交通大学2025年全日制普通本科招生章程-西南交通大学本科招生网. Table/section headings: 西南交通大学2025年全日制普通本科招生章程. Source link labels: 西南交通大学2025年全日制普通本科招生章程 2025-05-29. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-6dcb8d130e84",
+      "label": "西南交通大学2025年高校专项计划招生简章-西南交通大学本科招生网",
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 6 accepted listings. Original source title: 西南交通大学2025年高校专项计划招生简章-西南交通大学本科招生网. Table/section headings: 西南交通大学2025年高校专项计划招生简章. Source link labels: 西南交通大学2025年高校专项计划招生简章 2025-03-31. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-1360f04c7ca0",
+      "label": "本科专业-西南交通大学国际教育学院",
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 36 accepted listings. Original source title: 本科专业-西南交通大学国际教育学院. Table/section headings: as published. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "交通运输规划与管理",
+      "name_zh": "交通运输规划与管理",
+      "name_en": "Transportation Planning and Management",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1029/3192.htm",
+      "source_key": "directory-819513b28bc9"
+    },
+    {
+      "name": "机械工程",
+      "name_zh": "机械工程",
+      "name_en": "Mechanical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1029/3192.htm",
+      "source_key": "directory-819513b28bc9"
+    },
+    {
+      "name": "道路与铁道工程",
+      "name_zh": "道路与铁道工程",
+      "name_en": "Road and Railway Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1029/3192.htm",
+      "source_key": "directory-819513b28bc9"
+    },
+    {
+      "name": "电气工程",
+      "name_zh": "电气工程",
+      "name_en": "Electrical Engineering",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1029/3192.htm",
+      "source_key": "directory-819513b28bc9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "name_en": "Computer Science and Technology",
+      "level": null,
+      "unit": null,
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1029/3192.htm",
+      "source_key": "directory-819513b28bc9"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "高分子材料与工程(中外合作办学)",
+      "name_zh": "高分子材料与工程(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "环境工程(中外合作办学)",
+      "name_zh": "环境工程(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "设计学类",
+      "name_zh": "设计学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2799.htm",
+      "admissions_note": "2026 published table: 备注: 不招色盲、单色识别不全",
+      "source_key": "directory-9232ad30d4f9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2759.htm",
+      "source_key": "directory-6026058ae329"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2759.htm",
+      "source_key": "directory-6026058ae329"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2759.htm",
+      "source_key": "directory-6026058ae329"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2759.htm",
+      "source_key": "directory-6026058ae329"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2759.htm",
+      "source_key": "directory-6026058ae329"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "高分子材料与工程(中外合作办学)",
+      "name_zh": "高分子材料与工程(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "环境工程(中外合作办学)",
+      "name_zh": "环境工程(中外合作办学)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "生物信息学",
+      "name_zh": "生物信息学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "应用心理学",
+      "name_zh": "应用心理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色弱、色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "设计学类",
+      "name_zh": "设计学类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招色盲、单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "工商管理类",
+      "name_zh": "工商管理类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "工程造价",
+      "name_zh": "工程造价",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2619.htm",
+      "admissions_note": "2025 published table: 备注: 不招单色识别不全",
+      "source_key": "directory-39aae7094c8d"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "source_key": "directory-6dcb8d130e84"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "source_key": "directory-6dcb8d130e84"
+    },
+    {
+      "name": "智能地球探测",
+      "name_zh": "智能地球探测",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "source_key": "directory-6dcb8d130e84"
+    },
+    {
+      "name": "建筑类",
+      "name_zh": "建筑类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "source_key": "directory-6dcb8d130e84"
+    },
+    {
+      "name": "工商管理类",
+      "name_zh": "工商管理类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "source_key": "directory-6dcb8d130e84"
+    },
+    {
+      "name": "经济与贸易类",
+      "name_zh": "经济与贸易类",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://zhaosheng.swjtu.edu.cn/info/1047/2589.htm",
+      "source_key": "directory-6dcb8d130e84"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "建筑学，城乡规划学",
+      "name_zh": "建筑学，城乡规划学",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "测绘工程,环境工程，地质工程",
+      "name_zh": "测绘工程,环境工程，地质工程",
+      "level": "bachelor",
+      "unit": "地球科学与环境工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "机械设计制造及其自动化,建筑环境与能源应用工程,车辆工程",
+      "name_zh": "机械设计制造及其自动化,建筑环境与能源应用工程,车辆工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "电气工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "交通运输工程",
+      "name_zh": "交通运输工程",
+      "level": "bachelor",
+      "unit": "交通运输与物流学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "测绘工程,环境工程",
+      "name_zh": "测绘工程,环境工程",
+      "level": "bachelor",
+      "unit": "地球科学与环境工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "材料科学与工程,材料成型与控制工程",
+      "name_zh": "材料科学与工程,材料成型与控制工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "英语语言文学",
+      "name_zh": "英语语言文学",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "传播学",
+      "name_zh": "传播学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "力学与工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "机械工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "电子信息",
+      "name_zh": "电子信息",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "轨道交通信号与控制",
+      "name_zh": "轨道交通信号与控制",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "地球科学与环境工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "地球科学与环境工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "交通运输",
+      "name_zh": "交通运输",
+      "level": "bachelor",
+      "unit": "交通运输与物流学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "交通工程",
+      "name_zh": "交通工程",
+      "level": "bachelor",
+      "unit": "交通运输与物流学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": "公共管理与政法学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "物流工程",
+      "name_zh": "物流工程",
+      "level": "bachelor",
+      "unit": "交通运输与物流学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "产品设计",
+      "name_zh": "产品设计",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "公共管理与政法学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "中国语言文学",
+      "name_zh": "中国语言文学",
+      "level": "bachelor",
+      "unit": "人文学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "德语语言文学",
+      "name_zh": "德语语言文学",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "电气学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "信息科学与技术学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": "建筑与设计学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "生命科学与工程学院",
+      "languages": [],
+      "url": "https://sie.swjtu.edu.cn/info/1047/1388.htm",
+      "source_key": "directory-1360f04c7ca0"
+    }
+  ]
+}

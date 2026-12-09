@@ -18,6 +18,15 @@ from study_abroad.infrastructure.private_files import (
 _migration_lock = Lock()
 
 
+def sqlite_storage_busy(error: Exception) -> bool:
+    """Classify SQLite BUSY by code without exposing database statements."""
+    original = getattr(error, "orig", error)
+    code = getattr(original, "sqlite_errorcode", None)
+    return isinstance(original, sqlite3.OperationalError) and (
+        isinstance(code, int) and code & 0xFF == sqlite3.SQLITE_BUSY
+    )
+
+
 def _secure_database(path: Path) -> Path:
     path = Path(path)
     if path.is_symlink():

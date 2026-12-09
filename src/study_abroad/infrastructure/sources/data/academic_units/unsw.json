@@ -1,0 +1,388 @@
+{
+  "schema_version": 1,
+  "key": "unsw",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Our faculties & schools | About us - UNSW Sydney",
+      "url": "https://www.unsw.edu.au/about-us/excellence/faculties-schools",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Faculties and schools on UNSW’s official list, including the separate Canberra campus. The Bengaluru campus and pathway college are outside this Australian academic structure extract."
+    },
+    {
+      "key": "law-justice-schools",
+      "label": "UNSW Law & Justice schools",
+      "url": "https://www.unsw.edu.au/law-justice/about-us/schools",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "The three academic schools within UNSW Law & Justice."
+    }
+  ],
+  "units": [
+    {
+      "name": "Arts, Design & Architecture",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Art & Design",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Design & Architecture"
+    },
+    {
+      "name": "Built Environment",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Design & Architecture"
+    },
+    {
+      "name": "Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Design & Architecture"
+    },
+    {
+      "name": "The Arts & Media",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Design & Architecture"
+    },
+    {
+      "name": "Humanities & Languages",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Design & Architecture"
+    },
+    {
+      "name": "Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Arts, Design & Architecture"
+    },
+    {
+      "name": "UNSW Business School",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Australian Graduate School of Management–AGSM",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Accounting, Auditing & Taxation",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Banking and Finance",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Economics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Information Systems and Technology Management",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Management & Governance",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Marketing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Risk and Actuarial",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Business School"
+    },
+    {
+      "name": "Engineering",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Australian Graduate School of Engineering (AGSE)",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Biomedical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Chemical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Civil and Environmental Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Computer Science and Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Electrical Engineering and Telecommunications",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Mechanical and Manufacturing Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Minerals and Energy Resources Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "Photovoltaic and Renewable Energy Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Engineering"
+    },
+    {
+      "name": "UNSW Law & Justice",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "UNSW Medicine & Health",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Clinical Medicine",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Medicine & Health"
+    },
+    {
+      "name": "School of Population Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Medicine & Health"
+    },
+    {
+      "name": "School of Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Medicine & Health"
+    },
+    {
+      "name": "School of Optometry and Vision Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Medicine & Health"
+    },
+    {
+      "name": "School of Biomedical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Medicine & Health"
+    },
+    {
+      "name": "UNSW Science",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Aviation",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Biological, Earth and Environmental Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Biotechnology and Biomolecular Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Chemistry",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Materials Science and Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Mathematics and Statistics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Physics",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Science"
+    },
+    {
+      "name": "UNSW Canberra",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Business",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Canberra"
+    },
+    {
+      "name": "School of Engineering & Technology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Canberra"
+    },
+    {
+      "name": "School of Humanities & Social Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Canberra"
+    },
+    {
+      "name": "School of Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Canberra"
+    },
+    {
+      "name": "School of Systems & Computing",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Canberra"
+    },
+    {
+      "name": "Canberra School of Professional Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "UNSW Canberra"
+    },
+    {
+      "name": "School of Global and Public Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "law-justice-schools",
+      "parent": "UNSW Law & Justice"
+    },
+    {
+      "name": "School of Law, Society and Criminology",
+      "kind": "school",
+      "url": null,
+      "source_key": "law-justice-schools",
+      "parent": "UNSW Law & Justice"
+    },
+    {
+      "name": "School of Private and Commercial Law",
+      "kind": "school",
+      "url": null,
+      "source_key": "law-justice-schools",
+      "parent": "UNSW Law & Justice"
+    }
+  ]
+}

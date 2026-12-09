@@ -58,7 +58,7 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
         assert len(data["entries"]) == 25
         assert data["total_count"] >= 56
         assert data["next_offset"] == 25
-        assert "50 universities" in data["coverage"]
+        assert "Chinese 985/211 institution identities" in data["coverage"]
         assert not data["preparation"]["available"]
         assert data["preparation"]["mode"] == "fixture"
         programme = c.get(f"/api/catalogue/{PROGRAMME_ID}").json()["data"]
@@ -92,14 +92,19 @@ def test_official_catalogue_exact_coverage_funding_costs_and_filters(tmp_path):
             >= 1
         )
         universities = c.get("/api/catalogue/universities").json()["data"]
-        assert len(universities) == len({row["university_id"] for row in universities}) == 50
+        assert len(universities) == len({row["university_id"] for row in universities}) == 165
         manchester = next(row for row in universities if row["university_id"] == str(UNIVERSITY_ID))
         assert manchester["name"] == "The University of Manchester"
         assert manchester["name_zh"] == "曼彻斯特大学"
         assert manchester["programme_ids"] == [str(PROGRAMME_ID)]
         assert manchester["award_ids"] == [str(AWARD_ID)]
         university = c.get(f"/api/catalogue/universities/{UNIVERSITY_ID}").json()["data"]
-        assert {key: value for key, value in university.items() if key != "entries"} == manchester
+        assert {
+            key: value for key, value in university.items()
+            if key not in {"entries", "enrichment", "enrichment_status"}
+        } == manchester
+        assert university["enrichment_status"] == "available"
+        assert university["enrichment"]["key"] == "manchester"
         assert {item["opportunity_id"] for item in university["entries"]} == {
             str(PROGRAMME_ID),
             str(AWARD_ID),
@@ -261,3 +266,190 @@ def test_concurrent_note_edits_and_unsave_resave_reject_old_revision(tmp_path):
     with pytest.raises(ChatError, match="another tab"):
         service.save(PROGRAMME_ID, expected_revision=current["revision"], note="Old tab edit")
     assert service.saved()[0]["note"] == "New saved record"
+
+
+def test_undo_removal_atomically_restores_note_watch_and_new_revision_across_restart(tmp_path):
+    rt = runtime(tmp_path)
+    with client(rt) as api:
+        original = write(api, note="Synthetic saved note").json()["data"]
+        assert (
+            api.patch(
+                f"/api/deadline-notifications/watch/{PROGRAMME_ID}", json={"watch": True}
+            ).status_code
+            == 200
+        )
+        removed = api.delete(
+            f"/api/saved/{PROGRAMME_ID}",
+            params={"action_id": str(uuid4()), "expected_revision": original["revision"]},
+        ).json()["data"]
+        assert api.get("/api/deadline-notifications").json()["data"]["watched_saved_ids"] == []
+    with client(runtime(tmp_path)) as api:
+        body = {"action_id": str(uuid4()), "undo_id": removed["undo_id"]}
+        assert (
+            api.post(
+                f"/api/saved/{PROGRAMME_ID}/undo", json=body, headers={"X-CSRF-Token": "bad"}
+            ).status_code
+            == 403
+        )
+        response = api.post(f"/api/saved/{PROGRAMME_ID}/undo", json=body)
+        assert response.status_code == 200
+        restored = response.json()["data"]
+        assert restored["note"] == original["note"] and restored["snapshot"] == original["snapshot"]
+        assert restored["revision"] != original["revision"]
+        assert api.post(f"/api/saved/{PROGRAMME_ID}/undo", json=body).json() == response.json()
+        assert api.get("/api/deadline-notifications").json()["data"]["watched_saved_ids"] == [
+            str(PROGRAMME_ID)
+        ]
+        assert write(api, revision=original["revision"], note="Stale edit").status_code == 409
+
+
+def test_undo_never_overwrites_a_later_save_or_accepts_a_superseded_token(tmp_path):
+    with client(runtime(tmp_path)) as api:
+        initial = write(api, note="Old").json()["data"]
+        old = api.delete(
+            f"/api/saved/{PROGRAMME_ID}",
+            params={"action_id": str(uuid4()), "expected_revision": initial["revision"]},
+        ).json()["data"]
+        latest = write(api, note="Newer tab").json()["data"]
+
+        def undo(token):
+            return api.post(
+                f"/api/saved/{PROGRAMME_ID}/undo",
+                json={"action_id": str(uuid4()), "undo_id": token},
+            )
+
+        assert undo(old["undo_id"]).status_code == 409
+        assert api.get("/api/saved").json()["data"][0]["note"] == "Newer tab"
+        recent = api.delete(
+            f"/api/saved/{PROGRAMME_ID}",
+            params={"action_id": str(uuid4()), "expected_revision": latest["revision"]},
+        ).json()["data"]
+        assert undo(old["undo_id"]).status_code == 409
+        assert undo(recent["undo_id"]).json()["data"]["note"] == "Newer tab"
+
+
+def test_undo_expiry_and_concurrent_restore_preserve_latest_state(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    from study_abroad.agent.chat import ChatError
+
+    now = [CHECKED_AT]
+    service = DiscoveryService(BrowserWorkspace(runtime(tmp_path)), clock=lambda: now[0])
+    saved = service.save(PROGRAMME_ID, expected_revision=0, note="Keep")
+    removed = service.unsave(PROGRAMME_ID, expected_revision=saved["revision"])
+    from uuid import UUID
+
+    token = UUID(removed["undo_id"])
+
+    def restore():
+        try:
+            return service.undo_unsave(PROGRAMME_ID, undo_id=token)
+        except ChatError as error:
+            return error.code
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        outcomes = list(pool.map(lambda _: restore(), range(2)))
+    assert sum(isinstance(item, dict) for item in outcomes) == 1
+    assert outcomes.count("saved_conflict") == 1
+    saved = service.saved()[0]
+    removed = service.unsave(PROGRAMME_ID, expected_revision=saved["revision"])
+    now[0] += timedelta(minutes=5)
+    with pytest.raises(ChatError, match="no longer be undone"):
+        service.undo_unsave(PROGRAMME_ID, undo_id=UUID(removed["undo_id"]))
+    assert service.saved() == []
+    with service.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+        from study_abroad.domain.workflow import BookmarkRemoval
+
+        assert tx.list("bookmark_undo", BookmarkRemoval) == []
+
+
+def test_bookmark_undo_migration_preserves_existing_records_and_guards_downgrade(tmp_path):
+    import sqlite3
+    from pathlib import Path
+    from uuid import uuid4
+
+    from alembic import command
+    from alembic.config import Config
+
+    rt = runtime(tmp_path)
+    service = DiscoveryService(BrowserWorkspace(rt))
+    saved = service.save(PROGRAMME_ID, expected_revision=0, note="Preserve through upgrade")
+    config = Config()
+    config.set_main_option(
+        "script_location",
+        str(
+            Path(__file__).resolve().parents[1]
+            / "src/study_abroad/infrastructure/persistence/migrations"
+        ),
+    )
+    config.set_main_option("sqlalchemy.url", f"sqlite:///{rt.applications.path}")
+    command.downgrade(config, "0014")
+    command.upgrade(config, "0016")
+    review_id = uuid4().hex
+    review_payload = '{"evidence":"official programme page"}'
+    with sqlite3.connect(rt.applications.path) as db:
+        db.execute(
+            "INSERT INTO workflow_records (kind, record_id, payload) VALUES (?, ?, ?)",
+            ("manual_source_review", review_id, review_payload),
+        )
+    command.upgrade(config, "head")
+    assert service.saved()[0]["note"] == saved["note"]
+    with sqlite3.connect(rt.applications.path) as db:
+        assert db.execute(
+            "SELECT payload FROM workflow_records WHERE kind = ? AND record_id = ?",
+            ("manual_source_review", review_id),
+        ).fetchone() == (review_payload,)
+    command.downgrade(config, "0016")
+    command.upgrade(config, "head")
+    service.unsave(PROGRAMME_ID, expected_revision=saved["revision"])
+    with pytest.raises(RuntimeError, match="refusing to discard restorable notes"):
+        command.downgrade(config, "0016")
+
+
+def test_legacy_bookmark_writes_invalidate_old_undo_receipts(tmp_path):
+    from uuid import UUID
+
+    from study_abroad.agent.chat import ChatError
+
+    workspace = BrowserWorkspace(runtime(tmp_path))
+    service = DiscoveryService(workspace)
+    saved = service.save(PROGRAMME_ID, expected_revision=0, note="Old personal note")
+    removal = service.unsave(PROGRAMME_ID, expected_revision=saved["revision"])
+    # Legacy workflow callers share this persistence seam without the browser service.
+    with workspace.workflow() as workflow, workflow.records.transaction() as tx:
+        tx.put("bookmark", PROGRAMME_ID, service.get(PROGRAMME_ID))
+        tx.remove_bookmark(PROGRAMME_ID)
+    with pytest.raises(ChatError, match="no longer be undone"):
+        service.undo_unsave(PROGRAMME_ID, undo_id=UUID(removal["undo_id"]))
+    assert service.saved() == []
+
+
+def test_university_bookmarks_are_idempotent_and_survive_browser_restart(tmp_path):
+    workspace = tmp_path / "applicant"
+    workspace.mkdir()
+    url = f"/api/saved/universities/{UNIVERSITY_ID}"
+    with client(runtime(workspace)) as c:
+        assert c.get("/api/saved/universities").json() == {"ok": True, "data": []}
+        assert c.put(f"/api/saved/universities/{uuid4()}").status_code == 404
+        saved = c.put(url)
+        assert saved.status_code == 200
+        assert saved.json() == c.put(url).json()
+        university = saved.json()["data"]
+        assert university["saved"] is True
+        assert university["university_id"] == str(UNIVERSITY_ID)
+        assert write(c, note="Keep the programme note").status_code == 200
+
+    with client(runtime(tmp_path / "other-applicant")) as other:
+        assert other.get("/api/saved/universities").json() == {"ok": True, "data": []}
+
+    with client(runtime(workspace)) as restarted:
+        assert restarted.get("/api/saved/universities").json()["data"] == [
+            {"university_id": str(UNIVERSITY_ID), "saved_at": university["saved_at"]}
+        ]
+        assert restarted.get(f"/api/catalogue/universities/{UNIVERSITY_ID}").status_code == 200
+        removed = restarted.delete(url)
+        assert removed.status_code == 200
+        assert removed.json() == restarted.delete(url).json()
+        assert removed.json()["data"] == {"university_id": str(UNIVERSITY_ID), "saved": False}
+        assert restarted.get("/api/saved/universities").json()["data"] == []
+        assert restarted.get("/api/saved").json()["data"][0]["note"] == "Keep the programme note"

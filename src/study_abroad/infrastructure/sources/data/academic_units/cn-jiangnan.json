@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "key": "cn-jiangnan",
+  "sources": [
+    {
+      "key": "directory-6fb01ea3d3b9",
+      "label": "本科项目-留学江南",
+      "url": "https://studyabroad.jiangnan.edu.cn/zs/bkxm.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 38 accepted listings. Original source title: 本科项目-留学江南. Table/section headings: 招生. Source link labels: Official university admissions/scholarship page; programme links investigated. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    },
+    {
+      "key": "directory-6738a4994618",
+      "label": "江南大学2026年面向港澳台地区招收硕士研究生专业目录 — 江南大学2026年面向港澳台地区招收硕士研究生专业目录 学院 备注 学院名称 专业代码 专业名称 学制 研究方向 初试考试科目 复试科目 附加报考条件 — 江南大学2026年面向港澳台地区招收硕士研究生专业目录",
+      "url": "https://yz.jiangnan.edu.cn/jiangnandaxue2026nianmianxianggangaotaidiquzhaoshoushuoshiyanjiushengzhuanyemulu.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 123 accepted listings. Original source title: 江南大学2026年面向港澳台地区招收硕士研究生专业目录 — 江南大学2026年面向港澳台地区招收硕士研究生专业目录 学院 备注 学院名称 专业代码 专业名称 学制 研究方向 初试考试科目 复试科目 附加报考条件 — 江南大学2026年面向港澳台地区招收硕士研究生专业目录. Table/section headings: 江南大学2026年面向港澳台地区招收硕士研究生专业目录 — 江南大学2026年面向港澳台地区招收硕士研究生专业目录 学院 备注 学院名称 专业代码 专业名称 学制 研究方向 初试考试科目 复试科目 附加报考条件 — 江南大学2026年面向港澳台地区招收硕士研究生专业目录. Source link labels: 江南大学2026年面向港澳台地区招收硕士研究生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    },
+    {
+      "key": "directory-49abf7af3c10",
+      "label": "江南大学2026年面向港澳台地区招收博士研究生专业目录 — 江南大学 2026 年香港、澳门、台湾地区招收博士研究生专业目录 说明：我校博士研究生学制均为 4 年。 初试考试 — 江南大学 2026 年香港、澳门、台湾地区招收博士研究生专业目录",
+      "url": "https://yz.jiangnan.edu.cn/jiangnandaxue2026nianmianxianggangaotaidiquzhaoshouboshiyanjiushengzhuanyemulu.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 23 accepted listings. Original source title: 江南大学2026年面向港澳台地区招收博士研究生专业目录 — 江南大学 2026 年香港、澳门、台湾地区招收博士研究生专业目录 说明：我校博士研究生学制均为 4 年。 初试考试 — 江南大学 2026 年香港、澳门、台湾地区招收博士研究生专业目录. Table/section headings: 江南大学2026年面向港澳台地区招收博士研究生专业目录 — 江南大学 2026 年香港、澳门、台湾地区招收博士研究生专业目录 说明：我校博士研究生学制均为 4 年。 初试考试 — 江南大学 2026 年香港、澳门、台湾地区招收博士研究生专业目录. Source link labels: 江南大学2026年面向港澳台地区招收博士研究生专业目录. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted. This is an eligibility-/route-specific listing; the named route is not a university-wide intake catalogue."
+    }
+  ],
+  "units": [
+    {
+      "name": "001食品学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "002生物工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "003设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "006化学与材料工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "008机械工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "009商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "012理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "019物联网工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "024马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "028无锡医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "030纺织科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "031人工智能与计算机学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "033生命科学与健康工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "035环境与生态学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "036纤维工程与装备技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-49abf7af3c10"
+    },
+    {
+      "name": "食品学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "生物工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "化学与材料工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "机械工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "商学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "理学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "外国语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "物联网工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "人文学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "马克思主义学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "法学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "无锡医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "纺织科学与工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "人工智能与计算机学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "生命科学与健康工程学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "环境与生态学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "纤维工程与装备技术学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "数字科技与创意设计学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "集成电路学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "智能制造学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6738a4994618"
+    },
+    {
+      "name": "医学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-6fb01ea3d3b9"
+    }
+  ]
+}

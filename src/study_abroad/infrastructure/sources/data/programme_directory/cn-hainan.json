@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "key": "cn-hainan",
+  "sources": [
+    {
+      "key": "directory-e83e5c08dcb5",
+      "label": "海南大学2026年硕士研究生招生调剂公告-研究生院",
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 10 accepted listings. Original source title: 海南大学2026年硕士研究生招生调剂公告-研究生院. Table/section headings: 下载中心. Source link labels: 海南大学2026年硕士研究生招生调剂公告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-730072d769f9",
+      "label": "海南大学2026年硕士研究生招生立功表彰退役军人免试生复试录取工作方案及考生名单-研究生院",
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 13 accepted listings. Original source title: 海南大学2026年硕士研究生招生立功表彰退役军人免试生复试录取工作方案及考生名单-研究生院. Table/section headings: 下载中心. Source link labels: 海南大学2026年硕士研究生招生立功表彰退役军人免试生复试录取工作方案及考生名单. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "纪检监察学",
+      "name_zh": "纪检监察学",
+      "level": "master",
+      "unit": "纪检监察学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "美术与书法",
+      "name_zh": "美术与书法",
+      "level": "master",
+      "unit": "国际传播与艺术学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "物理学",
+      "name_zh": "物理学",
+      "level": "master",
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "光电信息工程",
+      "name_zh": "光电信息工程",
+      "level": "master",
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "海洋科学",
+      "name_zh": "海洋科学",
+      "level": "master",
+      "unit": "海洋科学学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "资源与环境",
+      "name_zh": "资源与环境",
+      "level": "master",
+      "unit": "环境科学与工程学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "畜牧学",
+      "name_zh": "畜牧学",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "林学",
+      "name_zh": "林学",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "兽医",
+      "name_zh": "兽医",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "农林经济管理",
+      "name_zh": "农林经济管理",
+      "level": "master",
+      "unit": "国际商学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8512.htm",
+      "source_key": "directory-e83e5c08dcb5"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "法律（非法学）",
+      "name_zh": "法律（非法学）",
+      "level": "master",
+      "unit": "法学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "计算机科学与技术学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "农业机械化工程",
+      "name_zh": "农业机械化工程",
+      "level": "master",
+      "unit": "机电工程学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "食品工程",
+      "name_zh": "食品工程",
+      "level": "master",
+      "unit": "食品科学与工程学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "植物保护",
+      "name_zh": "植物保护",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "资源利用与植物保护",
+      "name_zh": "资源利用与植物保护",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "公共管理学",
+      "name_zh": "公共管理学",
+      "level": "master",
+      "unit": "国际旅游与公共管理学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "公共管理",
+      "name_zh": "公共管理",
+      "level": "master",
+      "unit": "国际旅游与公共管理学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "master",
+      "unit": "计算机科学与技术 学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "食品工程",
+      "name_zh": "食品工程",
+      "level": "master",
+      "unit": "食品科学与工程 学院",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "资源利用与植物",
+      "name_zh": "资源利用与植物",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    },
+    {
+      "name": "保护",
+      "name_zh": "保护",
+      "level": "master",
+      "unit": "热带农林学院（农业农村学院、乡村振兴学院）",
+      "languages": [],
+      "url": "https://gs.hainanu.edu.cn/info/1024/8472.htm",
+      "source_key": "directory-730072d769f9"
+    }
+  ]
+}

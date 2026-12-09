@@ -1,0 +1,3015 @@
+{
+  "schema_version": 1,
+  "key": "cambridge",
+  "sources": [
+    {
+      "key": "international-undergraduate",
+      "label": "International undergraduate entry requirements",
+      "url": "https://www.undergraduate.study.cam.ac.uk/international-students/international-entry-requirements",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Entry requirements by country and qualification.",
+      "audience": "international"
+    },
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate subjects A–Z",
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/a-z",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Unique degree courses in Cambridge’s Subject A–Z. Preparatory Foundation Year and the separate Home-only graduate medicine route are excluded. Integrated degrees appear at their undergraduate entry level.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.undergraduate.study.cam.ac.uk/international-students/international-entry-requirements",
+        "scope": "Cambridge publishes international entry requirements by applicant country and qualification. Each degree sets subject-specific conditions."
+      }
+    },
+    {
+      "key": "graduate-directory",
+      "label": "Postgraduate course directory",
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Master’s and doctoral entries across 23 of 25 directory pages. Programme-specific entry dates and requirements differ. Standalone diplomas and certificates are outside this degree list.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.postgraduate.study.cam.ac.uk/apply/before/international-qualifications",
+        "scope": "Cambridge accepts relevant international qualifications for postgraduate programmes and provides comparison guidance by country."
+      }
+    },
+    {
+      "key": "postgraduate-directory-all-pages",
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses",
+      "label": "Cambridge Course Directory: all result pages",
+      "scope": "Read page 0 through 24, the full pagination range of current unfiltered course directory. Named masters and doctoral awards retained; postgraduate certificates and diplomas excluded. Programme availability and additional conditions remain in linked course record.",
+      "coverage": "complete",
+      "checked_on": "2026-11-24",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Engineering, BA (Hons) and MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/engineering-ba-hons-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Archaeology, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/archaeology-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Medicine, MB and BChir",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/medicine-mb-bchir",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Classics, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/classics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Modern and Medieval Languages, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/modern-medieval-languages-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Theology, Religion, and Philosophy of Religion, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/theology-religion-philosophy-of-religion-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/asian-middle-eastern-studies-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "English, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/english-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Anglo-Saxon, Norse, and Celtic, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/anglo-saxon-norse-celtic-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Human, Social, and Political Sciences, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/human-social-political-sciences-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Architecture, BA (Hons) and MArch",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/architecture-ba-hons-march",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Design, BA (Hons) and MDes",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/design-ba-hons-mdes",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History of Art, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/history-of-art-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Natural Sciences, BA (Hons) and MSci",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences-ba-hons-msci",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Veterinary Medicine, VetMB",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/veterinary-medicine-vetmb",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Chemical Engineering and Biotechnology, BA (Hons) and MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/chemical-engineering-biotechnology-ba-hons-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Computer Science, BA (Hons) and MEng",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/computer-science-ba-hons-meng",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Law, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/law-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Education, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/education-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Economics, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/economics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Environment, Law, and Economics, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/environment-law-economics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/linguistics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Geography, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/geography-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Modern Languages, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/history-modern-languages-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Linguistics and Modern Languages, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/linguistics-modern-languages-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/history-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "History and Politics, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/history-politics-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Mathematics, BA (Hons) and MMath",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/mathematics-ba-hons-mmath",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Music, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/music-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Philosophy, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/philosophy-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "Psychological and Behavioural Sciences, BA (Hons)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.undergraduate.study.cam.ac.uk/courses/psychological-behavioural-sciences-ba-hons",
+      "source_key": "undergraduate"
+    },
+    {
+      "name": "(flexible) Genomic Medicine MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstgmx",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "(flexible, intensive) Genomic Medicine MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstgmf",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "2D Materials of Tomorrow EPSRC CDT PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdtwo",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Accelerating Nuclear Development and Applications EPSRC DFA PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdand",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Advanced Chemical Engineering MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempace",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Advanced Computer Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscsmpacs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Advanced Materials for the Energy Transition MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmmpame",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Aerosol Science EPSRC CDT PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdars",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "African Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/poafmpafs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "AI and Society PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethpdais",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "AI Ethics and Society MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstaie",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "American History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpamh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Anglo-Saxon, Norse and Celtic MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elasmpanc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Anglo-Saxon, Norse and Celtic PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elaspdanc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Antarctic Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaaspdats",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Anthropocene Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmpans",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Applied Criminology and Police Management MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrstacp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Applied Criminology, Penology and Management MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrstcpm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Applied Mathematics and Theoretical Physics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maampdmtp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Applied Nuclear Physics and Technology EPSRC DFA PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdnpt",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Archaeological Research MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmparr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Archaeological Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpars",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Archaeology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpmar",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Archaeology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarpdarc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Architecture PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aharpdahc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Architecture and Urban Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aharmpaus",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amampdpam",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Chinese Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpchs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Classical Islamic History and Culture) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpcih",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (East Asian Popular Culture Across Time) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpapc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Hebrew and Pre-Modern Jewish History and Culture) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammphhc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Hebrew and Semitic Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpahs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Japanese Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpjps",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Korean Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpkrs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Modern Middle Eastern Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpmms",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies (Muslim-Jewish Relations) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpmjr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies by Research (Chinese Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpchr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies by Research (Japanese Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpjpr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies by Research (Korean Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpkrr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Asian and Middle Eastern Studies by Research (Middle Eastern Studies) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/amammpmer",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Assyriology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpass",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Astronomy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcasmpmay",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Astronomy PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcaspdpay",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Astrophysics MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcasasast",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biochemistry PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blbcpdpbc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Anthropological Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmpbas",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Anthropology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarpdpba",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Babraham Institute) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blbipdbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Biochemistry) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blbcmpbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (BioSCaPe) BBSRC IDLA PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blbipdbsb",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (EBI) - Not yet open PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blebpdbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Genetics) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blgempmbs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (MRC Laboratory of Molecular Biology) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bllmpdbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (MRC Laboratory of Molecular Biology) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bllmmpbsm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Pathology) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpampbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Pharmacology) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blphmpbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Physiology, Development and Neuroscience) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdmpbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Plant Sciences) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpsmpbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Psychology) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpympbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Classics MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/clclmpmcl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Classics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/clclpdpcl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Climate, Environmental and Urban Policy MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelestceu",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Clinical Biochemistry PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcbpdpcb",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Clinical MBPhD PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmpdcmb",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Clinical Neurosciences PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnpdpcn",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Coaching MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstcng",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Cognitive Neurosciences MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmpcns",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Computation, Cognition and Language PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmalpdccl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Computational Biology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maammpcbi",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Computational Methods for Materials Science CDT MPhil + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphpdcms",
+      "source_key": "graduate-directory",
+      "additional_levels": [
+        "master"
+      ]
+    },
+    {
+      "name": "Computer Science PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscspdpcs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Conservation Leadership MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmpmcl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Construction Engineering MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegstceg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Corporate Law MCL",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwclcl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Creative Writing MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelstcrw",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Criminology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrmpmcr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Criminology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwcrpdpcr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Data Intensive Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpdis",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Decision Making for Complex Systems UKRI AI CDT PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cscspddmc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Developing National Capability for Materials 4.0 EPSRC CDT PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmpddnc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Development Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/podvmpmdv",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Development Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/podvpdpdv",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Digital Humanities MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelmpdgh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Digital Humanities PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelpddgh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Digital Policy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/leppmpmdp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Doctor of Business BusD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbdbbdc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Early Modern History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpemh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Earth Sciences MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaesasase",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Earth Sciences MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaesmpmea",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Earth Sciences PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaespdpea",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Economic and Social History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpesh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Economic Research MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmer",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Economics MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmec",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Economics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececpdpec",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Economics and Data Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpeds",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education EdD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededdeedu",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Arts, Creativity & Education) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpeac",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Critical Approaches to Children's Literature) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpecl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Critical Approaches to Children's Literature) PGCE entry only MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepcl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Education, Globalisation and International Development) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpegd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Educational Policy, Leadership and Improvement) full-time MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpels",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Educational Policy, Leadership and Improvement) part-time MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmplsi",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (full time) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededpdedu",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Knowledge, Power and Politics) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpkpp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Mathematics Education) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpemm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Mathematics Education) PGCE entry only MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepmm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (part time) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededpdept",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Primary Education) - Closed this cycle MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpepe",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Primary Education) PGCE entry only - Closed this cycle MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmeppe",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Psychology and Education) full time MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpepy",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Research in Second Language Education) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmpesl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Research in Second Language Education) PGCE entry only MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepsl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Transforming Practice) PACES entry only MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmetpa",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Education (Transforming Practice) PGCE entry only MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmetpp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Electrical and Electronic Engineering MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpeee",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Energy Technologies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmet",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Engineering MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmeg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Engineering PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdpeg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Engineering (Industrial) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdpei",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Engineering for Sustainable Development MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpesd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "English PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelpdeng",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "English Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelmpes",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Environmental Policy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelempepl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Ethics of AI, Data and Algorithms MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/phphmpead",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Executive MBA (Global) EMBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmbmebemg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Experimental Cardiovascular Research PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmdpdecr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Film and Screen Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmpdfss",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Film and Screen Studies by Advanced Study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpsmc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Film and Screen Studies by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpfsd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Finance MFin",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmffin",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Finance MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpfin",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Finance and Economics MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ececmpmfe",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Foundations of Clinical Psychology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpcmpcps",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "French PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmfrpdfra",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Future Infrastructure and Built Environment EPSRC CDT MRes + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdfib",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Future Infrastructure and Built Environment (part time) EPSRC CDT MRes + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdfie",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Genetics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blgepdphg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Genomic Medicine MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgmpgnm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Genomic Medicine MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgmrgmd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Genomic Medicine MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgstgnm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Genomic Medicine PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgpdpmd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Geography MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmpgeo",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Geography PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggpdgeo",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "German PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmgepdger",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Global History of Art and Architecture MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahahmphaa",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Global Risk and Resilience MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethmpgrr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Global Risk and Resilience PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethpdgrr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Haematology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvhapdhmt",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Health, Medicine and Society MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hphpmphms",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Healthcare Data Science MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgstiic",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Healthcare Data Science (edX) MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicsthdx",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Heritage Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmphst",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "History MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihisthst",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "History PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihipdhis",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "History and Philosophy of Science PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hphppdhps",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "History and Philosophy of Science and Medicine MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hphpmpstm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "History of Art PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahhapdhoa",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "History of Art and Visual Culture MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahahstavc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Human Evolutionary Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aaarmphes",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Human-Inspired Artificial Intelligence MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethmphia",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Human-Inspired Artificial Intelligence PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/iethpdhii",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Industrial Systems, Manufacture, and Management MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpimm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Infection and Immunity PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmdpdiim",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Innovation, Strategy and Organisation MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpiso",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Interdisciplinary Nanoscience and Nanotechnology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcpcpdnan",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "International Relations MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popistirn",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Italian PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmitpdita",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Land Economy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelemplec",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Land Economy PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelepdlec",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Land Economy Research MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelempler",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Latin American Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/polamplas",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Latin American Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/polapdlas",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Latin American Studies (by thesis only) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/polamplad",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Law LLM",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwllll",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Law - Closed this cycle MLitt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwmllaw",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Law - Closed this cycle PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lwlwpdlaw",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Linguistics and Language Sciences (Research) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmalmptld",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Linguistics and Language Sciences (Taught) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmalmptal",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Linguistics: Theoretical and Applied Linguistics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmalpdlng",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Literature, Culture and Thought PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmpdlct",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Literature, Culture and Thought (Research) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpeld",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Literature, Culture and Thought (Taught) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmmmmpelc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Machine Learning and Machine Intelligence MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmsl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Management MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpmgt",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Management Studies - Closed this cycle MRes + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbpdmgm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Management Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbpdmst",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Master of Accounting MAcc",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmcmac",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Master of Education (Mathematics Education) PACES entry only MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepme",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Master of Education (Primary Education) PACES entry only - Closed this cycle MEd",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ededmepmp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Materials Science and Metallurgy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmmpmsm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Materials Science and Metallurgy PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmpdmsm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Mathematics MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maammpmpm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Mathematics (Applied Mathematics) MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maamasapm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Mathematics (Mathematical Statistics) MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mapmasmst",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Mathematics (Pure Mathematics) MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mapmaspmm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Mathematics (Theoretical Physics) MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maamastph",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "MD (Doctor of Medicine) MD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmdmed",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Education MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstmme",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Cambridge Mind and Brain Institute) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvbsmpbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Cambridge Mind and Brain Institute) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvbspdbsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (CIMR) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvimmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (CIMR) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvimpdmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Clinical Biochemistry - IMS Epidemiology) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cveppdmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Clinical Biochemistry) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcbmpmds",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Clinical Neurosciences) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnmpmds",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (CRUK CI) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcrmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (CRUK CI) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcrpdmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Genomic Medicine) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmgmpmsg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Haematology) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvhampmsh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Medicine) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmdmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Obstetrics and Gynaecology) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvogmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Oncology) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvocmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Paediatrics) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpdmpmsp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Psychiatry) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpcmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Radiology) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvrdmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medical Science (Surgery) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvsgmpmsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medicine PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmdpdmed",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Medieval History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpmmh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Micro and Nanotechnology Enterprise MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcmmmpmne",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Modern British History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpmbh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Modern European History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpmeh",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Modern South Asian Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/poasmpmsa",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Molecular Mechanisms of Human Disease MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvimmpmhd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "MSt  Healthcare Innovation MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegsthci",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "MSt Architecture MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstarc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "MSt in Dental Education MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/icicstmde",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "MSt in Entrepreneurship MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbstmse",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Multi-disciplinary Gender Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pogsmpmgs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Multi-disciplinary Gender Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pogspdmgs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Music MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mumumpmst",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Music PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mumupdmus",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "National Institutes of Health Oxford/Cambridge Programme NIH Ox/Cam PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvmdpdnih",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "NeuroAI and Intelligent Systems MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvbsmpnis",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Nuclear Energy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmpmne",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Obesity, Endocrinology and Metabolism MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmpocm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Obstetrics and Gynaecology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvogpdobg",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Oncology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvocpdonc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Paediatrics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpdpdped",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Past and Future Climates MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/eaggmphcm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Pathology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpapdpth",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Pharmacology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blphpdphc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Philosophy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/phphmpphi",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Philosophy PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/phphpdphi",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Photonic and Electronic Systems EPSRC CDT MRes + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegpdele",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Photonic and Electronic Systems MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egegmrpho",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Physics MASt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphasphy",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Physics MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpphy",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Physics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphpdphy",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Physiology, Development and Neuroscience PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdpdpdn",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Planetary Science and Life in the Universe MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcasmppsl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Planning, Growth and Regeneration MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelemppgr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Plant Biosystems Design (Plant Sciences) BBSRC DFA PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpspdpbd",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Plant Sciences PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpspdpsc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Polar Studies (Scott Polar Research Institute) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/easpmpmps",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Polar Studies (Scott Polar Research Institute) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/easppdpos",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Political Thought and Intellectual History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimppth",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Politics and International Studies MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popimpirp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Politics and International Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popipdpis",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Population Health Sciences MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvphmpphs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Portuguese PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmsppdpor",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Precision Medical Imaging and AI MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvrdmppmi",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Psychiatry PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvpcpdpsy",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Psychology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpypdpsy",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Public Health and Primary Care PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvphpdhpc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Public Policy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/popimppup",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Public Policy PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lepppdppp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Pure Mathematics and Mathematical Statistics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mapmpdpms",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Quantitative Climate and Environmental Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/maammpqce",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Radiology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvrdpdrad",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Real Estate MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelestres",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Real Estate Finance MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/lelempref",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Scientific Computing MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphmpscm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sensor Technologies and Applications EPSRC CDT MRes + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcepdsta",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sensor Technologies and Applications MRes",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcemrmsa",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Slavonic Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmslpdsla",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Social Anthropological Research MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasampsar",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Social Anthropology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasampsap",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Social Anthropology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasapdsap",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Social Innovation MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbstsil",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sociology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasopdsoc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sociology (Political and Economic Sociology) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasomppes",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sociology (The Sociology of Marginality and Exclusion) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasompsgt",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sociology (The Sociology of Media and Culture) MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aasompsmc",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Spanish PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/mmsppdspa",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Stem Cell Biology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blscpdscp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Stem Cell Medicine MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blscmpscm",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Strategy, Marketing, Operations and Organisational Behaviour MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmpsmo",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Superconductivity: Enabling Transformative Technologies EPSRC CDT PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphpdset",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Surgery MCHIR",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvsgmssur",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Surgery PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvsgpdsur",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sustainability Leadership MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmslstslp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sustainability Leadership Flexible MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmslstslf",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sustainability Leadership for the Built Environment MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/ahahstdbe",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Sustainable Energy Materials Innovation PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcphpdsem",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Technology Policy MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmptpl",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Theology and Religious Studies PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/dvdvpdptr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Theology, Religion and Philosophy of Religion MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/dvdvmpmtr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Therapeutic Sciences MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmptss",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Transformative Technologies for Pharmaceutical Science BBSRC IDLA - Not yet open PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblpdttp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Translating Medical Device & Advanced Therapy Research MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnmpatr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Translational Medical Research MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcmmptmr",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Veterinary Medicine MV",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtmvved",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Veterinary Medicine PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtpdvet",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Veterinary Science MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtmpvet",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Veterinary Science (Physiology, Development and Neuroscience) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdmpvet",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "World History MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/hihimpwhs",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Writing for Performance MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelstwfp",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Writing for Performance (EdX) MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/elelstwpx",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Zoology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzopdzoo",
+      "source_key": "graduate-directory"
+    },
+    {
+      "name": "Biological Science (Sanger Institute) PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blsipdbsc",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Science (Sanger Institute) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blsimpbsc",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Science (Stem Cell Biology) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blscmpdsc",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Science (Veterinary Medicine) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtmpbsv",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Science (Zoology) by thesis MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blzompbsc",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences BBSRC DTP PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blbspdbbs",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Basic & Translational Neuroscience) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blpdmpbtn",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Biomolecular Science) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpbms",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Cell Science) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpces",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Crop Science) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpcsc",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Developmental Biology) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpdby",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Infection Biology and Molecular Immunology) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmpimi",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences (Reproduction and Embryogenesis) by advanced study MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/blblmprae",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biological Sciences at the Department of Veterinary Medicine PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvvtpdveb",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Bioscience Enterprise MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempbse",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biostatistics PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvbupdbst",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biotechnology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempbit",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Biotechnology PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcepdbtc",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Brain Health & Disease: Clinical Neurosciences MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcnmpbhd",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Building History MSt",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/aharstbhy",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Business Administration MBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbmbmba",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Business Administration, Executive EMBA",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/bmjbebemb",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Cancer Biology - Closed this cycle MRes + PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvocpdcan",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Cancer Biology and Medicine MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvocmpcbm",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Cardiovascular Research PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvphpdcvr",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Chemical Engineering PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcepdcng",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Chemical Engineering and Biotechnology MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/egcempceb",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Chemistry MPhil",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcchmpmch",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Chemistry PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/pcchpdpch",
+      "source_key": "postgraduate-directory-all-pages"
+    },
+    {
+      "name": "Programme for Health Professionals Wellcome Trust PhD",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.postgraduate.study.cam.ac.uk/courses/directory/cvcbpdwtc",
+      "source_key": "postgraduate-directory-all-pages"
+    }
+  ]
+}

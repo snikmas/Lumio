@@ -1,0 +1,668 @@
+{
+  "schema_version": 1,
+  "key": "ucl",
+  "sources": [
+    {
+      "key": "official-structure-2",
+      "label": "Faculties and communities | Research and innovation",
+      "url": "https://www.ucl.ac.uk/research-innovation/our-people/faculties-and-communities",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-3",
+      "label": "Academic structure | About UCL",
+      "url": "https://www.ucl.ac.uk/about/leadership/governance/academic-structure",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts and Humanities",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Brain Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "UCL Bartlett Faculty of the Built Environment",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Engineering Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Laws",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Life Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Mathematical and Physical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Medical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Population Health Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Faculty of Social and Historical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "UCL Institute of Education",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Sainsbury Wellcome Centre for Neural Circuits and Behaviour",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": null
+    },
+    {
+      "name": "Department of English Language and Literature",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Department of Greek and Latin",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Department of Hebrew and Jewish Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Department of Information Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Department of Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "School of European Languages, Culture and Society",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "School of Slavonic and East European Studies",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Slade School of Fine Art",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "UCL Arts and Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Division of Psychiatry",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Brain Sciences"
+    },
+    {
+      "name": "Division of Psychology and Language Sciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Brain Sciences"
+    },
+    {
+      "name": "Ear Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Brain Sciences"
+    },
+    {
+      "name": "Institute of Ophthalmology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Brain Sciences"
+    },
+    {
+      "name": "Institute of Prion Diseases",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Brain Sciences"
+    },
+    {
+      "name": "UCL Queen Square Institute of Neurology",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Brain Sciences"
+    },
+    {
+      "name": "The Bartlett Centre for Advanced Spatial Analysis",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "The Bartlett School of Architecture",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "The Bartlett School of Sustainable Construction",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "The Bartlett School of Environment, Energy and Resources",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "The Bartlett Development Planning Unit",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "The Bartlett School of Planning",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "UCL Institute for Global Prosperity",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "UCL Institute for Innovation and Public Purpose",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "UCL Urban Laboratory",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "UCL Bartlett Faculty of the Built Environment"
+    },
+    {
+      "name": "Department of Biochemical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Chemical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Civil, Environmental and Geomatic Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Computer Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Electronic and Electrical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Mechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Medical Physics and Biomedical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Science, Technology, Engineering and Public Policy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Security and Crime Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "UCL School of Management",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-3",
+      "parent": "Faculty of Engineering Sciences"
+    },
+    {
+      "name": "Department of Culture, Communication and Media",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Curriculum, Pedagogy and Assessment",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Education, Practice and Society",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Learning and Leadership",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Psychology and Human Development",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Social Research Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Access to Justice",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Criminal Law",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Empirical Legal Studies",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Ethics and Law",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Law and Finance",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Law and Environment",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Law, Economics and Society",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Global Centre for Democratic Constitutionalism",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Brand and Innovation Law",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Labour Rights Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL Institute for Human Rights",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL Institute for Law, Politics and Philosophy (ILPP)",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL Judicial Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Dispute Resolution",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL Quain Centre of Jurisprudence",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Division of Biosciences",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL School of Pharmacy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Gatsby Computational Neuroscience Unit",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Biodiversity and Environment Research",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Integrative Anatomy",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Life's Origins and Evolution",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Healthy Ageing",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL Genetics Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL People and Nature Lab",
+      "kind": "other",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre for Cardiovascular and Metabolic Neuroscience",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Centre of Ecology and Evolution",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Chemistry",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Earth Sciences",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Mathematics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Physics and Astronomy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Risk and Disaster Reduction",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Science and Technology Studies",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Space and Climate Physics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Department of Statistical Science",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Cancer Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Institute of Infection, Immunity and Transplantation",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Division of Medicine",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Division of Surgery and Interventional Science",
+      "kind": "division",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "Eastman Dental Institute",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    },
+    {
+      "name": "UCL Medical School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

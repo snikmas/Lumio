@@ -1,0 +1,1664 @@
+{
+  "schema_version": 1,
+  "key": "cn-taiyuan-technology",
+  "sources": [
+    {
+      "key": "directory-3d225b878544",
+      "label": "本科专业设置-太原理工大学",
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 93 accepted listings. Original source title: 本科专业设置-太原理工大学. Table/section headings: 学科建设. Source link labels: 本科专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    },
+    {
+      "key": "directory-9e8938913c5d",
+      "label": "专业设置-太原理工大学",
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 89 accepted listings. Original source title: 专业设置-太原理工大学. Table/section headings: 人才培养. Source link labels: 专业设置. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": "bachelor",
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": "bachelor",
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": "bachelor",
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": "bachelor",
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "冶金工程",
+      "name_zh": "冶金工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "金属材料工程",
+      "name_zh": "金属材料工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": "bachelor",
+      "unit": "电气与动力工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": "电气与动力工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": "电气与动力工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "交通设备与控制工程",
+      "name_zh": "交通设备与控制工程",
+      "level": "bachelor",
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "name_zh": "道路桥梁与渡河工程",
+      "level": "bachelor",
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": "环境科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": "环境科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": "bachelor",
+      "unit": "水利科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": "bachelor",
+      "unit": "水利科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "农业水利工程",
+      "name_zh": "农业水利工程",
+      "level": "bachelor",
+      "unit": "水利科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "精细化工",
+      "name_zh": "精细化工",
+      "level": "bachelor",
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "level": "bachelor",
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "能源经济",
+      "name_zh": "能源经济",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": "bachelor",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": "bachelor",
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": "bachelor",
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "光源与照明",
+      "name_zh": "光源与照明",
+      "level": "bachelor",
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "智能感知工程",
+      "name_zh": "智能感知工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "纺织工程",
+      "name_zh": "纺织工程",
+      "level": "bachelor",
+      "unit": "轻纺工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "服装设计与工程",
+      "name_zh": "服装设计与工程",
+      "level": "bachelor",
+      "unit": "轻纺工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "服装与服饰设计",
+      "name_zh": "服装与服饰设计",
+      "level": "bachelor",
+      "unit": "轻纺工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "文物保护技术",
+      "name_zh": "文物保护技术",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "影视摄影与制作",
+      "name_zh": "影视摄影与制作",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "工艺美术",
+      "name_zh": "工艺美术",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "音乐表演",
+      "name_zh": "音乐表演",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "舞蹈表演",
+      "name_zh": "舞蹈表演",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "文物保护与修复",
+      "name_zh": "文物保护与修复",
+      "level": "bachelor",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": "bachelor",
+      "unit": "大数据学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": "大数据学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": "bachelor",
+      "unit": "大数据学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": "bachelor",
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": "bachelor",
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": "bachelor",
+      "unit": "安全与应急管理工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "应急技术与管理",
+      "name_zh": "应急技术与管理",
+      "level": "bachelor",
+      "unit": "安全与应急管理工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": "bachelor",
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "飞行器设计与工程",
+      "name_zh": "飞行器设计与工程",
+      "level": "bachelor",
+      "unit": "航空航天学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "飞行技术",
+      "name_zh": "飞行技术",
+      "level": "bachelor",
+      "unit": "航空航天学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/xkjs/bkzysz.htm",
+      "source_key": "directory-3d225b878544"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": null,
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "机械设计制造及其自动化",
+      "name_zh": "机械设计制造及其自动化",
+      "level": null,
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "机械电子工程",
+      "name_zh": "机械电子工程",
+      "level": null,
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "车辆工程",
+      "name_zh": "车辆工程",
+      "level": null,
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "机器人工程",
+      "name_zh": "机器人工程",
+      "level": null,
+      "unit": "机械与运载工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "材料成型及控制工程",
+      "name_zh": "材料成型及控制工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "材料化学",
+      "name_zh": "材料化学",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "冶金工程",
+      "name_zh": "冶金工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "金属材料工程",
+      "name_zh": "金属材料工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "无机非金属材料工程",
+      "name_zh": "无机非金属材料工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": null,
+      "unit": "材料科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "能源与动力工程",
+      "name_zh": "能源与动力工程",
+      "level": null,
+      "unit": "电气与动力工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": null,
+      "unit": "电气与动力工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": null,
+      "unit": "电气与动力工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "测控技术与仪器",
+      "name_zh": "测控技术与仪器",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "交通设备与控制工程",
+      "name_zh": "交通设备与控制工程",
+      "level": null,
+      "unit": "信息与计算机学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": null,
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "建筑环境与能源应用工程",
+      "name_zh": "建筑环境与能源应用工程",
+      "level": null,
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "道路桥梁与渡河工程",
+      "name_zh": "道路桥梁与渡河工程",
+      "level": null,
+      "unit": "土木工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": null,
+      "unit": "环境科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": null,
+      "unit": "环境科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "水利水电工程",
+      "name_zh": "水利水电工程",
+      "level": null,
+      "unit": "水利科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "水文与水资源工程",
+      "name_zh": "水文与水资源工程",
+      "level": null,
+      "unit": "水利科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "农业水利工程",
+      "name_zh": "农业水利工程",
+      "level": null,
+      "unit": "水利科学与工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "过程装备与控制工程",
+      "name_zh": "过程装备与控制工程",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "精细化工",
+      "name_zh": "精细化工",
+      "level": null,
+      "unit": "化学化工学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "地理信息科学",
+      "name_zh": "地理信息科学",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "地质工程",
+      "name_zh": "地质工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "城市地下空间工程",
+      "name_zh": "城市地下空间工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "测绘工程",
+      "name_zh": "测绘工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "勘查技术与工程",
+      "name_zh": "勘查技术与工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "资源勘查工程",
+      "name_zh": "资源勘查工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "采矿工程",
+      "name_zh": "采矿工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "矿物加工工程",
+      "name_zh": "矿物加工工程",
+      "level": null,
+      "unit": "矿业工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "能源经济",
+      "name_zh": "能源经济",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "工程管理",
+      "name_zh": "工程管理",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": null,
+      "unit": "经济管理学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": null,
+      "unit": "文法学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": null,
+      "unit": "外国语学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "思想政治教育",
+      "name_zh": "思想政治教育",
+      "level": null,
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": null,
+      "unit": "体育学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": null,
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": null,
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "统计学",
+      "name_zh": "统计学",
+      "level": null,
+      "unit": "数学学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": null,
+      "unit": "软件学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": null,
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "光源与照明",
+      "name_zh": "光源与照明",
+      "level": null,
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": null,
+      "unit": "物理与光电工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "纺织工程",
+      "name_zh": "纺织工程",
+      "level": null,
+      "unit": "轻纺工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "服装设计与工程",
+      "name_zh": "服装设计与工程",
+      "level": null,
+      "unit": "轻纺工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "服装与服饰设计",
+      "name_zh": "服装与服饰设计",
+      "level": null,
+      "unit": "轻纺工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "文物保护技术",
+      "name_zh": "文物保护技术",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "影视摄影与制作",
+      "name_zh": "影视摄影与制作",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "绘画",
+      "name_zh": "绘画",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "视觉传达设计",
+      "name_zh": "视觉传达设计",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "环境设计",
+      "name_zh": "环境设计",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "工艺美术",
+      "name_zh": "工艺美术",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "数字媒体艺术",
+      "name_zh": "数字媒体艺术",
+      "level": null,
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "数据科学与大数据技术",
+      "name_zh": "数据科学与大数据技术",
+      "level": null,
+      "unit": "大数据学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": null,
+      "unit": "大数据学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "智能医学工程",
+      "name_zh": "智能医学工程",
+      "level": null,
+      "unit": "大数据学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "制药工程",
+      "name_zh": "制药工程",
+      "level": null,
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": null,
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "生物工程",
+      "name_zh": "生物工程",
+      "level": null,
+      "unit": "生物医学工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "安全工程",
+      "name_zh": "安全工程",
+      "level": null,
+      "unit": "安全与应急管理工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "应急技术与管理",
+      "name_zh": "应急技术与管理",
+      "level": null,
+      "unit": "安全与应急管理工程学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": null,
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "城乡规划",
+      "name_zh": "城乡规划",
+      "level": null,
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "工业设计",
+      "name_zh": "工业设计",
+      "level": null,
+      "unit": "建筑学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "飞行器设计与工程",
+      "name_zh": "飞行器设计与工程",
+      "level": null,
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    },
+    {
+      "name": "飞行技术",
+      "name_zh": "飞行技术",
+      "level": null,
+      "unit": "航空学院",
+      "languages": [],
+      "url": "https://www.tyut.edu.cn/rcpy3/bksjy/zysz.htm",
+      "source_key": "directory-9e8938913c5d"
+    }
+  ]
+}

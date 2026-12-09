@@ -1,0 +1,73 @@
+{
+  "university_id": "cn-electronic-science-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://cwas.uestc.edu.cn/__local/A/76/74/6FFC6C3EA4207C98B2F37162686_C546E26B_33420.pdf?e=.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://en.uestc.edu.cn/Chengdu_the_Belt_and_Road_Initiative_Scholarship.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "电子科技大学西非研究中心奖学金",
+      "url": "https://cwas.uestc.edu.cn/__local/A/76/74/6FFC6C3EA4207C98B2F37162686_C546E26B_33420.pdf?e=.pdf",
+      "source_url": "https://cwas.uestc.edu.cn/__local/A/76/74/6FFC6C3EA4207C98B2F37162686_C546E26B_33420.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named CWAS incoming-degree award, not the policy title. Non-Chinese applicants meeting UESTC admission requirements with West-Africa-related research; not every international student.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "成电杰出留学生",
+      "url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "source_url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual named award governed by the policy, for current full-time international degree students, normally final year; not an incoming tuition offer.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "学习优秀奖学金",
+      "url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "source_url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current international students studying≥1year; academic-achievement award. Policy/document title is not counted.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "表现优秀奖学金",
+      "url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "source_url": "https://www.math.uestc.edu.cn/__local/E/F6/7A/7056A37B9DE5CE4A4830258A932_15284500_73951.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Current international students studying≥halfyear; exceptional service, arts/sports/cultural activity performance, not admission funding.",
+      "call_status": "undated_policy_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "成都市“一带一路”留学生政府奖学金",
+      "url": "https://en.uestc.edu.cn/Chengdu_the_Belt_and_Road_Initiative_Scholarship.pdf",
+      "source_url": "https://en.uestc.edu.cn/Chengdu_the_Belt_and_Road_Initiative_Scholarship.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Historical2023 brochure; incoming UESTC bachelor/master/doctoral applicants from Belt-and-Road countries, not all nationalities.",
+      "call_status": "historical_2023_brochure",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

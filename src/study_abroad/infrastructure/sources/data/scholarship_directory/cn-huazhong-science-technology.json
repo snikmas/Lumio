@@ -1,0 +1,58 @@
+{
+  "university_id": "cn-huazhong-science-technology",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://iso.hust.edu.cn/Scholarships/International_Chinese_Language_Teachers_Scholarshi.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/Scholarships/Bilateral_Programs_BP_.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/Scholarships/Chinese_University_Program_CUP_.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/Scholarships/MOFCOM_Scholarship.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/Scholarships/Scholarship_Information_and_Tips.htm",
+      "coverage": "partial",
+      "note": "Public official-host discovery attempted 2026-12-05; no individual award established from this page. This page is not an enumerated scholarship list; absence here does not establish absence of scholarships."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/info/1195/5114.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/info/1194/4329.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    },
+    {
+      "url": "https://iso.hust.edu.cn/info/1194/4713.htm",
+      "coverage": "blocked",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 403; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://iso.hust.edu.cn/Scholarships/Scholarship_Information_and_Tips.htm",
+      "source_url": "https://iso.hust.edu.cn/Scholarships/Scholarship_Information_and_Tips.htm",
+      "checked_on": "2026-12-07",
+      "scope_note": "2027 HUST funding table; routes and eligible programmes differ.",
+      "call_status": "dated_2027_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

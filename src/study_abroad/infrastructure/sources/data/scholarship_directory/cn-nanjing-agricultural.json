@@ -1,0 +1,63 @@
+{
+  "university_id": "cn-nanjing-agricultural",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://coieen.njau.edu.cn/Nanjing_Agricultural_University_Partial_Scholarship_for_International_Student_Admission_Information18-8-3.pdf",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://coieen.njau.edu.cn/Nanjing_Agricultural_University_Full_Scholarship_for_International_Student_Admission_Information18-8-3.pdf",
+      "coverage": "partial",
+      "note": "Targeted official-source attempt 2026-12-05: HTTP 200; only source-supported named records are accepted. An inaccessible or unparsed document is not evidence of no awards."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Nanjing Agricultural University International Student Scholarship",
+      "url": "https://coieen.njau.edu.cn/Nanjing_Agricultural_University_Partial_Scholarship_for_International_Student_Admission_Information18-8-3.pdf",
+      "source_url": "https://coieen.njau.edu.cn/Nanjing_Agricultural_University_Partial_Scholarship_for_International_Student_Admission_Information18-8-3.pdf",
+      "checked_on": "2026-12-05",
+      "scope_note": "Legacy partial-scholarship brochure;2017supervisor-list attachment and2018filename are not a current call.",
+      "call_status": "legacy_brochure_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "source_url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual scholarship-call list includes2027CSC-NAU High-Level Graduate and2025SilkRoad calls; title-only index evidence, not detailed current conditions.",
+      "call_status": "dated_named_call_list",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "NAU China Link Short-term Scientific Exchange Scholarship",
+      "url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "source_url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "2026named short-term scientific-exchange scholarship call, not an incoming degree award.",
+      "call_status": "2026_call_index_detail_not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Nanjing Government Scholarship for International Students",
+      "url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "source_url": "https://coieen.njau.edu.cn/Admission1/Scholarships.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit2022-03-21 programme-information entry; not a current dated call.",
+      "call_status": "historical_named_list",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

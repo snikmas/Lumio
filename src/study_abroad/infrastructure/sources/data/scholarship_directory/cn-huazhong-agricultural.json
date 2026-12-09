@@ -1,0 +1,113 @@
+{
+  "university_id": "cn-huazhong-agricultural",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://ic.hzau.edu.cn/ADMISSIONS1/SCHOLARSHIPS/Huazhong_Agricultural_University_Scholarship.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://ic.hzau.edu.cn/ADMISSIONS1/SCHOLARSHIPS/Chinese_Government_Scholarship_University_Postgr.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Huazhong Agricultural University Scholarship",
+      "url": "https://ic.hzau.edu.cn/ADMISSIONS1/SCHOLARSHIPS/Huazhong_Agricultural_University_Scholarship.htm",
+      "source_url": "https://ic.hzau.edu.cn/ADMISSIONS1/SCHOLARSHIPS/Huazhong_Agricultural_University_Scholarship.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicit institutional scholarship established to support excellent foreign master/doctoral students at HZAU.",
+      "call_status": "undated_detail_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://ic.hzau.edu.cn/ADMISSIONS1/SCHOLARSHIPS/Chinese_Government_Scholarship_University_Postgr.htm",
+      "source_url": "https://ic.hzau.edu.cn/ADMISSIONS1/SCHOLARSHIPS/Chinese_Government_Scholarship_University_Postgr.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "High-Level Postgraduate programme; university explicitly qualified to recommend candidates; final award subject to CSC expert review.",
+      "call_status": "undated_detail_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "National Scholarship",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "National Encouragement scholarship",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "National Grants",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Wecare Scholarship",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Win·All Scholarship",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Personalbio Scholarship",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Long Ping High-Tech Class Scholarship",
+      "url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "source_url": "https://en.hzau.edu.cn/info/1023/1057.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Actual university main-site scholarship list; eligibility/level/nationality/current call not specified. Provider-only Hubei Youth Development Foundation label is excluded.",
+      "call_status": "undated_named_list_not_current_call",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

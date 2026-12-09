@@ -1,0 +1,148 @@
+{
+  "university_id": "cn-tsinghua",
+  "checked_on": "2026-12-05",
+  "sources": [
+    {
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1477.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/International_Students1/Financial_Aid.htm",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Asian Future Leaders Scholarship Program",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1477.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1477.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "published_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tsinghua University International Undergraduate Freshmen Scholarship",
+      "url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+      "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Chinese Government Scholarship",
+      "url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+      "source_url": "https://international.join-tsinghua.edu.cn/Admission1/Freshmen_Scholarships1.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "country_dependent",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Schwarzman Scholars Program",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Explicitly named in the graduate office list of programmes providing full scholarships. Programme-specific admission and selection apply; not a general award for every Tsinghua student.",
+      "call_status": "programme_specific_cycle_not_verified",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Tuition Scholarship",
+      "url": "https://www.tsinghua.edu.cn/en/Admissions/International_Students1/Financial_Aid.htm",
+      "source_url": "https://www.tsinghua.edu.cn/en/Admissions/International_Students1/Financial_Aid.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named university tuition-award scheme with explicit annual competitive selection, not counted as a generic directory category.",
+      "call_status": "annual_scheme_no_specific_deadline_verified",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "China Studies Program (CSP) Ph.D. Fellowships",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "MIDG Scholarship",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "IMPA-MOFCOM Scholarship",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "IMPA-BRI Scholarship",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "IMPA-FL Scholarship",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "IMP-MSE Scholarship",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "ASEAN-China Young Leaders Scholarship",
+      "url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "source_url": "https://yz.tsinghua.edu.cn/en/info/1027/1119.htm",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ]
+}

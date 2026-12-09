@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "key": "southampton",
+  "sources": [
+    {
+      "key": "official-structure-1",
+      "label": "Our faculties, schools and departments | University of Southampton",
+      "url": "https://www.southampton.ac.uk/about/faculties-schools-departments",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    },
+    {
+      "key": "official-structure-2",
+      "label": "Ordinances | University of Southampton",
+      "url": "https://cdn.southampton.ac.uk/about/governance/structure/university-charter/ordinances",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Academic units identified by name on this university page. Coverage is limited to the units shown by this source."
+    }
+  ],
+  "units": [
+    {
+      "name": "Faculty of Arts and Humanities",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Humanities",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Academic Centre for International Students",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Archaeology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "English",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Film",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "History",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Languages, Cultures and Linguistics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Music",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Philosophy",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Humanities"
+    },
+    {
+      "name": "Winchester School of Art",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Arts and Humanities"
+    },
+    {
+      "name": "Art and Media Technology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Winchester School of Art"
+    },
+    {
+      "name": "Design",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Winchester School of Art"
+    },
+    {
+      "name": "Fashion and Textiles",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Winchester School of Art"
+    },
+    {
+      "name": "Faculty of Engineering and Physical Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "Optoelectronics Research Centre",
+      "kind": "centre",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering and Physical Sciences"
+    },
+    {
+      "name": "School of Chemistry and Chemical Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering and Physical Sciences"
+    },
+    {
+      "name": "School of Electronics and Computer Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering and Physical Sciences"
+    },
+    {
+      "name": "School of Engineering",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering and Physical Sciences"
+    },
+    {
+      "name": "Aeronautical and Astronautical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Civil, Maritime and Environmental Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Institute of Sound and Vibration Research",
+      "kind": "institute",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "Mechanical Engineering",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Engineering"
+    },
+    {
+      "name": "School of Physics and Astronomy",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Engineering and Physical Sciences"
+    },
+    {
+      "name": "Faculty of Environmental and Life Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Biological Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Environmental and Life Sciences"
+    },
+    {
+      "name": "School of Geography and Environmental Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Environmental and Life Sciences"
+    },
+    {
+      "name": "School of Health Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Environmental and Life Sciences"
+    },
+    {
+      "name": "School of Ocean and Earth Science",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Environmental and Life Sciences"
+    },
+    {
+      "name": "School of Psychology",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Environmental and Life Sciences"
+    },
+    {
+      "name": "Faculty of Medicine",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Cancer Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "School of Clinical and Experimental Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "School of Healthcare Enterprise and Innovation",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "School of Human Development and Health",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "School of Primary Care, Population Sciences and Medical Education",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Medicine"
+    },
+    {
+      "name": "Faculty of Social Sciences",
+      "kind": "faculty",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": null
+    },
+    {
+      "name": "School of Economic, Social and Political Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "Economics",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Economic, Social and Political Sciences"
+    },
+    {
+      "name": "Gerontology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Economic, Social and Political Sciences"
+    },
+    {
+      "name": "Politics and International Relations",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Economic, Social and Political Sciences"
+    },
+    {
+      "name": "Social Statistics and Demography",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Economic, Social and Political Sciences"
+    },
+    {
+      "name": "Sociology, Social Policy and Criminology",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "School of Economic, Social and Political Sciences"
+    },
+    {
+      "name": "School of Mathematical Sciences",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "Southampton Business School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "Accounting",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Southampton Business School"
+    },
+    {
+      "name": "Banking and Finance",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Southampton Business School"
+    },
+    {
+      "name": "Decision Analytics and Risk",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Southampton Business School"
+    },
+    {
+      "name": "Digital and Data Driven Marketing",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Southampton Business School"
+    },
+    {
+      "name": "HR Management and Organisational Behaviour",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Southampton Business School"
+    },
+    {
+      "name": "Strategy, Innovation and Enterprise",
+      "kind": "department",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Southampton Business School"
+    },
+    {
+      "name": "Southampton Education School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "Southampton Law School",
+      "kind": "school",
+      "url": null,
+      "source_key": "official-structure-1",
+      "parent": "Faculty of Social Sciences"
+    },
+    {
+      "name": "Doctoral College",
+      "kind": "college",
+      "url": null,
+      "source_key": "official-structure-2",
+      "parent": null
+    }
+  ]
+}

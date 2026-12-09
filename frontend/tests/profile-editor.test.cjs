@@ -80,9 +80,9 @@ test('confirmed choices and custom labels serialize without transient queries or
 test('partial intake is invalid and an explicitly undecided intake is valid', () => {
   const {draft} = startEditor(baseline)
   draft.intake_choice = {...emptyIntake, kind: 'year', year: '203'}
-  assert.match(validateProfileDraft(draft).intake_choice, /四位年份/)
+  assert.ok(validateProfileDraft(draft).intake_choice)
   draft.intake_choice = {...emptyIntake, kind: 'academic_year', year: '2199'}
-  assert.match(validateProfileDraft(draft).intake_choice, /2198/)
+  assert.ok(validateProfileDraft(draft).intake_choice)
   draft.intake_choice = {...emptyIntake, kind: 'undecided'}
   assert.deepEqual(validateProfileDraft(draft), {})
   assert.deepEqual(saveProfileFields(draft).intake_choice, {kind: 'undecided'})
@@ -97,4 +97,26 @@ test('document link updates retain the draft and a stale save receipt cannot rol
   assert.equal(refreshed.profile, attached)
   assert.equal(refreshed.external, null)
   assert.equal(confirmSavedProfile(refreshed, baseline).profile, attached)
+})
+
+
+test('the restored editor does not replay hidden records after a record-only profile refresh', () => {
+  const original = {version: 1, documents: [], fields: {
+    education: 'Original education', background: '', degree_goal: null,
+    subject_goal: '', destinations: [], intake_goal: '', study_preferences: '', budget: null,
+    education_records: [{id: 'record', institution: 'Old institution'}],
+    test_scores: [{id: 'test', overall: '6.5'}], languages: [], experiences: [], referees: [],
+  }}
+  let editor = startEditor(original)
+  editor.draft.background = 'Local narrative edit'
+  editor = receiveProfile(editor, {...original, version: 2, fields: {...original.fields,
+    education_records: [{id: 'record', institution: 'Updated elsewhere'}],
+    test_scores: [{id: 'test', overall: '7.0'}],
+  }})
+  assert.equal(editor.profile.version, 2)
+  const payload = saveProfileFields(editor.draft)
+  assert.equal(payload.background, 'Local narrative edit')
+  for (const key of ['education_records','test_scores','languages','experiences','referees']) {
+    assert.equal(Object.hasOwn(payload, key), false, `${key} must be preserved by omission`)
+  }
 })

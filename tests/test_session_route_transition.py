@@ -9,7 +9,8 @@ from uuid import UUID
 
 import pytest
 from research_job_support import origin, staged_jobs
-from test_preparation_graph import REQUEST, counts
+from test_catalogue_memory_tools import tool_result
+from test_preparation_graph import REQUEST, counts, identity
 from test_session_ownership import WRITE_CLAIM, held_process
 
 from study_abroad.agent.chat import ChatError
@@ -59,10 +60,29 @@ def test_transition_keeps_saved_application_unsaved_task_history_and_pending_mod
     old.policy["search_provider"] = "deepseek"
     chat = old.create(cloud_consent=True)["session_id"]
     old.send(chat, f"inspect {REQUEST['source_url']} --intake 'September 2027'")
-    saved = old.send(chat, "save")
-    application = saved["selected_application_id"]
-    assert application
-    old.preparation_control(chat, "start", REQUEST)
+    preview = old.preparation_control(chat, "show")
+    assert preview["kind"] == "preview", preview
+    denied = old.send(chat, "save")
+    assert tool_result(denied)["error"]["code"] == "preparation_review_required"
+    assert denied["selected_application_id"] is None
+    assert old.applications.list() == []
+    assert old.preparation_control(chat, "show") == preview
+
+    saved = old.preparation_control(
+        chat,
+        "save",
+        identity(preview),
+        action_id="save-exact-preview",
+        expected_context=denied["context_revision"],
+    )
+    assert saved["ok"] and saved["data"]["saved"], saved
+    application = saved["data"]["application_id"]
+    assert saved["data"]["application"]["draft"] == preview["data"]["draft"]
+    assert old.view(chat)["selected_application_id"] == application
+
+    unsaved = old.preparation_control(chat, "start", REQUEST)
+    assert unsaved["kind"] == "preview", unsaved
+    assert identity(unsaved)["workflow_id"] != identity(preview)["workflow_id"]
 
     class Exhausted(FixtureChatModel):
         def _generate(self, *args, **kwargs):
@@ -75,7 +95,10 @@ def test_transition_keeps_saved_application_unsaved_task_history_and_pending_mod
     records = stored_work(old, chat)
     provider_counts = counts(tmp_path)
     assert before["pending"] == ["model"]
+    assert before["selected_application_id"] == application
+    assert before["active_workflow_id"] == identity(unsaved)["workflow_id"]
     assert len(records["workflows"]) == 2
+    assert len(records["applications"]) == 1
 
     def forbidden(*args, **kwargs):
         raise AssertionError("Transition dispatched a provider or fetch")

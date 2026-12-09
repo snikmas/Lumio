@@ -1,0 +1,2136 @@
+{
+  "schema_version": 1,
+  "key": "ntu",
+  "sources": [
+    {
+      "key": "undergraduate",
+      "label": "Undergraduate admissions by programme",
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate-programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Course and admissions links by programme.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-coursework",
+      "label": "Graduate coursework programmes",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/coursework",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Graduate taught programmes, organised by college or school.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-listing",
+      "label": "Graduate programme listing",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/programme-listing",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Research and taught graduate programme links.",
+      "audience": "general"
+    },
+    {
+      "key": "research-admissions",
+      "label": "Research programme admission guide",
+      "url": "https://www.ntu.edu.sg/admissions/graduate/radmissionguide",
+      "checked_on": "2026-11-19",
+      "coverage": "linked",
+      "scope": "Graduate research application guidance and requirements.",
+      "audience": "general"
+    },
+    {
+      "key": "academic-catalogue",
+      "label": "Degree programmes",
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "complete",
+      "scope": "Undergraduate AY2026 degree entries and integrated Bachelor’s entry options in the university’s degree catalogue. Check current programme eligibility and the next intake with Admissions.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.ntu.edu.sg/admissions/undergraduate/admissions/general-admission-requirements",
+        "scope": "NTU provides an international qualification route for undergraduate applications. Individual programmes may set additional requirements and admissions may change by intake."
+      }
+    },
+    {
+      "key": "graduate-coursework-index",
+      "label": "Coursework degree programmes",
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "checked_on": "2026-11-19",
+      "coverage": "partial",
+      "scope": "Named degree entries in NTU’s official graduate coursework table. Certificates are excluded. The individual school handles most detailed programme and intake requirements.",
+      "audience": "general",
+      "international_admissions": {
+        "url": "https://www.ntu.edu.sg/admissions/graduate/cwadmissionguide",
+        "scope": "NTU publishes international credential requirements and programme-specific criteria for graduate coursework applicants."
+      }
+    },
+    {
+      "key": "second-majors-2026",
+      "label": "NTU published second majors",
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All named second-major rows and awarding schools in the official degree-programme page. These are options within an existing undergraduate degree, with programme/cohort restrictions in the source; they are not separate first-year degrees. Minors excluded.",
+      "audience": "general"
+    },
+    {
+      "key": "graduate-research-awards",
+      "label": "NTU graduate research degree awards",
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "checked_on": "2026-11-24",
+      "coverage": "complete",
+      "scope": "All eight generic research-degree awards listed in the official degree-programme table. These are university award types; faculty discipline-specific research degree options remain separately published.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "Accountancy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-accountancy",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Accountancy (Sustainability Management and Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/accountancy-for-future-leaders-bachelor-of-accountancy-in-sustainability-management-and-analytics#curriculum",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Aerospace Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-aerospace-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Applied Computing in Finance",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-applied-computing-in-finance",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Art, Design and Media",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-art-design-media",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Artificial Intelligence and Society",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-hons-in-artificial-intelligence-and-society",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Bioengineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-bioengineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Biological Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-biological-sciences",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-business",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Actuarial Data Science)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Business Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Finance)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Human Resource Consulting)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (International Trading)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Marketing)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Risk Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/single-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chemical and Biomolecular Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-chemical-and-biomolecular-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chemistry and Biological Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-chemistry-and-biological-chemistry",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chinese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-in-chinese",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chinese Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-chinese-medicine",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Civil Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-civil-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Communication Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-communication-studies",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Computer Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-computer-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Computer Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-computing-in-computer-science",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Computing #",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-technology-in-computing-skillsfuture-work-study-degree",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Data Science and Artificial  Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-data-science-artificial-intelligence",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-in-economics-(honours)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Economics and Data Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-economics-and-data-science",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Electrical and Electronic Engineering *",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-electrical-and-electronic-engineering-(eee)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Environmental Earth Systems Science",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-(bsc)-in-environmental-earth-systems-science",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Environmental Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-environmental-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-in-history",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Information Engineering and Media",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-information-engineering-and-media-iem",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Linguistics and Multilingual Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-linguistics-and-multilingual-studies",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Maritime Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-maritime-studies",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Materials Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-materials-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Mathematical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-mathematical-sciences",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Mechanical Engineering *",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-engineering-in-mechanical-engineering",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Medicine",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-medicine-and-bachelor-of-surgery-(mbbs)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Physics and Applied Physics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-physics-applied-physics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-philosophy",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Philosophy, Politics, and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-science-in-philosophy-politics-and-economics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-in-psychology-(honours)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Public Policy and Global  Affairs",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-in-public-policy-and-global-affairs-(honours)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Robotics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/mae/admissions/undergraduate-programmes/detail/bachelor-of-engineering-in-robotics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Sociology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-in-sociology-(honours)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Sport Science and Management ^",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Biological Sciences and Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-biological-sciences-and-psychology",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Biomedical Sciences and BioBusiness",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-biomedical-sciences-and-biobusiness",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Actuarial Data Science and Business Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Actuarial Data Science and Finance)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Finance and Accounting)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Finance and Business Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Finance and International Trading)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Finance and Risk Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Human Resource Consulting and Business Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Human Resource Consulting and Marketing)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Marketing and Business Analytics)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business (Risk Analytics and Accounting)",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/business/admissions/ugadmission/undergraduate-programmes/bachelor-of-business/double-major",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chinese and English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---chinese-and-english",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chinese and Linguistics and Multilingual Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---chinese-and-linguistics-and-multilingual-studies",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Economics and Media Analytics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-(hons)-in-double-major---economics-and-media-analytics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Economics and Psychology",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-(hons)-in-double-major---economics-and-psychology",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Economics and Public Policy and Global Affairs",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-(hons)-in-double-major---economics-and-public-policy-global-affairs",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "English and History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---english-and-history",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "English and Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---english-and-philosophy",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "English Literature and Art History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---english-literature-and-art-history",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Environmental Earth Systems  Science and Public Policy and Global Affairs",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-environmental-earth-systems-science-and-public-policy-and-global-affairs",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "History and Chinese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---history-and-chinese",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "History and Linguistics and Multilingual Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---history-and-linguistics-and-multilingual-studies",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Linguistics and Multilingual Studies and English",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---linguistics-and-multilingual-studies-and-english",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Linguistics and Multilingual Studies and Philosophy",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---linguistics-and-multilingual-studies-and-philosophy",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Mathematical and Computer Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-mathematical-and-computer-sciences",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Mathematical Sciences and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-mathematical-sciences-and-economics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Philosophy and Chinese",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---philosophy-and-chinese",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Philosophy and History",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---philosophy-and-history",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Physics and Mathematical Sciences",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-science-in-physics-and-mathematical-sciences",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Process Engineering and Synthetic Chemistry",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/cceb/admissions/detail/bachelor-of-engineering-science-with-double-majors-in-process-engineering-and-synthetic-chemistry#programme",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Psychology and Media Analytics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-social-sciences-(hons)-in-double-major---psychology-and-media-analytics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Psychology and Linguistics and Multilingual Studies",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/bachelor-of-arts-(hons)-in-double-major---psychology-and-linguistics-multilingual-studies",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Art and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chinese Studies and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Drama and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "English Language & Linguistics and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "English Literature and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Geography and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "History and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Malay Studies and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Music and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Tamil Studies and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Biology and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Chemistry and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Food & Consumer Sciences and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Mathematics & Computational Thinking and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Sport Science and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Physics & Energy Studies and Education",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Accountancy and Business",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/double-degree-in-accountancy-business",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Accountancy and Data Science and Artificial Intelligence",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/double-degree-in-accountancy-and-science",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business and Computing",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/double-degree-in-business-and-computer-engineering-or-computer-science",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Business and Computer Engineering",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/double-degree-in-computer-engineering-and-business-(specialisation-in-business-analytics)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Computer Science and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/double-degree-in-computer-science-and-economics",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Engineering and Economics",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/admissions/undergraduate-programmes?listingKeyword=&disciplines=engineering&programmelevels=double-degree&programmetypes=all&page=1",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Renaissance Engineering Programme",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/undergraduate-programme/renaissance-engineering-programme-(rep)",
+      "source_key": "academic-catalogue"
+    },
+    {
+      "name": "Doctor in Education",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master in Educational Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master in Computing (Applied Artificial Intelligence)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master in Management",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Applied Linguistics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Applied Psychology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Counselling & Guidance)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Creative Writing & Publishing)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Digital Humanities)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Educational Leadership)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Instructional Design & Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Linguistics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Museum Studies & Curatorial Practices)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts (Translation & Interpretation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts in Humanities Education",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts in Professional Education (Training & Development)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Arts in Teaching Chinese As An International Language",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Business Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Business Administration (Nanyang Fellows)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Art)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Chinese Language)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Curriculum & Teaching)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Developmental Psychology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Drama)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Early Childhood)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Educational Assessment)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (English)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (High Ability Studies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Learning Sciences and Technologies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Malay Language)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Mathematics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Music)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Special Education)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Education (Tamil Language)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Media & Communication",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Public Administration",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Accountancy)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Accountancy) - Data Analytics",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Actuarial & Risk Analytics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Analytics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Applied Economics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Applied Gerontology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Applied Materials Analytics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Artificial Intelligence)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Artificial Intelligence in Medicine)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Asian Studies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Asset & Wealth Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Aviation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Biobusiness & Bioentrepreneurship)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Biomedical Data Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Biomedical Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Blockchain)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Business Analytics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Chemical Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Chemical Modelling)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Chemical Sciences & Instrumentation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Chinese Medicine)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Civil Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Communications Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Computer Control & Automation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Cyber Security)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Data Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Engineering Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Enterprise Artificial Intelligence)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Exercise & Sport Studies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Finance)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Financial Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Financial Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Game Design Art & Technology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Green Electronics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Green Energy Technologies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Human Capital Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Information Studies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Information Systems)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Integrated Circuit Design)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Integrated Circuits & Microelectronics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (International Construction Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (International Political Economy)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (International Relations)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Knowledge Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Life Sciences)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Managerial Economics)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Maritime Studies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Marketing Science)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Materials Science & Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Mathematics For Educators)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Mechanical Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Modelling & Simulation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Nanotechnology & Nanoscience)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Power Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Precision Scientific Instrumentation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Project Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Psychology)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Robotics & Intelligent Systems)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Science of Learning)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Signal Processing & Machine Learning)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Signal Processing)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Smart Manufacturing)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Strategy)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Strategic Studies)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Supply Chain Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Sustainability Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Sustainability & Environmental Engineering)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Technology Management)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Science (Technopreneurship & Innovation)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Social Sciences (China & Global Governance)",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Master of Teaching",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": null,
+      "source_key": "graduate-coursework-index"
+    },
+    {
+      "name": "Art History (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Astrophysics (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Physical & Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Biological Sciences (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Biological Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Biomedical Structural Biology (Second Major)",
+      "level": "bachelor",
+      "unit": "​​Jointly by the School of Biological Sciences, Lee Kong Chian School of Medicine and School of Chemistry, Chemical Engineering and Biotechnology",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Business (Second Major)",
+      "level": "bachelor",
+      "unit": "​Nanyang Business School",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Chinese (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Chinese Culture and Society (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Communication Studies (Second Major)",
+      "level": "bachelor",
+      "unit": "​Wee Kim Wee School of Communication & Information",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Data Analytics (Second Major)",
+      "level": "bachelor",
+      "unit": "College of Science College of Computing and Data Science College of Engineering",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Economics (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Social Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "English (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Entrepreneurship (Second Major)",
+      "level": "bachelor",
+      "unit": "NTU Entrepreneurship Academy (NTUpreneur)",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Environmental Science (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Chemistry, Chemical Engineering and Biotechnology Asian School of the Environment School of Civil and Environmental Engineering",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Food Science and Technology (ceased wef AY2024-25) (Second Major)",
+      "level": "bachelor",
+      "unit": "​Jointly by the School of Biological Sciences, School of Chemistry, Chemical Engineering and Biotechnology and in partnership with the University of Wageningen (WU)",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Future Foods (Second Major)",
+      "level": "bachelor",
+      "unit": "Jointly by the College of Engineering and College of Science",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Governance and International Relations (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Social Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "History (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Linguistics and Multilingual Studies (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Material Physics and Technologies (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Physical & Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Media and Journalism Studies (Second Major)",
+      "level": "bachelor",
+      "unit": "Wee Kim Wee School of Communication & Information",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Medical Biology (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Materials Science & Engineering School of Biological Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Medical Physics (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Physical & Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Medicinal Chemistry and Pharmacology (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Chemistry, Chemical Engineering and Biotechnology",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Microelectronics Engineering (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Physical & Mathematical Sciences School of Electrical and Electronic Engineering",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Modern Languages (French, Korean, Japanese) (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Pharmaceutical Engineering (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Chemistry, Chemical Engineering and Biotechnology School of Materials Science and Engineering",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Philosophy (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Psychology (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Social Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Public Policy and Global Affairs (Second Major)",
+      "level": "bachelor",
+      "unit": "​School of Social Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Quantum Technologies (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Physical & Mathematical Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Sociology (Second Major)",
+      "level": "bachelor",
+      "unit": "​​School of Social Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Society & Urban Systems (Second Major)",
+      "level": "bachelor",
+      "unit": "​College of Engineering College of Humanities , Arts & Social Sciences",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Strategic Communication ( NEW) (Second Major)",
+      "level": "bachelor",
+      "unit": "​Wee Kim Wee School of Communication & Information",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Sustainability (Second Major)",
+      "level": "bachelor",
+      "unit": "Asian School of the Environment",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Theatre and Drama (Second Major)",
+      "level": "bachelor",
+      "unit": "School of Humanities",
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "second-majors-2026"
+    },
+    {
+      "name": "Doctor of Philosophy",
+      "level": "phd",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Accountancy",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Applied Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Arts",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Business",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Communication Studies",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Engineering",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    },
+    {
+      "name": "Master of Science",
+      "level": "master",
+      "unit": null,
+      "languages": [],
+      "url": "https://www.ntu.edu.sg/education/degree-programmes",
+      "source_key": "graduate-research-awards"
+    }
+  ]
+}

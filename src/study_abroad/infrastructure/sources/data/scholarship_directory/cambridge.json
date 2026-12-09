@@ -1,0 +1,2158 @@
+{
+  "university_id": "cambridge",
+  "sources": [
+    {
+      "url": "https://www.student-funding.cam.ac.uk/",
+      "coverage": "complete",
+      "note": "All 375 public results on the 38 pages of the postgraduate funding finder. Individual funders can change their terms. Colleges and professional education courses may publish additional funding elsewhere."
+    },
+    {
+      "url": "https://www.cambridgetrust.org/find-a-scholarship/",
+      "coverage": "complete",
+      "note": "All 61 Cambridge Trust scholarship listings across seven pages for 2027/28. The University of Cambridge Undergraduate Study website links this Trust for undergraduate, master’s and doctoral funding. Identical names already listed in the postgraduate finder appear once."
+    },
+    {
+      "url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about-wolfson/music/music-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.cambridgestudents.cam.ac.uk/fees-and-funding/cambridge-bursary-scheme/how-to-apply",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/current-students/financial/sports-awards",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-scholarships-and-prizes",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Abba Eban Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/abba-eban-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "AGM Randeree Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/agm-randeree-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Ajit Singh Janeway Institute Scholarship in Economics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/ajit-singh-janeway-institute-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Aker Scholarship at University of Cambridge",
+      "url": "https://www.student-funding.cam.ac.uk/fund/aker-scholarship-at-university-of-cambridge-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Alborada Scholarships in Veterinary Sciences and Medicine",
+      "url": "https://www.student-funding.cam.ac.uk/fund/alborada-scholarships-in-veterinary-sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Aliki Vatikioti Postgraduate Studentship in Music",
+      "url": "https://www.student-funding.cam.ac.uk/fund/aliki-vatikioti-postgraduate-studentship-in-music-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "American Friends Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/american-friends-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Arnold Gerstenberg",
+      "url": "https://www.student-funding.cam.ac.uk/fund/arnold-gerstenberg-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "AstraZeneca PhD Studentship in Synthetic Organic Chemistry and Bioconjugation",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phd-studentship-in-synthetic-organic-chemistry-and-bioconjugation-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "AstraZeneca PhD Studentship in Synthetic Organic Chemistry and Chemical Biology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/astrazeneca-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "AstraZeneca Studentship in Development of an Integrated Pre-Clinical Pipeline for Safety Assessment of Small Molecule and Peptide-Based Radioconjugates",
+      "url": "https://www.student-funding.cam.ac.uk/fund/development-of-an-integrated-pre-clinical-pipeline-for-safety-assessment-of-small-molecule-and-peptide-based-radioconjugates-using-in-vivo-pet-imaging-and-multimodal-ex-vivo-tissue-analysis-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Aziz Foundation Master's Scholarship at Homerton College",
+      "url": "https://www.student-funding.cam.ac.uk/fund/aziz-foundation-masters-scholarship-at-homerton-college-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Aziz Foundation Masters' Scholarship at Wolfson College",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-aziz-foundation-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Barbara Yu and Yen How Tai Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/barbara-yu-and-yen-how-tai-scholarship-masters-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Beit Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/beit-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Benson and Carslaw Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/benson-and-carslaw-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "BHF CRE interdisciplinary PhD studentships in cardiovascular sciences (non-clinical)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/bhf-cre-interdisciplinary-phd-studentships-in-cardiovascular-sciences-non-clinical-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Bhutan King's Scholarship at the University of Cambridge",
+      "url": "https://www.student-funding.cam.ac.uk/fund/bhutan-kings-scholarship-at-the-university-of-cambridge-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Bhutan King’s Scholarship at the University of Cambridge",
+      "url": "https://www.cambridgetrust.org/scholarship/bhutan-kings-scholarship-at-the-university-of-cambridge/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Boustany Cambridge Pembroke Scholarship in Philosophy",
+      "url": "https://www.student-funding.cam.ac.uk/fund/boustany-cambridge-pembroke-scholarship-in-philosophy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Boyce Family Masters' Scholarship in Social Sciences",
+      "url": "https://www.student-funding.cam.ac.uk/fund/boyce-family-masters-scholarship-in-social-sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Brockmann Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/brockmann-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Bseisu-University of Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/bseisu-university-of-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "CAM-DTP & Girton College Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/economic-and-social-research-council-esrc-dtp-rosalie-crawford-girton-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "CAM-DTP - an Economic and Social Research Council (ESRC) Doctoral Training Partnership (DTP)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cam-dtp-an-economic-and-social-research-council-esrc-doctoral-training-partnership-dtp-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge AHRC DLA (Doctoral Landscape Award)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-ahrc-dla-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Australia Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-australia-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Australia Scholarships",
+      "url": "https://www.cambridgetrust.org/scholarship/cambridge-australia-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Cambridge Biosciences BBSRC DTP Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-biosciences-bbsrc-dtp-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Cancer Centre PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-cancer-centre-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Caribbean Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/cambridge-caribbean-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Cambridge Caribbean Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-caribbean-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge International & Wolfson College PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-international-wolfson-college-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Marshall PhD Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-marshall-phd-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Thai Foundation Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-thai-foundation-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust & CCSS Girton Singapore Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-trust-girton-singapore-ccss-master-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust and Mastercard Foundation Trailblazer scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-trust-and-mastercard-foundation-trailblazer-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust CCSS Girton Singapore Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-trust-girton-singapore-ccss-masters-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Girton Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-college-cambridge-trust-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Global Impact Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/cambridge-trust-global-impact-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Cambridge Trust Global South Trailblazer Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-trust-global-south-trailblazer-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Gonville & Caius Barclay-Smith International Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phyllis-barclay-smith-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Gonville & Caius Darlington Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/richard-darlington-Gacmadheere-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Gonville & Caius Tammy Chen Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/tammy-chen-mphil-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust International Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-international-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Masters Studentship (Home Fees)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-masters--home-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Masters Studentship (International Fees)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-masters-studentship-international-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust MB/PhD Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-trust-mb-phd-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Cambridge Trust Trailblazer Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/cambridge-trust-global-south-trailblazer-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Cambridge Trust – BIG Global Talent Award",
+      "url": "https://www.cambridgetrust.org/scholarship/cambridge-trust-big-global-talent-award/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Cambridge UK & Wolfson College Masters Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-uk-wolfson-college-masters-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Carlos and Gabriela Rodriguez-Pastor Scholarship at Cambridge",
+      "url": "https://www.cambridgetrust.org/scholarship/carlos-and-gabriela-rodriguez-pastor-scholarship-at-cambridge/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Centre for Doctoral Training in Materials 4.0 Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/centre-for-doctoral-training-in-materials-40-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Chanel Sustainability Leadership Bursary for the Master of Studies in Sustainability Leadership",
+      "url": "https://www.student-funding.cam.ac.uk/fund/chanel-sustainability-leadership-bursary-for-the-master-of-studies-in-sustainability-leadership-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Charlie Perkins Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/charlie-perkins-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Chevening/Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cheveningcambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Chibnall Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/chibnall-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Adelaide Stoll Postgraduate Studentship in the History of Drama",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college--adelaide-stoll-studentship-in-the-history-of-drama-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Bindesh P. Shah Postgraduate Studentship in Economics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-bindesh-p-shah-postgraduate-studentship-in-economics-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Geoffrey Thorndike Martin Postgraduate Studentship in Archaeology and Ancient Studies, including Egyptology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-geoffrey-thorndike-martin-phd-studentship-in-archaeology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College George Kingsley Roth Postgraduate Studentship in Anthropology, Ethnology, or History of the South-East Asian or Pacific Basin Areas",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-george-kingsley-roth-studentship-in-anthropology-ethnology-or-history-of-the-south-east-asian-or-pacific-basin-areas-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Granchester PhD Studentship in Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-granchester-phd-studentship-in-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Gyanendra Nath Roy Postgraduate Studentship for the study of Indian and Commonwealth history, economics or relations",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-sir-satyendra-roy-postgraduate-studentship-for-the-study-of-indian-and-commonwealth-history-economics-or-relations-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Hamied Postgraduate Studentship (in any subject)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-hamied-postgraduate-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Levy–Plumb Postgraduate Studentship in the Humanities",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-levyplumb-studentship-in-the-humanities-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Robert Owen Bishop Postgraduate Studentship in History",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-robert-owen-bishop-postgraduate-studentship-in-history-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Spyrou-Lintott Postgraduate Studentship in Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-spyrou-lintott-studentship-in-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ's College Warwick Postgraduate Studentship in the Sciences (excluding Medicine)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-warwick-postgraduate-studentship-in-the-sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ’s College Postgraduate Bursaries",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-postgraduate-bursaries-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Christ’s College Todd Postgraduate Studentship in Science, Technology or Medicine",
+      "url": "https://www.student-funding.cam.ac.uk/fund/christs-college-todd-croucher-postgraduate-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Churchill College Brinded Engineering Innovation MPhil Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/churchill-college-brinded-masters-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Churchill College Brinded Engineering Innovation PhD Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/churchill-college-brinded-doctoral-studentship-b-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Churchill College Frank Hahn Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/churchill-college-frank-hahn-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Churchill College Palestinian Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/churchill-college-palestinian-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Churchill College Professor Thomas Cusick Doctoral Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/churchill-college-cusick-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Churchill College Steve Churchhouse Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/churchill-college-steve-churchhouse-masters-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "CISL Sustainability Leadership Access Bursary for the Master of Studies in Sustainability Leadership",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cisl-sustainability-leadership-access-bursary-for-the-master-of-studies-in-sustainability-leadership-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Clare Hall Masters Studentship in the Arts and Humanities",
+      "url": "https://www.student-funding.cam.ac.uk/fund/clare-hall-masters-studentship-arts-and-humanities-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Clare Hall Natural Sciences Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/clare-hall-natural-sciences-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Clutton-Brock Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/clutton-brock-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Coales Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/coales-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Commemorative Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/commemorative-bursary-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Commonwealth (Cambridge) Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/commonwealth-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Commonwealth Shared Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/commonwealth-shared-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Corpus Christi College and Faculty of English MPhil Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/corpus-christi-college-and-faculty-of-english-mphil-studentship-2025-26-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Corpus Singapore MPhil Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-corpus-nus-mphil-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Croucher Cambridge International Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/croucher-cambridge-international-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "D.H. Mellor Cambridge Trust Philosophy MPhil Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dh-mellor-cambridge-trust-philosophy-mphil-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "D.H. Mellor Cambridge Trust Philosophy PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dh-mellor-cambridge-trust-philosophy-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Daiwa Anglo-Japanese Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/daiwa-anglo-japanese-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Darwin Landon Sender Cambridge Trust PhD Studentship in the Arts and Humanities",
+      "url": "https://www.student-funding.cam.ac.uk/fund/marc-feigen-cambridge-trust-phd-studentship-in-the-arts-and-humanities-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Darwin Vargas Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/darwin-vargas-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Debenham Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/debenhamscholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Delphis Eco Game Changes Scholarship for the Master of Studies in Sustainability Leadership",
+      "url": "https://www.student-funding.cam.ac.uk/fund/delphis-eco-sustainability-leaders-scholarship-for-reading-master-of-studies-in-sustainability-leadership-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Department of Archaeology MPhil Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/department-of-archaeology-mphil-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Department of Public Health and Primary Care MPhil Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/department-of-public-health-and-primary-care-mphil-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Derek Brewer Research Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/derek-brewer-research-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Dominey Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dominey-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Dr Isabelle McNeill Studentship for Film and Screen Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dr-isabelle-mcneill-studentship-for-film-and-screen-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Dr Jung-Tsung Wei PhD Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dr-jung-tsung-wei-phd-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Dr Liu Chak Wan Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dr-liu-chakwan-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Dr Rick Bacon Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dr-rick-bacon-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Duncan Robinson Curatorial Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/duncan-robinson-curatorial-studenship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Emmanuel College Gordon Glasgow/AHRC Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/gordon-glasgowahrc-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Emmanuel College Masters Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/emmanuel-college-masters-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Emmanuel College/Cambridge Trust Masters Scheme",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-trust-masters-scheme-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Emmanuel Studentship in Early Modern History",
+      "url": "https://www.student-funding.cam.ac.uk/fund/emmanuel-studentship-in-early-modern-history-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Centre for Doctoral Training (CDT) Future Infrastructure and Build Environment: Unlocking Net Zero (FIBE3)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-centre-for-doctoral-training-cdt-future-infrastructure-and-build-environment-unlocking-net-zero-fibe3-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Centre for Doctoral Training (CDT) in Sensor Technologies and Applications - Full Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-centre-for-doctoral-training-cdt-in-sensor-technologies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Centre for Doctoral Training in Aerosol Science",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-centre-for-doctoral-training-in-aerosol-science-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Doctoral Landscape Awards (DLA) - Chemical Engineering and Biotechnology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-doctoral-training-partnership-dtp-chemical-engineering-and-biotechnology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Doctoral Landscape Awards (DLA) - Computer Science and Technology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-doctoral-training-partnership-dtp---computer-science-and-technology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Doctoral Landscape Awards (DLA) - Engineering",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-doctoral-training-partnership-dtp-engineering-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "EPSRC Doctoral Landscape Awards - Materials Science and Metallurgy",
+      "url": "https://www.student-funding.cam.ac.uk/fund/epsrc-doctoral-training-partnership-dtp-materials-science-and-metallurgy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Ernest Hecht Scholarship for Mature Women",
+      "url": "https://www.student-funding.cam.ac.uk/fund/ernest-hecht-scholarship-for-mature-women-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Faculty of Divinity-Newnham College MPhil Scholarship in Medieval Islamic Philosophy",
+      "url": "https://www.student-funding.cam.ac.uk/fund/faculty-of-divinity-newnham-college-mphil-scholarship-in-medieval-islamic-philosophy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Faculty of Divinity-Newnham College PhD Scholarship in New Testament Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/faculty-of-divinity-newnham-college-phd-scholarship-in-new-testament-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Federal Court of Victoria and Trinity Hall Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/federal-court-of-victoria-and-trinity-hall-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Federico Zichy Thyssen Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/federico-zichy-thyssen-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College - Hong Leong - Lee Kuan Yew Masters Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-hong-leong-lee-kuan-yew-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College - Lee Kuan Yew - NUS PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-lee-kuan-yew-nus-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Cleaver-Wang Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-cleaver-wang-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College E. D. Davies Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-e-d-davies-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Gibson Studentship (Fitzwilliam College)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-gibson-studentship-fitzwilliam-college-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Gordon Cameron Studentship Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-gordon-cameron-studentship-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Graduate Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-graduate-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Hirst-Player Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-hirst-player-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College J. R. W. Alexander Law Book Grants",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-j-r-w-alexander-law-book-grants-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Peter Wilson Estates Gazette Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-peter-wilson-estates-gazette-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Plummer Pollard Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-plummer-pollard-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Robert Lethbridge Studentship in Modern Languages",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-robert-lethbridge-studentship-in-modern-languages-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Shipley Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-shipley-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam College Stachulski-Dudding Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-college-stachulski-dudding-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam Leathersellers Cambridge Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-leathersellers-cambridge-masters-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Fitzwilliam Tom Charlton Studentship (1 year course)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/fitzwilliam-tom-charlton-part-cost-studentship-1-year-course-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Formula 1® Engineering Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/formula-1-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Francis Wells Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/francis-wells-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "G-Research Trinity PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/g-research-trinity-phd-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Gates Cambridge (All Other Eligible Applicants)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/gates-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Gates Cambridge (US Round) - CLOSED",
+      "url": "https://www.student-funding.cam.ac.uk/fund/gates-us-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Geoffrey Fisk PhD Studentship in Surgery at Darwin College",
+      "url": "https://www.student-funding.cam.ac.uk/fund/geoffrey-fisk-darwin-college-phd-studentship-in-surgery-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "George and Lilian Schiff Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/george-and-lilian-schiff-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Amelia Gurney & Arts and Humanities PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-college-arts-humanities-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Chan and Mok Postgraduate Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-chan-and-mok-postgraduate-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Dinah James Scholarship in Tropical Medicine",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-dinah-james-scholarship-in-tropical-medicine-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Doris Woodall Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-doris-woodall-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Hong Kong Founders' Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-hong-kong-founders-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Irene Hallinan Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-irene-hallinan-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Maria Luisa de Sanchez Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-maria-luisa-de-sanchez-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Physical Sciences Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-pfeiffer-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Girton College Ruth Whaley Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/girton-ruth-whaley-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Gordon Edge Cambridge Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/gordon-edge-cambridge-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Gould Studentship in English Literature",
+      "url": "https://www.student-funding.cam.ac.uk/fund/gould-studentship-in-english-literature-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "H.M. Chadwick Fund and Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hm-chadwick-fund-and-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Harding Distinguished Postgraduate Scholars Programme",
+      "url": "https://www.student-funding.cam.ac.uk/fund/harding-distinguished-postgraduate-scholars-programme-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hebrew and Semitic Studies Scholarships and Grants",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hebrew-and-semitic-studies-scholarships-and-grants-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Helen Stone Scholarship at the University of Cambridge",
+      "url": "https://www.student-funding.cam.ac.uk/fund/helen-stone-scholarship-at-the-university-of-cambridge-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Henry Arthur Hollond LLM Studentship in Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/henry-arthur-hollond-llm-studentship-in-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Herchel Smith Research Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/herchel-smith-phd-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hilary and Galen Weston Foundation Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hilary-and-galen-weston-foundation-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hill Foundation Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hill-foundation-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "History PhD Studentship Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/history-phd-studentship-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hollond Whittaker Research PhD Studentship in Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hollond-whittaker-research-phd-studentship-in-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Homerton College Charter Postgraduate Award",
+      "url": "https://www.student-funding.cam.ac.uk/fund/homerton-college-charter-postgraduate-award-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Homerton College Horobin Sports Awards",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-horobin-sports-awards-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hong Kong Jockey Club Graduate Scholarship at the University of Cambridge",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hong-kong-jockey-club-scholarships-postgraduate-scholarship-at-the-university-of-cambridge-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hughes Hall Cambridge International Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hughes-hall-phd-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Hunting Horn Studentship in Observational Astronomy",
+      "url": "https://www.student-funding.cam.ac.uk/fund/hunting-horn-studentship-in-observational-astronomy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Inlaks Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/inlaks-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Institute of Criminology MPhil Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/institute-of-criminology-mphil-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Isaac Newton Studentship (Astronomy)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/isaac-newton-studentship-astronomy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "J.Godfrey Essame Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jgodfrey-essame-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jacobson Scholarship in International Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jacobson-scholarship-in-international-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jameel Education Foundation Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jameel-education-foundation-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Japan and the World Graduate Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/japan-and-the-world-graduate-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jardine Cambridge Graduate Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jardine-cambridge-graduate-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jebb Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jebb-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College - Valluri-Rao Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-valluri-rao-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Albert Goh and Elizabeth Coupe Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-albert-goh-and-elizabeth-coupe-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Brian and Janis Buckley Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-brian-and-janis-buckley-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Embiricos Trust Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-embiricos-trust-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Gurnee Hart Masters Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-gurnee-hart-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Hogwood Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-hogwood-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College John Killen Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-john-killen-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Sheldrick Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-sheldrick-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Jesus College Suzano Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/jesus-college-suzano-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "John Eliot Harvard-Cambridge Scholarship at Jesus College",
+      "url": "https://www.student-funding.cam.ac.uk/fund/john-eliot-harvard-cambridge-scholarship-at-jesus-college-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Judith E. Wilson Studentship‎",
+      "url": "https://www.student-funding.cam.ac.uk/fund/judith-e-wilson-studentship-2025-26-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Kanders Churchill Scholarship - CLOSED",
+      "url": "https://www.student-funding.cam.ac.uk/fund/kanders-churchill-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Khazanah Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/khazanah-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "King's Cambridge Commonwealth Scholarship for Small Island Developing States",
+      "url": "https://www.student-funding.cam.ac.uk/fund/kings-cambridge-commonwealth-scholarship-for-small-island-developing-states-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "King's College Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/additional-kings-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "King’s Cambridge Commonwealth Scholarship for Small Island Developing States",
+      "url": "https://www.cambridgetrust.org/scholarship/kings-cambridge-commonwealth-scholarship-for-small-island-developing-states/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Knox Studentship for French Students",
+      "url": "https://www.student-funding.cam.ac.uk/fund/knox-studentship-for-french-students-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Krishnan-Ang Studentship for Overseas Students in STEMM Disciplines",
+      "url": "https://www.student-funding.cam.ac.uk/fund/krishnan-ang-studentship-for-overseas-students-in-the-natural-sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Krishnan-Ang Studentship in Conservation Leadership",
+      "url": "https://www.student-funding.cam.ac.uk/fund/krishnan-ang-studentship-in-conservation-leadership-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Kurt Hahn Cambridge Trust Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/kurt-hahn-cambridge-trust-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Kwan Trinity Research Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/kwan-trinity-research-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Lady Lincoln Music Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/lady-lincoln-music-scholarship-mphil-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Leon Brittan Studentship in European Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/leon-brittan-studentship-in-european-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Leslie Wilson Masters Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/leslie-wilson-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Leslie Wilson PhD Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/leslie-wilson-phd-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Leverhulme Centre for Life in the Universe PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/Leverhulme-Centre-for-Life-in-the-Universe-phd-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "LMB Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/lmb-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Loke Centre for Trophoblast Research funded PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/centre-for-trophoblast-research-ctr-funded-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Lord Frederick Cavendish Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/lord-frederick-cavendish-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Louis Cha Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/louis-cha-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Lucy Cavendish City University of Hong Kong Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/lucy-cavendish-city-university-of-hong-kong-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Lucy Cavendish Trinity Global Health Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/lucy-cavendish-trinity-global-health-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Machin Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/machinstudentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Magdalene/Cambridge Trust Masters Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/magdalene-cambridge-trust-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Mandela Magdalene Scholarship for South Africa",
+      "url": "https://www.student-funding.cam.ac.uk/fund/mandela-magdalene-scholarship-for-south-africa-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Manuel Lopez-Rey Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/manuel-lopez-rey-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Mark Pryor Studentship in Zoology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/mark-pryor-studentship-in-zoology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Martingale Foundation Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/martingale-foundation-masters-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Martingale Foundation PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/martingale-foundation-PhD-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Mastercard Foundation Scholars Program",
+      "url": "https://www.student-funding.cam.ac.uk/fund/mastercard-foundation-scholars-program-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Mastermann Braithwaite Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/mastermann-braithwaite-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Masters of Finance Scholarship Programme",
+      "url": "https://www.student-funding.cam.ac.uk/fund/masters-of-finance-scholarship-programme-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Michael and Marina Todd Masters Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/michael-and-marina-todd-masters-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Middle Eastern Studies (Arabic, Persian) Scholarships and Grants",
+      "url": "https://www.student-funding.cam.ac.uk/fund/arabic-persian-and-middle-eastern-studies-scholarships-and-grants-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Mike Rands ESRC PhD studentship in Conservation Social Science",
+      "url": "https://www.student-funding.cam.ac.uk/fund/mike-rands-esrc-phd-studentship-in-conservation-social-science-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Mitsubishi Group Cambridge MPhil Scholarship in Japanese Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/mitsubishi-group-cambridge-mphil-scholarship-in-japanese-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Moorman Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/moorman-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Motrescu-Mayes Bursary in Media and Visual Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/motrescu-mayes-bursary-in-media-and-visual-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Murray Edwards Scholarship for Women in Data Intensive Science",
+      "url": "https://www.student-funding.cam.ac.uk/fund/murray-edwards-scholarship-for-women-in-data-intensive-science-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Napier Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/napier-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "NERC Doctoral Landscape Award Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/nerc-doctoral-landscape-award-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College Liverpool PhD Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-liverpool-phd-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College MPhil Scholarship in Archaeology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-mphil-scholarship-in-archaeology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College MPhil Scholarship in Classics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-mphil-scholarship-in-classics-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College MPhil Scholarship in Engineering",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-mphil-scholarship-in-engineering-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College MPhil Scholarship in French Language or Literature",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-mphil-scholarship-in-french-language-or-literature-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College MPhil Scholarship in Geography",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-mphil-scholarship-in-geography-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College PhD Scholarship (Arts & Humanities)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-phd-scholarship-arts-humanities-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College PhD Scholarship in Chemistry",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-phd-scholarship-in-chemistry-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College PhD Scholarship in History",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-phd-scholarship-in-history-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College PhD Scholarship in Modern & Medieval Languages",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-college-phd-scholarship-in-modern-medieval-languages-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Newnham College PhD STEM Scholarship (HS Chau Foundation Scholarship)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/newnham-phd-stem-scholarship-hs-chau-foundation-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "NI-WA Graduate Scholarships in Japanese Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/ni-wa-graduate-scholarships-in-japanese-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Nick Mills Scholarship in Conservation Leadership at Jesus College",
+      "url": "https://www.student-funding.cam.ac.uk/fund/nick-mills-scholarship-in-conservation-leadership-at-jesus-college-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "NIH Cambridge Trust Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/nih-cambridge-trust-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Pamela Raspe Trinity-Cambridge Research Studentship in the Arts and Humanities",
+      "url": "https://www.student-funding.cam.ac.uk/fund/pamela-raspe-phd-studentship-in-the-arts-and-humanities-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Patrick and Linda Yip Scholarship for LLM or PhD in Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/patrick-and-linda-yip-scholarship-for-llm-or-phd-in-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Pemanda Monappa Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/pemanda-monappa-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Peterhouse Research Studentship Competition",
+      "url": "https://www.student-funding.cam.ac.uk/fund/peterhouse-postgraduate-studentship-competition-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship in Biochemistry and Chemical Biology of the Genome and Epigenome",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phd-studentship-in-biochemistry-and-chemical-biology-of-the-genome-and-epigenome-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship in Chemical Engineering",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phd-studentship-in-chemical-engineering-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship in Microbiology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phd-studentship-in-microbiology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship in Photocatalysis",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phd-studentship-in-photocatalysis-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship: Discovery of rational therapeutic biomarkers in breast cancer by systems pathology and deep learning",
+      "url": "https://www.student-funding.cam.ac.uk/fund/discovery-of-rational-therapeutic-biomarkers-in-breast-cancer-by-systems-pathology-and-deep-learning-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship: Innate-adaptive immune interactions in cancer evolution",
+      "url": "https://www.student-funding.cam.ac.uk/fund/innate-adaptive-immune-interactions-in-cancer-evolution-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship: Single-cell spatial multi-omics for cancer biology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/single-cell-spatial-multi-omics-for-cancer-biology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship: Understanding the identity and function of tumour-initiating states",
+      "url": "https://www.student-funding.cam.ac.uk/fund/understanding-the-identity-and-function-of-tumour-initiating-states-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentship: Unmasking mechanisms of resistance to KRAS inhibition across pancreatic cancer genetic profiles",
+      "url": "https://www.student-funding.cam.ac.uk/fund/unmasking-mechanisms-of-resistance-to-kras-inhibition-across-pancreatic-cancer-genetic-profiles-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "PhD Studentships in Materials Chemistry: Energy Storage and Electrochemical Carbon Dioxide Capture",
+      "url": "https://www.student-funding.cam.ac.uk/fund/phd-studentships-in-materials-chemistry-energy-storage-and-electrochemical-carbon-dioxide-capture-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Philip Bowring Scholarship in Malay World Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/philip-bowring-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Pigott Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/pigott-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Prathiba M Singh Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/prathiba-m-singh-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Prince Philip Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/prince-philip-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Professor Anthony Swain Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/professor-anthony-swain-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Professor Peter Brown Memorial Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/professor-peter-brown-memorial-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Professor Sir David Williams Law Award",
+      "url": "https://www.student-funding.cam.ac.uk/fund/professor-sir-david-williams-law-award-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Professor William P. Weiner Cambridge Trust LLM Studentship in Law",
+      "url": "https://www.student-funding.cam.ac.uk/fund/professor-william-p-weiner-cambridge-trust-llm-studentship-in-law-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Professors Sir John Gurdon FRS and C. H. Lee PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-professors-sir-john-gurdon-frs-and-c-h-lee-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Ramanujan Research Studentship in Mathematics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/ramanujan-research-studentship-in-mathematics-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Redress Solutions PLC LLM Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/redress-solution-plc-llm-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Reuben Cambridge Postgraduate Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/reuben-cambridge-postgraduate-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Robert Gardiner Memorial Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/robert-gardiner-memorial-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Roberta Sykes Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/roberta-sykes-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Robin Carrell/C.H. Lee BBSRC Studentship in the Biological Sciences",
+      "url": "https://www.student-funding.cam.ac.uk/fund/Robin-Carrell-C.H.-Lee-BBSRC-Studentship-in-the-Biological-Sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Roosevelt Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/rooseveltscholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Rowan Williams Cambridge & Girton Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/rowan-williams-cambridge-rosalie-crawford-girton-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Rowan Williams Cambridge Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/rowan-williams-cambridge-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Saven Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/saven-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Saïd Foundation Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/said-foundation-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Schilt Studentship for United States Students",
+      "url": "https://www.student-funding.cam.ac.uk/fund/schilt-studentship-for-united-states-students-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Scholarships for Modern Hebrew Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/scholarships-for-modern-hebrew-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "School of Clinical Medicine DTP Cambridge Trust Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/school-of-clinical-medicine-dtp-cambridge-trust-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Scott Polar Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/scottpolar-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Sharpe Pritchard Public Law Scholars Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/sharpe-pritchard-public-law-scholars-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Sheepshanks Studentship in Astronomy",
+      "url": "https://www.student-funding.cam.ac.uk/fund/sheepshanks-studentship-in-astronomy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Sigmund Sternberg LLM Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/sigmund-sternberg-llm-studentship2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Sims Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/sims-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Singhvi Trinity Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/singhvi-trinity-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Sir John Bradfield Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/sir-john-bradfield-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "SLBE Changemaker Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/idbe-changemaker-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Smuts Cambridge International Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/smuts-cambridge-international-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Smuts Memorial Fund - Cambridge Trust International Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/smuts-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Spärck AI scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/sparck-ai-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "St John's College Benefactors' Scholarships for Postgraduate Students",
+      "url": "https://www.student-funding.cam.ac.uk/fund/st-johns-college-benefactors-scholarships-for-postgraduate-students-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "St. John's College Bradlow Scholarships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/st-johns-college-bradlow-scholarships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "STFC Doctoral Training Partnership Award - Institute of Astronomy",
+      "url": "https://www.student-funding.cam.ac.uk/fund/stfc-doctoral-training-partnership-award-institute-of-astronomy-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Stormzy Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/stormzy-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Studienstiftung des Deutschen Volkes Exchange Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/studienstiftung-des-deutschen-volkes-exchange-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Sustainability Leadership for the Built Environment Access Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/idbe-masters-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Taiwan Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/taiwan-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Tarner Studentship in Philosophy of Science or the History of Scientific Ideas",
+      "url": "https://www.student-funding.cam.ac.uk/fund/tarner-studentship-in-philosophy-of-science-or-the-history-of-scientific-ideas-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Allianz Scholarships at Queens' College",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-allianz-scholarships-at-queens-college-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Barton-Hyam Studentship in the Arts and Humanities",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-barton-hyam-studentship-in-the-arts-and-humanities-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Bob Feilden PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-bob-fielden-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Borthwick Masters Studentship in Studies in the Ancient World",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-borthwick-masters-studentship-in-studies-in-the-ancient-world-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The CFM Foundation PhD Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/corpus-christi-college-the-cfm-foundation-phd-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Chujiro Aoi Graduate Scholarships in Japanese Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-chujiro-aoi-graduate-scholarships-in-japanese-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The CURUFC & CJBS Social Innovation Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/curufc-cjbs-si-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Department of Land Economy, CULS and EMDF PhD Studentship - 2027-28",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-department-of-land-economy-culs-and-emdf-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Department of Land Economy, TCRS and CLEAB PhD Studentship - 2027-28",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-department-of-land-economy-tcrs-and-cleab-phd-studentship-2027-28-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Diane Dawson Master's Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/corpus-christi-college-the-diane-dawson-mastersscholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Dorothy and Joseph Needham Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-dorothy-and-joseph-needham-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Douton Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-douton-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Ebenezer Ademisoye MPhil Award",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-ebenezer-ademisoye-mphil-award-24-25-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Fielder Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-fielder-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Girdlers' Phd Studentship in the Exact Sciences",
+      "url": "https://www.student-funding.cam.ac.uk/fund/corpus-christi-college-the-girdlers-phd-scholarship-engineering-or-physical-sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Hong Kong Jockey Club Graduate Scholarship at the University of Cambridge",
+      "url": "https://www.cambridgetrust.org/scholarship/hong-kong-jockey-club-graduate-scholarships-at-the-university-of-cambridge/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "The Hughes Hall & CJBS Social Innovation Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-hughes-hall-cjbs-social-innovation-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Iain Drayton Tsurugi no Kai MPhil Studentship in Japanese Studies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-iain-drayton-tsurugi-no-kai-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Lakshmi Scholarship Programme",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-lakshmi-scholarship-programme-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Lisa Hall Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-lisa-hall-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Louis and Valerie Freedman Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-louis-and-valerie-freedman-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Louis Singer and Adele Centanni MPhil Scholarship in Music",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-louis-singer-and-adele-centanni-mphil-scholarship-in-music-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Master of Studies in Entrepreneurship Scholarship for ESG ventures",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-master-of-studies-in-entrepreneurship-scholarship-for-esg-venture-MT2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Master of Studies in Entrepreneurship Scholarship for Women",
+      "url": "https://www.student-funding.cam.ac.uk/fund/cambridge-master-of-studies-in-entrepreneurship-scholarships-for-women-MT2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Master of Studies in Social Innovation Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-mst-in-social-innovation-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Master of Studies in Social Innovation Studentship for University of Cambridge Staff Development",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-mst-in-social-innovation-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The MSt in Social Innovation award in memory of Nicky Koster",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-mst-in-social-innovation-award-in-memory-of-nick-koster-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Nigel Chancellor Research Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-nigel-chancellor-research-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Ogden Scholarship in AMES (Chinese Studies)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-ogden-scholarship-in-ames-chinese-studies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Patrick Cross Studentship in Economics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-patrick-cross-studentship-in-economics-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Quantedge - Cambridge Masters Scholarship (Singapore)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-quantedge-cambridge-masters-scholarship-singapore-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Quantedge – Cambridge Masters Scholarship (International)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-quantedge-cambridge-refugee-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Queens' AI scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-queens-ai-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Quick Japan and the World Graduate Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/old-quick-japan-and-the-world-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Richard Edwards MPhil Studentship in the History of Art",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-richard-edwards-mphil-studentship-in-the-history-of-art-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Richard Elphick Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-richard-elphick-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Right Honourable Paul Martin Sr Scholarship at Cambridge University",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-right-honourable-paul-martin-sr-scholarship-at-cambridge-university-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Rod Smallwood Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-rod-smallwood-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The St Edmund’s College & CJBS Social Innovation Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-st-edmunds-college-cjbs-social-innovation-scholarship-for-mt2024-entrants-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Tazaki Cambridge Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-tazaki-cambridge-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Travel Funds (Mosley, Worts and Frere)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-travel-funds-mosley-worts-and-frere-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Victor Phillip Michael Dahdaleh PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-victor-phillip-michael-dahdaleh-phd-studentship-in-medicine-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The William de Gelsey PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-william-de-gelsey-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "The Worshipful Company of Chartered Surveyors Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/the-worshipful-company-of-chartered-surveyors-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Thomas Mulvey Egyptology Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/thomas-mulvey-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Timpson Bursary in Criminal Justice - Lived Experience",
+      "url": "https://www.student-funding.cam.ac.uk/fund/timpson-bursary-lived-experience-24-25-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Timpson Bursary in Criminal Justice - Third Sector",
+      "url": "https://www.student-funding.cam.ac.uk/fund/timpson-bursary-in-criminal-justice-third-sector-24-25-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Tom Howat PhD Studentship in Mathematics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/tom-howat-phd-studentship-in-mathematics-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity External Research Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-external-research-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Hall - Brockhouse Studentship for Engineering",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-hall-brockhouse-and-underwood-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Hall - Postgraduate Research Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-hall-postgraduate-research-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Internal Graduate Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-internal-graduate-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Overseas Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-overseas-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Pre-Research Studentship for Language Study",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-pre-research-studentship-for-language-study-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Studentship in Mathematics",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-studentship-in-mathematics-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity Studentship in Theology",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-studentship-in-theology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Trinity-Cambridge Research Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/trinity-cambridge-research-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "TUK Foundation Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/tuk-foundation-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Tunku Abdul Rahman Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/tunku-abdul-rahman-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Turkish Education Foundation (UK) Cambridge Masters Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/turkish-education-foundation-uk-cambridge-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "University of Central Asia Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/university-of-central-asia-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Vice Chancellor's and Hughes Hall Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/vice-chancellors-and-hughes-hall-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Vice Chancellor's and Leslie Wilson Award",
+      "url": "https://www.student-funding.cam.ac.uk/fund/vice-chancellors-and-lesliewilson-award-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Vice-Chancellor's & Girton Rosalie Crawford PhD Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/vice-chancellors-girton-college-rosalie-crawford-phd-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Vice-Chancellor's Award",
+      "url": "https://www.student-funding.cam.ac.uk/fund/vice-chancellors-award-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Vice-Chancellor’s & Wolfson College PhD Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/vice-chancellors-wolfson-college-phd-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Vice-Chancellor’s Award",
+      "url": "https://www.cambridgetrust.org/scholarship/vice-chancellors-award/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "Vicky Noon Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/vicky-noon-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "W.M. Tapp Studentships in Law - College Studentships for PhD Students",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wm-tapp-studentships-in-law-college-studentships-for-phd-students-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "W.M. Tapp Studentships in Law: College Studentship for LLM Students",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wm-tapp-studentships-in-law-college-studentship-for-llm-students-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wakefield Scholarship - MPhil & PhD",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wakefield-scholarship-mphil-phd-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wakefield Scholarship - MSt",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wakefield-scholarship-mst-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wellcome Sanger Institute 4-Year PhD Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wellcome-sanger-institute-4-year-phd-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "William & Margaret Brown Cambridge International Scholarship",
+      "url": "https://www.cambridgetrust.org/scholarship/william-margaret-brown-cambridge-international-scholarship/",
+      "source_url": "https://www.cambridgetrust.org/find-a-scholarship/"
+    },
+    {
+      "title": "William & Margaret Brown Cambridge Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/william-margaret-brown-cambridge-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "William Barclay Squire Graduate Studentships",
+      "url": "https://www.student-funding.cam.ac.uk/fund/william-barclay-squire-graduate-studentships-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Williams Papworth Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/williams-papworth-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College & Professor Ajit Singh Master's Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-professor-ajit-singh-masters-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Dr John T Grantham Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/dr-john-t-grantham-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Edgeworth Family Scholarship for Medical Research",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-edgeworth-scholarship-for-medical-research-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Fischer Family Trust Scholarship in US-EU Relations and Globalisation",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-fischer-family-trust-scholarship-in-us-eu-relations-and-globalisation-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Jack King Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-jack-king-bursary-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Joseph Petty Bursary",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-joseph-petty-bursary-in-criminology-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Masters Scholarship for Women Entrepreneurs from Emerging Economies",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-masters-scholarship-for-women-entrepreneurs-from-emerging-economies-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College President’s Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-presidents-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Scholarships in Biological and Physical Sciences",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-scholarships-in-biological-and-physical-sciences-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson College Senior Members’ 50th Anniversary Fund",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-college-senior-members-50th-anniversary-fund-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson OCS Kenya MPhil Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-ocs-kenya-mphil-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Wolfson OCS Kenya Scholarship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/wolfson-ocs-kenya-scholarship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Woolf Fisher Scholarship at Cambridge",
+      "url": "https://www.student-funding.cam.ac.uk/fund/woolf-fisher-scholarship-at-cambridge-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Woolf Institute Cambridge Scholarship (Masters)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/woolf-institute-cambridge-scholarship-masters-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Woolf Institute Cambridge Scholarship (PhD)",
+      "url": "https://www.student-funding.cam.ac.uk/fund/woolf-institute-cambridge-scholarship-phd-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "Yang Won Sun Foundation Postgraduate Studentship",
+      "url": "https://www.student-funding.cam.ac.uk/fund/yang-won-sun-foundation-postgraduate-studentship-2026",
+      "source_url": "https://www.student-funding.cam.ac.uk/"
+    },
+    {
+      "title": "John Butterfield Harvard Award",
+      "url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "source_url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "checked_on": "2026-12-05",
+      "scope_note": "OUTBOUND award for current Downing undergraduate/postgraduate members taking an in-person academic course at Harvard, not incoming Cambridge funding.",
+      "call_status": "historical_closed_call",
+      "destination_is_external": true,
+      "destination_country": "United States"
+    },
+    {
+      "title": "John Eliot Harvard-Cambridge Scholarship (for a Masters course )",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "INCOMING Cambridge master award restricted to graduating Harvard College seniors; NOT outbound Cambridge-to-Harvard.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Brian Moore Accompanist Scholarship",
+      "url": "https://www.wolfson.cam.ac.uk/college-life/music-scholarships",
+      "source_url": "https://www.wolfson.cam.ac.uk/about-wolfson/music/music-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Ian Cross Graduate Instrumental Scholarship",
+      "url": "https://www.wolfson.cam.ac.uk/college-life/music-scholarships",
+      "source_url": "https://www.wolfson.cam.ac.uk/about-wolfson/music/music-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Cambridge Bursary Scheme",
+      "url": "https://www.cambridgestudents.cam.ac.uk/fees-and-funding/cambridge-bursary-scheme",
+      "source_url": "https://www.cambridgestudents.cam.ac.uk/fees-and-funding/cambridge-bursary-scheme/how-to-apply",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Wolfson College Sports Awards",
+      "url": "https://www.wolfson.cam.ac.uk/current-students/sports-awards",
+      "source_url": "https://www.wolfson.cam.ac.uk/current-students/financial/sports-awards",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Angharad Dodds John Bursary in Mental Health and Neuropsychiatry",
+      "url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "source_url": "https://dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-competitions-and-studentships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Downing Enterprise Grants",
+      "url": "https://www.dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-scholarships-and-prizes",
+      "source_url": "https://www.dow.cam.ac.uk/current-students/finances-bursaries-and-awards/college-scholarships-and-prizes",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Nick Mills Scholarship in Conservation Leadership (for a Masters course)",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "John Killen Scholarship (for a Masters course )",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Brian and Janis Buckley Scholarship (for a Masters course )",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hadfield Postgraduate Choral Scholarships",
+      "url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "source_url": "https://www.jesus.cam.ac.uk/college/postgraduate/finance-funding-costs-and-charges/scholarships-and-bursaries",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Yu-Ting Kuo Undergraduate Bursaries",
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "source_url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Jack Merritt Scholarship",
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "source_url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Hughes Hall CJBS Scholarship for MSt in Social Innovation",
+      "url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "source_url": "https://www.hughes.cam.ac.uk/applying/scholarships-bursaries/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

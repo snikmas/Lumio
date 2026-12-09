@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "key": "cn-shanghai-international-studies",
+  "sources": [
+    {
+      "key": "directory-a186874b53d9",
+      "label": "2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 1-1 上海外国语大学本科专业分布情况一览表",
+      "url": "https://info.shisu.edu.cn/_upload/article/ad/e1/cde041924666bbf4c1a7cf572cd2/f5ff840b-281b-4cbd-8980-21d5163a85bb.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Programme-associated unit labels explicitly printed in this source. Original/historical unit labels retained; flat list only, not an exhaustive current organisation tree. Official published directory/table entries: 27 accepted listings. Original source title: 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 1-1 上海外国语大学本科专业分布情况一览表. Table/section headings: 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 1-1 上海外国语大学本科专业分布情况一览表; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表1-4（续）学年在籍本科生分专业人数统计; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 业检查，专家组认为该专业达到普通高校本科新专业检查合格标准。; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 表 5-2 2013 届本科各院（系）各专业就业率情况; 2012-2013学年本科教学质量报告 — 二零一三年十一月 — 任。上世纪 80 年代，学校率先在全国外语院校中创建了培养复合型人才的本科专业，. Source link labels: 2012-2013学年本科教学质量报告. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted."
+    }
+  ],
+  "units": [
+    {
+      "name": "德 语 系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "东方语学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "法 语 系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "国际金融贸易学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "俄 语 系",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a186874b53d9"
+    },
+    {
+      "name": "国际教育学院",
+      "kind": "other",
+      "url": null,
+      "source_key": "directory-a186874b53d9"
+    }
+  ]
+}

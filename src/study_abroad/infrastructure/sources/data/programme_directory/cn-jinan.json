@@ -1,0 +1,953 @@
+{
+  "schema_version": 1,
+  "key": "cn-jinan",
+  "sources": [
+    {
+      "key": "directory-6fd5a945d018",
+      "label": "本科专业设置",
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Official published directory/table entries: 104 accepted listings. Original source title: 本科专业设置. Table/section headings: 砺金计划. Source link labels: 本科专业. Published years, admission categories and programme/major-group wording are retained; historical publication is not proof of a current open intake. General subject/major lists and degree authorisations do not establish international admissions eligibility. Coverage is partial: other degree levels, linked catalogues, special routes, pagination and PDF/image/JS-only content are not asserted exhausted.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "经济学",
+      "name_zh": "经济学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "经济统计学",
+      "name_zh": "经济统计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "财政学",
+      "name_zh": "财政学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "税收学",
+      "name_zh": "税收学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "金融学",
+      "name_zh": "金融学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "金融工程",
+      "name_zh": "金融工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "国际经济与贸易",
+      "name_zh": "国际经济与贸易",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "法学",
+      "name_zh": "法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "知识产权",
+      "name_zh": "知识产权",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "国际政治",
+      "name_zh": "国际政治",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "国际事务与国际关系",
+      "name_zh": "国际事务与国际关系",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "华文教育",
+      "name_zh": "华文教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "体育教育",
+      "name_zh": "体育教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "运动训练",
+      "name_zh": "运动训练",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "汉语言文学",
+      "name_zh": "汉语言文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "汉语言",
+      "name_zh": "汉语言",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "汉语国际教育",
+      "name_zh": "汉语国际教育",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "英语",
+      "name_zh": "英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "法语",
+      "name_zh": "法语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "西班牙语",
+      "name_zh": "西班牙语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "日语",
+      "name_zh": "日语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "翻译",
+      "name_zh": "翻译",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "商务英语",
+      "name_zh": "商务英语",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "新闻学",
+      "name_zh": "新闻学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "广播电视学",
+      "name_zh": "广播电视学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "广告学",
+      "name_zh": "广告学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "网络与新媒体",
+      "name_zh": "网络与新媒体",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "历史学",
+      "name_zh": "历史学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "数学与应用数学",
+      "name_zh": "数学与应用数学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "信息与计算科学",
+      "name_zh": "信息与计算科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "应用物理学",
+      "name_zh": "应用物理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "化学",
+      "name_zh": "化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "应用化学",
+      "name_zh": "应用化学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "生物科学",
+      "name_zh": "生物科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "生物技术",
+      "name_zh": "生物技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "生态学",
+      "name_zh": "生态学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "工程力学",
+      "name_zh": "工程力学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "材料科学与工程",
+      "name_zh": "材料科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "材料物理",
+      "name_zh": "材料物理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "高分子材料与工程",
+      "name_zh": "高分子材料与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "新能源科学与工程",
+      "name_zh": "新能源科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "电气工程及其自动化",
+      "name_zh": "电气工程及其自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "电子信息工程",
+      "name_zh": "电子信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "电子科学与技术",
+      "name_zh": "电子科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "通信工程",
+      "name_zh": "通信工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "光电信息科学与工程",
+      "name_zh": "光电信息科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "信息工程",
+      "name_zh": "信息工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "电子信息科学与技术",
+      "name_zh": "电子信息科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "人工智能",
+      "name_zh": "人工智能",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "自动化",
+      "name_zh": "自动化",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "计算机科学与技术",
+      "name_zh": "计算机科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "软件工程",
+      "name_zh": "软件工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "网络工程",
+      "name_zh": "网络工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "信息安全",
+      "name_zh": "信息安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "物联网工程",
+      "name_zh": "物联网工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "智能科学与技术",
+      "name_zh": "智能科学与技术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "网络空间安全",
+      "name_zh": "网络空间安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "土木工程",
+      "name_zh": "土木工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "给排水科学与工程",
+      "name_zh": "给排水科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "化学工程与工艺",
+      "name_zh": "化学工程与工艺",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "包装工程",
+      "name_zh": "包装工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "环境科学与工程",
+      "name_zh": "环境科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "环境工程",
+      "name_zh": "环境工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "环境科学",
+      "name_zh": "环境科学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "生物医学工程",
+      "name_zh": "生物医学工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "食品科学与工程",
+      "name_zh": "食品科学与工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "食品质量与安全",
+      "name_zh": "食品质量与安全",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "建筑学",
+      "name_zh": "建筑学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "风景园林",
+      "name_zh": "风景园林",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "生物制药",
+      "name_zh": "生物制药",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "临床医学",
+      "name_zh": "临床医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "口腔医学",
+      "name_zh": "口腔医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "预防医学",
+      "name_zh": "预防医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "中医学",
+      "name_zh": "中医学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "针灸推拿学",
+      "name_zh": "针灸推拿学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "药学",
+      "name_zh": "药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "临床药学",
+      "name_zh": "临床药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "中药学",
+      "name_zh": "中药学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "护理学",
+      "name_zh": "护理学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "信息管理与信息系统",
+      "name_zh": "信息管理与信息系统",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "应急管理",
+      "name_zh": "应急管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "工商管理",
+      "name_zh": "工商管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "市场营销",
+      "name_zh": "市场营销",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "会计学",
+      "name_zh": "会计学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "财务管理",
+      "name_zh": "财务管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "国际商务",
+      "name_zh": "国际商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "人力资源管理",
+      "name_zh": "人力资源管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "文化产业管理",
+      "name_zh": "文化产业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "公共事业管理",
+      "name_zh": "公共事业管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "行政管理",
+      "name_zh": "行政管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "物流管理",
+      "name_zh": "物流管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "工业工程",
+      "name_zh": "工业工程",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "电子商务",
+      "name_zh": "电子商务",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "旅游管理",
+      "name_zh": "旅游管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "酒店管理",
+      "name_zh": "酒店管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "会展经济与管理",
+      "name_zh": "会展经济与管理",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "音乐学",
+      "name_zh": "音乐学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "戏剧影视文学",
+      "name_zh": "戏剧影视文学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "戏剧影视导演",
+      "name_zh": "戏剧影视导演",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "录音艺术",
+      "name_zh": "录音艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "播音与主持艺术",
+      "name_zh": "播音与主持艺术",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "动画",
+      "name_zh": "动画",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "美术学",
+      "name_zh": "美术学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    },
+    {
+      "name": "书法学",
+      "name_zh": "书法学",
+      "level": "bachelor",
+      "unit": null,
+      "languages": [],
+      "url": "https://jwc.jnu.edu.cn/24677/list.htm",
+      "source_key": "directory-6fd5a945d018"
+    }
+  ]
+}

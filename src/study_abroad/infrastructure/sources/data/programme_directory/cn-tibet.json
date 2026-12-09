@@ -1,0 +1,827 @@
+{
+  "schema_version": 1,
+  "key": "cn-tibet",
+  "sources": [
+    {
+      "key": "gap-e7b95fdc164e9a7954975b48",
+      "label": "西藏大学2022年硕士研究生招生计划表",
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "checked_on": "2026-12-05",
+      "coverage": "partial",
+      "scope": "Full three-page2022 master admissions-plan table. These are actual dated programme/track rows, not a national taxonomy or graduation statistics. Full-time/part-time and academic/professional categories are retained in notes. Does not establish2026/2027 availability or international eligibility; newer undergraduate and whole-university sources remain blocked.",
+      "audience": "general"
+    }
+  ],
+  "programmes": [
+    {
+      "name": "民族学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "民族学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国少数民族史",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国少数民族史",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "文艺学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "文艺学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国古典文献学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国古典文献学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国古代文学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国古代文学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国现当代文学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国现当代文学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国少数民族语言文学",
+      "level": "master",
+      "unit": "文学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国少数民族语言文学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国少数民族艺术",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国少数民族艺术",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "艺术学理论",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "艺术学理论",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "音乐与舞蹈学",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "音乐与舞蹈学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "美术学",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "美术学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "音乐",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "音乐",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "美术",
+      "level": "master",
+      "unit": "艺术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "美术",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "课程与教学论（物理）",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "课程与教学论（物理）",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（数学）",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（数学）",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（物理）",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（物理）",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（化学）",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（化学）",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（地理）",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（地理）",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "职业技术教育（资源环境）",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "职业技术教育（资源环境）",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "物理学",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "物理学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "植物学",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "植物学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "动物学",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "动物学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "微生物学",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "微生物学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "生物物理学",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "生物物理学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "生态学",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "生态学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "环境科学与工程",
+      "level": "master",
+      "unit": "理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "环境科学与工程",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "矿产普查与勘探",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "矿产普查与勘探",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "地球探测与信息技术",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "地球探测与信息技术",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "地质工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "地质工程",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "土木工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "土木工程",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "土木工程",
+      "level": "master",
+      "unit": "工学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "土木工程",
+      "admissions_note": "2022 admissions plan only; 非全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "基础医学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "基础医学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "药物化学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "药物化学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "生药学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "生药学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "药物分析学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "药物分析学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "药理学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "药理学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "内科学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "内科学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "儿科学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "儿科学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "老年医学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "老年医学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "神经病学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "神经病学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "皮肤病与性病学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "皮肤病与性病学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "外科学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "外科学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "骨科学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "骨科学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "妇产科学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "妇产科学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "耳鼻咽喉科学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "耳鼻咽喉科学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "麻醉学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "麻醉学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "肿瘤学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "肿瘤学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "放射影像学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "放射影像学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "超声医学",
+      "level": "master",
+      "unit": "医学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "超声医学",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "区域经济学",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "区域经济学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "产业经济学",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "产业经济学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "国际贸易学",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "国际贸易学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国少数民族经济",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国少数民族经济",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "行政管理",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "行政管理",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "公共政策",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "公共政策",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "组织人事管理",
+      "level": "master",
+      "unit": "经济与管理学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "组织人事管理",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "民族法学",
+      "level": "master",
+      "unit": "政法学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "民族法学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "民族法学",
+      "level": "master",
+      "unit": "政法学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "民族法学",
+      "admissions_note": "2022 admissions plan only; 非全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "教育学原理",
+      "level": "master",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "教育学原理",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "课程与教学论（民族地区学校课程与教学问题）",
+      "level": "master",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "课程与教学论（民族地区学校课程与教学问题）",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "高等教育学",
+      "level": "master",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "高等教育学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "特殊教育学",
+      "level": "master",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "特殊教育学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "教育心理学",
+      "level": "master",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "教育心理学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "教育管理",
+      "level": "master",
+      "unit": "教育学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "教育管理",
+      "admissions_note": "2022 admissions plan only; 非全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "马克思主义民族理论与政策",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "马克思主义民族理论与政策",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "马克思主义理论",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "马克思主义理论",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "少年儿童组织与思想意识教育",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "少年儿童组织与思想意识教育",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（思政）",
+      "level": "master",
+      "unit": "马克思主义学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（思政）",
+      "admissions_note": "2022 admissions plan only; 非全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "财政学",
+      "level": "master",
+      "unit": "财经学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "财政学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "金融学",
+      "level": "master",
+      "unit": "财经学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "金融学",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "职业技术教育（财经商贸）",
+      "level": "master",
+      "unit": "财经学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "职业技术教育（财经商贸）",
+      "admissions_note": "2022 admissions plan only; 非全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "会计",
+      "level": "master",
+      "unit": "财经学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "会计",
+      "admissions_note": "2022 admissions plan only; 非全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "中国少数民族语言文学（藏文信息处理技术）",
+      "level": "master",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "中国少数民族语言文学（藏文信息处理技术）",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "通信与信息系统",
+      "level": "master",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "通信与信息系统",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "信号与信息处理",
+      "level": "master",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "信号与信息处理",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "计算机系统结构",
+      "level": "master",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "计算机系统结构",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "计算机软件与理论",
+      "level": "master",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "计算机软件与理论",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "计算机应用技术",
+      "level": "master",
+      "unit": "信息科学技术学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "计算机应用技术",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "课程与教学论（英语教学论）",
+      "level": "master",
+      "unit": "旅游与外语学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "课程与教学论（英语教学论）",
+      "admissions_note": "2022 admissions plan only; 全日制; 学术学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（英语）",
+      "level": "master",
+      "unit": "旅游与外语学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（英语）",
+      "admissions_note": "2022 admissions plan only; 全日制; 专业学位; not proof of a current or international intake."
+    },
+    {
+      "name": "学科教学（英语）",
+      "level": "master",
+      "unit": "旅游与外语学院",
+      "languages": [],
+      "url": "https://yjszs.utibet.edu.cn/__local/C/C5/1B/7A4A042667A4C689D1898DE3EAF_DB8BF6DB_15F04.pdf?e=.pdf",
+      "source_key": "gap-e7b95fdc164e9a7954975b48",
+      "name_zh": "学科教学（英语）",
+      "admissions_note": "2022 admissions plan only; 非全日制; 专业学位; not proof of a current or international intake."
+    }
+  ]
+}

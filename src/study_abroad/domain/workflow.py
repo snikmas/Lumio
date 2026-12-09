@@ -1,6 +1,6 @@
 """Typed catalogue, preparation and immutable review records."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Literal
 from uuid import UUID, uuid4
 
@@ -42,6 +42,10 @@ class Opportunity(DomainModel):
     university_id: UUID | None
     kind: Literal["programme", "scholarship"]
     name: NonEmptyText
+    name_en: NonEmptyText | None = None
+    name_zh: NonEmptyText | None = None
+    # Binds persisted labels to the exact original, source URL and opportunity ID.
+    name_translation_reference: str | None = Field(default=None, pattern=r"^[a-f0-9]{64}$")
     target: ProgrammeTarget
     fees: list[FeeEstimate]
     scholarship: ScholarshipOpportunity | None = None
@@ -54,6 +58,17 @@ class Opportunity(DomainModel):
     bookmark_saved_at: AwareDatetime | None = None
     bookmark_revision: int = Field(default=0, ge=0)
     bookmark_watched: bool = False
+
+
+class UniversityBookmark(DomainModel):
+    university_id: UUID
+    saved_at: datetime
+
+
+class BookmarkRemoval(DomainModel):
+    snapshot: Opportunity
+    undo_id: UUID
+    expires_at: AwareDatetime
 
 
 class University(DomainModel):
@@ -154,6 +169,45 @@ class AdministrativeAnswer(DomainModel):
     fact_version: int = Field(ge=1)
 
 
+class RecordedLifecycleText(DomainModel):
+    text: NonEmptyText
+    recorded_at: AwareDatetime
+
+
+AwardPhase = Literal["unknown", "inactive", "applying", "accepting", "holding"]
+
+
+class ApplicationLifecycle(DomainModel):
+    applicant_reported_at: AwareDatetime | None = None
+    submission_unknown_at: AwareDatetime | None = None
+    award_phase: AwardPhase = "unknown"
+    award_phase_recorded_at: AwareDatetime | None = None
+    institution_receipt: RecordedLifecycleText | None = None
+    follow_up_at: date | None = None
+    result: RecordedLifecycleText | None = None
+
+
+class JourneySubmission(DomainModel):
+    state: Literal[
+        "simulated_success", "failed", "outcome_unknown", "human_handoff",
+        "applicant_reported", "institution_acknowledged",
+    ]
+    provenance: Literal["fixture", "applicant_report", "institution_receipt_entered_by_applicant"]
+    receipt: str | None = None
+    recorded_at: AwareDatetime
+
+
+class ApplicationJourneyStatus(DomainModel):
+    stage: Literal["choose", "prepare", "submit", "waiting", "result"]
+    closed: bool
+    applicant_reported: bool
+    submission: JourneySubmission | None
+    follow_up_at: date | None
+    result: RecordedLifecycleText | None
+    award_phase: AwardPhase = "unknown"
+    award_phase_recorded_at: AwareDatetime | None = None
+
+
 class PreparationRecord(DomainModel):
     application_id: UUID
     document_ids: list[UUID] = Field(default_factory=list)
@@ -171,9 +225,11 @@ class PreparationRecord(DomainModel):
     last_refresh_succeeded_at: AwareDatetime | None = None
     refresh_error: NonEmptyText | None = None
     deadline: AwareDatetime | None = None
+    deadline_timezone: NonEmptyText | None = None
     deadline_evidence_id: UUID | None = None
     deadline_needs_review: bool = False
     archived: bool = False
+    lifecycle: ApplicationLifecycle = Field(default_factory=ApplicationLifecycle)
 
 
 class TargetMatch(DomainModel):
@@ -203,6 +259,7 @@ class TargetClarifications(DomainModel):
 
 
 class WorkflowStatus(ApplicationStatus):
+    journey: ApplicationJourneyStatus | None = None
     paused: bool = False
     pause_reason: str | None = None
     sources: list[SourceEvidence] = Field(default_factory=list)
@@ -285,6 +342,7 @@ class SubmissionStatus(DomainModel):
     application_id: UUID
     submissions: list[Submission]
     state: Literal[
-        "not_submitted", "simulated_success", "failed", "outcome_unknown", "human_handoff"
+        "not_submitted", "simulated_success", "failed", "outcome_unknown", "human_handoff",
+        "applicant_reported", "institution_acknowledged",
     ]
     verified_live_submission: Literal[False] = False

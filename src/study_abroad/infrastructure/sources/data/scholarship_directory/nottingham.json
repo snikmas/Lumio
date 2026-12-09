@@ -1,0 +1,193 @@
+{
+  "university_id": "nottingham",
+  "sources": [
+    {
+      "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/undergraduate-scholarships.aspx",
+      "coverage": "partial",
+      "note": "Named awards in the official international undergrad scholarship page. General navigation and scholarship-category directories excluded; faculty awards and specific research studentships may add entries."
+    },
+    {
+      "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/masters-scholarships.aspx",
+      "coverage": "partial",
+      "note": "Named awards in the official international master scholarship page. General navigation and scholarship-category directories excluded; faculty awards and specific research studentships may add entries."
+    },
+    {
+      "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/research-scholarships.aspx",
+      "coverage": "partial",
+      "note": "Named awards in the official international research scholarship page. General navigation and scholarship-category directories excluded; faculty awards and specific research studentships may add entries."
+    },
+    {
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx",
+      "coverage": "partial",
+      "note": "All named scholarship, studentship and excellence-award cards visible in the unfiltered postgraduate funding index, including closed/older-intake entries still published. Plain government loans, federal aid, and FIDERH loan funding excluded. This complements international admissions lists; faculty-specific projects may be additional."
+    },
+    {
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/articles/scholarships-and-bursaries-ug/scholarships-and-bursaries-resources/bursaries-for-part-time-undergraduate-students.html",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Africa Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/africa-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "AHRC studentship in Politics and International Relations",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/ahrc-studentship-in-politics-and-international-relations",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Americas Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/americas-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "ASEAN and Oceania Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/asean-and-oceania-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Chevening scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/chevening-scholarship-2027",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/masters-scholarships.aspx"
+    },
+    {
+      "title": "China Scholarship Council Research Excellence Scholarship",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/china-scholarship-council-research-excellence-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/research-scholarships.aspx"
+    },
+    {
+      "title": "COLFUTURO scholarships for Colombian students",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/colombia-colfuturo-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Commonwealth Master's Scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/commonwealth-masters-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/masters-scholarships.aspx"
+    },
+    {
+      "title": "Commonwealth of Independent States Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/cis-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Commonwealth PhD Scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/commonwealth-phd-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/research-scholarships.aspx"
+    },
+    {
+      "title": "Commonwealth Shared Scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/commonwealth-shared-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/masters-scholarships.aspx"
+    },
+    {
+      "title": "CONACYT scholarships for Mexican students",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/mexico-conacyt-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "CONICYT scholarships for Chilean students",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/chile-conicyt-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Deng Yaping Sports Scholarship",
+      "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/deng-yaping.aspx",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/undergraduate-scholarships.aspx"
+    },
+    {
+      "title": "Developing Solutions Scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/developing-solutions-masters-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/masters-scholarships.aspx"
+    },
+    {
+      "title": "East Asia Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/east-asia-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Europe Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/europe-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Four-Year Masters and PhD Studentship in Politics and International Relations",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/four-year-masters-and-phd-studentship-in-politics-and-international-relations",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "FUNED scholarships for Mexican students",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/mexico-funed-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "GREAT Scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/great-scholarships",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/masters-scholarships.aspx"
+    },
+    {
+      "title": "Hong Kong Alumni Scholarship",
+      "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships-funding-finance/hong-kong-alumni-scholarship.aspx",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/undergraduate-scholarships.aspx"
+    },
+    {
+      "title": "International Postgraduate Scholarships",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/international-postgraduate-scholarships",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "International Sporting Excellence Award",
+      "url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/sporting-excellence.aspx",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/international-applicants/scholarships/undergraduate-scholarships.aspx"
+    },
+    {
+      "title": "Kazakhstan Bolashaq Programme",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/kazakhstan-bolashaq-programme",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Middle East and Turkey Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/middle-east-and-turkey-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "Pronabec scholarships for Peruvian students",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/peru-pronabec-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "South Asia Postgraduate Excellence Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/south-asia-postgraduate-excellence-award",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "University of Nottingham China and Malaysia Alumni Scholarship",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/china-and-malaysia-alumni-scholarship",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx"
+    },
+    {
+      "title": "University Core Bursary",
+      "url": "https://www.nottingham.ac.uk/studywithus/ugstudy/articles/scholarships-and-bursaries-ug/scholarships-and-bursaries-resources/bursaries-for-part-time-undergraduate-students.html",
+      "source_url": "https://www.nottingham.ac.uk/studywithus/ugstudy/articles/scholarships-and-bursaries-ug/scholarships-and-bursaries-resources/bursaries-for-part-time-undergraduate-students.html",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Rita Harpin Legacy Funding Award",
+      "url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx",
+      "source_url": "https://www.nottingham.ac.uk/pgstudy/funding/funding-search.aspx",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

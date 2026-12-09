@@ -1,0 +1,1063 @@
+{
+  "university_id": "oxford",
+  "sources": [
+    {
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "coverage": "partial",
+      "note": "All 1,047 rendered lines and 90 named central graduate award headings reviewed. 2027-28 directory; some awards explicitly unconfirmed. Complete pass of this A-Z, not all Oxford awards. Academic Futures is one named programme with eligibility routes, not separate duplicates."
+    },
+    {
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+      "coverage": "partial",
+      "note": "Named undergraduate awards in official indexed overview; college-specific funding not exhausted."
+    },
+    {
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "coverage": "partial",
+      "note": "Full graduate scholarship page reviewed. 2027/28 intended awards plus ten named college awards explicitly NOT expected for new entrants in 2027/28. Information-to-follow names retained as published. Academic Futures route variants and AfOx/Mastercard alias not duplicated; other college pages not yet exhausted."
+    },
+    {
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "coverage": "partial",
+      "note": "All 28 graduate award headings and eligibility text reviewed; 2027/28 incoming and current-student awards. Berrow and Weidenfeld cofunded pairs split into their explicitly published individual names. Central Cuckney alias not duplicated. Home-only and other restricted awards included as listed; university-wide colleges not exhausted."
+    },
+    {
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "coverage": "partial",
+      "note": "Full nine-page 2027/28 Studentships and Scholarships PDF reviewed. New distinct named schemes added. Clarendon/Anderson/Berman/Bob-Thomas/Chellgren/Finnis/Burma aliases, central Radcliffe subject allocations and Prince William/Duke of Cambridge MPP naming overlap not counted again. University-wide college/department funding remains incomplete."
+    },
+    {
+      "url": "https://www.univ.ox.ac.uk/learn-at-univ/postgraduate-study/",
+      "coverage": "partial",
+      "note": "Full public funding/travel-grant sections reviewed. Named award schemes included; general travel/book/conference grants and intranet-only application details not collected. Roger Short Memorial Fund/Scholarships aliases stored as one award."
+    },
+    {
+      "url": "https://www.univ.ox.ac.uk/learn-at-univ/undergraduate-bursaries/",
+      "coverage": "partial",
+      "note": "Full public funding/travel-grant sections reviewed. Named award schemes included; general travel/book/conference grants and intranet-only application details not collected. Roger Short Memorial Fund/Scholarships aliases stored as one award."
+    },
+    {
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/keith-murray-graduate-scholarship/",
+      "coverage": "partial",
+      "note": "Public named individual scholarship page reviewed via university-hosted web result. Advertises autumn 2026 taught entry and 1 May 2026 closing date; not assumed open for 2027."
+    },
+    {
+      "url": "https://www.stx.ox.ac.uk/scholarships",
+      "coverage": "partial",
+      "note": "Public scholarship landing page fetched but no named scholarship entries exposed in server HTML. Dynamic listing not exhausted; no names inferred from recipient news."
+    },
+    {
+      "url": "https://www.humanities.ox.ac.uk/british-academy-wolfson-fellowships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.sant.ox.ac.uk/study-here/fees-and-scholarships/",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    },
+    {
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "coverage": "partial",
+      "note": "Official public scholarship/award names verified 2026-12-05; list/call title retained verbatim. Includes historical calls and eligibility-limited schemes; publication does not establish a current open round or eligibility for every applicant. Departmental and dynamic lists/pagination are not exhausted. Individual provenance, original context and cycle caveats retained in scholarship_details.json."
+    }
+  ],
+  "awards": [
+    {
+      "title": "Academic Futures Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Alfred Douglas Stone Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Alfred%20Douglas%20Stone%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "All Souls Hugh Springer Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Anderson Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Andrew Neil Crompton Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Andrew Pang Chemistry Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Andrew Pang Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Arthur James Richmond Paton Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/AJR%20Paton%20Law%20Scholarship%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Balliol Caribbean Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Balliol Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Balliol%20Scholarship%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Berrow Foundation Lord Florey Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Berrow Foundation Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Bill Newton-Smith Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Brassey Italian Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Brian Dickinson Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Brian%20Dickinson%20Scholarship%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Briggs-Myers Graduate Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Chalet Nethercott Fund",
+      "url": "https://www.univ.ox.ac.uk/learn-at-univ/postgraduate-study/",
+      "source_url": "https://www.univ.ox.ac.uk/learn-at-univ/postgraduate-study/"
+    },
+    {
+      "title": "China Oxford Scholarship Fund",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Clarendon Fund",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Commonwealth Shared Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Crankstart Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Crankstart Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+      "source_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships"
+    },
+    {
+      "title": "Crewe Graduate Awards",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Croucher Foundation Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Dan Norman Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "David and Lois Sykes Scholarships",
+      "url": "https://www.univ.ox.ac.uk/learn-at-univ/postgraduate-study/",
+      "source_url": "https://www.univ.ox.ac.uk/learn-at-univ/postgraduate-study/"
+    },
+    {
+      "title": "Dervorguilla Scholarships",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Dervorguilla%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Eddie Dinshaw Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Eddie%20Dinshaw%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Ertegun Graduate Scholarship Programme in the Humanities",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Felix Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Foley-Béjar Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Foley%20Bejar%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Grefenstette Scholarships",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Grefenstette%20Scholarships%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Gregory Kulkes Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Hakeem Belo-Osagie Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Helmore Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Hill Foundation Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "J T Hamilton Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/JT%20Hamilton%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "James and Jane Ramage Scholarships",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Ramage%20Scholarships%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Jardine-Oxford Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "John Henry Jones Scholarships",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/John%20Henry%20Jones%20Scholarship%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Jowett Copyright Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Jowett Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Jowett%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Keith Murray Graduate Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/keith-murray-graduate-scholarship/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/keith-murray-graduate-scholarship/"
+    },
+    {
+      "title": "Kingsgate Graduate Accommodation Bursaries",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Kingsgate Graduate Grants",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Lincoln College Kingsgate Graduate Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Lincoln College Kingsgate Master’s Awards",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Lincoln College Oxford Marshall Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Lord Crewe Graduate Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Marvin Bower Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Mastercard Foundation Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oppenheimer Fund Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Optiver Foundation Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford Centre for Islamic Studies (OCIS) Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford Centre for Islamic Studies (OCIS) Undergraduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+      "source_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships"
+    },
+    {
+      "title": "Oxford Kobe Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Anderson Humanities Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Ashton Graduate Scholarship in Engineering",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Basil Reeve Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Bendich Graduate Scholarship from Pembroke College",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Berman Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Bob Thomas Graduate Scholarship in Chemistry",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Bounden Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Brunsfield ASEAN Human Rights Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Carolyn and Franco Gianturco Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Catharine French Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Cawkwell Scholarship in Classics",
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "source_url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf"
+    },
+    {
+      "title": "Oxford-Chellgren Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Creat Group Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-DeepMind Graduate Scholarship (Computer Science)",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Dieter Schwarz Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Drue Heinz Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-E P Abraham Research Fund Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Edward Orsborn Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-EPA Cephalosporin Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Exeter-Peter Thompson Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Farthing Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Feltham Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Finnis Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Hasmukh Patel Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-ID Travel Group Foundation Bonham-Carter Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Indira Gandhi Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-James Martin Graduate Scholarship at Keble College",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Jerry Hausman Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-John & Pat Cuckney Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-John Oldacre Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Kaifeng Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Ko Cheuk Hung Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Leon E and Iris L Beghian Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Linacre Pioneer Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Louis Curran Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Mary Frances Wagley Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-McCall MacBain Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Moh Family Foundation Global Health Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-NaturalMotion and Oxford-Oxitec Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Nizami Ganjavi Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Nuffield-Sir David Butler Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Oak Zimbabwe Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Pershing Square Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Qatar-Thatcher Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Radcliffe Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Reuben Foundation Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Reuben Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Richards Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Robert and Soulla Kyprianou Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Rothermere at Univ Scholarship (American Politics or American History)",
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "source_url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf"
+    },
+    {
+      "title": "Oxford-Sheikh Mohammed bin Rashid Al Maktoum (MBRF) Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Sir Anwar Pervez Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-St Edmund Hall-Scotus-Ockham scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Stephen Cobbold Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Swire Scholarship in History",
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "source_url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf"
+    },
+    {
+      "title": "Oxford-Terence Gorman Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Thatcher Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-The Queen's College Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-TrygFonden Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Uehiro Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-University College-Burma Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Weidenfeld and Hoffmann Scholarships and Leadership Programme",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Wolfson College-Reginald Campbell Thompson Graduate Scholarship in Assyriology",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Oxford-Wolfson-Marriott Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Palgrave Brown UK Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+      "source_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships"
+    },
+    {
+      "title": "Peter Storey Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Peter%20Storey%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Reach Oxford Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+      "source_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships"
+    },
+    {
+      "title": "Roger Short Scholarships",
+      "url": "https://www.univ.ox.ac.uk/learn-at-univ/undergraduate-bursaries/",
+      "source_url": "https://www.univ.ox.ac.uk/learn-at-univ/undergraduate-bursaries/"
+    },
+    {
+      "title": "Saven European Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Saïd Foundation Oxford Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Scatcherd European Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Senior Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Simon and June Li Undergraduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships",
+      "source_url": "https://www.ox.ac.uk/admissions/undergraduate/fees-and-funding/oxford-bursaries-and-scholarships"
+    },
+    {
+      "title": "Singapore Law Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Sloane Robinson Foundation Graduate Scholarships",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Sloane Robinson Foundation Master’s Awards",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Sloane Robinson/Weidenfeld-Hoffmann Scholarships and Leadership Programme",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Snell Exhibition",
+      "url": "https://www.balliol.ox.ac.uk/sites/default/files/2026-10/Snell%20Exhibition%202027.pdf",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Snell Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Spärck AI Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Stuart Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships"
+    },
+    {
+      "title": "Swire Youth Scholarship",
+      "url": "https://www.univ.ox.ac.uk/learn-at-univ/undergraduate-bursaries/",
+      "source_url": "https://www.univ.ox.ac.uk/learn-at-univ/undergraduate-bursaries/"
+    },
+    {
+      "title": "Taiwan Graduate Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Tang Scholarship",
+      "url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "source_url": "https://www.balliol.ox.ac.uk/admissions/graduate-admissions/scholarships",
+      "not_expected_for_new_entrants_in": "2027/28"
+    },
+    {
+      "title": "Tazaki Oxford Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "The 17 Museum Road Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Alexis Heeb Research Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Alfred and Frances Drucker Bursary",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Beit-Lincoln College-Blavatnik Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Duke Of Cambridge Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "The Elman Poole/Weidenfeld-Hoffmann Scholarships and Leadership Programme",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Erich and Rochelle Friedmann Endowed Prize in Music",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Hartley Bursary",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Hong Kong Jockey Club Graduate Scholarship at the University of Oxford",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "The Jermyn Brooks Graduate Award",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Kenneth Sewards-Shaw Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Lincoln College Kingsgate Master's Award in Criminology",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Menasseh Ben Israel Room Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Patel Bursary",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Poler Oxford Graduate Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "The Polonsky Foundation Grant",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Supperstone Law Scholarship",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "The Woldenberg Bursary",
+      "url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/",
+      "source_url": "https://lincoln.ox.ac.uk/study-here/graduate-study/finance-and-funding/"
+    },
+    {
+      "title": "Univ Beacon Programme",
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "source_url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf"
+    },
+    {
+      "title": "Univ-Rhodes Trust studentships",
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "source_url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf"
+    },
+    {
+      "title": "University College War Memorial Scholarship in Medical Sciences",
+      "url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf",
+      "source_url": "https://www.univ.ox.ac.uk/wp-content/uploads/2026/09/Graduate_Studentships-and-Scholarships-2027-28_v1.pdf"
+    },
+    {
+      "title": "Vice-Chancellor’s Academic and Sporting Excellence Scholarship",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Vicky Noon Educational Foundation Oxford Scholarships",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "Wolfson Postgraduate Scholarships in the Humanities",
+      "url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing",
+      "source_url": "https://www.ox.ac.uk/admissions/graduate/fees-and-funding/fees-funding-and-scholarship-search/scholarships-a-z-listing"
+    },
+    {
+      "title": "British Academy/Wolfson Fellowships",
+      "url": "https://www.humanities.ox.ac.uk/british-academy-wolfson-fellowships",
+      "source_url": "https://www.humanities.ox.ac.uk/british-academy-wolfson-fellowships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Employed early-career researcher fellowship, NOT incoming student funding. Personal research/teaching-buyout award, not a finance category.",
+      "call_status": "dated_2026_2027_researcher_call",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Eni-Oxford African Scholarships at St Antony's College",
+      "url": "https://www.sant.ox.ac.uk/study-here/fees-and-scholarships/",
+      "source_url": "https://www.sant.ox.ac.uk/study-here/fees-and-scholarships/",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Austin Farrer – Woodruffe Scholarship in Theology",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "John Pattisson Graduate Scholarship in Economics or Politics",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Max Beloff Graduate Scholarship in History",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Mrs McKeown Graduate Scholarship",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Cecil Lubbock Graduate Scholarship in Philosophy",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Dame Hilary Boulding Graduate Scholarship in Music",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Elizabeth Murphy Graduate Scholarship",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford – Pearson Graduate Scholarship in Classics",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Trinity College Graduate Scholarship in the Humanities",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Whitehead Graduate Scholarship in MPLS",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Michael and Judith Beloff Scholarship for the BCL",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Oxford - Wordsworth Scholarship in Humanities",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Richard Hillary Graduate Scholarship in English or Modern Languages (French or Spanish)",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    },
+    {
+      "title": "Sir Roger Fry Scholarship in the Social Sciences",
+      "url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "source_url": "https://www.trinity.ox.ac.uk/postgraduate-scholarships",
+      "checked_on": "2026-12-05",
+      "scope_note": "Named award supported by positive funding-detail/list evidence or agent source-reader review. The specific route, audience and cycle in the cited source govern; no universal eligibility or open application inferred. Years in a donor or cohort name are not an application cycle.",
+      "call_status": "not_established",
+      "destination_is_external": false,
+      "destination_country": null
+    }
+  ],
+  "checked_on": "2026-11-24"
+}

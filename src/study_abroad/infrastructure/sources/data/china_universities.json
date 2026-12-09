@@ -1,0 +1,1889 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-01T00:00:00+08:00",
+  "counting_note": "112 historical Project 211 entries correspond to 115 independent institutions: China University of Geosciences, China University of Mining and Technology and China University of Petroleum each have two institutions. North China Electric Power University is counted once across its campuses. All 39 Project 985 universities are included in Project 211. These are historical designations, not a current ranking or admission eligibility assessment.",
+  "project_211_source": "https://www.moe.gov.cn/srcsite/A22/s7065/200512/t20051223_82762.html",
+  "project_985_source": "https://www.moe.gov.cn/srcsite/A22/s7065/200612/t20061206_128833.html",
+  "separate_institutions_source": "https://www.moe.gov.cn/moe_879/moe_1252/s8447/201412/t20141204_180158.html",
+  "profiles": [
+    {
+      "key": "cn-peking",
+      "name": "Peking University",
+      "name_zh": "北京大学",
+      "historical_name": "北京大学",
+      "official_domain": "pku.edu.cn",
+      "official_url": "https://www.pku.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-renmin",
+      "name": "Renmin University of China",
+      "name_zh": "中国人民大学",
+      "historical_name": "中国人民大学",
+      "official_domain": "ruc.edu.cn",
+      "official_url": "https://www.ruc.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-tsinghua",
+      "name": "Tsinghua University",
+      "name_zh": "清华大学",
+      "historical_name": "清华大学",
+      "official_domain": "tsinghua.edu.cn",
+      "official_url": "https://www.tsinghua.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-jiaotong",
+      "name": "Beijing Jiaotong University",
+      "name_zh": "北京交通大学",
+      "historical_name": "北京交通大学",
+      "official_domain": "bjtu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-technology",
+      "name": "Beijing University of Technology",
+      "name_zh": "北京工业大学",
+      "historical_name": "北京工业大学",
+      "official_domain": "bjut.edu.cn",
+      "official_url": "https://www.bjut.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beihang",
+      "name": "Beihang University",
+      "name_zh": "北京航空航天大学",
+      "historical_name": "北京航空航天大学",
+      "official_domain": "buaa.edu.cn",
+      "official_url": "https://www.buaa.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-institute-technology",
+      "name": "Beijing Institute of Technology",
+      "name_zh": "北京理工大学",
+      "historical_name": "北京理工大学",
+      "official_domain": "bit.edu.cn",
+      "official_url": "https://www.bit.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-science-technology",
+      "name": "University of Science and Technology Beijing",
+      "name_zh": "北京科技大学",
+      "historical_name": "北京科技大学",
+      "official_domain": "ustb.edu.cn",
+      "official_url": "https://www.ustb.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-chemical-technology",
+      "name": "Beijing University of Chemical Technology",
+      "name_zh": "北京化工大学",
+      "historical_name": "北京化工大学",
+      "official_domain": "buct.edu.cn",
+      "official_url": "https://www.buct.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-posts-telecommunications",
+      "name": "Beijing University of Posts and Telecommunications",
+      "name_zh": "北京邮电大学",
+      "historical_name": "北京邮电大学",
+      "official_domain": "bupt.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-agricultural",
+      "name": "China Agricultural University",
+      "name_zh": "中国农业大学",
+      "historical_name": "中国农业大学",
+      "official_domain": "cau.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-forestry",
+      "name": "Beijing Forestry University",
+      "name_zh": "北京林业大学",
+      "historical_name": "北京林业大学",
+      "official_domain": "bjfu.edu.cn",
+      "official_url": "https://www.bjfu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-chinese-medicine",
+      "name": "Beijing University of Chinese Medicine",
+      "name_zh": "北京中医药大学",
+      "historical_name": "北京中医药大学",
+      "official_domain": "bucm.edu.cn",
+      "official_url": "https://www.bucm.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-normal",
+      "name": "Beijing Normal University",
+      "name_zh": "北京师范大学",
+      "historical_name": "北京师范大学",
+      "official_domain": "bnu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-foreign-studies",
+      "name": "Beijing Foreign Studies University",
+      "name_zh": "北京外国语大学",
+      "historical_name": "北京外国语大学",
+      "official_domain": "bfsu.edu.cn",
+      "official_url": "https://www.bfsu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-communication-china",
+      "name": "Communication University of China",
+      "name_zh": "中国传媒大学",
+      "historical_name": "中国传媒大学",
+      "official_domain": "cuc.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-central-finance-economics",
+      "name": "Central University of Finance and Economics",
+      "name_zh": "中央财经大学",
+      "historical_name": "中央财经大学",
+      "official_domain": "cufe.edu.cn",
+      "official_url": "https://www.cufe.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-international-business-economics",
+      "name": "University of International Business and Economics",
+      "name_zh": "对外经济贸易大学",
+      "historical_name": "对外经济贸易大学",
+      "official_domain": "uibe.edu.cn",
+      "official_url": "https://www.uibe.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-beijing-sport",
+      "name": "Beijing Sport University",
+      "name_zh": "北京体育大学",
+      "historical_name": "北京体育大学",
+      "official_domain": "bsu.edu.cn",
+      "official_url": "https://www.bsu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://it.bsu.edu.cn/lxwm/index.htm",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-central-conservatory",
+      "name": "Central Conservatory of Music",
+      "name_zh": "中央音乐学院",
+      "historical_name": "中央音乐学院",
+      "official_domain": "ccom.edu.cn",
+      "official_url": "https://www.ccom.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-minzu",
+      "name": "Minzu University of China",
+      "name_zh": "中央民族大学",
+      "historical_name": "中央民族大学",
+      "official_domain": "muc.edu.cn",
+      "official_url": "https://www.muc.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-political-science-law",
+      "name": "China University of Political Science and Law",
+      "name_zh": "中国政法大学",
+      "historical_name": "中国政法大学",
+      "official_domain": "cupl.edu.cn",
+      "official_url": "https://www.cupl.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-north-china-electric-power",
+      "name": "North China Electric Power University",
+      "name_zh": "华北电力大学",
+      "historical_name": "华北电力大学",
+      "official_domain": "ncepu.edu.cn",
+      "official_url": "https://www.ncepu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://www.ncepu.edu.cn/xxgk/xxjj/index.htm",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nankai",
+      "name": "Nankai University",
+      "name_zh": "南开大学",
+      "historical_name": "南开大学",
+      "official_domain": "nankai.edu.cn",
+      "official_url": "https://www.nankai.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-tianjin",
+      "name": "Tianjin University",
+      "name_zh": "天津大学",
+      "historical_name": "天津大学",
+      "official_domain": "tju.edu.cn",
+      "official_url": "https://www.tju.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-tianjin-medical",
+      "name": "Tianjin Medical University",
+      "name_zh": "天津医科大学",
+      "historical_name": "天津医科大学",
+      "official_domain": "tmu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-hebei-technology",
+      "name": "Hebei University of Technology",
+      "name_zh": "河北工业大学",
+      "historical_name": "河北工业大学",
+      "official_domain": "hebut.edu.cn",
+      "official_url": "https://www.hebut.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Tianjin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-taiyuan-technology",
+      "name": "Taiyuan University of Technology",
+      "name_zh": "太原理工大学",
+      "historical_name": "太原理工大学",
+      "official_domain": "tyut.edu.cn",
+      "official_url": "https://www.tyut.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Taiyuan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-inner-mongolia",
+      "name": "Inner Mongolia University",
+      "name_zh": "内蒙古大学",
+      "historical_name": "内蒙古大学",
+      "official_domain": "imu.edu.cn",
+      "official_url": "https://www.imu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Hohhot",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-liaoning",
+      "name": "Liaoning University",
+      "name_zh": "辽宁大学",
+      "historical_name": "辽宁大学",
+      "official_domain": "lnu.edu.cn",
+      "official_url": "https://www.lnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shenyang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-dalian-technology",
+      "name": "Dalian University of Technology",
+      "name_zh": "大连理工大学",
+      "historical_name": "大连理工大学",
+      "official_domain": "dlut.edu.cn",
+      "official_url": "https://www.dlut.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Dalian",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northeastern-china",
+      "name": "Northeastern University",
+      "name_zh": "东北大学",
+      "historical_name": "东北大学",
+      "official_domain": "neu.edu.cn",
+      "official_url": "https://www.neu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Shenyang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-dalian-maritime",
+      "name": "Dalian Maritime University",
+      "name_zh": "大连海事大学",
+      "historical_name": "大连海事大学",
+      "official_domain": "dlmu.edu.cn",
+      "official_url": "https://www.dlmu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Dalian",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-jilin",
+      "name": "Jilin University",
+      "name_zh": "吉林大学",
+      "historical_name": "吉林大学",
+      "official_domain": "jlu.edu.cn",
+      "official_url": "https://www.jlu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Changchun",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-yanbian",
+      "name": "Yanbian University",
+      "name_zh": "延边大学",
+      "historical_name": "延边大学",
+      "official_domain": "ybu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Yanji",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northeast-normal",
+      "name": "Northeast Normal University",
+      "name_zh": "东北师范大学",
+      "historical_name": "东北师范大学",
+      "official_domain": "nenu.edu.cn",
+      "official_url": "https://www.nenu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Changchun",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-harbin-technology",
+      "name": "Harbin Institute of Technology",
+      "name_zh": "哈尔滨工业大学",
+      "historical_name": "哈尔滨工业大学",
+      "official_domain": "hit.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-harbin-engineering",
+      "name": "Harbin Engineering University",
+      "name_zh": "哈尔滨工程大学",
+      "historical_name": "哈尔滨工程大学",
+      "official_domain": "hrbeu.edu.cn",
+      "official_url": "https://www.hrbeu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northeast-agricultural",
+      "name": "Northeast Agricultural University",
+      "name_zh": "东北农业大学",
+      "historical_name": "东北农业大学",
+      "official_domain": "neau.edu.cn",
+      "official_url": "https://www.neau.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northeast-forestry",
+      "name": "Northeast Forestry University",
+      "name_zh": "东北林业大学",
+      "historical_name": "东北林业大学",
+      "official_domain": "nefu.edu.cn",
+      "official_url": "https://www.nefu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Harbin",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-fudan",
+      "name": "Fudan University",
+      "name_zh": "复旦大学",
+      "historical_name": "复旦大学",
+      "official_domain": "fudan.edu.cn",
+      "official_url": "https://www.fudan.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-tongji",
+      "name": "Tongji University",
+      "name_zh": "同济大学",
+      "historical_name": "同济大学",
+      "official_domain": "tongji.edu.cn",
+      "official_url": "https://www.tongji.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shanghai-jiao-tong",
+      "name": "Shanghai Jiao Tong University",
+      "name_zh": "上海交通大学",
+      "historical_name": "上海交通大学",
+      "official_domain": "sjtu.edu.cn",
+      "official_url": "https://www.sjtu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-east-china-science-technology",
+      "name": "East China University of Science and Technology",
+      "name_zh": "华东理工大学",
+      "historical_name": "华东理工大学",
+      "official_domain": "ecust.edu.cn",
+      "official_url": "https://www.ecust.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-donghua",
+      "name": "Donghua University",
+      "name_zh": "东华大学",
+      "historical_name": "东华大学",
+      "official_domain": "dhu.edu.cn",
+      "official_url": "https://www.dhu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-east-china-normal",
+      "name": "East China Normal University",
+      "name_zh": "华东师范大学",
+      "historical_name": "华东师范大学",
+      "official_domain": "ecnu.edu.cn",
+      "official_url": "https://www.ecnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shanghai-international-studies",
+      "name": "Shanghai International Studies University",
+      "name_zh": "上海外国语大学",
+      "historical_name": "上海外国语大学",
+      "official_domain": "shisu.edu.cn",
+      "official_url": "https://www.shisu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shanghai-finance-economics",
+      "name": "Shanghai University of Finance and Economics",
+      "name_zh": "上海财经大学",
+      "historical_name": "上海财经大学",
+      "official_domain": "sufe.edu.cn",
+      "official_url": "https://www.sufe.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shanghai",
+      "name": "Shanghai University",
+      "name_zh": "上海大学",
+      "historical_name": "上海大学",
+      "official_domain": "shu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-naval-medical",
+      "name": "Naval Medical University",
+      "name_zh": "海军军医大学",
+      "historical_name": "第二军医大学",
+      "official_domain": "smmu.edu.cn",
+      "official_url": "https://www.smmu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": true,
+      "city": "Shanghai",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nanjing",
+      "name": "Nanjing University",
+      "name_zh": "南京大学",
+      "historical_name": "南京大学",
+      "official_domain": "nju.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-soochow",
+      "name": "Soochow University",
+      "name_zh": "苏州大学",
+      "historical_name": "苏州大学",
+      "official_domain": "suda.edu.cn",
+      "official_url": "https://www.suda.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Suzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-southeast",
+      "name": "Southeast University",
+      "name_zh": "东南大学",
+      "historical_name": "东南大学",
+      "official_domain": "seu.edu.cn",
+      "official_url": "https://www.seu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nanjing-aeronautics",
+      "name": "Nanjing University of Aeronautics and Astronautics",
+      "name_zh": "南京航空航天大学",
+      "historical_name": "南京航空航天大学",
+      "official_domain": "nuaa.edu.cn",
+      "official_url": "https://www.nuaa.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nanjing-science-technology",
+      "name": "Nanjing University of Science and Technology",
+      "name_zh": "南京理工大学",
+      "historical_name": "南京理工大学",
+      "official_domain": "njust.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-mining-xuzhou",
+      "name": "China University of Mining and Technology",
+      "name_zh": "中国矿业大学",
+      "historical_name": "中国矿业大学",
+      "official_domain": "cumt.edu.cn",
+      "official_url": "https://www.cumt.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Xuzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-mining-beijing",
+      "name": "China University of Mining and Technology, Beijing",
+      "name_zh": "中国矿业大学（北京）",
+      "historical_name": "中国矿业大学",
+      "official_domain": "cumtb.edu.cn",
+      "official_url": "https://www.cumtb.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-hohai",
+      "name": "Hohai University",
+      "name_zh": "河海大学",
+      "historical_name": "河海大学",
+      "official_domain": "hhu.edu.cn",
+      "official_url": "https://www.hhu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-jiangnan",
+      "name": "Jiangnan University",
+      "name_zh": "江南大学",
+      "historical_name": "江南大学",
+      "official_domain": "jiangnan.edu.cn",
+      "official_url": "https://www.jiangnan.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Wuxi",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nanjing-agricultural",
+      "name": "Nanjing Agricultural University",
+      "name_zh": "南京农业大学",
+      "historical_name": "南京农业大学",
+      "official_domain": "njau.edu.cn",
+      "official_url": "https://www.njau.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-pharmaceutical",
+      "name": "China Pharmaceutical University",
+      "name_zh": "中国药科大学",
+      "historical_name": "中国药科大学",
+      "official_domain": "cpu.edu.cn",
+      "official_url": "https://www.cpu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nanjing-normal",
+      "name": "Nanjing Normal University",
+      "name_zh": "南京师范大学",
+      "historical_name": "南京师范大学",
+      "official_domain": "njnu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanjing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-zhejiang",
+      "name": "Zhejiang University",
+      "name_zh": "浙江大学",
+      "historical_name": "浙江大学",
+      "official_domain": "zju.edu.cn",
+      "official_url": "https://www.zju.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Hangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-anhui",
+      "name": "Anhui University",
+      "name_zh": "安徽大学",
+      "historical_name": "安徽大学",
+      "official_domain": "ahu.edu.cn",
+      "official_url": "https://www.ahu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Hefei",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-ustc",
+      "name": "University of Science and Technology of China",
+      "name_zh": "中国科学技术大学",
+      "historical_name": "中国科学技术大学",
+      "official_domain": "ustc.edu.cn",
+      "official_url": "https://www.ustc.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Hefei",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-hefei-technology",
+      "name": "Hefei University of Technology",
+      "name_zh": "合肥工业大学",
+      "historical_name": "合肥工业大学",
+      "official_domain": "hfut.edu.cn",
+      "official_url": "https://www.hfut.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Hefei",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-xiamen",
+      "name": "Xiamen University",
+      "name_zh": "厦门大学",
+      "historical_name": "厦门大学",
+      "official_domain": "xmu.edu.cn",
+      "official_url": "https://www.xmu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Xiamen",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-fuzhou",
+      "name": "Fuzhou University",
+      "name_zh": "福州大学",
+      "historical_name": "福州大学",
+      "official_domain": "fzu.edu.cn",
+      "official_url": "https://www.fzu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Fuzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-nanchang",
+      "name": "Nanchang University",
+      "name_zh": "南昌大学",
+      "historical_name": "南昌大学",
+      "official_domain": "ncu.edu.cn",
+      "official_url": "https://www.ncu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanchang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shandong",
+      "name": "Shandong University",
+      "name_zh": "山东大学",
+      "historical_name": "山东大学",
+      "official_domain": "sdu.edu.cn",
+      "official_url": "https://www.sdu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Jinan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-ocean-china",
+      "name": "Ocean University of China",
+      "name_zh": "中国海洋大学",
+      "historical_name": "中国海洋大学",
+      "official_domain": "ouc.edu.cn",
+      "official_url": "https://www.ouc.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Qingdao",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-petroleum-east",
+      "name": "China University of Petroleum (East China)",
+      "name_zh": "中国石油大学（华东）",
+      "historical_name": "中国石油大学",
+      "official_domain": "upc.edu.cn",
+      "official_url": "https://www.upc.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Qingdao",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-petroleum-beijing",
+      "name": "China University of Petroleum, Beijing",
+      "name_zh": "中国石油大学（北京）",
+      "historical_name": "中国石油大学",
+      "official_domain": "cup.edu.cn",
+      "official_url": "https://www.cup.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-zhengzhou",
+      "name": "Zhengzhou University",
+      "name_zh": "郑州大学",
+      "historical_name": "郑州大学",
+      "official_domain": "zzu.edu.cn",
+      "official_url": "https://www.zzu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Zhengzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-wuhan",
+      "name": "Wuhan University",
+      "name_zh": "武汉大学",
+      "historical_name": "武汉大学",
+      "official_domain": "whu.edu.cn",
+      "official_url": "https://www.whu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-huazhong-science-technology",
+      "name": "Huazhong University of Science and Technology",
+      "name_zh": "华中科技大学",
+      "historical_name": "华中科技大学",
+      "official_domain": "hust.edu.cn",
+      "official_url": "https://www.hust.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-geosciences-wuhan",
+      "name": "China University of Geosciences (Wuhan)",
+      "name_zh": "中国地质大学（武汉）",
+      "historical_name": "中国地质大学",
+      "official_domain": "cug.edu.cn",
+      "official_url": "https://www.cug.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-china-geosciences-beijing",
+      "name": "China University of Geosciences, Beijing",
+      "name_zh": "中国地质大学（北京）",
+      "historical_name": "中国地质大学",
+      "official_domain": "cugb.edu.cn",
+      "official_url": "https://www.cugb.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Beijing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-wuhan-technology",
+      "name": "Wuhan University of Technology",
+      "name_zh": "武汉理工大学",
+      "historical_name": "武汉理工大学",
+      "official_domain": "whut.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-huazhong-agricultural",
+      "name": "Huazhong Agricultural University",
+      "name_zh": "华中农业大学",
+      "historical_name": "华中农业大学",
+      "official_domain": "hzau.edu.cn",
+      "official_url": "https://www.hzau.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-central-china-normal",
+      "name": "Central China Normal University",
+      "name_zh": "华中师范大学",
+      "historical_name": "华中师范大学",
+      "official_domain": "ccnu.edu.cn",
+      "official_url": "https://www.ccnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-zhongnan-economics-law",
+      "name": "Zhongnan University of Economics and Law",
+      "name_zh": "中南财经政法大学",
+      "historical_name": "中南财经政法大学",
+      "official_domain": "zuel.edu.cn",
+      "official_url": "https://www.zuel.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Wuhan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-hunan",
+      "name": "Hunan University",
+      "name_zh": "湖南大学",
+      "historical_name": "湖南大学",
+      "official_domain": "hnu.edu.cn",
+      "official_url": "https://www.hnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-central-south",
+      "name": "Central South University",
+      "name_zh": "中南大学",
+      "historical_name": "中南大学",
+      "official_domain": "csu.edu.cn",
+      "official_url": "https://www.csu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-hunan-normal",
+      "name": "Hunan Normal University",
+      "name_zh": "湖南师范大学",
+      "historical_name": "湖南师范大学",
+      "official_domain": "hunnu.edu.cn",
+      "official_url": "https://www.hunnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-national-defense-technology",
+      "name": "National University of Defense Technology",
+      "name_zh": "国防科技大学",
+      "historical_name": "国防科学技术大学",
+      "official_domain": "nudt.edu.cn",
+      "official_url": "https://www.nudt.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": true,
+      "city": "Changsha",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-sun-yat-sen",
+      "name": "Sun Yat-sen University",
+      "name_zh": "中山大学",
+      "historical_name": "中山大学",
+      "official_domain": "sysu.edu.cn",
+      "official_url": "https://www.sysu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-jinan",
+      "name": "Jinan University",
+      "name_zh": "暨南大学",
+      "historical_name": "暨南大学",
+      "official_domain": "jnu.edu.cn",
+      "official_url": "https://www.jnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-south-china-technology",
+      "name": "South China University of Technology",
+      "name_zh": "华南理工大学",
+      "historical_name": "华南理工大学",
+      "official_domain": "scut.edu.cn",
+      "official_url": "https://www.scut.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-south-china-normal",
+      "name": "South China Normal University",
+      "name_zh": "华南师范大学",
+      "historical_name": "华南师范大学",
+      "official_domain": "scnu.edu.cn",
+      "official_url": "https://www.scnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Guangzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-guangxi",
+      "name": "Guangxi University",
+      "name_zh": "广西大学",
+      "historical_name": "广西大学",
+      "official_domain": "gxu.edu.cn",
+      "official_url": "https://www.gxu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Nanning",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-hainan",
+      "name": "Hainan University",
+      "name_zh": "海南大学",
+      "historical_name": "海南大学",
+      "official_domain": "hainanu.edu.cn",
+      "official_url": "https://www.hainanu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Haikou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-sichuan",
+      "name": "Sichuan University",
+      "name_zh": "四川大学",
+      "historical_name": "四川大学",
+      "official_domain": "scu.edu.cn",
+      "official_url": "https://www.scu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-southwest-jiaotong",
+      "name": "Southwest Jiaotong University",
+      "name_zh": "西南交通大学",
+      "historical_name": "西南交通大学",
+      "official_domain": "swjtu.edu.cn",
+      "official_url": "https://www.swjtu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-electronic-science-technology",
+      "name": "University of Electronic Science and Technology of China",
+      "name_zh": "电子科技大学",
+      "historical_name": "电子科技大学",
+      "official_domain": "uestc.edu.cn",
+      "official_url": "https://www.uestc.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-sichuan-agricultural",
+      "name": "Sichuan Agricultural University",
+      "name_zh": "四川农业大学",
+      "historical_name": "四川农业大学",
+      "official_domain": "sicau.edu.cn",
+      "official_url": "https://www.sicau.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Ya’an",
+      "city_source_url": "https://zs.sicau.edu.cn/xxgk/xyfg/1.htm",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-southwest-finance-economics",
+      "name": "Southwestern University of Finance and Economics",
+      "name_zh": "西南财经大学",
+      "historical_name": "西南财经大学",
+      "official_domain": "swufe.edu.cn",
+      "official_url": "https://www.swufe.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Chengdu",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-chongqing",
+      "name": "Chongqing University",
+      "name_zh": "重庆大学",
+      "historical_name": "重庆大学",
+      "official_domain": "cqu.edu.cn",
+      "official_url": "https://www.cqu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Chongqing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-southwest",
+      "name": "Southwest University",
+      "name_zh": "西南大学",
+      "historical_name": "西南大学",
+      "official_domain": "swu.edu.cn",
+      "official_url": "https://www.swu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Chongqing",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-guizhou",
+      "name": "Guizhou University",
+      "name_zh": "贵州大学",
+      "historical_name": "贵州大学",
+      "official_domain": "gzu.edu.cn",
+      "official_url": "https://www.gzu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Guiyang",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-yunnan",
+      "name": "Yunnan University",
+      "name_zh": "云南大学",
+      "historical_name": "云南大学",
+      "official_domain": "ynu.edu.cn",
+      "official_url": "https://www.ynu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Kunming",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-tibet",
+      "name": "Tibet University",
+      "name_zh": "西藏大学",
+      "historical_name": "西藏大学",
+      "official_domain": "utibet.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Lhasa",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northwest",
+      "name": "Northwest University",
+      "name_zh": "西北大学",
+      "historical_name": "西北大学",
+      "official_domain": "nwu.edu.cn",
+      "official_url": "https://www.nwu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-xian-jiaotong",
+      "name": "Xi'an Jiaotong University",
+      "name_zh": "西安交通大学",
+      "historical_name": "西安交通大学",
+      "official_domain": "xjtu.edu.cn",
+      "official_url": "https://www.xjtu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northwestern-polytechnical",
+      "name": "Northwestern Polytechnical University",
+      "name_zh": "西北工业大学",
+      "historical_name": "西北工业大学",
+      "official_domain": "nwpu.edu.cn",
+      "official_url": "https://www.nwpu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-xidian",
+      "name": "Xidian University",
+      "name_zh": "西安电子科技大学",
+      "historical_name": "西安电子科技大学",
+      "official_domain": "xidian.edu.cn",
+      "official_url": "https://www.xidian.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-changan",
+      "name": "Chang'an University",
+      "name_zh": "长安大学",
+      "historical_name": "长安大学",
+      "official_domain": "chd.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-northwest-af",
+      "name": "Northwest A&F University",
+      "name_zh": "西北农林科技大学",
+      "historical_name": "西北农林科技大学",
+      "official_domain": "nwsuaf.edu.cn",
+      "official_url": "https://www.nwsuaf.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Yangling",
+      "city_source_url": "https://www.moe.gov.cn/srcsite/A02/zfs_gdxxzc/202007/t20200715_472929.html",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shaanxi-normal",
+      "name": "Shaanxi Normal University",
+      "name_zh": "陕西师范大学",
+      "historical_name": "陕西师范大学",
+      "official_domain": "snnu.edu.cn",
+      "official_url": "https://www.snnu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-air-force-medical",
+      "name": "Air Force Medical University",
+      "name_zh": "空军军医大学",
+      "historical_name": "第四军医大学",
+      "official_domain": "fmmu.edu.cn",
+      "official_url": "https://www.fmmu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": true,
+      "city": "Xi’an",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-lanzhou",
+      "name": "Lanzhou University",
+      "name_zh": "兰州大学",
+      "historical_name": "兰州大学",
+      "official_domain": "lzu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211",
+        "985"
+      ],
+      "military": false,
+      "city": "Lanzhou",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-qinghai",
+      "name": "Qinghai University",
+      "name_zh": "青海大学",
+      "historical_name": "青海大学",
+      "official_domain": "qhu.edu.cn",
+      "official_url": "https://www.qhu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Xining",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-ningxia",
+      "name": "Ningxia University",
+      "name_zh": "宁夏大学",
+      "historical_name": "宁夏大学",
+      "official_domain": "nxu.edu.cn",
+      "official_url": "https://www.nxu.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Yinchuan",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-xinjiang",
+      "name": "Xinjiang University",
+      "name_zh": "新疆大学",
+      "historical_name": "新疆大学",
+      "official_domain": "xju.edu.cn",
+      "official_url": "https://www.xju.edu.cn/",
+      "homepage_checked": true,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Urumqi",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    },
+    {
+      "key": "cn-shihezi",
+      "name": "Shihezi University",
+      "name_zh": "石河子大学",
+      "historical_name": "石河子大学",
+      "official_domain": "shzu.edu.cn",
+      "official_url": null,
+      "homepage_checked": false,
+      "designations": [
+        "211"
+      ],
+      "military": false,
+      "city": "Shihezi",
+      "city_source_url": "https://en.wikipedia.org/w/index.php?title=Project_211&oldid=1388478233",
+      "city_checked_at": "2026-12-02T00:00:00+08:00"
+    }
+  ]
+}

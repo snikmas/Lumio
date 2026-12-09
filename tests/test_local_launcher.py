@@ -1,9 +1,11 @@
 """Local orchestration is explicit and never takes ownership of existing servers."""
 
 import argparse
+import errno
 import json
 import os
 import signal
+import socket
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +20,9 @@ def project(tmp_path):
     root = tmp_path / "checkout"
     (root / "frontend").mkdir(parents=True)
     (root / "pyproject.toml").write_text("synthetic")
-    (root / "frontend/package.json").write_text(json.dumps({"packageManager": "pnpm@11.15.1"}))
+    (root / "frontend/package.json").write_text(
+        json.dumps({"packageManager": "pnpm@11.15.1", "engines": {"node": ">=22.13.0"}})
+    )
     return root
 
 
@@ -55,9 +59,76 @@ def test_setup_uses_only_local_frozen_dependencies_and_build(tmp_path, monkeypat
     local.setup(root)
     assert calls[0][0] == ["/synthetic/uv", "sync", "--frozen", "--project", str(root)]
     assert calls[0][1]["env"]["UV_PROJECT_ENVIRONMENT"] == str(root / ".venv")
-    assert calls[1][0] == ["/synthetic/pnpm", "install", "--frozen-lockfile"]
-    assert calls[2][0] == ["/synthetic/pnpm", "build"]
+    assert calls[1][0] == [
+        str(root / ".venv/bin/python"),
+        "-m",
+        "study_abroad.clients.local_render_check",
+    ]
+    assert calls[2][0] == ["/synthetic/pnpm", "install", "--frozen-lockfile"]
+    assert calls[3][0] == ["/synthetic/pnpm", "build"]
+    assert calls[4][0][-1] == "study_abroad.clients.local_translation_setup"
     assert all(row[1]["cwd"] in {root, root / "frontend"} for row in calls)
+
+
+@pytest.mark.parametrize("version", ["v22.0.0", "v22.9.0", "v22.12.0"])
+def test_setup_rejects_unsupported_node_before_install(tmp_path, monkeypatch, version):
+    root = project(tmp_path)
+    monkeypatch.setattr(local, "_executable", lambda name: name)
+    checked = []
+
+    def output(command, **_):
+        checked.append(command)
+        return version
+
+    monkeypatch.setattr(local.subprocess, "check_output", output)
+    monkeypatch.setattr(local.subprocess, "run", lambda *_, **__: pytest.fail("Started install"))
+    with pytest.raises(ArchiveError, match="Node.js 22.13.0 or newer"):
+        local.setup(root)
+    assert checked == [["node", "--version"]]
+
+
+def test_frontend_preflight_accepts_exact_minimum_and_pinned_pnpm(tmp_path, monkeypatch):
+    root = project(tmp_path)
+    monkeypatch.setattr(local, "_executable", lambda name: name)
+    versions = {"node": "v22.13.0", "pnpm": "11.15.1"}
+    monkeypatch.setattr(local.subprocess, "check_output", lambda command, **_: versions[command[0]])
+    assert local._frontend_tools(root) == "pnpm"
+
+
+def test_render_preflight_reports_missing_system_pillow(monkeypatch):
+    from study_abroad.clients import local_render_check
+
+    def run(directory, *command, **kwargs):
+        if "import PIL" in command:
+            raise local_render_check.LocalRenderError
+        if "pdftotext" in command[0]:
+            (directory / "sample.txt").write_text(local_render_check.CHINESE_SAMPLE)
+
+    monkeypatch.setattr(local_render_check, "_run_local", run)
+    monkeypatch.setattr(local_render_check, "_pdf_fonts", lambda *_: ("Latin", "CJK"))
+    monkeypatch.setattr(local_render_check, "render_revision", lambda *_: b"%PDF-1.4")
+    results = dict(local_render_check.render_capabilities())
+    assert "python3-pil" in results["Document preview"]
+    assert results["Writing PDF export"] is None
+
+
+def test_loopback_port_rejects_active_listener_and_reuses_time_wait():
+    with socket.socket() as listener:
+        listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        port = listener.getsockname()[1]
+        with pytest.raises(ArchiveError, match="already in use"):
+            local._available_port(port)
+        with socket.create_connection(("127.0.0.1", port), timeout=2) as client:
+            server, _ = listener.accept()
+            server.close()  # The server is the active closer and enters TIME_WAIT.
+            assert client.recv(1) == b""
+    with socket.socket() as original_probe:
+        with pytest.raises(OSError) as error:
+            original_probe.bind(("127.0.0.1", port))
+        assert error.value.errno == errno.EADDRINUSE
+    local._available_port(port)
 
 
 @pytest.mark.parametrize("failure", [None, "worker", "backend", "frontend", "exit"])

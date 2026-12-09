@@ -13,6 +13,7 @@ from study_abroad.agent.models import FixtureChatModel
 from study_abroad.api.browser import create_browser_app
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.domain.models import ApplicationDraft
 from study_abroad.infrastructure.providers.codex_subscription import (
     SUBSCRIPTION_MODELS,
     SubscriptionError,
@@ -54,7 +55,13 @@ class AssistantBrowserModel(FixtureChatModel):
         text = next(
             message.content for message in reversed(messages) if isinstance(message, HumanMessage)
         )
-        if not isinstance(text, str) or not text.startswith("Synthetic "):
+        starter_prompts = {
+            "我想规划留学申请，请先问我需要了解哪些背景信息。",
+            "我还没有选定项目，想先了解申请材料通常有哪些，以及哪些要求必须按项目核实。",
+        }
+        if not isinstance(text, str) or (
+            not text.startswith("Synthetic ") and text not in starter_prompts
+        ):
             raise AssertionError("Only synthetic assistant acceptance requests are permitted.")
         self.calls.record(text, self.recorded_route)
         failures = {
@@ -64,7 +71,14 @@ class AssistantBrowserModel(FixtureChatModel):
         for prefix, code in failures.items():
             if text.startswith(prefix):
                 raise SubscriptionError(code, "Synthetic selected model failure.")
-        message = AIMessage(content=f"Synthetic answer from {self.recorded_route}")
+        message = AIMessage(
+            additional_kwargs={"conversation_title": "Planning my university applications"},
+            content=(
+                "The university offers academic support throughout the semester."
+                if "English translation example" in text
+                else f"Synthetic answer from {self.recorded_route}"
+            )
+        )
         return ChatResult(generations=[ChatGeneration(message=message)])
 
 
@@ -109,6 +123,33 @@ def make_app(workspace, frontend_port, api_port):
         response = await call_next(request)
         response.headers["X-Lumio-Test-Fixture"] = "assistant-synthetic-model-only"
         return response
+
+    @app.post("/api/_test/application-pair")
+    def application_pair():
+        ids = []
+        for institution, programme in (
+            ("Northbridge", "MSc Design"),
+            ("Eastmere", "MSc Computing"),
+        ):
+            draft = ApplicationDraft.model_validate(
+                {
+                    "target": {
+                        "institution": institution,
+                        "programme": programme,
+                        "qualification": "master",
+                        "intake": "September 2027",
+                        "candidate_url": f"https://example.invalid/{institution}",
+                    },
+                    "preparation_state": "needs_evidence_review",
+                    "next_action": {
+                        "owner": "applicant",
+                        "description": "Review the transcript requirement",
+                        "reason": "Synthetic application walkthrough",
+                    },
+                }
+            )
+            ids.append(str(runtime.applications.save(draft)))
+        return {"ok": True, "data": ids}
 
     @app.get("/api/_test/assistant-calls")
     def model_calls():

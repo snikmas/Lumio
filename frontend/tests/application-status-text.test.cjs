@@ -1,13 +1,7 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
-const fs = require('node:fs')
-const ts = require('typescript')
-const source = fs.readFileSync(require.resolve('../lib/application-status-text.ts'), 'utf8')
-const compiled = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true}}).outputText
-const target = {exports: {}}
-const localRequire = require('node:module').createRequire(require.resolve('../lib/application-status-text.ts'))
-new Function('module', 'exports', 'require', compiled)(target, target.exports, localRequire)
-const {applicationStatusText, applicationIssues, preparationStateText} = target.exports
+require('./component-loader.cjs')
+const {applicationStatusText, applicationIssues, preparationStateText} = require('../lib/application-status-text.ts')
 
 // Status-localization assertions use Chinese independently of the English MVP default.
 global.document = {documentElement: {lang: 'zh-CN'}}

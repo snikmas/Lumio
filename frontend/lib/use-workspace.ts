@@ -1,6 +1,5 @@
 'use client'
 
-import {retireHomeWelcome} from './home-welcome'
 import {useNotice} from "./use-notice"
 import {t, currentLanguage, type Language} from './language'
 import {useCallback, useEffect, useRef, useState} from 'react'
@@ -148,7 +147,6 @@ export function useWorkspace() {
         setConnection({...link, route:settings.value.route})
       }
       if (apps.status === 'fulfilled') {
-        if (apps.value.length) retireHomeWelcome()
         setApplications(apps.value)
       }
       if (docs.status === 'fulfilled') setDocuments(docs.value)

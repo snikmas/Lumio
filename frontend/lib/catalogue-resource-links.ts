@@ -37,13 +37,3 @@ export function universityResourceLinks(university: UniversityResources): {url: 
   if (funding) links.push({url: funding, label: fundingLabel})
   return links
 }
-
-export function universityCoverageSummary(university: UniversityResources) {
-  if (!university.scholarship_directory_count && university.funding_resource_kind === 'programme_page') return t("资助来源限于所列课程页面。")
-  if (!university.scholarship_directory_count && university.funding_resource_kind === 'award_page') return t("资助来源限于所列奖项。")
-  if (university.programme_directory_count) return undefined
-  if (university.programme_resource_kind === 'programme_page' || university.programme_resource_kind === 'programme_brochure') {
-    return t("课程来源仅涵盖所列项目。")
-  }
-  return university.gaps?.[0]
-}

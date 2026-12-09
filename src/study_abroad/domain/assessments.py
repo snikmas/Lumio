@@ -5,6 +5,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
+from study_abroad.domain.structured_output import strict_schema
+
 AssessmentKind = Literal["matches", "profile_review", "writing_review", "writing_outline"]
 Perspective = Literal["balanced", "sceptical", "opportunity", "fit_story"]
 PERSPECTIVES = ("balanced", "sceptical", "opportunity", "fit_story")
@@ -72,22 +74,7 @@ class AssessmentResult(Output):
     @classmethod
     def provider_schema(cls):
         """Codex strict structured output requires every object property explicitly."""
-        schema = cls.model_json_schema()
-
-        def strict(node):
-            if isinstance(node, dict):
-                node.pop("default", None)
-                if node.get("type") == "object":
-                    node["required"] = list(node.get("properties", {}))
-                    node["additionalProperties"] = False
-                for value in node.values():
-                    strict(value)
-            elif isinstance(node, list):
-                for value in node:
-                    strict(value)
-
-        strict(schema)
-        return schema
+        return strict_schema(cls.model_json_schema())
 
     def validate_scope(self, kind, payload):
         """Reject invented references/identities and incomplete kind-specific results."""

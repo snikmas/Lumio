@@ -1,16 +1,9 @@
 const assert=require('node:assert/strict')
 const {test}=require('node:test')
-const fs=require('node:fs')
-const ts=require('typescript')
-const React=require('react')
-const {renderToStaticMarkup}=require('react-dom/server')
-const path=require.resolve('../components/assistant-turn-progress.tsx')
-const compiled=ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText
-const loaded={exports:{}}
-new Function('module','exports','require',compiled)(loaded,loaded.exports,require('node:module').createRequire(path))
-const Progress=loaded.exports.default
+const {render:renderComponent}=require('./component-loader.cjs')
+const Progress=require('../components/assistant-turn-progress.tsx').default
 const base={current_human_message_id:'synthetic-turn-id-not-for-display',pending_stage:'model',successful_tool_results:0,failed_tool_results:0,unknown_tool_results:0,last_tool:null,final_answer_retained:false}
-const render=(progress,english=true)=>renderToStaticMarkup(React.createElement(Progress,{progress,english}))
+const render=(progress,english=true)=>renderComponent(Progress,{progress,english})
 
 for(const pending_stage of ['model','tool','none','unknown'])test(`empty retained request stays uncertain with ${pending_stage} diagnostics optional`,()=>{
   const html=render({...base,pending_stage})
@@ -55,7 +48,7 @@ test('Chinese recovery preserves uncertain counts and the inspect-before-continu
 })
 
 test('an active post-tool request shows progress rather than a failed reply or retry warning',()=>{
-  const html=renderToStaticMarkup(React.createElement(Progress,{progress:{...base,successful_tool_results:1},english:true,running:true}))
+  const html=renderComponent(Progress,{progress:{...base,successful_tool_results:1},english:true,running:true})
   assert.match(html,/Wren is still working on your reply/)
   assert.doesNotMatch(html,/did not finish|No final reply|Do not repeat a save/)
 })

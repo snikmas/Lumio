@@ -71,13 +71,6 @@
   font-size: .875rem;
 }
 
-.contextNote {
-  margin: 0 0 16px;
-  color: var(--muted-foreground);
-  font-size: .875rem;
-  max-inline-size: 76ch;
-}
-
 .libraryError {
   display: flex;
   align-items: center;

@@ -2,7 +2,7 @@ const test = require('node:test')
 const assert = require('node:assert/strict')
 const {
   benefitTerms, feeTerms, filterOpportunities, filters, normalizeOpportunity,
-  savedOpportunity, subjectLabel, universityMatchesQuery,
+  savedOpportunity, subjectLabel,
 } = require('../lib/catalogue.ts')
 
 // These assertions exercise the retained Simplified Chinese copy explicitly.
@@ -46,9 +46,6 @@ test('unknown award duration does not become whole-programme funding', () => {
 test('catalogue search matches the displayed Chinese name and sourced aliases', () => {
   for (const query of ['海汐大学', '旧港学院', ' ＴＩＤＥＬＩＮＥ ＣＯＬＬＥＧＥ ', '英国']) {
     assert.deepEqual(filterOpportunities(catalogue, catalogue, [university], {...filters, query}), catalogue)
-  }
-  for (const query of ['海汐大学', '旧港学院', ' ＴＩＤＥＬＩＮＥ ＣＯＬＬＥＧＥ ']) {
-    assert.equal(universityMatchesQuery(university, query), true)
   }
   assert.deepEqual(filterOpportunities(catalogue, catalogue, [university], {...filters, query: 'MSc Data Science'}), [programme])
 })

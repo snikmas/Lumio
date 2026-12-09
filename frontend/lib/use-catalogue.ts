@@ -1,7 +1,6 @@
 'use client'
 
 import {t} from './language'
-import {retireHomeWelcome} from './home-welcome'
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
@@ -65,12 +64,6 @@ async function readContext() {
 }
 
 const readSavedOpportunities = async () => (await api<SavedItem[]>('/saved')).map(normalizeSaved)
-
-async function readSaved() {
-  const items = await readSavedOpportunities()
-  if (items.some(item => (item.current ?? item.snapshot).kind === 'programme')) retireHomeWelcome()
-  return items
-}
 
 export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, revisionKey}: {
   refreshInterval?: number
@@ -222,7 +215,7 @@ export function useCatalogue(workspace: Workspace) {
     return () => window.clearTimeout(timer)
   }, [removals])
   const context = useCatalogueRead(readContext)
-  const saved = useCatalogueRead(readSaved)
+  const saved = useCatalogueRead(readSavedOpportunities)
   const schoolSaves = useSchoolSaves()
   const {load: loadSaved} = saved
   const receipt = workspace.chat?.messages.filter(message => message.role === 'tool' && message.name === 'catalogue_bookmark').at(-1)?.id
@@ -260,7 +253,6 @@ export function useCatalogue(workspace: Workspace) {
         updateSaved(null, opportunity.opportunity_id)
       } else {
         const item = await api<SavedItem>(path, json({action_id: action, expected_revision: 0}, 'PUT'))
-        if (opportunity.kind === 'programme') retireHomeWelcome()
         updateSaved(item, opportunity.opportunity_id)
       }
       void loadSaved()

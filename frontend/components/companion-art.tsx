@@ -8,6 +8,6 @@ export default function CompanionArt({variant = 'portrait', avatar = DEFAULT_AVA
 }) {
   const cropPortrait = variant === 'portrait' && avatar !== DEFAULT_AVATAR
   return <span className={`companion-art companion-art-${variant} ${cropPortrait ? 'companion-art-full-portrait' : ''} ${className}`} aria-hidden="true">
-    <img src={avatarSource(avatar, variant)} alt="" draggable={false}/>
+    <img src={avatarSource(avatar)} alt="" draggable={false}/>
   </span>
 }

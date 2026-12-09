@@ -139,19 +139,11 @@
 .synthesisCard h2{font:500 26px var(--display-font);margin:8px 0}
 .synthesisCard>p{max-width:65ch}
 .synthesisCard>span{display:block;height:2px;margin:24px 0;background:repeating-linear-gradient(90deg,#46301a33 0 3px,transparent 3px 9px)}
-.evidenceRisk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.evidenceRisk>section{padding:14px;background:#FFF6DF;border-radius:16px}
-.evidenceRisk h3{font:italic 14px var(--display-font);margin:0 0 6px}
-.evidenceRisk p{margin:0}
 .reviewAction{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;background:#FBEBC5;border-radius:20px;margin:20px 0}
 .reviewAction p{margin:5px 0 0}
 .reviewHistory>h2{font:500 30px var(--display-font)}
 .reviewHistory>div{padding:28px;background:var(--sheet);border-radius:24px;margin-top:20px;box-shadow:var(--shadow)}
 .reviewHistory h3{font:500 22px var(--display-font)}
-.reviewTable{overflow-x:auto;background:var(--sheet);border-radius:20px;margin:8px 0 24px;box-shadow:var(--shadow)}
-.reviewTable table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
-.reviewTable th,.reviewTable td{padding:18px 22px;border-bottom:1px dashed var(--line)}
-.reviewTable th{font:italic 14px var(--display-font);background:var(--muted)}
 .notification{display:flex;align-items:center;gap:18px;padding:24px;margin-bottom:14px;background:var(--sheet);border-radius:22px;box-shadow:var(--shadow)}
 .notification>div{flex:1}
 .notification h2{font:500 23px var(--display-font);margin:0}
@@ -180,7 +172,7 @@
   .searchButton{width:44px;padding:0;justify-content:center}
   .searchButton span,.searchButton kbd{display:none}
 }
-@container workspace (max-width:650px){.readerGrid,.evidenceRisk,.helpColumns{grid-template-columns:1fr}.reviewAction{flex-wrap:wrap}}
+@container workspace (max-width:650px){.readerGrid,.helpColumns{grid-template-columns:1fr}.reviewAction{flex-wrap:wrap}}
 @media(max-width:700px){
   .shell{--rail-width:0px}
   .shell :global(.sidebar){display:block;inset:auto 0 0;width:100%;height:calc(var(--lumio-mobile-nav-height,64px) + env(safe-area-inset-bottom));max-height:none;padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);border-radius:0;background:#FFFCF6f5;backdrop-filter:blur(14px);visibility:visible;transform:none;z-index:40}
@@ -211,7 +203,7 @@
   .scoutRail{display:none}
   .searchButton{min-width:44px;min-height:44px;justify-content:center;padding:0}
   .searchButton span,.searchButton kbd{display:none}
-  .readerGrid,.evidenceRisk,.helpColumns{grid-template-columns:1fr}
+  .readerGrid,.helpColumns{grid-template-columns:1fr}
   .readerCard{transform:none}
   .review h1,.helpPage h1{font-size:32px}
   .reviewAction,.notification{flex-wrap:wrap}

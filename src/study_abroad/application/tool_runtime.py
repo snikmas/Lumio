@@ -195,18 +195,6 @@ def fixture_tools(*, database: Path, fixtures: Path):
     )
 
 
-def subscription_tools(
-    *, database: Path, cache: Path, source_hosts: list[str], search_provider="none"
-):
-    return live_tools(
-        database=database,
-        cache=cache,
-        source_hosts=source_hosts,
-        provider="codex-subscription",
-        search_provider=search_provider,
-    )
-
-
 def live_inspection_service(
     *,
     provider: str,

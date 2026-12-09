@@ -22,6 +22,7 @@ from study_abroad.domain.models import (
     Requirement,
     SourceEvidence,
 )
+from study_abroad.domain.structured_output import strict_schema
 from study_abroad.infrastructure.sources.public_web import (
     PublicWebError,
     PublicWebFetcher,
@@ -92,22 +93,7 @@ class ProgrammeExtraction(ExtractedModel):
     @classmethod
     def response_schema(cls):
         """Require nullable citation fields on the wire; retain historical domain defaults."""
-        schema = cls.model_json_schema()
-
-        def strict(node):
-            if isinstance(node, dict):
-                node.pop("default", None)
-                if node.get("type") == "object":
-                    node["required"] = list(node.get("properties", {}))
-                    node["additionalProperties"] = False
-                for value in node.values():
-                    strict(value)
-            elif isinstance(node, list):
-                for value in node:
-                    strict(value)
-
-        strict(schema)
-        return schema
+        return strict_schema(cls.model_json_schema())
 
 
 class SourceManifest(ExtractedModel):

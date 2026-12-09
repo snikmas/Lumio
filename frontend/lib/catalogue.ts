@@ -216,14 +216,6 @@ function subjectMatches(subject: string, value?: string | null) {
   return wanted === candidate || Boolean(subjectFamilies[wanted]?.includes(candidate))
 }
 
-function queryMatches(query: string, values: (string | null | undefined)[]) {
-  return values.filter(Boolean).map(normalizedSearch).join(' ').includes(query)
-}
-
-export function universityMatchesQuery(university: University, query: string) {
-  return queryMatches(normalizedSearch(query), [university.name, university.name_zh, ...(university.aliases ?? [])])
-}
-
 const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
 const monthAliases = new Map(months.flatMap(month => [[month, month], [month.slice(0, 3), month]]))
 monthAliases.set('sept', 'september')
@@ -356,26 +348,6 @@ export function directoryOpportunity(opportunities: Opportunity[], title: string
   if (!sourceUrl) return undefined
   const matches = opportunities.filter(item => item.name === title && item.target.candidate_url === sourceUrl)
   return matches.length === 1 ? matches[0] : undefined
-}
-
-// Explore already applied all filters. Require a programme field to contribute
-// to the query so a school, country or linked award alone cannot suggest a match.
-export function programmeSearchMatches(shown: Opportunity[], catalogue: Opportunity[], universities: University[], view: CatalogueFilters, chinese: Record<string, string> = {}) {
-  const query = normalizedSearch(view.query)
-  if (!query && !view.subject) return []
-  const programmes = shown.filter(item => item.kind === 'programme')
-  if (view.subject) return programmes
-  const terms = query.split(' ')
-  const byId = new Map(catalogue.map(item => [item.opportunity_id, item]))
-  const byUniversity = new Map(universities.map(university => [university.university_id, university]))
-
-  return programmes.filter(item => {
-    const awards = item.catalogue.funding_ids.flatMap(id => byId.get(id) ?? [])
-    const university = byUniversity.get(item.university_id ?? '')
-    const context = searchHaystack(contextSearchFields(item, university, awards, chinese))
-    const programme = searchHaystack(programmeSearchFields(item, [item.catalogue.subject, item.target.major], chinese))
-    return terms.some(term => !termMatches(term, context) && termMatches(term, programme))
-  })
 }
 
 // Only dated events tied to retained source evidence can drive shortlist ordering.

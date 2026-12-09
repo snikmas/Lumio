@@ -1,10 +1,7 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {formatAssistantReply} = require('../lib/assistant-message-format.ts')
-const {assistantHistoryLabel, assistantHistoryPreview} = require('../lib/assistant-history.ts')
 
-// History and preference-preview copy is exercised in Simplified Chinese.
-global.document = {documentElement: {lang: 'zh-CN'}}
 const source = {url: 'https://source.example.invalid/retained', provenance: 'maintained'}
 
 test('assistant replies preserve paragraph, list and emphasis structure', () => {
@@ -35,26 +32,4 @@ test('underscores within identifiers preserve a retained preference summary verb
   const text = 'Proposed preference change: {"degree_goal": "phd", "study_preferences": "Synthetic retained preference"}'
   assert.deepEqual(formatAssistantReply(text), [{kind: 'paragraph', children: [{kind: 'text', text}]}])
   assert.deepEqual(formatAssistantReply('_emphasized_')[0].children, [{kind: 'emphasis', children: [{kind: 'text', text: 'emphasized'}]}])
-})
-
-test('history uses stored activity time without reordering or exposing identifiers', () => {
-  const chats = [
-    {session_id: 'b', title: 'Same title', created_at: '2026-11-18T01:00:00Z', updated_at: '2026-11-19T09:35:00Z'},
-    {session_id: 'a', title: 'Same title', created_at: '2026-11-17T01:00:00Z'},
-  ]
-  const before = JSON.stringify(chats)
-  const label = assistantHistoryLabel(chats[0], chats, 'Latest human question\nwith a line break')
-  assert.match(label, /^Same title（2） · 最近活动 /)
-  assert.match(label, /2026\/11\/19/)
-  assert.match(label, / · Latest human question with a line break$/)
-  assert.equal(JSON.stringify(chats), before)
-  assert.match(assistantHistoryLabel(chats[1], chats), /创建于 /)
-  assert.equal(assistantHistoryLabel({session_id: 'x', title: 'Old record', updated_at: 'invalid'}, []), 'Old record')
-})
-
-test('history previews use human text and hide internal preference confirmation tokens', () => {
-  assert.equal(assistantHistoryPreview([{role: 'tool', text: '{"raw":"tool record"}'}]), undefined)
-  assert.equal(assistantHistoryPreview([{role: 'human', text: 'Human question'}, {role: 'tool', text: '{"raw":"tool record"}'}]), 'Human question')
-  assert.equal(assistantHistoryPreview([{role: 'human', text: 'confirm preference abcdef01234567890123'}]), '确认保存偏好变更')
-  assert.equal(assistantHistoryPreview([{role: 'human', text: 'cancel preference change'}]), '暂不保存偏好变更')
 })

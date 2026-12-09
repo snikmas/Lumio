@@ -3,7 +3,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {Search} from 'lucide-react'
 import {countryLabel, degreeLabels, subjectLabel} from '@/lib/catalogue'
-import type {CatalogueViewState, ExploreTab} from '@/lib/catalogue-view-state'
+import type {CatalogueViewState} from '@/lib/catalogue-view-state'
 import {currentLanguage} from '@/lib/language'
 import ExploreDestinationMap from './explore-destination-map'
 import styles from './discovery-workspace.module.css'
@@ -20,11 +20,6 @@ type Props = {
   facets?: ExploreFacets
 }
 
-const tabLabels = () => ({
-  universities: exploreText('Universities', '大学'),
-  scholarships: exploreText('Scholarships', '奖学金'),
-})
-
 export function ExploreControls({view, update, countries, facets}: Props) {
   const {tab, country, degree, subject} = view
   const isUniversity = tab === 'universities'
@@ -35,18 +30,12 @@ export function ExploreControls({view, update, countries, facets}: Props) {
   const filtersButton = useRef<HTMLButtonElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const searchBox = useRef<HTMLInputElement>(null)
-  const tabs = useRef<HTMLDivElement>(null)
-  const labels = tabLabels()
   const searchLabel = isUniversity ? exploreText('Search universities or programmes', '搜索大学或项目') : exploreText('Search scholarships', '搜索奖学金')
   const filterLabel = exploreText('Filters', '筛选')
   const closeLabel = exploreText('Close', '关闭')
 
   function change(patch: Partial<CatalogueViewState>) {
     update({...patch, offset: 0, scrollY: 0})
-  }
-
-  function changeTab(next: ExploreTab) {
-    if (tab !== next) change({tab: next})
   }
 
   function closeMap() {

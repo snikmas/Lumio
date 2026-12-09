@@ -385,8 +385,11 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
       ? copy(`${totalLabel} universities match these filters`, `${totalLabel} 所大学符合这些筛选`)
       : copy(`${totalLabel} universities in the catalogue`, `目录中 ${totalLabel} 所大学`)
   })()
-  const countLabel = useRef(settledLabel)
-  if (!updating) countLabel.current = settledLabel
+  const [heldLabel, setHeldLabel] = useState(settledLabel)
+  useEffect(() => {
+    if (!updating) setHeldLabel(settledLabel)
+  }, [updating, settledLabel])
+  const countLabel = updating ? heldLabel : settledLabel
   const shownChips = applied.slice(0, 6)
   const hiddenChips = applied.length - shownChips.length
   const showAllUniversities = copy('Show all', '显示全部')
@@ -522,7 +525,7 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
 
       <div className={styles.results}>
         <div className={styles.resultsHead}>
-          <b className={styles.count}>{updating ? countLabel.current : settledLabel}</b>
+          <b className={styles.count}>{countLabel}</b>
           {applied.length ? <span className={styles.onCount}>{applied.length === 1
             ? copy('1 filter on', '已启用 1 项')
             : copy(`${applied.length} filters on`, `已启用 ${applied.length} 项`)}</span> : null}

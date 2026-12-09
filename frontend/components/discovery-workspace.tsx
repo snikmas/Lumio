@@ -160,18 +160,39 @@ function institutionLanguage(group: ExploreUniversity) {
 
 const unionCache = new Map<string, ExploreResponse>()
 
+/** Cut a resolved union the way the endpoint cuts its own answers. */
+function pageOf(full: ExploreResponse, offset: number, limit: number): ExploreResponse {
+  return {...full, items: full.items.slice(offset, offset + limit), offset, limit}
+}
+
+/** Run independent lookups a few at a time: together, but not all at once. */
+async function inBatches<T, R>(values: T[], size: number, run: (value: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = []
+  for (let index = 0; index < values.length; index += size) {
+    out.push(...await Promise.all(values.slice(index, index + size).map(run)))
+  }
+  return out
+}
+
 /**
  * Resolve a filter set that has several values in a group. The endpoint answers
  * one degree and one subject at a time, so a union is one lookup per subject
  * value, merged by university; degrees and languages are then applied to the
  * programs that came back. Values in different groups still narrow each other.
+ *
+ * The result is paged here, exactly like the endpoint pages its own answers:
+ * callers receive `limit` rows and the full `total`, so the pager, the page cut
+ * and a change of page size all read one contract. Returning the whole union
+ * instead left the caller holding every row while its page size said 100.
  */
-async function resolveUniversityUnion({query, country, subject, degree, language}: {
+async function resolveUniversityUnion({query, country, subject, degree, language, offset, limit}: {
   query: string
   country: string[]
   subject: string[]
   degree: string[]
   language: string[]
+  offset: number
+  limit: number
 }): Promise<ExploreResponse> {
   const countryList = country ?? []
   const subjectList = subject ?? []
@@ -179,7 +200,7 @@ async function resolveUniversityUnion({query, country, subject, degree, language
   const languageList = language ?? []
   const key = JSON.stringify({query, countryList, subjectList, degreeList, languageList})
   const cached = unionCache.get(key)
-  if (cached) return cached
+  if (cached) return pageOf(cached, offset, limit)
 
   const base = new URLSearchParams({tab: 'universities', limit: '100'})
   if (query.trim()) base.set('query', query.trim().slice(0, 200))
@@ -188,32 +209,44 @@ async function resolveUniversityUnion({query, country, subject, degree, language
   const groups = new Map<string, {item: ExploreUniversity; programmes: Map<string, ExploreProgramme>}>()
   let facets: ExploreResponse['facets'] | undefined
 
-  for (const subject of subjects) {
+  // Each subject is an independent lookup, so they run together instead of one
+  // after another; only the pages of a single subject depend on each other.
+  const lookups = await inBatches(subjects, 4, async subject => {
+    const collected: ExploreUniversity[] = []
+    let subjectFacets: ExploreResponse['facets'] | undefined
     let offset = 0
     for (;;) {
       const pageParams = new URLSearchParams(base)
       if (subject) pageParams.set('subject', subject.slice(0, 100))
       pageParams.set('offset', String(offset))
       const chunk = await api<ExploreResponse>(`/catalogue/explore?${pageParams}`)
-      facets = facets ?? chunk.facets
+      subjectFacets = subjectFacets ?? chunk.facets
       for (const item of chunk.items) {
-        if (!('university' in item) || !item.university) continue
-        const id = item.university.university_id
-        const previous = groups.get(id)
-        const programmes = new Map(previous?.programmes ?? [])
-        for (const programme of item.matching_programmes) {
-          programmes.set(`${programme.name}|${programme.url ?? ''}`, programme)
-        }
-        groups.set(id, {
-          item: {...item, university: item.university,
-            matching_programmes: [...programmes.values()],
-            matching_programme_count: programmes.size,
-            programme_contributed_match: true},
-          programmes,
-        })
+        if ('university' in item && item.university) collected.push(item)
       }
       offset += chunk.limit
       if (!chunk.items.length || offset >= chunk.total) break
+    }
+    return {collected, facets: subjectFacets}
+  })
+
+  for (const lookup of lookups) {
+    facets = facets ?? lookup.facets
+    for (const item of lookup.collected) {
+      if (!item.university) continue
+      const id = item.university.university_id
+      const previous = groups.get(id)
+      const programmes = new Map(previous?.programmes ?? [])
+      for (const programme of item.matching_programmes) {
+        programmes.set(`${programme.name}|${programme.url ?? ''}`, programme)
+      }
+      groups.set(id, {
+        item: {...item, university: item.university,
+          matching_programmes: [...programmes.values()],
+          matching_programme_count: programmes.size,
+          programme_contributed_match: true},
+        programmes,
+      })
     }
   }
 
@@ -224,10 +257,10 @@ async function resolveUniversityUnion({query, country, subject, degree, language
   if (languageList.length) narrow(group => languageList.includes(institutionLanguage(group)))
   items.sort((a, b) => (a.university?.name ?? '').localeCompare(b.university?.name ?? ''))
 
-  const resolved: ExploreResponse = {items, total: items.length, offset: 0, limit: 100, facets: facets ?? {degrees: [], subjects: []}}
+  const full: ExploreResponse = {items, total: items.length, offset: 0, limit: Math.max(items.length, 1), facets: facets ?? {degrees: [], subjects: []}}
   if (unionCache.size > 8) unionCache.clear()
-  unionCache.set(key, resolved)
-  return resolved
+  unionCache.set(key, full)
+  return pageOf(full, offset, limit)
 }
 
 export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTracker, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
@@ -263,19 +296,23 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
   }), [params, view.tab])
   const readUnion = useCallback(async () => ({
     params: unionKey, tab: 'universities' as const,
-    result: await resolveUniversityUnion(JSON.parse(unionKey) as Parameters<typeof resolveUniversityUnion>[0]),
-  }), [unionKey])
+    result: await resolveUniversityUnion({
+      ...(JSON.parse(unionKey) as {query: string; country: string[]; degree: string[]; subject: string[]; language: string[]}),
+      offset: view.offset, limit: view.limit,
+    }),
+  }), [unionKey, view.offset, view.limit])
   const results = useCatalogueRead(unionNeeded ? readUnion : readResults, {revisionKey: workspace.connection?.mode})
   // The previous page stays on screen while a narrower query resolves: replacing
   // it with placeholders made the grid collapse and jump on every filter change.
+  // Both paths hand back one page of rows, so a stale page can never spill extra
+  // rows into the grid while the next one is in flight.
   const page = results.data && results.data.tab === view.tab ? results.data.result : null
   const updating = Boolean(page) && (results.loading || results.data?.params !== (unionNeeded ? unionKey : params))
   const countries = Array.from(new Set([
     ...universities.map(university => university.country).filter(Boolean),
     ...(results.data?.result.facets.countries ?? []),
   ]))
-  // A resolved union holds every group, so the page is cut from it here.
-  const pageItems = page ? (unionNeeded ? page.items.slice(view.offset, view.offset + pageLimit) : page.items) : []
+  const pageItems = page ? page.items : []
   const universityMatches = pageItems.filter(item => 'university' in item)
   const scholarshipMatches = pageItems.filter(item => 'title' in item)
   const campusMatch = universityMatches.find(item => item.university?.university_id === view.selectedUniversityId)

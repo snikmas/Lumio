@@ -369,14 +369,15 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
             </div>
           </div>
           <div className={styles.headerActions}>
-            {factsView&&!hasFacts?null:<button type="button" className={styles.outlineBtn} onClick={()=>setEditingProfile(true)}>
-              {section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit facts':'编辑资料')}
-            </button>}
-            {factsView&&!hasFacts?<button type="button" className={styles.primaryBtn} onClick={()=>setEditingProfile(true)}>
-              {en?'Add your facts':'填写资料'}<ArrowRight size={15} aria-hidden="true"/>
-            </button>:factsView&&gaps.length>0?<button type="button" className={styles.primaryBtn} onClick={()=>setEditingProfile(true)}>
-              {en?`Review ${gaps.length} gaps`:`核对 ${gaps.length} 项缺口`}<ArrowRight size={15} aria-hidden="true"/>
-            </button>:null}
+            {/* An empty profile has one way in, and it sits in the card that explains it. */}
+            {factsView&&!hasFacts?null:<>
+              <button type="button" className={styles.outlineBtn} onClick={()=>setEditingProfile(true)}>
+                {section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit facts':'编辑资料')}
+              </button>
+              {factsView&&gaps.length>0?<button type="button" className={styles.primaryBtn} onClick={()=>setEditingProfile(true)}>
+                {en?`Review ${gaps.length} gaps`:`核对 ${gaps.length} 项缺口`}<ArrowRight size={15} aria-hidden="true"/>
+              </button>:null}
+            </>}
           </div>
         </header>
 

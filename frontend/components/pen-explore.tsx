@@ -2,7 +2,7 @@
 
 import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react'
 import {
-  AlertCircle,ArrowUpRight,Check,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,LayoutGrid,List as ListIcon,Plus,Search,SlidersHorizontal,Sparkles,X,
+  AlertCircle,ArrowUpRight,Check,ChevronDown,ChevronLeft,ChevronRight,ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X,
 } from 'lucide-react'
 import {PublicName,useAcademicLabel} from '@/lib/academic-names'
 import {
@@ -13,11 +13,12 @@ import type {ExploreScholarship,ExploreUniversity} from '@/lib/explore-catalogue
 import {currentLanguage} from '@/lib/language'
 import type {SavedItem} from '@/lib/catalogue'
 import {awardLevel as awardLevelOf, type ProfileIntent} from '@/lib/profile-intent'
-import {money,shortDate,tuitionOf} from '@/lib/opportunity-facts'
+import {money,tuitionOf} from '@/lib/opportunity-facts'
 import {universityMedia} from '@/lib/university-media'
 import {scholarshipCallState} from '@/lib/catalogue-content'
 import {AwardDestination} from './scholarship-content'
 import styles from './pen-explore.module.css'
+import sheet from './explore-shelf.module.css'
 
 const en = () => currentLanguage() === 'en'
 const copy = (english: string, chinese: string) => en() ? english : chinese
@@ -28,7 +29,7 @@ const withValue = (value: string, list: string[]) => list.includes(value)
   ? list.filter(item => item !== value)
   : [...list, value]
 
-/** A consistent 56px tile: the real campus photograph when the media catalogue has one. */
+/** Initials for a record with no photograph: two letters, never a broken frame. */
 function crestOf(name: string) {
   const latin = name.replace(/[^A-Za-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean)
   if (latin.length >= 2) return (latin[0][0] + latin[1][0]).toUpperCase()
@@ -36,36 +37,17 @@ function crestOf(name: string) {
   return (name.match(/[\u4e00-\u9fff]/g) ?? []).slice(0, 2).join('') || '·'
 }
 
-function Thumb({university, name}:{university: University; name: string}) {
+/** The shelf plate: a framed photograph, or the university's monogram. */
+function ShelfPlate({university, name, children}:{university: University; name: string; children?: ReactNode}) {
   const media = universityMedia[university.university_id]
   const [failed, setFailed] = useState<string>()
   const photo = media?.image && media.image !== failed ? media.image : undefined
-  const tint = [...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % 4
-  return <span className={styles.thumb} data-photo={Boolean(photo)} data-tint={photo ? undefined : tint} aria-hidden="true">
-    {photo
-      ? <img src={photo} alt="" loading="lazy" onError={() => setFailed(photo)}/>
-      : <span className={styles.crest}>{crestOf(name)}</span>}
-  </span>
-}
-
-/** The card face: the campus photograph, or the monogram when no photograph is held. */
-function Shot({university, name}:{university: University; name: string}) {
-  const media = universityMedia[university.university_id]
-  const [failed, setFailed] = useState<string>()
-  const photo = media?.image && media.image !== failed ? media.image : undefined
-  return <div className={styles.shot}>
+  return <span className={`${sheet.plate} ${photo ? '' : sheet.plateMono}`}>
     {photo ? <img src={photo} alt="" loading="lazy" onError={() => setFailed(photo)}/> : null}
-    {photo ? null : <span className={styles.shotCrest} aria-hidden="true">{crestOf(name)}</span>}
-  </div>
-}
-
-function durationOf(item?: Opportunity | null) {
-  const mode = item?.target.study_mode || ''
-  const months = mode.match(/(\d+)\s*month/i)
-  if (months) return copy(`${months[1]} months`, `${months[1]} 个月`)
-  const years = mode.match(/(\d+)\s*year/i)
-  if (years) return copy(`${years[1]} years`, `${years[1]} 年`)
-  return null
+    {photo ? null : <span className={sheet.mono} aria-hidden="true">{crestOf(name)}</span>}
+    {photo ? null : <span className={sheet.noplate}>{copy('No photograph', '暂无照片')}</span>}
+    {children}
+  </span>
 }
 
 function rowDate(value?: string | null) {
@@ -109,6 +91,60 @@ function ChoiceGroup({legend, values, options, onToggle, scroll, selected}:{
         </label>
       })}
     </div>
+  </fieldset>
+}
+
+/** The shelf's own filter row: a hairline checkbox and a tabular count. */
+function ShelfChoice({legend, values, options, onToggle, scroll}:{
+  legend: string
+  values: string[]
+  options: {value: string; label: string}[]
+  onToggle: (value: string) => void
+  scroll?: boolean
+}) {
+  return <fieldset className={sheet.group}>
+    <legend className={sheet.legend}>{legend}{values.length ? <i className={sheet.sel}>{values.length}</i> : null}</legend>
+    <div className={`${sheet.options} ${scroll ? sheet.optionsScroll : ''}`}>
+      {options.map(option => {
+        const on = values.includes(option.value)
+        return <label key={option.value} className={sheet.option} data-checked={on}>
+          <input type="checkbox" checked={on} onChange={() => onToggle(option.value)}/>
+          <span className={sheet.box} aria-hidden="true">{on ? <Check size={7}/> : null}</span>
+          <span className={sheet.optLabel}>{option.label}</span>
+        </label>
+      })}
+    </div>
+  </fieldset>
+}
+
+/** A long group keeps six rows and folds the rest behind one link. */
+function ShelfLongChoice({legend, values, options, onToggle, folded = 6}:{
+  legend: string
+  values: string[]
+  options: {value: string; label: string}[]
+  onToggle: (value: string) => void
+  folded?: number
+}) {
+  const [expanded, setExpanded] = useState(false)
+  const row = (option: {value: string; label: string}) => {
+    const on = values.includes(option.value)
+    return <label key={option.value} className={sheet.option} data-checked={on}>
+      <input type="checkbox" checked={on} onChange={() => onToggle(option.value)}/>
+      <span className={sheet.box} aria-hidden="true">{on ? <Check size={7}/> : null}</span>
+      <span className={sheet.optLabel}>{option.label}</span>
+    </label>
+  }
+  const first = options.slice(0, folded)
+  const pinned = options.filter(option => values.includes(option.value) && !first.some(shown => shown.value === option.value))
+  const shown = [...first, ...pinned]
+  const rest = options.filter(option => !shown.some(rowShown => rowShown.value === option.value))
+  return <fieldset className={sheet.group}>
+    <legend className={sheet.legend}>{legend}{values.length ? <i className={sheet.sel}>{values.length}</i> : null}</legend>
+    <div className={sheet.options}>{shown.map(row)}</div>
+    {rest.length ? <details className={sheet.fold} open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
+      <summary>{copy(`Show ${rest.length} more`, `展开其余 ${rest.length} 项`)}</summary>
+      <div className={sheet.options}>{rest.map(row)}</div>
+    </details> : null}
   </fieldset>
 }
 
@@ -231,9 +267,8 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
   /** Days ahead the next deadline may fall; 0 means any date. */
   const [closing, setClosing] = useState(0)
   const [maxTuition, setMaxTuition] = useState<number | null>(null)
-  const [sort, setSort] = useState<'default' | 'az' | 'country'>('default')
+  const [sort, setSort] = useState<'close' | 'az' | 'country'>('close')
   const [withinBudget, setWithinBudget] = useState(false)
-  const [layout, setLayout] = useState<'list' | 'cards'>('cards')
   // Narrow screens collapse the filter column so results are not pushed off the first screen.
   const [panelOpen, setPanelOpen] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
@@ -242,15 +277,6 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
   const budget = intent?.budget ?? null
   // Without a degree or destination the page is just a catalogue, not a match set.
   const fromProfile = Boolean(intent?.degree || intent?.country)
-
-  // Remember the applicant's preferred result shape between visits.
-  useEffect(() => {
-    try { if (localStorage.getItem('lumio-explore-layout') === 'list') setLayout('list') } catch {}
-  }, [])
-  function chooseLayout(next: 'list' | 'cards') {
-    setLayout(next)
-    try { localStorage.setItem('lumio-explore-layout', next) } catch {}
-  }
 
   const byUniversity = useMemo(() => {
     const map = new Map<string, Opportunity[]>()
@@ -315,9 +341,15 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
       if (days < 0 || days > closing) return false
     }
     return true
-  }).sort((a, b) => sort === 'az' ? label(a.university.name).localeCompare(label(b.university.name))
-    : sort === 'country' ? (a.university.country || '').localeCompare(b.university.country || '') || label(a.university.name).localeCompare(label(b.university.name))
-    : 0)
+  }).sort((a, b) => {
+    if (sort === 'az') return label(a.university.name).localeCompare(label(b.university.name))
+    if (sort === 'country') return (a.university.country || '').localeCompare(b.university.country || '') || label(a.university.name).localeCompare(label(b.university.name))
+    // Closing soon: the earliest live date first, records without a date last.
+    const date = (card: typeof a) => card.entries
+      .map(entry => nextCatalogueDeadline(entry, today)?.date)
+      .filter((value): value is string => Boolean(value)).sort()[0] ?? '9999'
+    return date(a).localeCompare(date(b)) || label(a.university.name).localeCompare(label(b.university.name))
+  })
 
   const subjectOptions = (facets?.subjects ?? []).slice(0, 60)
     .map(subject => ({value: subject, label: label(subject)}))
@@ -365,19 +397,6 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
     update({subject: '', degree: '', country: '', language: '', query: '', intake: '', offset: 0, scrollY: 0})
   }
 
-  const applied: Chip[] = [
-    ...degreeValues.map(value => ({key: `degree-${value}`, label: degreeLabels[value] || value, remove: () => setDegree(withValue(value, degreeValues))})),
-    ...countryValues.map(value => ({key: `country-${value}`, label: countryLabel(value), remove: () => setCountry(withValue(value, countryValues))})),
-    ...subjectValues.map(value => ({key: `subject-${value}`, label: label(value), remove: () => setSubject(withValue(value, subjectValues))})),
-    ...languageValues.map(value => ({key: `language-${value}`, label: value === 'chinese' ? copy('Chinese-taught', '中文授课') : copy('English-taught', '英语授课'),
-      remove: () => setLanguage(withValue(value, languageValues))})),
-    ...intakeValues.map(value => ({key: `intake-${value}`, label: value, remove: () => setIntake(withValue(value, intakeValues))})),
-    maxTuition !== null ? {key: 'tuition', label: `${copy('Up to', '不超过')} ${money({amount: String(maxTuition), currency: 'GBP'})}`, remove: () => setMaxTuition(null)} : null,
-    closing ? {key: 'closing', label: copy(`Closing in ${closing} days`, `${closing} 天内截止`), remove: () => setClosing(0)} : null,
-    withinBudget ? {key: 'budget', label: copy('Within your budget', '在你的预算内'), remove: () => setWithinBudget(false)} : null,
-    view.query ? {key: 'query', label: `“${view.query}”`, remove: () => update({query: '', offset: 0, scrollY: 0})} : null,
-  ].filter((chip): chip is Chip => Boolean(chip))
-
   const shownTotal = total
   const totalLabel = shownTotal.toLocaleString()
   // Held results keep their wording until the new page lands, so the label never
@@ -401,225 +420,169 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
     if (!updating) setHeldLabel(settledLabel)
   }, [updating, settledLabel])
   const countLabel = updating ? heldLabel : settledLabel
-  const shownChips = applied.slice(0, 6)
-  const hiddenChips = applied.length - shownChips.length
-  const showAllUniversities = copy('Show all', '显示全部')
-
-  const summary = (() => {
-    const degreeLabelsOf = degreeValues.map(value => degreeLabels[value] || value)
-    const degree = degreeLabelsOf.length
-      ? degreeLabelsOf.length === 1 ? degreeLabelsOf[0]
-        : `${degreeLabelsOf.slice(0, -1).join(en() ? ', ' : '、')}${en() ? ' or ' : '或'}${degreeLabelsOf.at(-1)}`
-      : intent?.degree ? degreeLabels[intent.degree] : null
-    const country = countryValues.length ? countryValues.map(value => countryLabel(value)).join(' · ') : intent?.country ? countryLabel(intent.country) : null
-    const intake = view.intake || (intent?.intakeYear ? String(intent.intakeYear) : null)
-    const parts = [
-      degree ? copy(`${degree} study`, `${degree}学习`) : null,
-      country ? copy(`in ${country}`, `在${country}`) : null,
-      intake ? copy(`starting ${intake}`, `${intake} 入学`) : null,
-      budget ? copy(`within your ${money({amount: String(budget.amount), currency: budget.currency})} budget`, `预算不超过 ${money({amount: String(budget.amount), currency: budget.currency})}`) : null,
-    ].filter(Boolean) as string[]
-    const base = parts.length
-      ? parts.join(en() ? ', ' : '，') + (en() ? '.' : '。')
-      : filterCount
-        ? copy('Across the whole catalogue.', '覆盖整个目录。')
-        : ''
-    if (!base) return view.query ? copy(`Matching “${view.query}”.`, `匹配“${view.query}”。`) : ''
-    return view.query ? `${copy(`Matching “${view.query}”. `, `匹配“${view.query}”。`)}${base}` : base
-  })()
-
-  return <div className={styles.page}>
-    <section className={styles.pageHead}>
-      <div className={styles.headText}>
-        <h1 className={styles.title}>{copy('Universities', '大学')}</h1>
-        {summary ? <p className={styles.sub}>{summary}</p> : null}
-      </div>
-      <div className={styles.seg} role="group" aria-label={copy('Result layout', '结果布局')}>
-        <button type="button" aria-pressed={layout === 'cards'} onClick={() => chooseLayout('cards')}>
-          <LayoutGrid size={14} aria-hidden="true"/>{copy('Cards', '卡片')}
+  return <div className={sheet.shelfPage}>
+    <div className={sheet.layout}>
+      <aside id="university-filters" className={sheet.filters} data-open={panelOpen}
+        aria-label={copy('Filters', '筛选')}>
+        <button type="button" className={sheet.drawer} aria-expanded={panelOpen} aria-controls="university-filter-body"
+          onClick={() => setPanelOpen(open => !open)}>
+          <span className={sheet.drawerLbl}>{copy('Filters', '筛选')}</span>
+          {filterCount ? <span className={sheet.drawerCount}>{filterCount}</span> : null}
+          <ChevronDown size={12} aria-hidden="true"/>
         </button>
-        <button type="button" aria-pressed={layout === 'list'} onClick={() => chooseLayout('list')}>
-          <ListIcon size={14} aria-hidden="true"/>{copy('List', '列表')}
-        </button>
-      </div>
-    </section>
 
-    <div className={styles.body}>
-      <aside id="university-filters" className={styles.filters} aria-label={copy('Filters', '筛选')} data-open={panelOpen}>
-        <div className={styles.filterHead}>
-          <h2>{copy('Filters', '筛选')}</h2>
-          <button className={styles.clearAll} onClick={clear} disabled={cleared}>
-            {cleared ? copy('Clear all', '清除') : `${copy('Clear', '清除')} ${filterCount}`}
-          </button>
-        </div>
-
-        <label className={styles.searchField}>
-          <Search size={14} aria-hidden="true"/>
-          <input value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
-            placeholder={copy('Search', '搜索')} aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
-        </label>
-
-        <ChoiceGroup legend={copy('Degree level', '学位层次')} values={degreeValues} options={degreeOptions}
-          selected={degreeValues.length} onToggle={value => setDegree(withValue(value, degreeValues))}/>
-
-        <LongChoiceGroup legend={copy('Subject', '专业方向')} values={subjectValues} options={subjectOptions}
-          onToggle={value => setSubject(withValue(value, subjectValues))}/>
-
-        <ChoiceGroup legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} scroll
-          selected={countryValues.length} onToggle={value => setCountry(withValue(value, countryValues))}/>
-
-        <ChoiceGroup legend={copy('Taught in', '授课语言')} values={languageValues} options={languageOptions}
-          selected={languageValues.length} onToggle={value => setLanguage(withValue(value, languageValues))}/>
-        {languageValues.length?<p className={styles.help}>{copy('Inferred from the institution’s country, not a recorded field. Confirm on the programme page.','依据院校所在国家推断，并非目录字段。请到项目页面确认。')}</p>:null}
-
-        <details className={styles.advanced} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
-          <summary>
-            <b>{copy('Advanced filters', '更多筛选')}</b>
-            {advancedCount ? <span className={styles.advCount}>{advancedCount}</span> : null}
-            <ChevronDown size={13} aria-hidden="true"/>
-          </summary>
-          <div>
-            {intakeOptions.length ? <div className={styles.field}>
-              <span className={styles.fieldLabel}>{copy('Intake', '入学时间')}</span>
-              <div className={styles.chipset}>
-                {intakeOptions.map(intake => <button key={intake} type="button" className={styles.advChip}
-                  aria-pressed={intakeValues.includes(intake)} onClick={() => setIntake(withValue(intake, intakeValues))}>{intake}</button>)}
-              </div>
-            </div> : null}
-
-            {tuitionCeiling !== null && <div className={styles.field}>
-              <span className={styles.fieldLabel}>{copy('Tuition, per year', '每年学费')}</span>
-              <p className={styles.rangeValue}>{maxTuition === null
-                ? copy('Any tuition', '学费不限')
-                : `${copy('Up to', '不超过')} ${money({amount: String(maxTuition), currency: 'GBP'})}`}</p>
-              <input type="range" className={styles.range} min={tuitionFloor ?? 0} max={tuitionCeiling} step={500}
-                value={maxTuition ?? tuitionCeiling} aria-label={copy('Maximum tuition', '最高学费')}
-                onChange={event => setMaxTuition(Number(event.target.value) >= tuitionCeiling ? null : Number(event.target.value))}/>
-            </div>}
-
-            <div className={styles.field}>
-              <span className={styles.fieldLabel}>{copy('Deadline within', '截止时间')}</span>
-              <div className={styles.chipset}>
-                {[30, 90].map(days => <button key={days} type="button" className={styles.advChip}
-                  aria-pressed={closing === days} onClick={() => setClosing(value => value === days ? 0 : days)}>
-                  {copy(`${days} days`, `${days} 天内`)}
-                </button>)}
-                <button type="button" className={styles.advChip} aria-pressed={closing === 0}
-                  onClick={() => setClosing(0)}>{copy('Any', '不限')}</button>
-              </div>
-            </div>
-
-            {budget ? <label className={styles.choice} data-checked={withinBudget}>
-              <input type="checkbox" checked={withinBudget} onChange={() => setWithinBudget(value => !value)}/>
-              <span className={styles.box} aria-hidden="true">{withinBudget ? <Check size={10}/> : null}</span>
-              <span className={styles.choiceLabel}>{copy('Within my budget', '在我的预算内')}</span>
-            </label> : null}
+        <div className={sheet.filterBody} id="university-filter-body">
+          <div className={sheet.filterHead}>
+            <span>{copy('Filters', '筛选')}</span>
+            <button className={sheet.clearAll} onClick={clear} disabled={cleared}>{copy('Clear all', '清除全部')}</button>
           </div>
-        </details>
 
-        <div className={styles.rule} aria-hidden="true"/>
-        {fromProfile?<div className={styles.originBlock}>
-          <img className={styles.originArt} src="/workspace/art/reader-fit.webp" alt="" aria-hidden="true"/>
-          <p className={styles.originNote}>{copy('These filters start from your profile. Remove one to widen the results.', '这些筛选来自你的资料。移除一项即可扩大范围。')}</p>
-        </div>:null}
+          <ShelfChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} scroll
+            onToggle={value => setCountry(withValue(value, countryValues))}/>
+
+          <ShelfLongChoice legend={copy('Subject', '专业方向')} values={subjectValues} options={subjectOptions}
+            onToggle={value => setSubject(withValue(value, subjectValues))}/>
+
+          <ShelfChoice legend={copy('Degree level', '学位层次')} values={degreeValues} options={degreeOptions}
+            onToggle={value => setDegree(withValue(value, degreeValues))}/>
+
+          <details className={sheet.adv} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
+            <summary>
+              <b>{copy('Advanced filters', '更多筛选')}</b>
+              {advancedCount ? <span className={sheet.advBadge}>{advancedCount}</span> : null}
+              <ChevronDown size={12} aria-hidden="true"/>
+            </summary>
+            <div className={sheet.advBody}>
+              <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Language of instruction', '授课语言')}</span>
+                <div className={sheet.chips}>
+                  {languageOptions.map(option => <button key={option.value} type="button" className={sheet.chip}
+                    aria-pressed={languageValues.includes(option.value)}
+                    onClick={() => setLanguage(withValue(option.value, languageValues))}>{option.label}</button>)}
+                </div>
+                <p className={sheet.help}>{copy('Inferred from the institution’s country, not a recorded field. Confirm on the programme page.',
+                  '依据院校所在国家推断，并非目录字段。请到项目页面确认。')}</p>
+              </div>
+
+              {intakeOptions.length ? <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Intake', '入学时间')}</span>
+                <div className={sheet.chips}>
+                  {intakeOptions.map(intake => <button key={intake} type="button" className={sheet.chip}
+                    aria-pressed={intakeValues.includes(intake)} onClick={() => setIntake(withValue(intake, intakeValues))}>{intake}</button>)}
+                </div>
+              </div> : null}
+
+              {tuitionCeiling !== null && <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Tuition, per year', '每年学费')}</span>
+                <p className={sheet.rangeValue}>
+                  <span>{maxTuition === null ? copy('Any tuition', '学费不限') : copy('Up to', '不超过')}</span>
+                  <b>{maxTuition === null ? '' : money({amount: String(maxTuition), currency: 'GBP'})}</b>
+                </p>
+                <input type="range" className={sheet.range} min={tuitionFloor ?? 0} max={tuitionCeiling} step={500}
+                  value={maxTuition ?? tuitionCeiling} aria-label={copy('Maximum tuition', '最高学费')}
+                  onChange={event => setMaxTuition(Number(event.target.value) >= tuitionCeiling ? null : Number(event.target.value))}/>
+              </div>}
+
+              <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Deadline within', '截止时间')}</span>
+                <div className={sheet.chips}>
+                  {[30, 90].map(days => <button key={days} type="button" className={sheet.chip}
+                    aria-pressed={closing === days} onClick={() => setClosing(value => value === days ? 0 : days)}>
+                    {copy(`${days} days`, `${days} 天内`)}</button>)}
+                  <button type="button" className={sheet.chip} aria-pressed={closing === 0}
+                    onClick={() => setClosing(0)}>{copy('Any', '不限')}</button>
+                </div>
+              </div>
+
+              {budget ? <label className={sheet.option} data-checked={withinBudget}>
+                <input type="checkbox" checked={withinBudget} onChange={() => setWithinBudget(value => !value)}/>
+                <span className={sheet.box} aria-hidden="true">{withinBudget ? <Check size={7}/> : null}</span>
+                <span className={sheet.optLabel}>{copy('Within my budget', '在我的预算内')}</span>
+              </label> : null}
+            </div>
+          </details>
+
+          <p className={sheet.note}>{copy('Choices inside one group are added; groups narrow one another.',
+            '同一组内多选为合并，不同组之间为递进筛选。')}</p>
+        </div>
       </aside>
 
-      <div className={styles.results}>
-        <div className={styles.resultsHead}>
-          <b className={styles.count}>{countLabel}</b>
-          {applied.length ? <span className={styles.onCount}>{applied.length === 1
-            ? copy('1 filter on', '已启用 1 项')
-            : copy(`${applied.length} filters on`, `已启用 ${applied.length} 项`)}</span> : null}
-          <button className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
-            aria-controls="university-filters"
-            aria-label={applied.length ? `${copy('Filters', '筛选')} (${applied.length})` : copy('Filters', '筛选')}
-            onClick={() => setPanelOpen(open => !open)}>
-            <SlidersHorizontal size={14} aria-hidden="true"/>{copy('Filters', '筛选')}
-          </button>
-          <div className={styles.headTools}>
-            <PageSize limit={pagination.limit} choose={setPageSize}/>
-            <label className={styles.sort}>
-              <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => setSort(event.target.value as typeof sort)}>
-                <option value="default">{copy('Catalogue order', '目录顺序')}</option>
-                <option value="az">{copy('A – Z', '按名称')}</option>
-                <option value="country">{copy('Country', '按国家')}</option>
-              </select>
-              <ChevronDown size={13} aria-hidden="true"/>
-            </label>
-          </div>
+      <div className={sheet.main}>
+        <div className={sheet.tools}>
+          <span className={sheet.count}>{countLabel}</span>
+          <label className={sheet.search}>
+            <Search size={14} aria-hidden="true"/>
+            <input value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
+              placeholder={copy('Institution or programme', '大学或项目')}
+              aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
+          </label>
+          <label className={sheet.order}>
+            <span>{copy('Order', '排序')}</span>
+            <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => setSort(event.target.value as typeof sort)}>
+              <option value="close">{copy('Closing soon', '最近截止')}</option>
+              <option value="az">{copy('A – Z', '按名称')}</option>
+              <option value="country">{copy('Country', '按国家')}</option>
+            </select>
+          </label>
         </div>
 
-        {/* The row keeps its height whether or not a filter is on, so nothing jumps. */}
-        <div className={styles.activeRow} role="group" aria-label={copy('Filters in force', '当前筛选')} data-empty={!applied.length}>
-          {applied.length ? <>
-            {shownChips.map(chip => <button key={chip.key} className={styles.aChip}
-              aria-label={`${copy('Remove filter', '移除筛选')}: ${chip.label}`} onClick={chip.remove}>
-              {chip.label}<X size={11} aria-hidden="true"/>
-            </button>)}
-            {hiddenChips > 0 ? <span className={styles.aMore}>+{hiddenChips} {copy('more', '项')}</span> : null}
-            <button className={styles.aClear} onClick={clear}>{copy('Clear all', '全部清除')}</button>
-          </> : null}
-        </div>
-
-        {error && <div className={styles.state} role="alert">
+        {error && <div className={sheet.state} role="alert">
           <p>{copy('Could not load the search results.', '无法加载搜索结果。')}</p>
           <button onClick={onRetry}>{copy('Retry', '重试')}</button>
         </div>}
 
-        {loading && !visible.length && <div className={styles.skeletonList} role="status" aria-label={copy('Searching the catalogue…', '正在搜索目录…')}>
-          {Array.from({length: 4}, (_, index) => <div className={styles.skeleton} key={index}>
-            <span className={styles.skThumb}/>
-            <span className={styles.skLines}><i/><i/><i/></span>
+        {loading && !visible.length && <div className={sheet.skeletonGrid} role="status"
+          aria-label={copy('Searching the catalogue…', '正在搜索目录…')}>
+          {Array.from({length: 6}, (_, index) => <div className={sheet.skCard} key={index}>
+            <span className={sheet.skPlate}/><span className={sheet.skLine}/>
           </div>)}
         </div>}
 
-        {!loading && !error && !visible.length && <div className={styles.state}>
+        {!loading && !error && !visible.length && <div className={sheet.state}>
           <p>{copy('No university matches these filters yet.', '还没有符合这些筛选条件的大学。')}</p>
-          <button onClick={clear}>{showAllUniversities}</button>
+          <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
         </div>}
 
-        <div className={styles.rows} data-layout={layout} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
+        <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
           {visible.map(({match, university, entries: owned, programmes}) => {
             const name = copy(university.name, university.name_zh || label(university.name))
-            // The card names the place, not the whole programme list; tags carry the rest.
             const tuition = owned.map(tuitionOf).find(Boolean) ?? null
             const deadline = owned.map(entry => nextCatalogueDeadline(entry, today))
               .filter(entry => entry?.date).sort((a, b) => (a?.date ?? '').localeCompare(b?.date ?? ''))[0] ?? null
-            const duration = owned.map(durationOf).find(Boolean) ?? null
-            const dueDate = deadline && deadline.date ? shortDate(deadline.date) : null
+            const due = deadline?.date ? rowDate(deadline.date) : null
             const placeLabel = [university.city, countryLabel(university.country)].filter(Boolean).join(', ')
-            const facts = [
-              tuition ? `${money(tuition)} ${copy('tuition', '学费')}` : null,
-              dueDate ? `${dueDate} ${copy('deadline', '截止')}` : null,
-              duration || null,
-            ].filter((fact): fact is string => Boolean(fact))
-            const programmeCount = Math.max(match.matching_programme_count ?? 0, university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
-            const hasRequirements = owned.some(entry => (entry.catalogue?.requirements?.length ?? 0) > 0) ||
-              programmes.some(programme => /prerequisite|entry requirement|先修|入学要求/i.test(programme.admissions_note ?? ''))
-            const budgetFit = inBudget(tuition)
-            return <article className={styles.row} key={university.university_id}
+            const programmeCount = Math.max(match.matching_programme_count ?? 0,
+              university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
+            return <article className={sheet.card} key={university.university_id}
               data-clickable
               onClick={event => {
                 const target = event.target as HTMLElement
                 if (target.closest('button,a,[data-bookmark]')) return
                 onOpenUniversity(university.university_id, event.currentTarget)
               }}>
-              {layout === 'cards' ? <Shot university={university} name={name}/> : <Thumb university={university} name={name}/>}
-              <div className={layout === 'cards' ? styles.postMain : styles.rowMain}>
-                <button className={styles.rowName} onClick={event => onOpenUniversity(university.university_id, event.currentTarget)}>{name}</button>
-                <p className={styles.rowLine}>{placeLabel || copy('Location not recorded', '地点未记录')}</p>
-                {facts.length ? <p className={styles.facts}>{facts.map((fact, index) => <span key={index}>{fact}</span>)}</p> : null}
-                <ul className={styles.tags}>
-                  {layout === 'list' && programmeCount > 0 ? <li className={styles.tag} data-kind="count">{programmeCount.toLocaleString()} {copy(programmeCount === 1 ? 'programme' : 'programmes', '个项目')}</li> : null}
-                  {budgetFit ? <li className={styles.tag} data-kind="budget"><Check size={10} aria-hidden="true"/>{copy('Within budget', '在预算内')}</li> : null}
-                  {hasRequirements ? <li className={styles.tag} data-kind="prereq">{copy('Check prerequisites', '需核对先修要求')}</li> : null}
-                </ul>
-                {layout === 'cards' ? <div className={styles.postMeta}>
-                  <span className={styles.progs}><b>{programmeCount.toLocaleString()}</b> {copy(programmeCount === 1 ? 'programme' : 'programmes', '个项目')}</span>
-                </div> : null}
-              </div>
-              <div className={styles.rowActions}>
-                <span className={styles.bookmark} data-bookmark>{renderBookmark(university, name)}</span>
+              <ShelfPlate university={university} name={name}>
+                <span className={sheet.plateSave} data-bookmark>{renderBookmark(university, name)}</span>
+              </ShelfPlate>
+              <div className={sheet.body}>
+                <button type="button" className={sheet.name}
+                  onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget)}}>{name}</button>
+                <p className={sheet.subLine}>
+                  <span className={sheet.place}>{placeLabel || copy('Location not recorded', '地点未记录')}</span>
+                  {programmeCount > 0 ? <>
+                    <span className={sheet.sep} aria-hidden="true">·</span>
+                    <span className={sheet.prog}>{programmeCount.toLocaleString()} {copy('programmes', '个项目')}</span>
+                  </> : null}
+                </p>
+                <div className={sheet.foot}>
+                  <span>
+                    <i className={sheet.footK}>{due ? copy('Closes', '截止') : copy('Deadline', '截止日期')}</i>
+                    <b className={sheet.footB} data-empty={!due}>{due ?? copy('Not published', '未公布')}</b>
+                  </span>
+                  {tuition ? <span className={sheet.fee}>
+                    <i className={sheet.footK}>{copy('Tuition', '学费')}</i>
+                    <b className={sheet.footB}>{money(tuition)}</b>
+                  </span> : null}
+                </div>
               </div>
             </article>
           })}

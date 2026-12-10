@@ -160,6 +160,17 @@ function pageSlots(current: number, pages: number): (number | 'gap')[] {
   return slots
 }
 
+/** How many results a page holds: a view control, so it sits with the result count. */
+function PageSize({limit, choose}:{limit: number; choose: (size: number) => void}) {
+  return <div className={styles.perPage}>
+    <span className={styles.perPageLabel} aria-hidden="true">{copy('Per page', '每页')}</span>
+    <div className={styles.perPageOptions} role="group" aria-label={copy('Results per page', '每页显示')}>
+      {RESULT_PAGE_SIZES.map(size => <button key={size} type="button" aria-pressed={limit === size}
+        onClick={() => choose(size)}>{size}</button>)}
+    </div>
+  </div>
+}
+
 /** Numbered pages with a window around the current one, instead of bare prev/next. */
 function Pager({offset, limit, total, go, noun}:{
   offset: number
@@ -461,16 +472,6 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
           selected={languageValues.length} onToggle={value => setLanguage(withValue(value, languageValues))}/>
         {languageValues.length?<p className={styles.help}>{copy('Inferred from the institution’s country, not a recorded field. Confirm on the programme page.','依据院校所在国家推断，并非目录字段。请到项目页面确认。')}</p>:null}
 
-        <div className={styles.railFoot}>
-          <fieldset className={styles.group}>
-            <legend className={styles.key}>{copy('Results per page', '每页显示')}</legend>
-            <div className={styles.segmented} role="group" aria-label={copy('Results per page', '每页显示')}>
-              {RESULT_PAGE_SIZES.map(size => <button key={size} type="button" aria-pressed={pagination.limit === size}
-                onClick={() => setPageSize(size)}>{size}</button>)}
-            </div>
-          </fieldset>
-        </div>
-
         <details className={styles.advanced} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
           <summary>
             <b>{copy('Advanced filters', '更多筛选')}</b>
@@ -535,14 +536,17 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
             onClick={() => setPanelOpen(open => !open)}>
             <SlidersHorizontal size={14} aria-hidden="true"/>{copy('Filters', '筛选')}
           </button>
-          <label className={styles.sort}>
-            <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => setSort(event.target.value as typeof sort)}>
-              <option value="default">{copy('Catalogue order', '目录顺序')}</option>
-              <option value="az">{copy('A – Z', '按名称')}</option>
-              <option value="country">{copy('Country', '按国家')}</option>
-            </select>
-            <ChevronDown size={13} aria-hidden="true"/>
-          </label>
+          <div className={styles.headTools}>
+            <PageSize limit={pagination.limit} choose={setPageSize}/>
+            <label className={styles.sort}>
+              <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => setSort(event.target.value as typeof sort)}>
+                <option value="default">{copy('Catalogue order', '目录顺序')}</option>
+                <option value="az">{copy('A – Z', '按名称')}</option>
+                <option value="country">{copy('Country', '按国家')}</option>
+              </select>
+              <ChevronDown size={13} aria-hidden="true"/>
+            </label>
+          </div>
         </div>
 
         {/* The row keeps its height whether or not a filter is on, so nothing jumps. */}
@@ -974,16 +978,6 @@ export function PenScholarships({items,entries,total,view,update,countries,onOpe
           options={countryOptions.map(country => ({value: country, label: countryLabel(country)}))}
           onToggle={value => setCountry(withValue(value, countryValues))}/>
 
-        <div className={styles.railFoot}>
-          <fieldset className={styles.group}>
-            <legend className={styles.key}>{copy('Results per page', '每页显示')}</legend>
-            <div className={styles.segmented} role="group" aria-label={copy('Results per page', '每页显示')}>
-              {RESULT_PAGE_SIZES.map(size => <button key={size} type="button" aria-pressed={pagination.limit === size}
-                onClick={() => update({limit: size, offset: 0, scrollY: 0})}>{size}</button>)}
-            </div>
-          </fieldset>
-        </div>
-
         <details className={styles.advanced} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
           <summary>
             <b>{copy('Advanced filters', '更多筛选')}</b>
@@ -1055,14 +1049,17 @@ export function PenScholarships({items,entries,total,view,update,countries,onOpe
             onClick={() => setPanelOpen(open => !open)}>
             <SlidersHorizontal size={14} aria-hidden="true"/>{copy('Filters', '筛选')}
           </button>
-          <label className={styles.sort}>
-            <select aria-label={copy('Sort awards', '奖学金排序')} value={sortMode} onChange={event => setSortMode(event.target.value as typeof sortMode)}>
-              <option value="deadline">{copy('Deadline first', '按截止日期')}</option>
-              <option value="amount">{copy('Amount', '按金额')}</option>
-              <option value="name">{copy('A – Z', '按名称')}</option>
-            </select>
-            <ChevronDown size={13} aria-hidden="true"/>
-          </label>
+          <div className={styles.headTools}>
+            <PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>
+            <label className={styles.sort}>
+              <select aria-label={copy('Sort awards', '奖学金排序')} value={sortMode} onChange={event => setSortMode(event.target.value as typeof sortMode)}>
+                <option value="deadline">{copy('Deadline first', '按截止日期')}</option>
+                <option value="amount">{copy('Amount', '按金额')}</option>
+                <option value="name">{copy('A – Z', '按名称')}</option>
+              </select>
+              <ChevronDown size={13} aria-hidden="true"/>
+            </label>
+          </div>
         </div>
 
         <div className={styles.activeRow} role="group" aria-label={copy('Filters in force', '当前筛选')} data-empty={!applied.length}>

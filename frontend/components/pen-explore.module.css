@@ -54,7 +54,7 @@
 
 /* Two columns */
 .body{display:flex;gap:20px;align-items:flex-start}
-.filters{flex:none;width:208px;display:flex;flex-direction:column;gap:16px;padding:16px 16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);position:sticky;top:76px;max-height:max(240px,calc(100dvh - 190px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
+.filters{flex:none;width:208px;display:flex;flex-direction:column;gap:16px;padding:16px 16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);position:sticky;top:76px;max-height:max(240px,calc(100dvh - 220px));overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable}
 .filterHead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .filterHead h2{margin:0;font:600 13px/1.3 Inter,sans-serif;color:var(--ink)}
 .clearAll{border:0;background:none;padding:0;color:var(--brand);font:500 13px/1.3 Inter,sans-serif}
@@ -108,8 +108,6 @@
 .range::-moz-range-thumb{width:12px;height:12px;border-radius:999px;background:var(--surface);border:2px solid var(--brand)}
 
 .rule{height:1px;background:var(--line);margin:2px 0}
-/* Page size is a view control, not a filter: it stays pinned so a long subject list cannot bury it. */
-.railFoot{position:sticky;bottom:-18px;z-index:3;display:flex;flex-direction:column;gap:10px;margin-block-start:auto;padding:12px 0 6px;background:var(--surface);border-top:1px solid var(--line)}
 .originNote{margin:0;font:13px/1.5 Inter,sans-serif;color:var(--ink2)}
 .originBlock{display:flex;align-items:center;gap:10px}
 .originArt{flex:none;width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid var(--line);background:var(--surface2)}
@@ -127,6 +125,14 @@
 .sort{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .sort select{border:0;background:none;appearance:none;font:13px/1.2 Inter,sans-serif;color:var(--ink);padding:0;cursor:pointer}
 .sort svg{flex:none;color:var(--ink2)}
+
+/* How many results a page holds: a view control beside the count, not a filter. */
+.perPage{display:inline-flex;align-items:center;gap:7px;flex:none}
+.perPageLabel{font:12px/1.2 Inter,sans-serif;color:var(--ink2);white-space:nowrap}
+.perPageOptions{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.perPageOptions button{min-width:30px;min-height:26px;padding:3px 7px;border:0;border-radius:6px;background:none;color:var(--ink2);font:500 12px/1.2 var(--ui)}
+.perPageOptions button:hover{background:var(--surface2);color:var(--ink)}
+.perPageOptions button[aria-pressed=true]{background:var(--brand);color:#FFFFFF;font-weight:600}
 
 .rows{display:flex;flex-direction:column;gap:0;padding:2px 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);overflow:hidden}
 .rows:empty{display:none}
@@ -313,9 +319,6 @@
   .filters{width:100%;position:static;max-height:none;overflow:visible;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
   .filters>.filterHead,.filters>.searchField,.filters>.rule,.filters>.originBlock,.filters>.help,.filters>.advanced,.filters>.railAsk{flex:1 1 100%}
   .filters>.group{flex:1 1 160px}
-  /* The rail is a wrapped panel here, not a scrolling column: the page-size block
-     returns to the flow as its own full-width row instead of floating over it. */
-  .filters>.railFoot{position:static;flex:1 1 100%;margin-block-start:0;padding:10px 0 0;border-top:1px solid var(--line);background:none}
   /* One scroll area, not two: the folded rail scrolls, its long lists do not. */
   .filters .choiceScroll{max-height:none;overflow:visible;padding-right:0;margin-right:0}
   /* The selected-award panel joins the stack under the list it describes:
@@ -332,16 +335,15 @@
   .page{gap:12px}
   .title{font-size:30px}
   .chipsRow{gap:6px}
-  /* Count and the filter chip share the first line; the sort takes the second. */
+  /* Count and the filter chip share the first line; page size and sort take the second. */
   .resultsHead{row-gap:8px}
   .resultsHead .count{flex:1 1 auto;min-width:0}
   .resultsHead .filterToggle{margin-left:auto;order:2}
-  .resultsHead .sort{order:3;margin-right:auto}
+  .resultsHead .headTools{order:3;flex:1 1 100%;flex-wrap:wrap;row-gap:8px}
+  .resultsHead .sort{margin-left:auto}
   .resultsHead .onCount{display:none}
   /* Keep the results in sight: the filter stack scrolls instead of filling the screen. */
   .filters{max-height:min(58dvh,460px);overflow:auto;padding:14px}
-  /* It scrolls again here, so the page-size row pins to the bottom of the panel. */
-  .filters>.railFoot{position:sticky;bottom:-14px;padding:10px 0 14px;background:var(--surface)}
   .row{grid-template-columns:44px minmax(0,1fr) auto;gap:10px;padding:12px;align-items:start}
   .thumb{width:44px;height:44px;margin-top:1px}
   /* The amount and its date drop under the award, so the name keeps the width. */

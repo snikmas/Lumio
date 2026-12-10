@@ -93,6 +93,8 @@
 
 /* ---------- The shelf ---------- */
 .shelf[data-updating=true]{opacity:.62;transition:opacity .14s ease}
+/* The pager is shared; give it air under the shelf without touching its rules. */
+.main>nav{margin-top:16px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(226px,100%),1fr));gap:32px 26px;margin-top:26px}
 .card{display:flex;flex-direction:column;min-width:0}
 .card[data-clickable]{cursor:pointer}

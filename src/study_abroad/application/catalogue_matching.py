@@ -1,6 +1,7 @@
 """Match reviewed catalogue terms without changing stored labels or identities."""
 
 import re
+from collections.abc import Iterable, Mapping
 from typing import NamedTuple
 from unicodedata import normalize
 
@@ -118,11 +119,11 @@ SUBJECT_FAMILIES = {
 }
 
 
-def search_key(value):
+def search_key(value: str | None) -> str:
     return " ".join(normalize("NFKC", value or "").casefold().split())
 
 
-def _aliases(groups):
+def _aliases(groups: Mapping[str, tuple[str, ...]]) -> dict[str, str]:
     return {
         search_key(alias): search_key(key)
         for key, aliases in groups.items()
@@ -134,22 +135,22 @@ COUNTRY_KEYS = _aliases(COUNTRIES)
 SUBJECT_KEYS = _aliases(SUBJECTS)
 
 
-def country_key(value):
+def country_key(value: str | None) -> str:
     key = search_key(value)
     return COUNTRY_KEYS.get(key, key)
 
 
-def country_label(value):
+def country_label(value: str) -> str:
     aliases = COUNTRIES.get(country_key(value))
     return aliases[1] if aliases else value
 
 
-def subject_key(value):
+def subject_key(value: str | None) -> str:
     key = search_key(value)
     return SUBJECT_KEYS.get(key, key)
 
 
-def subject_matches(subject, value):
+def subject_matches(subject: str, value: str | None) -> bool:
     wanted, raw = subject_key(subject), search_key(subject)
     candidate = subject_key(value)
     if raw in SUBJECT_KEYS:
@@ -157,11 +158,13 @@ def subject_matches(subject, value):
     return bool(raw and raw in search_key(value))
 
 
-def query_matches(query, values):
+def query_matches(query: str, values: Iterable[str | None]) -> bool:
     return search_key(query) in " ".join(search_key(value) for value in values if value)
 
 
-def university_matches(query, name, name_zh=None, aliases=()):
+def university_matches(
+    query: str, name: str, name_zh: str | None = None, aliases: Iterable[str] = ()
+) -> bool:
     return query_matches(query, (name, name_zh, *aliases))
 
 
@@ -171,7 +174,7 @@ class IntakeKey(NamedTuple):
     edition_base: str | None = None
 
 
-def intake_key(value):
+def intake_key(value: str | None) -> IntakeKey | None:
     key = search_key(value)
     if key in {"", "unknown", "unverified", "to be confirmed", "待核实", "未知", "待定"}:
         return None
@@ -204,7 +207,7 @@ def intake_key(value):
     return IntakeKey(identity, year[0] if year else None)
 
 
-def intake_matches(requested, indexed):
+def intake_matches(requested: str | None, indexed: str | None) -> bool:
     """Match a year against a known start year; require specific scopes to agree."""
     wanted, actual = intake_key(requested), intake_key(indexed)
     return bool(

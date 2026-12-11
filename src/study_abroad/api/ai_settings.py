@@ -3,7 +3,13 @@
 from uuid import UUID
 
 from fastapi import APIRouter
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
+
+from study_abroad.api.contracts import Respond
+from study_abroad.application.ai_settings import RuntimeSettings
+from study_abroad.application.browser import BrowserWorkspace
 
 
 class SaveAISettings(BaseModel):
@@ -13,15 +19,17 @@ class SaveAISettings(BaseModel):
     route: str = Field(min_length=1, max_length=120)
 
 
-def create_settings_router(settings, workspace, respond):
+def create_settings_router(
+    settings: RuntimeSettings, workspace: BrowserWorkspace, respond: Respond
+) -> APIRouter:
     router = APIRouter()
 
     @router.get("/api/settings/ai")
-    def get_settings():
-        return {"ok": True, "data": settings.get()}
+    def get_settings() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": settings.get()}))
 
     @router.put("/api/settings/ai")
-    def save_settings(body: SaveAISettings):
+    def save_settings(body: SaveAISettings) -> JSONResponse:
         return respond(
             workspace.mutate(
                 str(body.action_id),

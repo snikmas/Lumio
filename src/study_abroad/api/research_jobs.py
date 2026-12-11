@@ -3,11 +3,16 @@
 from uuid import UUID
 
 from fastapi import APIRouter
-from pydantic import Field
+from fastapi.responses import JSONResponse
+from pydantic import Field, JsonValue
 
-from study_abroad.application.preparation_contracts import ContractModel
+from study_abroad.api.contracts import Respond
+from study_abroad.application.ai_settings import RuntimeSettings
+from study_abroad.application.browser import BrowserWorkspace
+from study_abroad.application.preparation_contracts import ContractModel, PreparationError
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.research_job_contracts import EnqueueResearch
+from study_abroad.domain.json_data import json_object
 
 
 class Mutation(ContractModel):
@@ -41,14 +46,16 @@ class Save(Retry):
     result_ref: UUID
 
 
-def create_research_jobs_router(settings, workspace, respond):
+def create_research_jobs_router(
+    settings: RuntimeSettings, workspace: BrowserWorkspace, respond: Respond
+) -> APIRouter:
     router = APIRouter()
 
-    def run(chat, action, body, job_id=None):
+    def run(chat: UUID, action: str, body: Mutation, job_id: UUID | None = None) -> JSONResponse:
         data = body.model_dump(mode="json", exclude={"action_id", "expected_context"})
         arguments = {"action": action, **data, **({"job_id": str(job_id)} if job_id else {})}
 
-        def execute():
+        def execute() -> JsonValue:
             runtime = settings.for_chat(str(chat))
             result = runtime.research_job_control(
                 str(chat),
@@ -57,47 +64,47 @@ def create_research_jobs_router(settings, workspace, respond):
                 expected_context=getattr(body, "expected_context", None),
             )
             if not result.get("ok"):
-                error = result["error"]
-                raise PreparationWorkflowError(error["code"], error["message"])
+                error = PreparationError.model_validate(result["error"])
+                raise PreparationWorkflowError(error.code, error.message)
             # A save receipt can be complete even when its job projection needs a new read.
-            return result["data"]
+            return json_object(result["data"])
 
         return respond(
             workspace.mutate(str(body.action_id), f"research:{chat}", action, arguments, execute)
         )
 
     @router.get("/api/chats/{chat}/research-jobs")
-    def listing(chat: UUID):
+    def listing(chat: UUID) -> JSONResponse:
         return respond(
             settings.for_chat(str(chat)).research_job_control(str(chat), {"action": "list"})
         )
 
     @router.get("/api/chats/{chat}/research-jobs/{job_id}")
-    def show(chat: UUID, job_id: UUID):
+    def show(chat: UUID, job_id: UUID) -> JSONResponse:
         return respond(
             settings.for_chat(str(chat)).research_job_control(
-                str(chat), {"action": "show", "job_id": job_id}
+                str(chat), {"action": "show", "job_id": str(job_id)}
             )
         )
 
     @router.post("/api/chats/{chat}/research-jobs")
-    def enqueue(chat: UUID, body: Enqueue):
+    def enqueue(chat: UUID, body: Enqueue) -> JSONResponse:
         return run(chat, "enqueue", body)
 
     @router.post("/api/chats/{chat}/research-jobs/{job_id}/cancel")
-    def cancel(chat: UUID, job_id: UUID, body: Cancel):
+    def cancel(chat: UUID, job_id: UUID, body: Cancel) -> JSONResponse:
         return run(chat, "cancel", body, job_id)
 
     @router.post("/api/chats/{chat}/research-jobs/{job_id}/retry")
-    def retry(chat: UUID, job_id: UUID, body: Retry):
+    def retry(chat: UUID, job_id: UUID, body: Retry) -> JSONResponse:
         return run(chat, "retry", body, job_id)
 
     @router.post("/api/chats/{chat}/research-jobs/{job_id}/answer")
-    def answer(chat: UUID, job_id: UUID, body: Answer):
+    def answer(chat: UUID, job_id: UUID, body: Answer) -> JSONResponse:
         return run(chat, "answer", body, job_id)
 
     @router.post("/api/chats/{chat}/research-jobs/{job_id}/save")
-    def save(chat: UUID, job_id: UUID, body: Save):
+    def save(chat: UUID, job_id: UUID, body: Save) -> JSONResponse:
         return run(chat, "save", body, job_id)
 
     return router

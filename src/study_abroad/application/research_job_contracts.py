@@ -1,6 +1,6 @@
 """Client-neutral browser/agent controls over the existing durable research queue."""
 
-from typing import Literal
+from typing import Literal, Self
 from uuid import UUID
 
 from pydantic import Field, model_validator
@@ -14,13 +14,15 @@ class EnqueueResearch(ContractModel):
     expected_application_version: int | None = Field(default=None, ge=1, strict=True)
 
     @model_validator(mode="after")
-    def application_scope(self):
+    def application_scope(self) -> Self:
         if (self.request.application_id is None) != (self.expected_application_version is None):
             raise ValueError("Saved-scope research requires the displayed application version.")
         return self
 
 
-class ResearchJobControl(EnqueueResearch):
+class ResearchJobControl(ContractModel):
+    opportunity_id: UUID | None = None
+    expected_application_version: int | None = Field(default=None, ge=1, strict=True)
     request: InspectProgrammeRequest | None = None
     action: Literal["enqueue", "list", "show", "cancel", "retry", "answer", "save"]
     job_id: UUID | None = None
@@ -31,7 +33,7 @@ class ResearchJobControl(EnqueueResearch):
     result_ref: UUID | None = None
 
     @model_validator(mode="after")
-    def application_scope(self):
+    def application_scope(self) -> Self:
         if self.request and (
             (self.request.application_id is None) != (self.expected_application_version is None)
         ):
@@ -39,7 +41,7 @@ class ResearchJobControl(EnqueueResearch):
         return self
 
     @model_validator(mode="after")
-    def action_fields(self):
+    def action_fields(self) -> Self:
         basic = {"job_id", "expected_attempt"}
         required = {
             "enqueue": {"request"},

@@ -51,30 +51,32 @@ def _render_draft(draft: ApplicationDraft, heading: str) -> str:
     if not draft.requirements:
         lines.append("  No initial requirements supplied; checklist remains unknown.")
     lines.extend(["", "Fees (original currency; applicability must be reviewed)"])
-    for item in draft.fees:
-        amount = "unknown" if item.money.amount is None else str(item.money.amount)
+    for fee in draft.fees:
+        amount = "unknown" if fee.money.amount is None else str(fee.money.amount)
         lines.extend(
             [
-                f"  [{item.evidence_state}] {item.description}: {amount} {item.money.currency}",
-                f"    Period: {item.period}; academic year: {item.academic_year or 'unknown'}",
-                f"    Student category: {item.student_category}; fee category: "
-                f"{item.fee_category or 'unknown'}",
-                f"    Scope: {item.applicable_scope}",
-                f"    Evidence: {', '.join(map(str, item.evidence_ids)) or 'unavailable'}",
-                f"    Note: {item.note}",
+                f"  [{fee.evidence_state}] {fee.description}: {amount} {fee.money.currency}",
+                f"    Period: {fee.period}; academic year: {fee.academic_year or 'unknown'}",
+                f"    Student category: {fee.student_category}; fee category: "
+                f"{fee.fee_category or 'unknown'}",
+                f"    Scope: {fee.applicable_scope}",
+                f"    Evidence: {', '.join(map(str, fee.evidence_ids)) or 'unavailable'}",
+                f"    Note: {fee.note}",
             ]
         )
     if not draft.fees:
         lines.append("  No fee estimates supplied.")
     lines.extend(["", "Candidate scholarships (not awards)"])
-    for item in draft.scholarships:
+    for scholarship in draft.scholarships:
         lines.extend(
             [
-                f"  [{item.evidence_state}; {item.consideration_state}] {item.name}",
-                f"    Qualification: {item.qualification}; scope: {item.applicable_scope}",
+                f"  [{scholarship.evidence_state}; "
+                f"{scholarship.consideration_state}] {scholarship.name}",
+                f"    Qualification: {scholarship.qualification}; "
+                f"scope: {scholarship.applicable_scope}",
             ]
         )
-        for benefit in item.benefits:
+        for benefit in scholarship.benefits:
             amount = "amount unspecified"
             if benefit.money is not None:
                 value = "unknown" if benefit.money.amount is None else str(benefit.money.amount)
@@ -83,25 +85,26 @@ def _render_draft(draft: ApplicationDraft, heading: str) -> str:
                 amount = f"{benefit.tuition_percent}% tuition"
             period = benefit.period or "duration unverified"
             lines.append(f"    Benefit: {benefit.description}; {amount}; {period}")
-        lines.extend(f"    Condition: {condition}" for condition in item.conditions)
+        lines.extend(f"    Condition: {condition}" for condition in scholarship.conditions)
         lines.extend(
             [
-                f"    Application method: {item.application_method}",
-                f"    Evidence: {', '.join(map(str, item.evidence_ids)) or 'unavailable'}",
-                f"    Note: {item.note}",
+                f"    Application method: {scholarship.application_method}",
+                f"    Evidence: {', '.join(map(str, scholarship.evidence_ids)) or 'unavailable'}",
+                f"    Note: {scholarship.note}",
             ]
         )
     if not draft.scholarships:
         lines.append("  No candidates supplied; funding availability is unassessed.")
     lines.extend(["", "Source evidence (stored excerpts; source modes shown per item)"])
-    for item in draft.evidence:
+    for evidence in draft.evidence:
         lines.extend(
             [
-                f"  {item.evidence_id}: {item.url}",
-                f"    Mode: {item.mode}",
-                f"    Excerpt: {item.excerpt}",
-                f"    Checked: {item.checked_at.isoformat()}; version: {item.source_version}",
-                f"    Scope: {item.applicable_scope}",
+                f"  {evidence.evidence_id}: {evidence.url}",
+                f"    Mode: {evidence.mode}",
+                f"    Excerpt: {evidence.excerpt}",
+                f"    Checked: {evidence.checked_at.isoformat()}; "
+                f"version: {evidence.source_version}",
+                f"    Scope: {evidence.applicable_scope}",
             ]
         )
     if not draft.evidence:

@@ -4,9 +4,12 @@ No network or provider calls occur here. Previews are deterministic and read-onl
 a save and its durable receipt share one immediate database transaction.
 """
 
+from __future__ import annotations
+
 import ipaddress
 from datetime import UTC, date, datetime, time
-from typing import Annotated, Literal
+from pathlib import Path
+from typing import Annotated, Literal, Never, Self
 from urllib.parse import urldefrag, urlsplit
 from uuid import UUID, uuid5
 
@@ -15,6 +18,7 @@ from pydantic import (
     Field,
     HttpUrl,
     StringConstraints,
+    TypeAdapter,
     field_validator,
     model_validator,
 )
@@ -28,11 +32,24 @@ from study_abroad.application.preparation_contracts import (
     intake_identity,
     normalize_intake,
 )
-from study_abroad.application.preparation_workflows import PreparationWorkflowError
-from study_abroad.application.research_jobs import ResearchJobs, fingerprint
+from study_abroad.application.preparation_workflows import (
+    PreparationWorkflow,
+    PreparationWorkflowError,
+)
+from study_abroad.application.research_jobs import ResearchJob, ResearchJobs, fingerprint
+from study_abroad.application.support_views import (
+    IdentityField,
+    IdentitySource,
+    ManualFindingView,
+    ManualReviewContext,
+    ManualReviewPreview,
+    ManualReviewView,
+    ReviewedIntakeView,
+)
 from study_abroad.application.target_resolution import normalized, target_matches
 from study_abroad.domain.models import (
     ActionOwner,
+    Application,
     ApplicationDraft,
     EvidenceState,
     NextAction,
@@ -43,6 +60,9 @@ from study_abroad.domain.models import (
     SourceEvidence,
     SourceMode,
 )
+from study_abroad.domain.workflow import Opportunity
+from study_abroad.infrastructure.persistence.preparation_workflows import PreparationTransaction
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
 from study_abroad.infrastructure.sources.public_web import PublicWebError, public_url
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
@@ -66,7 +86,7 @@ class ReviewTarget(ContractModel):
 
     @field_validator("intake")
     @classmethod
-    def valid_intake(cls, value):
+    def valid_intake(cls, value: str | None) -> str | None:
         return normalize_intake(value) if value else None
 
 
@@ -87,7 +107,7 @@ class ManualFinding(ContractModel):
     ) = None
 
     @model_validator(mode="after")
-    def intake_field(self):
+    def intake_field(self) -> Self:
         if (self.kind == "intake") != (self.observed_intake is not None):
             raise ValueError("An intake finding requires its official observed intake only.")
         return self
@@ -104,7 +124,7 @@ class ManualReviewInput(ContractModel):
     unknowns: list[Text] = Field(default_factory=list, max_length=30)
 
     @model_validator(mode="after")
-    def scope(self):
+    def scope(self) -> Self:
         if (self.target_application_id is None) != (self.expected_application_version is None):
             raise ValueError("Existing targets require their displayed version.")
         if self.checked_on > datetime.now(UTC).date():
@@ -154,13 +174,18 @@ class ManualReviewReceipt(ContractModel):
     original_error_code: str | None
 
 
-def review_view(review):
-    return review.model_dump(
-        mode="json", exclude={"request_fingerprint", "action_id", "replayed_action_ids"}
+def review_view(review: ManualReviewReceipt) -> ManualReviewView:
+    return TypeAdapter(ManualReviewView).validate_python(
+        review.model_dump(
+            mode="json", exclude={"request_fingerprint", "action_id", "replayed_action_ids"}
+        )
     )
 
 
-def application_reviews(tx, application_id):
+def application_reviews(
+    tx: WorkflowTransaction,
+    application_id: UUID,
+) -> list[ManualReviewView]:
     return [
         review_view(r)
         for r in sorted(
@@ -169,11 +194,15 @@ def application_reviews(tx, application_id):
     ]
 
 
-def source_identity(url):
+def source_identity(url: HttpUrl | str | None) -> str:
     return urldefrag(str(url))[0]
 
 
-def catalogue_source(job, source, saved_target=None):
+def catalogue_source(
+    job: ResearchJob,
+    source: HttpUrl | str,
+    saved_target: ProgrammeTarget | None = None,
+) -> Opportunity | None:
     """Select a course by its retained programme URL or a corroborated departmental source."""
     from study_abroad.infrastructure.sources.maintained_catalogue import entries
 
@@ -199,7 +228,10 @@ def catalogue_source(job, source, saved_target=None):
     return matches[0] if len(matches) == 1 else None
 
 
-def check_catalogue_identity(target, catalogue):
+def check_catalogue_identity(
+    target: ProgrammeTarget | ReviewTarget,
+    catalogue: Opportunity | None,
+) -> None:
     if not catalogue:
         return
     known = catalogue.target
@@ -218,11 +250,15 @@ def check_catalogue_identity(target, catalogue):
         )
 
 
-def error(code, message):
+def error(code: str, message: str) -> Never:
     raise PreparationWorkflowError(code, message)
 
 
-def review_scope(tx, job, workflow):
+def review_scope(
+    tx: WorkflowTransaction,
+    job: ResearchJob,
+    workflow: PreparationWorkflow,
+) -> tuple[Application | None, list[ManualReviewReceipt], Opportunity | None]:
     reviews = [r for r in tx.list(KIND, ManualReviewReceipt) if r.job_id == job.job_id]
     proof = {i for i in (job.request.application_id, workflow.result_application_id) if i}
     proof.update(r.application_id for r in reviews)
@@ -237,7 +273,9 @@ def review_scope(tx, job, workflow):
         for event in tx.preparation(app.application_id).history:
             if event.get("kind") == "target_correction":
                 try:
-                    corrected_at = datetime.fromisoformat(event["at"])
+                    corrected_at = datetime.fromisoformat(
+                        TypeAdapter(str).validate_python(event["at"])
+                    )
                     predates_correction = job.created_at <= corrected_at
                 except (TypeError, ValueError, KeyError):
                     predates_correction = True
@@ -251,10 +289,23 @@ def review_scope(tx, job, workflow):
 
 
 class ManualSourceReviews:
-    def __init__(self, workspace):
+    def __init__(self, workspace: Path) -> None:
         self.jobs = ResearchJobs(workspace)
 
-    def _load(self, tx, chat_id, job_id):
+    def _load(
+        self,
+        tx: PreparationTransaction,
+        chat_id: UUID | str,
+        job_id: UUID | str,
+    ) -> tuple[
+        ResearchJob,
+        PreparationWorkflow,
+        Application | None,
+        str,
+        list[str],
+        list[ManualReviewReceipt],
+        Opportunity | None,
+    ]:
         job = self.jobs._load(tx, UUID(str(job_id)), UUID(str(chat_id)))
         workflow = tx.load(job.chat_id, job.workflow_id)
         if job.configuration.provider == "fixture":
@@ -282,8 +333,13 @@ class ManualSourceReviews:
         catalogue = bound_catalogue if app else catalogue_source(job, source)
         official_hosts = {host}
         if catalogue:
-            official_hosts.update(urlsplit(str(e.url)).hostname for e in catalogue.evidence)
-            official_hosts.add(urlsplit(str(catalogue.target.candidate_url)).hostname)
+            official_hosts.update(
+                hostname
+                for e in catalogue.evidence
+                if (hostname := urlsplit(str(e.url)).hostname) is not None
+            )
+            if hostname := urlsplit(str(catalogue.target.candidate_url)).hostname:
+                official_hosts.add(hostname)
         allowed = set(job.configuration.source_hosts) & official_hosts
         try:
             ipaddress.ip_address(host)
@@ -303,10 +359,17 @@ class ManualSourceReviews:
             )
         return job, workflow, app, source, sorted(allowed), reviews, catalogue
 
-    def _context(self, tx, chat_id, job_id):
+    def _context(
+        self,
+        tx: PreparationTransaction,
+        chat_id: UUID | str,
+        job_id: UUID | str,
+    ) -> ManualReviewContext:
         job, workflow, app, source, allowed, reviews, catalogue = self._load(tx, chat_id, job_id)
         target = app.draft.target if app else None
-        identity_source = "saved_application" if app else "operator_entered_unverified"
+        identity_source: IdentitySource = (
+            "saved_application" if app else "operator_entered_unverified"
+        )
         if catalogue:
             if target is None:
                 target = catalogue.target.model_copy(update={"intake": job.request.intake})
@@ -338,11 +401,17 @@ class ManualSourceReviews:
             "warnings": WARNINGS,
         }
 
-    def context(self, chat_id, job_id):
+    def context(self, chat_id: UUID | str, job_id: UUID | str) -> ManualReviewContext:
         with self.jobs.repository.transaction(write=False) as tx:
             return self._context(tx, chat_id, job_id)
 
-    def _preview(self, tx, chat_id, job_id, request):
+    def _preview(
+        self,
+        tx: PreparationTransaction,
+        chat_id: UUID | str,
+        job_id: UUID | str,
+        request: ManualReviewInput,
+    ) -> tuple[ManualReviewPreview, ApplicationDraft, str]:
         job, workflow, app, source, allowed, _reviews, catalogue = self._load(tx, chat_id, job_id)
         if request.expected_attempt != job.attempts:
             error("job_conflict", "The research attempt changed; reload the review context.")
@@ -358,10 +427,16 @@ class ManualSourceReviews:
         checked = datetime.combine(request.checked_on, time.min, tzinfo=UTC)
         supplied = request.target
         check_catalogue_identity(supplied, catalogue)
-        filled_identity_fields = []
+        filled_identity_fields: list[IdentityField] = []
         if app:
             draft = app.draft.model_copy(deep=True)
-            for key in ("institution", "programme", "qualification", "intake"):
+            fields: tuple[IdentityField | Literal["intake"], ...] = (
+                "institution",
+                "programme",
+                "qualification",
+                "intake",
+            )
+            for key in fields:
                 old, new = getattr(app.draft.target, key), getattr(supplied, key)
                 if old is None and key != "intake":
                     setattr(draft.target, key, new)
@@ -397,7 +472,7 @@ class ManualSourceReviews:
                     if trusted_target
                     else ProgrammeTarget(
                         target_id=uuid5(review_id, "target"),
-                        candidate_url=source,
+                        candidate_url=HttpUrl(source),
                         **supplied.model_dump(),
                     )
                 ),
@@ -416,7 +491,7 @@ class ManualSourceReviews:
                     "select or duplicate it.",
                 )
         intended_intake = job.request.intake
-        reviewed_intakes = []
+        reviewed_intakes: list[ReviewedIntakeView] = []
         applicability_gaps = []
         typed_exact_intake = bool(intended_intake) and any(
             item.kind == "intake"
@@ -435,6 +510,7 @@ class ManualSourceReviews:
             if (
                 finding.kind == "intake"
                 and intended_intake
+                and finding.observed_intake is not None
                 and intake_identity(finding.observed_intake) != intake_identity(intended_intake)
             ):
                 applicability_gaps.append(
@@ -477,7 +553,7 @@ class ManualSourceReviews:
                         evidence_state=state,
                     )
                 )
-            if finding.kind == "intake":
+            if finding.kind == "intake" and finding.observed_intake is not None:
                 reviewed_intakes.append(
                     {
                         "intake": finding.observed_intake,
@@ -521,7 +597,10 @@ class ManualSourceReviews:
                 "preview_token": token,
                 "review_id": str(review_id),
                 "draft": draft.model_dump(mode="json"),
-                "findings": [f.model_dump(mode="json") for f in request.findings],
+                "findings": [
+                    TypeAdapter(ManualFindingView).validate_python(f.model_dump(mode="json"))
+                    for f in request.findings
+                ],
                 "unknowns": gaps,
                 "reviewed_intakes": reviewed_intakes,
                 "filled_identity_fields": filled_identity_fields,
@@ -530,11 +609,21 @@ class ManualSourceReviews:
             digest,
         )
 
-    def preview(self, chat_id, job_id, request):
+    def preview(
+        self,
+        chat_id: UUID | str,
+        job_id: UUID | str,
+        request: ManualReviewInput,
+    ) -> ManualReviewPreview:
         with self.jobs.repository.transaction(write=False) as tx:
             return self._preview(tx, chat_id, job_id, request)[0]
 
-    def save(self, chat_id, job_id, body):
+    def save(
+        self,
+        chat_id: UUID | str,
+        job_id: UUID | str,
+        body: ManualReviewSave,
+    ) -> ManualReviewView:
         request = ManualReviewInput.model_validate(
             body.model_dump(exclude={"action_id", "preview_token"})
         )
@@ -578,7 +667,7 @@ class ManualSourceReviews:
                         "at": datetime.now(UTC).isoformat(),
                     }
                 )
-                version = tx.save_preparation(state, request.expected_application_version, draft)
+                version = tx.save_preparation(state, app.version, draft)
                 application_id = app.application_id
             else:
                 app = tx.create_application(draft)
@@ -602,7 +691,9 @@ class ManualSourceReviews:
                 checked_on=request.checked_on,
                 findings=request.findings,
                 unknowns=preview["unknowns"],
-                reviewed_intakes=preview["reviewed_intakes"],
+                reviewed_intakes=[
+                    ReviewedIntake.model_validate(item) for item in preview["reviewed_intakes"]
+                ],
                 target_identity_source=preview["target_identity_source"],
                 operator_target=request.target,
                 filled_identity_fields=preview["filled_identity_fields"],

@@ -1,15 +1,18 @@
 """Bounded durable research boundaries, separate from application milestones."""
 
+from __future__ import annotations
+
 import hashlib
 import json
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
 from pydantic import Field, model_validator
 
 from study_abroad.application.preparation_contracts import ContractModel
+from study_abroad.domain.json_data import JsonObject
 
-STAGES = (
+STAGES: tuple[StageName, ...] = (
     "resolve_target",
     "gather_sources",
     "extract_requirements",
@@ -25,7 +28,7 @@ StageName = Literal[
 ]
 
 
-def content_hash(payload):
+def content_hash(payload: JsonObject) -> str:
     return hashlib.sha256(
         json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
@@ -41,12 +44,12 @@ class StageArtifact(ContractModel):
     policy: Annotated[str, Field(min_length=1, max_length=500)]
     input_ref: UUID | None = None
     status: Literal["running", "done", "failed", "stopped"]
-    payload: dict | None = None
+    payload: JsonObject | None = None
     digest: str | None = None
     error_code: Annotated[str, Field(min_length=1, max_length=120)] | None = None
 
     @model_validator(mode="after")
-    def bounded_content(self):
+    def bounded_content(self) -> Self:
         if self.status == "done":
             if self.payload is None or self.digest != content_hash(self.payload):
                 raise ValueError("Committed stage content is missing or corrupt.")
@@ -84,3 +87,8 @@ class PreparationProgress(ContractModel):
     search_outcome: str = "disabled"
     search_candidates: int = 0
     search_fetched_pages: int = 0
+
+
+def stage_payload(artifact: StageArtifact) -> JsonObject:
+    assert artifact.payload is not None
+    return artifact.payload

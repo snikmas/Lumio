@@ -1,28 +1,32 @@
 """Narrow chat adapters resolve durable tasks and drafts in trusted application code."""
 
 from typing import Literal
+from uuid import UUID
 
 from langchain_core.runnables import RunnableConfig
-from pydantic import Field
+from langchain_core.tools import BaseTool
+from pydantic import Field, JsonValue
 
+from study_abroad.agent.contracts import JsonObject, runtime_context
 from study_abroad.agent.preparation_tools import ToolArguments
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application.preparation_contracts import (
     InspectProgrammeRequest,
     PreparationFailure,
 )
-from study_abroad.application.preparation_tasks import failure
+from study_abroad.application.preparation_tasks import PreparationTasks, failure
 from study_abroad.application.preparation_workflows import (
     PreparationControlRequest,
     StartPreparationRequest,
     control_arguments_error,
 )
+from study_abroad.domain.json_data import json_object
 
 
 class ActiveDraftArguments(ToolArguments):
     # Compatibility for checkpointed B1 calls. This content never supplies the draft
     # to save: a mismatched old call is rejected, and current calls pass no draft.
-    draft: dict | None = None
+    draft: JsonObject | None = None
 
 
 class PreparationControlArguments(PreparationControlRequest):
@@ -35,69 +39,87 @@ class PreparationControlArguments(PreparationControlRequest):
     )
 
 
-def _invalid_control_arguments(_error):
+def _invalid_control_arguments(_error: Exception) -> str:
     return PreparationFailure(error=control_arguments_error()).model_dump_json()
 
 
-def build_preparation_task_tools(tasks):
-    def review_required(action):
-        return failure(
-            "preparation_review_required",
-            f"Review the retained task in Universities & Programmes and use its explicit "
-            f"{action.title()} control, or use /{action}-workflow in the terminal. "
-            "If a research job owns this task, open that job's review controls.",
+def build_preparation_task_tools(tasks: PreparationTasks) -> list[BaseTool]:
+    def review_required(action: str) -> JsonObject:
+        return json_object(
+            failure(
+                "preparation_review_required",
+                f"Review the retained task in Universities & Programmes and use its explicit "
+                f"{action.title()} control, or use /{action}-workflow in the terminal. "
+                "If a research job owns this task, open that job's review controls.",
+            )
         )
 
-    def perform(config, action, arguments):
-        context = config.get("configurable", {})
-        if not context.get("thread_id") or not context.get("preparation_action_id"):
-            return failure(
-                "session_required", "Use preparation controls through the chat session service."
+    def perform(config: RunnableConfig, action: str, arguments: JsonObject) -> JsonObject:
+        context = runtime_context(config)
+        chat_id = context.get("thread_id")
+        if not chat_id or not context.get("preparation_action_id"):
+            return json_object(
+                failure(
+                    "session_required", "Use preparation controls through the chat session service."
+                )
             )
-        return tasks.perform(
-            context["thread_id"],
-            action,
-            arguments,
-            action_id=context["preparation_action_id"],
-            expected_binding_revision=context.get("workflow_binding_revision"),
-            selected_application_id=context.get("selected_application_id"),
-            workflow_selection_required=context.get("workflow_selection_required", False),
+        return json_object(
+            tasks.perform(
+                chat_id,
+                action,
+                arguments,
+                action_id=context["preparation_action_id"],
+                expected_binding_revision=context.get("workflow_binding_revision"),
+                selected_application_id=context.get("selected_application_id"),
+                workflow_selection_required=context.get("workflow_selection_required", False),
+            )
         )
 
     def inspect_programme(
         config: RunnableConfig,
-        source_url=None,
-        intake=None,
-        refresh=False,
-        allow_provisional=False,
-        application_id=None,
-        label=None,
-    ):
+        source_url: str | None = None,
+        intake: str | None = None,
+        refresh: bool = False,
+        allow_provisional: bool = False,
+        application_id: UUID | None = None,
+        label: str | None = None,
+    ) -> JsonObject:
         return perform(
             config,
             "start",
-            StartPreparationRequest(
-                source_url=source_url,
-                intake=intake,
-                refresh=refresh,
-                allow_provisional=allow_provisional,
-                application_id=application_id,
-                label=label,
+            StartPreparationRequest.model_validate(
+                {
+                    "source_url": source_url,
+                    "intake": intake,
+                    "refresh": refresh,
+                    "allow_provisional": allow_provisional,
+                    "application_id": application_id,
+                    "label": label,
+                }
             ).model_dump(mode="json"),
         )
 
-    def active_action(config, action, draft=None):
-        context = config.get("configurable", {})
+    def active_action(
+        config: RunnableConfig, action: str, draft: JsonObject | None = None
+    ) -> JsonObject:
+        context = runtime_context(config)
         summary = context.get("workflow_summary") or {}
         if draft is not None:
-            current = tasks.perform(context.get("thread_id"), "show")
+            chat_id = context.get("thread_id")
+            if chat_id is None:
+                return json_object(
+                    failure("session_required", "Use preparation controls through a chat session.")
+                )
+            current = tasks.perform(chat_id, "show")
             if current.get("data", {}).get("draft") != draft:
-                return failure(
-                    "legacy_pending_action",
-                    (
-                        "This checkpointed draft is not the active preview. Stop the old turn, "
-                        "inspect the intended task and request saving explicitly again."
-                    ),
+                return json_object(
+                    failure(
+                        "legacy_pending_action",
+                        (
+                            "This checkpointed draft is not the active preview. Stop the old turn, "
+                            "inspect the intended task and request saving explicitly again."
+                        ),
+                    )
                 )
         return perform(
             config,
@@ -110,21 +132,23 @@ def build_preparation_task_tools(tasks):
             else {},
         )
 
-    def preview_preparation(config: RunnableConfig, draft=None):
+    def preview_preparation(config: RunnableConfig, draft: JsonObject | None = None) -> JsonObject:
         return active_action(config, "show", draft)
 
-    def save_application(config: RunnableConfig, draft=None):
-        command = config.get("configurable", {}).get("fixture_preparation_command")
+    def save_application(config: RunnableConfig, draft: JsonObject | None = None) -> JsonObject:
+        command = runtime_context(config).get("fixture_preparation_command")
         if command not in {"save", "确认保存申请"}:
             return review_required("save")
         return active_action(config, "save", draft)
 
-    def preparation_workflow(config: RunnableConfig, action, **kwargs):
+    def preparation_workflow(
+        config: RunnableConfig, action: str, **kwargs: JsonValue
+    ) -> JsonObject:
         if action in {"retry", "refresh"}:
-            context = config.get("configurable", {})
+            context = runtime_context(config)
             if context.get("fixture_preparation_command") != action:
                 return review_required(action)
-        values = {key: value for key, value in kwargs.items() if value is not None}
+        values: JsonObject = {key: value for key, value in kwargs.items() if value is not None}
         if values.get("request") is not None:
             values["request"] = InspectProgrammeRequest.model_validate(
                 values["request"]

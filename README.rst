@@ -316,3 +316,18 @@ Open the `local Studio session <https://smith.langchain.com/studio/?baseUrl=http
 select the ``lumio`` graph, and send ``list`` to watch the model call
 ``list_applications``. Studio stores its fixture records and threads under
 ``.langgraph_api/``. Browser turns appear in the LangSmith tracing project.
+
+Development checks
+------------------
+
+Install the locked development dependencies, then check the Python source and
+scripts with strict typing and linting::
+
+   uv sync --locked
+   uv run mypy
+   uv run ruff check src scripts tests
+   uv run pytest
+
+The offline translation adapter uses the checked CTranslate2 API subset declared
+in ``typings/ctranslate2`` because the upstream extension does not ship a typing
+marker. Update that contract when changing its translator calls.

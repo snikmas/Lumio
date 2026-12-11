@@ -3,15 +3,20 @@
 import asyncio
 import os
 import secrets
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from urllib.parse import parse_qs
 from uuid import UUID
 
-from fastapi import APIRouter, Request
-from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, ConfigDict, Field
+from fastapi import APIRouter, FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import HTMLResponse, JSONResponse
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from starlette.types import ASGIApp, Receive, Scope, Send
 
+from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.gmail import GmailPilot
+from study_abroad.application.gmail_records import AssociationCorrection, DraftReview, InquiryBody
 from study_abroad.infrastructure.gmail_access import GmailAccessBusy
 from study_abroad.infrastructure.gmail_provider import CALLBACK_PATH, GmailError, GoogleGmail
 from study_abroad.infrastructure.gmail_secrets import LinuxGmailSecrets
@@ -69,8 +74,8 @@ class CorrectAssociation(Input):
     confirmed: bool = Field(strict=True)
 
 
-def callback_parameters(scope):
-    raw = scope.get("gmail_callback_query", b"")
+def callback_parameters(scope: Scope) -> dict[str, str]:
+    raw: bytes = scope.get("gmail_callback_query", b"")
     if len(raw) > 8192:
         return {}
     parsed = parse_qs(raw.decode("ascii", "replace"), keep_blank_values=True)
@@ -82,17 +87,17 @@ def callback_parameters(scope):
 class GmailCallbackRedaction:
     """Mutate the original server scope before access logging can read query material."""
 
-    def __init__(self, app):
+    def __init__(self, app: ASGIApp) -> None:
         self.app = app
 
-    async def __call__(self, scope, receive, send):
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] == "http" and scope["path"] == CALLBACK_PATH:
             scope["gmail_callback_query"] = scope.get("query_string", b"")
             scope["query_string"] = b""
         await self.app(scope, receive, send)
 
 
-def create_pilot(workspace, port):
+def create_pilot(workspace: BrowserWorkspace, port: int) -> GmailPilot:
     # Configuration names only; no file loading and no connect on boot.
     provider = GoogleGmail(
         os.environ.get("LUMIO_GMAIL_CLIENT_ID", ""), os.environ.get("LUMIO_GMAIL_CLIENT_SECRET", "")
@@ -101,10 +106,10 @@ def create_pilot(workspace, port):
 
 
 @asynccontextmanager
-async def gmail_lifespan(app):
+async def gmail_lifespan(app: FastAPI) -> AsyncIterator[None]:
     stop = asyncio.Event()
 
-    async def monitor():
+    async def monitor() -> None:
         while not stop.is_set():
             try:
                 await asyncio.to_thread(app.state.gmail.poll)
@@ -124,7 +129,9 @@ async def gmail_lifespan(app):
         await task
 
 
-def callback_response(success=False, *, status_code=200, error_code=None):
+def callback_response(
+    success: bool = False, *, status_code: int = 200, error_code: str | None = None
+) -> HTMLResponse:
     message = (
         "Gmail connected. Return to Settings."
         if success
@@ -158,30 +165,30 @@ def callback_response(success=False, *, status_code=200, error_code=None):
     )
 
 
-def create_gmail_router(pilot):
+def create_gmail_router(pilot: GmailPilot) -> APIRouter:
     router = APIRouter()
 
-    def ok(data):
-        return {"ok": True, "data": data}
+    def ok[T](data: T) -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": data}))
 
     @router.get("/api/gmail")
-    def status():
+    def status() -> JSONResponse:
         return ok(pilot.status())
 
     @router.post("/api/gmail/connect")
-    def connect(body: Connect):
+    def connect(body: Connect) -> JSONResponse:
         return ok(pilot.begin(body.account))
 
     @router.post("/api/gmail/cancel")
-    def cancel(body: CancelOAuth):
+    def cancel(body: CancelOAuth) -> JSONResponse:
         return ok(pilot.cancel_flow(str(body.flow_id)))
 
     @router.post("/api/gmail/disconnect")
-    def disconnect(body: Disconnect):
+    def disconnect(body: Disconnect) -> JSONResponse:
         return ok(pilot.disconnect(body.revoke_project_grant))
 
     @router.get(CALLBACK_PATH)
-    def callback(request: Request):
+    def callback(request: Request) -> HTMLResponse:
         params = callback_parameters(request.scope)
         success = False
         epoch = pilot.callback_epoch(params.get("state", ""))
@@ -195,59 +202,89 @@ def create_gmail_router(pilot):
         return callback_response(success, error_code=error_code)
 
     @router.get("/api/gmail/notifications")
-    def notifications():
+    def notifications() -> JSONResponse:
         return ok(pilot.notifications())
 
     @router.post("/api/gmail/notifications/{identifier}/read")
-    def mark_read(identifier: str):
+    def mark_read(identifier: str) -> JSONResponse:
         if len(identifier) != 64 or any(c not in "0123456789abcdef" for c in identifier):
             raise GmailError("gmail_message_not_found")
         return ok(pilot.mark_read(identifier))
 
     @router.post("/api/gmail/check")
-    def check():
+    def check() -> JSONResponse:
         pilot.poll()
         return ok(pilot.status())
 
     @router.get("/api/applications/{app_id}/gmail")
-    def application(app_id: UUID):
+    def application(app_id: UUID) -> JSONResponse:
         return ok(pilot.application_view(str(app_id)))
 
     @router.post("/api/applications/{app_id}/gmail/drafts")
-    def draft(app_id: UUID, body: Draft):
-        payload = body.model_dump(mode="json", exclude={"action_id"})
+    def draft(app_id: UUID, body: Draft) -> JSONResponse:
+        payload = TypeAdapter(InquiryBody).validate_python(
+            body.model_dump(mode="json", exclude={"action_id"})
+        )
         return ok(pilot.save_draft(str(app_id), payload, str(body.action_id)))
 
     @router.put("/api/applications/{app_id}/gmail/drafts/{identifier}")
-    def edit(app_id: UUID, identifier: UUID, body: Draft):
+    def edit(app_id: UUID, identifier: UUID, body: Draft) -> JSONResponse:
         return ok(
             pilot.save_draft(
-                str(app_id), body.model_dump(mode="json", exclude={"action_id"}), str(identifier)
+                str(app_id),
+                TypeAdapter(InquiryBody).validate_python(
+                    body.model_dump(mode="json", exclude={"action_id"})
+                ),
+                str(identifier),
             )
         )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/review")
-    def review_draft(app_id: UUID, identifier: UUID, body: Review):
-        return ok(pilot.review_draft(str(app_id), str(identifier), body.model_dump()))
+    def review_draft(app_id: UUID, identifier: UUID, body: Review) -> JSONResponse:
+        return ok(
+            pilot.review_draft(
+                str(app_id),
+                str(identifier),
+                TypeAdapter(DraftReview).validate_python(body.model_dump()),
+            )
+        )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/approve")
-    def approve(app_id: UUID, identifier: UUID, body: Review):
-        return ok(pilot.approve(str(app_id), str(identifier), body.model_dump()))
+    def approve(app_id: UUID, identifier: UUID, body: Review) -> JSONResponse:
+        return ok(
+            pilot.approve(
+                str(app_id),
+                str(identifier),
+                TypeAdapter(DraftReview).validate_python(body.model_dump()),
+            )
+        )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/revoke")
-    def revoke_approval(app_id: UUID, identifier: UUID, body: Review):
-        return ok(pilot.revoke_approval(str(app_id), str(identifier), body.model_dump()))
+    def revoke_approval(app_id: UUID, identifier: UUID, body: Review) -> JSONResponse:
+        return ok(
+            pilot.revoke_approval(
+                str(app_id),
+                str(identifier),
+                TypeAdapter(DraftReview).validate_python(body.model_dump()),
+            )
+        )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/send")
-    def send(app_id: UUID, identifier: UUID, body: Review):
-        return ok(pilot.send(str(app_id), str(identifier), body.model_dump()))
+    def send(app_id: UUID, identifier: UUID, body: Review) -> JSONResponse:
+        return ok(
+            pilot.send(
+                str(app_id),
+                str(identifier),
+                TypeAdapter(DraftReview).validate_python(body.model_dump()),
+            )
+        )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/reconcile")
-    def reconcile(app_id: UUID, identifier: UUID):
+    def reconcile(app_id: UUID, identifier: UUID) -> JSONResponse:
         return ok(pilot.reconcile(str(app_id), str(identifier)))
 
     @router.post("/api/applications/{app_id}/gmail/threads")
-    def associate(app_id: UUID, body: Association):
+    def associate(app_id: UUID, body: Association) -> JSONResponse:
         return ok(
             pilot.authorize_thread(
                 str(app_id), body.thread_id, body.application_version, body.confirmed_application
@@ -255,11 +292,16 @@ def create_gmail_router(pilot):
         )
 
     @router.post("/api/applications/{app_id}/gmail/threads/correct")
-    def correct_association(app_id: UUID, body: CorrectAssociation):
-        return ok(pilot.correct_association(str(app_id), body.model_dump(mode="json")))
+    def correct_association(app_id: UUID, body: CorrectAssociation) -> JSONResponse:
+        return ok(
+            pilot.correct_association(
+                str(app_id),
+                TypeAdapter(AssociationCorrection).validate_python(body.model_dump(mode="json")),
+            )
+        )
 
     @router.delete("/api/applications/{app_id}/gmail/threads/{thread_id}")
-    def stop_thread(app_id: UUID, thread_id: str):
+    def stop_thread(app_id: UUID, thread_id: str) -> JSONResponse:
         return ok(pilot.stop_thread(str(app_id), thread_id))
 
     return router

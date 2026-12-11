@@ -3,11 +3,24 @@
 import json
 import re
 import sqlite3
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
-from uuid import uuid4
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.writing_views import (
+    WritingFeedback,
+    WritingListing,
+    WritingRevision,
+    WritingSummary,
+    WritingView,
+)
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.domain.workflow import Opportunity
 from study_abroad.domain.writing_brief import WritingBrief
 from study_abroad.domain.writing_rich_text import RichText
 from study_abroad.infrastructure.private_files import (
@@ -17,12 +30,12 @@ from study_abroad.infrastructure.private_files import (
 )
 
 
-def normalization(text):
+def normalization(text: str) -> str:
     lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
     return re.sub(r"\n{3,}", "\n\n", "\n".join(line.rstrip() for line in lines)).strip()
 
 
-def local_feedback(text):
+def local_feedback(text: str) -> WritingFeedback:
     paragraphs = [part for part in re.split(r"\n\s*\n", text.strip()) if part.strip()]
     words = len(re.findall(r"\b[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*\b", text))
     han = len(re.findall(r"[\u3400-\u9fff]", text))
@@ -56,12 +69,14 @@ def local_feedback(text):
 
 
 class Writing:
-    def __init__(self, workspace, *, resolve_opportunity=None):
+    def __init__(
+        self, workspace: Path, *, resolve_opportunity: Callable[[UUID], Opportunity] | None = None
+    ) -> None:
         self.resolve_opportunity = resolve_opportunity
         self.path = workspace / "writing.sqlite3"
 
     @contextmanager
-    def database(self, *, write=False):
+    def database(self, *, write: bool = False) -> Iterator[sqlite3.Connection]:
         try:
             private_directory(self.path.parent)
             private_file(self.path)
@@ -84,18 +99,18 @@ class Writing:
             ) from None
 
     @staticmethod
-    def has_rich_text(db):
+    def has_rich_text(db: sqlite3.Connection) -> bool:
         return any(
             column["name"] == "rich_text" for column in db.execute("PRAGMA table_info(revisions)")
         )
 
     @staticmethod
-    def has_brief(db):
+    def has_brief(db: sqlite3.Connection) -> bool:
         return any(
             column["name"] == "brief_version" for column in db.execute("PRAGMA table_info(drafts)")
         )
 
-    def initialize(self, db):
+    def initialize(self, db: sqlite3.Connection) -> None:
         # All DDL runs within one write transaction, including the recheck after lock acquisition.
         db.execute("""
             CREATE TABLE IF NOT EXISTS drafts (
@@ -126,11 +141,11 @@ class Writing:
         """)
 
     @staticmethod
-    def now():
+    def now() -> str:
         return datetime.now(UTC).isoformat()
 
     @staticmethod
-    def text(value, *, allow_empty=False):
+    def text(value: object, *, allow_empty: bool = False) -> str:
         if (
             not isinstance(value, str)
             or (not value.strip() and not allow_empty)
@@ -142,8 +157,8 @@ class Writing:
         return value
 
     @staticmethod
-    def row(db, identifier):
-        row = db.execute(
+    def row(db: sqlite3.Connection, identifier: UUID | str) -> sqlite3.Row:
+        row: sqlite3.Row | None = db.execute(
             "SELECT id,title,version,created_at,updated_at,brief,brief_version "
             "FROM drafts WHERE id=?",
             (str(identifier),),
@@ -152,7 +167,9 @@ class Writing:
             raise ChatError("writing_not_found", "This saved draft was not found.")
         return row
 
-    def document(self, text, rich_text, *, allow_empty=False):
+    def document(
+        self, text: str, rich_text: RichText | JsonObject | None, *, allow_empty: bool = False
+    ) -> tuple[str, RichText | None]:
         text = self.text(text, allow_empty=allow_empty)
         if rich_text is not None:
             try:
@@ -163,7 +180,7 @@ class Writing:
                 raise ChatError("invalid_writing", "Draft text must match its rich text content.")
         return text, rich_text
 
-    def current(self, db, identifier, expected):
+    def current(self, db: sqlite3.Connection, identifier: UUID | str, expected: int) -> sqlite3.Row:
         row = self.row(db, identifier)
         if row["version"] != expected:
             raise ChatError(
@@ -173,7 +190,7 @@ class Writing:
             )
         return row
 
-    def listing(self, limit=20, offset=0):
+    def listing(self, limit: int = 20, offset: int = 0) -> WritingListing:
         if not self.path.exists():
             return {"entries": [], "total_count": 0, "next_offset": None}
         with self.database() as db:
@@ -185,18 +202,20 @@ class Writing:
             ).fetchall()
             return {
                 "entries": [
-                    {**dict(row), "brief": json.loads(row["brief"]) if row["brief"] else None}
+                    TypeAdapter(WritingSummary).validate_python(
+                        {**dict(row), "brief": json.loads(row["brief"]) if row["brief"] else None}
+                    )
                     for row in rows
                 ],
                 "total_count": total,
                 "next_offset": offset + limit if offset + limit < total else None,
             }
 
-    def detail(self, identifier):
+    def detail(self, identifier: UUID | str) -> WritingView:
         with self.database() as db:
             return self.view(db, identifier)
 
-    def view(self, db, identifier):
+    def view(self, db: sqlite3.Connection, identifier: UUID | str) -> WritingView:
         draft = dict(self.row(db, identifier))
         draft["draft_id"] = draft.pop("id")
         draft["brief"] = json.loads(draft["brief"]) if draft["brief"] else None
@@ -235,10 +254,10 @@ class Writing:
             draft["proposal"] = item
         else:
             draft["proposal"] = None
-        return draft
+        return TypeAdapter(WritingView).validate_python(draft)
 
     @staticmethod
-    def revision(db, identifier, version):
+    def revision(db: sqlite3.Connection, identifier: UUID | str, version: int) -> WritingRevision:
         row = db.execute(
             "SELECT version,text,kind,created_at,proposal_id,rich_text FROM revisions "
             "WHERE draft_id=? AND version=?",
@@ -255,9 +274,9 @@ class Writing:
         if rich_text.as_text() != row["text"]:
             raise ChatError("writing_storage_error", "The saved draft text could not be matched.")
         saved["rich_text"] = rich_text.model_dump(exclude_unset=True)
-        return saved
+        return TypeAdapter(WritingRevision).validate_python(saved)
 
-    def version(self, identifier, selector):
+    def version(self, identifier: UUID | str, selector: int | str) -> WritingRevision:
         with self.database() as db:
             draft = self.row(db, identifier)
             version = (
@@ -269,7 +288,7 @@ class Writing:
             )
             return self.revision(db, identifier, version)
 
-    def validate_brief(self, value):
+    def validate_brief(self, value: WritingBrief | JsonObject) -> WritingBrief:
         try:
             brief = WritingBrief.model_validate(value)
         except ValueError:
@@ -279,12 +298,14 @@ class Writing:
         if brief.opportunity_id is not None:
             if self.resolve_opportunity is None:
                 raise ChatError("invalid_writing", "Catalogue targets cannot be resolved.")
-            item = self.resolve_opportunity(brief.opportunity_id)
+            item = self.resolve_opportunity(UUID(str(brief.opportunity_id)))
             brief = brief.model_copy(update={"kind": item.kind, "target_label": item.name[:200]})
         return brief
 
     @staticmethod
-    def record_brief(db, identifier, brief, version, now):
+    def record_brief(
+        db: sqlite3.Connection, identifier: UUID | str, brief: WritingBrief, version: int, now: str
+    ) -> None:
         encoded = brief.model_dump_json()
         db.execute(
             "INSERT INTO writing_briefs (draft_id,version,brief,created_at) VALUES(?,?,?,?)",
@@ -295,7 +316,9 @@ class Writing:
             (encoded, version, now, str(identifier)),
         )
 
-    def update_brief(self, identifier, brief, expected):
+    def update_brief(
+        self, identifier: UUID | str, brief: WritingBrief | JsonObject, expected: int
+    ) -> WritingView:
         brief = self.validate_brief(brief)
         with self.database(write=True) as db:
             row = self.row(db, identifier)
@@ -307,7 +330,13 @@ class Writing:
             self.record_brief(db, identifier, brief, expected + 1, self.now())
             return self.view(db, identifier)
 
-    def create(self, title, text, rich_text=None, brief=None):
+    def create(
+        self,
+        title: str,
+        text: str,
+        rich_text: RichText | JsonObject | None = None,
+        brief: WritingBrief | JsonObject | None = None,
+    ) -> WritingView:
         brief = self.validate_brief(brief) if brief is not None else None
         text, rich_text = self.document(text, rich_text, allow_empty=brief is not None)
         if not isinstance(title, str) or not 1 <= len(title.strip()) <= 120:
@@ -323,7 +352,13 @@ class Writing:
                 self.record_brief(db, identifier, brief, 1, now)
             return self.view(db, identifier)
 
-    def revise(self, identifier, text, expected, rich_text=None):
+    def revise(
+        self,
+        identifier: UUID | str,
+        text: str,
+        expected: int,
+        rich_text: RichText | JsonObject | None = None,
+    ) -> WritingView:
         text, rich_text = self.document(text, rich_text)
         with self.database(write=True) as db:
             draft = self.current(db, identifier, expected)
@@ -336,7 +371,16 @@ class Writing:
             return self.view(db, identifier)
 
     @staticmethod
-    def insert_revision(db, identifier, version, text, rich_text, kind, now, proposal=None):
+    def insert_revision(
+        db: sqlite3.Connection,
+        identifier: UUID | str,
+        version: int,
+        text: str,
+        rich_text: RichText | None,
+        kind: str,
+        now: str,
+        proposal: str | None = None,
+    ) -> None:
         db.execute(
             "INSERT INTO revisions (draft_id,version,text,kind,created_at,proposal_id,rich_text) "
             "VALUES(?,?,?,?,?,?,?)",
@@ -351,14 +395,23 @@ class Writing:
             ),
         )
 
-    def add_revision(self, db, identifier, version, text, rich_text, kind, proposal=None):
+    def add_revision(
+        self,
+        db: sqlite3.Connection,
+        identifier: UUID | str,
+        version: int,
+        text: str,
+        rich_text: RichText | None,
+        kind: str,
+        proposal: str | None = None,
+    ) -> None:
         now = self.now()
         self.insert_revision(db, identifier, version, text, rich_text, kind, now, proposal)
         db.execute(
             "UPDATE drafts SET version=?,updated_at=? WHERE id=?", (version, now, str(identifier))
         )
 
-    def propose(self, identifier, expected):
+    def propose(self, identifier: UUID | str, expected: int) -> WritingView:
         with self.database(write=True) as db:
             draft = self.current(db, identifier, expected)
             text = self.revision(db, identifier, draft["version"])["text"]
@@ -376,7 +429,9 @@ class Writing:
             )
             return self.view(db, identifier)
 
-    def decide(self, identifier, proposal_id, expected, decision):
+    def decide(
+        self, identifier: UUID | str, proposal_id: UUID | str, expected: int, decision: str
+    ) -> WritingView:
         if decision not in {"accept", "reject"}:
             raise ChatError("invalid_writing", "Choose accept or reject explicitly.")
         with self.database(write=True) as db:

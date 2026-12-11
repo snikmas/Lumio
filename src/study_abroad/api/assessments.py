@@ -1,11 +1,17 @@
 """Same-origin, receipt-protected assessment endpoints."""
 
+from collections.abc import Callable
 from uuid import UUID
 
 from fastapi import APIRouter, Query
+from fastapi.encoders import jsonable_encoder
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
+from study_abroad.api.contracts import Respond
+from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.assessments import Assessments
+from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.domain.assessments import AssessmentKind
 
 
@@ -25,11 +31,19 @@ class Run(Input):
     consent: bool = Field(strict=True)
 
 
-def create_assessments_router(workspace, settings, respond, *, service=None):
+def create_assessments_router(
+    workspace: BrowserWorkspace,
+    settings: RuntimeSettings,
+    respond: Respond,
+    *,
+    service: Assessments | None = None,
+) -> APIRouter:
     router = APIRouter()
     service = service or Assessments(workspace, settings)
 
-    def mutate(body, scope, operation, execute):
+    def mutate[T](
+        body: Input, scope: str, operation: str, execute: Callable[[], T]
+    ) -> JSONResponse:
         return respond(
             workspace.mutate(
                 str(body.action_id),
@@ -41,7 +55,7 @@ def create_assessments_router(workspace, settings, respond, *, service=None):
         )
 
     @router.post("/api/assessments/preview")
-    def preview(body: Preview):
+    def preview(body: Preview) -> JSONResponse:
         return mutate(
             body,
             "assessments",
@@ -50,7 +64,7 @@ def create_assessments_router(workspace, settings, respond, *, service=None):
         )
 
     @router.post("/api/assessments/{identifier}/run")
-    def run(identifier: UUID, body: Run):
+    def run(identifier: UUID, body: Run) -> JSONResponse:
         return mutate(
             body,
             f"assessment:{identifier}",
@@ -64,14 +78,20 @@ def create_assessments_router(workspace, settings, respond, *, service=None):
         draft_id: UUID | None = None,
         limit: int = Query(default=20, ge=1, le=100),
         offset: int = Query(default=0, ge=0),
-    ):
-        return {
-            "ok": True,
-            "data": service.listing(kind=kind, draft_id=draft_id, limit=limit, offset=offset),
-        }
+    ) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": service.listing(
+                        kind=kind, draft_id=draft_id, limit=limit, offset=offset
+                    ),
+                }
+            )
+        )
 
     @router.get("/api/assessments/{identifier}")
-    def detail(identifier: UUID):
-        return {"ok": True, "data": service.detail(identifier)}
+    def detail(identifier: UUID) -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": service.detail(identifier)}))
 
     return router

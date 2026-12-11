@@ -10,10 +10,11 @@ from rich.padding import Padding
 from rich.table import Table
 from rich.text import Text
 
+from study_abroad.clients.terminal.streams import terminal_stream
 from study_abroad.infrastructure.local_activity import safe_text
 
 
-def safe_markdown(content, *, style="none"):
+def safe_markdown(content: str, *, style: str = "none") -> Markdown:
     document = Markdown(content, justify="left", hyperlinks=False, style=style)
     pending = list(document.parsed)
     while pending:
@@ -28,10 +29,8 @@ def safe_markdown(content, *, style="none"):
     return document
 
 
-def terminal_console():
-    stream = sys.stdout
-    while hasattr(stream, "stream"):
-        stream = stream.stream
+def terminal_console() -> Console:
+    stream = terminal_stream(sys.stdout)
     size = shutil.get_terminal_size((80, 24))
     width = max(1, size.columns - 1)
     plain = "NO_COLOR" in os.environ or os.environ.get("TERM") == "dumb"
@@ -49,11 +48,11 @@ def terminal_console():
     return console
 
 
-def timestamp(elapsed):
+def timestamp(elapsed: float | None) -> str:
     return f"{elapsed:05.2f}  " if elapsed is not None else ""
 
 
-def show_event(label, text="", *, elapsed=None):
+def show_event(label: str, text: str = "", *, elapsed: float | None = None) -> None:
     console = terminal_console()
     prefix = timestamp(elapsed)
     body = Text(f"<{label}> " + safe_text(text))
@@ -68,14 +67,14 @@ def show_event(label, text="", *, elapsed=None):
     console.file.flush()
 
 
-def show_detail(text):
+def show_detail(text: str) -> None:
     console = terminal_console()
     indent = min(7, max(0, console.width - 1))
     console.print(Padding(Text(safe_text(text)), (0, 0, 0, indent)))
     console.file.flush()
 
 
-def show_message(role, content, *, elapsed=None):
+def show_message(role: str, content: str, *, elapsed: float | None = None) -> None:
     # Only this renderer owns styling; untrusted text never supplies ANSI.
     content = safe_text(content)
     console = terminal_console()

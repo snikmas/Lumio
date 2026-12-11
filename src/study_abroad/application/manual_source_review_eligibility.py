@@ -1,6 +1,18 @@
 """Availability policy shared by research projections and source-review saves."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from uuid import UUID
+
+from study_abroad.application.preparation_workflows import PreparationWorkflow
+from study_abroad.domain.models import Application
 from study_abroad.domain.workflow import Submission
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.research_jobs import ResearchJob
+
 
 SOURCE_REVIEW_FAILURES = frozenset(
     {
@@ -16,7 +28,9 @@ SOURCE_REVIEW_FAILURES = frozenset(
 )
 
 
-def manual_review_candidate(job, workflow, *, active=False):
+def manual_review_candidate(
+    job: ResearchJob, workflow: PreparationWorkflow, *, active: bool = False
+) -> bool:
     if (
         job.configuration.provider == "fixture"
         or active
@@ -29,7 +43,9 @@ def manual_review_candidate(job, workflow, *, active=False):
     return job.state == "completed" and workflow.result_application_id is not None
 
 
-def manual_review_available(job, workflow, application=None):
+def manual_review_available(
+    job: ResearchJob, workflow: PreparationWorkflow, application: Application | None = None
+) -> bool:
     return manual_review_candidate(job, workflow) and (
         job.state != "completed"
         or (
@@ -43,7 +59,7 @@ def manual_review_available(job, workflow, application=None):
     )
 
 
-def manual_review_edit_block(tx, application_id):
+def manual_review_edit_block(tx: WorkflowTransaction, application_id: UUID) -> str | None:
     state = tx.preparation(application_id)
     submissions = tx.list("submission", Submission, application_id)
     if state.paused or any(

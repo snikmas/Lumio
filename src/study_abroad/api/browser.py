@@ -2,23 +2,26 @@
 
 import hashlib
 import secrets
+from collections.abc import Mapping
 from datetime import date
 from functools import partial
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from urllib.parse import unquote, urlsplit
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from fastapi import FastAPI, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from fastapi.responses import FileResponse, JSONResponse, Response
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 from starlette.concurrency import run_in_threadpool
+from starlette.middleware.base import RequestResponseEndpoint
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.api.ai_settings import create_settings_router
 from study_abroad.api.application_documents import create_application_documents_router
 from study_abroad.api.assessments import create_assessments_router
+from study_abroad.api.contracts import JsonObject, error_code, supported_document_kind
 from study_abroad.api.deadline_notifications import create_deadline_notifications_router
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.api.document_library import create_document_library_router
@@ -43,6 +46,7 @@ from study_abroad.application.errors import (
     RecordNotFound,
 )
 from study_abroad.application.home_journey import update_lifecycle
+from study_abroad.application.sessions import ChatSessions
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
 from study_abroad.infrastructure import chinese_translation
@@ -63,7 +67,7 @@ class LifecycleUpdate(Input):
     value: Annotated[str, Field(max_length=1000)] | bool | None
 
     @model_validator(mode="after")
-    def validate_value(self):
+    def validate_value(self) -> Self:
         if self.operation == "applicant_reported":
             if type(self.value) is not bool:
                 raise ValueError("Applicant report requires a boolean.")
@@ -114,11 +118,11 @@ class ChatAction(Input):
         Literal["start", "activate", "answer", "retry", "save", "revise", "continue", "refresh"]
         | None
     ) = None
-    arguments: dict = Field(default_factory=dict)
+    arguments: JsonObject = Field(default_factory=dict)
 
     @field_validator("arguments")
     @classmethod
-    def validate_preference_arguments(cls, value, info):
+    def validate_preference_arguments(cls, value: JsonObject, info: ValidationInfo) -> JsonObject:
         if info.data.get("operation") in {"confirm_preference", "dismiss_preference"}:
             return PreferenceReview.model_validate(value).model_dump()
         return value
@@ -142,7 +146,7 @@ class ConfirmedInput(Input):
 
     @field_validator("confirmed")
     @classmethod
-    def explicit_confirmation(cls, value):
+    def explicit_confirmation(cls, value: bool) -> bool:
         if value is not True:
             raise ValueError("Explicit confirmation is required.")
         return value
@@ -167,8 +171,8 @@ class ApplyProfileSnapshot(ConfirmedInput):
     expected_application_version: int = Field(ge=1, strict=True)
 
 
-def response(result):
-    code = result.get("error", {}).get("code") if not result.get("ok") else None
+def response(result: Mapping[str, object]) -> JSONResponse:
+    code = error_code(result)
     status = (
         404
         if code
@@ -188,7 +192,13 @@ def response(result):
     return JSONResponse(jsonable_encoder(result), status_code=status)
 
 
-def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None):
+def create_browser_app(
+    runtime: ChatSessions,
+    *,
+    origins: set[str],
+    api_port: int = 8769,
+    runtime_settings: RuntimeSettings | None = None,
+) -> FastAPI:
     if not origins or any(
         urlsplit(origin).scheme != "http"
         or urlsplit(origin).hostname not in {"127.0.0.1", "localhost"}
@@ -197,8 +207,13 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     ):
         raise ValueError("Use exact loopback HTTP browser origins without a path.")
     workspace = BrowserWorkspace(runtime)
-    app = FastAPI(title="启程 local workspace", docs_url=None, redoc_url=None,
-                  openapi_url=None, lifespan=gmail_lifespan)
+    app = FastAPI(
+        title="启程 local workspace",
+        docs_url=None,
+        redoc_url=None,
+        openapi_url=None,
+        lifespan=gmail_lifespan,
+    )
     app.state.workspace = workspace
     app.include_router(create_application_documents_router(workspace, response))
     app.state.gmail = create_pilot(workspace, api_port)
@@ -213,15 +228,15 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     app.include_router(create_manual_source_review_router(settings, workspace, response))
     app.include_router(create_portal_pilot_router(workspace, response))
 
-    def chat_workspace(identifier):
+    def chat_workspace(identifier: str) -> BrowserWorkspace:
         return BrowserWorkspace(settings.for_chat(identifier))
 
     app.include_router(create_discovery_router(runtime))
     app.include_router(create_deadline_notifications_router(workspace))
 
     @app.get("/api/plan")
-    def application_plan():
-        return {"ok": True, "data": workspace.application_plan()}
+    def application_plan() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": workspace.application_plan()}))
 
     # Ephemeral browser authority is separate from persistent chat IDs. Restart
     # requires a fresh same-origin bootstrap, never replay of a mutation.
@@ -232,8 +247,8 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
     }
 
     @app.middleware("http")
-    async def protect(request, call_next):
-        def deny(message, status=403):
+    async def protect(request: Request, call_next: RequestResponseEndpoint) -> Response:
+        def deny(message: str, status: int = 403) -> JSONResponse:
             return JSONResponse(
                 {"ok": False, "error": {"code": "browser_access_denied", "message": message}},
                 status_code=status,
@@ -251,14 +266,18 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         if callback:
             # Direct API callback only. One-use state + S256 replaces browser
             # cookie/CSRF authority on this exact route, never on other APIs.
-            if (request.headers.get("host") != f"127.0.0.1:{api_port}"
-                    or forwarded is not None
-                    or not app.state.gmail.valid_callback(
-                        callback_parameters(request.scope).get("state")
-                    )):
+            if (
+                request.headers.get("host") != f"127.0.0.1:{api_port}"
+                or forwarded is not None
+                or not app.state.gmail.valid_callback(
+                    callback_parameters(request.scope).get("state")
+                )
+            ):
                 return callback_response(status_code=403)
         if not callback and request.headers.get("sec-fetch-site") not in {
-            None, "same-origin", "none"
+            None,
+            "same-origin",
+            "none",
         }:
             return deny("Use the local workspace page.")
         bootstrap = request.url.path == "/api/bootstrap" and request.method == "GET"
@@ -301,7 +320,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         return result
 
     @app.exception_handler(RequestValidationError)
-    async def invalid(request, error):
+    async def invalid(request: Request, error: RequestValidationError) -> JSONResponse:
         if request.url.path.endswith("/research-jobs") and any(
             item["loc"] == ("body", "request", "intake") for item in error.errors()
         ):
@@ -329,7 +348,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             status_code=422,
         )
 
-    async def known_error(_request, error):
+    async def known_error(_request: Request, error: Exception) -> JSONResponse:
         return response(safe_failure(error))
 
     for error_type in (
@@ -343,7 +362,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         app.add_exception_handler(error_type, known_error)
 
     @app.exception_handler(Exception)
-    async def unexpected(_request, _error):
+    async def unexpected(_request: Request, _error: Exception) -> JSONResponse:
         return JSONResponse(
             {
                 "ok": False,
@@ -359,7 +378,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.get("/api/bootstrap")
-    def bootstrap():
+    def bootstrap() -> JSONResponse:
         result = JSONResponse(
             {
                 "ok": True,
@@ -378,16 +397,20 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         return result
 
     @app.post("/api/display/chinese")
-    def display_chinese(body: DisplayTranslation):
-        return {"ok": True, "data": chinese_translation.translate_display(body.texts)}
+    def display_chinese(body: DisplayTranslation) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder(
+                {"ok": True, "data": chinese_translation.translate_display(body.texts)}
+            )
+        )
 
     @app.get("/api/home/journey")
-    def home_journey():
-        return {"ok": True, "data": workspace.home_journey()}
+    def home_journey() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": workspace.home_journey()}))
 
     @app.put("/api/applications/{identifier}/lifecycle")
-    def application_lifecycle(identifier: UUID, body: LifecycleUpdate):
-        value = body.value
+    def application_lifecycle(identifier: UUID, body: LifecycleUpdate) -> JSONResponse:
+        value: str | bool | date | None = body.value
         if body.operation == "follow_up" and isinstance(value, str):
             value = date.fromisoformat(value)
         fingerprint = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
@@ -395,28 +418,30 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             row = update_lifecycle(
                 service,
                 identifier,
-                body.action_id,
+                str(body.action_id),
                 body.expected_version,
                 body.operation,
                 value,
                 fingerprint,
             )
-        return {"ok": True, "data": row}
+        return JSONResponse(jsonable_encoder({"ok": True, "data": row}))
 
     @app.get("/api/applications")
-    def applications():
-        return {"ok": True, "data": workspace.application_list()}
+    def applications() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": workspace.application_list()}))
 
     @app.get("/api/applications/{identifier}")
-    def application(identifier: UUID):
-        return {"ok": True, "data": workspace.application_detail(str(identifier))}
+    def application(identifier: UUID) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder({"ok": True, "data": workspace.application_detail(str(identifier))})
+        )
 
     @app.get("/api/profile")
-    def profile():
-        return {"ok": True, "data": workspace.profile.get()}
+    def profile() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": workspace.profile.get()}))
 
     @app.put("/api/profile")
-    def save_profile(body: SaveProfile):
+    def save_profile(body: SaveProfile) -> JSONResponse:
         return response(
             workspace.mutate(
                 str(body.action_id),
@@ -428,7 +453,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.post("/api/profile/documents")
-    def link_profile_document(body: LinkProfileDocument):
+    def link_profile_document(body: LinkProfileDocument) -> JSONResponse:
         return response(
             workspace.mutate(
                 str(body.action_id),
@@ -444,11 +469,13 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.get("/api/applications/{identifier}/profile-snapshot")
-    def profile_snapshot(identifier: UUID):
-        return {"ok": True, "data": workspace.profile.preview(identifier)}
+    def profile_snapshot(identifier: UUID) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder({"ok": True, "data": workspace.profile.preview(identifier)})
+        )
 
     @app.post("/api/applications/{identifier}/profile-snapshot")
-    def apply_profile_snapshot(identifier: UUID, body: ApplyProfileSnapshot):
+    def apply_profile_snapshot(identifier: UUID, body: ApplyProfileSnapshot) -> JSONResponse:
         return response(
             workspace.mutate(
                 str(body.action_id),
@@ -464,16 +491,20 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.get("/api/chats")
-    def chats(application_id: UUID | None = None):
-        return {
-            "ok": True,
-            "data": runtime.browser_summaries(
-                application_id=str(application_id) if application_id is not None else None
-            ),
-        }
+    def chats(application_id: UUID | None = None) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": runtime.browser_summaries(
+                        application_id=str(application_id) if application_id is not None else None
+                    ),
+                }
+            )
+        )
 
     @app.post("/api/chats")
-    def create_chat(body: CreateChat):
+    def create_chat(body: CreateChat) -> JSONResponse:
         payload = body.model_dump(mode="json", exclude={"reservation"})
         reservation_id = None
         if body.reservation:
@@ -492,28 +523,33 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
             )
         )
 
-    def chat_action_receipt(action_id: UUID, scope: str):
+    def chat_action_receipt(action_id: UUID, scope: str) -> JSONResponse:
         receipt = workspace.actions.lookup(str(action_id), scope)
         if receipt is None:
             raise ChatError("action_not_found", "No saved receipt was found for this request.")
-        return {"ok": True, "data": receipt}
+        return JSONResponse(jsonable_encoder({"ok": True, "data": receipt}))
 
     @app.get("/api/chats/actions/{action_id}")
-    def create_receipt(action_id: UUID):
+    def create_receipt(action_id: UUID) -> JSONResponse:
         return chat_action_receipt(action_id, "chats")
 
     @app.get("/api/chats/{identifier}/actions/{action_id}")
-    def chat_receipt(identifier: UUID, action_id: UUID):
+    def chat_receipt(identifier: UUID, action_id: UUID) -> JSONResponse:
         return chat_action_receipt(action_id, str(identifier))
 
     @app.get("/api/chats/{identifier}")
-    def chat(identifier: UUID):
-        return {"ok": True, "data": chat_workspace(str(identifier)).chat_view(str(identifier))}
+    def chat(identifier: UUID) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder(
+                {"ok": True, "data": chat_workspace(str(identifier)).chat_view(str(identifier))}
+            )
+        )
 
     @app.post("/api/chats/{identifier}/actions")
-    def act(identifier: UUID, body: ChatAction):
+    def act(identifier: UUID, body: ChatAction) -> JSONResponse:
         payload = body.model_dump(mode="json")
-        operation = payload.pop("operation")
+        operation = body.operation
+        payload.pop("operation")
         # Omit the new optional field for unchanged request fingerprints.
         if body.reply_language is None:
             payload.pop("reply_language")
@@ -546,33 +582,36 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         )
 
     @app.post("/api/chats/{identifier}/stop")
-    def stop(identifier: UUID):
+    def stop(identifier: UUID) -> JSONResponse:
         # Stopping is a repeatable control and must remain reachable during a turn.
         stopped = settings.for_chat(str(identifier)).stop_turn(str(identifier))
         if stopped["status"] != "stopping":
             workspace.actions.interrupt_abandoned(
                 str(identifier), operations=("message", "continue")
             )
-        return {"ok": True, "data": {"session_id": str(identifier)}}
+        return JSONResponse(jsonable_encoder({"ok": True, "data": {"session_id": str(identifier)}}))
 
     @app.post("/api/chats/{identifier}/cancel-work")
-    def cancel_work(identifier: UUID):
+    def cancel_work(identifier: UUID) -> JSONResponse:
         stopped = settings.for_chat(str(identifier)).stop(str(identifier))
         if stopped["status"] != "stopping":
             workspace.actions.interrupt_abandoned(str(identifier))
-        return {"ok": True, "data": {"session_id": str(identifier)}}
+        return JSONResponse(jsonable_encoder({"ok": True, "data": {"session_id": str(identifier)}}))
 
-    @app.put("/api/chats/{identifier}/consent")
-    def consent(identifier: UUID, body: Consent):
+    @app.put("/api/chats/{identifier}/consent", response_model=None)
+    def consent(identifier: UUID, body: Consent) -> JSONResponse:
         scope = str(identifier)
         if not body.granted:
             settings.for_chat(scope).consent(scope, granted=False)
-            return {"ok": True, "data": {"granted": False}}
+            return JSONResponse(jsonable_encoder({"ok": True, "data": {"granted": False}}))
+        expected_route = body.expected_route
+        expected_revision = body.expected_consent_revision
+        expected_context = body.expected_context
         if (
             body.action_id is None
-            or body.expected_route is None
-            or body.expected_consent_revision is None
-            or body.expected_context is None
+            or expected_route is None
+            or expected_revision is None
+            or expected_context is None
         ):
             raise ChatError(
                 "consent_context_required", "Reload the chat before granting cloud consent."
@@ -585,25 +624,25 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
                 body.model_dump(mode="json", exclude={"action_id"}),
                 lambda: settings.for_chat(scope).grant_consent(
                     scope,
-                    expected_route=body.expected_route,
-                    expected_revision=body.expected_consent_revision,
-                    expected_context=body.expected_context,
+                    expected_route=expected_route,
+                    expected_revision=expected_revision,
+                    expected_context=expected_context,
                 ),
             )
         )
 
     @app.get("/api/documents")
-    def documents():
-        return {"ok": True, "data": workspace.document_list()}
+    def documents() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": workspace.document_list()}))
 
     @app.post("/api/documents")
-    async def upload(request: Request):
+    async def upload(request: Request) -> JSONResponse:
         try:
             action_id = str(UUID(request.headers.get("x-action-id", "")))
         except ValueError:
             raise ChatError("invalid_action", "Supply a stable upload action ID.") from None
         kind = request.headers.get("x-document-kind", "other")
-        if kind not in {"transcript", "language_test", "identity", "statement", "cv", "other"}:
+        if not supported_document_kind(kind):
             raise ChatError("invalid_document", "Select a supported document kind.")
         content = bytearray()
         async for chunk in request.stream():
@@ -631,7 +670,7 @@ def create_browser_app(runtime, *, origins, api_port=8769, runtime_settings=None
         return response(result)
 
     @app.get("/api/documents/{identifier}/download")
-    def download(identifier: UUID):
+    def download(identifier: UUID) -> FileResponse:
         path, filename = workspace.download(str(identifier))
         return FileResponse(
             path,

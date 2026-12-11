@@ -13,7 +13,7 @@ import tempfile
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, TypedDict
 
 from pydantic import (
     AwareDatetime,
@@ -30,7 +30,13 @@ from study_abroad.application.preparation_contracts import (
     InspectionCoverage,
     intake_evidence_relation,
 )
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
+
+
+class ResearchFailureMetadata(TypedDict, total=False):
+    previous_evidence_available: bool | None
+    cached_evidence_stale: bool | None
 
 
 class InspectionModel(BaseModel):
@@ -67,7 +73,9 @@ class ResearchFailure(RuntimeError):
     text, request payloads, credentials, or raw retrieved instructions.
     """
 
-    def __init__(self, code: str, message: str, *, metadata: dict | None = None):
+    def __init__(
+        self, code: str, message: str, *, metadata: ResearchFailureMetadata | None = None
+    ) -> None:
         super().__init__(message)
         self.code = code
         self.metadata = metadata or {}
@@ -75,7 +83,7 @@ class ResearchFailure(RuntimeError):
 
 class InspectionResult(InspectionModel):
     draft: ApplicationDraft
-    provenance: dict
+    provenance: JsonObject
 
 
 class LiveProgrammeInspectionService:
@@ -217,7 +225,9 @@ class LiveProgrammeInspectionService:
         if require_fresh and not self._fresh(result, now):
             raise ResearchFailure("stale_evidence", "Retrieved evidence is stale or future-dated.")
 
-    def _result(self, result: ResearchResult, intake: str | None, *, reused: bool):
+    def _result(
+        self, result: ResearchResult, intake: str | None, *, reused: bool
+    ) -> InspectionResult:
         warnings = result.warnings + (
             ["Requested intake remains unestablished; this draft is provisional."]
             if intake is not None
@@ -235,7 +245,7 @@ class LiveProgrammeInspectionService:
                 "reused": reused,
                 "requested_intake": intake,
                 "checked_at": min(p.checked_at for p in result.pages).isoformat(),
-                "warnings": warnings,
+                "warnings": [value for value in warnings],
                 "requirements_exhaustive": False,
                 "validation_limit": "Provenance and structure checks do not prove semantic truth.",
                 "coverage": InspectionCoverage().model_dump(mode="json"),
@@ -246,7 +256,7 @@ class LiveProgrammeInspectionService:
         path = self._cache_file(key)
         if key in self._cache:
             return self._cache[key].model_copy(deep=True)
-        if self.cache_path is None:
+        if path is None:
             return None
         try:
             if path.stat().st_size > 4_000_000:
@@ -278,6 +288,7 @@ class LiveProgrammeInspectionService:
     def _write_cache(self, key: str, result: ResearchResult) -> None:
         if self.cache_path is not None:
             path = self._cache_file(key)
+            assert path is not None
             self.cache_path.mkdir(parents=True, exist_ok=True)
             descriptor, temporary = tempfile.mkstemp(dir=self.cache_path, prefix=".evidence-")
             try:

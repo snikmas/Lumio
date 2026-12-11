@@ -7,11 +7,11 @@ import sqlite3
 from collections.abc import Callable, Collection, Iterator
 from contextlib import closing, contextmanager
 from pathlib import Path
-from typing import TypedDict
 
 from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.domain.chat_records import ActionReceipt as ActionReceipt
 from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.infrastructure.private_files import (
     private_directory,
@@ -19,15 +19,6 @@ from study_abroad.infrastructure.private_files import (
     private_file,
     private_sidecars,
 )
-
-
-class ActionReceipt(TypedDict):
-    id: str
-    operation: str
-    state: str
-    created_at: str
-    result: JsonObject | None
-
 
 _receipt = TypeAdapter(ActionReceipt)
 

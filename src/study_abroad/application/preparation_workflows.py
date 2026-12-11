@@ -1,6 +1,8 @@
 """Durable preparation task contracts; activation is independent of progress."""
 
-from typing import Annotated, Literal
+from __future__ import annotations
+
+from typing import Annotated, Literal, Self, TypedDict, Unpack
 from urllib.parse import urldefrag
 from uuid import UUID
 
@@ -14,7 +16,23 @@ from study_abroad.application.preparation_contracts import (
     PreparationPreviewData,
     intake_identity,
 )
-from study_abroad.domain.models import SourceMode
+from study_abroad.domain.models import ProgrammeTarget, SourceMode
+
+
+class WorkflowChanges(TypedDict, total=False):
+    request: InspectProgrammeRequest
+    request_revision: int
+    retry_count: int
+    artifact_ref: UUID | None
+    pending_clarification: PendingQuestion | None
+    last_error_code: str | None
+    last_failure: PreparationError | None
+    attempt_scope: str | None
+    attempt_started: bool | None
+    result_application_id: UUID | None
+    expected_application_version: int | None
+    label: str | None
+
 
 Revision = Annotated[StrictInt, Field(ge=1)]
 Phase = Literal[
@@ -30,7 +48,9 @@ Phase = Literal[
 MAX_RESEARCH_RETRIES = 2
 
 
-def research_scope(request: InspectProgrammeRequest, saved_target=None):
+def research_scope(
+    request: InspectProgrammeRequest, saved_target: ProgrammeTarget | None = None
+) -> tuple[str | None, str | None]:
     """Only changes affecting B1 inspection establish a new research attempt scope."""
     url = request.source_url or (saved_target.candidate_url if saved_target else None)
     intake = request.intake or (saved_target.intake if saved_target else None)
@@ -46,7 +66,7 @@ class StartPreparationRequest(InspectProgrammeRequest):
 
 
 class PreparationWorkflowError(ValueError):
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str) -> None:
         super().__init__(message)
         self.code = code
 
@@ -77,7 +97,7 @@ class PreparationWorkflow(ContractModel):
     attempt_started: StrictBool | None = None
 
     @model_validator(mode="after")
-    def consistent(self):
+    def consistent(self) -> Self:
         if (self.phase == "awaiting_clarification") != (self.pending_clarification is not None):
             raise ValueError("Clarification phase must identify its pending question.")
         if self.phase in {"preview_ready", "completed"} and self.artifact_ref is None:
@@ -114,7 +134,9 @@ TRANSITIONS = {
 }
 
 
-def transition(workflow: PreparationWorkflow, phase: Phase, **changes) -> PreparationWorkflow:
+def transition(
+    workflow: PreparationWorkflow, phase: Phase, **changes: Unpack[WorkflowChanges]
+) -> PreparationWorkflow:
     if phase not in TRANSITIONS[workflow.phase]:
         raise PreparationWorkflowError(
             "invalid_transition", "This task cannot make that transition."
@@ -158,7 +180,7 @@ class PreparationControlRequest(ContractModel):
     request: InspectProgrammeRequest | None = None
 
     @model_validator(mode="after")
-    def action_fields(self):
+    def action_fields(self) -> Self:
         allowed, required = {
             "list": (set(), set()),
             "show": ({"selector"}, set()),

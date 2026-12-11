@@ -7,6 +7,7 @@ from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 from pydantic import BaseModel, ConfigDict, model_validator
 
+from study_abroad.agent.contracts import JsonObject, runtime_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import preparation
 from study_abroad.application.errors import (
@@ -46,7 +47,7 @@ class SaveApplicationDraft(ApplicationDraft):
 
     @model_validator(mode="before")
     @classmethod
-    def accept_domain_draft(cls, value):
+    def accept_domain_draft(cls, value: object) -> object:
         return value.model_dump() if isinstance(value, ApplicationDraft) else value
 
 
@@ -67,28 +68,28 @@ def build_preparation_tools(
 
     def inspect_programme(
         config: RunnableConfig,
-        source_url=None,
-        intake=None,
-        refresh=False,
-        allow_provisional=False,
-        application_id=None,
-    ):
-        selected = config.get("configurable", {}).get("selected_application_id")
+        source_url: str | None = None,
+        intake: str | None = None,
+        refresh: bool = False,
+        allow_provisional: bool = False,
+        application_id: UUID | None = None,
+    ) -> JsonObject:
+        selected = runtime_context(config).get("selected_application_id")
         return prepare_programme(
-            InspectProgrammeRequest(
-                source_url=source_url,
-                intake=intake,
-                refresh=refresh,
-                allow_provisional=allow_provisional,
-                application_id=application_id,
-            ),
+            {
+                "source_url": source_url,
+                "intake": intake,
+                "refresh": refresh,
+                "allow_provisional": allow_provisional,
+                "application_id": application_id,
+            },
             repository=repository,
             source_adapter=source_adapter,
             inspection_service=inspection_service,
             selected_application_id=selected,
         ).model_dump(mode="json")
 
-    def preview_preparation(draft: ApplicationDraft):
+    def preview_preparation(draft: ApplicationDraft) -> JsonObject:
         validated = preparation.preview_preparation(draft)
         return {
             "ok": True,
@@ -101,7 +102,7 @@ def build_preparation_tools(
             },
         }
 
-    def save_application(draft: ApplicationDraft):
+    def save_application(draft: ApplicationDraft) -> JsonObject:
         try:
             application_id = (
                 save_handler(draft)
@@ -199,5 +200,5 @@ def build_preparation_tools(
     ]
 
 
-def _failure(code: str, message: str) -> dict:
+def _failure(code: str, message: str) -> JsonObject:
     return {"ok": False, "error": {"code": code, "message": message}}

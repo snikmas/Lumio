@@ -4,9 +4,12 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Query
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from study_abroad.api.contracts import Respond
+from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.document_library import DocumentLibrary
 
 
@@ -21,7 +24,7 @@ class RenameDocument(DocumentAction):
 
     @field_validator("display_name")
     @classmethod
-    def validate_name(cls, value):
+    def validate_name(cls, value: str) -> str:
         value = value.strip()
         if not value or any(ord(character) < 32 or ord(character) == 127 for character in value):
             raise ValueError("Use a nonempty name on one line.")
@@ -33,16 +36,16 @@ class SaveExport(DocumentAction):
     format: Literal["docx", "pdf", "txt"]
 
 
-def create_document_library_router(workspace, respond):
+def create_document_library_router(workspace: BrowserWorkspace, respond: Respond) -> APIRouter:
     router = APIRouter()
     service = DocumentLibrary(workspace)
 
     @router.get("/api/library")
-    def listing():
-        return {"ok": True, "data": service.listing()}
+    def listing() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": service.listing()}))
 
     @router.put("/api/documents/{identifier}/display-name")
-    def rename(identifier: UUID, body: RenameDocument):
+    def rename(identifier: UUID, body: RenameDocument) -> JSONResponse:
         return respond(
             service.rename(
                 identifier, body.action_id, body.display_name, body.expected_metadata_version
@@ -50,7 +53,7 @@ def create_document_library_router(workspace, respond):
         )
 
     @router.get("/api/documents/{identifier}/preview")
-    def preview(identifier: UUID, page: int = Query(default=1, ge=1, le=100)):
+    def preview(identifier: UUID, page: int = Query(default=1, ge=1, le=100)) -> Response:
         result = service.preview(identifier, page)
         if result is None:
             return JSONResponse(
@@ -77,7 +80,7 @@ def create_document_library_router(workspace, respond):
         )
 
     @router.post("/api/writing/{identifier}/library")
-    def save_export(identifier: UUID, body: SaveExport):
+    def save_export(identifier: UUID, body: SaveExport) -> JSONResponse:
         return respond(service.save_export(identifier, body.action_id, body.version, body.format))
 
     return router

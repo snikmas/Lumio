@@ -16,7 +16,7 @@ from study_abroad.domain.writing_rich_text import RichText
 CHINESE_SAMPLE = "知渡写作示例"
 
 
-def _sample_pdf():
+def _sample_pdf() -> bytes:
     # A one-page PDF independent of LibreOffice, so PDF preview can be checked
     # even on a machine where Writing PDF export is unavailable.
     objects = (
@@ -37,7 +37,7 @@ def _sample_pdf():
     return bytes(pdf)
 
 
-def render_capabilities():
+def render_capabilities() -> list[tuple[str, str | None]]:
     """Return each capability and a fixed diagnostic when it is unavailable."""
     with TemporaryDirectory(dir="/tmp", prefix="lumio-render-check-") as temporary:
         directory = Path(temporary)
@@ -61,7 +61,9 @@ def render_capabilities():
         try:
             _pdf_fonts(RichText.from_text(CHINESE_SAMPLE), directory)
         except (LocalRenderError, OSError, ValueError):
-            export_error = "Install fontconfig and Chinese fonts such as fonts-noto-cjk."
+            export_error: str | None = (
+                "Install fontconfig and Chinese fonts such as fonts-noto-cjk."
+            )
         else:
             export_error = None
             try:

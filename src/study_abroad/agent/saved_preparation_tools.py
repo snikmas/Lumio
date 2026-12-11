@@ -1,9 +1,13 @@
 """Thin tools over shared saved-preparation access; no paths or caller claims."""
 
+from collections.abc import Callable
 from uuid import uuid4
 
 from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import BaseTool
+from pydantic import JsonValue
 
+from study_abroad.agent.contracts import JsonObject, SavedPreparationAccess, runtime_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application.saved_preparation import REQUESTS
 
@@ -32,10 +36,10 @@ DESCRIPTIONS = {
 }
 
 
-def build_saved_preparation_tools(access):
-    def bind(operation):
-        def execute(config: RunnableConfig, **arguments):
-            context = config.get("configurable", {})
+def build_saved_preparation_tools(access: SavedPreparationAccess) -> list[BaseTool]:
+    def bind(operation: str) -> Callable[..., JsonObject]:
+        def execute(config: RunnableConfig, **arguments: JsonValue) -> JsonObject:
+            context = runtime_context(config)
             chat_id = context.get("thread_id")
             return access(
                 operation,

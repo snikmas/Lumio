@@ -1,5 +1,27 @@
 """Local document metadata, safe previews and fixed saved writing exports."""
 
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import TYPE_CHECKING
+from uuid import UUID
+
+from pydantic import TypeAdapter
+
+from study_abroad.application.support_views import (
+    DocumentListing,
+    DocumentMutation,
+    DocumentRow,
+    ExportFormat,
+    LibraryDraft,
+)
+from study_abroad.domain.json_data import JsonObject, json_object
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.browser import BrowserWorkspace
+    from study_abroad.application.workflow import WorkflowService
+
 import hashlib
 import json
 import sqlite3
@@ -22,16 +44,16 @@ RENDERER_EDITION = "lumio-writing-v1"
 
 
 class DocumentLibrary:
-    def __init__(self, workspace):
+    def __init__(self, workspace: BrowserWorkspace) -> None:
         self.workspace = workspace
         self.writing = Writing(workspace.workspace)
 
-    def listing(self):
-        entries = []
+    def listing(self) -> DocumentListing:
+        entries: list[DocumentRow | LibraryDraft] = []
         if self.writing.path.exists():
             with self.writing.database() as db:
                 entries.extend(
-                    {**dict(row), "entry_type": "draft"}
+                    TypeAdapter(LibraryDraft).validate_python({**dict(row), "entry_type": "draft"})
                     for row in db.execute(
                         "SELECT id AS draft_id,title,version,updated_at FROM drafts "
                         "ORDER BY updated_at DESC,id"
@@ -43,7 +65,7 @@ class DocumentLibrary:
         )
         return {"entries": entries, "total_count": len(entries)}
 
-    def preview(self, identifier, page):
+    def preview(self, identifier: UUID, page: int) -> tuple[bytes, str, int] | None:
         document, store = self.workspace.local_document(identifier)
         try:
             content = store.read(document)
@@ -53,8 +75,14 @@ class DocumentLibrary:
             ) from None
         return preview_document(content, Path(document.relative_path).suffix, page)
 
-    def rename(self, identifier, action_id, display_name, expected_version):
-        def edit(_service, tx):
+    def rename(
+        self,
+        identifier: UUID,
+        action_id: UUID,
+        display_name: str,
+        expected_version: int,
+    ) -> DocumentMutation:
+        def edit(_service: WorkflowService, tx: WorkflowTransaction) -> DocumentRow:
             document = tx.get("document", identifier, Document)
             if document.metadata_version != expected_version:
                 raise ChatError(
@@ -75,10 +103,16 @@ class DocumentLibrary:
             edit,
         )
 
-    def save_export(self, draft_id, action_id, version, format):
+    def save_export(
+        self,
+        draft_id: UUID,
+        action_id: UUID,
+        version: int,
+        format: ExportFormat,
+    ) -> DocumentMutation:
         identifier = export_document_id(draft_id, version, format)
 
-        def save(service, tx):
+        def save(service: WorkflowService, tx: WorkflowTransaction) -> DocumentRow:
             document = tx.maybe("document", identifier, Document)
             if document is not None:
                 if (document.draft_id, document.draft_version, document.format) != (
@@ -121,15 +155,24 @@ class DocumentLibrary:
             initialize=True,
         )
 
-    def _mutation(self, action_id, scope, operation, payload, execute, *, initialize=False):
+    def _mutation(
+        self,
+        action_id: UUID | str,
+        scope: str,
+        operation: str,
+        payload: JsonObject,
+        execute: Callable[[WorkflowService, WorkflowTransaction], DocumentRow],
+        *,
+        initialize: bool = False,
+    ) -> DocumentMutation:
         """Resume a pending browser action whose document write is safe to replay."""
         action_id = str(action_id)
 
-        def run():
+        def run() -> JsonObject:
             try:
                 if not initialize and not self.workspace.applications.path.exists():
                     raise RecordNotFound("The document was not found.")
-                return self._apply(action_id, execute, initialize=initialize)
+                return json_object(self._apply(action_id, execute, initialize=initialize))
             except ChatError as error:
                 if error.code in {"writing_storage_error", "writing_export_unavailable"}:
                     raise  # The same intent can resume after the local failure is resolved.
@@ -138,13 +181,21 @@ class DocumentLibrary:
                 return safe_failure(error)
 
         try:
-            return self.workspace.actions.perform(
-                action_id, scope, operation, payload, run, recover_pending=True
+            return TypeAdapter(DocumentMutation).validate_python(
+                self.workspace.actions.perform(
+                    action_id, scope, operation, payload, run, recover_pending=True
+                )
             )
         except (OSError, sqlite3.Error):
             raise ApplicationStorageError("Document outcome is uncertain.") from None
 
-    def _apply(self, action_id, execute, *, initialize):
+    def _apply(
+        self,
+        action_id: str,
+        execute: Callable[[WorkflowService, WorkflowTransaction], DocumentRow],
+        *,
+        initialize: bool,
+    ) -> DocumentMutation:
         with (
             self.workspace.workflow(initialize=initialize) as service,
             service.records.transaction() as tx,
@@ -160,8 +211,8 @@ class DocumentLibrary:
                 "SELECT result FROM document_action_receipts WHERE id=?", (action_id,)
             ).scalar_one_or_none()
             if previous is not None:
-                return json.loads(previous)
-            result = {"ok": True, "data": execute(service, tx)}
+                return TypeAdapter(DocumentMutation).validate_python(json.loads(previous))
+            result: DocumentMutation = {"ok": True, "data": execute(service, tx)}
             db.exec_driver_sql(
                 "INSERT INTO document_action_receipts(id,result) VALUES(?,?)",
                 (action_id, json.dumps(result, ensure_ascii=False)),

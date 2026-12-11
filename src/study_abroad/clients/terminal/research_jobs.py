@@ -1,18 +1,26 @@
 """Local research job controls and the single workspace worker."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
 import signal
 import threading
 from pathlib import Path
+from types import FrameType
 
+from study_abroad.application.operation_result import OperationResult
 from study_abroad.application.preparation_recovery import rule_for
+from study_abroad.application.preparation_views import PreparationControlResult
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
+from study_abroad.application.research_job_views import ResearchJobData
 from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
 
 
-def add_research_job_commands(commands):
+def add_research_job_commands(
+    commands: argparse._SubParsersAction[argparse.ArgumentParser],
+) -> None:
     control = commands.add_parser("research-job", help="Durable local research controls")
     control.add_argument(
         "operation", choices=("enqueue", "list", "show", "cancel", "retry", "answer", "save")
@@ -49,7 +57,7 @@ def add_research_job_commands(commands):
     worker.add_argument("--supervised-ready-fd", type=int, help=argparse.SUPPRESS)
 
 
-def _supervised_status(state, code=None):
+def _supervised_status(state: str | None, code: str | None = None) -> None:
     if state not in (
         "running",
         "completed",
@@ -69,7 +77,7 @@ def _supervised_status(state, code=None):
     print(json.dumps(event), flush=True)
 
 
-def _poll_retry(attempt):
+def _poll_retry(attempt: int) -> None:
     print(
         json.dumps(
             {
@@ -83,7 +91,8 @@ def _poll_retry(attempt):
     )
 
 
-def run_research_jobs(args):
+def run_research_jobs(args: argparse.Namespace) -> None:
+    result: OperationResult[ResearchJobData] | PreparationControlResult
     fixtures = getattr(args, "fixtures", None)
     if fixtures is None:
         jobs = ResearchJobs(args.workspace)
@@ -96,14 +105,21 @@ def run_research_jobs(args):
             try:
                 result = jobs.run_once()
             except PreparationWorkflowError as error:
-                result = {"ok": False, "error": {"code": error.code, "message": str(error)}}
+                failed: OperationResult[ResearchJobData] = {
+                    "ok": False,
+                    "error": {"code": error.code, "message": str(error)},
+                }
+                result = failed
             print(json.dumps(result, ensure_ascii=False))
             if not result["ok"]:
                 raise SystemExit(1)
             return
         stop = threading.Event()
 
-        def shutdown(_signum, _frame):
+        def poll_wait(delay: float) -> None:
+            stop.wait(delay)
+
+        def shutdown(_signum: int, _frame: FrameType | None) -> None:
             stop.set()
             # The current in-flight call may finish; later graph boundaries stop.
             jobs.shutdown_requested = True
@@ -115,7 +131,7 @@ def run_research_jobs(args):
             # Hold one ownership lock across polling as well as execution.
             with jobs.worker_lock():
                 jobs._poll_storage_operation(
-                    jobs._recover, poll_retry_wait=stop.wait, on_poll_retry=_poll_retry
+                    jobs._recover, poll_retry_wait=poll_wait, on_poll_retry=_poll_retry
                 )
                 if stop.is_set():
                     return
@@ -127,21 +143,20 @@ def run_research_jobs(args):
                     if supervised:
                         result = jobs._run_once_locked(
                             on_running=lambda: _supervised_status("running"),
-                            poll_retry_wait=stop.wait,
+                            poll_retry_wait=poll_wait,
                             on_poll_retry=_poll_retry,
                         )
                     else:
                         result = jobs._run_once_locked(
-                            poll_retry_wait=stop.wait, on_poll_retry=_poll_retry
+                            poll_retry_wait=poll_wait, on_poll_retry=_poll_retry
                         )
                     data = result.get("data", {})
                     if not supervised:
                         print(json.dumps(result, ensure_ascii=False), flush=True)
                     elif not data.get("idle"):
-                        _supervised_status(
-                            data.get("state"),
-                            data.get("error_code") or result.get("error", {}).get("code"),
-                        )
+                        code = data.get("error_code") or result.get("error", {}).get("code")
+                        assert code is None or isinstance(code, str)
+                        _supervised_status(data.get("state"), code)
                     if data.get("idle"):
                         stop.wait(args.poll_seconds)
         except PreparationWorkflowError as error:

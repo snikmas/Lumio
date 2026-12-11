@@ -1,9 +1,11 @@
 """Current sourced reminders and durable inbox preferences for one local workspace."""
 
+from __future__ import annotations
+
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime, time, timedelta
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 from uuid import NAMESPACE_URL, UUID, uuid5
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
@@ -12,12 +14,25 @@ from pydantic import StrictBool, StringConstraints, field_validator
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.discovery import SNAPSHOT_MAX_AGE, DiscoveryService
 from study_abroad.application.funding_preparation import RECORD_KIND, FundingPreparation
+from study_abroad.application.notification_views import NotificationInbox, NotificationItem
 from study_abroad.application.preparation_contracts import intake_identity
 from study_abroad.application.source_dates import ScheduleDate, catalogue_date
 from study_abroad.application.workflow import deadline_source_needs_review
 from study_abroad.domain.discovery import CatalogueDeadline
-from study_abroad.domain.models import DomainModel, EvidenceState, PreparationState, SourceMode
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.domain.models import (
+    Application,
+    DomainModel,
+    EvidenceState,
+    PreparationState,
+    SourceMode,
+)
 from study_abroad.domain.workflow import Opportunity, PreparationRecord, Submission, utcnow
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.browser import BrowserWorkspace
+
 
 SETTINGS_KIND = "deadline_notification_settings"
 DISPOSITION_KIND = "deadline_notification_disposition"
@@ -35,7 +50,7 @@ class NotificationSettings(DomainModel):
 
     @field_validator("timezone")
     @classmethod
-    def known_timezone(cls, value):
+    def known_timezone(cls, value: str) -> str:
         try:
             ZoneInfo(value)
         except (ZoneInfoNotFoundError, ValueError):
@@ -71,18 +86,20 @@ def reaches_before(first: ScheduleDate, second: ScheduleDate) -> bool:
 
 
 class DeadlineNotifications:
-    def __init__(self, workspace, *, clock: Callable[[], datetime] | None = None):
+    def __init__(
+        self, workspace: BrowserWorkspace, *, clock: Callable[[], datetime] | None = None
+    ) -> None:
         self.workspace = workspace
         self.discovery = DiscoveryService(workspace)
         self.clock = clock or utcnow
 
-    def inbox(self):
+    def inbox(self) -> NotificationInbox:
         if not self.workspace.applications.path.exists():
             return self._inbox(None)
         with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
             return self._inbox(tx)
 
-    def update_settings(self, changes):
+    def update_settings(self, changes: JsonObject) -> NotificationInbox:
         with (
             self.workspace.workflow(initialize=True) as workflow,
             workflow.records.transaction() as tx,
@@ -97,7 +114,7 @@ class DeadlineNotifications:
             tx.put(SETTINGS_KIND, SETTINGS_ID, settings)
             return self._inbox(tx, settings=settings)
 
-    def update_item(self, identifier, *, action):
+    def update_item(self, identifier: UUID, *, action: str) -> NotificationInbox:
         if not self.workspace.applications.path.exists():
             raise self._missing_item()
         with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
@@ -116,7 +133,7 @@ class DeadlineNotifications:
                 )
             return self._view(tx, settings, quiet, items, watched)
 
-    def update_watch(self, identifier, *, watch):
+    def update_watch(self, identifier: UUID, *, watch: bool) -> NotificationInbox:
         if not self.workspace.applications.path.exists():
             raise self._missing_saved()
         with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
@@ -124,26 +141,28 @@ class DeadlineNotifications:
             if saved is None:
                 raise self._missing_saved()
             if saved.bookmark_watched != watch:
-                fields = {"bookmark_watched": watch}
+                fields: dict[str, bool | datetime] = {"bookmark_watched": watch}
                 if watch and saved.bookmark_saved_at is None:
                     fields["bookmark_saved_at"] = self.clock()
                 tx.put("bookmark", identifier, saved.model_copy(update=fields))
             return self._inbox(tx)
 
     @staticmethod
-    def _missing_item():
+    def _missing_item() -> ChatError:
         return ChatError("notification_not_found", "This reminder is no longer current.")
 
     @staticmethod
-    def _missing_saved():
+    def _missing_saved() -> ChatError:
         return ChatError("saved_not_found", "Save the opportunity before setting its watch.")
 
     @staticmethod
-    def _settings(tx):
+    def _settings(tx: WorkflowTransaction | None) -> NotificationSettings:
         stored = tx.maybe(SETTINGS_KIND, SETTINGS_ID, NotificationSettings) if tx else None
         return stored or NotificationSettings()
 
-    def _inbox(self, tx, *, settings=None):
+    def _inbox(
+        self, tx: WorkflowTransaction | None, *, settings: NotificationSettings | None = None
+    ) -> NotificationInbox:
         settings = settings or self._settings(tx)
         now = self.clock().astimezone(ZoneInfo(settings.timezone))
         quiet = settings.is_quiet(now)
@@ -151,9 +170,16 @@ class DeadlineNotifications:
         return self._view(tx, settings, quiet, items, watched)
 
     @staticmethod
-    def _view(tx, settings, quiet, items, watched):
-        visible = []
+    def _view(
+        tx: WorkflowTransaction | None,
+        settings: NotificationSettings,
+        quiet: bool,
+        items: dict[str, NotificationItem],
+        watched: list[str],
+    ) -> NotificationInbox:
+        visible: list[NotificationItem] = []
         for item in items.values():
+            assert tx is not None
             state = tx.maybe(DISPOSITION_KIND, UUID(item["id"]), NotificationDisposition)
             if state is None or not state.dismissed:
                 visible.append({**item, "read": state is not None})
@@ -173,10 +199,16 @@ class DeadlineNotifications:
             "watched_saved_ids": sorted(watched),
         }
 
-    def _current(self, tx, settings, now, quiet):
+    def _current(
+        self,
+        tx: WorkflowTransaction | None,
+        settings: NotificationSettings,
+        now: datetime,
+        quiet: bool,
+    ) -> tuple[dict[str, NotificationItem], list[str]]:
         if tx is None:
             return {}, []
-        items = {}
+        items: dict[str, NotificationItem] = {}
         for app in tx.applications():
             self._application_item(tx, app, settings, now, quiet, items)
         active_awards = set()
@@ -187,6 +219,7 @@ class DeadlineNotifications:
                 current is not None
                 and snapshot.catalogue is not None
                 and current.university_id == snapshot.university_id
+                and current.catalogue is not None
                 and current.catalogue.scope == snapshot.catalogue.scope
                 and current.catalogue.applicable_scope == snapshot.catalogue.applicable_scope
             ):
@@ -205,7 +238,14 @@ class DeadlineNotifications:
         return items, watched
 
     @staticmethod
-    def _application_item(tx, app, settings, now, quiet, items):
+    def _application_item(
+        tx: WorkflowTransaction,
+        app: Application,
+        settings: NotificationSettings,
+        now: datetime,
+        quiet: bool,
+        items: dict[str, NotificationItem],
+    ) -> None:
         target = app.draft.target
         if not target.has_core_identity or (
             app.draft.preparation_state == PreparationState.NEEDS_TARGET_CLARIFICATION
@@ -236,14 +276,14 @@ class DeadlineNotifications:
             quiet,
             ScheduleDate(state.deadline),
             application_id=app.application_id,
-            title=title,
+            title=title or "",
             source_url=str(source.url),
             source_identity=(str(target.target_id), source.excerpt, source.applicable_scope),
             event="funding_application" if app.draft.scholarship_target_id else "application",
             source_needs_review=deadline_source_needs_review(state, source, now),
         )
 
-    def _matching_opportunity(self, snapshot):
+    def _matching_opportunity(self, snapshot: Opportunity) -> Opportunity | None:
         current = self.discovery.catalogue.get(snapshot.opportunity_id)
         if (
             current is None
@@ -256,8 +296,18 @@ class DeadlineNotifications:
         return current
 
     @staticmethod
-    def _opportunity_items(current, snapshot, settings, now, quiet, items, *, active_funding=False):
+    def _opportunity_items(
+        current: Opportunity,
+        snapshot: Opportunity,
+        settings: NotificationSettings,
+        now: datetime,
+        quiet: bool,
+        items: dict[str, NotificationItem],
+        *,
+        active_funding: bool = False,
+    ) -> None:
         details = current.catalogue
+        assert details is not None
         evidence = {item.evidence_id: item for item in current.evidence}
         independent_award = current.kind == "scholarship" and current.university_id is None
         record_fresh = timedelta(0) <= now - details.checked_at <= SNAPSHOT_MAX_AGE
@@ -320,22 +370,22 @@ class DeadlineNotifications:
 
 
 def _add_item(
-    items,
-    settings,
-    now,
-    quiet,
-    when,
+    items: dict[str, NotificationItem],
+    settings: NotificationSettings,
+    now: datetime,
+    quiet: bool,
+    when: ScheduleDate,
     *,
-    title,
-    source_url,
-    source_identity,
-    event,
-    source_needs_review,
-    application_id=None,
-    saved_id=None,
-    funding_opportunity_id=None,
-    opening=False,
-):
+    title: str,
+    source_url: str,
+    source_identity: tuple[str | None, ...],
+    event: str,
+    source_needs_review: bool,
+    application_id: UUID | None = None,
+    saved_id: UUID | None = None,
+    funding_opportunity_id: UUID | None = None,
+    opening: bool = False,
+) -> None:
     days = when.days_remaining(now, opening=opening)
     reminder = None
     if opening:

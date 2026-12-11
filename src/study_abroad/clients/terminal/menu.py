@@ -5,13 +5,14 @@ import os
 import sys
 import textwrap
 import unicodedata
+from collections.abc import Callable, Sequence
 from contextlib import redirect_stdout
-from typing import Any
 
+from study_abroad.clients.terminal.streams import terminal_stream
 from study_abroad.infrastructure.local_activity import safe_text
 
 
-def clipped(text, width):
+def clipped(text: str, width: int) -> str:
     result, used = [], 0
     for char in safe_text(text).replace("\n", " "):
         cells = (
@@ -26,7 +27,15 @@ def clipped(text, width):
     return "".join(result)
 
 
-def choose(title, choices, *, read=input, default=None, subtitle="", interactive=True):
+def choose[T](
+    title: str,
+    choices: Sequence[tuple[str, T]],
+    *,
+    read: Callable[[str], str] = input,
+    default: T | None = None,
+    subtitle: str = "",
+    interactive: bool = True,
+) -> T | None:
     """Enter accepts the highlighted/default value; Esc/0/Back cancels everywhere."""
     if not choices:
         print(safe_text(title) + ": No saved choices yet.")
@@ -39,9 +48,8 @@ def choose(title, choices, *, read=input, default=None, subtitle="", interactive
         (i for i, (_, value) in enumerate(choices) if default is not None and value == default),
         0,
     )
-    stream: Any = sys.stdout
-    while hasattr(stream, "stream"):
-        stream = stream.stream
+    stream = terminal_stream(sys.stdout)
+    index: int | str | None
     if (
         interactive
         and sys.stdin.isatty()
@@ -56,7 +64,7 @@ def choose(title, choices, *, read=input, default=None, subtitle="", interactive
             except curses.error:
                 # wrapper has already restored terminal modes before fallback.
                 index = "fallback"
-        if index != "fallback":
+        if not isinstance(index, str):
             return None if index is None else choices[index][1]
     print(safe_text(title))
     if subtitle:
@@ -74,7 +82,13 @@ def choose(title, choices, *, read=input, default=None, subtitle="", interactive
         print("Choose a displayed number, or 0 to go back.")
 
 
-def _select(screen, title, choices, selected, subtitle):
+def _select[T](
+    screen: curses.window,
+    title: str,
+    choices: Sequence[tuple[str, T]],
+    selected: int,
+    subtitle: str,
+) -> int | None:
     previous_cursor = None
     previous_escdelay = curses.get_escdelay()
     try:
@@ -99,7 +113,14 @@ def _select(screen, title, choices, selected, subtitle):
             height, width = screen.getmaxyx()
             width = max(1, width - 2)
 
-            def line(y, text, style=0, *, height=height, width=width):
+            def line(
+                y: int,
+                text: str,
+                style: int = 0,
+                *,
+                height: int = height,
+                width: int = width,
+            ) -> None:
                 if 0 <= y < height - 1:
                     try:
                         screen.addstr(y, 1, clipped(text, width), style)
@@ -136,7 +157,7 @@ def _select(screen, title, choices, selected, subtitle):
                     tail = screen.get_wch()
                     if tail in {"[", "O"}:
                         tail = screen.get_wch()
-                        key = {"A": curses.KEY_UP, "B": curses.KEY_DOWN}.get(tail, "\x1b")
+                        key = {"A": curses.KEY_UP, "B": curses.KEY_DOWN}.get(str(tail), "\x1b")
                 except curses.error:
                     key = "\x1b"
                 finally:

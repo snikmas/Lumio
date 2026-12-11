@@ -75,7 +75,7 @@ class PreparationTransaction(WorkflowTransaction):
             )
         return workflow
 
-    def workflows(self, chat_id: UUID, *, limit: int = 51) -> list[PreparationWorkflow]:
+    def workflows(self, chat_id: UUID, *, limit: int | None = 51) -> list[PreparationWorkflow]:
         identifiers = self.session.scalars(
             select(PreparationWorkflowRow.workflow_id)
             .where(PreparationWorkflowRow.chat_id == chat_id)

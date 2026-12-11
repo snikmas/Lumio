@@ -1,31 +1,81 @@
 """Project retained evidence from trusted tool results in the current turn."""
 
-import json
+from collections.abc import Iterator, Sequence
 from uuid import UUID
 
-from langchain_core.messages import HumanMessage, ToolMessage
-from pydantic import ValidationError
+from langchain_core.messages import BaseMessage, HumanMessage, ToolMessage
+from pydantic import BaseModel, Field, ValidationError
 
+from study_abroad.agent.message_content import message_text
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import SourceEvidence, SourceMode
 
 
-def answer_citations(messages):
-    current = []
+class CitationRequirement(BaseModel):
+    evidence_ids: list[str] = Field(default_factory=list)
+
+
+class CitationCatalogue(BaseModel):
+    requirements: list[CitationRequirement] = Field(default_factory=list)
+
+
+class CitationTarget(BaseModel):
+    institution: str | None = None
+    programme: str | None = None
+    intake: str | None = None
+
+
+class CitationRecord(BaseModel):
+    """Only citation-bearing fields; each evidence item is validated independently."""
+
+    opportunity_id: str | None = None
+    name: str | None = None
+    target: CitationTarget = Field(default_factory=CitationTarget)
+    requirements: list[CitationRequirement] = Field(default_factory=list)
+    catalogue: CitationCatalogue | None = None
+    evidence: list[JsonObject] = Field(default_factory=list)
+    mode: str | None = None
+
+
+class DraftContainer(BaseModel):
+    draft: CitationRecord | None = None
+
+
+class EvidenceEntry(BaseModel):
+    record: CitationRecord
+
+
+class EvidenceData(DraftContainer):
+    record: CitationRecord | None = None
+    entries: list[EvidenceEntry] = Field(default_factory=list)
+    preview: DraftContainer | None = None
+    application: DraftContainer | None = None
+
+
+class EvidenceResult(BaseModel):
+    ok: bool
+    data: EvidenceData | None = None
+
+
+def answer_citations(messages: Sequence[BaseMessage]) -> list[JsonObject]:
+    current: list[ToolMessage] = []
     for message in reversed(messages):
         if isinstance(message, HumanMessage):
             break
         if isinstance(message, ToolMessage):
             current.append(message)
-    citations = {}
+    citations: dict[tuple[str | None, str], JsonObject] = {}
     for message in reversed(current):
         for record in _evidence_records(message):
-            target = record.get("target", {})
-            requirements = (record.get("catalogue") or record).get("requirements", [])
+            target = record.target
+            requirements = (
+                record.catalogue.requirements if record.catalogue else record.requirements
+            )
             requirement_sources = {
-                identifier for item in requirements for identifier in item.get("evidence_ids", [])
+                identifier for item in requirements for identifier in item.evidence_ids
             }
             sources = sorted(
-                record.get("evidence", []),
+                record.evidence,
                 key=lambda source: source.get("evidence_id") not in requirement_sources,
             )
             for source in sources:
@@ -34,32 +84,32 @@ def answer_citations(messages):
                 except ValidationError:
                     continue
                 identifier = str(evidence.evidence_id)
-                opportunity_id = record.get("opportunity_id")
+                opportunity_id = record.opportunity_id
                 citations[opportunity_id, identifier] = {
                     "evidence_id": identifier,
                     "opportunity_id": opportunity_id,
-                    "title": record.get("name")
-                    or target.get("programme")
-                    or target.get("institution")
+                    "title": record.name
+                    or target.programme
+                    or target.institution
                     or "Programme evidence",
                     "url": str(evidence.url),
                     "excerpt": evidence.excerpt,
                     "checked_at": evidence.checked_at.isoformat(),
                     "applicability": evidence.applicable_scope,
-                    "intake": target.get("intake"),
+                    "intake": target.intake,
                     **_manual_attribution(evidence),
                     "provenance": (
                         "maintained"
                         if opportunity_id
-                        and record.get("mode") == "maintained"
-                        and evidence.mode.value == "live"
+                        and record.mode == "maintained"
+                        and evidence.mode == SourceMode.LIVE
                         else evidence.mode.value
                     ),
                 }
     return list(citations.values())
 
 
-def _manual_attribution(evidence):
+def _manual_attribution(evidence: SourceEvidence) -> dict[str, str]:
     if evidence.mode != SourceMode.MANUAL:
         return {}
     method = "unspecified"
@@ -76,7 +126,7 @@ def _manual_attribution(evidence):
     return {"source_version": evidence.source_version, "review_method": method}
 
 
-def _evidence_records(message):
+def _evidence_records(message: ToolMessage) -> Iterator[CitationRecord]:
     if message.name not in {
         "get_catalogue_detail",
         "get_application",
@@ -87,19 +137,20 @@ def _evidence_records(message):
         "research_job",
     }:
         return
-    result = json.loads(message.content)
-    if not result.get("ok"):
+    result = EvidenceResult.model_validate_json(message_text(message))
+    if not result.ok or result.data is None:
         return
-    data = result["data"]
-    if message.name in {"get_catalogue_detail", "compare_catalogue"}:
-        entries = [data] if message.name == "get_catalogue_detail" else data["entries"]
-        for entry in entries:
-            yield entry["record"]
+    data = result.data
+    if message.name == "get_catalogue_detail":
+        if data.record is not None:
+            yield data.record
+    elif message.name == "compare_catalogue":
+        yield from (entry.record for entry in data.entries)
     else:
         draft = (
-            data.get("draft")
-            or (data.get("preview") or {}).get("draft")
-            or (data.get("application") or {}).get("draft")
+            data.draft
+            or (data.preview.draft if data.preview else None)
+            or (data.application.draft if data.application else None)
         )
-        if draft:
+        if draft is not None:
             yield draft

@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 
-def install_terminal(project, bin_dir):
+def install_terminal(project: str | Path, bin_dir: str | Path) -> Path:
     """Explicit, no-overwrite checkout launcher; never modify an unrelated launcher."""
     project = Path(project).absolute()
     python = project / ".venv/bin/python"
@@ -27,7 +27,7 @@ def install_terminal(project, bin_dir):
     return target
 
 
-def main(argv=None, *, project=None):
+def main(argv: list[str] | None = None, *, project: Path | None = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--term":
         parser = argparse.ArgumentParser(prog="lumio --term", description="Interactive terminal")

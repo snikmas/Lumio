@@ -1,9 +1,18 @@
 """Explicit preparation controls inside terminal chat; no model decision required."""
 
+import json
+from collections.abc import Callable
+from pathlib import Path
+from typing import Literal, Protocol
+
 from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.preparation_runtime import open_preparation_workflow
+from study_abroad.application.sessions import ChatSessions
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.domain.models import Application
+from study_abroad.domain.workflow import TargetClarifications, WorkflowStatus
 
 CONTROLS = {
     "/application-status": "get_application_status",
@@ -15,11 +24,22 @@ CONTROLS = {
 }
 
 
-def run_preparation_control(command, argument, *, args, runtime, session_id):
+class PreparationOptions(Protocol):
+    workspace: Path
+    provider: str
+    fixtures_dir: Path | None
+    source_host: list[str] | None
+    search_provider: str
+
+
+def run_preparation_control(
+    command: str, argument: str, *, args: PreparationOptions, runtime: ChatSessions, session_id: str
+) -> bool:
     if command in {"/documents", "/document", "/attach-document", "/refresh-saved", "/refresh"}:
         parts = argument.split()
         view = runtime.view(session_id)
         selected = view["selected_application_id"]
+        values: JsonObject
         try:
             if command == "/documents":
                 if len(parts) > 1:
@@ -62,8 +82,8 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
             raise ChatError(
                 "invalid_arguments", "Supply exact IDs and an integer version."
             ) from None
-        result = runtime.saved_preparation_control(session_id, operation, values)
-        print(TypeAdapter(object).dump_json(result).decode())
+        saved_result = runtime.saved_preparation_control(session_id, operation, values)
+        print(json.dumps(saved_result, ensure_ascii=False, separators=(",", ":")))
         return True
     if command not in CONTROLS and command != "/choose":
         return False
@@ -85,11 +105,15 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
             source_hosts=args.source_host,
             search_provider=getattr(args, "search_provider", "none"),
         ) as service:
-            result = service.confirm_target_choice(
-                parts[0], parts[1], application_id=parts[2] if len(parts) == 3 else None
+            choice_result = service.confirm_target_choice(
+                parts[0],
+                TypeAdapter(
+                    Literal["create", "resume", "correct_provisional", "different_target"]
+                ).validate_python(parts[1]),
+                application_id=parts[2] if len(parts) == 3 else None,
             )
-        runtime.select(session_id, str(result.application_id))
-        print(TypeAdapter(object).dump_json(result).decode())
+        runtime.select(session_id, str(choice_result.application_id))
+        print(choice_result.model_dump_json())
         return True
     application_id = argument.strip() or view["selected_application_id"]
     if not application_id:
@@ -103,8 +127,18 @@ def run_preparation_control(command, argument, *, args, runtime, session_id):
         source_hosts=args.source_host,
         search_provider=getattr(args, "search_provider", "none"),
     ) as service:
-        result = getattr(service, CONTROLS[command])(application_id)
+        operations: dict[
+            str, Callable[[UUID | str], WorkflowStatus | TargetClarifications | Application]
+        ] = {
+            "/application-status": service.get_application_status,
+            "/clarify": service.get_target_clarifications,
+            "/pause": service.pause_application,
+            "/resume-application": service.resume_application,
+            "/prepare": service.start_preparation,
+            "/refresh": service.refresh_requirements,
+        }
+        operation_result = operations[command](application_id)
     if command == "/pause" and view["pending"]:
         runtime.stop(session_id)
-    print(TypeAdapter(object).dump_json(result).decode())
+    print(operation_result.model_dump_json())
     return True

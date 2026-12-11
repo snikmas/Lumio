@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
-from typing import TYPE_CHECKING, TypeVar
+from typing import Literal, Protocol, TypeVar
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -18,7 +18,7 @@ from study_abroad.application.errors import (
     RecordNotFound,
     WorkflowConflict,
 )
-from study_abroad.domain.json_data import model_json
+from study_abroad.domain.json_data import JsonObject, json_object, model_json
 from study_abroad.domain.models import Application, ApplicationDraft
 from study_abroad.domain.workflow import PreparationRecord, utcnow
 from study_abroad.infrastructure.gmail_access import GmailAccessBusy, access_gate
@@ -31,10 +31,20 @@ from study_abroad.infrastructure.persistence.models import (
     WorkflowRecordRow,
 )
 
-if TYPE_CHECKING:
-    from study_abroad.application.saved_preparation import SavedPreparationAction
-
 Record = TypeVar("Record", bound=BaseModel)
+
+
+class SavedAction(Protocol):
+    @property
+    def application_id(self) -> UUID: ...
+
+    @property
+    def operation(self) -> str: ...
+
+    @property
+    def result(self) -> BaseModel | JsonObject | None: ...
+
+    def model_dump(self, *, mode: Literal["json"]) -> JsonObject: ...
 
 
 class WorkflowTransaction:
@@ -54,7 +64,7 @@ class WorkflowTransaction:
         row = self.session.get(SavedPreparationActionRow, key)
         return model.model_validate(row.payload) if row else None
 
-    def put_saved_action(self, key: str, action: "SavedPreparationAction") -> None:
+    def put_saved_action(self, key: str, action: SavedAction) -> None:
         row = self.session.get(SavedPreparationActionRow, key)
         if row is None:
             row = SavedPreparationActionRow(
@@ -62,7 +72,7 @@ class WorkflowTransaction:
             )
             self.session.add(row)
         row.completed = action.result is not None
-        row.payload = model_json(action)
+        row.payload = json_object(action.model_dump(mode="json"))
         self.session.flush()
 
     def pending_saved_refresh(self, application_id: UUID) -> bool:

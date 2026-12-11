@@ -6,6 +6,7 @@ from enum import StrEnum
 from typing import Literal
 from uuid import UUID
 
+from pydantic import JsonValue
 from sqlalchemy import (
     JSON,
     Boolean,
@@ -331,3 +332,10 @@ class ResearchJobActionRow(Base):
     action_id: Mapped[str] = mapped_column(String(128), primary_key=True)
     fingerprint: Mapped[str] = mapped_column(String(64))
     job_id: Mapped[UUID] = mapped_column(ForeignKey("research_jobs.job_id"))
+
+
+class GmailPilotRow(Base):
+    __tablename__ = "gmail_pilot"
+
+    key: Mapped[str] = mapped_column(String(200), primary_key=True)
+    payload: Mapped[JsonValue] = mapped_column(JSON, nullable=False)

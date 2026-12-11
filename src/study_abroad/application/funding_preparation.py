@@ -1,38 +1,125 @@
 """Manual checklist and local document links for a reviewed scholarship."""
 
+from __future__ import annotations
+
 import json
+from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import timedelta
 from hashlib import sha256
+from typing import TYPE_CHECKING, Literal, Never, NotRequired, TypedDict
 from uuid import UUID, uuid4
 
-from pydantic import AwareDatetime, Field, HttpUrl
+from pydantic import AwareDatetime, Field, HttpUrl, JsonValue, TypeAdapter
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DISPLAY_FIELDS, SNAPSHOT_MAX_AGE
-from study_abroad.application.source_dates import catalogue_date
-from study_abroad.domain.models import DomainModel
+from study_abroad.application.source_dates import ScheduleDate, catalogue_date
+from study_abroad.domain.discovery import CatalogueDeadline, CatalogueDetails
+from study_abroad.domain.json_data import JsonObject, json_object
+from study_abroad.domain.models import DomainModel, FeeEstimate, Requirement
 from study_abroad.domain.workflow import Document, Opportunity
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.browser import BrowserWorkspace
+    from study_abroad.application.discovery import DiscoveryService
+
+
+class FundingTerms(TypedDict):
+    opportunity_id: str
+    university_id: str | None
+    kind: str
+    name: str
+    target: JsonObject
+    fees: list[JsonObject]
+    scholarship: JsonObject
+    evidence: dict[str, JsonObject]
+    unknowns: list[str]
+    mode: str
+    catalogue: JsonObject
+
+
+class RequirementTerms(TypedDict):
+    requirement_id: str
+    text: str
+    evidence_ids: list[str]
+    applicable_scope: str
+    evidence_state: str
+    fulfilment: str
+    document_kind: str | None
+
+
+class FundingChange(TypedDict):
+    field: str
+    previous: JsonValue
+    current: JsonValue
+
+
+class EvidenceChange(TypedDict):
+    previous: JsonObject | None
+    current: JsonObject | None
+
+
+class FundingRefresh(TypedDict):
+    review_token: str
+    retained_requirement_ids: list[str]
+    requirements: list[Requirement]
+    requirement_evidence: dict[str, JsonObject]
+    changes: list[FundingChange]
+    evidence_changes: list[EvidenceChange]
+
+
+class FundingRead(TypedDict):
+    available: bool
+    record: FundingPreparation | None
+    source_status: str
+    handoff_url: HttpUrl | None
+    catalogue_present: NotRequired[Literal[False]]
+    refresh: NotRequired[FundingRefresh]
+
+
+class FundingSummary(TypedDict):
+    opportunity_id: UUID
+    name: str
+    intake: str | None
+    catalogue_present: bool
+
+
+class FundingReceipt(TypedDict):
+    funding_preparation_id: str
+    revision: int
+
+
+def catalogue(item: Opportunity) -> CatalogueDetails:
+    if item.catalogue is None:
+        raise ValueError("Funding preparation requires catalogue terms.")
+    return item.catalogue
+
+
+def requirement_terms(terms: FundingTerms) -> list[RequirementTerms]:
+    return TypeAdapter(list[RequirementTerms]).validate_python(terms["catalogue"]["requirements"])
+
 
 CDE_AWARD_ID = UUID("e6df2755-7d2e-5c39-b605-5890b6bf1f32")
 RECORD_KIND = "funding_preparation"
 
 
-def funding_window(item):
+def funding_window(item: Opportunity) -> list[CatalogueDeadline]:
     return [
         row
-        for row in item.catalogue.deadlines
+        for row in catalogue(item).deadlines
         if row.event == "funding_application" and row.phase in {"opening", "closing"}
     ]
 
 
-def supported_funding_date(row, scope):
+def supported_funding_date(row: CatalogueDeadline, scope: str | None) -> ScheduleDate | None:
     if row.evidence_state == "supported" and row.applicable_scope == scope and row.evidence_ids:
         return catalogue_date(row)
     return None
 
 
-def funding_cutoff(item):
+def funding_cutoff(item: Opportunity | None) -> ScheduleDate | None:
     if item is None or item.opportunity_id != CDE_AWARD_ID or item.kind != "scholarship":
         return None
     if not item.catalogue:
@@ -43,7 +130,7 @@ def funding_cutoff(item):
     return None
 
 
-def preparation_evidence_ids(item: Opportunity):
+def preparation_evidence_ids(item: Opportunity) -> set[UUID]:
     details = item.catalogue
     references = (
         set(
@@ -55,18 +142,19 @@ def preparation_evidence_ids(item: Opportunity):
         else set()
     )
     if details:
-        references.update(
-            key
-            for row in [*details.requirements, *details.costs, *funding_window(item)]
-            for key in row.evidence_ids
-        )
+        rows: list[Requirement | FeeEstimate | CatalogueDeadline] = [
+            *details.requirements,
+            *details.costs,
+            *funding_window(item),
+        ]
+        references.update(key for row in rows for key in row.evidence_ids)
     references.update(key for row in item.fees for key in row.evidence_ids)
     if item.scholarship:
         references.update(item.scholarship.evidence_ids)
     return references
 
 
-def preparation_terms(item: Opportunity):
+def preparation_terms(item: Opportunity) -> FundingTerms:
     """Compare material terms and cited evidence, ignoring display and check metadata."""
     terms = item.model_dump(
         mode="json",
@@ -85,21 +173,24 @@ def preparation_terms(item: Opportunity):
             },
         },
     )
-    terms["catalogue"]["deadlines"] = [row.model_dump(mode="json") for row in funding_window(item)]
-    requirements = terms["catalogue"]["requirements"]
+    details = json_object(terms["catalogue"])
+    details["deadlines"] = [row.model_dump(mode="json") for row in funding_window(item)]
+    requirements = TypeAdapter(list[RequirementTerms]).validate_python(details["requirements"])
     requirements.sort(key=lambda row: row["requirement_id"])
     for row in requirements:
         row["evidence_ids"].sort()
+    details["requirements"] = [json_object(row) for row in requirements]
+    terms["catalogue"] = details
     references = preparation_evidence_ids(item)
     terms["evidence"] = {
         str(row.evidence_id): row.model_dump(mode="json", exclude={"checked_at", "source_version"})
         for row in item.evidence
         if row.evidence_id in references
     }
-    return terms
+    return TypeAdapter(FundingTerms).validate_python(terms)
 
 
-def unchanged_requirements(previous, current):
+def unchanged_requirements(previous: FundingTerms, current: FundingTerms) -> set[str]:
     # A change to who or which cycle the award covers invalidates prior review.
     if (
         previous["target"] != current["target"]
@@ -107,10 +198,10 @@ def unchanged_requirements(previous, current):
         or previous["scholarship"]["applicable_scope"] != current["scholarship"]["applicable_scope"]
     ):
         return set()
-    before = {row["requirement_id"]: row for row in previous["catalogue"]["requirements"]}
+    before = {row["requirement_id"]: row for row in requirement_terms(previous)}
     return {
         row["requirement_id"]
-        for row in current["catalogue"]["requirements"]
+        for row in requirement_terms(current)
         if before.get(row["requirement_id"]) == row
         and all(
             previous["evidence"].get(key) == current["evidence"][key] for key in row["evidence_ids"]
@@ -118,17 +209,29 @@ def unchanged_requirements(previous, current):
     }
 
 
-def changed_fields(previous, current):
-    changes = []
-    for section in ("target", "scholarship", "catalogue"):
+def changed_fields(previous: FundingTerms, current: FundingTerms) -> list[FundingChange]:
+    changes: list[FundingChange] = []
+    sections: tuple[Literal["target", "scholarship", "catalogue"], ...] = (
+        "target",
+        "scholarship",
+        "catalogue",
+    )
+    for section in sections:
         for key, value in current[section].items():
             if key != "requirements" and value != previous[section].get(key):
                 changes.append(
                     {"field": key, "previous": previous[section].get(key), "current": value}
                 )
-    for key in ("name", "fees", "unknowns"):
+    keys: tuple[Literal["name", "fees", "unknowns"], ...] = ("name", "fees", "unknowns")
+    for key in keys:
         if previous[key] != current[key]:
-            changes.append({"field": key, "previous": previous[key], "current": current[key]})
+            changes.append(
+                {
+                    "field": key,
+                    "previous": json_object(previous)[key],
+                    "current": json_object(current)[key],
+                }
+            )
     return changes
 
 
@@ -157,11 +260,11 @@ class FundingPreparation(FundingSnapshot):
     history: list[FundingHistoryEntry] = Field(default_factory=list)
 
 
-def refresh_preview(item, record):
+def refresh_preview(item: Opportunity, record: FundingPreparation) -> FundingRefresh:
     previous, current = preparation_terms(record.snapshot), preparation_terms(item)
     retained = unchanged_requirements(previous, current)
     before_evidence, after_evidence = previous["evidence"], current["evidence"]
-    evidence_changes = [
+    evidence_changes: list[EvidenceChange] = [
         {"previous": before_evidence.get(key), "current": after_evidence.get(key)}
         for key in sorted(before_evidence.keys() | after_evidence.keys())
         if before_evidence.get(key) != after_evidence.get(key)
@@ -181,10 +284,12 @@ def refresh_preview(item, record):
     return {
         "review_token": token,
         "retained_requirement_ids": sorted(retained),
-        "requirements": item.catalogue.requirements,
+        "requirements": catalogue(item).requirements,
         "requirement_evidence": {
             key: after_evidence[key]
-            for key in {str(key) for row in item.catalogue.requirements for key in row.evidence_ids}
+            for key in {
+                str(key) for row in catalogue(item).requirements for key in row.evidence_ids
+            }
         },
         "changes": changed_fields(previous, current),
         "evidence_changes": evidence_changes,
@@ -233,11 +338,11 @@ def reviewed_handoff(item: Opportunity | None) -> HttpUrl | None:
 
 
 class FundingPreparationService:
-    def __init__(self, workspace, discovery):
+    def __init__(self, workspace: BrowserWorkspace, discovery: DiscoveryService) -> None:
         self.workspace = workspace
         self.discovery = discovery
 
-    def read(self, opportunity_id):
+    def read(self, opportunity_id: UUID) -> FundingRead:
         item = self.discovery.catalogue.get(opportunity_id)
         available = reviewed_handoff(item) is not None
         record = None
@@ -248,16 +353,19 @@ class FundingPreparationService:
             ):
                 record = tx.maybe(RECORD_KIND, opportunity_id, FundingPreparation)
         status = self.source_status(item, record)
-        return {
+        view: FundingRead = {
             "available": available,
             "record": record,
             "source_status": status,
             "handoff_url": record.handoff_url if record and status == "current" else None,
-            **({"catalogue_present": False} if record and item is None else {}),
-            **({"refresh": refresh_preview(item, record)} if status == "changed" else {}),
         }
+        if record and item is None:
+            view["catalogue_present"] = False
+        if status == "changed" and item is not None and record is not None:
+            view["refresh"] = refresh_preview(item, record)
+        return view
 
-    def list_preparations(self):
+    def list_preparations(self) -> list[FundingSummary]:
         if not self.workspace.applications.path.exists():
             return []
         with (
@@ -275,7 +383,13 @@ class FundingPreparationService:
             for record in sorted(records, key=lambda record: record.snapshot.name.casefold())
         ]
 
-    def handoff(self, opportunity_id, *, funding_preparation_id, expected_revision):
+    def handoff(
+        self,
+        opportunity_id: UUID,
+        *,
+        funding_preparation_id: UUID,
+        expected_revision: int,
+    ) -> str:
         view = self.read(opportunity_id)
         record = view["record"]
         if record is None:
@@ -289,7 +403,11 @@ class FundingPreparationService:
             self.raise_source_unavailable()
         return str(view["handoff_url"])
 
-    def source_status(self, item, record=None):
+    def source_status(
+        self,
+        item: Opportunity | None,
+        record: FundingPreparation | None = None,
+    ) -> str:
         now = self.discovery.clock()
         cutoff = funding_cutoff(item)
         cutoff_passed = cutoff is not None and cutoff.reached(now)
@@ -299,10 +417,10 @@ class FundingPreparationService:
         )
         unavailable_status = "stale_last_known_closed" if last_known_closed else "unavailable"
         destination = reviewed_handoff(item)
-        if destination is None or cutoff is None:
+        if destination is None or cutoff is None or item is None:
             return unavailable_status
         openings = [
-            supported_funding_date(row, item.catalogue.applicable_scope)
+            supported_funding_date(row, catalogue(item).applicable_scope)
             for row in funding_window(item)
             if row.phase == "opening"
         ]
@@ -318,7 +436,7 @@ class FundingPreparationService:
         )
         if self.discovery.stale(item) or stale_evidence:
             return "stale_last_known_closed" if last_known_closed else "stale"
-        if any(not date.reached(now, opening=True) for date in openings):
+        if any(date is not None and not date.reached(now, opening=True) for date in openings):
             return unavailable_status
         if cutoff_passed:
             return "closed"
@@ -329,7 +447,7 @@ class FundingPreparationService:
             return "changed"
         return "current"
 
-    def start(self, opportunity_id):
+    def start(self, opportunity_id: UUID) -> FundingPreparation:
         self.require_supported_award(opportunity_id)
         item = self.discovery.catalogue.get(opportunity_id)
         destination = reviewed_handoff(item)
@@ -353,8 +471,14 @@ class FundingPreparationService:
             return record
 
     def refresh(
-        self, opportunity_id, *, action_id, funding_preparation_id, expected_revision, review_token
-    ):
+        self,
+        opportunity_id: UUID,
+        *,
+        action_id: UUID,
+        funding_preparation_id: UUID,
+        expected_revision: int,
+        review_token: str,
+    ) -> FundingReceipt:
         with self._stored_record(opportunity_id) as (tx, record):
             if record.funding_preparation_id != funding_preparation_id:
                 self.raise_conflict()
@@ -366,7 +490,8 @@ class FundingPreparationService:
             if record.revision != expected_revision:
                 self.raise_conflict()
             item = self.discovery.catalogue.get(opportunity_id)
-            if self.source_status(item, record) != "changed":
+            destination = reviewed_handoff(item)
+            if item is None or destination is None or self.source_status(item, record) != "changed":
                 self.raise_source_unavailable()
             preview = refresh_preview(item, record)
             if preview["review_token"] != review_token:
@@ -385,7 +510,7 @@ class FundingPreparationService:
                 )
             )
             record.snapshot = item.model_copy(deep=True)
-            record.handoff_url = reviewed_handoff(item)
+            record.handoff_url = destination
             record.reviewed_requirement_ids = [
                 key for key in record.reviewed_requirement_ids if str(key) in retained
             ]
@@ -397,12 +522,19 @@ class FundingPreparationService:
             return self.refresh_receipt(record, record.revision)
 
     @staticmethod
-    def refresh_receipt(record, revision):
+    def refresh_receipt(record: FundingPreparation, revision: int) -> FundingReceipt:
         return {"funding_preparation_id": str(record.funding_preparation_id), "revision": revision}
 
-    def review(self, opportunity_id, requirement_id, *, reviewed, expected_revision):
+    def review(
+        self,
+        opportunity_id: UUID,
+        requirement_id: UUID,
+        *,
+        reviewed: bool,
+        expected_revision: int,
+    ) -> FundingPreparation:
         with self._edit(opportunity_id, expected_revision) as (tx, record):
-            requirements = record.snapshot.catalogue.requirements
+            requirements = catalogue(record.snapshot).requirements
             keys = [item.requirement_id for item in requirements]
             if requirement_id not in keys:
                 raise ChatError(
@@ -422,21 +554,21 @@ class FundingPreparationService:
 
     def link_document(
         self,
-        opportunity_id,
-        requirement_id,
-        document_id,
+        opportunity_id: UUID,
+        requirement_id: UUID,
+        document_id: UUID,
         *,
-        funding_preparation_id,
-        expected_revision,
-        expected_document_version,
-    ):
+        funding_preparation_id: UUID,
+        expected_revision: int,
+        expected_document_version: int,
+    ) -> FundingPreparation:
         with self._edit(opportunity_id, expected_revision) as (tx, record):
             if record.funding_preparation_id != funding_preparation_id:
                 raise ChatError("funding_conflict", "The funding preparation changed. Reload it.")
             requirement = next(
                 (
                     item
-                    for item in record.snapshot.catalogue.requirements
+                    for item in catalogue(record.snapshot).requirements
                     if item.requirement_id == requirement_id and item.document_kind is not None
                 ),
                 None,
@@ -477,7 +609,10 @@ class FundingPreparationService:
             return record
 
     @contextmanager
-    def _stored_record(self, opportunity_id):
+    def _stored_record(
+        self,
+        opportunity_id: UUID,
+    ) -> Iterator[tuple[WorkflowTransaction, FundingPreparation]]:
         self.require_supported_award(opportunity_id)
         if not self.workspace.applications.path.exists():
             self.raise_record_missing()
@@ -488,7 +623,11 @@ class FundingPreparationService:
             yield tx, record
 
     @contextmanager
-    def _edit(self, opportunity_id, expected_revision):
+    def _edit(
+        self,
+        opportunity_id: UUID,
+        expected_revision: int,
+    ) -> Iterator[tuple[WorkflowTransaction, FundingPreparation]]:
         with self._stored_record(opportunity_id) as (tx, record):
             if record.revision != expected_revision:
                 self.raise_conflict()
@@ -503,20 +642,20 @@ class FundingPreparationService:
             yield tx, record
 
     @staticmethod
-    def raise_conflict():
+    def raise_conflict() -> Never:
         raise ChatError("funding_conflict", "The funding preparation changed. Reload it.")
 
     @staticmethod
-    def require_supported_award(opportunity_id):
+    def require_supported_award(opportunity_id: UUID) -> None:
         if opportunity_id != CDE_AWARD_ID:
             raise ChatError("funding_not_found", "No supported funding preparation for this award.")
 
     @staticmethod
-    def raise_source_unavailable():
+    def raise_source_unavailable() -> Never:
         raise ChatError("funding_source_unavailable", "The reviewed funding route is unavailable.")
 
     @staticmethod
-    def raise_record_missing():
+    def raise_record_missing() -> Never:
         raise ChatError(
             "funding_not_found", "Start a funding preparation before editing its checklist."
         )

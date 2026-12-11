@@ -8,39 +8,19 @@ from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TypedDict
 from uuid import UUID, uuid4
 
 from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.domain.chat_records import SessionInfo as SessionInfo
+from study_abroad.domain.chat_records import SessionSummary as SessionSummary
 from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.private_files import (
     private_directory,
     private_file,
     private_sidecars,
 )
-
-
-class SessionSummary(TypedDict):
-    session_id: str
-    title: str
-    route: str
-    status: str
-    created_at: str
-    updated_at: str
-    error_code: str | None
-
-
-class SessionInfo(SessionSummary):
-    policy: JsonObject
-    cloud_consent: int
-    stop_requested: int
-    consent_revision: int
-    reservation: int
-    turn_stop_requested: int
-    title_source: str
-
 
 _session_info = TypeAdapter(SessionInfo)
 _session_summary = TypeAdapter(SessionSummary)

@@ -1,13 +1,13 @@
 """Preparation operations shared by clients and future agent tools."""
 
 from collections.abc import Mapping
-from typing import Any
 from uuid import UUID
 
-from pydantic import HttpUrl, TypeAdapter
+from pydantic import HttpUrl, JsonValue, TypeAdapter
 
 from study_abroad.application.errors import SourceIntakeMismatch, SourceNotFound
 from study_abroad.application.ports import ApplicationRepository, ProgrammeSource
+from study_abroad.domain.json_data import JsonObject, ModelValue
 from study_abroad.domain.models import (
     Application,
     ApplicationDraft,
@@ -17,7 +17,9 @@ from study_abroad.domain.models import (
 )
 
 
-def preview_preparation(input_data: Mapping[str, Any] | ApplicationDraft) -> ApplicationDraft:
+def preview_preparation(
+    input_data: Mapping[str, ModelValue] | Mapping[str, JsonValue] | ApplicationDraft,
+) -> ApplicationDraft:
     """Return a validated, detached draft without storage or external calls.
 
     Preserve supplied unknowns, review states and next actions. Validation checks
@@ -84,16 +86,18 @@ def build_application_status(application: Application) -> ApplicationStatus:
         message = "Initial requirements have not been established."
         unknowns.append(message)
         blockers.append(message)
-    for item in draft.fees:
-        if item.money.amount is None or item.evidence_state != EvidenceState.SUPPORTED:
-            unknowns.append(f"Fee needs review: {item.description}. {item.note}")
+    for fee in draft.fees:
+        if fee.money.amount is None or fee.evidence_state != EvidenceState.SUPPORTED:
+            unknowns.append(f"Fee needs review: {fee.description}. {fee.note}")
     if not draft.fees:
         unknowns.append("Fees have not been assessed.")
-    for item in draft.scholarships:
-        if item.evidence_state != EvidenceState.SUPPORTED:
-            unknowns.append(f"Scholarship evidence is {item.evidence_state}: {item.name}")
-        if item.consideration_state != "not_applicable":
-            unknowns.append(f"Scholarship eligibility is unassessed: {item.name}")
+    for scholarship in draft.scholarships:
+        if scholarship.evidence_state != EvidenceState.SUPPORTED:
+            unknowns.append(
+                f"Scholarship evidence is {scholarship.evidence_state}: {scholarship.name}"
+            )
+        if scholarship.consideration_state != "not_applicable":
+            unknowns.append(f"Scholarship eligibility is unassessed: {scholarship.name}")
     supported = sum(item.evidence_state == EvidenceState.SUPPORTED for item in draft.requirements)
     return ApplicationStatus(
         application_id=application.application_id,
@@ -112,7 +116,7 @@ def build_application_status(application: Application) -> ApplicationStatus:
     )
 
 
-def application_status_view(status: ApplicationStatus) -> dict[str, Any]:
+def application_status_view(status: ApplicationStatus) -> JsonObject:
     """Current advice projection without workflow audit/history or older fact values."""
     return status.model_dump(mode="json", include=set(ApplicationStatus.model_fields) | {"journey"})
 

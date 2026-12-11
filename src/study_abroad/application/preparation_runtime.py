@@ -1,10 +1,13 @@
 """Compose explicit preparation controls using the selected source/provider policy."""
 
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Literal
 
 from study_abroad.application.runtime import open_workflow
 from study_abroad.application.tool_runtime import live_inspection_service
+from study_abroad.application.workflow import WorkflowService
 
 
 @contextmanager
@@ -14,10 +17,10 @@ def open_preparation_workflow(
     provider: str = "fixture",
     fixtures: Path | None = None,
     source_hosts: list[str] | None = None,
-    fixture_outcome: str = "handoff",
+    fixture_outcome: Literal["success", "rejection", "timeout", "handoff"] = "handoff",
     budget_ledger: Path | None = None,
     search_provider: str = "none",
-):
+) -> Iterator[WorkflowService]:
     inspection = None
     if provider == "fixture":
         if fixtures is None or source_hosts or search_provider != "none":

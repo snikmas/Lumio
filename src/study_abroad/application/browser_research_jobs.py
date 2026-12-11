@@ -1,12 +1,25 @@
 """Trusted per-chat queue configuration and bounded, chat-scoped projections."""
 
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+from uuid import UUID
+
+from pydantic import TypeAdapter
+
+from study_abroad.application.operation_result import OperationResult
+from study_abroad.application.research_job_views import ResearchJobData
+
+if TYPE_CHECKING:
+    from study_abroad.application.sessions import ChatSessions
+
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.research_job_contracts import ResearchJobControl
 from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
 
 
 class BrowserResearchJobs:
-    def __init__(self, runtime):
+    def __init__(self, runtime: ChatSessions) -> None:
         self.runtime = runtime
         self.workspace = runtime.applications.path.parent
         self.jobs = ResearchJobs(
@@ -15,12 +28,16 @@ class BrowserResearchJobs:
         )
 
     @staticmethod
-    def project(result, *, compact=False):
+    def project(
+        result: OperationResult[ResearchJobData],
+        *,
+        compact: bool = False,
+    ) -> OperationResult[ResearchJobData]:
         if not result.get("ok"):
             return result
 
-        def job(data):
-            data = dict(data)
+        def job(data: ResearchJobData) -> ResearchJobData:
+            public = dict(data)
             for key in (
                 "configuration",
                 "owner_token",
@@ -28,14 +45,14 @@ class BrowserResearchJobs:
                 "dispatch_prepared",
                 "action_key",
             ):
-                data.pop(key, None)
+                public.pop(key, None)
             if compact:
-                data.pop("preview", None)
-            data["allowed_actions"] = [
+                public.pop("preview", None)
+            public["allowed_actions"] = [
                 "answer" if action == "answer_workflow" else action
                 for action in data.get("allowed_actions", [])
             ]
-            return data
+            return TypeAdapter(ResearchJobData).validate_python(public)
 
         data = result["data"]
         return {
@@ -45,7 +62,7 @@ class BrowserResearchJobs:
             else job(data),
         }
 
-    def configuration(self):
+    def configuration(self) -> ResearchConfiguration:
         configuration = getattr(self.runtime, "runtime_configuration", None)
         if not configuration:
             raise ChatError(
@@ -65,13 +82,22 @@ class BrowserResearchJobs:
             search_provider=configuration.get("search_provider", "none"),
         )
 
-    def perform(self, chat_id, arguments, *, action_id=None, binding_revision=None):
+    def perform(
+        self,
+        chat_id: str,
+        arguments: object,
+        *,
+        action_id: str | None = None,
+        binding_revision: int | None = None,
+    ) -> OperationResult[ResearchJobData]:
         request = ResearchJobControl.model_validate(arguments)
         self.runtime._session(chat_id)
-        values = request.model_dump(mode="json", exclude_none=True, exclude={"action"})
         action = request.action
         if action == "enqueue":
             self.jobs.configuration = self.configuration()
+            enqueue_request = request.request
+            if enqueue_request is None:
+                raise ValueError("Enqueue requires a research request.")
             if request.opportunity_id:
                 from study_abroad.application.browser import BrowserWorkspace
                 from study_abroad.application.discovery import DiscoveryService
@@ -86,41 +112,55 @@ class BrowserResearchJobs:
                         "preparation_unavailable",
                         "This catalogue record cannot be researched by the selected runtime.",
                     )
-                if request.request.source_url and str(request.request.source_url) != str(
+                if enqueue_request.source_url and str(enqueue_request.source_url) != str(
                     item.target.candidate_url
                 ):
                     raise ChatError(
                         "scope_conflict",
                         "Catalogue selection and source URL differ; choose the intended target.",
                     )
-                values["request"]["source_url"] = str(item.target.candidate_url)
+                enqueue_request = enqueue_request.model_copy(
+                    update={"source_url": item.target.candidate_url}
+                )
             return self.project(
                 self.jobs.perform(
                     action,
                     chat_id=chat_id,
                     action_id=action_id,
-                    **values,
+                    request=enqueue_request,
+                    opportunity_id=request.opportunity_id,
+                    expected_application_version=request.expected_application_version,
                     expected_binding_revision=binding_revision,
                 )
             )
         if action == "answer":
             return self.project(
                 self.jobs.answer(
-                    chat_id,
-                    **values,
+                    UUID(str(chat_id)),
+                    TypeAdapter(UUID).validate_python(request.job_id),
+                    expected_attempt=request.expected_attempt,
+                    workflow_revision=request.workflow_revision,
+                    question_revision=TypeAdapter(int).validate_python(request.question_revision),
+                    answer=TypeAdapter(str).validate_python(request.answer),
                     action_id=action_id,
                     expected_binding_revision=binding_revision,
                 )
             )
         if action == "save":
             saved = self.jobs.save_preview(
-                **values, action_id=action_id, chat_id=chat_id, require_session=True
+                TypeAdapter(UUID).validate_python(request.job_id),
+                expected_attempt=request.expected_attempt,
+                workflow_revision=request.workflow_revision,
+                result_ref=request.result_ref,
+                action_id=action_id,
+                chat_id=chat_id,
+                require_session=True,
             )
             if not saved.get("ok"):
-                return saved
-            receipt = {
+                return TypeAdapter(OperationResult[ResearchJobData]).validate_python(saved)
+            receipt: ResearchJobData = {
                 "job_id": str(request.job_id),
-                "application_id": saved["data"]["application_id"],
+                "application_id": TypeAdapter(str).validate_python(saved["data"]["application_id"]),
                 "preparation": saved["data"],
             }
             # The save is already committed. The detail read only enriches its receipt.
@@ -129,6 +169,13 @@ class BrowserResearchJobs:
                 return {"ok": True, "data": {**detail["data"], **receipt}}
             return {"ok": True, "data": {**receipt, "job_details_refresh_required": True}}
         return self.project(
-            self.jobs.perform(action, chat_id=chat_id, action_id=action_id, **values),
+            self.jobs.perform(
+                action,
+                chat_id=chat_id,
+                action_id=action_id,
+                job_id=request.job_id,
+                expected_attempt=request.expected_attempt,
+                workflow_revision=request.workflow_revision,
+            ),
             compact=action == "list",
         )

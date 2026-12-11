@@ -1,14 +1,17 @@
 """The agent can prepare local inquiries, never operate a mailbox or approve/send mail."""
 
 from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import BaseTool
+from pydantic import JsonValue
 
+from study_abroad.agent.contracts import InquiryDraftAccess, JsonObject, runtime_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application.gmail_drafts import TOOL_NAME, InquiryDraftRequest
 
 
-def build_gmail_draft_tools(access):
-    def prepare(config: RunnableConfig, **arguments):
-        context = config.get("configurable", {})
+def build_gmail_draft_tools(access: InquiryDraftAccess) -> list[BaseTool]:
+    def prepare(config: RunnableConfig, **arguments: JsonValue) -> JsonObject:
+        context = runtime_context(config)
         return access(
             arguments,
             action_id=context.get("preparation_action_id"),

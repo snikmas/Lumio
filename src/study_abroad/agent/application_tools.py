@@ -1,12 +1,13 @@
 """Read-only tools over authoritative saved application operations."""
 
 from collections.abc import Callable
-from typing import Any
+from typing import NotRequired, TypedDict
 from uuid import UUID
 
 from langchain_core.tools import BaseTool
 from pydantic import BaseModel, ConfigDict, Field
 
+from study_abroad.agent.contracts import JsonObject, ReviewReader
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import preparation
 from study_abroad.application.errors import (
@@ -16,7 +17,24 @@ from study_abroad.application.errors import (
 )
 from study_abroad.application.ports import ApplicationRepository
 from study_abroad.domain.academic_display import academic_names
+from study_abroad.domain.json_data import json_object
 from study_abroad.domain.models import Application, ApplicationStatus
+
+
+class ApplicationSummary(TypedDict):
+    application_id: str
+    version: int
+    target: JsonObject
+    institution_zh: str | None
+    programme_zh: str | None
+    application_kind: str
+    preparation_state: str
+    next_action: JsonObject
+    source_modes: list[str]
+    updated_at: str
+    blockers: NotRequired[list[str]]
+    unknowns: NotRequired[list[str]]
+    stage: NotRequired[str]
 
 
 class ApplicationIdInput(BaseModel):
@@ -32,18 +50,20 @@ class ListApplicationsInput(BaseModel):
     offset: int = Field(default=0, ge=0, strict=True)
 
 
-def _failure(code: str, message: str) -> dict[str, Any]:
-    return {"ok": False, "error": {"code": code, "message": message}}
+def _failure(code: str, message: str) -> JsonObject:
+    return json_object({"ok": False, "error": {"code": code, "message": message}})
 
 
-def _summary(application: Application, status: ApplicationStatus | None = None) -> dict[str, Any]:
+def _summary(
+    application: Application, status: ApplicationStatus | None = None
+) -> ApplicationSummary:
     draft = application.draft
-    summary = {
+    summary: ApplicationSummary = {
         "application_id": str(application.application_id),
         "version": application.version,
         "target": draft.target.model_dump(mode="json"),
-        "institution_zh": academic_names().get(draft.target.institution),
-        "programme_zh": academic_names().get(draft.target.programme),
+        "institution_zh": academic_names().get(draft.target.institution or ""),
+        "programme_zh": academic_names().get(draft.target.programme or ""),
         "application_kind": draft.application_kind,
         "preparation_state": draft.preparation_state.value,
         "next_action": draft.next_action.model_dump(mode="json"),
@@ -63,7 +83,7 @@ def build_application_tools(
     *,
     repository: ApplicationRepository,
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
-    review_reader: Callable[[UUID, int], list[dict]] | None = None,
+    review_reader: ReviewReader | None = None,
 ) -> list[BaseTool]:
     """Bind trusted storage once; model inputs cannot choose a workspace or repository.
 
@@ -71,7 +91,7 @@ def build_application_tools(
     applications before slicing. This is not database-level pagination.
     """
 
-    def current_status(application):
+    def current_status(application: Application) -> ApplicationStatus | None:
         if status_reader is None:
             return None
         status = status_reader(application.application_id)
@@ -82,7 +102,7 @@ def build_application_tools(
             raise WorkflowConflict("Application changed while loading its current status.")
         return status
 
-    def get_application(application_id: UUID) -> dict[str, Any]:
+    def get_application(application_id: UUID) -> JsonObject:
         try:
             application = preparation.get_application(application_id, repository=repository)
             status = current_status(application)
@@ -98,9 +118,9 @@ def build_application_tools(
             data["manual_reviews"] = reviews
         if status is not None:
             data["status"] = preparation.application_status_view(status)
-        return {"ok": True, "data": data}
+        return json_object({"ok": True, "data": data})
 
-    def list_applications(limit: int = 20, offset: int = 0) -> dict[str, Any]:
+    def list_applications(limit: int = 20, offset: int = 0) -> JsonObject:
         try:
             applications = preparation.list_applications(repository=repository)
             selected = applications[offset : offset + limit]
@@ -115,20 +135,22 @@ def build_application_tools(
             return _failure("application_conflict", "Application changed; reload its saved status.")
         next_offset = offset + len(selected)
         truncated = next_offset < len(applications)
-        return {
-            "ok": True,
-            "data": {
-                "applications": summaries,
-                "total_count": len(applications),
-                "returned_count": len(selected),
-                "offset": offset,
-                "limit": limit,
-                "truncated": truncated,
-                "next_offset": next_offset if truncated else None,
-            },
-        }
+        return json_object(
+            {
+                "ok": True,
+                "data": {
+                    "applications": summaries,
+                    "total_count": len(applications),
+                    "returned_count": len(selected),
+                    "offset": offset,
+                    "limit": limit,
+                    "truncated": truncated,
+                    "next_offset": next_offset if truncated else None,
+                },
+            }
+        )
 
-    def get_application_status(application_id: UUID) -> dict[str, Any]:
+    def get_application_status(application_id: UUID) -> JsonObject:
         try:
             status = (
                 status_reader(application_id)
@@ -139,7 +161,7 @@ def build_application_tools(
             return _failure("application_not_found", "The saved application was not found.")
         except ApplicationStorageError:
             return _failure("application_storage_error", "Could not load saved preparation status.")
-        return {"ok": True, "data": status.model_dump(mode="json")}
+        return json_object({"ok": True, "data": status.model_dump(mode="json")})
 
     return [
         make_tool(

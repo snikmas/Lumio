@@ -1,3 +1,6 @@
+import {saveRecoveryMarker, recoveryStorageMessage} from './recovery-storage'
+import type {z} from 'zod/v4'
+import {actionReceiptSchema} from './response-schemas'
 import {api, ApiError, json, type ActionReceipt} from './workspace-api'
 
 export function receiptResult<T>(receipt: ActionReceipt<T>) {
@@ -11,28 +14,32 @@ export function receiptResult<T>(receipt: ActionReceipt<T>) {
   return receipt.result.data
 }
 
+export type AssistantMutation<T> = {id: string; perform: (checkCurrent: () => void) => Promise<T>}
+
 /** After an interrupted acknowledgement, check the durable receipt before deciding whether to replay. */
-export function assistantMutation<T>(path: string, receiptPath: string, id: string, body: object, options: {method?: string; recoverReservation?: boolean; previouslyAttempted?: boolean} = {}) {
+export function assistantMutation<S extends z.ZodType>(path: string, schema: S, receiptPath: string, id: string, body: object, options: {method?: string; recoverReservation?: boolean; previouslyAttempted?: boolean} = {}): AssistantMutation<z.output<S>> {
+  const receiptSchema = actionReceiptSchema(schema)
   let attempted = Boolean(options.previouslyAttempted)
-  let result: T | undefined
+  let result: z.output<S> | undefined
   return {
     id,
-    async perform(checkCurrent: () => void) {
+    async perform(checkCurrent: () => void): Promise<z.output<S>> {
       if (result !== undefined) return result
       if (attempted) {
         try {
-          const receipt = await api<ActionReceipt<T>>(receiptPath)
+          const receipt = await api(receiptPath, receiptSchema)
           if (!(options.recoverReservation && receipt.state === 'pending')) {
             result = receiptResult(receipt)
             return result
           }
         } catch (failure) {
+          if (failure instanceof ApiError && failure.code === 'malformed_response') throw new ApiError('outcome_unknown', failure.message)
           if (!(failure instanceof ApiError && failure.code === 'action_not_found')) throw failure
         }
       }
       checkCurrent()
       attempted = true
-      result = await api<T>(path, json({action_id: id, ...body}, options.method))
+      result = await api(path, schema, json({action_id: id, ...body}, options.method))
       return result
     },
   }
@@ -58,10 +65,12 @@ export function restoreAssistantReceipt(): AssistantReceiptMarker | null {
 }
 
 export function rememberAssistantReceipt(marker: AssistantReceiptMarker | null) {
-  try {
-    if (marker) sessionStorage.setItem(receiptStorageKey, JSON.stringify(marker))
-    else sessionStorage.removeItem(receiptStorageKey)
-  } catch { /* Session storage may be disabled. */ }
+  if (marker) {
+    if (!saveRecoveryMarker(receiptStorageKey, marker)) throw new ApiError('recovery_storage_unavailable', recoveryStorageMessage)
+    return
+  }
+  try { sessionStorage.removeItem(receiptStorageKey) }
+  catch { /* A retained completed receipt can be safely reconciled again. */ }
 }
 
 export function assistantReceiptPath(marker: AssistantReceiptMarker) {

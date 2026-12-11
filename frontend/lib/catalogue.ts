@@ -1,85 +1,19 @@
+import type * as responses from './response-schemas'
 import {localizedLabels, t, currentLanguage} from './language.ts'
 import type {CatalogueViewState} from './catalogue-view-state'
-import type {Evidence, Target} from './workspace-api'
 
 type Money = {amount: string | null; currency: string}
-type SourcedDeadline = {label: string; source_text: string; date: string | null; time: string | null; timezone: string | null; applicable_scope: string; evidence_ids: string[]}
-type Fee = {evidence_state?: string; description: string; money: Money; period: string; note: string; academic_year?: string | null}
-type Benefit = {description: string; money?: Money | null; tuition_percent?: string | null; period?: string | null}
-export type CatalogueRequirement = {requirement_id: string; text: string; evidence_ids: string[]; document_kind: string | null; applicable_scope?: string}
 
-export type Opportunity = {
-  opportunity_id: string
-  university_id: string | null
-  kind: 'programme' | 'scholarship'
-  name: string
-  name_en?: string | null
-  name_zh?: string | null
-  name_translation_reference?: string | null
-  target: Target & {qualification?: string | null; campus?: string | null; major?: string | null; study_mode?: string | null}
-  fees: Fee[]
-  evidence: Evidence[]
-  unknowns: string[]
-  mode: string
-  scholarship?: {conditions: string[]; note: string; benefits: Benefit[]} | null
-  catalogue: {
-    scope?: string
-    applicable_scope?: string | null
-    deadlines?: SourcedDeadline[]
-    funding_note?: string | null
-    provider_category?: string | null
-    provider_name?: string | null
-    benefit_type?: string
-    subject: string
-    checked_at: string
-    funding_state: string
-    funding_ids: string[]
-    programme_ids: string[]
-    costs: Fee[]
-    requirements: CatalogueRequirement[]
-    application_method: string
-    deadline: string | null
-    coverage_note: string
-  }
-}
+type Fee = responses.ResponseOf<typeof responses.FeeSchema>
+type Benefit = responses.ResponseOf<typeof responses.BenefitSchema>
+export type CatalogueRequirement = responses.ResponseOf<typeof responses.CatalogueRequirementSchema>
 
-export type Capability = {available: boolean; reason: string | null; intake?: string | null; intake_note?: string | null; funding_checklist_available?: boolean}
-export type University = {
-  university_id: string
-  name: string
-  name_zh?: string | null
-  aliases?: string[]
-  country: string
-  city?: string | null
-  official_url?: string | null
-  designations?: ("985" | "211")[]
-  coverage_status?: "selected_programmes" | "institution_directory"
-  evidence?: Evidence[]
-  gaps?: string[]
-  programme_directory_url?: string | null
-  scholarship_directory_count?: number | null
-  programme_directory_count?: number | null
-  funding_directory_url?: string | null
-  checked_at?: string
-  coverage_note: string
-  funding_coverage: string
-  award_count: number
-}
-export type Catalogue = {
-  entries: Opportunity[]
-  coverage: string
-  preparation_by_id: Record<string, Capability>
-  next_offset: number | null
-}
-export type SavedItem = {
-  opportunity_id: string
-  snapshot: Opportunity
-  current: Opportunity | null
-  note: string
-  revision: number
-  status: string
-  stale: boolean
-}
+export type Opportunity = responses.ResponseOf<typeof responses.OpportunitySchema>
+
+export type Capability = responses.ResponseOf<typeof responses.CapabilitySchema>
+export type University = responses.ResponseOf<typeof responses.UniversitySchema>
+export type Catalogue = responses.ResponseOf<typeof responses.CatalogueSchema>
+export type SavedItem = responses.ResponseOf<typeof responses.SavedItemSchema>
 
 export const providerLabels: Record<string, string> = localizedLabels({university: '校内奖学金', government: '政府奖学金', external: '外部机构资助', consortium: '联合项目资助'})
 export const benefitLabels: Record<string, string> = localizedLabels({full: '全额资助（含生活费）', partial: '部分资助', tuition_discount: '学费优惠', unknown: '资助范围待核实'})

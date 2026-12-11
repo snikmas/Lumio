@@ -1,21 +1,10 @@
+import type * as responses from '@/lib/response-schemas'
 import {localizedLabels, t} from '../lib/language'
 import {useChineseText} from '@/lib/chinese-display'
 import {intakeLabel} from '@/lib/catalogue-display'
 import styles from './answer-citations.module.css'
 
-export type AnswerCitation = {
-  evidence_id: string
-  opportunity_id: string | null
-  title: string
-  url: string
-  excerpt: string
-  checked_at: string
-  applicability: string | null
-  intake: string | null
-  review_method?: 'human_checked' | 'ai_assisted' | 'unspecified'
-  source_version?: string | null
-  provenance: 'maintained' | 'live' | 'fixture' | 'manual'
-}
+export type AnswerCitation = responses.ResponseOf<typeof responses.AnswerCitationSchema>
 
 const provenanceLabels: Record<AnswerCitation['provenance'], string> = localizedLabels({
   manual: '操作人手动添加的来源（核对方式见申请记录）',

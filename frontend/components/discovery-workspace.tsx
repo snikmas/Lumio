@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
@@ -30,7 +31,7 @@ import {AwardDestination, ScholarshipSummary} from './scholarship-content'
 import {DirectoryAwardDetail, ScholarshipListingContent} from './directory-award-detail'
 import {ExploreControls, exploreText} from './explore-controls'
 import PhotoCredits from './photo-credits'
-import type {ExploreProgramme, ExploreResponse, ExploreUniversity} from '@/lib/explore-catalogue'
+import type {ExploreProgramme, ExploreUniversity} from '@/lib/explore-catalogue'
 import {indexedScholarshipContext} from '@/lib/catalogue-content'
 import styles from './discovery-workspace.module.css'
 
@@ -71,7 +72,7 @@ function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, onBookmar
   const showBudget = selected?.kind === 'programme' || comparison.entries.length >= 2
   const readBudget = useCallback(async () => {
     if (!showBudget) return null
-    const profile = await api<{fields?: Pick<ProfileFields, 'budget'>}>('/profile')
+    const profile = await api('/profile', responses.ProfileDataSchema)
     return profile.fields?.budget ?? null
   }, [showBudget])
   const budget = useCatalogueRead(readBudget)
@@ -159,7 +160,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onBookm
   if (universityTab && view.subject) filters.set('subject', view.subject.slice(0, 100))
   const params = filters.toString()
   const readResults = useCallback(async () => ({
-    params, result: await api<ExploreResponse>(`/catalogue/explore?${params}`),
+    params, result: await api(`/catalogue/explore?${params}`, responses.ExploreResponseSchema),
   }), [params])
   const results = useCatalogueRead(readResults, {revisionKey: workspace.connection?.mode})
   const page = results.data?.params === params ? results.data.result : null
@@ -177,7 +178,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onBookm
   matchingPageParams.set('programme_offset', String(view.programmeOffset))
   const matchingPageKey = view.selectedUniversityId && view.programmeOffset ? matchingPageParams.toString() : ''
   const readMatchingPage = useCallback(async () => matchingPageKey ? {
-    key: matchingPageKey, result: await api<ExploreResponse>(`/catalogue/explore?${matchingPageKey}`),
+    key: matchingPageKey, result: await api(`/catalogue/explore?${matchingPageKey}`, responses.ExploreResponseSchema),
   } : null, [matchingPageKey])
   const matchingResource = useCatalogueRead(readMatchingPage)
   const matchingPage = matchingResource.data?.key === matchingPageKey

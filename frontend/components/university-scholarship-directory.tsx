@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useCallback, useState} from 'react'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {currentLanguage, localizedLabels, t} from '@/lib/language'
@@ -8,26 +9,11 @@ import {publicName, publicNameSearch} from '@/lib/public-names'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import type {ExploreScholarship} from '../lib/explore-catalogue'
-import {contentText, scholarshipDetail, type ContentStatus, type ScholarshipContext, type ScholarshipDetail} from '../lib/catalogue-content'
+import {contentText, scholarshipDetail} from '../lib/catalogue-content'
 import {AwardDestination, ScholarshipContent} from './scholarship-content'
 import styles from './university-programme-directory.module.css'
 
-type Directory = {
-  checked_on: string | null
-  details?: ScholarshipDetail[]
-  details_status?: ContentStatus
-  sources: {url: string; coverage: 'partial' | 'complete' | 'blocked'; note: string}[]
-  awards: (ScholarshipContext & {
-    title: string
-    title_en?: string | null
-    title_zh?: string | null
-    url: string
-    source_url: string
-    applicant_scope?: 'domestic_only' | 'uk_home_fee_status' | null
-    not_expected_for_new_entrants_in?: string | null
-    closes_on?: string | null
-  })[]
-}
+
 const coverage = localizedLabels({partial: '部分收录', complete: '已收齐此来源所列奖项', blocked: '未能完整读取'})
 const pageSize = 25
 
@@ -38,7 +24,7 @@ export function UniversityScholarshipDirectory(props: Props) {
 }
 
 function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: Props) {
-  const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/scholarship-directory`), [universityId])
+  const read = useCallback(() => api(`/catalogue/universities/${universityId}/scholarship-directory`, responses.ScholarshipDirectorySchema), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   const [query, setQuery] = useState('')
   const [limit, setLimit] = useState(pageSize)

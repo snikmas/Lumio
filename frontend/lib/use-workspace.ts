@@ -1,12 +1,13 @@
 'use client'
 
+import * as responses from './response-schemas'
 import {useNotice} from "./use-notice"
 import {t, currentLanguage, type Language} from './language'
 import {useCallback, useEffect, useRef, useState} from 'react'
-import {assistantMutation, assistantReceiptPath, assistantRecoveryMessage, receiptResult, rememberAssistantReceipt, restoreAssistantReceipt, type AssistantReceiptMarker} from './assistant-actions'
+import {assistantMutation, assistantReceiptPath, assistantRecoveryMessage, receiptResult, rememberAssistantReceipt, restoreAssistantReceipt, type AssistantReceiptMarker, type AssistantMutation} from './assistant-actions'
 import {rememberChatCreation, reserveChat, restoreChatCreation, type ChatCreation} from './chat-creation'
 import type {CatalogueFilters} from './catalogue'
-import {api, ApiError, bootstrap, json, type ActionReceipt, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type ConsentGrant, type Detail, type Document, type Preparation, type ResearchJob, type ResearchJobList, type ResearchRequest, type ReservedChat} from './workspace-api'
+import {api, ApiError, bootstrap, json, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type Detail, type Document, type ResearchJob, type ResearchJobList, type ResearchRequest} from './workspace-api'
 
 export type CatalogueReference = {opportunity_id: string; label: string; filters: Partial<CatalogueFilters>}
 
@@ -21,7 +22,7 @@ type AssistantAttempt = {
   snapshot: Chat | null
   cancelled: boolean
   run?: () => Promise<void>
-  dispatch?: ReturnType<typeof assistantMutation>
+  dispatch?: AssistantMutation<responses.ResponseOf<typeof responses.SessionReceiptSchema>>
   granting?: boolean
 }
 
@@ -130,11 +131,11 @@ export function useWorkspace() {
       const link = await bootstrap()
       if (mounted.current && request === generation.current) setConnection(link)
       const results = await Promise.allSettled([
-        api<Application[]>('/applications'), api<Document[]>('/documents'), api<ChatSummary[]>('/chats'),
-        chatId ? api<Chat>(`/chats/${chatId}`) : Promise.resolve(null),
-        applicationId ? api<Detail>(`/applications/${applicationId}`) : Promise.resolve(null),
-        api<AISettings>('/settings/ai'),
-        chatId ? api<ResearchJobList>(`/chats/${chatId}/research-jobs`) : Promise.resolve({jobs: [], limit: 50, has_more: false}),
+        api('/applications', responses.ApplicationListSchema), api('/documents', responses.DocumentListSchema), api('/chats', responses.ChatSummaryListSchema),
+        chatId ? api(`/chats/${chatId}`, responses.ChatSchema) : Promise.resolve(null),
+        applicationId ? api(`/applications/${applicationId}`, responses.DetailSchema) : Promise.resolve(null),
+        api('/settings/ai', responses.AISettingsSchema),
+        chatId ? api(`/chats/${chatId}/research-jobs`, responses.ResearchJobListSchema) : Promise.resolve({jobs: [], limit: 50, has_more: false}),
       ] as const)
       if (!mounted.current || request !== generation.current) return
       const [apps, docs, conversations, currentChat, currentApp, settings, jobs] = results
@@ -258,13 +259,14 @@ export function useWorkspace() {
   async function execute(run: () => Promise<unknown>) {
     if (running.current || (pending.current && pending.current !== run)) return false
     const attempt = assistantRequest.current?.run === run ? assistantRequest.current : null
+    const recovering = pending.current === run
     running.current = true; pending.current = run; setBusy(true); setError('')
     if (attempt) setAssistantError('')
     try {
       await run(); pending.current = null; setUncertain(false)
       await refresh(); return true
     } catch (failure) {
-      const unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed'].includes(failure.code))
+      const unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed', 'malformed_response'].includes(failure.code) || (recovering && failure.code === 'recovery_storage_unavailable'))
       setUncertain(unknown); if (!unknown) pending.current = null
       if (attempt?.dispatch && !unknown) clearAssistantReference(attempt)
       if (attempt && !attempt.cancelled) setAssistantError(assistantFailureMessage(failure))
@@ -284,7 +286,7 @@ export function useWorkspace() {
   async function saveAiSettings(route:string, expected_version:number) {
     const action_id = crypto.randomUUID()
     return execute(async () => {
-      const saved = await api<AISettings>('/settings/ai', json({action_id,route,expected_version}, 'PUT'))
+      const saved = await api('/settings/ai', responses.AISettingsSchema, json({action_id,route,expected_version}, 'PUT'))
       setAiSettings(saved)
       setConnection(previous=>previous?{...previous,route:saved.route}:previous)
     })
@@ -362,7 +364,7 @@ export function useWorkspace() {
       if (!current()) return
       try {
         if (!candidates) {
-          const rows = await api<ChatSummary[]>(`/chats?application_id=${encodeURIComponent(applicationId)}`)
+          const rows = await api(`/chats?application_id=${encodeURIComponent(applicationId)}`, responses.ChatSummaryListSchema)
           if (!current()) return
           if (rows.some(row => row.selected_application_id !== applicationId)) {
             throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
@@ -377,7 +379,7 @@ export function useWorkspace() {
           return
         }
         async function openBoundChat(sessionId: string) {
-          const latest = await api<Chat>(`/chats/${sessionId}`)
+          const latest = await api(`/chats/${sessionId}`, responses.ChatSchema)
           if (!current()) return
           if (latest.selected_application_id !== applicationId) {
             throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
@@ -407,14 +409,14 @@ export function useWorkspace() {
     const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, operation, ...fields}
     const target = {...identity.current}
     return execute(async () => {
-      const result = await api<{result?: Preparation}>(path, json(body)).catch(failure => {
+      const result = await api(path, responses.ChatMutationSchema, json(body)).catch(failure => {
         if (operation === 'confirm_preference' && failure instanceof ApiError && failure.code === 'profile_conflict') {
           throw new ApiError(failure.code, "资料已在别处更新。请检查最新资料后，重新提出要保存的偏好。")
         }
         throw failure
       })
-      if (result.result?.data?.application_id && target.chatId === identity.current.chatId && target.applicationId === identity.current.applicationId) selectApplication(result.result.data.application_id)
-      if (result.result && !result.result.ok && result.result.kind !== 'clarification') {
+      if ('result' in result && result.result?.data?.application_id && target.chatId === identity.current.chatId && target.applicationId === identity.current.applicationId) selectApplication(result.result.data.application_id)
+      if ('result' in result && result.result && !result.result.ok && result.result.kind !== 'clarification') {
         throw new ApiError(result.result.error?.code || 'operation_failed', result.result.error?.message || "操作未完成。")
       }
     })
@@ -447,7 +449,7 @@ export function useWorkspace() {
     const body = {action_id: crypto.randomUUID(), expected_context: chat.context_revision, ...(job ? {expected_attempt: job.attempts} : {}), ...fields}
     return execute(async () => {
       if (job) setResearchConflict(current => current?.chatId === origin && current.jobId === job.job_id ? null : current)
-      const result = await api<ResearchJob | {job_id: string; application_id: string; job_details_refresh_required: true}>(path, json(body)).catch(failure => {
+      const result = await api(path, responses.ResearchSaveSchema, json(body)).catch(failure => {
         if (job && identity.current.chatId === origin && failure instanceof ApiError
             && ['context_conflict', 'active_workflow_conflict', 'workflow_conflict', 'question_conflict', 'job_attempt_conflict'].includes(failure.code)) {
           setResearchChatCurrent(false)
@@ -526,7 +528,7 @@ export function useWorkspace() {
     if (!marker || readingReceipt.current) return
     readingReceipt.current = true
     try {
-      const receipt = await api<ActionReceipt<ReservedChat>>(assistantReceiptPath(marker))
+      const receipt = await api(assistantReceiptPath(marker), responses.actionReceiptSchema(marker.stage === 'reservation' ? responses.ReservedChatSchema : marker.stage === 'approval' ? responses.ConsentGrantSchema : responses.SessionReceiptSchema))
       if (restoredReceipt.current !== marker) return
       if (receipt.state === 'pending') {
         setAssistantStatus(marker.stage === 'reservation'
@@ -536,7 +538,7 @@ export function useWorkspace() {
       }
       clearRestoredAssistantReceipt()
       const result = receiptResult(receipt)
-      if (marker.stage === 'reservation' && !identity.current.chatId) {
+      if (marker.stage === 'reservation' && 'session_id' in result && !identity.current.chatId) {
         selectChat(result.session_id, true)
         setAssistantStatus("已找回本地对话。重新输入问题即可继续。")
       } else if (marker.stage === 'approval') {
@@ -621,14 +623,15 @@ export function useWorkspace() {
       const path = `/chats/${target}/actions`
       const id = crypto.randomUUID()
       const reference = attempt.intent.operation === 'message' ? attempt.intent.reference : null
-      attempt.dispatch = assistantMutation(path, `${path}/${id}`, id, {
+      attempt.dispatch = assistantMutation(path, responses.SessionReceiptSchema, `${path}/${id}`, id, {
         operation: attempt.intent.operation,
         expected_context: context,
         ...(attempt.intent.operation === 'message' ? {message: attempt.intent.message, ...(attempt.intent.language === 'en' ? {reply_language: 'en'} : {})} : {}),
         ...(reference ? {catalogue_reference: {opportunity_id: reference.opportunity_id, filters: reference.filters}} : {}),
       })
-      rememberAssistantReceipt({stage: 'dispatch', id, chatId: target})
     }
+    if (!attempt.chatId) throw new ApiError('context_conflict', '')
+    rememberAssistantReceipt({stage: 'dispatch', id: attempt.dispatch.id, chatId: attempt.chatId})
     await attempt.dispatch.perform(() => assertCurrent(attempt))
     finishAssistantDraft(attempt)
   }
@@ -657,16 +660,16 @@ export function useWorkspace() {
     }
 
     const id = restored?.id ?? crypto.randomUUID()
-    const reserve = chat ? null : assistantMutation<ReservedChat>('/chats', `/chats/actions/${id}`, id, {
+    const reserve = chat ? null : assistantMutation('/chats', responses.ReservedChatSchema, `/chats/actions/${id}`, id, {
       title: t("新对话"), reservation: true,
     }, {recoverReservation: true, previouslyAttempted: Boolean(restored)})
     if (reserve) {
       if (restored) clearRestoredAssistantReceipt()
-      rememberAssistantReceipt({stage: 'reservation', id})
     }
     attempt.run = async () => {
       if (attempt.dispatch) return dispatchAssistant(attempt)
       if (reserve && !attempt.snapshot) {
+        rememberAssistantReceipt({stage: 'reservation', id})
         const reserved = await reserve.perform(() => assertCurrent(attempt))
         assertCurrent(attempt)
         if (!attempt.chatId) {
@@ -674,7 +677,7 @@ export function useWorkspace() {
           attempt.chatId = reserved.session_id
           selectChat(reserved.session_id, true)
         }
-        const snapshot = await api<Chat>(`/chats/${reserved.session_id}`)
+        const snapshot = await api(`/chats/${reserved.session_id}`, responses.ChatSchema)
         assertCurrent(attempt)
         if (snapshot.route !== reserved.route) throw new ApiError('context_conflict', '')
         attempt.snapshot = snapshot
@@ -704,19 +707,19 @@ export function useWorkspace() {
     dismissAssistantApproval()
     const id = crypto.randomUUID()
     const path = `/chats/${snapshot.session_id}`
-    const grant = assistantMutation<ConsentGrant>(`${path}/consent`, `${path}/actions/${id}`, id, {
+    const grant = assistantMutation(`${path}/consent`, responses.ConsentGrantSchema, `${path}/actions/${id}`, id, {
       granted: true,
       expected_route: snapshot.route,
       expected_consent_revision: snapshot.consent_revision,
       expected_context: snapshot.context_revision,
     }, {method: 'PUT'})
     attempt.granting = true
-    rememberAssistantReceipt({stage: 'approval', id, chatId: snapshot.session_id})
     attempt.run = async () => {
       if (attempt.dispatch) return dispatchAssistant(attempt)
+      rememberAssistantReceipt({stage: 'approval', id, chatId: snapshot.session_id})
       const receipt = await grant.perform(() => assertCurrent(attempt))
       assertCurrent(attempt)
-      const current = await api<Chat>(path)
+      const current = await api(path, responses.ChatSchema)
       assertCurrent(attempt)
       if (!receipt.granted || receipt.route !== snapshot.route || current.route !== receipt.route ||
           !current.cloud_consent || current.consent_revision !== receipt.consent_revision ||
@@ -735,8 +738,8 @@ export function useWorkspace() {
     setChatControlCount(chatControls.current)
     if (identity.current.chatId === target) setAssistantError('')
     try {
-      if (operation === 'revoke') await api(`/chats/${target}/consent`, json({granted: false}, 'PUT'))
-      else await api(`/chats/${target}/${operation}`, json({}))
+      if (operation === 'revoke') await api(`/chats/${target}/consent`, responses.ConsentRevokedSchema, json({granted: false}, 'PUT'))
+      else await api(`/chats/${target}/${operation}`, responses.SessionReceiptSchema, json({}))
       if (identity.current.chatId === target) await refresh()
       return true
     } catch (failure) {
@@ -765,7 +768,7 @@ export function useWorkspace() {
   async function upload(file: File, kind: string, onStored?: () => void) {
     const actionId = crypto.randomUUID()
     return execute(async () => {
-      await api('/documents', {method:'POST', body:file, headers: {
+      await api('/documents', responses.DocumentSchema, {method:'POST', body:file, headers: {
         'Content-Type':'application/octet-stream', 'X-Document-Name':encodeURIComponent(file.name),
         'X-Document-Kind':kind, 'X-Action-ID':actionId,
       }})
@@ -777,7 +780,7 @@ export function useWorkspace() {
   const canStopAssistant = Boolean(
     (chatCreationPending && busy) ||
     (assistantRequest.current && running.current && !assistantRequest.current.cancelled) ||
-    chat?.pending.length || chat?.actions.some(a => a.state === 'pending' && ['message', 'continue'].includes(a.operation)) ||
+    chat?.pending.length || chat?.actions.some(a => a.state === 'pending' && a.operation && ['message', 'continue'].includes(a.operation)) ||
     (assistantReadback?.stage === 'dispatch' && assistantReadback.chatId === chatId),
   )
   const assistantConsentRecorded = Boolean(chat?.cloud_consent)

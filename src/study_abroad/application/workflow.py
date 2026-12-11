@@ -24,6 +24,7 @@ from pathlib import Path
 from uuid import UUID
 
 from study_abroad.application import preparation
+from study_abroad.application.diagnostics import report_unexpected
 from study_abroad.application.errors import ApplicationStorageError, DraftConflict, WorkflowConflict
 from study_abroad.application.preparation_contracts import PreparationResult
 from study_abroad.application.preparation_inspection import (
@@ -1370,7 +1371,8 @@ class WorkflowService:
                     "detail": detail,
                 }
             )
-        except Exception:
+        except Exception as error:
+            report_unexpected("submission_adapter", error)
             result = Submission.model_validate(
                 {
                     **submission.model_dump(),

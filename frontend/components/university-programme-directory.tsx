@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useCallback, useMemo, useRef, useState} from 'react'
 import {ExternalLink} from 'lucide-react'
 import {currentLanguage, localizedLabels, t} from '@/lib/language'
@@ -11,47 +12,20 @@ import {api} from '@/lib/workspace-api'
 import {contentText} from '../lib/catalogue-content'
 import styles from './university-programme-directory.module.css'
 
-type DirectoryReference = {
-  key: string
-  label: string
-  url: string
-  checked_on: string
-  coverage: 'linked' | 'partial' | 'complete'
-  scope: string
-}
+type DirectoryReference = responses.ResponseOf<typeof responses.ProgrammeDirectoryReferenceSchema>
 
-type DirectorySource = DirectoryReference & {
-  audience: 'international' | 'general'
-  international_admissions?: {url: string; scope: string} | null
-}
+type DirectorySource = responses.ResponseOf<typeof responses.ProgrammeDirectorySourceSchema>
 
-type DirectoryProgramme = {
-  applicant_scope?: 'domestic_only' | 'not_listed_for_international' | null
-  admissions_note?: string | null
-  name: string
-  name_en?: string | null
-  name_zh?: string | null
-  campus?: string | null
-  additional_levels?: ('bachelor' | 'master' | 'phd' | 'other')[]
-  level: 'bachelor' | 'master' | 'phd' | 'other' | null
-  unit: string | null
-  languages: string[]
-  url: string | null
-  source_key: string
-  opportunity_id?: string
-}
+type DirectoryProgramme = responses.ResponseOf<typeof responses.ProgrammeDirectoryProgrammeSchema>
 
 const unitKinds = localizedLabels({
   faculty: '学部', school: '学院', institute: '研究所', college: '学院',
   department: '系', division: '学部', centre: '研究中心', other: '学术机构',
 })
 
-type AcademicUnits = {
-  sources: DirectoryReference[]
-  units: {name: string; kind: keyof typeof unitKinds; url: string | null; source_key: string; parent?: string | null}[]
-}
+type AcademicUnits = responses.ResponseOf<typeof responses.ProgrammeAcademicUnitsSchema>
 
-type Directory = {sources: DirectorySource[]; programmes: DirectoryProgramme[]; academic_units?: AcademicUnits | null}
+type Directory = responses.ResponseOf<typeof responses.ProgrammeDirectorySchema>
 
 const pageSize = 24
 const unspecified = '__unspecified__'
@@ -286,7 +260,7 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
 }
 
 export function UniversityProgrammeDirectory({universityId, opportunities, onOpen}: {universityId: string} & OpportunityLinks) {
-  const read = useCallback(() => api<Directory>(`/catalogue/universities/${universityId}/programme-directory`), [universityId])
+  const read = useCallback(() => api(`/catalogue/universities/${universityId}/programme-directory`, responses.ProgrammeDirectorySchema), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   return <section className={styles.directory} aria-labelledby="university-programme-directory">
     <h2 className="section-title" id="university-programme-directory" tabIndex={-1}>{t('专业与学位目录')}</h2>

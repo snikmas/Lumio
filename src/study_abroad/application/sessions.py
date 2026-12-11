@@ -15,6 +15,7 @@ from langgraph.errors import GraphRecursionError
 from langsmith import tracing_context
 
 from study_abroad.agent.chat import ChatError, build_chat_graph
+from study_abroad.application.diagnostics import report_unexpected
 from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
 from study_abroad.infrastructure.persistence.sessions import SessionStore, session_id
 from study_abroad.infrastructure.private_files import private_file, private_sidecars
@@ -644,7 +645,8 @@ class ChatSessions:
                         "session_storage_error",
                         "Chat persistence failed; inspect saved history before retrying.",
                     ) from None
-                except Exception:
+                except Exception as error:
+                    report_unexpected("chat_turn", error)
                     # Retain the pending checkpoint, never claim a reply or save.
                     self.store.update(
                         identifier, status="error", error_code="turn_failed", stop_requested=None

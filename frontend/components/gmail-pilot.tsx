@@ -1,21 +1,22 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useCallback, useEffect, useId, useState} from 'react'
 import {api, ApiError, json, type Detail} from '@/lib/workspace-api'
 import {applicationLabel, selectedAwardName} from '@/lib/application-label'
 import styles from './gmail-pilot.module.css'
 
-type OAuthFlow = {id:string; expires_at:number}
-type Authorization = {authorization_url:string; flow_id:string; expires_at:number}
-type Status = {state:string; account:string|null; last_successful_check:number|null; revocation?:string; local_removal?:string; restore_notice?:boolean; oauth_error?:string|null; oauth_flow?:OAuthFlow|null}
-type FileVersion = {document_id:string; version:number; filename:string; sha256:string; size:number}
-type Draft = {draft_id:string; revision:number; digest:string; application_id:string; application_label:string; application_version:number; account:string|null; recipient:string; subject:string; body:string; question:string; attachments:FileVersion[]; approved_until:number|null}
-type Attempt = {draft_id:string; state:string; message_id:string; provider_message_id?:string}
-type Thread = {thread_id:string; account:string; generation:string; active:boolean; monitoring:string; application_label:string; last_successful_check:number|null; error?:string}
-type Evidence = {id:string; account:string; application_id:string; application_label:string; thread_id:string; provider_message_id:string; from:string; subject:string; text:string; received_check:number; attachments:{filename:string;size:number}[]}
-type Association = {thread_id:string; application_id:string; application_label:string; application_version:number; revision:number}
-type Correction = {old_label:string; new_label:string; at:number}
-type MailView = {drafts:Draft[]; attempts:Attempt[]; threads:Thread[]; messages:Evidence[]; associations:Association[]; corrections:Correction[]}
+
+type Authorization = responses.ResponseOf<typeof responses.GmailAuthorizationSchema>
+type Status = responses.ResponseOf<typeof responses.GmailStatusSchema>
+
+type Draft = responses.ResponseOf<typeof responses.GmailDraftSchema>
+
+
+type Evidence = responses.ResponseOf<typeof responses.GmailEvidenceSchema>
+
+
+type MailView = responses.ResponseOf<typeof responses.GmailMailViewSchema>
 const when = (value:number|null|undefined) => value ? new Date(value * 1000).toLocaleString() : 'Not checked yet'
 const connectionLabels:Record<string,string> = {
   connected:'Connected', disconnected:'Not connected', connecting:'Connection needs to finish or be removed',
@@ -76,7 +77,7 @@ export function GmailSettings() {
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [authorization,setAuthorization] = useState<Authorization|null>(null)
-  const refresh = useCallback(async () => {try {setStatus(await api<Status>('/gmail'));setError('')} catch(error) {setError(errorText(error))}},[])
+  const refresh = useCallback(async () => {try {setStatus(await api('/gmail', responses.GmailStatusSchema));setError('')} catch(error) {setError(errorText(error))}},[])
   useEffect(() => {void refresh()},[refresh])
   useEffect(()=>{
     if(!authorization)return
@@ -97,7 +98,7 @@ export function GmailSettings() {
     if(!authorization)return
     const flow=authorization.flow_id
     setAuthorization(null);setBusy(true);setError('')
-    try {setStatus(await api<Status>('/gmail/cancel',json({flow_id:flow})))}
+    try {setStatus(await api('/gmail/cancel', responses.GmailStatusSchema,json({flow_id:flow})))}
     catch(error) {setError(errorText(error))}
     finally {setBusy(false)}
   }
@@ -106,16 +107,16 @@ export function GmailSettings() {
     try {
       if(kind==='connect') {
         if(status?.account && (status.state!=='disconnected'||status.local_removal!=='removed')) {
-          const removed=await api<Status>('/gmail/disconnect',json({revoke_project_grant:false}))
+          const removed=await api('/gmail/disconnect', responses.GmailStatusSchema,json({revoke_project_grant:false}))
           setStatus(removed)
           if(removed.state==='disconnecting')return
           if(removed.local_removal!=='removed' && removed.local_removal!=='not_owned')throw new ApiError('gmail_cleanup_required','')
         }
-        const flow=await api<Authorization>('/gmail/connect',json({account}))
-        const latest=await api<Status>('/gmail')
+        const flow=await api('/gmail/connect', responses.GmailAuthorizationSchema,json({account}))
+        const latest=await api('/gmail', responses.GmailStatusSchema)
         setStatus(latest)
         if(latest.oauth_flow?.id===flow.flow_id&&latest.state!=='connected')setAuthorization(flow)
-      } else setStatus(await api<Status>(`/gmail/${kind}`,json(kind==='disconnect'?{revoke_project_grant:revoke}:{})))
+      } else setStatus(await api(`/gmail/${kind}`, responses.GmailStatusSchema,json(kind==='disconnect'?{revoke_project_grant:revoke}:{})))
     } catch(error) {setError(errorText(error))}
     finally {setBusy(false)}
   }
@@ -165,9 +166,9 @@ function MailEvidence({item}:{item:Evidence}) {
 export function GmailNotifications() {
   const [items,setItems] = useState<Evidence[]>([])
   const [error,setError] = useState('')
-  const refresh=useCallback(async()=>{try {setItems(await api<Evidence[]>('/gmail/notifications'));setError('')} catch(error) {setError(errorText(error))}},[])
+  const refresh=useCallback(async()=>{try {setItems(await api('/gmail/notifications', responses.GmailEvidenceListSchema));setError('')} catch(error) {setError(errorText(error))}},[])
   useEffect(()=>{void refresh();const timer=setInterval(()=>void refresh(),30_000);return()=>clearInterval(timer)},[refresh])
-  async function mark(id:string) {try {setItems(await api<Evidence[]>(`/gmail/notifications/${id}/read`,json({})))} catch(error) {setError(errorText(error))}}
+  async function mark(id:string) {try {setItems(await api(`/gmail/notifications/${id}/read`, responses.GmailEvidenceListSchema,json({})))} catch(error) {setError(errorText(error))}}
   return <section className={styles.panel} aria-label="Gmail notifications"><h2>University replies</h2>
     <p>Mail is evidence to review, not an automatic application status change or permission to act.</p>
     <button className="outline-button" onClick={()=>void refresh()}>Refresh mail notifications</button>
@@ -196,7 +197,7 @@ export function GmailApplication({detail}:{detail:Detail}) {
   const [confirmed,setConfirmed]=useState(false)
   const [correction,setCorrection]=useState('')
   const [confirmedCorrection,setConfirmedCorrection]=useState(false)
-  const refresh=useCallback(async()=>{const [mail,connection]=await Promise.all([api<MailView>(path),api<Status>('/gmail')]);setView(mail);setStatus(connection)},[path])
+  const refresh=useCallback(async()=>{const [mail,connection]=await Promise.all([api(path, responses.GmailMailViewSchema),api('/gmail', responses.GmailStatusSchema)]);setView(mail);setStatus(connection)},[path])
   useEffect(()=>{void refresh().catch(error=>setError(errorText(error)))},[refresh])
   async function act(run:()=>Promise<unknown>) {
     setBusy(true);setError('')
@@ -206,13 +207,13 @@ export function GmailApplication({detail}:{detail:Detail}) {
   function changed(set:(value:string)=>void,value:string) {set(value);setSelected(null)}
   async function reviewAction(action:'approve'|'revoke') {
     if(!selected)return
-    await act(async()=>setSelected(await api<Draft>(`${path}/drafts/${selected.draft_id}/${action}`,json({digest:selected.digest,revision:selected.revision}))))
+    await act(async()=>setSelected(await api(`${path}/drafts/${selected.draft_id}/${action}`, responses.GmailDraftSchema,json({digest:selected.digest,revision:selected.revision}))))
   }
   async function openReview(row:Draft) {
     await act(async()=>{
       const attempted=view?.attempts.some(attempt=>attempt.draft_id===row.draft_id)
       setSelected(status?.state==='connected'&&!attempted
-        ?await api<Draft>(`${path}/drafts/${row.draft_id}/review`,json({digest:row.digest,revision:row.revision}))
+        ?await api(`${path}/drafts/${row.draft_id}/review`, responses.GmailDraftSchema,json({digest:row.digest,revision:row.revision}))
         :row)
     })
   }
@@ -227,8 +228,8 @@ export function GmailApplication({detail}:{detail:Detail}) {
     <button className="outline-button" disabled={busy} onClick={()=>{setSelected(null);setEditing(null);setQuestion('');setRecipient('');setSubject('');setBody('');setFiles([])}}>Start a new inquiry</button>
     <form onSubmit={event=>{event.preventDefault();void act(async()=>{
       const payload={action_id:editing?.draft_id??crypto.randomUUID(),expected_revision:editing?.revision??null,application_version:app.version,question,recipient,subject,body,attachments:files.map(id=>({document_id:id,version:detail.documents.find(file=>file.document_id===id)!.version}))}
-      const local=await api<Draft>(editing?`${path}/drafts/${editing.draft_id}`:`${path}/drafts`,json(payload,editing?'PUT':'POST'))
-      const draft=status?.state==='connected'?await api<Draft>(`${path}/drafts/${local.draft_id}/review`,json({digest:local.digest,revision:local.revision})):local
+      const local=await api(editing?`${path}/drafts/${editing.draft_id}`:`${path}/drafts`, responses.GmailDraftSchema,json(payload,editing?'PUT':'POST'))
+      const draft=status?.state==='connected'?await api(`${path}/drafts/${local.draft_id}/review`, responses.GmailDraftSchema,json({digest:local.digest,revision:local.revision})):local
       setSelected(draft);setEditing(draft)
     })}}>
       <label htmlFor={`${formId}-question`}>Unresolved question</label><textarea id={`${formId}-question`} required maxLength={2000} value={question} onChange={event=>changed(setQuestion,event.target.value)}/>
@@ -243,8 +244,8 @@ export function GmailApplication({detail}:{detail:Detail}) {
       <p>{selected.application_label||identity}</p><p>From: {selected.account??'Connect Gmail and reopen this saved inquiry to verify the sending account before approval.'}</p><p>To: {selected.recipient}</p><p>Subject: {selected.subject}</p><pre>{selected.body}</pre>
       <ul>{selected.attachments.map(file=><li key={file.document_id}>{file.filename} · version {file.version} · {file.size} bytes</li>)}</ul>
       {!attempt&&<div className={styles.actions}><button className="outline-button" disabled={busy} onClick={()=>{setEditing(selected);setQuestion(selected.question);setRecipient(selected.recipient);setSubject(selected.subject);setBody(selected.body);setFiles(selected.attachments.map(file=>file.document_id));setSelected(null)}}>Edit this inquiry</button><button className="outline-button" disabled={busy||!selected.approved_until} onClick={()=>void reviewAction('revoke')}>Revoke email approval</button></div>}
-      {attempt?<><p role="status">{attempt.state==='sent'?'Sent — Google returned matching send evidence.':'Delivery not confirmed. Do not send this inquiry again.'}</p>{attempt.state==='outcome_unknown'&&<><p>Reconnect with {selected.account} if access expired, then check Sent mail. An absent result or timeout does not prove non-delivery.</p><button className="outline-button" disabled={busy} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/reconcile`,json({})))}>Check exact Sent mail</button></>}</>
-        :<><button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>Approve this exact email</button><button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/send`,json({digest:selected.digest,revision:selected.revision})))}>Send approved email once</button><p>{selected.approved_until?`Approved until ${when(selected.approved_until)}.`:'Review and approve before sending.'} An edit, changed attachment or application change needs fresh approval.</p></>}
+      {attempt?<><p role="status">{attempt.state==='sent'?'Sent — Google returned matching send evidence.':'Delivery not confirmed. Do not send this inquiry again.'}</p>{attempt.state==='outcome_unknown'&&<><p>Reconnect with {selected.account} if access expired, then check Sent mail. An absent result or timeout does not prove non-delivery.</p><button className="outline-button" disabled={busy} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/reconcile`, responses.GmailAttemptSchema,json({})))}>Check exact Sent mail</button></>}</>
+        :<><button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>Approve this exact email</button><button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/send`, responses.GmailAttemptSchema,json({digest:selected.digest,revision:selected.revision})))}>Send approved email once</button><p>{selected.approved_until?`Approved until ${when(selected.approved_until)}.`:'Review and approve before sending.'} An edit, changed attachment or application change needs fresh approval.</p></>}
       <details><summary>Technical details</summary><p>Application {selected.application_id} · version {selected.application_version} · inquiry revision {selected.revision} · fingerprint {selected.digest}</p>{selected.attachments.map(file=><p key={file.document_id}>{file.filename}: SHA-256 {file.sha256}</p>)}{attempt&&<p>Send reference {attempt.provider_message_id??attempt.message_id}</p>}</details>
     </section>}
     <h3>Conversations & reply checks</h3>
@@ -252,19 +253,19 @@ export function GmailApplication({detail}:{detail:Detail}) {
     {view?.threads.map(row=><article className={styles.evidence} key={`${row.account}:${row.generation}:${row.thread_id}`}>
       <p>{row.application_label} · {row.account}</p><p>{monitoringLabels[row.monitoring]??'Reply checks need attention'} · Last complete check: {when(row.last_successful_check)}</p>
       {row.error&&<p>{guidance[row.error]??'Replies could not be checked. Previous messages and check times are preserved.'}</p>}
-      <button className="outline-button" disabled={busy||!row.active} onClick={()=>void act(()=>api(`${path}/threads/${encodeURIComponent(row.thread_id)}`,{method:'DELETE'}))}>Stop checking replies</button>
-      {(row.monitoring==='needs_reauthorization'||row.monitoring==='stopped')&&row.account===status?.account&&<button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void act(()=>api(`${path}/threads`,json({thread_id:row.thread_id,application_version:app.version,confirmed_application:true})))}>Confirm reply checks for this application</button>}
+      <button className="outline-button" disabled={busy||!row.active} onClick={()=>void act(()=>api(`${path}/threads/${encodeURIComponent(row.thread_id)}`, responses.GmailMailViewSchema,{method:'DELETE'}))}>Stop checking replies</button>
+      {(row.monitoring==='needs_reauthorization'||row.monitoring==='stopped')&&row.account===status?.account&&<button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:row.thread_id,application_version:app.version,confirmed_application:true})))}>Confirm reply checks for this application</button>}
       <details><summary>Technical details</summary><p>Conversation {row.thread_id}</p></details>
     </article>)}
     <details><summary>Add an existing conversation</summary><p>Only add a Gmail conversation you have explicitly identified for {identity}. Lumio does not search your inbox to find it.</p>
       <label>Gmail conversation ID<input value={thread} onChange={event=>{setThread(event.target.value);setConfirmed(false)}}/></label>
       <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/>I confirm this conversation belongs to {identity}, and allow its replies to be checked using {status?.account||'my connected Gmail account'}.</label>
-      <button className="outline-button" disabled={busy||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`,json({thread_id:thread,application_version:app.version,confirmed_application:true})))}>Confirm conversation</button>
+      <button className="outline-button" disabled={busy||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:thread,application_version:app.version,confirmed_application:true})))}>Confirm conversation</button>
     </details>
     {!!view?.associations?.some(row=>row.application_id!==app.application_id)&&<details><summary>Correct a conversation match</summary>
       <label>Conversation to move<select value={correction} onChange={event=>{setCorrection(event.target.value);setConfirmedCorrection(false)}}><option value="">Choose a saved conversation</option>{view.associations.filter(row=>row.application_id!==app.application_id).map(row=><option key={row.thread_id} value={row.thread_id}>Mail for {row.application_label}</option>)}</select></label>
       {oldMatch&&<><p>From: {oldMatch.application_label}</p><p>To: {identity}</p><label className={styles.check}><input type="checkbox" checked={confirmedCorrection} onChange={event=>setConfirmedCorrection(event.target.checked)}/>Move this conversation and its saved messages from {oldMatch.application_label} to {identity}. Preserve which messages were read.</label>
-        <button className="outline-button" disabled={busy||!confirmedCorrection} onClick={()=>void act(async()=>{await api(`${path}/threads/correct`,json({thread_id:oldMatch.thread_id,old_application_id:oldMatch.application_id,old_application_version:oldMatch.application_version,new_application_version:app.version,association_revision:oldMatch.revision,confirmed:true}));setCorrection('');setConfirmedCorrection(false)})}>Correct application match</button></>}
+        <button className="outline-button" disabled={busy||!confirmedCorrection} onClick={()=>void act(async()=>{await api(`${path}/threads/correct`, responses.GmailMailViewSchema,json({thread_id:oldMatch.thread_id,old_application_id:oldMatch.application_id,old_application_version:oldMatch.application_version,new_application_version:app.version,association_revision:oldMatch.revision,confirmed:true}));setCorrection('');setConfirmedCorrection(false)})}>Correct application match</button></>}
     </details>}
     {view?.corrections?.map((row,index)=><p key={index}>Conversation moved from {row.old_label} to {row.new_label} on {when(row.at)}. Previous read states were kept.</p>)}
     {view?.messages.map(item=><MailEvidence key={item.id} item={item}/>)}

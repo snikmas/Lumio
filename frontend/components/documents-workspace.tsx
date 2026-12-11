@@ -1,23 +1,22 @@
 'use client'
 
+import type {z} from 'zod/v4'
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
 import {useCallback, useEffect, useRef, useState, type ReactNode, type RefObject} from 'react'
 import {FileText, Search, Upload} from 'lucide-react'
 import {selectedAwardName} from '@/lib/application-label'
-import {api, ApiError, json, type Application, type Document} from '@/lib/workspace-api'
+import {api, ApiError, json, type Application} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import styles from './documents-workspace.module.css'
 import {DocumentDownload} from './document-download'
 
-type DraftEntry = {entry_type: 'draft'; draft_id: string; title: string; version: number; updated_at: string}
-type FileEntry = Document & {display_name: string | null; metadata_version: number}
-type LibraryFile = FileEntry & (
-  {entry_type: 'original'} |
-  {entry_type: 'export'; draft_id: string; draft_version: number; format: 'docx' | 'pdf' | 'txt'; sourceTitle?: string}
-)
-type LibraryEntry = DraftEntry | LibraryFile
+
+
+type LibraryFile = responses.ResponseOf<typeof responses.LibraryFileSchema>
+type LibraryEntry = responses.ResponseOf<typeof responses.LibraryEntrySchema>
 type FileAction = 'preview' | 'rename' | 'attach' | 'links'
 type Selection = {action: FileAction; file: LibraryFile; applicationId?: string}
 export type DocumentAttachmentRequest = {applicationId: string; action: 'associate' | 'upload'}
@@ -132,7 +131,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
 
   useEffect(() => {
     const controller = new AbortController()
-    void api<{entries: LibraryEntry[]}>('/library', {signal: controller.signal})
+    void api('/library', responses.LibrarySchema, {signal: controller.signal})
       .then(result => {
         if (controller.signal.aborted) return
         const titles = new Map(result.entries.flatMap(entry => entry.entry_type === 'draft' ? [[entry.draft_id, entry.title]] : []))
@@ -250,7 +249,7 @@ function UploadForm({workspace: w, input, onStored, onCancel}: {
     }
     const actionId = crypto.randomUUID()
     void w.execute(async () => {
-      const document = await api<Document>('/documents', {method: 'POST', body: file, headers: {
+      const document = await api('/documents', responses.DocumentSchema, {method: 'POST', body: file, headers: {
         'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
         'X-Document-Kind': kind, 'X-Action-ID': actionId,
       }})
@@ -363,14 +362,14 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
   const checkingAlias = staleMetadataVersion !== null && latestFile.metadata_version <= staleMetadataVersion
   const canRename = !blocked && !checkingAlias && Boolean(name.trim()) && name.trim() !== fileName(latestFile)
 
-  function submit<T>(path: string, values: object, method: string, update: (previous: LibraryFile, result: T) => LibraryFile) {
+  function submit<S extends z.ZodType>(path: string, schema: S, values: object, method: string, update: (previous: LibraryFile, result: z.output<S>) => LibraryFile) {
     if (blocked) return
     setSubmitted(true)
     setStaleMetadataVersion(null)
     const request = json({action_id: crypto.randomUUID(), ...values}, method)
     void w.execute(async () => {
       try {
-        const result = await api<T>(path, request)
+        const result = await api(path, schema, request)
         onUpdated(file.document_id, previous => update(previous, result))
         closeDialog()
       } catch (error) {
@@ -395,7 +394,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
     {action === 'rename' && <form ref={submitDialog} className={styles.form} onSubmit={event => {
       event.preventDefault()
       if (!canRename) return
-      submit<FileEntry>(documentPath(file.document_id, 'display-name'),
+      submit(documentPath(file.document_id, 'display-name'), responses.LibraryFileEntrySchema,
         {display_name: name.trim(), expected_metadata_version: latestFile.metadata_version}, 'PUT',
         (previous, result) => previous.metadata_version > result.metadata_version ? previous
           : {...previous, display_name: result.display_name, metadata_version: result.metadata_version})
@@ -416,7 +415,7 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
     {action === 'attach' && (available.length ? <form ref={submitDialog} className={styles.form} onSubmit={event => {
       event.preventDefault()
       if (!target || !available.includes(target)) return
-      submit<{application_id: string}>(`/applications/${encodeURIComponent(target.application_id)}/documents`, {
+      submit(`/applications/${encodeURIComponent(target.application_id)}/documents`, responses.ApplicationDocumentReceiptSchema, {
         document_id: file.document_id,
         expected_document_version: file.version,
         expected_application_version: target.version,

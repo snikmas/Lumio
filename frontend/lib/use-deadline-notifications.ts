@@ -1,43 +1,17 @@
 'use client'
 
+import * as responses from './response-schemas'
 import {useNotice} from "./use-notice"
 import {useCallback, useEffect, useRef, useState} from 'react'
 import {api, ApiError, json} from './workspace-api'
 
-export type DeadlineSettings = {
-  timezone: string
-  quiet_hours_start: string | null
-  quiet_hours_end: string | null
-  urgent_override: boolean
-}
+export type DeadlineSettings = responses.ResponseOf<typeof responses.DeadlineSettingsSchema>
 
-type DeadlineKind = 'deadline_due' | 'deadline_overdue' | 'opportunity_opened' | 'opportunity_closed'
 
-export type DeadlineNotification = {
-  id: string
-  event: 'application' | 'funding_application'
-  due_at: string
-  source_calendar_timezone: string | null
-  source_url: string
-  title: string
-  read: boolean
-  presentation_allowed: boolean
-} & (
-  | {kind: DeadlineKind; days_remaining: number}
-  | {kind: 'source_review'; days_remaining: null}
-) & (
-  | {application_id: string; saved_id: null; funding_opportunity_id: null}
-  | {application_id: null; saved_id: string; funding_opportunity_id: null}
-  | {application_id: null; saved_id: null; funding_opportunity_id: string}
-)
 
-type Inbox = {
-  items: DeadlineNotification[]
-  unread_count: number
-  settings: DeadlineSettings
-  watched_saved_ids: string[]
-  quiet_now: boolean
-}
+export type DeadlineNotification = responses.ResponseOf<typeof responses.DeadlineNotificationSchema>
+
+type Inbox = responses.ResponseOf<typeof responses.DeadlineInboxSchema>
 
 const path = '/deadline-notifications'
 
@@ -54,7 +28,7 @@ export function useDeadlineNotifications() {
     if (reader.current) return reader.current.done
     const controller = new AbortController()
     const {signal} = controller
-    const done = api<Inbox>(path, {signal}).then(latest => {
+    const done = api(path, responses.DeadlineInboxSchema, {signal}).then(latest => {
       if (signal.aborted) return
       setInbox(latest)
       setReadError(false)
@@ -92,7 +66,7 @@ export function useDeadlineNotifications() {
     setPending(true)
     setWriteError('')
     try {
-      setInbox(await api<Inbox>(`${path}/${suffix}`, json(body, 'PATCH')))
+      setInbox(await api(`${path}/${suffix}`, responses.DeadlineInboxSchema, json(body, 'PATCH')))
       setReadError(false)
       return true
     } catch (failure) {

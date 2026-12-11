@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useId, useState} from 'react'
 import {api, json} from '../lib/workspace-api'
 import type {HomeJourneyApplication} from '../lib/home-journey'
@@ -48,7 +49,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     setBusy(true)
     setMessage('')
     try {
-      const data = await api<{journey: HomeJourneyApplication}>(path)
+      const data = await api(path, responses.ApplicationJourneyDetailSchema)
       if (data.journey.application_id !== applicationId) throw new Error()
       setRow(data.journey)
       choose(operation, data.journey)
@@ -64,7 +65,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     setBusy(true)
     setMessage('')
     try {
-      await api<HomeJourneyApplication>(path + '/lifecycle', json({
+      await api(path + '/lifecycle', responses.HomeJourneyApplicationSchema, json({
         operation, value: typeof value === 'string' ? value.trim() || null : value,
         expected_version: row.version, action_id: crypto.randomUUID(),
       }, 'PUT'))

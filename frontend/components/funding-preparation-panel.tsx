@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {t, localizedLabels} from '../lib/language'
 import {AcademicName, useAcademicLabel} from '@/lib/academic-names'
@@ -11,7 +12,7 @@ import type {Workspace} from '@/lib/use-workspace'
 import {api, json, type Document} from '@/lib/workspace-api'
 import styles from './funding-preparation-panel.module.css'
 
-type FundingDocumentLink = {requirement_id: string; document_id: string; document_version: number}
+type FundingDocumentLink = responses.ResponseOf<typeof responses.FundingDocumentLinkSchema>
 type FundingSnapshot = {
   revision: number
   snapshot: Opportunity
@@ -19,37 +20,15 @@ type FundingSnapshot = {
   reviewed_requirement_ids: string[]
   document_links?: FundingDocumentLink[]
 }
-type FundingRecord = FundingSnapshot & {
-  funding_preparation_id: string
-  history?: (FundingSnapshot & {replaced_at: string})[]
-}
-type FundingEvidence = {url: string; excerpt: string; applicable_scope: string}
-type FundingRefresh = {
-  review_token: string
-  retained_requirement_ids: string[]
-  requirements: CatalogueRequirement[]
-  requirement_evidence: Record<string, FundingEvidence>
-  changes: {field: string; previous: unknown; current: unknown}[]
-  evidence_changes: {previous: FundingEvidence | null; current: FundingEvidence | null}[]
-}
-type FundingPreparation = {
-  available: boolean
-  catalogue_present?: boolean
-  record: FundingRecord | null
-  source_status: 'current' | 'changed' | 'stale' | 'closed' | 'stale_last_known_closed' | 'unavailable'
-  handoff_url: string | null
-  refresh?: FundingRefresh
-}
+type FundingRecord = responses.ResponseOf<typeof responses.FundingRecordSchema>
+type FundingEvidence = responses.ResponseOf<typeof responses.FundingEvidenceSchema>
+type FundingRefresh = responses.ResponseOf<typeof responses.FundingRefreshSchema>
 
-type FundingListItem = {
-  opportunity_id: string
-  name: string
-  intake: string | null
-  catalogue_present: boolean
-}
+
+
 
 function readFundingList() {
-  return api<FundingListItem[]>('/funding-preparations')
+  return api('/funding-preparations', responses.FundingListItemListSchema)
 }
 
 export function FundingPreparationList({workspace}: {workspace: Workspace}) {
@@ -79,7 +58,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
   opportunityId: string; workspace: Workspace; openDetails?: boolean
 }) {
   const path = `/funding-preparations/${opportunityId}`
-  const read = useCallback(() => api<FundingPreparation>(path), [path])
+  const read = useCallback(() => api(path, responses.FundingPreparationSchema), [path])
   const resource = useCatalogueRead(read, {refreshInterval: SOURCE_STATUS_REFRESH_MS})
   const [opened, setOpened] = useState(false)
   const [checkingHandoff, setCheckingHandoff] = useState(false)
@@ -102,7 +81,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
   async function write(path: string, payload: object, open = false) {
     const actionId = crypto.randomUUID()
     const saved = await workspace.execute(async () => {
-      const next = await api<FundingRecord>(path, json({...payload, action_id: actionId}, 'PUT'))
+      const next = await api(path, responses.FundingRecordSchema, json({...payload, action_id: actionId}, 'PUT'))
       resource.replace(current => ({
         available: current?.available ?? false, source_status: current?.source_status ?? 'unavailable',
         catalogue_present: current?.catalogue_present,
@@ -137,7 +116,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
       review_token: preview.review_token,
     }
     const saved = await workspace.execute(async () => {
-      await api(`${path}/refresh`, json(body, 'PUT'))
+      await api(`${path}/refresh`, responses.FundingRefreshReceiptSchema, json(body, 'PUT'))
       await resource.load()
     })
     if (!saved) void resource.load()
@@ -159,7 +138,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
       funding_preparation_id: record.funding_preparation_id, expected_revision: String(record.revision),
     })
     try {
-      const {handoff_url: destination} = await api<{handoff_url: string}>(`${path}/handoff?${query}`)
+      const {handoff_url: destination} = await api(`${path}/handoff?${query}`, responses.HandoffDestinationSchema)
       const url = new URL(destination)
       if (url.protocol !== 'https:' || destination !== handoffDestination) throw new Error()
       if (!popup.closed) {

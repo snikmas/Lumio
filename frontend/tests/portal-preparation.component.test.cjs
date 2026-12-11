@@ -344,3 +344,23 @@ test('reopening the active uncertain handoff preserves its selected reconciliati
     assert.equal(view().lifecycle.applicant_reported_at,null)
   })
 })
+
+
+test('HIT creation does not dispatch when its recovery identity cannot be retained', async()=>{
+  await scenario(async({page,requests})=>{
+    await page.evaluate(()=>{
+      const original=Storage.prototype.setItem
+      Storage.prototype.setItem=function(key,value){
+        if(key.startsWith('lumio-hit-preparation-start:'))throw new DOMException('Synthetic storage denial','SecurityError')
+        return original.call(this,key,value)
+      }
+    })
+    await page.getByText('Prepare HIT · 2027 master’s',{exact:true}).click()
+    await page.getByLabel('Instruction language',{exact:true}).selectOption('English')
+    await page.getByLabel(/^This is the exact programme/).check()
+    await page.getByRole('button',{name:'Start HIT preparation',exact:true}).click()
+    await page.getByRole('alert').filter({hasText:'Enable site storage'}).waitFor()
+    assert.equal(requests.filter(r=>r.path==='/api/portal-pilot/applications').length,0)
+    assert.equal(await page.getByRole('button',{name:'Recover earlier creation request',exact:true}).isEnabled(),true)
+  })
+})

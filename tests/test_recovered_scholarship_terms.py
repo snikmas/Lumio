@@ -52,7 +52,9 @@ def test_sydney_retains_the_published_directory_audience_without_inventing_exclu
 
 
 def test_anu_substantive_benefits_replace_contradictory_cms_widgets(recovered):
-    merit = award(recovered["anu"], "ANU College of Business & Economics Postgraduate Merit Scholarship")
+    merit = award(
+        recovered["anu"], "ANU College of Business & Economics Postgraduate Merit Scholarship"
+    )
     assert merit.reviewed_facts["benefit"] != "testing"
     assert "letter of offer" in merit.reviewed_facts["benefit"]
     humanitarian = award(recovered["anu"], "ANU Humanitarian Scholarship")
@@ -63,12 +65,17 @@ def test_anu_substantive_benefits_replace_contradictory_cms_widgets(recovered):
 
 
 def test_uq_rounds_keep_distinct_deadlines_commencement_and_closed_audience(recovered):
-    row = award(recovered["queensland"], "Graduate Research School Scholarships (UQGRSS) – includes Research Training Program (RTP)")
+    row = award(
+        recovered["queensland"],
+        "Graduate Research School Scholarships (UQGRSS) – includes Research Training Program (RTP)",
+    )
     assert "undated" not in row.call_status
     rounds = row.reviewed_facts["application_rounds"]
     upcoming = [entry for entry in rounds if entry["round_name_as_published"]]
     assert [entry["application_deadline_iso"] for entry in upcoming] == [
-        "2027-01-25", "2027-05-31", "2027-10-04",
+        "2027-01-25",
+        "2027-05-31",
+        "2027-10-04",
     ]
     assert all(entry["eligible_commencement_intake_as_published"] for entry in upcoming)
     closed = next(entry for entry in rounds if entry["application_deadline_iso"] == "2026-08-31")

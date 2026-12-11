@@ -1,12 +1,13 @@
 'use client'
 
+import * as responses from './response-schemas'
 import {t} from './language'
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
-import {normalizeOpportunity, normalizeSaved, type Catalogue, type Opportunity, type SavedItem, type University} from './catalogue'
+import {normalizeOpportunity, normalizeSaved, type Opportunity, type SavedItem} from './catalogue'
 
-type UndoReceipt = {undo_id: string; undo_expires_at: string}
+type UndoReceipt = responses.ResponseOf<typeof responses.BookmarkUndoSchema>
 type RemovedBookmark = UndoReceipt & Pick<Opportunity, 'name_en' | 'name_zh'> & {opportunity_id: string; label: string}
 const noRemovedBookmarks: RemovedBookmark[] = []
 let pendingUndo: RemovedBookmark[] = noRemovedBookmarks
@@ -46,10 +47,10 @@ function replaceUndo(value: RemovedBookmark | null, id?: string) {
 export const SOURCE_STATUS_REFRESH_MS = 30_000
 
 async function readCatalogue() {
-  const catalogue = await api<Catalogue>('/catalogue?limit=100')
+  const catalogue = await api('/catalogue?limit=100', responses.CatalogueSchema)
   let offset = catalogue.next_offset
   while (offset != null) {
-    const page = await api<Catalogue>(`/catalogue?limit=100&offset=${offset}`)
+    const page = await api(`/catalogue?limit=100&offset=${offset}`, responses.CatalogueSchema)
     if (page.next_offset != null && page.next_offset <= offset) throw new Error(t("目录分页异常。"))
     catalogue.entries.push(...page.entries)
     Object.assign(catalogue.preparation_by_id, page.preparation_by_id)
@@ -59,11 +60,11 @@ async function readCatalogue() {
 }
 
 async function readContext() {
-  const [catalogue, universities] = await Promise.all([readCatalogue(), api<University[]>('/catalogue/universities')])
+  const [catalogue, universities] = await Promise.all([readCatalogue(), api('/catalogue/universities', responses.UniversityListSchema)])
   return {catalogue, universities}
 }
 
-const readSavedOpportunities = async () => (await api<SavedItem[]>('/saved')).map(normalizeSaved)
+const readSavedOpportunities = async () => (await api('/saved', responses.SavedItemListSchema)).map(normalizeSaved)
 
 export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, revisionKey}: {
   refreshInterval?: number
@@ -121,10 +122,10 @@ export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, re
   return {data, loading, error, load, replace}
 }
 
-type SavedUniversity = {university_id: string; saved_at: string}
+type SavedUniversity = responses.ResponseOf<typeof responses.SavedUniversitySchema>
 type SchoolSaveAction = {id: string; save: boolean}
 const schoolSaveChanges = new Set<(id: string, item: SavedUniversity | null) => void>()
-const readSavedUniversities = () => api<SavedUniversity[]>('/saved/universities')
+const readSavedUniversities = () => api('/saved/universities', responses.SavedUniversityListSchema)
 
 /** Bookmark reads only; no catalogue enrichment, onboarding writes or application inference. */
 export function useSavedOpportunities(workspace: Workspace) {
@@ -181,8 +182,8 @@ function useSchoolSaves() {
     try {
       const path = `/saved/universities/${encodeURIComponent(id)}`
       let item: SavedUniversity | null = null
-      if (save) item = await api<SavedUniversity>(path, {method: 'PUT'})
-      else await api(path, {method: 'DELETE'})
+      if (save) item = await api(path, responses.SavedUniversitySchema, {method: 'PUT'})
+      else await api(path, responses.UniversityRemovedSchema, {method: 'DELETE'})
       schoolSaveChanges.forEach(listener => listener(id, item))
       return true
     } catch {
@@ -247,12 +248,12 @@ export function useCatalogue(workspace: Workspace) {
     const action = crypto.randomUUID()
     const ok = await workspace.execute(async () => {
       if (existing) {
-        const receipt = await api<UndoReceipt>(`${path}?expected_revision=${existing.revision}&action_id=${action}`, {method: 'DELETE'})
+        const receipt = await api(`${path}?expected_revision=${existing.revision}&action_id=${action}`, responses.BookmarkUndoSchema, {method: 'DELETE'})
         if (receipt.undo_id) replaceUndo({...receipt, opportunity_id: existing.opportunity_id,
           label: existing.snapshot.name, name_en: existing.snapshot.name_en, name_zh: existing.snapshot.name_zh})
         updateSaved(null, opportunity.opportunity_id)
       } else {
-        const item = await api<SavedItem>(path, json({action_id: action, expected_revision: 0}, 'PUT'))
+        const item = await api(path, responses.SavedItemSchema, json({action_id: action, expected_revision: 0}, 'PUT'))
         updateSaved(item, opportunity.opportunity_id)
       }
       void loadSaved()
@@ -269,7 +270,7 @@ export function useCatalogue(workspace: Workspace) {
     }
     let restored: SavedItem | null = null
     const ok = await workspace.execute(async () => {
-      restored = normalizeSaved(await api<SavedItem>(`/saved/${removal.opportunity_id}/undo`, json({action_id: crypto.randomUUID(), undo_id: removal.undo_id})))
+      restored = normalizeSaved(await api(`/saved/${removal.opportunity_id}/undo`, responses.SavedItemSchema, json({action_id: crypto.randomUUID(), undo_id: removal.undo_id})))
       updateSaved(restored, removal.opportunity_id)
       replaceUndo(null, removal.opportunity_id)
       void loadSaved()
@@ -282,7 +283,7 @@ export function useCatalogue(workspace: Workspace) {
     if (blocked) return false
     const action = crypto.randomUUID()
     const ok = await workspace.execute(async () => {
-      const result = await api<SavedItem>(`/saved/${item.opportunity_id}/note`, json({action_id: action, expected_revision: revision, note: value}, 'PUT'))
+      const result = await api(`/saved/${item.opportunity_id}/note`, responses.SavedItemSchema, json({action_id: action, expected_revision: revision, note: value}, 'PUT'))
       updateSaved(result, item.opportunity_id)
       void loadSaved()
     })

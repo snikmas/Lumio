@@ -1,42 +1,22 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
+import {saveRecoveryMarker, recoveryStorageMessage} from '../lib/recovery-storage'
 import {useEffect, useRef, useState} from 'react'
 import {api, ApiError, json, type Application, type Document, type PortalReviewReference} from '@/lib/workspace-api'
 import styles from './portal-preparation.module.css'
 
-type Fact = {key:string; value:string; version:number; confirmed_at:string}
-type Choice = {document_id:string; version:number}
-type Original = Choice & {sha256:string; filename:string; slot:string}
-type Source = {url:string; checked_at:string; scope:string; excerpt:string; provenance:string}
-type Step = {step:string; label:string; text:string}
-type Route = {
-  institution:string; faculty:string; programme:string; intake:string; award:string; destination:string
-  duration_years:string; registration_note:string; registration_url:string; fact_labels:Record<string,string>
-  documents:{slot:string; label:string; minimum:number; text:string}[]
-  warnings:string[]; sources:Source[]; human_steps:Step[]
-}
-type Package = {
-  package_id:string; application_id:string; application_version:number; preparation_revision:number
-  actor:string; scope:Record<string,string|number|null>; instruction_language:string; facts:Fact[]
-  documents:Original[]; warnings:string[]; destination:string; expires_at:string; digest:string
-  human_steps:Step[]; sources:Source[]
-}
-type Approval = {approval_id:string; expires_at:string; revoked_at:string|null; consumed_at:string|null}
-type Handoff = {
-  handoff_id:string; number:number; version:number; created_at:string; package:Package
-  progress:Record<string,{state:string; recorded_at:string; provenance:'applicant_report'}>
-  reconciliations:Record<string,{result:string; recorded_at:string}>
-}
-type View = {
-  available:boolean; reason?:string; route:Route
-  record:{application_id:string; revision:number; instruction_language:string; registration_mode:string|null; studying_in_china:boolean|null; documents:Record<string,Choice[]>; handoff_id:string|null}
-  application_version:number; scope:Record<string,string|null>
-  lifecycle:{applicant_reported_at:string|null; submission_unknown_at:string|null; institution_receipt:{text:string}|null; result:{text:string}|null; award_phase:string}
-  package:Package|null; package_current:boolean; approval:Approval|null; handoffs:Handoff[]
-  pending_steps:{handoff_id:string; step:string}[]; review_issues:string[]; warnings:string[]
-  confirmed_application_facts:Record<string,Fact>; linked_application_facts:Record<string,Fact>; fact_conflicts:Record<string,string[]>
-}
-type Created = {application_id:string; revision:number}
+type Fact = responses.ResponseOf<typeof responses.PortalFactSchema>
+type Choice = responses.ResponseOf<typeof responses.PortalChoiceSchema>
+
+type Source = responses.ResponseOf<typeof responses.PortalSourceSchema>
+
+type Route = responses.ResponseOf<typeof responses.PortalRouteSchema>
+type Package = responses.ResponseOf<typeof responses.PortalPackageSchema>
+
+type Handoff = responses.ResponseOf<typeof responses.PortalHandoffSchema>
+type View = responses.ResponseOf<typeof responses.PortalViewSchema>
+
 const title = 'Computer Science and Technology · master’s · 2027'
 const phaseLabels:Record<string,string> = {unknown:'Not yet checked',inactive:'Not currently applying or receiving funding',applying:'Applying',accepting:'Considering or accepting an award',holding:'Receiving scholarship benefits'}
 const statusLabels:Record<string,string> = {waiting:'Waiting for you',user_reported:'Completed — your report',outcome_unknown:'Needs checking'}
@@ -72,7 +52,7 @@ function NamedStart({linkedAdmissionId,linkedLanguage,onCreated}:{linkedAdmissio
   const key=`lumio-hit-preparation-start:${linkedAdmissionId??'admission'}`
   useEffect(()=>{
     mounted.current=true
-    void api<Route>('/portal-pilot/route').then(value=>{if(mounted.current)setRoute(value)}).catch(error=>{if(mounted.current)setError(message(error))})
+    void api('/portal-pilot/route', responses.PortalRouteSchema).then(value=>{if(mounted.current)setRoute(value)}).catch(error=>{if(mounted.current)setError(message(error))})
     try {const saved=JSON.parse(sessionStorage.getItem(key)??'null');if(saved?.action_id){pending.current=saved;setError('Check the earlier creation request to recover the same application.')}} catch {}
     return()=>{mounted.current=false}
   },[key])
@@ -81,9 +61,13 @@ function NamedStart({linkedAdmissionId,linkedLanguage,onCreated}:{linkedAdmissio
     lock.current=true;setBusy(true);setError('')
     const request=pending.current??{action_id:crypto.randomUUID(),application_kind:linkedAdmissionId?'scholarship':'admission',instruction_language:language,linked_admission_id:linkedAdmissionId??null,confirmed_exact_route:true}
     pending.current=request
-    try {sessionStorage.setItem(key,JSON.stringify(request))} catch {}
+    if (!saveRecoveryMarker(key,request)) {
+      setError(recoveryStorageMessage)
+      lock.current=false;setBusy(false)
+      return
+    }
     try {
-      const result=await api<Created>('/portal-pilot/applications',json(request))
+      const result=await api('/portal-pilot/applications', responses.PortalCreatedSchema,json(request))
       try {sessionStorage.removeItem(key)} catch {}
       pending.current=null
       if(mounted.current)onCreated(result.application_id)
@@ -156,7 +140,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
   const lock=useRef(false),mounted=useRef(true),pending=useRef<Record<string,unknown>|null>(null),readSequence=useRef(0)
   const path=`/applications/${encodeURIComponent(application.application_id)}/portal-preparation`
   async function load(reset=false,reconcileSelection=true) {
-    const sequence=++readSequence.current,next=await api<View>(path)
+    const sequence=++readSequence.current,next=await api(path, responses.PortalViewSchema)
     if(!mounted.current||sequence!==readSequence.current)return
     setView(next);setApprovedScope(false)
     if(next.record){
@@ -192,7 +176,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
     const ownsSelection=()=>selectionEpoch.current===dispatchedEpoch&&selectedHandoff.current===dispatchedHandoff&&selectedStep.current===dispatchedStep
     pending.current=request
     try {
-      await api<Created>(path,json(request));pending.current=null
+      await api(path, responses.PortalCreatedSchema,json(request));pending.current=null
       if(mounted.current){
         if(ownsSelection()){
           if(request.action==='handoff')setHandoffId(String(request.action_id))
@@ -201,7 +185,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference}:{ap
         // The action continuation owns auto-advance; its read must not independently reset it.
         const next=await load(reset,false)
         if(ownsSelection()&&request.action==='report'&&request.step!=='submission'&&request.state!=='outcome_unknown'
-          &&request.handoff_id===view.record.handoff_id&&next?.package_current
+          &&request.handoff_id===view.record.handoff_id&&next?.record&&next.package_current
           &&next.record.handoff_id===request.handoff_id&&next.application_version===view.application_version
           &&next.package?.package_id===view.package?.package_id){
           // This applicant's acknowledged progress kept the exact approved operation current.

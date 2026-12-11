@@ -15,17 +15,24 @@ from study_abroad.infrastructure.sources.scholarship_details import read_scholar
 
 @pytest.mark.parametrize("surface", ["directory", "explore"])
 def test_public_facts_and_citations_do_not_copy_audit_bodies(tmp_path, monkeypatch, surface):
-    university = next(p for p in universities() if p.university_id == identity("university:cn-peking"))
+    university = next(
+        p for p in universities() if p.university_id == identity("university:cn-peking")
+    )
     row = read_scholarship_details(university)[0]
     marker = "AUDIT_ONLY_BODY_" * 10_000
     row.provenance[0].evidence_quote = marker
-    row.provenance[0].source_document_context = {"body_file": "private-audit/example.body", "raw": marker}
+    row.provenance[0].source_document_context = {
+        "body_file": "private-audit/example.body",
+        "raw": marker,
+    }
     original = row.model_dump(mode="json")
 
     if surface == "directory":
         monkeypatch.setattr(discovery, "read_scholarship_details", lambda _profile: [row])
         with client(runtime(tmp_path)) as browser:
-            response = browser.get(f"/api/catalogue/universities/{university.university_id}/scholarship-directory")
+            response = browser.get(
+                f"/api/catalogue/universities/{university.university_id}/scholarship-directory"
+            )
             assert response.status_code == 200
             result = response.json()["data"]["details"][0]
     else:
@@ -34,7 +41,16 @@ def test_public_facts_and_citations_do_not_copy_audit_bodies(tmp_path, monkeypat
         matches = catalogue_explore.explore(service, tab="scholarships", query=row.title)["items"]
         result = next(item["details"] for item in matches if item["url"] == str(row.url))
 
-    for key in ("university_id", "title", "url", "source_url", "reviewed_facts", "checked_on", "call_status", "scope_note"):
+    for key in (
+        "university_id",
+        "title",
+        "url",
+        "source_url",
+        "reviewed_facts",
+        "checked_on",
+        "call_status",
+        "scope_note",
+    ):
         assert result[key] == original[key]
     for public, evidence in zip(result["provenance"], original["provenance"], strict=True):
         for key in ("url", "source_url", "checked_on", "source_body_sha256"):

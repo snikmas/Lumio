@@ -1,42 +1,28 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {t, localizedLabels} from '../lib/language'
 import {intakeLabel} from '../lib/catalogue-display'
 import {ChineseText} from '@/lib/chinese-display'
 import {AcademicName} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
-import {api, ApiError, json, type Draft, type ResearchJob, type Target} from '@/lib/workspace-api'
+import {api, ApiError, json, type ResearchJob} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import styles from './manual-source-review.module.css'
 
-export type ManualFinding = {
-  kind: 'requirement' | 'information' | 'intake'; text: string; url: string; excerpt: string
-  applicability: 'exact_programme_intake' | 'general_background' | 'uncertain' | 'conflicting'
-  applicable_scope: string; observed_intake?: string
-}
-type ReviewedIntake = {intake: string; applicability: string; applicable_scope: string; evidence_id: string; applicant_intended_intake: string | null; matches_applicant_intention: boolean}
-export type ManualReviewReceipt = {
-  review_id: string; job_id: string; application_id: string; application_version: number
-  operator_kind: 'human' | 'ai_assisted_operator'; checked_on: string; saved_at: string
-  findings: ManualFinding[]; unknowns: string[]; reviewed_intakes?: ReviewedIntake[]
-  operator_target?: ReviewTarget; filled_identity_fields?: string[]
-}
-type ReviewTarget = {institution: string; programme: string; qualification: 'bachelor' | 'master' | 'phd'; intake: string | null}
-type ReviewContext = {
-  job_id: string; expected_attempt: number; job_state: string; error_code: string | null
-  target_application_id: string | null; target_application_version: number | null
-  target_identity_source?: 'saved_application' | 'catalogue_selection' | 'retained_research_preview' | 'operator_entered_unverified'
-  target?: (Partial<ReviewTarget> & Partial<Target>) | null; allowed_source_hosts: string[]
-  manual_reviews: ManualReviewReceipt[]; warnings: string[]
-}
+export type ManualFinding = responses.ResponseOf<typeof responses.ManualFindingSchema>
+type ReviewedIntake = responses.ResponseOf<typeof responses.ReviewedIntakeSchema>
+export type ManualReviewReceipt = responses.ResponseOf<typeof responses.ManualReviewReceiptSchema>
+type ReviewTarget = responses.ResponseOf<typeof responses.ReviewTargetSchema>
+type ReviewContext = responses.ResponseOf<typeof responses.ManualReviewContextSchema>
 type TargetFields = Omit<ReviewTarget, 'qualification'> & {qualification: ReviewTarget['qualification'] | ''}
 type ReviewInput = {
   expected_attempt: number; target_application_id: string | null; expected_application_version: number | null
   target: ReviewTarget; operator_kind: ManualReviewReceipt['operator_kind']; checked_on: string
   findings: ManualFinding[]; unknowns: string[]
 }
-type Preview = ReviewContext & {preview_token: string; draft: Draft; findings: ManualFinding[]; unknowns: string[]; reviewed_intakes?: ReviewedIntake[]}
+type Preview = responses.ResponseOf<typeof responses.ManualReviewPreviewSchema>
 const methodLabels = localizedLabels({human: '本人已查阅官方原文', ai_assisted_operator: 'AI 辅助录入，未作人工核验声明'})
 const scopeLabels = localizedLabels({exact_programme_intake: '仅适用明确的项目与入学批次', general_background: '一般背景信息', uncertain: '适用范围未确认', conflicting: '来源有冲突'})
 const manualErrors: Record<string, string> = {
@@ -104,7 +90,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
     if (!opened) return
     let disposed = false
     setError('')
-    void api<ReviewContext>(path).then(result => {
+    void api(path, responses.ManualReviewContextSchema).then(result => {
       if (disposed) return
       setContext(result)
       if (result.target) {
@@ -129,7 +115,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
       unknowns: remaining}
     setBusy(true); setError('')
     try {
-      const view = await api<Preview>(`${path}/preview`, json(input))
+      const view = await api(`${path}/preview`, responses.ManualReviewPreviewSchema, json(input))
       if (mounted.current) setPreview({view, input, actionId: crypto.randomUUID()})
     } catch (failure) {if (mounted.current) setError(manualError(failure))}
     finally {if (mounted.current) setBusy(false)}
@@ -138,7 +124,7 @@ export function ManualSourceReview({job, workspace: w, openApplication}: {job: R
     if (!preview || savePending.current) return
     savePending.current = true; setBusy(true); setError('')
     try {
-      const result = await api<ManualReviewReceipt>(`${path}/save`, json({...preview.input, preview_token: preview.view.preview_token, action_id: preview.actionId}))
+      const result = await api(`${path}/save`, responses.ManualReviewReceiptSchema, json({...preview.input, preview_token: preview.view.preview_token, action_id: preview.actionId}))
       if (mounted.current) {setReceipt(result); setPreview(null); setReload(value => value + 1)}
       // The receipt remains usable even when the optional workspace refresh fails.
       await w.refresh()

@@ -1,0 +1,183 @@
+{
+  "context": {
+    "job_id": "669d683b-67d8-42d9-8ef1-e1107df64bf7",
+    "expected_attempt": 1,
+    "job_state": "completed",
+    "error_code": null,
+    "request": {
+      "source_url": "https://example.edu/arts",
+      "intake": null,
+      "refresh": false,
+      "allow_provisional": true,
+      "application_id": null
+    },
+    "target": {
+      "target_id": "e91904f4-0459-4c86-ba22-8feac3e9c981",
+      "institution": "Example University",
+      "programme": null,
+      "major": null,
+      "qualification": null,
+      "intake": null,
+      "candidate_url": "https://example.edu/arts",
+      "country": null,
+      "campus": null,
+      "study_mode": null,
+      "official_programme_id": null
+    },
+    "source_url": "https://example.edu/arts",
+    "target_identity_source": "saved_application",
+    "target_application_id": "1c453aed-0325-4a71-b721-3f5330755ba5",
+    "target_application_version": 1,
+    "allowed_source_hosts": [
+      "example.edu"
+    ],
+    "manual_reviews": [],
+    "warnings": [
+      "\u8fd9\u662f\u64cd\u4f5c\u4eba\u5f55\u5165\u7684\u516c\u5f00\u6765\u6e90\u8bb0\u5f55\uff0c\u4e0d\u4ee3\u8868\u7cfb\u7edf\u5df2\u6210\u529f\u6293\u53d6\u6216\u72ec\u7acb\u6838\u9a8c\u5927\u5b66\u8981\u6c42\u3002",
+      "\u8fd9\u4e9b\u90e8\u5206\u8d44\u6599\u4e0d\u80fd\u786e\u8ba4\u4e2a\u4eba\u8d44\u683c\u3001\u6750\u6599\u5b8c\u6574\u6027\u3001\u63d0\u4ea4\u51c6\u5907\u5ea6\u3001\u622a\u6b62\u65e5\u671f\u6216\u8d44\u52a9\u7ed3\u679c\u3002",
+      "\u539f\u7814\u7a76\u4efb\u52a1\u7684\u72b6\u6001\u3001\u5931\u8d25\u8bb0\u5f55\u548c\u9884\u89c8\u5386\u53f2\u4fdd\u6301\u4e0d\u53d8\u3002"
+    ]
+  },
+  "preview": {
+    "job_id": "a2d9722a-b990-4a3d-b453-dc4929daa227",
+    "expected_attempt": 1,
+    "job_state": "failed",
+    "error_code": "source_access_denied",
+    "request": {
+      "source_url": "https://example.edu/arts",
+      "intake": "September 2027",
+      "refresh": false,
+      "allow_provisional": false,
+      "application_id": null
+    },
+    "target": null,
+    "source_url": "https://example.edu/arts",
+    "target_identity_source": "operator_entered_unverified",
+    "target_application_id": null,
+    "target_application_version": null,
+    "allowed_source_hosts": [
+      "example.edu"
+    ],
+    "manual_reviews": [],
+    "warnings": [
+      "\u8fd9\u662f\u64cd\u4f5c\u4eba\u5f55\u5165\u7684\u516c\u5f00\u6765\u6e90\u8bb0\u5f55\uff0c\u4e0d\u4ee3\u8868\u7cfb\u7edf\u5df2\u6210\u529f\u6293\u53d6\u6216\u72ec\u7acb\u6838\u9a8c\u5927\u5b66\u8981\u6c42\u3002",
+      "\u8fd9\u4e9b\u90e8\u5206\u8d44\u6599\u4e0d\u80fd\u786e\u8ba4\u4e2a\u4eba\u8d44\u683c\u3001\u6750\u6599\u5b8c\u6574\u6027\u3001\u63d0\u4ea4\u51c6\u5907\u5ea6\u3001\u622a\u6b62\u65e5\u671f\u6216\u8d44\u52a9\u7ed3\u679c\u3002",
+      "\u539f\u7814\u7a76\u4efb\u52a1\u7684\u72b6\u6001\u3001\u5931\u8d25\u8bb0\u5f55\u548c\u9884\u89c8\u5386\u53f2\u4fdd\u6301\u4e0d\u53d8\u3002"
+    ],
+    "preview_token": "d28f77ed5e37ca81be9e21e93694db04f5835d8ae37698790e7e6998bffa2be0",
+    "review_id": "d0e73cdf-aaa4-5e96-8b1e-05558aa9057c",
+    "draft": {
+      "draft_id": "5ad1e457-a91b-5767-986d-7309be858660",
+      "created_at": "2026-12-11T00:00:00Z",
+      "target": {
+        "target_id": "b0909252-27cf-5d99-8370-1b16091e0a96",
+        "institution": "Example University",
+        "programme": "Arts",
+        "major": null,
+        "qualification": "bachelor",
+        "intake": "September 2027",
+        "candidate_url": "https://example.edu/arts",
+        "country": null,
+        "campus": null,
+        "study_mode": null,
+        "official_programme_id": null
+      },
+      "requirements": [
+        {
+          "requirement_id": "d2c998cc-182e-589f-a887-60d33e4233de",
+          "text": "Provide the school transcript.",
+          "evidence_ids": [
+            "08322e02-e338-51be-8899-9475b45f75be"
+          ],
+          "applicable_scope": "Arts 2027",
+          "evidence_state": "uncertain",
+          "fulfilment": "unassessed",
+          "document_kind": null
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "08322e02-e338-51be-8899-9475b45f75be",
+          "url": "https://example.edu/arts",
+          "excerpt": "Applicants must provide their school transcript.",
+          "checked_at": "2026-12-11T00:00:00Z",
+          "applicable_scope": "Arts 2027",
+          "source_version": "operator-review:d0e73cdf-aaa4-5e96-8b1e-05558aa9057c:ai_assisted_operator",
+          "mode": "manual"
+        }
+      ],
+      "source_gaps": [
+        "Personal equivalence has not been assessed.",
+        "Requirement applicability lacks typed evidence for the exact intended intake.",
+        "Manual review is partial; completeness, eligibility, deadlines and funding remain unassessed."
+      ],
+      "fees": [],
+      "scholarships": [],
+      "requirements_complete": false,
+      "application_kind": "admission",
+      "scholarship_target_id": null,
+      "preparation_state": "needs_evidence_review",
+      "next_action": {
+        "action_id": "d11c2e13-d468-566b-923b-5d8c2af12cf4",
+        "description": "Review the partial official-source findings and remaining gaps.",
+        "owner": "applicant",
+        "reason": "Manual public evidence does not establish application readiness.",
+        "blocker": null
+      }
+    },
+    "findings": [
+      {
+        "kind": "requirement",
+        "text": "Provide the school transcript.",
+        "url": "https://example.edu/arts",
+        "excerpt": "Applicants must provide their school transcript.",
+        "applicability": "exact_programme_intake",
+        "applicable_scope": "Arts 2027",
+        "observed_intake": null
+      }
+    ],
+    "unknowns": [
+      "Personal equivalence has not been assessed.",
+      "Requirement applicability lacks typed evidence for the exact intended intake.",
+      "Manual review is partial; completeness, eligibility, deadlines and funding remain unassessed."
+    ],
+    "reviewed_intakes": [],
+    "filled_identity_fields": []
+  },
+  "receipt": {
+    "review_id": "d0e73cdf-aaa4-5e96-8b1e-05558aa9057c",
+    "job_id": "a2d9722a-b990-4a3d-b453-dc4929daa227",
+    "application_id": "e7407094-536f-4bdf-911a-cb9354081798",
+    "application_version": 1,
+    "operator_kind": "ai_assisted_operator",
+    "checked_on": "2026-12-11",
+    "findings": [
+      {
+        "kind": "requirement",
+        "text": "Provide the school transcript.",
+        "url": "https://example.edu/arts",
+        "excerpt": "Applicants must provide their school transcript.",
+        "applicability": "exact_programme_intake",
+        "applicable_scope": "Arts 2027",
+        "observed_intake": null
+      }
+    ],
+    "unknowns": [
+      "Personal equivalence has not been assessed.",
+      "Requirement applicability lacks typed evidence for the exact intended intake.",
+      "Manual review is partial; completeness, eligibility, deadlines and funding remain unassessed."
+    ],
+    "reviewed_intakes": [],
+    "target_identity_source": "operator_entered_unverified",
+    "operator_target": {
+      "institution": "Example University",
+      "programme": "Arts",
+      "qualification": "bachelor",
+      "intake": "September 2027"
+    },
+    "filled_identity_fields": [],
+    "saved_at": "2026-12-11T02:24:40.613628Z",
+    "original_job_state": "failed",
+    "original_error_code": "source_access_denied"
+  }
+}

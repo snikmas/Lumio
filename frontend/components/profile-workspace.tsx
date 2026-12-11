@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useCallback, useEffect, useRef, useState} from 'react'
@@ -85,7 +86,7 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
   const load = useCallback(async (discard = false) => {
     const sequence = ++loadSequence.current
     try {
-      const profile = await api<ProfileData>('/profile')
+      const profile = await api('/profile', responses.ProfileDataSchema)
       if (!mounted.current || sequence !== loadSequence.current) return
       setEditor(previous => discard ? startEditor(profile) : receiveProfile(previous, profile))
       setReadError('')
@@ -162,7 +163,7 @@ export function Profile({workspace: w, onDirtyChange, section='facts',onDocument
       saving.current = true
       loadSequence.current++
       try {
-        const profile = await api<ProfileData>('/profile', json(body, 'PUT'))
+        const profile = await api('/profile', responses.ProfileDataSchema, json(body, 'PUT'))
         if (mounted.current) {
           setEditor(previous => confirmSavedProfile(previous, profile))
           setNotice("资料已保存。已有申请不会自动改写。")
@@ -352,7 +353,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
 
   async function link(original: Document, actionId: string, expectedVersion: number, uploaded: boolean) {
     try {
-      onProfile(await api<ProfileData>('/profile/documents', json({
+      onProfile(await api('/profile/documents', responses.ProfileDataSchema, json({
         action_id: actionId, expected_version: expectedVersion,
         document_id: original.document_id, document_version: original.version,
       })))
@@ -382,7 +383,7 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
     // both replay and a new association attempt use its original receipt.
     let receipt: Document | null = null
     await w.execute(async () => {
-      if (!receipt) receipt = await api<Document>('/documents', {
+      if (!receipt) receipt = await api('/documents', responses.DocumentSchema, {
         method: 'POST', body: file, headers: {
           'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
           'X-Document-Kind': kind, 'X-Action-ID': uploadId,
@@ -448,14 +449,14 @@ function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onPr
   </section>
 }
 
-type SnapshotPreview={target_id?:string;expected_profile_version:number; expected_application_version:number; changes:{key:string;previous:unknown;proposed:unknown;status:string}[]; warnings:string[];profile:{documents:Document[]}}
+type SnapshotPreview = responses.ResponseOf<typeof responses.ProfileSnapshotPreviewSchema> & {target_id?: string}
 export function ProfileSnapshot({workspace:w}:{workspace:Workspace}) {
   const [preview,setPreview]=useState<SnapshotPreview|null>(null),[error,setError]=useNotice(),[done,setDone]=useState(false)
   const identity=useRef({id:w.applicationId,version:w.detail?.application.version});identity.current={id:w.applicationId,version:w.detail?.application.version}
   const request=useRef(0)
   useEffect(()=>{request.current++;setPreview(null);setError('');setDone(false);return()=>{request.current++}},[w.applicationId,w.detail?.application.version])
-  async function review(){if(!w.detail)return;const id=w.detail.application.application_id,version=w.detail.application.version,sequence=++request.current;try{const result=await api<SnapshotPreview>(`/applications/${id}/profile-snapshot`);if(sequence!==request.current||identity.current.id!==id||identity.current.version!==version)return;setPreview({...result,target_id:id});setError('')}catch(e){if(sequence===request.current)setError((e as Error).message)}}
-  async function apply(){if(!w.detail||!preview||preview.target_id!==w.detail.application.application_id||preview.expected_application_version!==w.detail.application.version)return;const id=preview.target_id,body={action_id:crypto.randomUUID(),expected_profile_version:preview.expected_profile_version,expected_application_version:preview.expected_application_version,confirmed:true};await w.execute(async()=>{await api(`/applications/${id}/profile-snapshot`,json(body));setPreview(null);setDone(true)})}
+  async function review(){if(!w.detail)return;const id=w.detail.application.application_id,version=w.detail.application.version,sequence=++request.current;try{const result=await api(`/applications/${id}/profile-snapshot`, responses.ProfileSnapshotPreviewSchema);if(sequence!==request.current||identity.current.id!==id||identity.current.version!==version)return;setPreview({...result,target_id:id});setError('')}catch(e){if(sequence===request.current)setError((e as Error).message)}}
+  async function apply(){if(!w.detail||!preview||preview.target_id!==w.detail.application.application_id||preview.expected_application_version!==w.detail.application.version)return;const id=preview.target_id,body={action_id:crypto.randomUUID(),expected_profile_version:preview.expected_profile_version,expected_application_version:preview.expected_application_version,confirmed:true};await w.execute(async()=>{await api(`/applications/${id}/profile-snapshot`, responses.ProfileSnapshotReceiptSchema,json(body));setPreview(null);setDone(true)})}
   return <section className="profile-snapshot"><h2>{t("使用已确认的个人资料")}</h2><p>{t("先预览将用于本申请的资料，核对后再确认。以后修改个人资料不会自动改写本申请。")}</p><button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void review()}>{t("预览将用于本申请的资料")}</button>{error&&<p role="alert">{error}</p>}{done&&<p role="status">{t("这些资料已用于当前申请。")}</p>}{preview&&<div className="snapshot-review"><p>{t("资料版本")} {preview.expected_profile_version} {t("· 申请版本")} {preview.expected_application_version}</p><h3>{t("将使用的个人资料")}</h3><dl className="snapshot-fields">{preview.changes.map(c=><div key={c.key}><dt>{labels[c.key.replace(/^profile\./, '') as keyof ProfileFields] || c.key}</dt><dd>{t("已保存：")}{formatValue(c.previous)}</dd><dd>{t("将使用：")}{formatValue(c.proposed)}</dd><dd>{c.status==='unchanged'?t("无变化"):t("请核对变更")}</dd></div>)}</dl><h3>{t("将关联的资料原件")}</h3>{preview.profile.documents.length?<ul>{preview.profile.documents.map(doc=><li key={doc.document_id}>{doc.filename} {t("· 版本")} {doc.version} · {w.detail?.documents.some(d=>d.document_id===doc.document_id)?t("已关联到本申请"):t("确认后新增关联")}</li>)}</ul>:<p>{t("这份资料没有关联原件。")}</p>}{preview.warnings.map((text,i)=><p className="connection-notice" key={i}>{text}</p>)}<p>{t("这里只使用你已确认的资料。是否符合录取条件、材料是否齐全，仍需逐项核对。")}</p><button className="primary-button" disabled={w.busy||w.uncertain} onClick={()=>void apply()}>{t("确认使用这些资料")}</button><button className="outline-button" onClick={()=>setPreview(null)}>{t("取消")}</button></div>}</section>
 }
 

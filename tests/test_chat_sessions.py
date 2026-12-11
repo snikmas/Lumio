@@ -686,3 +686,22 @@ def test_turn_progress_does_not_guess_a_retained_local_report_stage(tmp_path):
     assert not progress["final_answer_retained"]
     assert runtime(tmp_path).view(identifier)["turn_progress"] == progress
     assert service.applications.list() == []
+
+
+def test_programming_failure_keeps_private_message_out_of_diagnostics(tmp_path, caplog):
+    class Broken(FixtureChatModel):
+        def _generate(self, messages, **kwargs):
+            raise TypeError("SYNTHETIC-PRIVATE-APPLICANT")
+
+    service = runtime(tmp_path)
+    service.model = Broken()
+    identifier = service.create("Synthetic diagnostics")["session_id"]
+    with pytest.raises(ChatError) as failure:
+        service.send(identifier, "hello")
+    assert failure.value.code == "turn_failed"
+    assert "chat_turn" in caplog.text
+    assert "TypeError" in caplog.text
+    assert "_generate:" in caplog.text
+    assert "SYNTHETIC-PRIVATE-APPLICANT" not in caplog.text
+    assert "SYNTHETIC-PRIVATE-APPLICANT" not in str(failure.value)
+    assert service.view(identifier)["error_code"] == "turn_failed"

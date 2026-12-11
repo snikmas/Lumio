@@ -1,45 +1,27 @@
+import type * as responses from './response-schemas'
 import {currentLanguage} from './language.ts'
 import type {Opportunity} from './catalogue'
 import type {ExploreScholarship} from './explore-catalogue'
 
 export const contentText = (english: string, chinese: string) => currentLanguage() === 'en' ? english : chinese
 
-export type ContentStatus = 'available' | 'not_indexed' | 'unavailable'
-export type ProfileField = 'description' | 'institution_type' | 'founded_year' | 'address' | 'campus_overview' | 'student_life_overview' | 'official_website' | 'admissions_url' | 'about_url' | 'campus_url' | 'contact_url' | 'student_life_url'
-export type ProfileSource = {key: string; url: string; kind: 'official' | 'reference' | 'commons_search'; status: 'retrieved' | 'blocked'; checked_at: string}
-export type ProfileFact = {field: ProfileField; value: string | number; source_key: string; additional_source_keys?: string[]; scope?: string | null}
-type PhotoReference = {id: string; title: string; alt: string; author: string; source_page: string; checked_at: string}
-export type CampusPhoto = PhotoReference & {storage: 'local'; status: 'ready'; rights_status: 'reusable_licensed'; local_path: string; license: string; license_url: string; local_edits: string}
-export type RemotePhoto = PhotoReference & {storage: 'remote_reference'; status: 'remote_reference'; rights_status: 'unknown' | 'all_rights_reserved'; rights_note: string}
-export type UniversityEnrichment = {key: string; name: string; facts: ProfileFact[]; sources: ProfileSource[]; photos: (CampusPhoto | RemotePhoto)[]}
-export type UniversityContentDetail = {university_id: string; enrichment?: UniversityEnrichment | null; enrichment_status?: ContentStatus}
+export type ContentStatus = responses.ResponseOf<typeof responses.ContentStatusSchema>
+export type ProfileField = responses.ResponseOf<typeof responses.ProfileFieldSchema>
+export type ProfileSource = responses.ResponseOf<typeof responses.ProfileSourceSchema>
+export type ProfileFact = responses.ResponseOf<typeof responses.ProfileFactSchema>
+
+export type CampusPhoto = responses.ResponseOf<typeof responses.CampusPhotoSchema>
+export type RemotePhoto = responses.ResponseOf<typeof responses.RemotePhotoSchema>
+export type UniversityEnrichment = responses.ResponseOf<typeof responses.UniversityEnrichmentSchema>
+export type UniversityContentDetail = responses.ResponseOf<typeof responses.UniversityContentDetailSchema>
 
 export function licensedPhotos(enrichment?: UniversityEnrichment | null): CampusPhoto[] {
   return enrichment?.photos.filter((photo): photo is CampusPhoto => photo.storage === 'local' && photo.status === 'ready' && photo.rights_status === 'reusable_licensed' && /^\/universities\/gallery\/[\w-]+\/[\w.-]+\.(jpg|png)$/.test(photo.local_path)) ?? []
 }
 
-export type ReviewedValue = string | number | boolean | null | ReviewedValue[] | {[key: string]: ReviewedValue}
-export type ScholarshipContext = {
-  scope_note?: string | null
-  call_status?: string | null
-  checked_on?: string | null
-  destination_is_external?: boolean
-  destination_country?: string | null
-}
-export type ScholarshipDetail = {
-  university_id: string
-  title: string
-  url: string
-  source_url: string
-  checked_on: string
-  published_title_years: string[]
-  call_status: string
-  scope_note: string
-  destination_is_external?: boolean
-  destination_country?: string | null
-  reviewed_facts: Record<string, ReviewedValue>
-  provenance: {url: string; source_url: string; checked_on: string}[]
-}
+export type ReviewedValue = responses.ResponseOf<typeof responses.ReviewedValueSchema>
+export type ScholarshipContext = responses.ResponseOf<typeof responses.ScholarshipContextSchema>
+export type ScholarshipDetail = responses.ResponseOf<typeof responses.ScholarshipDetailSchema>
 export type AwardIdentity = {title: string; url: string; source_url: string}
 
 /** The API scopes details to the requested university; never join by title alone. */

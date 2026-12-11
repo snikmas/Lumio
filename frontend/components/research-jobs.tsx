@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {localizedLabels, t} from '../lib/language'
 import {intakeLabel} from '../lib/catalogue-display'
@@ -7,7 +8,7 @@ import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useRef, useState} from 'react'
 import {researchJobMatchesChat, type Workspace} from '@/lib/use-workspace'
 import {api, json, modelChoice, type ResearchJob} from '@/lib/workspace-api'
-import {DraftDetails} from './connected-workspace'
+import {DraftDetails} from './draft-details'
 import {ManualSourceReview} from './manual-source-review'
 
 const states: Record<ResearchJob['state'], string> = localizedLabels({
@@ -70,7 +71,7 @@ export function ResearchJobsPanel({workspace: w, openApplication}: {workspace: W
     if (!chatId || !jobId) return
     let disposed = false
     const scope = {chatId, jobId, listing: w.research, receipt}
-    void api<ResearchJob>(`/chats/${chatId}/research-jobs/${jobId}`).then(result => {
+    void api(`/chats/${chatId}/research-jobs/${jobId}`, responses.ResearchJobSchema).then(result => {
       if (result.chat_id !== chatId || result.job_id !== jobId) throw new Error(t("无法确认研究记录的身份。"))
       if (!disposed) setRead({...scope, result: {job: result}})
     }).catch(failure => {
@@ -160,7 +161,7 @@ function ResearchDetail({job, workspace: w, detailCurrent, applicationId, reload
     const body = {action_id: cancelAction.current, expected_attempt: job.attempts}
     setCancelling(true); setCancelError('')
     try {
-      await api(`/chats/${job.chat_id}/research-jobs/${job.job_id}/cancel`, json(body))
+      await api(`/chats/${job.chat_id}/research-jobs/${job.job_id}/cancel`, responses.ResearchJobSchema, json(body))
       if (mounted.current) {reload(); await w.refresh()}
     } catch (failure) {if (mounted.current) setCancelError((failure as Error).message)}
     finally {if (mounted.current) setCancelling(false)}

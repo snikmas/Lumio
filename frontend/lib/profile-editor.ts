@@ -1,41 +1,17 @@
+import type * as responses from './response-schemas'
 import {localizedLabels, t} from './language.ts'
-import type {Document} from './workspace-api'
 
-export type ProfileSelection = {
-  kind: 'reference' | 'custom'
-  entity_id?: string | null
-  label: string
-}
+export type ProfileSelection = responses.ResponseOf<typeof responses.ProfileSelectionSchema>
 
-export type Destination = {code: string; label: string}
+export type Destination = responses.ResponseOf<typeof responses.DestinationSchema>
 export const intakeTerms = localizedLabels({spring: '春季', summer: '夏季', autumn: '秋季', winter: '冬季'})
-export type IntakeTerm = keyof typeof intakeTerms
-export type IntakeKind = 'undecided' | 'year' | 'term' | 'month' | 'academic_year'
-export type IntakeChoice = {
-  kind: IntakeKind
-  year?: number
-  term?: IntakeTerm
-  month?: number
-  end_year?: number
-}
+export type IntakeTerm = responses.ResponseOf<typeof responses.IntakeTermSchema>
+export type IntakeKind = responses.ResponseOf<typeof responses.IntakeKindSchema>
+export type IntakeChoice = responses.ResponseOf<typeof responses.IntakeChoiceSchema>
 
-export type ProfileFields = {
-  education: string
-  school?: ProfileSelection | null
-  prior_major?: ProfileSelection | null
-  background: string
-  degree_goal: 'bachelor' | 'master' | 'phd' | null
-  subject_goal: string
-  intended_subject?: ProfileSelection | null
-  destinations: string[]
-  destination_choices?: Destination[] | null
-  intake_goal: string
-  intake_choice?: IntakeChoice | null
-  study_preferences: string
-  budget: {amount: string; currency: string; period: string} | null
-}
+export type ProfileFields = responses.ResponseOf<typeof responses.ProfileFieldsSchema>
 
-export type ProfileData = {version: number; fields: ProfileFields; documents: Document[]}
+export type ProfileData = responses.ResponseOf<typeof responses.ProfileDataSchema>
 export type ReferenceKey = 'school' | 'prior_major' | 'intended_subject'
 export type ReferenceEdit = {query: string; selected: ProfileSelection | null}
 export type IntakeEdit = {kind: IntakeKind | ''; year: string; term: IntakeTerm; month: number}

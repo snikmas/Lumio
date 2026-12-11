@@ -1,9 +1,10 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useCallback, useState, type ReactNode} from 'react'
 import {useCatalogueRead} from '../lib/use-catalogue'
 import {api} from '../lib/workspace-api'
-import {contentText, licensedPhotos, publicHttps, type CampusPhoto, type ProfileFact, type ProfileField, type UniversityContentDetail, type UniversityEnrichment} from '../lib/catalogue-content'
+import {contentText, licensedPhotos, publicHttps, type CampusPhoto, type ProfileFact, type ProfileField, type UniversityEnrichment} from '../lib/catalogue-content'
 import styles from './catalogue-content.module.css'
 
 const labels: Record<ProfileField, [string, string]> = {
@@ -80,7 +81,7 @@ export function UniversityContent(props: ContentProps) {
 
 function UniversityContentRead({universityId, fallbackHero, directoryGaps, children}: ContentProps) {
   const read = useCallback(async () => {
-    const detail = await api<UniversityContentDetail>(`/catalogue/universities/${encodeURIComponent(universityId)}`)
+    const detail = await api(`/catalogue/universities/${encodeURIComponent(universityId)}`, responses.UniversityContentDetailSchema)
     if (detail.university_id !== universityId) throw new Error('University detail identity mismatch')
     return detail
   }, [universityId])

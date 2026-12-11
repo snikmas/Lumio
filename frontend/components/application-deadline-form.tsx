@@ -1,23 +1,15 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {t} from '../lib/language'
 import {intakeLabel} from '@/lib/catalogue-display'
 import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useId, useRef, useState} from 'react'
-import {api, ApiError, json, type Evidence, type Target} from '@/lib/workspace-api'
+import {api, ApiError, json} from '@/lib/workspace-api'
 import styles from './deadline-notifications.module.css'
 
-type Confirmation = {
-  application_id: string
-  version: number
-  target: Target
-  deadline: string | null
-  deadline_timezone: string | null
-  deadline_evidence_id: string | null
-  deadline_needs_review: boolean
-  evidence: Evidence[]
-}
+type Confirmation = responses.ResponseOf<typeof responses.DeadlineConfirmationSchema>
 
 export function ApplicationDeadlineForm({applicationId, close, confirmed}: {
   applicationId: string
@@ -38,7 +30,7 @@ export function ApplicationDeadlineForm({applicationId, close, confirmed}: {
   useEffect(() => {
     const controller = new AbortController()
     const {signal} = controller
-    void api<Confirmation>(path, {signal}).then(result => {
+    void api(path, responses.DeadlineConfirmationSchema, {signal}).then(result => {
       if (signal.aborted) return
       if (result.application_id !== applicationId) setFailed(true)
       else setView(result)
@@ -81,7 +73,7 @@ function DeadlineFields({view, path, close, confirmed, reload}: {
     setPending(true)
     setError('')
     try {
-      await api(path, json({
+      await api(path, responses.ApplicationIdSchema, json({
         expected_version: view.version, evidence_id: source.evidence_id,
         date, time, timezone: timezone.trim(), applicant_confirmed: true,
       }, 'PUT'))

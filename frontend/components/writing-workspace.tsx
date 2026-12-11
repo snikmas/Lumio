@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {localizedLabels, t} from '../lib/language'
 import {useEffect, useRef, useState} from 'react'
@@ -12,13 +13,10 @@ import {WritingEditor, WritingPreview} from './writing-editor'
 import styles from './writing-workspace.module.css'
 import {ASSISTANT_NAME} from '@/lib/branding'
 
-type Revision = SavedWritingContent & {version: number; kind: string; created_at: string; proposal_id: string | null}
-type Proposal = {
-  proposal_id: string; base_version: number; before: string; text: string; status: string; changed: boolean; stale: boolean
-  feedback: {counts: {paragraphs: number; english_words: number; han_characters: number}; checks: string[]; review_prompts: string[]; limitations: string}
-}
-type Draft = SavedWritingContent & {draft_id: string; title: string; version: number; versions: Omit<Revision, keyof SavedWritingContent>[]; proposal: Proposal | null}
-type Listing = {entries: {draft_id: string; title: string; version: number}[]; total_count: number; next_offset: number | null}
+type Revision = responses.ResponseOf<typeof responses.WritingRevisionSchema>
+
+type Draft = responses.ResponseOf<typeof responses.WritingDraftSchema>
+type Listing = responses.ResponseOf<typeof responses.WritingListingSchema>
 type Drawer = 'drafts' | 'history'
 const pageSize = 20
 const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
@@ -91,7 +89,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setListLoading(true)
     setListError('')
     try {
-      const result = await api<Listing>(`/writing?limit=${pageSize}&offset=${page}`)
+      const result = await api(`/writing?limit=${pageSize}&offset=${page}`, responses.WritingListingSchema)
       if (current()) setListing(result)
     } catch (error) {
       if (current()) setListError((error as Error).message)
@@ -140,7 +138,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setExportError('')
     setNotice('')
     try {
-      const result = await api<Draft>(`/writing/${id}`)
+      const result = await api(`/writing/${id}`, responses.WritingDraftSchema)
       if (!mounted.current || request !== generation.current) return
       setLibrary(false)
       setDraft(result)
@@ -189,7 +187,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     return w.execute(async () => {
       if (current()) {setMutating(true); setReadError(''); setNotice('')}
       try {
-        const result = await api<Draft>(path, options)
+        const result = await api(path, responses.WritingDraftSchema, options)
         if (!current()) return
         setRecoveringMutation(false)
         setDraft(result)
@@ -239,7 +237,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setHistory(null)
     setHistoryError('')
     try {
-      const result = await api<Revision>(`/writing/${draft.draft_id}/versions/${version}`)
+      const result = await api(`/writing/${draft.draft_id}/versions/${version}`, responses.WritingRevisionSchema)
       if (current()) setHistory(result)
     } catch (error) {
       if (current()) setHistoryError((error as Error).message)
@@ -253,7 +251,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setExportError('')
     try {
       if (format === 'print') {
-        const version = await api<Revision>(`/writing/${draft.draft_id}/versions/${exportVersion}`)
+        const version = await api(`/writing/${draft.draft_id}/versions/${exportVersion}`, responses.WritingRevisionSchema)
         if (mounted.current && request === generation.current) await printWriting(draft.title, exportVersion, version)
       } else await downloadWriting(draft.draft_id, exportVersion, format)
     } catch (error) {
@@ -271,7 +269,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     const options = json({action_id: crypto.randomUUID(), version, format})
     setExportError('')
     await w.execute(async () => {
-      await api(`/writing/${id}/library`, options)
+      await api(`/writing/${id}/library`, responses.LibraryFileSchema, options)
       if (mounted.current) setNotice({key: "v{0} 的 {1} 已存入文档库。", values: [version, format.toUpperCase()]})
     })
   }

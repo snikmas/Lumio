@@ -1,9 +1,7 @@
-export type WritingRun = {text: string; bold?: boolean; italic?: boolean}
-export type WritingBlock = {
-  type: 'paragraph' | 'heading1' | 'heading2' | 'bullet' | 'ordered'
-  runs: WritingRun[]
-}
-export type WritingContent = {schema_version: 1; blocks: WritingBlock[]}
+import type * as responses from './response-schemas'
+export type WritingRun = responses.ResponseOf<typeof responses.WritingRunSchema>
+export type WritingBlock = responses.ResponseOf<typeof responses.WritingBlockSchema>
+export type WritingContent = responses.ResponseOf<typeof responses.WritingContentSchema>
 export type WritingSnapshot = {text: string; rich_text: WritingContent}
 export type SavedWritingContent = {text: string; rich_text?: WritingContent | null}
 

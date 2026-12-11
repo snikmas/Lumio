@@ -1,40 +1,15 @@
+import * as responses from './response-schemas'
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react'
-import {api, type ApplicationKind, type Target} from './workspace-api'
+import {api} from './workspace-api'
 
 export const homeJourneyStages = ['choose', 'prepare', 'submit', 'waiting', 'result'] as const
-export type HomeJourneyStage = typeof homeJourneyStages[number]
+export type HomeJourneyStage = responses.ResponseOf<typeof responses.HomeJourneyStageSchema>
 
-export type HomeJourneyRequirement = {
-  requirement_id: string
-  text: string
-  complete: boolean
-}
+export type HomeJourneyRequirement = responses.ResponseOf<typeof responses.HomeJourneyRequirementSchema>
 
-export type HomeJourneyTask =
-  | (Omit<HomeJourneyRequirement, 'complete'> & {kind: 'requirement'})
-  | {kind: 'follow_up' | 'submission_review'; requirement_id: null; text: string}
+export type HomeJourneyTask = responses.ResponseOf<typeof responses.HomeJourneyTaskSchema>
 
-export type HomeJourneyApplication = {
-  application_id: string
-  version: number
-  target: Target
-  application_kind?: ApplicationKind
-  scholarship_name?: string | null
-  stage: HomeJourneyStage
-  closed: boolean
-  requirements: HomeJourneyRequirement[]
-  tasks: HomeJourneyTask[]
-  applicant_reported: boolean
-  submission: {
-    state: 'not_submitted' | 'simulated_success' | 'failed' | 'outcome_unknown' | 'human_handoff'
-      | 'applicant_reported' | 'institution_acknowledged'
-    provenance?: 'fixture' | 'applicant_report' | 'institution_receipt_entered_by_applicant'
-    receipt: string | null
-    recorded_at: string | null
-  } | null
-  follow_up_at: string | null
-  result: {text: string; recorded_at: string} | null
-}
+export type HomeJourneyApplication = responses.ResponseOf<typeof responses.HomeJourneyApplicationSchema>
 
 type Read = {
   revision: string
@@ -58,7 +33,7 @@ export function useHomeJourney(revision = '', enabled = true) {
     if (!enabled) return
     let active = true
     lastReadStarted.current = Date.now()
-    void api<HomeJourneyApplication[]>('/home/journey').then(applications => {
+    void api('/home/journey', responses.HomeJourneyApplicationListSchema).then(applications => {
       if (active) setRead({revision, attempt, status: 'ready', applications})
     }).catch(() => {
       if (active) setRead({revision, attempt, status: 'error', applications: emptyApplications})

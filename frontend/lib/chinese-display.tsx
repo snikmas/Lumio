@@ -1,5 +1,6 @@
 'use client'
 
+import * as responses from './response-schemas'
 import {currentLanguage} from './language'
 import {createContext, useContext, useEffect, useMemo, useState, type ReactNode} from 'react'
 import {api, json, type Connection} from './workspace-api'
@@ -35,7 +36,7 @@ export function ChineseDisplayProvider({connection, children}: {connection: Conn
           }
           batch.forEach(value => pending.delete(value))
           try {
-            const results = await api<string[]>('/display/chinese', json({texts: batch}))
+            const results = await api('/display/chinese', responses.ChineseDisplaySchema, json({texts: batch}))
             if (results.length === batch.length) setTranslated(previous => {
               const next = new Map(previous)
               batch.forEach((text, index) => next.set(text, results[index] || text))

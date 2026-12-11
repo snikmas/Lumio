@@ -803,3 +803,22 @@ def test_readiness_requests_source_review_before_applicant_fulfilment(service, d
     assert f"Requirement evidence needs review: {uncertain.text}" in readiness.blockers
     assert f"Applicant fulfilment is unconfirmed: {uncertain.text}" not in readiness.blockers
     assert f"Applicant fulfilment is unconfirmed: {supported.text}" in readiness.blockers
+
+
+def test_adapter_programming_failure_retains_unknown_outcome_and_redacted_location(ready, caplog):
+    service, application_id, _ = ready
+
+    class BrokenAdapter(FixtureSubmissionAdapter):
+        def submit(self, package, submission_id):
+            raise TypeError("SYNTHETIC-PRIVATE-DOCUMENT")
+
+    service.submissions = BrokenAdapter()
+    package = service.prepare_submission_review(application_id)
+    approval = service.approve_submission(package.package_id, package.package_version)
+    result = service.submit_application(package.package_id, approval.approval_id)
+    assert result.state == "outcome_unknown"
+    assert "submission_adapter" in caplog.text
+    assert "TypeError" in caplog.text
+    assert "submit:" in caplog.text
+    assert "SYNTHETIC-PRIVATE-DOCUMENT" not in caplog.text
+    assert "SYNTHETIC-PRIVATE-DOCUMENT" not in result.detail

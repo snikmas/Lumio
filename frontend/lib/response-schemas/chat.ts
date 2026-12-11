@@ -1,0 +1,73 @@
+import {z} from 'zod/v4'
+import {actionReceiptSchema} from './common'
+import {ChatSummarySchema} from './application'
+import {ConsentGrantSchema} from './application'
+import {PortalReviewReferenceSchema} from './application'
+import {PreparationSchema} from './application'
+import {ResearchJobSchema} from './application'
+import {ReservedChatSchema} from './application'
+import {TurnProgressSchema} from './application'
+import {WorkflowSchema} from './application'
+
+export const SessionReceiptSchema = z.object({session_id: z.string()})
+
+export const PreferenceReviewReceiptSchema = z.object({receipt_id: z.string(), proposal_message_id: z.string(), operation: z.string(), status: z.enum(['confirmed', 'dismissed']), saved: z.boolean()})
+
+export const ChatMutationSchema = z.union([SessionReceiptSchema, z.object({result: PreparationSchema}), PreferenceReviewReceiptSchema])
+
+export const ResearchSaveSchema = z.union([ResearchJobSchema, z.object({job_id: z.string(), application_id: z.string(), job_details_refresh_required: z.literal(true), preparation: PreparationSchema.optional()})])
+
+export const ChatActionResultSchema = z.union([ReservedChatSchema, ConsentGrantSchema, ChatMutationSchema, ResearchSaveSchema])
+
+export const ChatActionReceiptSchema = actionReceiptSchema(ChatActionResultSchema)
+
+export const AnswerCitationSchema = z.object({
+  evidence_id: z.string(),
+  opportunity_id: z.string().nullable(),
+  title: z.string(),
+  url: z.string(),
+  excerpt: z.string(),
+  checked_at: z.string(),
+  applicability: z.string().nullable(),
+  intake: z.string().nullable(),
+  review_method: z.enum(['human_checked', 'ai_assisted', 'unspecified']).optional(),
+  source_version: z.string().nullable().optional(),
+  provenance: z.enum(['maintained', 'live', 'fixture', 'manual']),
+})
+
+export const ChatMessageSchema = z.object({
+  id: z.string(),
+  role: z.string(),
+  text: z.string(),
+  created_at: z.string().optional(),
+  display_text: z.string().optional(),
+  name: z.string().optional(),
+  citations: z.array(AnswerCitationSchema).optional(),
+  preference_reply: z.enum(['proposal', 'cancelled', 'forgotten', 'saved']).optional(),
+  preference_review_status: z.enum(['pending', 'confirmed', 'dismissed', 'expired']).optional(),
+  research_job_id: z.string().optional(),
+  portal_review: PortalReviewReferenceSchema.optional(),
+})
+
+export const ChatSchema = z.object({
+  session_id: z.string(),
+  title: z.string(),
+  route: z.string(),
+  reservation: z.boolean(),
+  status: z.string(),
+  error_code: z.string().nullable(),
+  pending: z.array(z.string()),
+  selected_application_id: z.string().nullable(),
+  workflow_selection_required: z.boolean(),
+  context_revision: z.string(),
+  cloud_consent: z.boolean(),
+  consent_revision: z.number(),
+  workflow_summary: WorkflowSchema.nullable(),
+  messages: z.array(ChatMessageSchema),
+  workflows: z.array(WorkflowSchema),
+  preparation: PreparationSchema.nullable(),
+  actions: z.array(ChatActionReceiptSchema),
+  turn_progress: TurnProgressSchema.optional(),
+})
+
+export const ChatSummaryListSchema = z.array(ChatSummarySchema)

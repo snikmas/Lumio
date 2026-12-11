@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import urlsplit
 
+from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.infrastructure.local_activity import (
     JsonlSummaryReader,
     SummaryObserver,
@@ -114,7 +115,7 @@ def _environment() -> dict[str, str]:
     return {name: value for name in names if (value := os.environ.get(name)) is not None}
 
 
-def _terminate(process: subprocess.Popen) -> None:
+def _terminate(process: subprocess.Popen[bytes]) -> None:
     """Stop the entire new session we own, including descendants, then reap it."""
     try:
         os.killpg(process.pid, signal.SIGTERM)
@@ -229,12 +230,15 @@ def _provider_failure(diagnostic: bytes) -> SubscriptionError:
     )
 
 
-def _discovery_schema(schema: dict) -> bool:
+def _discovery_schema(schema: JsonObject) -> bool:
     properties = schema.get("properties", {})
     if not isinstance(properties, dict):
         return False
     urls = properties.get("urls", {})
-    if not isinstance(urls, dict) or not isinstance(urls.get("items", {}), dict):
+    if not isinstance(urls, dict):
+        return False
+    items = urls.get("items", {})
+    if not isinstance(items, dict):
         return False
     return (
         schema.get("type") == "object"
@@ -242,18 +246,18 @@ def _discovery_schema(schema: dict) -> bool:
         and schema.get("required") == ["urls"]
         and schema.get("additionalProperties") is False
         and urls.get("type") == "array"
-        and urls.get("items", {}).get("type") == "string"
+        and items.get("type") == "string"
     )
 
 
 class _TerminalErrors:
     """Read only explicit failure records, never scan model/tool text for keywords."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.offsets = [0, 0]
         self.pending = [b"", b""]
 
-    def check(self, diagnostic, events):
+    def check(self, diagnostic: BinaryIO, events: BinaryIO) -> None:
         for index, stream in enumerate((diagnostic, events)):
             size = os.fstat(stream.fileno()).st_size
             if size == self.offsets[index]:
@@ -278,7 +282,8 @@ class _TerminalErrors:
                     except (ValueError, UnicodeError):
                         continue
                     if not isinstance(event, dict) or event.get("type") not in {
-                        "error", "turn.failed",
+                        "error",
+                        "turn.failed",
                     }:
                         continue
                     final = event["type"] == "turn.failed"
@@ -319,12 +324,12 @@ class CodexSubscriptionClient:
         if model not in SUBSCRIPTION_MODELS.values():
             raise ValueError("Unsupported subscription model; select Luna or GPT-6.1 Sol.")
         self.model = model
-        self.last_usage = None
+        self.last_usage: dict[str, int] | None = None
 
     usage_format = "codex"
 
     @property
-    def route(self):
+    def route(self) -> str:
         return f"codex-subscription:{self.model}:{REASONING_EFFORT}"
 
     def _run(
@@ -342,7 +347,7 @@ class CodexSubscriptionClient:
             reader = JsonlSummaryReader(summary) if output_path is not None else None
             terminal_errors = _TerminalErrors() if output_path is not None else None
 
-            def check_limits():
+            def check_limits() -> None:
                 if os.fstat(diagnostic.fileno()).st_size > MAX_DIAGNOSTIC_BYTES:
                     raise SubscriptionError(
                         "provider_failure",
@@ -360,7 +365,7 @@ class CodexSubscriptionClient:
                         "The subscription provider exceeded its event output limit.",
                     )
 
-            def captured_diagnostics():
+            def captured_diagnostics() -> bytes:
                 stderr = _read_bounded(diagnostic, MAX_DIAGNOSTIC_BYTES)
                 stdout = _read_bounded(events, event_limit)
                 if len(stderr) > MAX_DIAGNOSTIC_BYTES or len(stdout) > event_limit:
@@ -441,15 +446,15 @@ class CodexSubscriptionClient:
                     if summary.enabled:
                         summary.finish()
 
-    @traced("codex.complete", "llm", provider="openai", model=lambda client: client.model)
+    @traced("codex.complete", "llm", provider="openai", model=lambda client: str(client.model))
     def complete(
         self,
         *,
         system_prompt: str,
-        payload: dict,
-        schema: dict,
+        payload: JsonObject,
+        schema: JsonObject,
         web_search: bool = False,
-    ) -> dict:
+    ) -> JsonObject:
         """Interpret public excerpts or explicitly consented chat context.
 
         Optional web search requires a URL-only discovery schema.
@@ -471,8 +476,8 @@ class CodexSubscriptionClient:
             ) from None
 
     def _complete(
-        self, *, system_prompt: str, payload: dict, schema: dict, web_search: bool
-    ) -> dict:
+        self, *, system_prompt: str, payload: JsonObject, schema: JsonObject, web_search: bool
+    ) -> JsonObject:
         if (
             not isinstance(system_prompt, str)
             or not isinstance(payload, dict)
@@ -608,7 +613,7 @@ class CodexSubscriptionClient:
                             or parts.password
                         ):
                             raise ValueError("invalid public source candidate")
-                return result
+                return json_object(result)
             except (OSError, ValueError, UnicodeError):
                 raise SubscriptionError(
                     "invalid_provider_output",

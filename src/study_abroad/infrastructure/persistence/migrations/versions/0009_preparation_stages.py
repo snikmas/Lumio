@@ -9,7 +9,7 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade():
+def upgrade() -> None:
     op.create_table(
         "preparation_stages",
         sa.Column("artifact_id", sa.Uuid(), primary_key=True),
@@ -26,7 +26,7 @@ def upgrade():
     )
 
 
-def downgrade():
+def downgrade() -> None:
     if context.is_offline_mode():
         raise RuntimeError("Migration 0009 requires online access to protect preparation work.")
     if op.get_bind().scalar(sa.text("SELECT count(*) FROM preparation_stages")):

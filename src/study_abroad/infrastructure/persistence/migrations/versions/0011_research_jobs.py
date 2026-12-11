@@ -9,7 +9,7 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade():
+def upgrade() -> None:
     op.create_table(
         "research_jobs",
         sa.Column("job_id", sa.Uuid(), primary_key=True),
@@ -41,7 +41,7 @@ def upgrade():
     )
 
 
-def downgrade():
+def downgrade() -> None:
     if op.get_bind().scalar(sa.text("SELECT count(*) FROM research_jobs")):
         raise RuntimeError("Research jobs exist; refusing to discard durable work.")
     op.drop_table("research_job_actions")

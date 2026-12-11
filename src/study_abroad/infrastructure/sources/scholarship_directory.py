@@ -4,7 +4,8 @@ from collections.abc import Iterable
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
+from uuid import UUID
 
 from pydantic import Field, HttpUrl, model_validator
 
@@ -71,7 +72,7 @@ class ScholarshipDirectory(DomainModel):
     awards: list[ListedScholarship]
 
     @model_validator(mode="after")
-    def verify_attribution(self):
+    def verify_attribution(self) -> Self:
         sources = {source.url for source in self.sources}
         if not sources or len(sources) != len(self.sources):
             raise ValueError("A directory requires distinct source URLs")
@@ -85,7 +86,12 @@ class ScholarshipDirectory(DomainModel):
 
 # Retain all 165 institutions, including count and translated-display revisions.
 @lru_cache(maxsize=512)
-def _snapshot(path: Path, domains: tuple[str, ...], _mtime_ns: int, _names=None):
+def _snapshot(
+    path: Path,
+    domains: tuple[str, ...],
+    _mtime_ns: int,
+    _names: tuple[int, int] | None = None,
+) -> ScholarshipDirectory:
     snapshot = ScholarshipDirectory.model_validate_json(path.read_bytes())
     if snapshot.university_id != path.stem:
         raise ValueError("Scholarship directory must match its university")
@@ -104,7 +110,9 @@ def _snapshot(path: Path, domains: tuple[str, ...], _mtime_ns: int, _names=None)
     )
 
 
-def read_scholarship_directory(profile: UniversityProfile, directory: Path = DATA_PATH):
+def read_scholarship_directory(
+    profile: UniversityProfile, directory: Path = DATA_PATH
+) -> ScholarshipDirectory | None:
     path = directory_files(directory).get(profile.university_id)
     if path is None:
         return None
@@ -113,7 +121,7 @@ def read_scholarship_directory(profile: UniversityProfile, directory: Path = DAT
     )
 
 
-def scholarship_directory_counts(profiles: Iterable[UniversityProfile]):
+def scholarship_directory_counts(profiles: Iterable[UniversityProfile]) -> dict[UUID, int]:
     paths = directory_files(DATA_PATH)
     counts = {}
     for profile in profiles:

@@ -4,9 +4,15 @@ import fcntl
 import hashlib
 import json
 import sqlite3
+from collections.abc import Callable, Collection, Iterator
 from contextlib import closing, contextmanager
+from pathlib import Path
+from typing import TypedDict
+
+from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.infrastructure.private_files import (
     private_directory,
     private_existing_file,
@@ -15,12 +21,23 @@ from study_abroad.infrastructure.private_files import (
 )
 
 
+class ActionReceipt(TypedDict):
+    id: str
+    operation: str
+    state: str
+    created_at: str
+    result: JsonObject | None
+
+
+_receipt = TypeAdapter(ActionReceipt)
+
+
 class BrowserActions:
-    def __init__(self, workspace):
+    def __init__(self, workspace: Path) -> None:
         self.path = workspace / "browser-actions.sqlite3"
 
     @contextmanager
-    def connection(self):
+    def connection(self) -> Iterator[sqlite3.Connection]:
         private_directory(self.path.parent)
         private_file(self.path)
         with closing(sqlite3.connect(self.path, timeout=5)) as db, db:
@@ -32,13 +49,22 @@ class BrowserActions:
             )
             yield db
 
-    def perform(self, action_id, scope, operation, payload, execute, *, recover_pending=False):
+    def perform(
+        self,
+        action_id: str,
+        scope: str,
+        operation: str,
+        payload: JsonObject,
+        execute: Callable[[], JsonObject],
+        *,
+        recover_pending: bool = False,
+    ) -> JsonObject:
         # Only operations with a separate durable idempotency key may resume pending work.
         with self.claim(action_id):
             return self._perform(action_id, scope, operation, payload, execute, recover_pending)
 
     @contextmanager
-    def claim(self, action_id):
+    def claim(self, action_id: str) -> Iterator[None]:
         directory = private_directory(self.path.parent / ".browser-action-locks")
         path = private_file(directory / (hashlib.sha256(action_id.encode()).hexdigest() + ".lock"))
         with path.open("r+b") as lock:
@@ -53,7 +79,7 @@ class BrowserActions:
             finally:
                 fcntl.flock(lock, fcntl.LOCK_UN)
 
-    def interrupt_abandoned(self, scope, *, operations=None):
+    def interrupt_abandoned(self, scope: str, *, operations: Collection[str] | None = None) -> None:
         """Explicit stop can settle unowned intents without replaying their work."""
         if not self.path.exists():
             return
@@ -87,7 +113,15 @@ class BrowserActions:
                 if error.code != "outcome_unknown":
                     raise
 
-    def _perform(self, action_id, scope, operation, payload, execute, recover_pending):
+    def _perform(
+        self,
+        action_id: str,
+        scope: str,
+        operation: str,
+        payload: JsonObject,
+        execute: Callable[[], JsonObject],
+        recover_pending: bool,
+    ) -> JsonObject:
         digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
@@ -100,7 +134,7 @@ class BrowserActions:
                 ):
                     raise ChatError("action_conflict", "Action ID belongs to another request.")
                 if old["state"] != "pending":
-                    return json.loads(old["result"])
+                    return json_object(json.loads(old["result"]))
                 if not recover_pending:
                     raise ChatError(
                         "outcome_unknown",
@@ -122,7 +156,7 @@ class BrowserActions:
             )
         return result
 
-    def lookup(self, action_id, scope):
+    def lookup(self, action_id: str, scope: str) -> ActionReceipt | None:
         try:
             private_existing_file(self.path)
             if not self.path.exists():
@@ -144,13 +178,15 @@ class BrowserActions:
             private_sidecars(self.path)
             if row is None:
                 return None
-            return {**dict(row), "result": json.loads(row["result"]) if row["result"] else None}
+            return _receipt.validate_python(
+                {**dict(row), "result": json.loads(row["result"]) if row["result"] else None}
+            )
         except (OSError, sqlite3.Error, ValueError):
             raise ChatError(
                 "action_storage_error", "Saved request receipts could not be accessed."
             ) from None
 
-    def list(self, scope):
+    def list(self, scope: str) -> list[ActionReceipt]:
         if not self.path.exists():
             return []
         with self.connection() as db:
@@ -160,6 +196,8 @@ class BrowserActions:
                 (scope,),
             ).fetchall()
         return [
-            {**dict(row), "result": json.loads(row["result"]) if row["result"] else None}
+            _receipt.validate_python(
+                {**dict(row), "result": json.loads(row["result"]) if row["result"] else None}
+            )
             for row in rows
         ]

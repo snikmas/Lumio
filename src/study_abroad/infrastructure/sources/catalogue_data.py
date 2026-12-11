@@ -8,20 +8,24 @@ print the coverage matrix. Directory coverage does not imply route verification.
 """
 
 import json
+from collections.abc import Sequence
 from pathlib import Path
+from typing import Literal, Self
 from urllib.parse import urlsplit
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from pydantic import AwareDatetime, Field, HttpUrl, model_validator
 
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.discovery import CatalogueDetails, UniversityProfile
+from study_abroad.domain.json_data import JsonObject, json_value
 from study_abroad.domain.models import (
     DomainModel,
     NonEmptyText,
     ProgrammeTarget,
     Qualification,
     SourceEvidence,
+    SourceMode,
 )
 from study_abroad.domain.workflow import Opportunity
 
@@ -33,7 +37,7 @@ DIRECTORY_GAPS = [
 ]
 
 
-def identity(key):
+def identity(key: str) -> UUID:
     return uuid5(NAMESPACE_URL, f"study-abroad-cn:catalogue:{key}")
 
 
@@ -43,7 +47,7 @@ class PublicSource(DomainModel):
     checked_at: AwareDatetime
     method: NonEmptyText
 
-    def evidence(self, key, scope):
+    def evidence(self, key: str, scope: str) -> SourceEvidence:
         return SourceEvidence(
             evidence_id=identity(f"evidence:{key}:{self.checked_at.isoformat()}"),
             url=self.url,
@@ -51,7 +55,7 @@ class PublicSource(DomainModel):
             checked_at=self.checked_at,
             applicable_scope=scope,
             source_version=self.method,
-            mode="live",
+            mode=SourceMode.LIVE,
         )
 
 
@@ -64,8 +68,12 @@ class ProfileSnapshot(DomainModel):
     official_url: HttpUrl
     programme_directory_url: HttpUrl
     admissions_url: HttpUrl
-    programme_resource_kind: str = "programme_page"
-    funding_resource_kind: str = "funding_overview"
+    programme_resource_kind: Literal["directory", "programme_page", "programme_brochure"] = (
+        "programme_page"
+    )
+    funding_resource_kind: Literal[
+        "directory", "programme_page", "award_page", "funding_overview"
+    ] = "funding_overview"
     programme_key: NonEmptyText
     programme: NonEmptyText
     qualification: Qualification
@@ -81,7 +89,7 @@ class CatalogueSnapshot(DomainModel):
     profiles: list[ProfileSnapshot] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def unique_keys(self):
+    def unique_keys(self) -> Self:
         if self.schema_version != 1:
             raise ValueError("Unsupported catalogue schema version")
         for values in (
@@ -95,7 +103,9 @@ class CatalogueSnapshot(DomainModel):
         return self
 
 
-def load_catalogue(path=DATA_PATH):
+def load_catalogue(
+    path: Path = DATA_PATH,
+) -> tuple[list[UniversityProfile], list[Opportunity]]:
     snapshot = CatalogueSnapshot.model_validate_json(Path(path).read_text())
     profiles, programmes = [], []
     for row in snapshot.profiles:
@@ -174,14 +184,18 @@ def load_catalogue(path=DATA_PATH):
     return profiles, programmes
 
 
-def validate_catalogue(profiles, records):
+def validate_catalogue(
+    profiles: Sequence[UniversityProfile], records: Sequence[Opportunity]
+) -> None:
     """Reject orphan references, missing provenance and crossed institution sources."""
     universities = {item.university_id: item for item in profiles}
     items = {item.opportunity_id: item for item in records}
     if len(universities) != len(profiles) or len(items) != len(records):
         raise ValueError("Duplicate catalogue IDs")
     for item in records:
-        university = universities.get(item.university_id)
+        university = (
+            universities.get(item.university_id) if item.university_id is not None else None
+        )
         if item.catalogue is None or not item.evidence:
             raise ValueError("Catalogue record lacks details or provenance")
         if item.target.target_id != item.opportunity_id:
@@ -196,6 +210,7 @@ def validate_catalogue(profiles, records):
         ):
             raise ValueError("Catalogue record lacks a university or explicit independent provider")
         if item.kind == "programme":
+            assert university is not None
             host = urlsplit(str(item.target.candidate_url)).hostname or ""
             if not any(
                 host == domain or host.endswith("." + domain)
@@ -234,10 +249,11 @@ def validate_catalogue(profiles, records):
 
             reference_hosts = award_source_hosts(item.opportunity_id)
             if not provider_host or any(
-                url.scheme != "https"
+                url is None
+                or url.scheme != "https"
                 or not (
                     url.host == provider_host
-                    or url.host.endswith("." + provider_host)
+                    or (url.host or "").endswith("." + provider_host)
                     or url.host in reference_hosts
                 )
                 for url in award_urls
@@ -261,7 +277,9 @@ def validate_catalogue(profiles, records):
             raise ValueError("Placeholder university has no indexed programme")
 
 
-def coverage_report(profiles, records):
+def coverage_report(
+    profiles: Sequence[UniversityProfile], records: Sequence[Opportunity]
+) -> list[JsonObject]:
     return [
         {
             "university_id": str(profile.university_id),
@@ -294,7 +312,7 @@ def coverage_report(profiles, records):
                 if item.university_id == profile.university_id and item.kind == "scholarship"
             ],
             "sources": [source.model_dump(mode="json") for source in profile.evidence],
-            "gaps": profile.gaps,
+            "gaps": json_value(profile.gaps),
         }
         for profile in profiles
     ]

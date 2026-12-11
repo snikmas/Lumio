@@ -2,7 +2,7 @@
 
 import re
 from itertools import groupby
-from typing import Literal
+from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -33,7 +33,7 @@ class RichText(BaseModel):
     blocks: list[RichTextBlock] = Field(max_length=MAX_WRITING_STRUCTURE_ENTRIES)
 
     @model_validator(mode="after")
-    def bounded_content(self):
+    def bounded_content(self) -> Self:
         entry_count = len(self.blocks)
         text_length = max(0, entry_count - 1)
         for block in self.blocks:
@@ -61,7 +61,7 @@ class RichText(BaseModel):
     def normalized(self) -> "RichText":
         """Apply writing's whitespace cleanup to physical lines and retain their source marks."""
         text = self.as_text()
-        sources = []
+        sources: list[tuple[int, RichTextRun | None]] = []
         for index, block in enumerate(self.blocks):
             for run in block.runs:
                 sources.extend((index, run) for _ in run.text)
@@ -69,7 +69,7 @@ class RichText(BaseModel):
                 sources.append((index, None))  # The LF between blocks has no marks.
 
         start = 0
-        lines = []
+        lines: list[tuple[int, int, int]] = []
         for boundary in re.finditer(r"\r\n?|\n|\Z", text):
             content = text[start : boundary.start()].rstrip()
             end = start + len(content)
@@ -82,8 +82,8 @@ class RichText(BaseModel):
         if lines and lines[-1][0] == lines[-1][1]:
             lines.pop()
 
-        segments = []
-        previous_separator = None
+        segments: list[tuple[int, list[tuple[str, RichTextRun | None]]]] = []
+        previous_separator = 0
         for start, end, separator in lines:
             index, _ = sources[start]
             if not segments or segments[-1][0] != index:

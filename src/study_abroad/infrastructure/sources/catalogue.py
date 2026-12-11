@@ -5,6 +5,7 @@ from pathlib import Path
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from study_abroad.application.errors import RecordNotFound
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import ApplicationDraft, EvidenceState, Requirement, SourceMode
 from study_abroad.domain.workflow import (
     Comparison,
@@ -16,17 +17,17 @@ from study_abroad.domain.workflow import (
 
 
 class FixtureCatalogue:
-    def __init__(self, directory: Path):
-        self._drafts = {}
-        self._opportunities = {}
-        self._universities = {}
+    def __init__(self, directory: Path) -> None:
+        self._drafts: dict[UUID, ApplicationDraft] = {}
+        self._opportunities: dict[UUID, Opportunity] = {}
+        self._universities: dict[UUID, University] = {}
         for path in sorted(directory.glob("*.json")):
             draft = ApplicationDraft.model_validate_json(path.read_text(encoding="utf-8"))
             self._add(draft)
         if not self._drafts:
             raise ValueError("The catalogue requires explicitly selected fixtures.")
 
-    def _add(self, draft: ApplicationDraft):
+    def _add(self, draft: ApplicationDraft) -> None:
         if not draft.evidence or any(e.mode != SourceMode.FIXTURE for e in draft.evidence):
             raise ValueError("Fixture catalogue entries need fixture evidence.")
         target = draft.target
@@ -92,7 +93,9 @@ class FixtureCatalogue:
         except KeyError:
             raise RecordNotFound("University is not present in the fixture catalogue.") from None
 
-    def search(self, kind: str, filters: SearchFilters | dict | None = None) -> list[Opportunity]:
+    def search(
+        self, kind: str, filters: SearchFilters | JsonObject | None = None
+    ) -> list[Opportunity]:
         filters = SearchFilters.model_validate(filters or {})
         matches = []
         for opportunity in self._opportunities.values():
@@ -134,7 +137,9 @@ class FixtureCatalogue:
                 ]
                 # Multiple categories cannot be resolved from preferences alone.
                 if len(fees) == 1:
-                    if fees[0].money.amount > filters.budget.amount:
+                    amount = fees[0].money.amount
+                    assert amount is not None
+                    if amount > filters.budget.amount:
                         continue
                 else:
                     result.unknowns.append("Annual tuition cannot be compared with this budget.")

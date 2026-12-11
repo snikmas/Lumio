@@ -9,7 +9,7 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade():
+def upgrade() -> None:
     op.create_table(
         "preparation_workflows",
         sa.Column("workflow_id", sa.Uuid(), primary_key=True),
@@ -55,7 +55,7 @@ def upgrade():
     )
 
 
-def downgrade():
+def downgrade() -> None:
     if context.is_offline_mode():
         raise RuntimeError("Migration 0008 requires online access to protect preparation tasks.")
     tables = (

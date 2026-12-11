@@ -3,11 +3,13 @@
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
+from uuid import UUID
 
 from pydantic import Field, HttpUrl, JsonValue, model_validator
 
 from study_abroad.domain.discovery import UniversityProfile
+from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.domain.models import DomainModel, NonEmptyText
 from study_abroad.infrastructure.sources.catalogue_data import identity
 from study_abroad.infrastructure.sources.programme_directory import check_official_urls
@@ -54,10 +56,9 @@ class ScholarshipDetail(DomainModel):
     scholarship_family_key: NonEmptyText
 
     @model_validator(mode="after")
-    def primary_source_is_supported(self):
+    def primary_source_is_supported(self) -> Self:
         primary = [
-            p for p in self.provenance
-            if p.source_url == self.source_url and p.url == self.url
+            p for p in self.provenance if p.source_url == self.source_url and p.url == self.url
         ]
         if not primary:
             raise ValueError("Scholarship details require primary-source provenance")
@@ -74,22 +75,22 @@ class ScholarshipDetailSnapshot(DomainModel):
     awards: list[ScholarshipDetail]
 
     @model_validator(mode="after")
-    def distinct_families(self):
+    def distinct_families(self) -> Self:
         keys = {(row.university_id, row.scholarship_family_key) for row in self.awards}
         if len(keys) != len(self.awards):
             raise ValueError("Duplicate university scholarship detail family")
         return self
 
 
-def public_scholarship_detail(row: ScholarshipDetail):
+def public_scholarship_detail(row: ScholarshipDetail) -> JsonObject:
     """Expose display facts and citations without duplicating the audit evidence."""
-    return row.model_dump(
-        mode="json",
-        exclude={
-            "provenance": {
-                "__all__": {"facts", "evidence_quote", "source_document_context"}
-            }
-        },
+    return json_object(
+        row.model_dump(
+            mode="json",
+            exclude={
+                "provenance": {"__all__": {"facts", "evidence_quote", "source_document_context"}}
+            },
+        )
     )
 
 
@@ -99,15 +100,17 @@ def _snapshot(path: Path, _mtime_ns: int) -> ScholarshipDetailSnapshot:
 
 
 @lru_cache(maxsize=2)
-def _university_index(path: Path, _mtime_ns: int):
-    indexed = {}
+def _university_index(path: Path, _mtime_ns: int) -> dict[UUID, tuple[ScholarshipDetail, ...]]:
+    indexed: dict[UUID, list[ScholarshipDetail]] = {}
     for row in _snapshot(path, _mtime_ns).awards:
         university_id = identity(f"university:{row.university_id}")
         indexed.setdefault(university_id, []).append(row)
     return {key: tuple(rows) for key, rows in indexed.items()}
 
 
-def read_scholarship_details(profile: UniversityProfile, path: Path = DATA_PATH):
+def read_scholarship_details(
+    profile: UniversityProfile, path: Path = DATA_PATH
+) -> list[ScholarshipDetail]:
     """Return independent values; missing evidence does not imply no funding exists."""
     path = Path(path)
     if not path.exists():
@@ -117,8 +120,7 @@ def read_scholarship_details(profile: UniversityProfile, path: Path = DATA_PATH)
         return []
     directory = read_scholarship_directory(profile)
     listed = (
-        {(row.title, row.url, row.source_url): row for row in directory.awards}
-        if directory else {}
+        {(row.title, row.url, row.source_url): row for row in directory.awards} if directory else {}
     )
     for row in rows:
         if (row.title, row.url, row.source_url) not in listed:
@@ -136,7 +138,8 @@ def read_scholarship_details(profile: UniversityProfile, path: Path = DATA_PATH)
         check_official_urls(
             tuple(profile.official_domains),
             [
-                row.url, row.source_url,
+                row.url,
+                row.source_url,
                 *(url for p in row.provenance for url in (p.url, p.source_url)),
             ],
             exact_hosts=DIRECTORY_HOSTS.get(row.university_id, frozenset()),

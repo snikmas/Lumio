@@ -9,7 +9,9 @@ from study_abroad.domain.workflow import ReviewPackage
 class FixtureSubmissionAdapter:
     mode = "fixture"
 
-    def __init__(self, outcome: Literal["success", "rejection", "timeout", "handoff"] = "handoff"):
+    def __init__(
+        self, outcome: Literal["success", "rejection", "timeout", "handoff"] = "handoff"
+    ) -> None:
         if outcome not in {"success", "rejection", "timeout", "handoff"}:
             raise ValueError("Unknown simulated submission outcome.")
         self.outcome = outcome

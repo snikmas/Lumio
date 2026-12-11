@@ -1,12 +1,13 @@
 """Typed catalogue, preparation and immutable review records."""
 
 from datetime import UTC, date, datetime
-from typing import Literal
+from typing import Literal, Self
 from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, Field, model_validator
 
 from study_abroad.domain.discovery import CatalogueDetails
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import (
     ApplicationDraft,
     ApplicationStatus,
@@ -111,7 +112,7 @@ class Document(DomainModel):
     renderer_edition: str | None = Field(default=None, pattern=r"^[a-z][a-z0-9._-]{0,63}$")
 
     @model_validator(mode="after")
-    def linked_export(self):
+    def linked_export(self) -> Self:
         fields = (self.draft_id, self.draft_version, self.format, self.renderer_edition)
         if any(value is not None for value in fields) and (
             None in fields or self.version != 1 or self.kind != "statement" or self.mode != "local"
@@ -143,7 +144,7 @@ class RequirementConfirmation(DomainModel):
     applicant_confirmed_suitable: Literal[True]
 
     @model_validator(mode="after")
-    def needs_support(self):
+    def needs_support(self) -> Self:
         if not self.fact_keys and not self.document_ids:
             raise ValueError("A requirement confirmation needs facts or document references")
         return self
@@ -154,7 +155,7 @@ class Confirmations(DomainModel):
     requirements: list[RequirementConfirmation] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def unique_keys(self):
+    def unique_keys(self) -> Self:
         if len({f.key for f in self.facts}) != len(self.facts):
             raise ValueError("Fact keys must be unique within a confirmation")
         if len({r.requirement_id for r in self.requirements}) != len(self.requirements):
@@ -189,8 +190,12 @@ class ApplicationLifecycle(DomainModel):
 
 class JourneySubmission(DomainModel):
     state: Literal[
-        "simulated_success", "failed", "outcome_unknown", "human_handoff",
-        "applicant_reported", "institution_acknowledged",
+        "simulated_success",
+        "failed",
+        "outcome_unknown",
+        "human_handoff",
+        "applicant_reported",
+        "institution_acknowledged",
     ]
     provenance: Literal["fixture", "applicant_report", "institution_receipt_entered_by_applicant"]
     receipt: str | None = None
@@ -215,7 +220,7 @@ class PreparationRecord(DomainModel):
     confirmations: dict[str, RequirementConfirmation] = Field(default_factory=dict)
     answers: list[AdministrativeAnswer] = Field(default_factory=list)
     conflicts: dict[str, list[str]] = Field(default_factory=dict)
-    history: list[dict] = Field(default_factory=list)
+    history: list[JsonObject] = Field(default_factory=list)
     profile_snapshot: ApplicationProfileSnapshot | None = None
     # Additive JSON fields: pre-existing workflow records use these defaults.
     paused: bool = False
@@ -263,7 +268,7 @@ class WorkflowStatus(ApplicationStatus):
     paused: bool = False
     pause_reason: str | None = None
     sources: list[SourceEvidence] = Field(default_factory=list)
-    changes: list[dict] = Field(default_factory=list)
+    changes: list[JsonObject] = Field(default_factory=list)
     pending_target_choices: list[TargetResolution] = Field(default_factory=list)
     last_refresh_attempt_at: AwareDatetime | None = None
     last_refresh_succeeded_at: AwareDatetime | None = None
@@ -342,7 +347,12 @@ class SubmissionStatus(DomainModel):
     application_id: UUID
     submissions: list[Submission]
     state: Literal[
-        "not_submitted", "simulated_success", "failed", "outcome_unknown", "human_handoff",
-        "applicant_reported", "institution_acknowledged",
+        "not_submitted",
+        "simulated_success",
+        "failed",
+        "outcome_unknown",
+        "human_handoff",
+        "applicant_reported",
+        "institution_acknowledged",
     ]
     verified_live_submission: Literal[False] = False

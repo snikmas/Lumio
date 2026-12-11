@@ -1,14 +1,65 @@
 """Chinese display names for public academic records. Original fields remain authoritative."""
 
-import json
 import re
 from functools import cache
 from pathlib import Path
+from typing import NotRequired, TypedDict
+
+from pydantic import TypeAdapter
+
+
+class DisplayTarget(TypedDict, total=False):
+    institution: str | None
+    programme: str | None
+    intake: str | None
+
+
+class DisplayApplication(TypedDict):
+    target: DisplayTarget
+
+
+class SavedApplicationsDisplay(TypedDict):
+    applications: list[DisplayApplication]
+    total_count: int
+
+
+class DisplayRequirement(TypedDict):
+    text: str
+
+
+class DisplayCatalogue(TypedDict, total=False):
+    requirements: list[DisplayRequirement]
+
+
+class CatalogueDisplay(TypedDict):
+    name: str
+    target: NotRequired[DisplayTarget]
+    catalogue: NotRequired[DisplayCatalogue | None]
+
+
+class DisplayNextAction(TypedDict):
+    description: str
+
+
+class StatusDisplay(TypedDict):
+    progress: str
+    next_action: DisplayNextAction
+
+
+class ClarificationDisplay(TypedDict, total=False):
+    fields: list[str]
+    reason: str
+    question: str
+
+
+_vocabulary_data = TypeAdapter(dict[str, str])
 
 
 @cache
 def _vocabulary(filename: str) -> dict[str, str]:
-    return json.loads(Path(__file__).with_name(filename).read_text(encoding="utf-8"))
+    return _vocabulary_data.validate_json(
+        Path(__file__).with_name(filename).read_text(encoding="utf-8")
+    )
 
 
 def academic_names() -> dict[str, str]:
@@ -38,7 +89,7 @@ def intake_label(value: str | None) -> str:
     return f"{match[1]} 学年" if match else value
 
 
-def saved_applications_reply(data: dict) -> str:
+def saved_applications_reply(data: SavedApplicationsDisplay) -> str:
     if not data["applications"]:
         return (
             "本机还没有保存的申请。到探索页面选择项目，开始准备并核对预览，就可以保存第一份申请。"
@@ -58,7 +109,7 @@ def saved_applications_reply(data: dict) -> str:
     )
 
 
-def catalogue_reply(record: dict) -> str:
+def catalogue_reply(record: CatalogueDisplay) -> str:
     labels = [
         chinese_name(record.get("target", {}).get("institution")),
         chinese_name(record["name"]),
@@ -73,7 +124,7 @@ def catalogue_reply(record: dict) -> str:
     return "\n".join(lines)
 
 
-def status_reply(data: dict) -> str:
+def status_reply(data: StatusDisplay) -> str:
     progress = data["progress"]
     match = re.fullmatch(
         r"Saved preparation; (\d+) of (\d+) supplied initial requirements "
@@ -94,20 +145,15 @@ def status_reply(data: dict) -> str:
     return f"{progress}\n下一步：{next_step}"
 
 
-def clarification_reply(data: dict) -> str:
+def clarification_reply(data: ClarificationDisplay) -> str:
     fields = data.get("fields", [])
     if data.get("reason") == "scope_conflict":
         if "application_id" in fields:
             return "来源中的项目与已保存的申请不同。请单独核对该来源，或先核实已保存的项目。"
-        return (
-            "此次核对的范围与已保存的申请不同。请输入「单独核对」，"
-            "或「重新核对已保存的范围」。"
-        )
+        return "此次核对的范围与已保存的申请不同。请输入「单独核对」，或「重新核对已保存的范围」。"
     questions = []
     if "source_url" in fields:
         questions.append("请提供项目的官方网页链接。")
     if "intake" in fields:
-        questions.append(
-            "你计划哪一批入学？例如 2027年9月；也可以先按入学时间待定核对。"
-        )
+        questions.append("你计划哪一批入学？例如 2027年9月；也可以先按入学时间待定核对。")
     return " ".join(questions) or "请补充申请信息。原始问题：" + data.get("question", "")

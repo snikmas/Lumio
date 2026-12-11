@@ -4,16 +4,50 @@ import json
 import os
 import re
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from contextvars import ContextVar
 from itertools import islice
-from typing import BinaryIO
+from typing import BinaryIO, TypedDict, overload
 
-from study_abroad.infrastructure.provider_usage import validated_usage
+from pydantic import ConfigDict, JsonValue, TypeAdapter, with_config
+
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.infrastructure.provider_usage import UsageSnapshot, validated_usage
 from study_abroad.infrastructure.trace_content import redact
 
-observer: ContextVar[Callable[..., None] | None] = ContextVar(
+
+@with_config(ConfigDict(extra="allow"))
+class ActivityEvent(TypedDict, total=False):
+    kind: str
+    phase: str
+    name: str
+    provider: str | None
+    model: str | None
+    span: str | None
+    parent: str | None
+    turn: str
+    scope: str
+    status: str
+    role: str
+    message_id: str | None
+    after_message_id: str | None
+    label: str
+    text: str
+    code: str | None
+    elapsed: float
+    duration: float
+    count: int
+    block: int
+    leaf: bool
+    display: bool
+    pending: bool
+    usage: dict[str, int] | UsageSnapshot | None
+    result: JsonValue
+
+
+_activity_event = TypeAdapter(ActivityEvent)
+observer: ContextVar[Callable[[ActivityEvent], None] | None] = ContextVar(
     "study_abroad_local_activity", default=None
 )
 summary_observation = ContextVar("study_abroad_local_summaries", default=False)
@@ -28,7 +62,7 @@ MAX_SUMMARY_FRAME = 65536
 _PRIVATE_KEY_START = re.compile(r"-----BEGIN [\w ]*PRIVATE KEY-----", re.IGNORECASE)
 
 
-def _redacted_prefix(value, limit):
+def _redacted_prefix(value: str, limit: int) -> str:
     text = redact(value[:limit])
     # Truncation can remove a PEM's END marker. Never retain its exposed body.
     marker = _PRIVATE_KEY_START.search(text)
@@ -37,7 +71,15 @@ def _redacted_prefix(value, limit):
     return text
 
 
-def bounded(value, depth=0):
+@overload
+def bounded(value: Mapping[str, object], depth: int = 0) -> JsonObject: ...
+
+
+@overload
+def bounded(value: object, depth: int = 0) -> JsonValue: ...
+
+
+def bounded(value: object, depth: int = 0) -> JsonValue:
     if depth > 5:
         return "[truncated]"
     if isinstance(value, dict):
@@ -46,12 +88,14 @@ def bounded(value, depth=0):
         return [bounded(v, depth + 1) for v in value[:10]]
     if isinstance(value, str):
         return _redacted_prefix(value, 1000) + (" [truncated]" if len(value) > 1000 else "")
-    if value is None or type(value) in (bool, int, float):
+    if value is None or (
+        isinstance(value, (bool, int, float)) and type(value) in (bool, int, float)
+    ):
         return value
     return "[omitted]"
 
 
-def safe_text(value, limit=12000):
+def safe_text(value: object, limit: int = 12000) -> str:
     text = (
         str(redact(bounded(value)))
         if not isinstance(value, str)
@@ -65,7 +109,7 @@ def safe_text(value, limit=12000):
     )
 
 
-def emit(event):
+def emit(event: Mapping[str, object]) -> None:
     callback = observer.get()
     if callback:
         # Bound before recursive redaction; never feed arbitrary objects to repr.
@@ -73,11 +117,13 @@ def emit(event):
         if len(json.dumps(value)) > 12000:
             value = {key: value[key] for key in ("kind", "phase", "name")}
             value["result"] = "[truncated]"
-        callback(value)
+        callback(_activity_event.validate_python(value))
 
 
 @contextmanager
-def observe_activity(callback: Callable[[dict[str, object]], None], *, summaries=False):
+def observe_activity(
+    callback: Callable[[ActivityEvent], None], *, summaries: bool = False
+) -> Iterator[None]:
     token = observer.set(callback)
     summary_token = summary_observation.set(summaries)
     try:
@@ -94,7 +140,7 @@ class SummaryObserver:
     is redacted as a unit. Final snapshots replace, rather than append to, deltas.
     """
 
-    def __init__(self, route: str, label: str):
+    def __init__(self, route: str, label: str) -> None:
         self.callback = observer.get() if summary_observation.get() else None
         self.route = route
         self.label = label
@@ -106,10 +152,12 @@ class SummaryObserver:
         self.seen = False
 
     @property
-    def enabled(self):
+    def enabled(self) -> bool:
         return self.callback is not None
 
-    def publish(self, block: object, text: object, *, final=True, truncated=False):
+    def publish(
+        self, block: object, text: object, *, final: bool = True, truncated: bool = False
+    ) -> None:
         callback = self.callback
         if callback is None or not isinstance(text, str) or not text.strip():
             return
@@ -160,7 +208,7 @@ class SummaryObserver:
             }
         )
 
-    def finish(self):
+    def finish(self) -> None:
         if self.callback is not None and not self.seen:
             self.callback(
                 {
@@ -176,15 +224,15 @@ class SummaryObserver:
 class JsonlSummaryReader:
     """Tail a bounded native event file without moving the child's write offset."""
 
-    def __init__(self, summary: SummaryObserver):
+    def __init__(self, summary: SummaryObserver) -> None:
         self.summary = summary
         self.offset = 0
         self.pending = b""
-        self.usage = None
+        self.usage: dict[str, int] | None = None
         self.completed = False
         self.skipping = False
 
-    def drain(self, file: BinaryIO):
+    def drain(self, file: BinaryIO) -> None:
         # Drain only the current file extent; a producer must not keep this loop
         # alive past the provider's next timeout/output-size check.
         end = os.fstat(file.fileno()).st_size
@@ -206,13 +254,13 @@ class JsonlSummaryReader:
                     else:
                         self.pending += part
 
-    def finish(self):
+    def finish(self) -> None:
         # The child has exited; a final bounded frame need not end in a newline.
         if self.pending and not self.skipping:
             self._line(self.pending)
         self.pending = b""
 
-    def _line(self, line: bytes):
+    def _line(self, line: bytes) -> None:
         try:
             event = json.loads(line)
         except (ValueError, UnicodeError, RecursionError):

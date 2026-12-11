@@ -1,6 +1,9 @@
 """SQLAlchemy mappings for draft-owned preparation records."""
 
 from datetime import UTC, datetime
+from enum import Enum as PythonEnum
+from enum import StrEnum
+from typing import Literal
 from uuid import UUID
 
 from sqlalchemy import (
@@ -18,9 +21,11 @@ from sqlalchemy import (
     Uuid,
     text,
 )
+from sqlalchemy.engine import Dialect
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 from sqlalchemy.types import TypeDecorator
 
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import (
     ActionOwner,
     EvidenceState,
@@ -36,25 +41,28 @@ class UTCDateTime(TypeDecorator[datetime]):
     impl = DateTime
     cache_ok = True
 
-    def process_bind_param(self, value: datetime | None, dialect) -> datetime | None:
+    def process_bind_param(self, value: datetime | None, dialect: Dialect) -> datetime | None:
         if value is None:
             return None
         if value.utcoffset() is None:
             raise ValueError("Timezone-aware datetime required")
         return value.astimezone(UTC).replace(tzinfo=None)
 
-    def process_result_value(self, value: datetime | None, dialect) -> datetime | None:
+    def process_result_value(self, value: datetime | None, dialect: Dialect) -> datetime | None:
         return value.replace(tzinfo=UTC) if value is not None else None
 
 
-def enum_column(enum_type: type, name: str) -> Enum:
+def enum_column(enum_type: type[StrEnum], name: str) -> Enum:
+    def values(items: type[PythonEnum]) -> list[str]:
+        return [str(item.value) for item in items]
+
     return Enum(
         enum_type,
         name=name,
         native_enum=False,
         create_constraint=True,
         validate_strings=True,
-        values_callable=lambda items: [item.value for item in items],
+        values_callable=values,
     )
 
 
@@ -80,11 +88,11 @@ class ApplicationDraftRow(Base):
     )
     # Draft-owned value objects are validated by the domain mapping seam.
     # JSON keeps this bounded preview data together without a shared catalogue.
-    fees: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
-    scholarships: Mapped[list[dict]] = mapped_column(JSON, default=list, server_default="[]")
+    fees: Mapped[list[JsonObject]] = mapped_column(JSON, default=list, server_default="[]")
+    scholarships: Mapped[list[JsonObject]] = mapped_column(JSON, default=list, server_default="[]")
     source_gaps: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]")
     requirements_complete: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
-    application_kind: Mapped[str] = mapped_column(
+    application_kind: Mapped[Literal["admission", "scholarship"]] = mapped_column(
         String, default="admission", server_default="admission"
     )
     scholarship_target_id: Mapped[UUID | None] = mapped_column(Uuid, nullable=True)
@@ -111,7 +119,7 @@ class ApplicationRow(Base):
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
     draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"), unique=True)
     draft: Mapped[ApplicationDraftRow] = relationship()
-    current_draft: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    current_draft: Mapped[JsonObject | None] = mapped_column(JSON, nullable=True)
 
 
 class SavedPreparationActionRow(Base):
@@ -123,7 +131,7 @@ class SavedPreparationActionRow(Base):
     )
     operation: Mapped[str] = mapped_column(String)
     completed: Mapped[bool]
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class WorkflowRecordRow(Base):
@@ -145,7 +153,7 @@ class WorkflowRecordRow(Base):
     application_id: Mapped[UUID | None] = mapped_column(
         ForeignKey("applications.application_id"), nullable=True, index=True
     )
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class WorkspaceProfileRow(Base):
@@ -153,7 +161,7 @@ class WorkspaceProfileRow(Base):
     __table_args__ = (CheckConstraint("profile_id = 1", name="singleton_profile"),)
 
     profile_id: Mapped[int] = mapped_column(primary_key=True)
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class ProgrammeTargetRow(Base):
@@ -210,10 +218,12 @@ class RequirementRow(Base):
     evidence_state: Mapped[EvidenceState] = mapped_column(
         enum_column(EvidenceState, "evidence_state")
     )
-    fulfilment: Mapped[str] = mapped_column(
+    fulfilment: Mapped[Literal["unassessed", "fact", "document", "human"]] = mapped_column(
         String, default="unassessed", server_default="unassessed"
     )
-    document_kind: Mapped[str | None] = mapped_column(String, nullable=True)
+    document_kind: Mapped[
+        Literal["transcript", "language_test", "identity", "statement", "cv", "other"] | None
+    ] = mapped_column(String, nullable=True)
     evidence_links: Mapped[list["RequirementEvidenceRow"]] = relationship(
         cascade="all, delete-orphan",
         foreign_keys="[RequirementEvidenceRow.draft_id, RequirementEvidenceRow.requirement_id]",
@@ -262,14 +272,14 @@ class PreparationWorkflowRow(Base):
     workflow_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
     chat_id: Mapped[UUID] = mapped_column(Uuid, index=True)
     revision: Mapped[int]
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class PreparationArtifactRow(Base):
     __tablename__ = "preparation_artifacts"
     artifact_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
     workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class PreparationBindingRow(Base):
@@ -295,7 +305,7 @@ class PreparationStageRow(Base):
     workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
     generation: Mapped[int]
     stage: Mapped[str] = mapped_column(String(40))
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class ResearchJobRow(Base):
@@ -312,7 +322,7 @@ class ResearchJobRow(Base):
     chat_id: Mapped[UUID] = mapped_column(Uuid, index=True)
     workflow_id: Mapped[UUID] = mapped_column(ForeignKey("preparation_workflows.workflow_id"))
     state: Mapped[str] = mapped_column(String(32), index=True)
-    payload: Mapped[dict] = mapped_column(JSON)
+    payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
 class ResearchJobActionRow(Base):

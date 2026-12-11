@@ -16,7 +16,7 @@ def upgrade() -> None:
     )
 
 
-def _has_metadata(value) -> bool:
+def _has_metadata(value: object) -> bool:
     if isinstance(value, dict):
         return "source_gaps" in value or any(_has_metadata(item) for item in value.values())
     return isinstance(value, list) and any(_has_metadata(item) for item in value)

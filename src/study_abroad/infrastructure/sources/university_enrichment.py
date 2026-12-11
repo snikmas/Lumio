@@ -43,7 +43,7 @@ def _safe_https(url: HttpUrl) -> bool:
 
 def _reference_host(url: HttpUrl) -> bool:
     return any(
-        url.host == domain or url.host.endswith("." + domain)
+        url.host == domain or (url.host or "").endswith("." + domain)
         for domain in ("wikipedia.org", "wikidata.org")
     )
 
@@ -57,7 +57,7 @@ def _catalogue_domains() -> Mapping[UUID, tuple[str, ...]]:
 
 def _official_url(url: HttpUrl, domains: tuple[str, ...]) -> bool:
     return _safe_https(url) and any(
-        url.host == domain or url.host.endswith("." + domain) for domain in domains
+        url.host == domain or (url.host or "").endswith("." + domain) for domain in domains
     )
 
 
@@ -103,6 +103,7 @@ class UniversityFact(EnrichmentValue):
         elif not isinstance(self.value, str):
             raise ValueError("Profile text and URLs must be strings")
         if self.field.endswith("_url") or self.field == "official_website":
+            assert isinstance(self.value, str)
             HttpUrl(self.value)
         return self
 
@@ -194,9 +195,7 @@ class PhotoRejection(EnrichmentValue):
 class UniversityEnrichment(EnrichmentValue):
     key: NonEmptyText
     name: NonEmptyText
-    photos: Annotated[
-        tuple[UniversityPhoto | OfficialPhotoReference, ...], Field(max_length=5)
-    ]
+    photos: Annotated[tuple[UniversityPhoto | OfficialPhotoReference, ...], Field(max_length=5)]
     facts: tuple[UniversityFact, ...]
     sources: tuple[EnrichmentSource, ...]
     gaps: tuple[NonEmptyText, ...]
@@ -214,30 +213,30 @@ class UniversityEnrichment(EnrichmentValue):
             if source.kind == "official" and not _official_url(source.url, domains):
                 raise ValueError("Official sources must use the institution's verified hosts")
         for fact in self.facts:
-            source = sources.get(fact.source_key)
-            if source is None or source.status != "retrieved":
+            fact_source = sources.get(fact.source_key)
+            if fact_source is None or fact_source.status != "retrieved":
                 raise ValueError(
                     "Every profile fact needs a retrieved official source or reference"
                 )
-            if source.kind == "reference":
+            if fact_source.kind == "reference":
                 if fact.field not in REFERENCE_FIELDS or fact.method != "reference-page-review":
                     raise ValueError("References are restricted to three background fields")
-            elif source.kind != "official" or fact.method == "reference-page-review":
+            elif fact_source.kind != "official" or fact.method == "reference-page-review":
                 raise ValueError("Official profile facts require official provenance and method")
-            if (
-                fact.source_key in fact.additional_source_keys
-                or len(set(fact.additional_source_keys)) != len(fact.additional_source_keys)
-            ):
+            if fact.source_key in fact.additional_source_keys or len(
+                set(fact.additional_source_keys)
+            ) != len(fact.additional_source_keys):
                 raise ValueError("Combined evidence must use distinct source keys")
             for key in fact.additional_source_keys:
                 additional = sources.get(key)
                 if additional is None or additional.status != "retrieved":
                     raise ValueError("Combined evidence needs retrieved source references")
-                if additional.kind != source.kind:
+                if additional.kind != fact_source.kind:
                     raise ValueError(
                         "Combined evidence must preserve official/reference distinction"
                     )
             if fact.field.endswith("_url") or fact.field == "official_website":
+                assert isinstance(fact.value, str)
                 if not _official_url(HttpUrl(fact.value), domains):
                     raise ValueError("Official URL fact values must use verified institution hosts")
         for values in (

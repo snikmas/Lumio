@@ -17,7 +17,7 @@ from study_abroad.infrastructure.tracing import traced
 class PublicWebError(RuntimeError):
     """A safe error without response bodies, query strings or credentials."""
 
-    def __init__(self, message, *, code="source_unavailable"):
+    def __init__(self, message: str, *, code: str = "source_unavailable") -> None:
         super().__init__(message)
         self.code = code
 
@@ -73,7 +73,10 @@ def _public_address(host: str) -> str:
 
 
 class _PinnedHTTPSConnection(http.client.HTTPSConnection):
-    def __init__(self, host: str, address: str, timeout: float):
+    _context: ssl.SSLContext
+    timeout: float
+
+    def __init__(self, host: str, address: str, timeout: float) -> None:
         super().__init__(host, timeout=timeout, context=ssl.create_default_context())
         self.address = address
 
@@ -106,14 +109,14 @@ class _HTMLText(HTMLParser):
         self.anchor: str | None = None
         self.label: list[str] = []
 
-    def handle_starttag(self, tag, attrs):
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag in {"script", "style", "noscript", "template"}:
             self.hidden += 1
         if tag == "a" and not self.hidden:
             self.anchor = dict(attrs).get("href")
             self.label = []
 
-    def handle_endtag(self, tag):
+    def handle_endtag(self, tag: str) -> None:
         if tag in {"script", "style", "noscript", "template"} and self.hidden:
             self.hidden -= 1
         if tag == "a" and self.anchor is not None:
@@ -121,7 +124,7 @@ class _HTMLText(HTMLParser):
                 self.links.append((self.anchor, " ".join(self.label)))
             self.anchor = None
 
-    def handle_data(self, data):
+    def handle_data(self, data: str) -> None:
         if not self.hidden and data.strip():
             self.parts.append(data.strip())
             if self.anchor is not None:
@@ -144,7 +147,7 @@ class PublicWebFetcher:
         max_bytes: int = 2_000_000,
         max_text: int = 24_000,
         max_redirects: int = 3,
-    ):
+    ) -> None:
         if not allowed_hosts or not 0 < timeout <= 30:
             raise ValueError("Public fetching needs explicit hosts and a bounded timeout.")
         if not 0 < max_bytes <= 2_000_000 or not 0 < max_text <= 60_000:
@@ -243,7 +246,8 @@ class PublicWebFetcher:
             decoded = body.decode("utf-8", errors="replace")
             parser = _HTMLText()
             if media_type == "text/plain":
-                text, links = decoded.strip(), ()
+                text = decoded.strip()
+                links: tuple[tuple[str, str], ...] = ()
             else:
                 parser.feed(decoded)
                 text = "\n".join(parser.parts)

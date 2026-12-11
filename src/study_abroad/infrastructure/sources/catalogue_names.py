@@ -7,43 +7,71 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Mapping, Sequence
 from functools import lru_cache
 from pathlib import Path
+from typing import TYPE_CHECKING
+from uuid import UUID
+
+from pydantic import BaseModel, TypeAdapter
+
+if TYPE_CHECKING:
+    from study_abroad.domain.workflow import Opportunity
+    from study_abroad.infrastructure.sources.programme_directory import (
+        DirectoryProgramme,
+        DirectorySource,
+    )
+    from study_abroad.infrastructure.sources.scholarship_directory import ListedScholarship
+
+_name_rows = TypeAdapter(list[dict[str, str]])
 
 DATA = Path(__file__).with_name("data")
 REGISTRY_PATH = DATA / "catalogue_names.json"
 
 
-def job_id(kind, original):
+def job_id(kind: str, original: str) -> str:
     return hashlib.sha256(f"{kind}\0{original}".encode()).hexdigest()
 
 
-def source_record(kind, namespace, locator, original):
+def source_record(
+    kind: str, namespace: str | UUID, locator: str | list[str | None], original: str
+) -> dict[str, str]:
     binding = [kind, str(namespace), locator, original]
     reference = hashlib.sha256(
         json.dumps(binding, ensure_ascii=False, separators=(",", ":")).encode()
     ).hexdigest()
-    return {"reference": reference, "kind": kind, "id": job_id(kind, original),
-            "original": original}
+    return {
+        "reference": reference,
+        "kind": kind,
+        "id": job_id(kind, original),
+        "original": original,
+    }
 
 
-def programme_record(namespace, row, sources):
-    return source_record("programme", f"programmes:{namespace}",
-                         [row.source_key, str(sources[row.source_key].url),
-                          str(row.url) if row.url else None], row.name)
+def programme_record(
+    namespace: str, row: "DirectoryProgramme", sources: Mapping[str, "DirectorySource"]
+) -> dict[str, str]:
+    return source_record(
+        "programme",
+        f"programmes:{namespace}",
+        [row.source_key, str(sources[row.source_key].url), str(row.url) if row.url else None],
+        row.name,
+    )
 
 
-def scholarship_record(namespace, row):
-    return source_record("scholarship", f"scholarships:{namespace}",
-                         [str(row.source_url), str(row.url)], row.title)
+def scholarship_record(namespace: str, row: "ListedScholarship") -> dict[str, str]:
+    return source_record(
+        "scholarship", f"scholarships:{namespace}", [str(row.source_url), str(row.url)], row.title
+    )
 
 
-def opportunity_record(item):
-    return source_record(item.kind, f"opportunity:{item.opportunity_id}",
-                         str(item.target.candidate_url), item.name)
+def opportunity_record(item: "Opportunity") -> dict[str, str]:
+    return source_record(
+        item.kind, f"opportunity:{item.opportunity_id}", str(item.target.candidate_url), item.name
+    )
 
 
-def registry_revision():
+def registry_revision() -> tuple[int, int] | None:
     if not REGISTRY_PATH.exists():
         return None
     stat = REGISTRY_PATH.stat()
@@ -51,83 +79,94 @@ def registry_revision():
 
 
 @lru_cache(maxsize=2)
-def _registry(path, revision):
+def _registry(path: Path, revision: tuple[int, int] | None) -> dict[str, dict[str, str]]:
     if revision is None:
         return {}
     payload = json.loads(path.read_text())
     if payload["schema_version"] != 1:
         raise ValueError("Unsupported public-name registry version")
-    rows = payload["records"]
+    rows = _name_rows.validate_python(payload["records"])
     result = {row["reference"]: row for row in rows}
     if len(rows) != len(result):
         raise ValueError("Duplicate public-name source reference")
     return result
 
 
-def labels(record):
+def labels(record: Mapping[str, str]) -> dict[str, str]:
     row = _registry(REGISTRY_PATH, registry_revision()).get(record["reference"])
     if row is None or row["id"] != record["id"] or row["original"] != record["original"]:
         return {}
     return {"en": row["en"], "zh": row["zh"]}
 
 
-def enrich(item, record, field="name"):
+def enrich[NameModel: BaseModel](
+    item: NameModel, record: Mapping[str, str], field: str = "name"
+) -> NameModel:
     translated = labels(record)
     # Fresh directory fields are source data, not cached machine translations.
     # Saved opportunities have separate binding invalidation below.
     if not translated:
         return item.model_copy()
-    return item.model_copy(update={
-        f"{field}_{locale}": translated.get(locale) for locale in ("en", "zh")
-    })
+    return item.model_copy(
+        update={f"{field}_{locale}": translated.get(locale) for locale in ("en", "zh")}
+    )
 
 
-def enrich_opportunity(item):
+def enrich_opportunity(item: "Opportunity") -> "Opportunity":
     record = opportunity_record(item)
     translated = labels(record)
     # Saved labels survive registry removal only with their original source binding.
     # A copied/edited original, source URL or identity cannot inherit those labels.
     if not translated and item.name_translation_reference == record["reference"]:
         return item
-    return item.model_copy(update={
-        "name_en": translated.get("en"), "name_zh": translated.get("zh"),
-        "name_translation_reference": record["reference"] if translated else None,
-    })
+    return item.model_copy(
+        update={
+            "name_en": translated.get("en"),
+            "name_zh": translated.get("zh"),
+            "name_translation_reference": record["reference"] if translated else None,
+        }
+    )
 
 
-def source_records():
+def source_records() -> list[dict[str, str]]:
     # Imports are deliberately offline/lazy: source loaders use this module too.
     from study_abroad.infrastructure.sources.maintained_catalogue import entries
     from study_abroad.infrastructure.sources.programme_directory import DirectorySnapshot
     from study_abroad.infrastructure.sources.scholarship_directory import ScholarshipDirectory
 
-    records = []
+    records: list[dict[str, str]] = []
     for path in sorted((DATA / "programme_directory").glob("*.json")):
         snapshot = DirectorySnapshot.model_validate_json(path.read_bytes())
         sources = {source.key: source for source in snapshot.sources}
         records.extend(programme_record(snapshot.key, row, sources) for row in snapshot.programmes)
     for path in sorted((DATA / "scholarship_directory").glob("*.json")):
-        snapshot = ScholarshipDirectory.model_validate_json(path.read_bytes())
-        records.extend(scholarship_record(snapshot.university_id, row) for row in snapshot.awards)
+        scholarships = ScholarshipDirectory.model_validate_json(path.read_bytes())
+        records.extend(
+            scholarship_record(scholarships.university_id, row) for row in scholarships.awards
+        )
     records.extend(opportunity_record(item) for item in entries())
     # Identical source records can share a binding; never dedup application records by label.
-    return sorted({row["reference"]: row for row in records}.values(),
-                  key=lambda row: row["reference"])
+    return sorted(
+        {row["reference"]: row for row in records}.values(), key=lambda row: row["reference"]
+    )
 
 
-def export_names(output, batch_size):
+def export_names(output: Path, batch_size: int) -> dict[str, int]:
     if not 1 <= batch_size <= 500:
         raise ValueError("batch-size must be between 1 and 500")
     records = source_records()
-    jobs = {row["id"]: {key: row[key] for key in ("id", "kind", "original")}
-            for row in records}
+    jobs_by_id = {
+        row["id"]: {key: row[key] for key in ("id", "kind", "original")} for row in records
+    }
     output.mkdir(parents=True, exist_ok=True)
-    (output / "manifest.json").write_text(json.dumps(
-        {"schema_version": 1, "records": records}, ensure_ascii=False, indent=2) + "\n")
-    jobs = sorted(jobs.values(), key=lambda row: row["id"])
+    (output / "manifest.json").write_text(
+        json.dumps({"schema_version": 1, "records": records}, ensure_ascii=False, indent=2) + "\n"
+    )
+    jobs = sorted(jobs_by_id.values(), key=lambda row: row["id"])
     for index, start in enumerate(range(0, len(jobs), batch_size)):
-        (output / f"input-{index:03d}.json").write_text(json.dumps(
-            jobs[start:start + batch_size], ensure_ascii=False, indent=2) + "\n")
+        (output / f"input-{index:03d}.json").write_text(
+            json.dumps(jobs[start : start + batch_size], ensure_ascii=False, indent=2) + "\n"
+        )
     return {"source_records": len(records), "unique_names": len(jobs)}
 
 
@@ -135,13 +174,27 @@ def export_names(output, batch_size):
 # protected. Uppercase subject words are not evidence of an acronym.
 # Reviewed Chinese degree expansions are equivalent to their source codes.
 DEGREE_CODES = {
-    "BA": "文学学士", "BSc": "理学学士", "BSC": "理学学士",
-    "MA": "文学硕士", "MSc": "理学硕士", "MSC": "理学硕士",
-    "PhD": "博士", "PHD": "博士", "DPhil": "博士",
-    "MBA": "工商管理硕士", "LLB": "法学学士", "LLM": "法学硕士",
-    "BEng": "工学学士", "MEng": "工学硕士", "BEd": "教育学学士",
-    "MEd": "教育学硕士", "MPhil": "哲学硕士", "MFA": "艺术硕士",
-    "MPH": "公共卫生硕士", "MD": "医学博士", "MRes": "研究型硕士",
+    "BA": "文学学士",
+    "BSc": "理学学士",
+    "BSC": "理学学士",
+    "MA": "文学硕士",
+    "MSc": "理学硕士",
+    "MSC": "理学硕士",
+    "PhD": "博士",
+    "PHD": "博士",
+    "DPhil": "博士",
+    "MBA": "工商管理硕士",
+    "LLB": "法学学士",
+    "LLM": "法学硕士",
+    "BEng": "工学学士",
+    "MEng": "工学硕士",
+    "BEd": "教育学学士",
+    "MEd": "教育学硕士",
+    "MPhil": "哲学硕士",
+    "MFA": "艺术硕士",
+    "MPH": "公共卫生硕士",
+    "MD": "医学博士",
+    "MRes": "研究型硕士",
 }
 CURRENCY_CODE = re.compile(
     r"(?<![A-Za-z])(?:USD|CAD|AUD|NZD|SGD|HKD|JPY|CNY|RMB|GBP|EUR|CHF|KRW|"
@@ -152,35 +205,43 @@ CURRENCY_CODE = re.compile(
 # Comparison only: repair before NFKC expands e.g. the ™ in â€™.
 # Windows-1252 leaves the undefined byte 0x9d as a control character here.
 PUNCTUATION_MOJIBAKE = {
-    "â€˜": "‘", "â€™": "’", "â€œ": "“", "â€\x9d": "”",
-    "â€“": "–", "â€”": "—",
-    "â\x80\x98": "‘", "â\x80\x99": "’",
-    "â\x80\x9c": "“", "â\x80\x9d": "”",
-    "â\x80\x93": "–", "â\x80\x94": "—",
+    "â€˜": "‘",
+    "â€™": "’",
+    "â€œ": "“",
+    "â€\x9d": "”",
+    "â€“": "–",
+    "â€”": "—",
+    "â\x80\x98": "‘",
+    "â\x80\x99": "’",
+    "â\x80\x9c": "“",
+    "â\x80\x9d": "”",
+    "â\x80\x93": "–",
+    "â\x80\x94": "—",
 }
 
 # Exact machine sentinels only, not words embedded in legitimate public names.
 MACHINE_PLACEHOLDERS = {"null", "none", "undefined", "n/a"}
 
 
-def numeric_tokens(text):
+def numeric_tokens(text: str) -> Counter[str]:
     text = unicodedata.normalize("NFKC", text)
     # Normalize unambiguous thousands separators, never a substring match.
     return Counter(
-        token.replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", token)
-        else token for token in re.findall(r"\d+(?:[.,]\d+)*", text)
+        token.replace(",", "") if re.fullmatch(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?", token) else token
+        for token in re.findall(r"\d+(?:[.,]\d+)*", text)
     )
 
 
-def currency_tokens(text):
+def currency_tokens(text: str) -> Counter[str]:
     for encoded, punctuation in PUNCTUATION_MOJIBAKE.items():
         text = text.replace(encoded, punctuation)
     text = unicodedata.normalize("NFKC", text)
-    return Counter([char for char in text if unicodedata.category(char) == "Sc"]
-                   + CURRENCY_CODE.findall(text))
+    return Counter(
+        [char for char in text if unicodedata.category(char) == "Sc"] + CURRENCY_CODE.findall(text)
+    )
 
 
-def protected_codes(text):
+def protected_codes(text: str) -> set[str]:
     codes = set()
     for code in DEGREE_CODES:
         for match in re.finditer(rf"(?<![A-Za-z0-9]){code}(?![A-Za-z0-9])", text):
@@ -188,7 +249,8 @@ def protected_codes(text):
             # Keep genuine subjects such as "MA Family Therapy" protected.
             if re.match(
                 r"(?:['’]s)?\s+family\s+(?:scholarship|bursary|award|foundation|fund|trust)\b",
-                text[match.end():], re.IGNORECASE,
+                text[match.end() :],
+                re.IGNORECASE,
             ):
                 continue
             codes.add(code)
@@ -197,7 +259,9 @@ def protected_codes(text):
     return codes
 
 
-def validate_outputs(records, outputs):
+def validate_outputs(
+    records: Sequence[dict[str, str]], outputs: Sequence[dict[str, str]]
+) -> list[dict[str, str]]:
     expected = {row["id"]: row for row in records}
     translated = {}
     for row in outputs:
@@ -233,16 +297,22 @@ def validate_outputs(records, outputs):
                 raise ValueError(f"Changed degree code/acronym in {locale}: {identifier}")
             if re.search(r"[\u3040-\u30ff]", text):
                 raise ValueError(f"Untranslated Japanese in {locale}: {identifier}")
-            if locale == "en" and any(char.isalpha() for char in row["original"]) and not any(
-                char.isalpha() and "LATIN" in unicodedata.name(char, "") for char in text
+            if (
+                locale == "en"
+                and any(char.isalpha() for char in row["original"])
+                and not any(
+                    char.isalpha() and "LATIN" in unicodedata.name(char, "") for char in text
+                )
             ):
                 raise ValueError(f"Missing English display text: {identifier}")
             # Some Latin phonetic modifiers (e.g. ʷ -> w) lack LATIN in their names.
             # Retain them only from the source, and only with an entirely Latin NFKC form.
             if locale == "en" and any(
-                char.isalpha() and "LATIN" not in unicodedata.name(char, "")
+                char.isalpha()
+                and "LATIN" not in unicodedata.name(char, "")
                 and not (
-                    unicodedata.category(char) == "Lm" and char in row["original"]
+                    unicodedata.category(char) == "Lm"
+                    and char in row["original"]
                     and all(
                         "LATIN" in unicodedata.name(base, "")
                         for base in unicodedata.normalize("NFKC", char)
@@ -256,11 +326,10 @@ def validate_outputs(records, outputs):
         translated[identifier] = row
     if expected.keys() != translated.keys():
         raise ValueError(f"Missing translations: {len(expected.keys() - translated.keys())}")
-    return [{"reference": record["reference"], **translated[record["id"]]}
-            for record in records]
+    return [{"reference": record["reference"], **translated[record["id"]]} for record in records]
 
 
-def import_names(manifest_path, patterns, output):
+def import_names(manifest_path: Path, patterns: Sequence[str], output: Path) -> dict[str, int]:
     manifest = json.loads(manifest_path.read_text())
     records = source_records()
     if manifest != {"schema_version": 1, "records": records}:
@@ -273,19 +342,20 @@ def import_names(manifest_path, patterns, output):
         batch = json.loads(Path(path).read_text())
         if not isinstance(batch, list) or not 1 <= len(batch) <= 500:
             raise ValueError(f"Expected a batch of 1..500 translations: {path}")
-        outputs.extend(batch)
+        outputs.extend(_name_rows.validate_python(batch))
     rows = validate_outputs(records, outputs)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_suffix(output.suffix + ".tmp")
-    temporary.write_text(json.dumps({"schema_version": 1, "records": rows},
-                                    ensure_ascii=False, indent=2) + "\n")
+    temporary.write_text(
+        json.dumps({"schema_version": 1, "records": rows}, ensure_ascii=False, indent=2) + "\n"
+    )
     temporary.replace(output)
     return {"source_records": len(rows), "unique_names": len(outputs)}
 
 
-def coverage():
+def coverage() -> dict[str, int]:
     records = source_records()
-    counts = Counter()
+    counts: Counter[str] = Counter()
     references = {row["reference"] for row in records}
     for row in records:
         counts[f"{row['kind']}_{'translated' if labels(row) else 'missing'}"] += 1
@@ -295,7 +365,7 @@ def coverage():
     return dict(counts)
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     export = sub.add_parser("export")

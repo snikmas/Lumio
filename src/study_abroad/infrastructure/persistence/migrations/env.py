@@ -1,8 +1,10 @@
 """Migration configuration. No runtime settings or secret files are loaded."""
 
 from pathlib import Path
+from typing import Literal
 
 from alembic import context
+from alembic.autogenerate.api import AutogenContext
 from sqlalchemy.engine import make_url
 
 from study_abroad.infrastructure.persistence.database import create_sqlite_engine
@@ -12,7 +14,7 @@ config = context.config
 target_metadata = Base.metadata
 
 
-def render_item(kind, value, autogen_context):
+def render_item(kind: str, value: object, autogen_context: AutogenContext) -> str | Literal[False]:
     # Freeze the SQL representation into migrations instead of importing a
     # runtime type whose implementation may change after a revision is shipped.
     if kind == "type" and isinstance(value, UTCDateTime):
@@ -22,6 +24,7 @@ def render_item(kind, value, autogen_context):
 
 def run_migrations() -> None:
     url = config.get_main_option("sqlalchemy.url")
+    assert url is not None
     parsed = make_url(url)
     if parsed.get_backend_name() != "sqlite" or not parsed.database:
         raise ValueError("Migrations require an explicit SQLite database path")

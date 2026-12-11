@@ -4,7 +4,7 @@ import hashlib
 import os
 import stat
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 from uuid import UUID, uuid4, uuid5
 
 from study_abroad.infrastructure.private_files import private_directory
@@ -26,7 +26,7 @@ def export_filename(draft_id: UUID, version: int, format: str) -> str:
 
 
 class LocalDocumentStore:
-    def __init__(self, workspace: Path):
+    def __init__(self, workspace: Path) -> None:
         if workspace.is_symlink():
             raise ValueError("Document workspace cannot be a symlink.")
         self.workspace = workspace.resolve()
@@ -47,7 +47,13 @@ class LocalDocumentStore:
                 raise ValueError("Symlink document directories are not accepted.")
         return resolved
 
-    def register(self, source: Path, *, kind: str, mode: str) -> "Document":
+    def register(
+        self,
+        source: Path,
+        *,
+        kind: Literal["transcript", "language_test", "identity", "statement", "cv", "other"],
+        mode: Literal["fixture", "local"],
+    ) -> "Document":
         from study_abroad.domain.workflow import Document
 
         private_directory(self.workspace)
@@ -165,6 +171,7 @@ class LocalDocumentStore:
 
     def path_for(self, document: "Document") -> Path:
         if document.format is not None:
+            assert document.draft_id is not None and document.draft_version is not None
             identifier = export_document_id(
                 document.draft_id, document.draft_version, document.format
             )

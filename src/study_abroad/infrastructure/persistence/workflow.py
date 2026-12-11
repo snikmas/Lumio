@@ -1,7 +1,9 @@
 """Short serial transactions for typed workflow records and version checks."""
 
+from collections.abc import Iterator
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
+from typing import TYPE_CHECKING, TypeVar
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -16,6 +18,7 @@ from study_abroad.application.errors import (
     RecordNotFound,
     WorkflowConflict,
 )
+from study_abroad.domain.json_data import model_json
 from study_abroad.domain.models import Application, ApplicationDraft
 from study_abroad.domain.workflow import PreparationRecord, utcnow
 from study_abroad.infrastructure.gmail_access import GmailAccessBusy, access_gate
@@ -28,13 +31,18 @@ from study_abroad.infrastructure.persistence.models import (
     WorkflowRecordRow,
 )
 
+if TYPE_CHECKING:
+    from study_abroad.application.saved_preparation import SavedPreparationAction
+
+Record = TypeVar("Record", bound=BaseModel)
+
 
 class WorkflowTransaction:
-    def __init__(self, session: Session, *, gmail_gates, workspace):
+    def __init__(self, session: Session, *, gmail_gates: ExitStack, workspace: Path) -> None:
         self.session = session
         self.gmail_gates = gmail_gates
         self.workspace = workspace
-        self.gmail_archives = session.info.setdefault("gmail_archives", set())
+        self.gmail_archives: set[UUID] = session.info.setdefault("gmail_archives", set())
 
     def application(self, application_id: UUID) -> Application:
         row = self.session.get(ApplicationRow, application_id)
@@ -42,11 +50,11 @@ class WorkflowTransaction:
             raise ApplicationNotFound(f"Application {application_id} was not found.")
         return _to_application(row)
 
-    def saved_action(self, key, model):
+    def saved_action(self, key: str, model: type[Record]) -> Record | None:
         row = self.session.get(SavedPreparationActionRow, key)
         return model.model_validate(row.payload) if row else None
 
-    def put_saved_action(self, key, action):
+    def put_saved_action(self, key: str, action: "SavedPreparationAction") -> None:
         row = self.session.get(SavedPreparationActionRow, key)
         if row is None:
             row = SavedPreparationActionRow(
@@ -54,10 +62,10 @@ class WorkflowTransaction:
             )
             self.session.add(row)
         row.completed = action.result is not None
-        row.payload = action.model_dump(mode="json")
+        row.payload = model_json(action)
         self.session.flush()
 
-    def pending_saved_refresh(self, application_id):
+    def pending_saved_refresh(self, application_id: UUID) -> bool:
         return (
             self.session.scalar(
                 select(SavedPreparationActionRow.action_key)
@@ -71,7 +79,7 @@ class WorkflowTransaction:
             is not None
         )
 
-    def saved_refresh_actions(self, application_id, model):
+    def saved_refresh_actions(self, application_id: UUID, model: type[Record]) -> list[Record]:
         query = select(SavedPreparationActionRow).where(
             SavedPreparationActionRow.application_id == application_id,
             SavedPreparationActionRow.operation == "refresh_saved_requirements",
@@ -96,23 +104,25 @@ class WorkflowTransaction:
         self.session.flush()
         return app
 
-    def get(self, kind: str, record_id: UUID, model):
+    def get(self, kind: str, record_id: UUID, model: type[Record]) -> Record:
         row = self.session.get(WorkflowRecordRow, (kind, record_id))
         if row is None:
             raise RecordNotFound(f"{kind} record {record_id} was not found.")
         return model.model_validate(row.payload)
 
-    def maybe(self, kind: str, record_id: UUID, model):
+    def maybe(self, kind: str, record_id: UUID, model: type[Record]) -> Record | None:
         row = self.session.get(WorkflowRecordRow, (kind, record_id))
         return model.model_validate(row.payload) if row else None
 
-    def list(self, kind: str, model, application_id: UUID | None = None):
+    def list(
+        self, kind: str, model: type[Record], application_id: UUID | None = None
+    ) -> list[Record]:
         query = select(WorkflowRecordRow).where(WorkflowRecordRow.kind == kind)
         if application_id is not None:
             query = query.where(WorkflowRecordRow.application_id == application_id)
         return [model.model_validate(row.payload) for row in self.session.scalars(query)]
 
-    def _mail_archive(self, record_id):
+    def _mail_archive(self, record_id: UUID) -> None:
         if (
             self.workspace / ".gmail-installation"
         ).is_file() and record_id not in self.gmail_archives:
@@ -130,9 +140,9 @@ class WorkflowTransaction:
     def put(
         self, kind: str, record_id: UUID, value: BaseModel, application_id: UUID | None = None
     ) -> None:
-        if kind == "preparation" and value.archived:
+        if kind == "preparation" and isinstance(value, PreparationRecord) and value.archived:
             self._mail_archive(record_id)
-        payload = type(value).model_validate(value.model_dump()).model_dump(mode="json")
+        payload = model_json(type(value).model_validate(value.model_dump()))
         if kind == "bookmark":
             self.remove_record("bookmark_undo", record_id)
         row = self.session.get(WorkflowRecordRow, (kind, record_id))
@@ -179,17 +189,17 @@ class WorkflowTransaction:
         row.version += 1
         row.updated_at = utcnow()
         if draft is not None:
-            row.current_draft = draft.model_dump(mode="json")
+            row.current_draft = model_json(draft)
         self.put("preparation", state.application_id, state, state.application_id)
         return row.version
 
 
 class SQLiteWorkflowRepository:
-    def __init__(self, engine: Engine):
+    def __init__(self, engine: Engine) -> None:
         self.engine = engine
 
     @contextmanager
-    def transaction(self, *, write: bool = True):
+    def transaction(self, *, write: bool = True) -> Iterator[WorkflowTransaction]:
         # Acquire the write reservation before reading approval/state, preventing
         # two workers from both claiming the same package or overwriting edits.
         try:
@@ -199,7 +209,7 @@ class SQLiteWorkflowRepository:
                         yield WorkflowTransaction(
                             session,
                             gmail_gates=gates,
-                            workspace=Path(self.engine.url.database).parent,
+                            workspace=Path(self.engine.url.database or "").parent,
                         )
         except SQLAlchemyError as error:
             if sqlite_storage_busy(error):

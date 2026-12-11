@@ -2,7 +2,7 @@
 
 from datetime import date as Date
 from datetime import time as Time
-from typing import Literal
+from typing import Literal, Self
 from uuid import UUID
 
 from pydantic import AwareDatetime, Field, HttpUrl, model_validator
@@ -36,7 +36,7 @@ class CatalogueDeadline(SourcedDetail):
     phase: Literal["opening", "closing"] | None = None
 
     @model_validator(mode="after")
-    def explicit_time_components(self):
+    def explicit_time_components(self) -> Self:
         if self.time is not None and self.time.tzinfo is not None:
             raise ValueError("Store the source timezone explicitly in the timezone field")
         return self
@@ -73,7 +73,7 @@ class UniversityProfile(DomainModel):
     gaps: list[NonEmptyText] = Field(default_factory=list)
 
     @model_validator(mode="after")
-    def official_sources(self):
+    def official_sources(self) -> Self:
         if self.coverage_status == "selected_programmes" and not all(
             (
                 self.official_url,
@@ -103,7 +103,7 @@ class UniversityProfile(DomainModel):
             if url is None:
                 continue
             if url.scheme != "https" or not any(
-                url.host == domain or url.host.endswith("." + domain) for domain in domains
+                url.host == domain or (url.host or "").endswith("." + domain) for domain in domains
             ):
                 raise ValueError("University links and evidence must use its official HTTPS hosts")
         registry_urls = (
@@ -120,7 +120,7 @@ class UniversityProfile(DomainModel):
             if str(url) in registry_urls:
                 continue
             if url.scheme != "https" or not any(
-                url.host == domain or url.host.endswith("." + domain) for domain in domains
+                url.host == domain or (url.host or "").endswith("." + domain) for domain in domains
             ):
                 raise ValueError("University evidence must use official or reviewed registry hosts")
         urls = {str(source.url) for source in self.evidence}
@@ -155,7 +155,7 @@ class CatalogueDetails(DomainModel):
     submission_supported: Literal[False] = False
 
     @model_validator(mode="after")
-    def consistent_benefits(self):
+    def consistent_benefits(self) -> Self:
         if self.benefit_type == "tuition_discount" and self.funding_state not in {
             "partial_tuition",
             "unknown",

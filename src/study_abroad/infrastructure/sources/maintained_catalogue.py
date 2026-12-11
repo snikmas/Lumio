@@ -12,17 +12,23 @@ remain readable. Identity keys are independent of titles, URLs and checked dates
 """
 
 from datetime import datetime
+from decimal import Decimal
 from uuid import NAMESPACE_URL, UUID, uuid5
+
+from pydantic import HttpUrl
 
 from study_abroad.domain.discovery import CatalogueDetails, UniversityProfile
 from study_abroad.domain.models import (
+    EvidenceState,
     FeeEstimate,
     Money,
     ProgrammeTarget,
+    Qualification,
     Requirement,
     ScholarshipBenefit,
     ScholarshipOpportunity,
     SourceEvidence,
+    SourceMode,
 )
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.catalogue_data import load_catalogue, validate_catalogue
@@ -56,15 +62,15 @@ PROGRAMME_ID = identity("programme:manchester:21573:2027-09:full-time")
 AWARD_ID = identity("award:manchester:alumni-loyalty:2027-2028")
 
 
-def source(key, url, excerpt, scope):
+def source(key: str, url: str, excerpt: str, scope: str) -> SourceEvidence:
     return SourceEvidence(
         evidence_id=identity(f"evidence:{key}:2026-11-17"),
-        url=url,
+        url=HttpUrl(url),
         excerpt=excerpt,
         checked_at=CHECKED_AT,
         applicable_scope=scope,
         source_version="manual-public-page-check:2026-11-17",
-        mode="live",
+        mode=SourceMode.LIVE,
     )
 
 
@@ -87,9 +93,9 @@ def _manchester_entries() -> list[Opportunity]:
         institution="The University of Manchester",
         programme="MSc Advanced Computer Science",
         major="Computer Science",
-        qualification="master",
+        qualification=Qualification.MASTER,
         intake="September 2027",
-        candidate_url=PROGRAMME_URL,
+        candidate_url=HttpUrl(PROGRAMME_URL),
         country="United Kingdom",
         study_mode="Full-time, in person; 12 months",
         official_programme_id="21573",
@@ -97,7 +103,7 @@ def _manchester_entries() -> list[Opportunity]:
     tuition = FeeEstimate(
         fee_id=identity("fee:manchester:21573:2027:international:tuition"),
         description="International tuition",
-        money=Money(amount="41400", currency="GBP"),
+        money=Money(amount=Decimal("41400"), currency="GBP"),
         period="academic_year",
         academic_year="2027/2028",
         student_category="International including EU",
@@ -105,7 +111,7 @@ def _manchester_entries() -> list[Opportunity]:
         note="Annual tuition; not the total cost of studying. Deposit credited towards tuition.",
         applicable_scope="September 2027 full-time MSc; international fee status",
         evidence_ids=[programme_source.evidence_id],
-        evidence_state="supported",
+        evidence_state=EvidenceState.SUPPORTED,
     )
     unknown_costs = [
         FeeEstimate(
@@ -119,7 +125,7 @@ def _manchester_entries() -> list[Opportunity]:
             note="Not checked; excluded from the known tuition amount. Not zero.",
             applicable_scope="Complete study budget not established",
             evidence_ids=[],
-            evidence_state="unavailable",
+            evidence_state=EvidenceState.UNAVAILABLE,
         )
         for kind, label in [
             ("living", "Living and accommodation"),
@@ -133,7 +139,7 @@ def _manchester_entries() -> list[Opportunity]:
             text=text,
             evidence_ids=[programme_source.evidence_id],
             applicable_scope="September 2027 full-time MSc; applicant eligibility unassessed",
-            evidence_state="supported",
+            evidence_state=EvidenceState.SUPPORTED,
         )
         for key, text in [
             (
@@ -184,10 +190,12 @@ def _manchester_entries() -> list[Opportunity]:
     scholarship = ScholarshipOpportunity(
         scholarship_id=AWARD_ID,
         name="Manchester Alumni Loyalty Discount",
-        qualification="master",
+        qualification=Qualification.MASTER,
         benefits=[
             ScholarshipBenefit(
-                description="Tuition discount only", tuition_percent="10", period="programme"
+                description="Tuition discount only",
+                tuition_percent=Decimal("10"),
+                period="programme",
             )
         ],
         conditions=[
@@ -201,14 +209,14 @@ def _manchester_entries() -> list[Opportunity]:
             "Declare prior undergraduate study in the admission form; "
             "university verifies and applies discount."
         ),
-        application_url=AWARD_URL,
+        application_url=HttpUrl(AWARD_URL),
         consideration_state="unassessed",
         note="No cash payment. Admission and personal eligibility remain unassessed.",
         applicable_scope=(
             "Eligible Manchester taught postgraduate courses, September 2027–August 2028 starts"
         ),
         evidence_ids=[award_source.evidence_id],
-        evidence_state="supported",
+        evidence_state=EvidenceState.SUPPORTED,
     )
     award = Opportunity(
         opportunity_id=AWARD_ID,
@@ -232,7 +240,7 @@ def _manchester_entries() -> list[Opportunity]:
             funding_state="partial_tuition",
             provider_category="university",
             provider_name="The University of Manchester",
-            provider_url="https://www.manchester.ac.uk/",
+            provider_url=HttpUrl("https://www.manchester.ac.uk/"),
             benefit_type="tuition_discount",
             scope="university",
             programme_ids=[PROGRAMME_ID],
@@ -257,13 +265,13 @@ def universities() -> list[UniversityProfile]:
         name_zh="曼彻斯特大学",
         country="United Kingdom",
         city="Manchester",
-        official_url="https://www.manchester.ac.uk/",
+        official_url=HttpUrl("https://www.manchester.ac.uk/"),
         official_domains=["manchester.ac.uk"],
-        degree_offerings=["master"],
+        degree_offerings=[Qualification.MASTER],
         subject_areas=["Computer Science"],
-        admissions_url=PROGRAMME_URL,
-        programme_directory_url=PROGRAMME_URL,
-        funding_directory_url=AWARD_URL,
+        admissions_url=HttpUrl(PROGRAMME_URL),
+        programme_directory_url=HttpUrl(PROGRAMME_URL),
+        funding_directory_url=HttpUrl(AWARD_URL),
         funding_resource_kind="award_page",
         checked_at=CHECKED_AT,
         evidence=[*programme.evidence, *award.evidence],
@@ -284,7 +292,7 @@ def entries() -> list[Opportunity]:
     return [enrich_opportunity(item) for item in result]
 
 
-def award_entries():
+def award_entries() -> list[Opportunity]:
     """Reviewed provider-owned public award snapshots; never infer university linkage."""
     import json
     from pathlib import Path

@@ -9,7 +9,7 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade():
+def upgrade() -> None:
     op.create_table(
         "workspace_profile",
         sa.Column("profile_id", sa.Integer(), primary_key=True),
@@ -18,7 +18,7 @@ def upgrade():
     )
 
 
-def downgrade():
+def downgrade() -> None:
     if op.get_bind().scalar(sa.text("SELECT count(*) FROM workspace_profile")):
         raise RuntimeError("A confirmed profile exists; refusing to discard applicant work.")
     op.drop_table("workspace_profile")

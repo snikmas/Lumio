@@ -421,6 +421,7 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
   }, [updating, settledLabel])
   const countLabel = updating ? heldLabel : settledLabel
   return <div className={sheet.shelfPage}>
+    <h1 className={sheet.srOnly}>{copy('Universities', '大学')}</h1>
     <div className={sheet.layout}>
       <aside id="university-filters" className={sheet.filters} data-open={panelOpen}
         aria-label={copy('Filters', '筛选')}>
@@ -509,7 +510,7 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
 
       <div className={sheet.main}>
         <div className={sheet.tools}>
-          <span className={sheet.count}>{countLabel}</span>
+          <span className={sheet.count} role="status" aria-live="polite">{countLabel}</span>
           <label className={sheet.search}>
             <Search size={14} aria-hidden="true"/>
             <input value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
@@ -522,6 +523,13 @@ export function PenUniversities({matches,total,entries,view,update,countries,fac
               <option value="close">{copy('Closing soon', '最近截止')}</option>
               <option value="az">{copy('A – Z', '按名称')}</option>
               <option value="country">{copy('Country', '按国家')}</option>
+            </select>
+          </label>
+          <label className={`${sheet.order} ${sheet.pageSize}`}>
+            <span>{copy('Per page', '每页')}</span>
+            <select aria-label={copy('Results per page', '每页数量')} value={pagination.limit}
+              onChange={event => setPageSize(Number(event.target.value))}>
+              {RESULT_PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
             </select>
           </label>
         </div>

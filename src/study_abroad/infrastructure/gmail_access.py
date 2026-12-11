@@ -2,7 +2,9 @@
 
 import fcntl
 import os
+from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import Path
 
 from study_abroad.infrastructure.private_files import private_directory
 
@@ -12,7 +14,9 @@ class GmailAccessBusy(ValueError):
 
 
 @contextmanager
-def access_gate(workspace, name, *, exclusive=False, required=True):
+def access_gate(
+    workspace: Path, name: str, *, exclusive: bool = False, required: bool = True
+) -> Iterator[bool]:
     directory = private_directory(workspace / ".gmail-access")
     descriptor = os.open(
         directory / (name + ".lock"), os.O_RDWR | os.O_CREAT | os.O_NOFOLLOW, 0o600

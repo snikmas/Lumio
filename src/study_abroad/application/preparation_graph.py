@@ -5,6 +5,22 @@ committed result wins over an older checkpoint. Continuing invokes a new bounded
 pass through the graph, skipping committed stages, even if the last pass ended.
 """
 
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator
+from typing import TYPE_CHECKING, Protocol
+from uuid import UUID
+
+from langchain_core.runnables import RunnableConfig
+
+from study_abroad.application.preparation_stages import StageName, stage_payload
+from study_abroad.application.preparation_workflows import PreparationWorkflow
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.infrastructure.persistence.preparation_workflows import PreparationTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.preparation_tasks import PreparationTasks
+
 import sqlite3
 from contextlib import contextmanager
 from contextvars import ContextVar
@@ -31,11 +47,14 @@ from study_abroad.application.programme_inspection import ResearchFailure
 from study_abroad.infrastructure.providers.execution import provider_execution
 from study_abroad.infrastructure.sources.live_programme import ExtractedCandidate, SourceManifest
 
-_execution = ContextVar("preparation_execution", default=None)
+_STAGES: tuple[StageName, ...] = STAGES
+_execution: ContextVar[tuple[SqliteSaver, Callable[[], bool]] | None] = ContextVar(
+    "preparation_execution", default=None
+)
 
 
 @contextmanager
-def preparation_execution(saver, guard):
+def preparation_execution(saver: SqliteSaver, guard: Callable[[], bool]) -> Iterator[None]:
     token = _execution.set((saver, guard))
     try:
         yield
@@ -53,18 +72,28 @@ class PreparationGraphState(TypedDict, total=False):
     error_code: str | None
 
 
+class PreparationNode(Protocol):
+    def __call__(self, state: PreparationGraphState) -> PreparationGraphState: ...
+
+
 class PreparationGraph:
-    def __init__(self, tasks, workflow, binding_revision, selected_application_id):
+    def __init__(
+        self,
+        tasks: PreparationTasks,
+        workflow: PreparationWorkflow,
+        binding_revision: int,
+        selected_application_id: UUID | None,
+    ) -> None:
         self.tasks = tasks
         self.workflow = workflow
         self.binding_revision = binding_revision
         self.selected_application_id = selected_application_id
-        self.service = tasks.inspection_service
-        self.backend = self.service.backend
+        self.service = tasks.staged_service()
+        self.backend = tasks.staged_backend()
         self.policy = self.service.cache_namespace + ":" + self.backend.policy_identity()
-        self.guard_callback = lambda: False
+        self.guard_callback: Callable[[], bool] = lambda: False
 
-    def guard(self):
+    def guard(self) -> None:
         from study_abroad.agent.chat import ChatError
 
         try:
@@ -76,7 +105,7 @@ class PreparationGraph:
         if stopped:
             raise ResearchFailure("stopped", "Preparation stopped before the next dispatch.")
 
-    def _owned(self, tx):
+    def _owned(self, tx: PreparationTransaction) -> PreparationWorkflow:
         current = tx.load(self.workflow.chat_id, self.workflow.workflow_id)
         from study_abroad.application.research_ownership import background_owned
 
@@ -107,10 +136,10 @@ class PreparationGraph:
                 )
         return current
 
-    def _stages(self, tx):
+    def _stages(self, tx: PreparationTransaction) -> dict[StageName, StageArtifact]:
         stages = tx.stages(self._owned(tx))
         previous = None
-        for name in STAGES:
+        for name in _STAGES:
             artifact = stages.get(name)
             if artifact is None:
                 if any(n in stages for n in STAGES[STAGES.index(name) + 1 :]):
@@ -135,7 +164,7 @@ class PreparationGraph:
                 )
         return stages
 
-    def _fresh(self, manifest):
+    def _fresh(self, manifest: SourceManifest) -> None:
         now = self.service.clock()
         if not all(
             self.service.max_age >= now - p.checked_at >= timedelta(0) for p in manifest.pages
@@ -144,7 +173,7 @@ class PreparationGraph:
                 "refresh_required", "Source snapshot is old; explicitly refresh before continuing."
             )
 
-    def _operation(self, name, stages):
+    def _operation(self, name: StageName, stages: dict[StageName, StageArtifact]) -> JsonObject:
         if name == "resolve_target":
             resolved = resolve_preparation(
                 self.workflow.request,
@@ -156,19 +185,23 @@ class PreparationGraph:
                 if isinstance(resolved, ResolvedPreparation)
                 else {"result": resolved.model_dump(mode="json")}
             )
-        resolved = ResolvedPreparation.model_validate(stages["resolve_target"].payload["resolved"])
+        resolved = ResolvedPreparation.model_validate(
+            stage_payload(stages["resolve_target"])["resolved"]
+        )
         if name == "gather_sources":
             manifest = self.backend.gather_sources(
                 str(resolved.source_url), resolved.intake, guard=self.guard
             )
             return {"manifest": manifest.model_dump(mode="json")}
-        manifest = SourceManifest.model_validate(stages["gather_sources"].payload["manifest"])
+        manifest = SourceManifest.model_validate(
+            stage_payload(stages["gather_sources"])["manifest"]
+        )
         self._fresh(manifest)
         if name == "extract_requirements":
             candidate = self.backend.extract_requirements(manifest, guard=self.guard)
             return {"candidate": candidate.model_dump(mode="json")}
         candidate = ExtractedCandidate.model_validate(
-            stages["extract_requirements"].payload["candidate"]
+            stage_payload(stages["extract_requirements"])["candidate"]
         )
         if name == "validate_evidence":
             # The validator and B1 preview assembly are shared with one-shot APIs.
@@ -187,19 +220,24 @@ class PreparationGraph:
             )
             return {"result": preview.model_dump(mode="json")}
         # Preserve the exact validated draft and evidence identities.
-        return stages["validate_evidence"].payload
+        return stage_payload(stages["validate_evidence"])
 
-    def _node(self, name):
-        def run(state):
+    def _node(self, name: StageName) -> PreparationNode:
+        def run(state: PreparationGraphState) -> PreparationGraphState:
             with self.tasks.repository.transaction(write=False) as tx:
                 stages = self._stages(tx)
             existing = stages.get(name)
             if existing is not None and existing.status == "done":
-                result = existing.payload.get("result")
+                result_value = stage_payload(existing).get("result")
+                result = (
+                    TypeAdapter(PreparationResult).validate_python(result_value)
+                    if result_value
+                    else None
+                )
                 return {
                     "current_stage": name,
                     "stage_ref": str(existing.artifact_id),
-                    "terminal": bool(result and result["kind"] != "preview") or name == STAGES[-1],
+                    "terminal": bool(result and result.kind != "preview") or name == _STAGES[-1],
                 }
             if existing is not None and existing.status in {"running", "failed"}:
                 # Explicit retry clears only the first uncommitted intent before invocation.
@@ -209,7 +247,7 @@ class PreparationGraph:
                     "current_stage": name,
                 }
             self.guard()
-            previous_name = STAGES[STAGES.index(name) - 1] if name != STAGES[0] else None
+            previous_name = _STAGES[_STAGES.index(name) - 1] if name != _STAGES[0] else None
             artifact = StageArtifact(
                 artifact_id=existing.artifact_id if existing else uuid4(),
                 chat_id=self.workflow.chat_id,
@@ -251,30 +289,44 @@ class PreparationGraph:
             with self.tasks.repository.transaction() as tx:
                 self._owned(tx)
                 tx.put_stage(artifact)
-            result = payload.get("result")
+            result_value = payload.get("result")
+            result = (
+                TypeAdapter(PreparationResult).validate_python(result_value)
+                if result_value
+                else None
+            )
             return {
                 "current_stage": name,
                 "stage_ref": str(artifact.artifact_id),
                 "error_code": None,
-                "terminal": bool(result and result["kind"] != "preview") or name == STAGES[-1],
+                "terminal": bool(result and result.kind != "preview") or name == _STAGES[-1],
             }
 
         return run
 
-    def _run(self, saver, guard):
+    def _run(self, saver: SqliteSaver, guard: Callable[[], bool]) -> PreparationResult:
         self.guard_callback = guard
-        graph = StateGraph(PreparationGraphState)
-        for index, name in enumerate(STAGES):
-            graph.add_node(name, self._node(name))
+        graph: StateGraph[
+            PreparationGraphState,
+            None,
+            PreparationGraphState,
+            PreparationGraphState,
+        ] = StateGraph(PreparationGraphState)
+
+        def following_stage(state: PreparationGraphState) -> str:
+            return "end" if state.get("terminal") else "next"
+
+        for index, name in enumerate(_STAGES):
+            graph.add_node(name, self._node(name), input_schema=PreparationGraphState)
             following = STAGES[index + 1] if index + 1 < len(STAGES) else END
             graph.add_conditional_edges(
                 name,
-                lambda state: "end" if state.get("terminal") else "next",
+                following_stage,
                 {"end": END, "next": following},
             )
         graph.add_edge(START, STAGES[0])
         compiled = graph.compile(checkpointer=saver)
-        config = {
+        config: RunnableConfig = {
             "configurable": {
                 "thread_id": (
                     f"preparation:{self.workflow.chat_id}:{self.workflow.workflow_id}:"
@@ -315,20 +367,22 @@ class PreparationGraph:
             )
         with self.tasks.repository.transaction(write=False) as tx:
             stages = self._stages(tx)
-        for name in reversed(STAGES):
+        for name in reversed(_STAGES):
             artifact = stages.get(name)
-            if artifact and artifact.status == "done" and "result" in artifact.payload:
-                return TypeAdapter(PreparationResult).validate_python(artifact.payload["result"])
+            if artifact and artifact.status == "done" and "result" in stage_payload(artifact):
+                return TypeAdapter(PreparationResult).validate_python(
+                    stage_payload(artifact)["result"]
+                )
         raise PreparationWorkflowError(
             "stage_artifact_unavailable", "No committed preparation result is available."
         )
 
-    def run(self):
+    def run(self) -> PreparationResult:
         context = _execution.get()
         if context is not None:
             return self._run(*context)
         # Direct service callers use the same serializer/checkpoint implementation.
-        from study_abroad.infrastructure.persistence.sessions import private_file, private_sidecars
+        from study_abroad.infrastructure.private_files import private_file, private_sidecars
 
         path = self.tasks.applications.path.parent / "preparation-checkpoints.sqlite3"
         private_file(path)
@@ -341,7 +395,7 @@ class PreparationGraph:
             saver.setup()
             private_sidecars(path)
 
-            def guard():
+            def guard() -> bool:
                 from study_abroad.application.research_ownership import background_owned
 
                 with self.tasks.repository.transaction(write=False) as tx:

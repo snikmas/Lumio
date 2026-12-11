@@ -1,26 +1,46 @@
 """Per-application progress for Home and replay-safe edits from the application plan."""
 
+from __future__ import annotations
+
+from datetime import date
+from typing import TYPE_CHECKING, Literal
 from uuid import UUID
 
+from pydantic import TypeAdapter
+
 from study_abroad.agent.chat import ChatError
-from study_abroad.domain.models import DomainModel
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.domain.models import Application, DomainModel
 from study_abroad.domain.portal_pilot import PortalPreparation
 from study_abroad.domain.workflow import (
     ApplicationJourneyStatus,
+    AwardPhase,
     JourneySubmission,
+    PreparationRecord,
     RecordedLifecycleText,
     Submission,
 )
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.workflow import DocumentIntegrity, WorkflowService
 
 
 class LifecycleAction(DomainModel):
     application_id: UUID
     operation: str = "application_lifecycle"
     fingerprint: str
-    result: dict
+    result: JsonObject
 
 
-def journey_status(tx, app, state, *, unresolved_target, ready_for_review):
+def journey_status(
+    tx: WorkflowTransaction,
+    app: Application,
+    state: PreparationRecord,
+    *,
+    unresolved_target: bool,
+    ready_for_review: bool,
+) -> ApplicationJourneyStatus:
     lifecycle = state.lifecycle
     submission = None
     if lifecycle.institution_receipt:
@@ -56,10 +76,12 @@ def journey_status(tx, app, state, *, unresolved_target, ready_for_review):
                 recorded_at=fixture.created_at,
             )
 
+    stage: Literal["choose", "prepare", "submit", "waiting", "result"]
     if lifecycle.result:
         stage = "result"
     elif (
-        lifecycle.institution_receipt or lifecycle.applicant_reported_at
+        lifecycle.institution_receipt
+        or lifecycle.applicant_reported_at
         or lifecycle.submission_unknown_at
     ):
         stage = "waiting"
@@ -80,7 +102,14 @@ def journey_status(tx, app, state, *, unresolved_target, ready_for_review):
     )
 
 
-def application_journey(service, tx, app, state=None, *, integrity=None):
+def application_journey(
+    service: WorkflowService,
+    tx: WorkflowTransaction,
+    app: Application,
+    state: PreparationRecord | None = None,
+    *,
+    integrity: DocumentIntegrity | None = None,
+) -> JsonObject:
     integrity = integrity if integrity is not None else {}
     state = state if state is not None else tx.preparation(app.application_id)
     lifecycle = state.lifecycle
@@ -152,10 +181,13 @@ def application_journey(service, tx, app, state=None, *, integrity=None):
             }
         ]
     if lifecycle.submission_unknown_at and not lifecycle.applicant_reported_at:
-        tasks = [{
-            "kind": "submission_review", "requirement_id": None,
-            "text": "Reconcile the uncertain portal submission before retrying",
-        }]
+        tasks = [
+            {
+                "kind": "submission_review",
+                "requirement_id": None,
+                "text": "Reconcile the uncertain portal submission before retrying",
+            }
+        ]
     if progress.closed:
         tasks = []
 
@@ -180,8 +212,14 @@ def application_journey(service, tx, app, state=None, *, integrity=None):
 
 
 def update_lifecycle(
-    service, identifier, action_id, expected_version, operation, value, fingerprint
-):
+    service: WorkflowService,
+    identifier: UUID,
+    action_id: str,
+    expected_version: int,
+    operation: str,
+    value: str | bool | date | None,
+    fingerprint: str,
+) -> JsonObject:
     key = f"application-lifecycle:{action_id}"
     with service.records.transaction() as tx:
         saved = tx.saved_action(key, LifecycleAction)
@@ -198,8 +236,10 @@ def update_lifecycle(
         before = lifecycle.model_dump()
         now = service.clock()
         if operation == "applicant_reported":
-            if not value and lifecycle.applicant_reported_at and tx.maybe(
-                "portal_preparation", identifier, PortalPreparation
+            if (
+                not value
+                and lifecycle.applicant_reported_at
+                and tx.maybe("portal_preparation", identifier, PortalPreparation)
             ):
                 raise ChatError(
                     "application_conflict",
@@ -209,8 +249,11 @@ def update_lifecycle(
                 (lifecycle.applicant_reported_at or now) if value else None
             )
         elif operation == "institution_acknowledged":
-            if not value and lifecycle.institution_receipt and tx.maybe(
-                "portal_preparation", identifier, PortalPreparation
+            value = TypeAdapter(str | None).validate_python(value)
+            if (
+                not value
+                and lifecycle.institution_receipt
+                and tx.maybe("portal_preparation", identifier, PortalPreparation)
             ):
                 lifecycle.applicant_reported_at = (
                     lifecycle.applicant_reported_at or lifecycle.institution_receipt.recorded_at
@@ -220,8 +263,13 @@ def update_lifecycle(
                     RecordedLifecycleText(text=value, recorded_at=now) if value else None
                 )
         elif operation == "award_phase":
+            value = TypeAdapter(AwardPhase).validate_python(value)
             if app.draft.application_kind != "scholarship" or value not in {
-                "unknown", "inactive", "applying", "accepting", "holding"
+                "unknown",
+                "inactive",
+                "applying",
+                "accepting",
+                "holding",
             }:
                 raise ChatError("application_conflict", "Select a valid scholarship phase.")
             lifecycle.award_phase = value
@@ -232,9 +280,10 @@ def update_lifecycle(
                     "application_conflict",
                     "Record submission before planning a follow-up.",
                 )
-            lifecycle.follow_up_at = value
+            lifecycle.follow_up_at = TypeAdapter(date | None).validate_python(value)
         elif operation == "result" and (lifecycle.result is None or lifecycle.result.text != value):
-            lifecycle.result = RecordedLifecycleText(text=value, recorded_at=now) if value else None
+            text = TypeAdapter(str | None).validate_python(value)
+            lifecycle.result = RecordedLifecycleText(text=text, recorded_at=now) if text else None
 
         if before != lifecycle.model_dump():
             tx.save_preparation(state, app.version)

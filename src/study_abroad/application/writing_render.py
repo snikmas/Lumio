@@ -1,20 +1,26 @@
 """Render fixed writing revisions with local, private document tools."""
 
+from __future__ import annotations
+
 import os
 import re
 import shutil
 import signal
 import stat
 import subprocess
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping, Set
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import BinaryIO
 from xml.etree import ElementTree as ET
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
+from pydantic import JsonValue
+
 from study_abroad.agent.chat import ChatError
-from study_abroad.domain.writing_rich_text import MAX_WRITING_TEXT_CHARS, RichText
+from study_abroad.application.writing_views import WritingRevision
+from study_abroad.domain.writing_rich_text import MAX_WRITING_TEXT_CHARS, RichText, RichTextRun
 from study_abroad.infrastructure.documents import MAX_BYTES
 
 WORD_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
@@ -80,7 +86,7 @@ class LocalRenderError(Exception):
 def _run_local(
     directory: Path,
     *command: str,
-    stdout=None,
+    stdout: BinaryIO | None = None,
     timeout: int = 10,
     office_tree: Path | None = None,
 ) -> None:
@@ -164,23 +170,23 @@ def _write_input(path: Path, content: bytes) -> None:
         stream.write(content)
 
 
-def _word(tag, **attrs):
+def _word(tag: str, **attrs: str | int) -> ET.Element[str]:
     return ET.Element(f"w:{tag}", {f"w:{key}": str(value) for key, value in attrs.items()})
 
 
-def _child(parent, tag, **attrs):
+def _child(parent: ET.Element[str], tag: str, **attrs: str | int) -> ET.Element[str]:
     node = _word(tag, **attrs)
     parent.append(node)
     return node
 
 
-def _word_part(tag):
+def _word_part(tag: str) -> ET.Element[str]:
     node = _word(tag)
     node.set("xmlns:w", WORD_NS)
     return node
 
 
-def _run_xml(paragraph, run):
+def _run_xml(paragraph: ET.Element[str], run: RichTextRun) -> None:
     element = _child(paragraph, "r")
     if run.bold or run.italic:
         properties = _child(element, "rPr")
@@ -199,7 +205,7 @@ def _run_xml(paragraph, run):
             text.text = part
 
 
-def _styles(latin_font, cjk_font):
+def _styles(latin_font: str, cjk_font: str) -> ET.Element[str]:
     root = _word_part("styles")
     defaults = _child(_child(_child(root, "docDefaults"), "rPrDefault"), "rPr")
     _child(defaults, "rFonts", ascii=latin_font, hAnsi=latin_font, eastAsia=cjk_font)
@@ -224,7 +230,7 @@ def _styles(latin_font, cjk_font):
     return root
 
 
-def _numbering(last_id, latin_font):
+def _numbering(last_id: int, latin_font: str) -> ET.Element[str]:
     root = _word_part("numbering")
     for abstract_id, kind, label in ((0, "bullet", "•"), (1, "decimal", "%1.")):
         abstract = _child(root, "abstractNum", abstractNumId=abstract_id)
@@ -247,10 +253,10 @@ def _numbering(last_id, latin_font):
 
 def _docx(
     document: RichText,
-    latin_font=DEFAULT_LATIN_FONT,
-    cjk_font=DEFAULT_CJK_FONT,
+    latin_font: str = DEFAULT_LATIN_FONT,
+    cjk_font: str = DEFAULT_CJK_FONT,
     *,
-    page_breaks=frozenset(),
+    page_breaks: Set[int] = frozenset(),
 ) -> bytes:
     root = _word_part("document")
     body = _child(root, "body")
@@ -346,7 +352,9 @@ def _docx(
     return data.getvalue()
 
 
-def _font_covering(families, characters, preferred):
+def _font_covering(
+    families: Mapping[str, list[str]], characters: list[int], preferred: list[str]
+) -> str:
     # Use a fixed fallback order and require the chosen font to cover the CJK
     # characters. Fontconfig represents the installed face's actual charset.
     for family in dict.fromkeys(preferred + sorted(families)):
@@ -357,8 +365,8 @@ def _font_covering(families, characters, preferred):
                 ranges.append((int(start, 16), int(end or start, 16)))
             # Both sequences are sorted, so checking all code points is linear.
             cursor = 0
-            for start, end in ranges:
-                while cursor < len(characters) and start <= characters[cursor] <= end:
+            for range_start, range_end in ranges:
+                while cursor < len(characters) and range_start <= characters[cursor] <= range_end:
                     cursor += 1
                 if cursor == len(characters):
                     return family
@@ -375,7 +383,7 @@ def _pdf_fonts(document: RichText, directory: Path) -> tuple[str, str]:
             "%{family[0]}\t%{charset}\n",
             stdout=output,
         )
-    families = {}
+    families: dict[str, list[str]] = {}
     for line in _read_output(font_list, 2 * 1024 * 1024).decode("utf-8").splitlines():
         name, separator, charset = line.partition("\t")
         if separator and name and not XML_INVALID.search(name):
@@ -391,7 +399,7 @@ def _pdf_fonts(document: RichText, directory: Path) -> tuple[str, str]:
     )
 
 
-def _office_installations():
+def _office_installations() -> Iterator[tuple[str, Path | None]]:
     yield OFFICE, None
     # The Codex headless distribution exposes a shell wrapper on PATH. Use its
     # actual binary and grant access only to the bundled Office installation.
@@ -407,7 +415,7 @@ def _office_installations():
         yield str(binary), tree
 
 
-def _render_pdf(document: RichText, *, page_breaks=frozenset()) -> bytes:
+def _render_pdf(document: RichText, *, page_breaks: Set[int] = frozenset()) -> bytes:
     with TemporaryDirectory(dir="/tmp", prefix="lumio-render-") as temporary:
         directory = Path(temporary)
         latin, cjk = _pdf_fonts(document, directory)
@@ -440,7 +448,7 @@ def _render_pdf(document: RichText, *, page_breaks=frozenset()) -> bytes:
         raise LocalRenderError
 
 
-def render_revision(saved: Mapping, format: str) -> bytes:
+def render_revision(saved: WritingRevision | Mapping[str, JsonValue], format: str) -> bytes:
     """Render exactly the supplied revision. Older saved drafts may carry only text."""
     if format not in {"txt", "docx", "pdf"}:
         raise ChatError("invalid_writing_export", "Choose TXT, DOCX or PDF for this revision.")

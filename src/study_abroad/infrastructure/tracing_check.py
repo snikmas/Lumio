@@ -2,8 +2,11 @@
 
 import os
 import time
+from datetime import datetime
+from typing import Protocol
+from uuid import UUID
 
-from langsmith import APIConnectionError, APIStatusError, Langsmith
+from langsmith import APIConnectionError, APIStatusError, Client, Langsmith
 from langsmith.utils import (
     LangSmithAPIError,
     LangSmithAuthError,
@@ -14,8 +17,13 @@ from langsmith.utils import (
 )
 
 
+class RunStatus(Protocol):
+    @property
+    def status(self) -> str | None: ...
+
+
 class _IncompleteTrace(Exception):
-    def __init__(self, details):
+    def __init__(self, details: str) -> None:
         self.details = details
 
 
@@ -23,12 +31,12 @@ class _VerificationFailure(ValueError):
     pass
 
 
-def _status(run):
+def _status(run: RunStatus) -> str:
     value = run.status.lower() if isinstance(run.status, str) else "missing"
     return value if value in ("success", "error", "pending", "missing") else "unknown"
 
 
-def _failure(error):
+def _failure(error: Exception) -> tuple[str, bool]:
     """Return a static diagnostic and retry policy, never raw SDK exception text."""
     status = error.status_code if isinstance(error, APIStatusError) else None
     if isinstance(error, LangSmithAuthError) or status in (401, 403):
@@ -56,7 +64,7 @@ def _failure(error):
     return "The SDK returned an unsupported response; check SDK and server compatibility.", False
 
 
-def verify_trace(client, project, run_id, start_time):
+def verify_trace(client: Client, project: str, run_id: UUID, start_time: datetime) -> str:
     """Check the exact root and a completed direct child, with five visibility attempts."""
     identifier = str(run_id)
     project_id = None
@@ -68,7 +76,8 @@ def verify_trace(client, project, run_id, start_time):
             timeout=2,
             max_retries=0,
         ) as api:
-            for attempt in range(5):
+            attempt = 0
+            while True:
                 try:
                     if project_id is None:
                         project_id = str(client.read_project(project_name=project).id)
@@ -124,6 +133,7 @@ def verify_trace(client, project, run_id, start_time):
                             f"LangSmith trace read-back failed: {message}"
                         ) from None
                     time.sleep(2**attempt)
+                    attempt += 1
     except _VerificationFailure:
         raise
     except Exception as error:

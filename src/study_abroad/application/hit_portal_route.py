@@ -1,8 +1,43 @@
 """Publicly evidenced HIT route; preparation references, NOT authenticated form selectors."""
 
 from datetime import UTC, datetime
+from typing import NotRequired, TypedDict
 
-from study_abroad.domain.models import ApplicationDraft, ScholarshipOpportunity, SourceEvidence
+from study_abroad.domain.models import (
+    Application,
+    ApplicationDraft,
+    ScholarshipOpportunity,
+    SourceEvidence,
+)
+
+
+class DocumentRule(TypedDict):
+    slot: str
+    minimum: int
+    text: str
+    label: NotRequired[str]
+
+
+class PublicRoute(TypedDict):
+    route_id: str
+    institution: str
+    faculty: str
+    programme: str
+    intake: str
+    qualification: str
+    award: str
+    destination: str
+    registration_note: str
+    registration_url: str
+    instruction_languages: list[str]
+    duration_years: str
+    fact_labels: dict[str, str]
+    documents: list[DocumentRule]
+    human_steps: list[dict[str, str]]
+    warnings: list[str]
+    sources: list[dict[str, str]]
+    capabilities: dict[str, bool]
+
 
 ROUTE_ID = "hit-computing-cst-master-2027-v1"
 INSTITUTION = "Harbin Institute of Technology"
@@ -58,7 +93,7 @@ STEP_LABELS = {
     "declarations_signature": "Review declarations and sign",
     "submission": "Complete your application",
 }
-DOCUMENTS = [
+DOCUMENTS: list[DocumentRule] = [
     {
         "slot": "passport",
         "minimum": 1,
@@ -224,7 +259,7 @@ WARNINGS = [
 ]
 
 
-def public_route():
+def public_route() -> PublicRoute:
     return {
         "route_id": ROUTE_ID,
         "institution": INSTITUTION,
@@ -253,7 +288,7 @@ def public_route():
     }
 
 
-def sources():
+def sources() -> list[dict[str, str]]:
     return [
         {
             "url": GUIDE,
@@ -298,70 +333,78 @@ def sources():
 
 def named_draft(kind: str) -> ApplicationDraft:
     evidence = [
-        SourceEvidence(
-            url=s["url"],
-            excerpt=s["excerpt"],
-            checked_at=CHECKED_AT,
-            applicable_scope=s["scope"],
-            source_version=ROUTE_ID,
-            mode="manual",
+        SourceEvidence.model_validate(
+            {
+                "url": s["url"],
+                "excerpt": s["excerpt"],
+                "checked_at": CHECKED_AT,
+                "applicable_scope": s["scope"],
+                "source_version": ROUTE_ID,
+                "mode": "manual",
+            }
         )
         for s in sources()
     ]
-    award = ScholarshipOpportunity(
-        name=AWARD,
-        qualification="master",
-        benefits=[
-            {
-                "description": (
-                    "Tiered tuition fee waivers; award tier and uncovered living costs "
-                    "require individual review."
-                ),
-                "period": "programme",
-            }
-        ],
-        conditions=[
-            "No simultaneous scholarship applications.",
-            "No multiple scholarship benefits.",
-        ],
-        application_method=(
-            "Select the scholarship programme type on the official portal; human-only."
-        ),
-        application_url=PORTAL,
-        consideration_state="unassessed",
-        note="Not an eligibility decision.",
-        applicable_scope=SCOPE,
-        evidence_ids=[evidence[0].evidence_id],
-        evidence_state="supported",
-    )
-    return ApplicationDraft(
-        target={
-            "institution": INSTITUTION,
-            "programme": PROGRAMME,
-            "major": PROGRAMME,
+    award = ScholarshipOpportunity.model_validate(
+        {
+            "name": AWARD,
             "qualification": "master",
-            "intake": INTAKE,
-            "candidate_url": GUIDE,
-            "country": "China",
-        },
-        application_kind=kind,
-        scholarship_target_id=award.scholarship_id if kind == "scholarship" else None,
-        scholarships=[award],
-        evidence=evidence,
-        source_gaps=list(WARNINGS),
-        preparation_state="needs_evidence_review",
-        requirements_complete=False,
-        next_action={
-            "description": (
-                "Prepare the named HIT reference package and review individual requirements."
+            "benefits": [
+                {
+                    "description": (
+                        "Tiered tuition fee waivers; award tier and uncovered living costs "
+                        "require individual review."
+                    ),
+                    "period": "programme",
+                }
+            ],
+            "conditions": [
+                "No simultaneous scholarship applications.",
+                "No multiple scholarship benefits.",
+            ],
+            "application_method": (
+                "Select the scholarship programme type on the official portal; human-only."
             ),
-            "owner": "applicant",
-            "reason": "Live portal actions are unavailable; admission and award remain distinct.",
-        },
+            "application_url": PORTAL,
+            "consideration_state": "unassessed",
+            "note": "Not an eligibility decision.",
+            "applicable_scope": SCOPE,
+            "evidence_ids": [evidence[0].evidence_id],
+            "evidence_state": "supported",
+        }
+    )
+    return ApplicationDraft.model_validate(
+        {
+            "target": {
+                "institution": INSTITUTION,
+                "programme": PROGRAMME,
+                "major": PROGRAMME,
+                "qualification": "master",
+                "intake": INTAKE,
+                "candidate_url": GUIDE,
+                "country": "China",
+            },
+            "application_kind": kind,
+            "scholarship_target_id": award.scholarship_id if kind == "scholarship" else None,
+            "scholarships": [award],
+            "evidence": evidence,
+            "source_gaps": list(WARNINGS),
+            "preparation_state": "needs_evidence_review",
+            "requirements_complete": False,
+            "next_action": {
+                "description": (
+                    "Prepare the named HIT reference package and review individual requirements."
+                ),
+                "owner": "applicant",
+                "reason": (
+                    "Live portal actions are unavailable; admission and award remain distinct."
+                ),
+            },
+        }
     )
 
 
-def matches_route(app) -> bool:
+def matches_route(app: Application) -> bool:
     target = app.draft.target
     if not (
         target.institution == INSTITUTION

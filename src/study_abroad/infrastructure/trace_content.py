@@ -2,6 +2,12 @@
 
 import json
 import re
+from collections.abc import Mapping
+from typing import overload
+
+from pydantic import JsonValue
+
+from study_abroad.domain.json_data import JsonObject
 
 _SECRET_FIELD = re.compile(
     r"api.?key|authorization|password|passwd|secret|credential|private.?key|"
@@ -20,7 +26,19 @@ _SECRET_TEXT = re.compile(
 )
 
 
-def redact(value):
+@overload
+def redact(value: str) -> str: ...
+
+
+@overload
+def redact(value: Mapping[str, object]) -> JsonObject: ...
+
+
+@overload
+def redact(value: object) -> JsonValue: ...
+
+
+def redact(value: object) -> JsonValue:
     """Keep JSON-compatible trace content; do not reflect arbitrary object reprs."""
     if isinstance(value, dict):
         # A raw provider decision is traced before the host parses its tool
@@ -33,7 +51,10 @@ def redact(value):
             and "arguments_json" in value
         ):
             try:
-                arguments = json.loads(value["arguments_json"])
+                encoded: object = value["arguments_json"]
+                if not isinstance(encoded, (str, bytes, bytearray)):
+                    raise TypeError
+                arguments = json.loads(encoded)
             except (ValueError, TypeError):
                 arguments = None
             value = {
@@ -56,6 +77,8 @@ def redact(value):
             except (ValueError, RecursionError):
                 pass
         return _SECRET_TEXT.sub("[REDACTED]", value)
-    if value is None or type(value) in (bool, int, float):
+    if value is None or (
+        isinstance(value, (bool, int, float)) and type(value) in (bool, int, float)
+    ):
         return value
     return "[OMITTED]"

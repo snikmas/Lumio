@@ -5,6 +5,7 @@ from uuid import UUID, uuid4
 
 from pydantic import AwareDatetime, Field
 
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import DomainModel
 from study_abroad.domain.workflow import ConfirmedFact
 
@@ -83,7 +84,7 @@ class PortalPackage(DomainModel):
     created_at: AwareDatetime
     expires_at: AwareDatetime
     # A JSON snapshot of the current application's exact scope, never other applications.
-    scope: dict
+    scope: JsonObject
     destination: str
     instruction_language: str
     facts: list[ConfirmedFact]
@@ -91,8 +92,8 @@ class PortalPackage(DomainModel):
     studying_in_china: bool
     warnings: list[str]
     conflict_digest: str
-    sources: list[dict]
-    human_steps: list[dict]
+    sources: list[JsonObject]
+    human_steps: list[JsonObject]
     purpose: Literal["local_preparation_handoff"] = "local_preparation_handoff"
     digest: str = ""
 
@@ -131,4 +132,4 @@ class PortalAction(DomainModel):
     created_at: AwareDatetime
     operation: str
     request_digest: str
-    result: dict
+    result: JsonObject

@@ -4,21 +4,23 @@ No network access, programme fabrication, eligibility decision or application on
 The 112 historical 211 entries map to 115 independent institutions; 985 is a subset.
 """
 
-import json
+from datetime import date, datetime
 from pathlib import Path
-from typing import Literal
-from uuid import NAMESPACE_URL, uuid5
+from typing import Literal, Self
+from uuid import NAMESPACE_URL, UUID, uuid5
 
-from pydantic import AwareDatetime, Field, HttpUrl, model_validator
+from pydantic import AwareDatetime, Field, HttpUrl, TypeAdapter, model_validator
 
 from study_abroad.domain.discovery import CatalogueDeadline, CatalogueDetails, UniversityProfile
 from study_abroad.domain.models import (
     DomainModel,
+    EvidenceState,
     NonEmptyText,
     ProgrammeTarget,
     ScholarshipBenefit,
     ScholarshipOpportunity,
     SourceEvidence,
+    SourceMode,
 )
 from study_abroad.domain.workflow import Opportunity
 
@@ -31,19 +33,27 @@ OFFICIAL_DOMAIN_MIGRATIONS = {
 }
 
 
-def identity(key):
+def identity(key: str) -> UUID:
     return uuid5(NAMESPACE_URL, f"study-abroad-cn:catalogue:{key}")
 
 
-def evidence(key, url, summary, scope, checked_at=CHECKED_AT):
+def evidence(
+    key: str,
+    url: str | HttpUrl,
+    summary: str,
+    scope: str,
+    checked_at: str | datetime = CHECKED_AT,
+) -> SourceEvidence:
     return SourceEvidence(
         evidence_id=identity(f"evidence:china:{key}:2026-12-01"),
-        url=url,
+        url=HttpUrl(url) if isinstance(url, str) else url,
         excerpt=summary,
         applicable_scope=scope,
-        checked_at=checked_at,
+        checked_at=datetime.fromisoformat(checked_at)
+        if isinstance(checked_at, str)
+        else checked_at,
         source_version="official-public-source-review:2026-12-01",
-        mode="live",
+        mode=SourceMode.LIVE,
     )
 
 
@@ -72,7 +82,7 @@ class InstitutionSnapshot(DomainModel):
     profiles: list[Institution]
 
     @model_validator(mode="after")
-    def coverage(self):
+    def coverage(self) -> Self:
         if len(self.profiles) != 115 or len({r.key for r in self.profiles}) != 115:
             raise ValueError("China snapshot must contain 115 distinct institutions")
         if len({r.historical_name for r in self.profiles}) != 112:
@@ -87,7 +97,7 @@ class InstitutionSnapshot(DomainModel):
         return self
 
 
-def china_universities(path=DATA / "china_universities.json"):
+def china_universities(path: Path = DATA / "china_universities.json") -> list[UniversityProfile]:
     snapshot = InstitutionSnapshot.model_validate_json(Path(path).read_bytes())
     profiles = []
     for row in snapshot.profiles:
@@ -135,16 +145,20 @@ def china_universities(path=DATA / "china_universities.json"):
         migration = OFFICIAL_DOMAIN_MIGRATIONS.get(row.key)
         if migration:
             new_domain, announcement, checked_at = migration
-            sources.append(SourceEvidence(
-                evidence_id=identity(f"evidence:china:{row.key}:domain-migration:2026-12-05"),
-                url=announcement,
-                excerpt="The university's existing homepage announces www.xzu.edu.cn "
-                "as its new domain and retirement of the old domain on 2029-07-01.",
-                applicable_scope="Institution website identity only; no admissions conclusion",
-                checked_at=checked_at,
-                source_version="official-public-source-review:2026-12-05",
-                mode="live",
-            ))
+            sources.append(
+                SourceEvidence(
+                    evidence_id=identity(f"evidence:china:{row.key}:domain-migration:2026-12-05"),
+                    url=HttpUrl(announcement),
+                    excerpt="The university's existing homepage announces www.xzu.edu.cn "
+                    "as its new domain and retirement of the old domain on 2029-07-01.",
+                    applicable_scope="Institution website identity only; no admissions conclusion",
+                    checked_at=datetime.fromisoformat(checked_at)
+                    if isinstance(checked_at, str)
+                    else checked_at,
+                    source_version="official-public-source-review:2026-12-05",
+                    mode=SourceMode.LIVE,
+                )
+            )
         gaps = [
             "Programme directory coverage is reported separately. Teaching languages, "
             "intakes and international admission requirements need a route-specific check."
@@ -210,7 +224,7 @@ REFERENCE_HOSTS = {
 }
 
 
-def award_source_hosts(award_id):
+def award_source_hosts(award_id: UUID) -> set[str] | frozenset[str]:
     return next(
         (
             hosts
@@ -244,14 +258,13 @@ class AwardSnapshot(DomainModel):
     call_status: Literal["overview", "published_call", "past_call"] = "overview"
 
 
-def china_award_snapshots():
-    return [
-        AwardSnapshot.model_validate(row)
-        for row in json.loads((DATA / "china_scholarships.json").read_bytes())
-    ]
+def china_award_snapshots() -> list[AwardSnapshot]:
+    return TypeAdapter(list[AwardSnapshot]).validate_json(
+        (DATA / "china_scholarships.json").read_bytes()
+    )
 
 
-def china_awards():
+def china_awards() -> list[Opportunity]:
     records = []
     for row in china_award_snapshots():
         award_id = identity(f"award:china:{row.key}")
@@ -275,12 +288,14 @@ def china_awards():
                     label="Scholarship application deadline",
                     event="funding_application",
                     source_text=row.deadline,
-                    date=row.deadline_date,
+                    date=date.fromisoformat(row.deadline_date)
+                    if row.deadline_date is not None
+                    else None,
                     timezone=row.deadline_timezone,
                     phase="closing",
                     applicable_scope=row.host_scope,
                     evidence_ids=[source.evidence_id],
-                    evidence_state="supported",
+                    evidence_state=EvidenceState.SUPPORTED,
                 )
             )
         records.append(
@@ -310,7 +325,7 @@ def china_awards():
                     qualification=None,
                     applicable_scope=scope,
                     evidence_ids=[source.evidence_id],
-                    evidence_state="supported",
+                    evidence_state=EvidenceState.SUPPORTED,
                     benefits=[
                         ScholarshipBenefit(description=row.benefit, period=row.benefit_period)
                     ],
@@ -322,7 +337,7 @@ def china_awards():
                 ),
                 catalogue=CatalogueDetails(
                     subject="Eligible subjects depend on the scholarship and host programme",
-                    checked_at=CHECKED_AT,
+                    checked_at=datetime.fromisoformat(CHECKED_AT),
                     provider_category=row.provider_category,
                     provider_name=row.provider,
                     provider_url=row.provider_url,

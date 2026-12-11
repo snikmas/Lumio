@@ -5,22 +5,28 @@ import json
 import re
 import time
 import unicodedata
-from typing import Literal, Protocol
+from collections.abc import Callable
+from typing import Literal, Protocol, Self
 from urllib.parse import urlsplit
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, ValidationError, model_validator
 
 from study_abroad.application.programme_inspection import (
     ResearchFailure,
     ResearchResult,
     RetrievedPage,
 )
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import (
+    ActionOwner,
     ApplicationDraft,
+    EvidenceState,
     NextAction,
+    PreparationState,
     ProgrammeTarget,
     Requirement,
     SourceEvidence,
+    SourceMode,
 )
 from study_abroad.domain.structured_output import strict_schema
 from study_abroad.infrastructure.sources.public_web import (
@@ -41,8 +47,13 @@ from study_abroad.infrastructure.tracing import trace_step, traced
 
 class StructuredResearchClient(Protocol):
     def complete(
-        self, *, system_prompt: str, payload: dict, schema: dict, web_search: bool = False
-    ) -> dict: ...
+        self,
+        *,
+        system_prompt: str,
+        payload: JsonObject,
+        schema: JsonObject,
+        web_search: bool = False,
+    ) -> JsonObject: ...
 
 
 class ExtractedModel(BaseModel):
@@ -56,7 +67,7 @@ class Citation(ExtractedModel):
     line_end: int | None = Field(default=None, ge=1, strict=True)
 
     @model_validator(mode="after")
-    def exact_reference(self):
+    def exact_reference(self) -> Self:
         if self.excerpt is not None:
             if self.line_start is not None or self.line_end is not None:
                 raise ValueError("Choose an excerpt or a line range, not both.")
@@ -91,7 +102,7 @@ class ProgrammeExtraction(ExtractedModel):
     gaps: list[str] = Field(max_length=20)
 
     @classmethod
-    def response_schema(cls):
+    def response_schema(cls) -> JsonObject:
         """Require nullable citation fields on the wire; retain historical domain defaults."""
         return strict_schema(cls.model_json_schema())
 
@@ -106,7 +117,7 @@ class SourceManifest(ExtractedModel):
     discovery: DiscoveryReport = Field(default_factory=DiscoveryReport)
 
     @model_validator(mode="after")
-    def exact_content(self):
+    def exact_content(self) -> Self:
         if self.hashes != [p.source_version for p in self.pages]:
             raise ValueError("Source content hash mismatch.")
         if any(len(p.text) > 60_000 for p in self.pages):
@@ -178,7 +189,7 @@ class LiveProgrammeResearch:
         max_pages: int = 3,
         allow_search: bool = True,
         search: SearchService | None = None,
-    ):
+    ) -> None:
         if not 1 <= max_pages <= 5:
             raise ValueError("Live inspection requires a bounded page count.")
         self.fetcher = fetcher
@@ -187,7 +198,7 @@ class LiveProgrammeResearch:
         self.allow_search = allow_search
         self.search = search
 
-    def policy_identity(self):
+    def policy_identity(self) -> str:
         return hashlib.sha256(
             json.dumps(
                 [
@@ -211,12 +222,16 @@ class LiveProgrammeResearch:
     def research(self, source_url: str, intake: str | None) -> ResearchResult:
         return self.research_guarded(source_url, intake)
 
-    def research_guarded(self, source_url: str, intake: str | None, *, guard=lambda: None):
+    def research_guarded(
+        self, source_url: str, intake: str | None, *, guard: Callable[[], None] = lambda: None
+    ) -> ResearchResult:
         manifest = self.gather_sources(source_url, intake, guard=guard)
         return self.extract_requirements(manifest, guard=guard).result
 
     @traced("source.gather")
-    def gather_sources(self, source_url: str, intake: str | None, *, guard=lambda: None):
+    def gather_sources(
+        self, source_url: str, intake: str | None, *, guard: Callable[[], None] = lambda: None
+    ) -> SourceManifest:
         from study_abroad.infrastructure.providers.errors import ProviderError
 
         warnings = [
@@ -260,7 +275,7 @@ class LiveProgrammeResearch:
 
         candidates.sort(key=priority, reverse=True)
 
-        def programme_id(url):
+        def programme_id(url: str) -> str | None:
             match = re.search(
                 r"/[^/]*(?:courses|programmes)/(?:list/)?(?:20\d{2}/)?(\d{3,})(?:/|$)",
                 urlsplit(url).path,
@@ -277,7 +292,7 @@ class LiveProgrammeResearch:
             else "none"
         )
 
-        def collect(urls: list[str], origin: str) -> None:
+        def collect(urls: list[str], origin: Literal["search", "link"]) -> None:
             nonlocal attempts
             for candidate in urls[:30]:
                 record = CandidateOutcome(origin=origin, outcome="rejected")
@@ -350,7 +365,7 @@ class LiveProgrammeResearch:
                         # Funds, budget, consent and stop failures must stop execution.
                         # Only search-specific availability/format failures permit a
                         # clearly disclosed direct-link partial preview.
-                        outcomes = {
+                        outcomes: dict[str, Literal["timeout", "unavailable", "invalid"]] = {
                             "search_timeout": "timeout",
                             "provider_timeout": "timeout",
                             "search_unavailable": "unavailable",
@@ -389,7 +404,9 @@ class LiveProgrammeResearch:
         report.fetch_attempts = attempts
         if report.outcome == "success" and not report.fetched_count:
             warnings.append("No new readable source was obtained from search candidates.")
-        pages = [RetrievedPage(url=p.url, text=p.text, checked_at=p.checked_at) for p in fetched]
+        pages = [
+            RetrievedPage(url=HttpUrl(p.url), text=p.text, checked_at=p.checked_at) for p in fetched
+        ]
         if any(p.truncated for p in fetched):
             warnings.append("At least one source was truncated to the extraction text limit.")
         with trace_step("source.discovery_outcome") as step:
@@ -412,7 +429,9 @@ class LiveProgrammeResearch:
         )
 
     @traced("source.extract")
-    def extract_requirements(self, manifest: SourceManifest, *, guard=lambda: None):
+    def extract_requirements(
+        self, manifest: SourceManifest, *, guard: Callable[[], None] = lambda: None
+    ) -> ExtractedCandidate:
         from study_abroad.infrastructure.providers.errors import ProviderError
 
         manifest = SourceManifest.model_validate(manifest.model_dump())
@@ -456,7 +475,9 @@ class LiveProgrammeResearch:
         if str(pages[0].url) != manifest.source_url:
             pages.append(
                 RetrievedPage(
-                    url=manifest.source_url, text=pages[0].text, checked_at=pages[0].checked_at
+                    url=HttpUrl(manifest.source_url),
+                    text=pages[0].text,
+                    checked_at=pages[0].checked_at,
                 )
             )
         result = ResearchResult(
@@ -469,7 +490,7 @@ class LiveProgrammeResearch:
     def _draft(
         extraction: ProgrammeExtraction, pages: list[RetrievedPage], source_url: str
     ) -> ApplicationDraft:
-        target_data = extraction.target.model_dump()
+        target_data: dict[str, str | None] = extraction.target.model_dump()
         identity_citations = list(extraction.identity_evidence)
         omitted = []
         # Optional location metadata cannot invalidate a grounded programme or
@@ -492,7 +513,7 @@ class LiveProgrammeResearch:
                 omitted.append(
                     f"Optional {field} remains unknown; its proposed citation was unsupported."
                 )
-        target = ProgrammeTarget(candidate_url=source_url, **target_data)
+        target = ProgrammeTarget.model_validate({"candidate_url": source_url, **target_data})
         identity_fields = {citation.field for citation in identity_citations}
         if any(
             value is not None and field not in identity_fields
@@ -525,7 +546,7 @@ class LiveProgrammeResearch:
                 checked_at=page.checked_at,
                 applicable_scope=applicable_scope,
                 source_version=page.source_version,
-                mode="live",
+                mode=SourceMode.LIVE,
             )
             evidence.append(item)
             return item
@@ -542,9 +563,9 @@ class LiveProgrammeResearch:
                     evidence_ids=[source.evidence_id],
                     applicable_scope=applicable_scope,
                     evidence_state=(
-                        "uncertain"
+                        EvidenceState.UNCERTAIN
                         if item.page_index > 0 and item.evidence_state == "supported"
-                        else item.evidence_state
+                        else EvidenceState(item.evidence_state)
                     ),
                 )
             )
@@ -558,7 +579,7 @@ class LiveProgrammeResearch:
                     checked_at=page.checked_at,
                     applicable_scope=scope,
                     source_version=page.source_version,
-                    mode="live",
+                    mode=SourceMode.LIVE,
                 )
             )
         state = "needs_target_clarification"
@@ -574,14 +595,14 @@ class LiveProgrammeResearch:
             requirements=requirements,
             evidence=evidence,
             requirements_complete=False,
-            preparation_state=state,
+            preparation_state=PreparationState(state),
             next_action=NextAction(
                 description=(
                     "Clarify the programme and intake against official sources."
                     if state == "needs_target_clarification"
                     else "Review the initial sourced requirements and unresolved gaps."
                 ),
-                owner="applicant",
+                owner=ActionOwner.APPLICANT,
                 reason="Public research does not establish a complete submission checklist.",
                 blocker=(
                     "Target identity is incomplete." if not target.has_core_identity else None

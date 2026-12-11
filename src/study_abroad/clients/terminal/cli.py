@@ -2,13 +2,14 @@
 
 import argparse
 import json
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import UUID
 
 import uvicorn
 from alembic.util.exc import CommandError
-from pydantic import ValidationError
+from pydantic import BaseModel, ValidationError
 from sqlalchemy.exc import SQLAlchemyError
 
 from study_abroad.application.errors import ApplicationStorageError
@@ -107,7 +108,10 @@ def _run_agent_tool(args: argparse.Namespace) -> None:
         )
     tool = next(tool for tool in tools if tool.name == args.operation)
     if args.show_schema:
-        print(json.dumps(tool.get_input_schema().model_json_schema(), indent=2))
+        schema = tool.get_input_schema()
+        if not issubclass(schema, BaseModel):
+            raise TypeError("Preparation tools require a Pydantic v2 argument schema.")
+        print(json.dumps(schema.model_json_schema(), indent=2))
         return
     result = tool.invoke(
         arguments,
@@ -129,7 +133,7 @@ def _run_agent_tool(args: argparse.Namespace) -> None:
 def _run_workflow(args: argparse.Namespace) -> None:
     import inspect
 
-    from pydantic import TypeAdapter
+    from fastapi.encoders import jsonable_encoder
 
     from study_abroad.application.preparation_runtime import open_preparation_workflow
 
@@ -158,7 +162,7 @@ def _run_workflow(args: argparse.Namespace) -> None:
         operation = getattr(service, args.operation)
         inspect.signature(operation).bind(**arguments)
         result = operation(**arguments)
-        print(TypeAdapter(object).dump_json(result).decode())
+        print(json.dumps(jsonable_encoder(result), ensure_ascii=False, separators=(",", ":")))
 
 
 def _load_fixture(path: Path) -> ApplicationDraft:
@@ -169,7 +173,7 @@ def _load_fixture(path: Path) -> ApplicationDraft:
 
 
 @contextmanager
-def _repository(path: Path, *, initialize: bool = False):
+def _repository(path: Path, *, initialize: bool = False) -> Iterator[SQLiteApplicationRepository]:
     if not initialize and not path.is_file():
         raise ApplicationStorageError("No workspace database exists at the selected path.")
     initialize_database(path, require_existing=not initialize)
@@ -243,6 +247,7 @@ def _run_preparation(args: argparse.Namespace) -> None:
     application_id = UUID(args.application_id) if getattr(args, "application_id", None) else None
     with _repository(args.database) as repository:
         if args.command == "get":
+            assert application_id is not None
             application = get_application(application_id, repository=repository)
             print(
                 application.model_dump_json(indent=2)

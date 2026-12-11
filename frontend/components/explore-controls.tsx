@@ -6,7 +6,7 @@ import {countryLabel, degreeLabels, subjectLabel} from '@/lib/catalogue'
 import type {CatalogueViewState} from '@/lib/catalogue-view-state'
 import {currentLanguage} from '@/lib/language'
 import ExploreDestinationMap from './explore-destination-map'
-import styles from './discovery-workspace.module.css'
+import styles from './discovery-styles'
 
 export function exploreText(english: string, chinese: string) {
   return currentLanguage() === 'en' ? english : chinese

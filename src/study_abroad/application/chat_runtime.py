@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from langchain_core.language_models.chat_models import BaseChatModel
+
 from study_abroad.agent.application_tools import build_application_tools
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.gmail_draft_tools import build_gmail_draft_tools
@@ -19,6 +21,7 @@ from study_abroad.application.tool_runtime import (
     WorkspaceApplications,
     live_inspection_service,
 )
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.persistence.preparation_workflows import (
     WorkspacePreparationRepository,
 )
@@ -26,6 +29,7 @@ from study_abroad.infrastructure.providers.codex_subscription import (
     SUBSCRIPTION_MODELS,
     CodexSubscriptionClient,
 )
+from study_abroad.infrastructure.tracing import LangSmithTracing
 
 
 def create_chat_runtime(
@@ -36,7 +40,7 @@ def create_chat_runtime(
     source_hosts: list[str] | None = None,
     budget_ledger: Path | None = None,
     search_provider: str = "none",
-    tracing=None,
+    tracing: LangSmithTracing | None = None,
 ) -> ChatSessions:
     workspace = Path(workspace).absolute()
     database = workspace / "applications.sqlite3"
@@ -54,9 +58,13 @@ def create_chat_runtime(
                 ]
             ).encode()
         ).hexdigest()
-        model = FixtureChatModel()
+        model: BaseChatModel = FixtureChatModel()
         route = "fixture"
-        policy = {"mode": "fixture", "source_fingerprint": fingerprint, "runtime_version": 1}
+        policy: JsonObject = {
+            "mode": "fixture",
+            "source_fingerprint": fingerprint,
+            "runtime_version": 1,
+        }
     elif provider in SUBSCRIPTION_MODELS:
         if not source_hosts or fixtures is not None:
             raise ChatError(
@@ -67,7 +75,7 @@ def create_chat_runtime(
         route = client.route
         policy = {
             "mode": "live",
-            "source_hosts": sorted(set(h.lower() for h in source_hosts)),
+            "source_hosts": [host for host in sorted(set(h.lower() for h in source_hosts))],
             "runtime_version": 1,
         }
     elif provider == "deepseek":
@@ -83,7 +91,7 @@ def create_chat_runtime(
         route = "deepseek:deepseek-flash:high"
         policy = {
             "mode": "live",
-            "source_hosts": sorted(set(h.lower() for h in source_hosts)),
+            "source_hosts": [host for host in sorted(set(h.lower() for h in source_hosts))],
             "runtime_version": 1,
         }
     else:
@@ -97,13 +105,13 @@ def create_chat_runtime(
         repository=WorkspacePreparationRepository(applications),
         applications=applications,
         source_mode="fixture" if provider == "fixture" else "live",
-        source_adapter=FixtureProgrammeSource(fixtures) if provider == "fixture" else None,
+        source_adapter=FixtureProgrammeSource(fixtures) if fixtures is not None else None,
         inspection_service=None
         if provider == "fixture"
         else live_inspection_service(
             provider=provider,
             cache=workspace / "programme-evidence",
-            source_hosts=source_hosts,
+            source_hosts=source_hosts or [],
             budget_ledger=budget_ledger,
             search_provider=search_provider,
         ),
@@ -162,7 +170,7 @@ def create_chat_runtime(
         "workspace": workspace,
         "provider": provider,
         "fixtures": fixtures,
-        "source_hosts": source_hosts,
+        "source_hosts": source_hosts.copy() if source_hosts is not None else None,
         "budget_ledger": budget_ledger,
         "search_provider": search_provider,
         "tracing": tracing,

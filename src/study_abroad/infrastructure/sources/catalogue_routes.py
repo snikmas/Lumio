@@ -4,9 +4,9 @@ These are bounded source audits, never a report that a browser/application journ
 passed. Every consequential fact retains evidence IDs and its source/intake scope.
 """
 
-import json
+from collections.abc import Sequence
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
 from urllib.parse import urlsplit
 from uuid import UUID
 
@@ -17,6 +17,7 @@ from study_abroad.domain.discovery import (
     CatalogueDeadline,
     CatalogueDetails,
     FundingState,
+    UniversityProfile,
 )
 from study_abroad.domain.models import (
     DomainModel,
@@ -25,6 +26,7 @@ from study_abroad.domain.models import (
     Requirement,
     SourceEvidence,
 )
+from study_abroad.domain.workflow import Opportunity
 
 ROUTES_PATH = Path(__file__).with_name("data") / "routes.json"
 
@@ -58,7 +60,7 @@ class RouteSnapshot(DomainModel):
     unknowns: list[NonEmptyText] = Field(min_length=1)
 
     @model_validator(mode="after")
-    def references_are_internal(self):
+    def references_are_internal(self) -> Self:
         evidence_ids = {source.evidence_id for source in self.evidence}
         if len(evidence_ids) != len(self.evidence):
             raise ValueError("Duplicate route evidence identity")
@@ -67,14 +69,9 @@ class RouteSnapshot(DomainModel):
             self.funding_evidence_ids,
             self.application_evidence_ids,
         ]
-        references += [
-            detail.evidence_ids
-            for detail in [
-                *self.costs,
-                *self.requirements,
-                *self.deadlines,
-            ]
-        ]
+        references.extend(detail.evidence_ids for detail in self.costs)
+        references.extend(detail.evidence_ids for detail in self.requirements)
+        references.extend(detail.evidence_ids for detail in self.deadlines)
         if any(not set(ids) <= evidence_ids for ids in references):
             raise ValueError("Route fact refers to evidence outside its dossier")
         if any(source.checked_at > self.checked_at for source in self.evidence):
@@ -88,17 +85,23 @@ class RouteSnapshot(DomainModel):
         return self
 
 
-def route_snapshots(path=ROUTES_PATH):
-    raw = json.loads(Path(path).read_text())
-    if raw.get("schema_version") != 1 or set(raw) != {"schema_version", "routes"}:
-        raise ValueError("Unsupported route dossier schema")
-    routes = [RouteSnapshot.model_validate(row) for row in raw["routes"]]
+class RouteDossier(DomainModel):
+    schema_version: Literal[1]
+    routes: list[RouteSnapshot]
+
+
+def route_snapshots(path: Path = ROUTES_PATH) -> list[RouteSnapshot]:
+    routes = RouteDossier.model_validate_json(Path(path).read_text()).routes
     if len({row.opportunity_id for row in routes}) != len(routes):
         raise ValueError("Duplicate route target identity")
     return routes
 
 
-def enrich_routes(records, profiles, path=ROUTES_PATH):
+def enrich_routes(
+    records: Sequence[Opportunity],
+    profiles: Sequence[UniversityProfile],
+    path: Path = ROUTES_PATH,
+) -> list[Opportunity]:
     """Return copies; no database or saved snapshot is ever mutated by re-import."""
     routes = {row.opportunity_id: row for row in route_snapshots(path)}
     known_ids = {item.opportunity_id for item in records}
@@ -113,7 +116,9 @@ def enrich_routes(records, profiles, path=ROUTES_PATH):
             continue
         if route.kind != record.kind or record.catalogue is None:
             raise ValueError("Route dossier kind does not match its record")
-        university = universities.get(record.university_id)
+        university = (
+            universities.get(record.university_id) if record.university_id is not None else None
+        )
         hosts = (
             university.official_domains
             if university
@@ -123,7 +128,7 @@ def enrich_routes(records, profiles, path=ROUTES_PATH):
         )
         for source in route.evidence:
             if source.url.scheme != "https" or not any(
-                source.url.host == host or source.url.host.endswith("." + host)
+                source.url.host == host or (source.url.host or "").endswith("." + host)
                 for host in hosts
                 if host
             ):

@@ -4,24 +4,39 @@ import json
 import shutil
 import sqlite3
 import sys
-import textwrap
+from collections.abc import Callable, Sequence
 from contextlib import redirect_stdout
 from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from uuid import uuid4
 
+from pydantic import TypeAdapter
+
 from study_abroad.agent.chat import ChatError
-from study_abroad.application.ai_settings import DEEPSEEK_ROUTE, SUBSCRIPTION_ROUTES
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.programme_inspection import ResearchFailure
+from study_abroad.application.sessions import ChatSessions
+from study_abroad.clients.terminal import terminal_menus
 from study_abroad.clients.terminal.activity import ActivityHistory
+from study_abroad.clients.terminal.contracts import (
+    ActivityEvent,
+    ChatView,
+    ReadInput,
+    RuntimeFactory,
+    RuntimePolicy,
+    StopView,
+    complete_chat_view,
+    terminal_messages,
+)
 from study_abroad.clients.terminal.menu import choose, clipped
 from study_abroad.clients.terminal.preferences import PreferenceStore, hosts
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.clients.terminal.preparation_tasks import run_task_control
 from study_abroad.clients.terminal.rendering import show_message
+from study_abroad.clients.terminal.streams import SafeOutput as SafeOutput
+from study_abroad.clients.terminal.terminal_text import HELP, MODELS, QUICK_HELP, ROUTES, SUMMARY
 from study_abroad.clients.terminal.timeline import (
     TurnTimeline,
     last_visible_message_id,
@@ -29,93 +44,16 @@ from study_abroad.clients.terminal.timeline import (
     show_timeline_event,
     visible_messages,
 )
-from study_abroad.infrastructure.local_activity import observe_activity, safe_text
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.infrastructure.local_activity import observe_activity
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.private_files import private_directory
 from study_abroad.infrastructure.providers.errors import ProviderError
 
-ROUTES = {**SUBSCRIPTION_ROUTES, DEEPSEEK_ROUTE: "deepseek", "fixture": "fixture"}
-MODELS = {
-    "codex-subscription-sol": "ChatGPT subscription · GPT-6.1 Sol · High",
-    "codex-subscription": "ChatGPT subscription · GPT-6 Luna · High",
-    "deepseek": "DeepSeek · Flash · High",
-    "fixture": "Offline demo · Synthetic model",
-}
-SUMMARY = (
-    "Thinking shows only provider-supplied summaries or reasoning, never hidden reasoning. "
-    "Opt-in for this terminal; kept locally and never sent as future model input."
-)
-QUICK_HELP = """Chat and navigation
-  /new, /resume      Start or resume a chat
-  /menu             Open the Lumio menu
-  /provider, /model Choose AI
-  /thinking on|off  Show provider thinking
-  /tools, /activity Inspect tool calls and activity
-  /settings         Open settings
-  /continue, /stop  Recover pending work
-  /send-draft       Send your retained draft
-  /help all         See every command and examples
-  /quit             Exit; chat stays saved
-"""
 
-HELP = """Chat and navigation
-  Type a message to send; selecting a menu never sends a message.
-  /new [title]             Fresh chat; no inherited cloud approval
-  /sessions, /resume [ID]  List chats; resume their recorded route and source policy
-  /history                Transcript; use /tools for bounded tool args/results
-  /tools                  Inspect tool calls and results for this chat
-  /send-draft             Explicitly send a retained unsent message
-  /quit                   Exit; checkpoints are retained (also EOF/Ctrl+C)
-Routes and settings
-  /provider, /model        Supported provider/model menus; live models use high reasoning
-  /setup, /menu, /settings Menus; /settings reset explicitly replaces malformed prefs
-  /workspace [PATH]       Show/change workspace; detach chat and approval
-  /sources [HOST ...]     Show/change exact source allowlist for NEW chats
-  /local-only             Revoke this chat's cloud-context consent
-  /activity [on|off]       Inspect events; toggle intermediate live events only
-  /thinking [on|off]      Opt-in provider summaries/reasoning; inspect local history
-Preparation (shared local controls, not another agent)
-  /select APPLICATION_ID  Select a saved application
-  /status [ID]            Read saved status (no model call)
-  /application-status, /clarify, /pause, /resume-application, /prepare, /refresh [ID]
-  /choose RESOLUTION_ID CHOICE [APPLICATION_ID]   Resolve an ambiguous target
-  /workflows, /workflow [ID], /activate-workflow ID_OR_LABEL
-  /start-workflow JSON    Synchronous admission-only source inspection; does not save
-    /start-workflow {"source_url":"https://example.edu/p","allow_provisional":true}
-  /answer-workflow TEXT, /retry-workflow, /continue-workflow, /refresh-workflow
-  /save-workflow          Explicitly save the reviewed active preview
-  /revise-workflow JSON   Revise the active request
-  /documents [ID], /document DOCUMENT_ID [ID]
-  /attach-document DOCUMENT_ID VERSION [ID], /refresh-saved VERSION [ID]
-  /continue, /stop        Continue checkpointed work, or explicitly stop it
-Research limits
-  No background worker is started here. Queue tools are unavailable in this client;
-  use synchronous /start-workflow and its retained controls. Existing web jobs are
-  unchanged; use the web's job controls and worker for those jobs.
-  Inspection assesses initial admission requirements, not fees/funding/eligibility.
-  Offline fixtures are synthetic and stored separately from live sessions.
-  Provider sign-in stays with Codex/OMP; no .env or credential editing here.
-"""
-
-
-class SafeOutput:
-    """Escape external terminal controls even from the shared print-based controls."""
-
-    def __init__(self, stream):
-        self.stream = stream
-
-    def write(self, text):
-        self.stream.write(safe_text(text))
-        self.stream.flush()
-        return len(text)
-
-    def flush(self):
-        self.stream.flush()
-
-
-def show_tools(view):
+def show_tools(view: ChatView) -> None:
     found = False
-    for message in view["messages"]:
+    for message in terminal_messages(view):
         data = message["data"]
         for call in data.get("tool_calls", []):
             found = True
@@ -128,31 +66,43 @@ def show_tools(view):
 
 
 class Terminal:
-    def __init__(self, *, read=None, runtime_factory=create_chat_runtime):
+    def __init__(
+        self,
+        *,
+        read: ReadInput | None = None,
+        runtime_factory: RuntimeFactory = create_chat_runtime,
+    ) -> None:
         self.read = read or input
         self.interactive = read is None
         self.factory = runtime_factory
         self.store = PreferenceStore()
         self.prefs, self.first_run = self.store.load()
-        self.runtime = None
-        self.identifier = None
+        self.runtime: ChatSessions | None = None
+        self.identifier: str | None = None
         self.thinking = False  # Explicit per-terminal opt-in; never inferred from cloud consent.
-        self.drafts = {}
-        self.dispatches = {}
-        self.timeline = None
+        self.drafts: dict[str | None, str] = {}
+        self.dispatches: dict[str | None, tuple[str, str]] = {}
+        self.timeline: TurnTimeline | None = None
 
     @property
-    def draft(self):
+    def draft(self) -> str | None:
         return self.drafts.get(self.identifier)
 
     @draft.setter
-    def draft(self, message):
+    def draft(self, message: str | None) -> None:
         if message is None:
             self.drafts.pop(self.identifier, None)
         else:
             self.drafts[self.identifier] = message
 
-    def menu(self, title, choices, *, default=None, subtitle=""):
+    def menu[T](
+        self,
+        title: str,
+        choices: Sequence[tuple[str, T]],
+        *,
+        default: T | None = None,
+        subtitle: str = "",
+    ) -> T | None:
         return choose(
             title,
             choices,
@@ -167,158 +117,36 @@ class Terminal:
             provider = ROUTES.get(route)
             return MODELS[provider] if provider is not None else "Recorded model (see Advanced)"
         if self.identifier and self.runtime is not None:
-            return MODELS[self.runtime.runtime_configuration["provider"]]
+            config = self.runtime.runtime_configuration
+            assert config is not None
+            return MODELS[config["provider"]]
         return MODELS[self.prefs.provider]
 
-    def home(self):
-        while True:
-            action = self.menu(
-                "Lumio",
-                [
-                    ("Start a new chat", "new"),
-                    ("Resume a chat", "resume"),
-                    ("Provider & model", "provider"),
-                    ("Display", "display"),
-                    ("Help", "help"),
-                    ("Advanced settings", "advanced"),
-                    ("Exit", "exit"),
-                ],
-                subtitle=self.model_label() + "\nYour study-abroad workspace",
-            )
-            if action == "exit":
-                return False
-            if action is None:
-                if self.identifier:
-                    self.chat_header()
-                    return True
-                return False
-            if action == "new":
-                if self.new_chat():
-                    return True
-            elif action == "resume":
-                if self.resume(""):
-                    return True
-            elif action == "provider":
-                self.select_route()
-            elif action == "display":
-                self.display_menu()
-            elif action == "help":
-                self.help_menu()
-            elif action == "advanced":
-                self.advanced_menu()
+    def home(self) -> bool:
+        return terminal_menus.home(self)
 
-    def details(self, title, text):
-        width = max(10, shutil.get_terminal_size((80, 24)).columns - 6)
-        lines = []
-        for paragraph in safe_text(text).splitlines():
-            lines.extend(textwrap.wrap(paragraph, width=width) or [""])
-        self.menu(title, [(line, None) for line in lines], subtitle="↑/↓ Scroll · Enter/Esc Back")
+    def details(self, title: str, text: str) -> None:
+        terminal_menus.details(self, title, text)
 
-    def help_menu(self):
-        action = self.menu(
-            "Help",
-            [("Back", None), ("All commands", "all")],
-            subtitle=(
-                "/new or /resume — chat\n/provider — change AI\n"
-                "/thinking on · /tools — inspect activity\n/settings — preferences\n"
-                "/continue or /stop — recover pending work"
-            ),
-        )
-        if action == "all":
-            self.details("All commands", HELP)
+    def help_menu(self) -> None:
+        terminal_menus.help_menu(self)
 
-    def display_menu(self):
-        while True:
-            action = self.menu(
-                "Display",
-                [
-                    (f"Intermediate events: {'On' if self.prefs.activity else 'Off'}", "activity"),
-                    (f"Thinking: {'On' if self.thinking else 'Off'} (this terminal)", "thinking"),
-                    ("Back", None),
-                ],
-                subtitle="Thinking shows only provider-supplied summaries or reasoning.",
-            )
-            if action is None:
-                return
-            if action == "thinking":
-                self.thinking = not self.thinking
-            else:
-                self.prefs = replace(self.prefs, activity=not self.prefs.activity)
-                self.store.save(self.prefs)
+    def display_menu(self) -> None:
+        terminal_menus.display_menu(self)
 
-    def settings_menu(self):
-        while True:
-            action = self.menu(
-                "Settings",
-                [
-                    ("Provider & model", "provider"),
-                    ("Display & thinking", "display"),
-                    ("Advanced settings", "advanced"),
-                    ("Back", None),
-                ],
-                subtitle=self.model_label(),
-            )
-            if action is None:
-                return
-            if action == "provider":
-                self.select_route()
-            elif action == "display":
-                self.display_menu()
-            else:
-                self.advanced_menu()
+    def settings_menu(self) -> None:
+        terminal_menus.settings_menu(self)
 
-    def advanced_menu(self):
-        while True:
-            action = self.menu(
-                "Advanced settings",
-                [
-                    ("Workspace & source hosts", "workspace"),
-                    ("Chat & route details", "details"),
-                    ("Research limits & all commands", "help"),
-                    ("Reset malformed preferences", "reset"),
-                    ("Back", None),
-                ],
-            )
-            if action is None:
-                return
-            if action == "workspace":
-                self.details(
-                    "Workspace & sources",
-                    f"Workspace: {self.prefs.active_workspace}\n"
-                    + "Source hosts: "
-                    + ", ".join(self.prefs.source_hosts)
-                    + "\n/workspace PATH detaches the chat."
-                    + "\n/sources HOST changes NEW chats only.",
-                )
-            elif action == "details":
-                self.details(
-                    "Chat & route details",
-                    f"Chat: {self.identifier or 'None'}\n"
-                    f"Route: {self.runtime.route if self.runtime else 'No active chat'}\n"
-                    f"New-chat default: {self.prefs.provider}\n"
-                    "Access checked on send. Sign-in stays with Codex/OMP.\n"
-                    f"Preferences: {self.store.path}",
-                )
-            elif action == "help":
-                self.details("All commands & research limits", HELP)
-            elif (
-                self.menu(
-                    "Replace malformed preferences?",
-                    [("Back — keep original", None), ("Save current preferences", "reset")],
-                    subtitle="Only terminal preferences change; chats and workspace remain.",
-                )
-                == "reset"
-            ):
-                self.store.save(self.prefs, reset=True)
-                print("Current terminal preferences saved.")
+    def advanced_menu(self) -> None:
+        terminal_menus.advanced_menu(self)
 
-    def notice(self, title, message):
-        self.menu(title, [("Back", None)], subtitle=message)
+    def notice(self, title: str, message: str) -> None:
+        terminal_menus.notice(self, title, message)
 
-    def chat_header(self):
-        print(self.model_label() + " · /menu Menu · /help Help")
+    def chat_header(self) -> None:
+        terminal_menus.chat_header(self)
 
-    def new_chat(self, title="New chat"):
+    def new_chat(self, title: str = "New chat") -> bool:
         rt = self.build()
         identifier = rt.create(title)["session_id"]
         self.runtime, self.identifier = rt, identifier
@@ -327,9 +155,9 @@ class Terminal:
         self.chat_header()
         return True
 
-    def build(self, provider=None, policy=None):
+    def build(self, provider: str | None = None, policy: JsonObject | None = None) -> ChatSessions:
         provider = provider or self.prefs.provider
-        policy = policy or {}
+        checked_policy = TypeAdapter(RuntimePolicy).validate_python(policy or {})
         fixtures = Path(self.prefs.fixtures) if self.prefs.fixtures else None
         rt = self.factory(
             workspace=self.prefs.active_workspace,
@@ -337,14 +165,14 @@ class Terminal:
             fixtures=fixtures if provider == "fixture" else None,
             source_hosts=None
             if provider == "fixture"
-            else policy.get("source_hosts", self.prefs.source_hosts),
-            search_provider=policy.get("search_provider", "none"),
+            else checked_policy.get("source_hosts", self.prefs.source_hosts),
+            search_provider=checked_policy.get("search_provider", "none"),
         )
         # A standalone terminal deliberately owns no worker. Do not enqueue stranded work.
         rt.tools = [tool for tool in rt.tools if tool.name != "research_job"]
         return rt
 
-    def ensure_chat(self):
+    def ensure_chat(self) -> ChatSessions:
         if self.identifier is None:
             rt = self.build()
             identifier = rt.create()["session_id"]
@@ -352,111 +180,41 @@ class Terminal:
         assert self.runtime is not None
         return self.runtime
 
-    def disclose(self, route):
-        return (
-            self.menu(
-                "Allow AI for this chat?",
-                [("Back / Not now — keep local", None), ("Allow for this chat", True)],
-                subtitle=(
-                    self.model_label(route)
-                    + "\nMessages and application-tool results go to this provider."
-                    + "\nPrivate documents, submission and payment are not approved."
-                ),
-            )
-            is True
-        )
+    @property
+    def active_id(self) -> str:
+        assert self.identifier is not None
+        return self.identifier
 
-    def approve(self):
+    def disclose(self, route: str) -> bool:
+        return terminal_menus.disclose(self, route)
+
+    def approve(self) -> bool:
         rt = self.ensure_chat()
-        view = rt.view(self.identifier)
+        view = rt.view(self.active_id)
         if rt.route == "fixture" or view["cloud_consent"]:
             return True
         if not self.disclose(rt.route):
             print("Not sent; chat retained without cloud approval.")
             return False
         rt.grant_consent(
-            self.identifier,
+            self.active_id,
             expected_route=view["route"],
             expected_revision=view["consent_revision"],
             expected_context=view["context_revision"],
         )
         return True
 
-    def select_route(self, *, model_only=False):
-        current = (
-            self.runtime.runtime_configuration["provider"]
-            if self.identifier and self.runtime is not None
-            else self.prefs.provider
-        )
-        provider_group = (
-            "deepseek"
-            if current == "deepseek"
-            else ("fixture" if current == "fixture" else "subscription")
-        )
-        choices = {
-            "subscription": [
-                ("GPT-6.1 Sol · High", "codex-subscription-sol"),
-                ("GPT-6 Luna · High", "codex-subscription"),
-            ],
-            "deepseek": [("DeepSeek Flash · High", "deepseek")],
-            "fixture": [("Synthetic fixture model", "fixture")],
-        }
-        while True:
-            if not model_only:
-                selected_group = self.menu(
-                    "Provider",
-                    [
-                        ("ChatGPT subscription", "subscription"),
-                        ("DeepSeek", "deepseek"),
-                        ("Offline demo — synthetic fixtures", "fixture"),
-                    ],
-                    default=provider_group,
-                    subtitle="Access checked when you send; existing Codex/OMP sign-ins.",
-                )
-                if selected_group is None:
-                    return
-            else:
-                selected_group = provider_group
-            provider = self.menu("Model", choices[selected_group], default=current)
-            if provider is not None:
-                break
-            if model_only:
-                return
-        fixtures = self.prefs.fixtures
-        if provider == "fixture" and fixtures is None:
-            answer = self.read("Synthetic programme fixture directory (Enter cancels): ").strip()
-            if not answer:
-                return
-            path = Path(answer).expanduser().absolute()
-            if not path.is_dir() or not list(path.glob("*.json")):
-                raise ValueError("Choose a directory containing synthetic programme JSON fixtures.")
-            fixtures = str(path)
-        route = next(r for r, p in ROUTES.items() if p == provider)
-        if self.identifier and self.runtime is not None and self.runtime.route != route:
-            if provider == "fixture" or self.runtime.route == "fixture":
-                print("Switching fixture/live mode detaches the chat; records remain separate.")
-                self.runtime, self.identifier = None, None
-            else:
-                target = self.build(provider, self.runtime.policy)
-                if not self.disclose(target.route):
-                    print("Route unchanged; no message sent.")
-                    return
-                target.transition_route(
-                    self.identifier, expected_route=self.runtime.route, cloud_consent=True
-                )
-                self.runtime = target
-        self.prefs = replace(self.prefs, provider=provider, fixtures=fixtures)
-        self.store.save(self.prefs)
-        print(f"Selected {MODELS[provider]}. No message sent.")
+    def select_route(self, *, model_only: bool = False) -> None:
+        terminal_menus.select_route(self, model_only=model_only)
 
-    def resume(self, argument):
+    def resume(self, argument: str) -> bool | None:
         store = SessionStore(self.prefs.active_workspace / "chats")
         if not argument:
             rows = store.list()
             if not rows:
                 self.notice("Saved chats", "No saved chats yet. Choose Start a new chat.")
                 return False
-            argument = self.menu(
+            selected = self.menu(
                 "Saved chats",
                 [
                     (
@@ -467,8 +225,9 @@ class Terminal:
                     for row in rows
                 ],
             )
-            if not argument:
-                return
+            if not selected:
+                return None
+            argument = selected
         info = store.get(argument)
         provider = ROUTES.get(info["route"])
         if provider is None or (provider == "fixture") != (self.prefs.provider == "fixture"):
@@ -490,7 +249,7 @@ class Terminal:
             print("Checkpoint pending. Use /continue or /stop; no automatic replay.")
         return True
 
-    def show(self, view, *, history=False):
+    def show(self, view: ChatView, *, history: bool = False) -> None:
         if view["pending"]:
             print("Checkpoint pending. Use /continue or /stop; no automatic replay.")
         if history and self.runtime is not None:
@@ -498,17 +257,17 @@ class Terminal:
                 view, ActivityHistory(self.runtime).read(view["session_id"]), self.display_event
             )
             return
-        for message in view["messages"] if history else view["messages"][-1:]:
+        for message in terminal_messages(view) if history else terminal_messages(view)[-1:]:
             if message["type"] in {"human", "ai"} and message["data"]["content"]:
                 show_message(message["type"], message["data"]["content"])
 
-    def activity(self, event):
+    def activity(self, event: ActivityEvent) -> None:
         if self.timeline is not None:
             self.timeline.observe(event)
         else:
             self.publish_event(event)
 
-    def publish_event(self, event, *, content=None):
+    def publish_event(self, event: ActivityEvent, *, content: str | None = None) -> None:
         if self.runtime is not None and self.identifier:
             try:
                 ActivityHistory(self.runtime).append(self.identifier, event)
@@ -522,14 +281,22 @@ class Terminal:
         if display:
             self.display_event(event, content=content)
 
-    def display_event(self, event, *, content=None):
+    def display_event(self, event: ActivityEvent, *, content: str | None = None) -> None:
         if event["kind"] != "reasoning" or self.thinking:
             show_timeline_event(event, content=content)
 
-    def show_activity(self, event):
+    def show_activity(self, event: ActivityEvent) -> None:
         show_timeline_event(event)
 
-    def dispatch(self, action, before, *, message=None, message_id=None, scope="turn"):
+    def dispatch(
+        self,
+        action: Callable[[], StopView | None],
+        before: ChatView,
+        *,
+        message: str | None = None,
+        message_id: str | None = None,
+        scope: str = "turn",
+    ) -> StopView | None:
         """Scope timing/usage to this invocation, not the saved session lifetime."""
         after_message_id = last_visible_message_id(before)
         timeline = TurnTimeline(
@@ -546,11 +313,11 @@ class Terminal:
                 view = action()
         except BaseException as error:
             try:
-                current = self.runtime.view(self.identifier)
+                current = self.ensure_chat().view(self.active_id)
             except (ChatError, ApplicationStorageError, OSError, sqlite3.Error, ValueError):
                 current = None
             accepted = (
-                any(m["data"].get("id") == message_id for m in current["messages"])
+                any(m["data"].get("id") == message_id for m in terminal_messages(current))
                 if current is not None and message_id
                 else None
             )
@@ -568,8 +335,11 @@ class Terminal:
             raise
         else:
             if view is not None:
-                previous = {m["data"].get("id") for m in before["messages"]}
-                for item in view.get("messages", []):
+                if not complete_chat_view(view):
+                    timeline.finish(view["status"], pending=bool(view["pending"]))
+                    return view
+                previous = {m["data"].get("id") for m in terminal_messages(before)}
+                for item in terminal_messages(view):
                     data = item["data"]
                     if (
                         item["type"] == "ai"
@@ -597,7 +367,7 @@ class Terminal:
         finally:
             self.timeline = None
 
-    def handle(self, text):
+    def handle(self, text: str) -> bool:
         command, _, argument = text.partition(" ")
         argument = argument.strip()
         if command in {"/quit", "/exit"}:
@@ -626,7 +396,11 @@ class Terminal:
                     raise ValueError("Live and fixture workspaces must be separate.")
                 private_directory(path)
                 key = "fixture_workspace" if self.prefs.provider == "fixture" else "workspace"
-                self.prefs = replace(self.prefs, **{key: str(path)})
+                self.prefs = (
+                    replace(self.prefs, fixture_workspace=str(path))
+                    if key == "fixture_workspace"
+                    else replace(self.prefs, workspace=str(path))
+                )
                 self.store.save(self.prefs)
                 self.runtime, self.identifier = None, None
                 print("Workspace changed; no chat identity or cloud approval transferred.")
@@ -653,7 +427,9 @@ class Terminal:
             elif argument in {"on", "off"}:
                 self.prefs = replace(self.prefs, activity=argument == "on")
                 self.store.save(self.prefs)
-            events = ActivityHistory(self.runtime).read(self.identifier) if self.identifier else []
+            events = (
+                ActivityHistory(self.ensure_chat()).read(self.identifier) if self.identifier else []
+            )
             for event in events:
                 if (
                     command == "/thinking"
@@ -666,24 +442,24 @@ class Terminal:
                 print("No provider reasoning or summary captured for this chat.")
         elif command in {"/history", "/tools"}:
             rt = self.ensure_chat()
-            view = rt.view(self.identifier)
+            view = rt.view(self.active_id)
             self.show(view, history=True) if command == "/history" else show_tools(view)
         elif command == "/local-only":
-            self.ensure_chat().consent(self.identifier, granted=False)
+            self.ensure_chat().consent(self.active_id, granted=False)
             print("Cloud approval revoked for this chat.")
         elif command in {"/continue", "/stop", "/select"}:
             rt = self.ensure_chat()
             if command == "/continue" and not self.approve():
                 return True
             if command == "/select":
-                rt.select(self.identifier, argument)
+                rt.select(self.active_id, argument)
             else:
-                before = rt.view(self.identifier)
+                before = rt.view(self.active_id)
                 self.dispatch(
                     lambda: (
-                        rt.stop(self.identifier)
+                        rt.stop(self.active_id)
                         if command == "/stop"
-                        else rt.continue_pending(self.identifier)
+                        else rt.continue_pending(self.active_id)
                     ),
                     before,
                     scope=command,
@@ -723,6 +499,7 @@ class Terminal:
             if command not in local and not self.approve():
                 return True
             config = rt.runtime_configuration
+            assert config is not None
             args = SimpleNamespace(
                 workspace=config["workspace"],
                 provider=config["provider"],
@@ -731,26 +508,27 @@ class Terminal:
                 search_provider=config["search_provider"],
             )
 
-            def control():
-                if not run_task_control(command, argument, runtime=rt, session_id=self.identifier):
+            def control() -> None:
+                if not run_task_control(command, argument, runtime=rt, session_id=self.active_id):
                     run_preparation_control(
-                        command, argument, args=args, runtime=rt, session_id=self.identifier
+                        command, argument, args=args, runtime=rt, session_id=self.active_id
                     )
 
             if command in local:
                 control()
             else:
-                self.dispatch(control, rt.view(self.identifier), scope=command)
+                self.dispatch(control, rt.view(self.active_id), scope=command)
         elif self.approve_message(command, text):
             rt = self.ensure_chat()
             message = self.draft
-            before = rt.view(self.identifier)
+            assert message is not None
+            before = rt.view(self.active_id)
             message_id = str(uuid4())
             self.dispatches[self.identifier] = (message, message_id)
             try:
                 self.dispatch(
                     lambda: rt.send(
-                        self.identifier,
+                        self.active_id,
                         message,
                         reply_language="en",
                         expected_context=before["context_revision"],
@@ -767,14 +545,14 @@ class Terminal:
             self.dispatches.pop(self.identifier, None)
         return True
 
-    def reconcile_draft(self):
+    def reconcile_draft(self) -> bool:
         """Checkpointed input belongs to recovery, never to the unsent draft slot."""
         attempt = self.dispatches.get(self.identifier)
         if attempt is None:
             return True
         message, message_id = attempt
         try:
-            view = self.ensure_chat().view(self.identifier)
+            view = self.ensure_chat().view(self.active_id)
         except (ChatError, ApplicationStorageError, OSError, sqlite3.Error, ValueError):
             print("Send status unavailable. Check /history before retrying; draft retained.")
             return False
@@ -782,7 +560,7 @@ class Terminal:
             item["type"] == "human"
             and item["data"]["id"] == message_id
             and item["data"]["content"] == message
-            for item in view["messages"]
+            for item in terminal_messages(view)
         )
         if accepted and self.draft == message:
             self.draft = None
@@ -791,7 +569,7 @@ class Terminal:
         self.dispatches.pop(self.identifier, None)
         return True
 
-    def approve_message(self, command, text):
+    def approve_message(self, command: str, text: str) -> bool:
         if not self.reconcile_draft():
             return False
         message = self.draft if command == "/send-draft" else text
@@ -800,7 +578,7 @@ class Terminal:
             return False
         rt = self.ensure_chat()
         self.draft = message
-        view = rt.view(self.identifier)
+        view = rt.view(self.active_id)
         if rt.route != "fixture" and not view["cloud_consent"]:
             self.approve()
             print("Not sent; draft retained. Use /send-draft or type your message to send.")
@@ -814,7 +592,7 @@ class Terminal:
             return False
         return True
 
-    def run(self):
+    def run(self) -> int:
         with redirect_stdout(SafeOutput(sys.stdout)):
             # Opening menus never creates a runtime, probes access or rewrites preferences.
             show_home = True

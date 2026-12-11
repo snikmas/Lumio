@@ -1,9 +1,15 @@
 """Shared catalogue/bookmark operations over the existing workflow repository."""
 
-from datetime import timedelta
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from datetime import datetime, timedelta
 from secrets import randbelow
+from typing import TYPE_CHECKING, Unpack
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4
+
+from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.catalogue_matching import (
@@ -16,10 +22,25 @@ from study_abroad.application.catalogue_matching import (
     subject_matches,
     university_matches,
 )
+from study_abroad.application.discovery_views import (
+    DiscoveryFilters,
+    DiscoveryListing,
+    PreparationCapability,
+    SavedOpportunityView,
+    SavedUniversityView,
+    UniversityView,
+)
 from study_abroad.application.preparation_contracts import normalize_intake
+from study_abroad.domain.discovery import UniversityProfile
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.workflow import BookmarkRemoval, Opportunity, UniversityBookmark, utcnow
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
 from study_abroad.infrastructure.sources.catalogue_names import enrich_opportunity
 from study_abroad.infrastructure.sources.maintained_catalogue import COVERAGE, entries, universities
+
+if TYPE_CHECKING:
+    from study_abroad.application.browser import BrowserWorkspace
+
 
 BOOKMARK_UNDO_WINDOW = timedelta(minutes=5)
 SNAPSHOT_MAX_AGE = timedelta(days=30)
@@ -28,7 +49,14 @@ DISPLAY_FIELDS = {"name_en", "name_zh", "name_translation_reference"}
 
 
 class DiscoveryService:
-    def __init__(self, workspace, *, catalogue=None, university_profiles=None, clock=utcnow):
+    def __init__(
+        self,
+        workspace: BrowserWorkspace,
+        *,
+        catalogue: Sequence[Opportunity] | None = None,
+        university_profiles: Sequence[UniversityProfile] | None = None,
+        clock: Callable[[], datetime] = utcnow,
+    ) -> None:
         self.workspace = workspace
         self.clock = clock
         records = entries() if catalogue is None else catalogue
@@ -38,7 +66,7 @@ class DiscoveryService:
         profiles = universities() if university_profiles is None else university_profiles
         self.university_profiles = {item.university_id: item for item in profiles}
 
-    def get(self, opportunity_id):
+    def get(self, opportunity_id: UUID | str) -> Opportunity:
         item = self.catalogue.get(UUID(str(opportunity_id)))
         if item is None:
             raise ChatError(
@@ -49,18 +77,18 @@ class DiscoveryService:
     def search(
         self,
         *,
-        q="",
-        country=None,
-        countries=(),
-        qualification=None,
-        subject=None,
-        intake=None,
-        funding=None,
-        kind=None,
-        university_id=None,
-        provider_category=None,
-        benefit_type=None,
-    ):
+        q: str = "",
+        country: str | None = None,
+        countries: Sequence[str] = (),
+        qualification: str | None = None,
+        subject: str | None = None,
+        intake: str | None = None,
+        funding: str | None = None,
+        kind: str | None = None,
+        university_id: UUID | None = None,
+        provider_category: str | None = None,
+        benefit_type: str | None = None,
+    ) -> list[Opportunity]:
         matches = []
         needle = search_key(q)
         destination_keys = {country_key(country)} if country else set(map(country_key, countries))
@@ -93,7 +121,9 @@ class DiscoveryService:
             ]
             if subject and not any(subject_matches(subject, value) for value in subjects):
                 continue
-            university = self.university_profiles.get(item.university_id)
+            university = (
+                self.university_profiles.get(item.university_id) if item.university_id else None
+            )
             if needle and not (
                 (
                     university
@@ -111,10 +141,14 @@ class DiscoveryService:
                         target.programme,
                         target.campus,
                         target.country,
-                        country_label(target.country),
+                        country_label(target.country or ""),
                         *subjects,
-                        *[name for award in related_awards if award is not None
-                          for name in (award.name, award.name_en, award.name_zh)],
+                        *[
+                            name
+                            for award in related_awards
+                            if award is not None
+                            for name in (award.name, award.name_en, award.name_zh)
+                        ],
                     ],
                 )
                 or country_key(needle) == country_key(target.country)
@@ -141,11 +175,15 @@ class DiscoveryService:
             matches.append(item.model_copy(deep=True))
         return matches
 
-    def universities(self):
-        results = {
-            profile.university_id: {
-                **profile.model_dump(mode="json"), "programme_ids": [], "award_ids": [],
-            }
+    def universities(self) -> list[UniversityView]:
+        results: dict[UUID, UniversityView] = {
+            profile.university_id: TypeAdapter(UniversityView).validate_python(
+                {
+                    **profile.model_dump(mode="json"),
+                    "programme_ids": [],
+                    "award_ids": [],
+                }
+            )
             for profile in self.university_profiles.values()
         }
         for item in self.catalogue.values():
@@ -154,17 +192,19 @@ class DiscoveryService:
             profile = self.university_profiles.get(item.university_id)
             record = results.setdefault(
                 item.university_id,
-                {
-                    **(profile.model_dump(mode="json") if profile else {}),
-                    "university_id": str(item.university_id),
-                    "name": profile.name if profile else item.target.institution,
-                    "country": profile.country if profile else item.target.country,
-                    "programme_ids": [],
-                    "award_ids": [],
-                    "coverage_note": profile.coverage_note
-                    if profile
-                    else "Only the listed programme/intake records are covered.",
-                },
+                TypeAdapter(UniversityView).validate_python(
+                    {
+                        **(profile.model_dump(mode="json") if profile else {}),
+                        "university_id": str(item.university_id),
+                        "name": profile.name if profile else item.target.institution,
+                        "country": profile.country if profile else item.target.country,
+                        "programme_ids": [],
+                        "award_ids": [],
+                        "coverage_note": profile.coverage_note
+                        if profile
+                        else "Only the listed programme/intake records are covered.",
+                    }
+                ),
             )
             record["programme_ids"].append(str(item.opportunity_id))
         for university_id, record in results.items():
@@ -176,18 +216,25 @@ class DiscoveryService:
             record["programme_count"] = len(record["programme_ids"])
             record["award_count"] = len(record["award_ids"])
             record["funding_coverage"] = (
-                "indexed_awards" if record["award_ids"] else (
-                    "directory_only" if record.get("funding_directory_url") else "unassessed"
-                )
+                "indexed_awards"
+                if record["award_ids"]
+                else ("directory_only" if record.get("funding_directory_url") else "unassessed")
             )
         return list(results.values())
 
-    def preparation_capability(self, opportunity_id=None):
+    def preparation_capability(
+        self, opportunity_id: UUID | str | None = None
+    ) -> PreparationCapability:
         from study_abroad.application.funding_preparation import reviewed_handoff
 
         runtime = self.workspace.chat
         fixture = runtime.route == "fixture"
-        hosts = {host.casefold() for host in runtime.policy.get("source_hosts", [])}
+        hosts = {
+            host.casefold()
+            for host in TypeAdapter(list[str]).validate_python(
+                runtime.policy.get("source_hosts", [])
+            )
+        }
         selected = (
             [self.get(opportunity_id)]
             if opportunity_id is not None
@@ -233,11 +280,11 @@ class DiscoveryService:
             "reason": reason,
         }
 
-    def stale(self, item):
+    def stale(self, item: Opportunity) -> bool:
         checked = item.catalogue.checked_at if item.catalogue else None
         return checked is None or not timedelta(0) <= self.clock() - checked <= SNAPSHOT_MAX_AGE
 
-    def view(self, snapshot):
+    def view(self, snapshot: Opportunity) -> SavedOpportunityView:
         current = self.catalogue.get(snapshot.opportunity_id)
         snapshot = enrich_opportunity(snapshot)
         status = (
@@ -265,12 +312,12 @@ class DiscoveryService:
             "stale": status != "current" or self.stale(snapshot),
         }
 
-    def prune_removals(self, tx):
+    def prune_removals(self, tx: WorkflowTransaction) -> None:
         for removal in tx.list("bookmark_undo", BookmarkRemoval):
             if removal.expires_at <= self.clock():
                 tx.remove_record("bookmark_undo", removal.snapshot.opportunity_id)
 
-    def saved_universities(self):
+    def saved_universities(self) -> list[UniversityBookmark]:
         if not self.workspace.applications.path.exists():
             return []
         with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
@@ -280,7 +327,7 @@ class DiscoveryService:
                 reverse=True,
             )
 
-    def save_university(self, university_id: UUID):
+    def save_university(self, university_id: UUID) -> UniversityBookmark:
         if university_id not in self.university_profiles:
             raise ChatError(
                 "university_not_found", "This university is no longer in the covered catalogue."
@@ -295,12 +342,12 @@ class DiscoveryService:
                 tx.put("university_bookmark", university_id, bookmark)
             return bookmark
 
-    def unsave_university(self, university_id: UUID):
+    def unsave_university(self, university_id: UUID) -> None:
         if self.workspace.applications.path.exists():
             with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
                 tx.remove_record("university_bookmark", university_id)
 
-    def saved(self):
+    def saved(self) -> list[SavedOpportunityView]:
         if not self.workspace.applications.path.exists():
             return []
         with self.workspace.workflow() as workflow, workflow.records.transaction() as tx:
@@ -310,14 +357,16 @@ class DiscoveryService:
                 for item in sorted(tx.list("bookmark", Opportunity), key=lambda item: item.name)
             ]
 
-    def saved_catalogue(self):
+    def saved_catalogue(self) -> list[SavedOpportunityView | SavedUniversityView]:
         """Read both bookmark kinds in one snapshot, without changing browser saved views."""
         if not self.workspace.applications.path.exists():
             return []
         with self.workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
             opportunities = tx.list("bookmark", Opportunity)
             institutions = tx.list("university_bookmark", UniversityBookmark)
-        rows = [{"entity_type": "opportunity", **self.view(item)} for item in opportunities]
+        rows: list[SavedOpportunityView | SavedUniversityView] = [
+            {"entity_type": "opportunity", **self.view(item)} for item in opportunities
+        ]
         for bookmark in institutions:
             profile = self.university_profiles.get(bookmark.university_id)
             rows.append(
@@ -330,26 +379,39 @@ class DiscoveryService:
                 }
             )
 
-        def ordering(row):
-            if row["entity_type"] == "opportunity":
-                label, identifier = row["snapshot"]["name"], row["opportunity_id"]
+        def ordering(row: SavedOpportunityView | SavedUniversityView) -> tuple[str, str, str]:
+            if row.get("entity_type") != "institution":
+                opportunity = TypeAdapter(SavedOpportunityView).validate_python(row)
+                label, identifier = opportunity["snapshot"]["name"], opportunity["opportunity_id"]
             else:
-                identifier = row["university_id"]
-                label = row["current"]["name"] if row["current"] else identifier
-            return label.casefold(), row["entity_type"], identifier
+                institution = TypeAdapter(SavedUniversityView).validate_python(row)
+                identifier = institution["university_id"]
+                label = institution["current"]["name"] if institution["current"] else identifier
+            return (
+                TypeAdapter(str).validate_python(label).casefold(),
+                row["entity_type"],
+                identifier,
+            )
 
         rows.sort(key=ordering)
         return rows
 
     @staticmethod
-    def check_revision(snapshot, expected_revision):
+    def check_revision(snapshot: Opportunity | None, expected_revision: int) -> None:
         actual = snapshot.bookmark_revision if snapshot else 0
         if actual != expected_revision:
             raise ChatError(
                 "saved_conflict", "This saved item changed in another tab. Reload before editing."
             )
 
-    def save(self, opportunity_id, *, expected_revision, note=None, note_only=False):
+    def save(
+        self,
+        opportunity_id: UUID,
+        *,
+        expected_revision: int,
+        note: str | None = None,
+        note_only: bool = False,
+    ) -> SavedOpportunityView:
         # Notes on a removed catalogue entry remain editable through Saved.
         current = None if note_only else self.get(opportunity_id)
         with (
@@ -364,6 +426,7 @@ class DiscoveryService:
             snapshot = existing or current
             if existing is not None and (note is None or note == existing.bookmark_note):
                 return self.view(existing)
+            assert snapshot is not None
             snapshot = snapshot.model_copy(
                 update={
                     "bookmark_note": note if note is not None else "",
@@ -377,7 +440,7 @@ class DiscoveryService:
             tx.remove_record("bookmark_undo", opportunity_id)
             return self.view(snapshot)
 
-    def unsave(self, opportunity_id, *, expected_revision):
+    def unsave(self, opportunity_id: UUID, *, expected_revision: int) -> JsonObject:
         if not self.workspace.applications.path.exists():
             self.check_revision(None, expected_revision)
             return {"opportunity_id": str(opportunity_id), "saved": False}
@@ -404,7 +467,7 @@ class DiscoveryService:
             "undo_expires_at": removal.expires_at.isoformat() if removal else None,
         }
 
-    def undo_unsave(self, opportunity_id, *, undo_id):
+    def undo_unsave(self, opportunity_id: UUID, *, undo_id: UUID) -> SavedOpportunityView:
         with (
             self.workspace.workflow(initialize=True) as workflow,
             workflow.records.transaction() as tx,
@@ -424,7 +487,9 @@ class DiscoveryService:
             tx.remove_record("bookmark_undo", opportunity_id)
             return self.view(restored)
 
-    def listing(self, *, offset=0, limit=25, **filters):
+    def listing(
+        self, *, offset: int = 0, limit: int = 25, **filters: Unpack[DiscoveryFilters]
+    ) -> DiscoveryListing:
         if type(offset) is not int or offset < 0 or type(limit) is not int or not 1 <= limit <= 100:
             raise ChatError(
                 "invalid_catalogue_page", "Use a nonnegative offset and a limit of 1–100."

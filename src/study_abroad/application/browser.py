@@ -1,7 +1,35 @@
 """Browser projections and replay-safe adapters over the existing application services."""
 
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator, Sequence
+from typing import TYPE_CHECKING
+
+from pydantic import TypeAdapter
+
+from study_abroad.application.session_views import SerializedMessage
+from study_abroad.application.support_views import (
+    ApplicationDetail,
+    ApplicationPlan,
+    AttachmentReceipt,
+    BrowserChatAction,
+    BrowserChatMessage,
+    BrowserChatView,
+    BrowserMessageData,
+    DocumentKind,
+    DocumentRow,
+    DocumentView,
+    PreferenceReceiptData,
+)
+from study_abroad.domain.json_data import JsonObject, json_object
+from study_abroad.infrastructure.documents import LocalDocumentStore
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.sessions import ChatSessions
+    from study_abroad.application.workflow import DocumentIntegrity, WorkflowService
+
 import hashlib
-import json
 from contextlib import contextmanager
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -24,7 +52,7 @@ from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
 from study_abroad.infrastructure.private_files import private_directory
 
 
-def safe_failure(error):
+def safe_failure(error: Exception) -> JsonObject:
     code = getattr(error, "code", None) or {
         ApplicationNotFound: "application_not_found",
         RecordNotFound: "document_not_found",
@@ -48,25 +76,29 @@ def safe_failure(error):
     }
 
 
-def _preference_reply_kind(entry, text: str) -> str | None:
+def _preference_reply_kind(entry: SerializedMessage, text: str) -> str | None:
     if entry["type"] != "tool":
         return None
     message = entry["data"]
     if message.get("name") not in {"update_preferences", "forget_preferences"}:
         return None
+    content = message.get("content", "")
+    if not isinstance(content, str):
+        return None
     try:
-        result = json.loads(message.get("content", ""))
-        data = result["data"]
+        result = TypeAdapter(JsonObject).validate_json(content)
         if result["ok"] is not True:
             return None
+        data = TypeAdapter(PreferenceReceiptData).validate_python(result["data"])
         proposal = data.get("proposal")
+        patch = proposal.get("patch") if proposal else None
         if (
             proposal
             and data["saved"] is False
             and proposal["operation"] == message["name"]
-            and isinstance(proposal["patch"], dict)
-            and proposal["patch"]
-            and text == preference_review_text(proposal["patch"])
+            and isinstance(patch, dict)
+            and patch
+            and text == preference_review_text(patch)
         ):
             return "proposal"
         if text == data.get("message"):
@@ -80,7 +112,7 @@ def _preference_reply_kind(entry, text: str) -> str | None:
 
 
 class BrowserWorkspace:
-    def __init__(self, runtime):
+    def __init__(self, runtime: ChatSessions) -> None:
         self.chat = runtime
         self.applications = runtime.applications
         self.workspace = runtime.applications.path.parent
@@ -88,14 +120,23 @@ class BrowserWorkspace:
         self.profile = BrowserProfile(self)
 
     @contextmanager
-    def workflow(self, *, initialize=False):
+    def workflow(self, *, initialize: bool = False) -> Iterator[WorkflowService]:
         with self.applications._open(initialize=initialize) as repository:
             yield self.applications._workflow(repository)
 
-    def mutate(self, action_id, scope, operation, payload, execute, *, recover_pending=False):
-        def safe_execute():
+    def mutate(
+        self,
+        action_id: str,
+        scope: str,
+        operation: str,
+        payload: JsonObject,
+        execute: Callable[[], object],
+        *,
+        recover_pending: bool = False,
+    ) -> JsonObject:
+        def safe_execute() -> JsonObject:
             try:
-                return {"ok": True, "data": execute()}
+                return json_object({"ok": True, "data": execute()})
             except (
                 ChatError,
                 PreparationWorkflowError,
@@ -113,24 +154,24 @@ class BrowserWorkspace:
             )
         return self.actions.perform(action_id, scope, operation, payload, safe_execute)
 
-    def application_list(self):
+    def application_list(self) -> list[JsonObject]:
         return [app.model_dump(mode="json") for app in self.applications.list()]
 
-    def home_journey(self):
+    def home_journey(self) -> list[JsonObject]:
         if not self.applications.path.exists():
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
-            integrity = {}
+            integrity: DocumentIntegrity = {}
             return [
                 application_journey(service, tx, app, integrity=integrity)
                 for app in tx.applications()
             ]
 
-    def application_plan(self):
+    def application_plan(self) -> list[ApplicationPlan]:
         if not self.applications.path.exists():
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
-            result = []
+            result: list[ApplicationPlan] = []
             now = service.clock()
             for app in tx.applications():
                 state = tx.preparation(app.application_id)
@@ -147,6 +188,8 @@ class BrowserWorkspace:
                     ),
                     None,
                 )
+                if status.journey is None:
+                    raise ApplicationStorageError("Application journey is unavailable.")
                 result.append(
                     {
                         "application_id": str(app.application_id),
@@ -168,7 +211,13 @@ class BrowserWorkspace:
                 )
         return result
 
-    def attach_document(self, identifier, document_id, application_version, document_version):
+    def attach_document(
+        self,
+        identifier: UUID,
+        document_id: UUID,
+        application_version: int,
+        document_version: int,
+    ) -> AttachmentReceipt:
         with self.workflow() as service:
             app = service.attach_document(
                 identifier,
@@ -183,38 +232,46 @@ class BrowserWorkspace:
         }
 
     @staticmethod
-    def document_view(document):
+    def document_view(document: Document) -> DocumentView:
         excluded = {"relative_path", "sha256"}
         if document.format is None:
             excluded.update({"draft_id", "draft_version", "format", "renderer_edition"})
-        return {
-            **document.model_dump(mode="json", exclude=excluded),
-            "display_name": document.display_name or document.filename,
-        }
+        return TypeAdapter(DocumentView).validate_python(
+            {
+                **document.model_dump(mode="json", exclude=excluded),
+                "display_name": document.display_name or document.filename,
+            }
+        )
 
-    def document_list(self, *, include_exports=False):
+    def document_list(self, *, include_exports: bool = False) -> list[DocumentRow]:
         if not self.applications.path.exists():
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
             docs = tx.list("document", Document)
             return self.document_rows(tx, [d for d in docs if include_exports or d.format is None])
 
-    def document_rows(self, tx, documents):
-        associations = {}
+    def document_rows(
+        self,
+        tx: WorkflowTransaction,
+        documents: Sequence[Document],
+    ) -> list[DocumentRow]:
+        associations: dict[UUID, list[str]] = {}
         profile_documents = {link.document_id for link in read_profile(tx).documents}
         for app in tx.applications():
             for identifier in tx.preparation(app.application_id).document_ids:
                 associations.setdefault(identifier, []).append(str(app.application_id))
         return [
-            {
-                **self.document_view(document),
-                "application_ids": sorted(associations.get(document.document_id, [])),
-                "profile_associated": document.document_id in profile_documents,
-            }
+            TypeAdapter(DocumentRow).validate_python(
+                {
+                    **self.document_view(document),
+                    "application_ids": sorted(associations.get(document.document_id, [])),
+                    "profile_associated": document.document_id in profile_documents,
+                }
+            )
             for document in documents
         ]
 
-    def application_detail(self, identifier):
+    def application_detail(self, identifier: str) -> ApplicationDetail:
         # Status owns the authoritative calculation. Verify its revision matches
         # the detail/document snapshot rather than pairing different versions.
         for _ in range(3):
@@ -248,16 +305,17 @@ class BrowserWorkspace:
                     }
         raise ChatError("application_conflict", "Application changed while loading; reload it.")
 
-    def chat_view(self, identifier):
+    def chat_view(self, identifier: str) -> BrowserChatView:
         from study_abroad.agent.preference_tools import PREFERENCE_OPERATIONS
 
         view = self.chat.view(identifier)
-        messages = []
-        reviewed = {}
-        active_proposal = None
+        messages: list[BrowserChatMessage] = []
+        reviewed: dict[str | None, str] = {}
+        active_proposal: BrowserChatMessage | None = None
         for index, entry in enumerate(view["messages"]):
-            data = entry["data"]
-            if entry["type"] in {"human", "ai"} and isinstance(data.get("content"), str):
+            data = TypeAdapter(BrowserMessageData).validate_python(entry["data"])
+            content = data.get("content")
+            if entry["type"] in {"human", "ai"} and isinstance(content, str):
                 meta = data.get("additional_kwargs", {})
                 preference_reply = None
                 if entry["type"] == "human":
@@ -275,23 +333,26 @@ class BrowserWorkspace:
                                 else "saved"
                             )
                     active_proposal = None
-                if data["content"]:
-                    item = {"role": entry["type"], "text": data["content"], "id": data.get("id")}
+                if content:
+                    item: BrowserChatMessage = {
+                        "role": entry["type"],
+                        "text": content,
+                        "id": data.get("id"),
+                    }
                     if isinstance(meta.get("created_at"), str):
                         item["created_at"] = meta["created_at"]
                     if entry["type"] == "ai" and not data.get("tool_calls"):
                         display = chinese_readback(
                             item["text"],
-                            view["messages"][index - 1] if index else {},
+                            view["messages"][index - 1] if index else {"type": "", "data": {}},
                             fixture=view.get("route") == "fixture",
                         )
                         if display and display != item["text"]:
                             item["display_text"] = display
                         if citations := meta.get("citations"):
                             item["citations"] = citations
-                        if (
-                            meta.get("portal_review_result")
-                            and (reference := meta.get("portal_review"))
+                        if meta.get("portal_review_result") and (
+                            reference := meta.get("portal_review")
                         ):
                             if reference["application_id"] == view.get("selected_application_id"):
                                 item["portal_review"] = reference
@@ -324,81 +385,96 @@ class BrowserWorkspace:
                 item["preference_review_status"] = reviewed.get(
                     item["id"], "pending" if item["id"] == active_proposal_id else "expired"
                 )
-        keys = (
-            "session_id",
-            "title",
-            "route",
-            "status",
-            "error_code",
-            "pending",
-            "selected_application_id",
-            "context_revision",
-            "cloud_consent",
-            "consent_revision",
-            "reservation",
-            "active_workflow_id",
-            "workflow_binding_revision",
-            "workflow_summary",
-            "workflow_selection_required",
-        )
-        result = {key: view.get(key) for key in keys}
+        result: BrowserChatView = {
+            "session_id": view["session_id"],
+            "title": view["title"],
+            "route": view["route"],
+            "status": view["status"],
+            "error_code": view["error_code"],
+            "pending": view["pending"],
+            "selected_application_id": view["selected_application_id"],
+            "context_revision": view["context_revision"],
+            "cloud_consent": view["cloud_consent"],
+            "consent_revision": view["consent_revision"],
+            "reservation": view["reservation"],
+            "active_workflow_id": view.get("active_workflow_id"),
+            "workflow_binding_revision": view.get("workflow_binding_revision"),
+            "workflow_summary": view.get("workflow_summary"),
+            "workflow_selection_required": view["workflow_selection_required"],
+            "messages": messages,
+            "actions": self.actions.list(identifier),
+            "workflows": [],
+            "preparation": None,
+        }
         if "turn_progress" in view:
             result["turn_progress"] = view["turn_progress"]
-        result["messages"] = messages
-        result["actions"] = self.actions.list(identifier)
         # Summaries and previews are domain projections, not checkpoint storage.
         tasks = self.chat.preparation_tasks
+        if tasks is None:
+            raise ChatError("preparation_unavailable", "Preparation controls are unavailable.")
         result["workflows"] = tasks.perform(identifier, "list").get("data", {}).get("workflows", [])
         result["preparation"] = (
             tasks.perform(identifier, "show") if view.get("active_workflow_id") else None
         )
         return result
 
-    def chat_action(self, identifier, operation, payload):
-        expected = payload["expected_context"]
-        args = payload.get("arguments", {})
+    def chat_action(self, identifier: str, operation: str, payload: JsonObject) -> JsonObject:
+        request = TypeAdapter(BrowserChatAction).validate_python(payload)
+        expected = request["expected_context"]
+        args = request.get("arguments", {})
         if operation == "message":
             self.chat.send(
                 identifier,
-                payload["message"],
+                TypeAdapter(str).validate_python(request["message"]),
                 expected_context=expected,
-                catalogue_reference=payload.get("catalogue_reference"),
-                reply_language=payload.get("reply_language"),
+                catalogue_reference=request.get("catalogue_reference"),
+                reply_language=request.get("reply_language"),
             )
         elif operation == "continue":
             self.chat.continue_pending(identifier, expected_context=expected)
         elif operation == "select":
-            self.chat.select(identifier, payload["application_id"], expected_context=expected)
+            self.chat.select(
+                identifier,
+                TypeAdapter(str).validate_python(request["application_id"]),
+                expected_context=expected,
+            )
         elif operation == "preparation":
             result = self.chat.preparation_control(
                 identifier,
-                payload["operation"],
+                TypeAdapter(str).validate_python(request["operation"]),
                 args,
-                action_id=payload["action_id"],
+                action_id=request["action_id"],
                 expected_context=expected,
             )
             # Clarifications/errors carry preserved domain data and must be shown.
-            return {"result": result}
+            return json_object({"result": result})
         elif operation == "attach":
-            result = self.chat.saved_preparation_control(
+            saved_result = self.chat.saved_preparation_control(
                 identifier,
                 "attach_application_document",
                 args,
-                action_id=payload["action_id"],
+                action_id=request["action_id"],
                 expected_context=expected,
             )
-            return {"result": result}
+            return {"result": saved_result}
         elif operation in {"confirm_preference", "dismiss_preference"}:
             return self.chat.review_preference(
                 identifier,
-                **args,
+                token=TypeAdapter(str).validate_python(args["token"]),
+                proposal_message_id=TypeAdapter(str).validate_python(args["proposal_message_id"]),
                 confirmed=operation == "confirm_preference",
                 expected_context=expected,
-                action_id=payload["action_id"],
+                action_id=request["action_id"],
             )
         return {"session_id": identifier}
 
-    def register_upload(self, action_id, content, filename, kind):
+    def register_upload(
+        self,
+        action_id: str,
+        content: bytes,
+        filename: str,
+        kind: DocumentKind,
+    ) -> JsonObject:
         suffix = Path(filename).suffix.lower()
         if (
             not filename
@@ -412,13 +488,13 @@ class BrowserWorkspace:
             raise ChatError(
                 "invalid_document", "Select a nonempty PDF, DOCX, JPEG or PNG up to 20 MiB."
             )
-        payload = {
+        payload: JsonObject = {
             "filename": filename,
             "kind": kind,
             "digest": hashlib.sha256(content).hexdigest(),
         }
 
-        def save():
+        def save() -> DocumentView:
             inbox = private_directory(self.workspace / "inbox")
             # Never use a client filename as a path; each registration gets its
             # own directory, and only this temporary upload is removed afterward.
@@ -437,12 +513,12 @@ class BrowserWorkspace:
 
         return self.mutate(action_id, "documents", "upload", payload, save)
 
-    def download(self, identifier):
+    def download(self, identifier: str) -> tuple[Path, str]:
         document, store = self.local_document(UUID(identifier))
         store.verify(document)
         return store.path_for(document), document.filename
 
-    def local_document(self, identifier):
+    def local_document(self, identifier: UUID) -> tuple[Document, LocalDocumentStore]:
         if not self.applications.path.exists():
             raise RecordNotFound("The document was not found.")
         with self.workflow() as service:

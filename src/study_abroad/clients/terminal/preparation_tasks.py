@@ -3,6 +3,10 @@
 import json
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.agent.contracts import JsonObject
+from study_abroad.application.preparation_views import PreparationControlResult
+from study_abroad.application.sessions import ChatSessions
+from study_abroad.domain.json_data import json_object
 
 COMMANDS = {
     "/workflows": "list",
@@ -18,21 +22,31 @@ COMMANDS = {
 }
 
 
-def control(runtime, session_id, operation, arguments=None, *, action_id=None):
+def control(
+    runtime: ChatSessions,
+    session_id: str,
+    operation: str,
+    arguments: JsonObject | None = None,
+    *,
+    action_id: str | None = None,
+) -> PreparationControlResult:
     if arguments is not None and not isinstance(arguments, dict):
         raise ChatError("invalid_arguments", "Supply a JSON object for workflow arguments.")
     arguments = dict(arguments or {})
     if operation in {"answer", "retry", "save", "revise", "continue", "refresh"}:
-        summary = runtime.view(session_id).get("workflow_summary") or {}
-        for key in ("workflow_id", "workflow_revision"):
-            arguments.setdefault(key, summary.get(key))
+        summary = runtime.view(session_id).get("workflow_summary")
+        arguments.setdefault("workflow_id", summary["workflow_id"] if summary else None)
+        arguments.setdefault("workflow_revision", summary["workflow_revision"] if summary else None)
         if operation == "answer":
-            pending = summary.get("pending_clarification") or {}
-            arguments.setdefault("question_revision", pending.get("question_revision"))
+            pending = json_object(summary).get("pending_clarification") if summary else None
+            revision = pending.get("question_revision") if isinstance(pending, dict) else None
+            arguments.setdefault("question_revision", revision)
     return runtime.preparation_control(session_id, operation, arguments, action_id=action_id)
 
 
-def run_task_control(command, argument, *, runtime, session_id):
+def run_task_control(
+    command: str, argument: str, *, runtime: ChatSessions, session_id: str
+) -> bool:
     if command not in COMMANDS:
         return False
     operation = COMMANDS[command]

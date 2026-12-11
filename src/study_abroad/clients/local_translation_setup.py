@@ -21,7 +21,7 @@ FILES = (
 )
 
 
-def install(archive=None):
+def install(archive: str | Path | None = None) -> None:
     if installed():
         return
     MODEL_DIR.parent.mkdir(parents=True, exist_ok=True)

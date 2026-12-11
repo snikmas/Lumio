@@ -10,7 +10,7 @@ from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.infrastructure.tracing import LangSmithTracing
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument(

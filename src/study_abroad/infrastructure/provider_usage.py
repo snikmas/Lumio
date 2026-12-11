@@ -1,29 +1,45 @@
 """Allowlisted token counters; missing data is never an implicit zero."""
 
+from typing import TypedDict
+
 # Native JSON numbers must be exact across the Python/JavaScript boundary.
 MAX_COUNTER = 2**53 - 1
+
+
+class UsageSnapshot(TypedDict):
+    calls: int
+    totals: dict[str, int]
+    coverage: dict[str, int]
+
+
 COUNTERS = ("input_tokens", "output_tokens", "cached_input_tokens", "reasoning_output_tokens")
 
 
-def validated_usage(value, *, format="codex"):
+def validated_usage(value: object, *, format: str = "codex") -> dict[str, int]:
     if not isinstance(value, dict):
         return {}
     names = COUNTERS if format == "codex" else ("input", "output", "cacheRead", "cacheWrite")
-    if any(
-        key in value and (type(value[key]) is not int or not 0 <= value[key] <= MAX_COUNTER)
-        for key in names
-    ):
-        return {}
+    counts: dict[str, int] = {}
+    for key in names:
+        if key in value:
+            count: object = value[key]
+            if (
+                not isinstance(count, int)
+                or type(count) is not int
+                or not 0 <= count <= MAX_COUNTER
+            ):
+                return {}
+            counts[key] = count
     if format == "codex":
-        result = {key: value[key] for key in names if key in value}
+        result = {key: counts[key] for key in names if key in counts}
     else:
         # OMP input, cacheRead and cacheWrite are disjoint, not a total plus cache.
-        result = {"output_tokens": value["output"]} if "output" in value else {}
-        if all(key in value for key in ("input", "cacheRead", "cacheWrite")):
-            incoming = value["input"] + value["cacheRead"] + value["cacheWrite"]
-            if incoming > MAX_COUNTER:
+        result = {"output_tokens": counts["output"]} if "output" in counts else {}
+        if all(key in counts for key in ("input", "cacheRead", "cacheWrite")):
+            total_input = counts["input"] + counts["cacheRead"] + counts["cacheWrite"]
+            if total_input > MAX_COUNTER:
                 return {}
-            result.update(input_tokens=incoming, cached_input_tokens=value["cacheRead"])
+            result.update(input_tokens=total_input, cached_input_tokens=counts["cacheRead"])
         # OMP's output counter does not establish a separate reasoning count.
     incoming = result.get("input_tokens")
     cached = result.get("cached_input_tokens")
@@ -41,16 +57,16 @@ def validated_usage(value, *, format="codex"):
 class TurnUsage:
     """Count leaf model requests once, with per-counter coverage."""
 
-    def __init__(self):
+    def __init__(self) -> None:
         self.calls = 0
         self.totals: dict[str, int] = dict.fromkeys(COUNTERS, 0)
         self.coverage: dict[str, int] = dict.fromkeys(COUNTERS, 0)
 
-    def add(self, usage):
+    def add(self, usage: object) -> None:
         self.calls += 1
         for key, count in validated_usage(usage).items():
             self.totals[key] += count
             self.coverage[key] += 1
 
-    def snapshot(self):
+    def snapshot(self) -> UsageSnapshot:
         return {"calls": self.calls, "totals": dict(self.totals), "coverage": dict(self.coverage)}

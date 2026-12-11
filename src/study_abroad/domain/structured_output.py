@@ -1,13 +1,21 @@
 """JSON schema normalization shared by structured model responses."""
 
+from pydantic import JsonValue
 
-def strict_schema(schema: dict) -> dict:
+from study_abroad.domain.json_data import JsonObject
+
+
+def strict_schema(schema: JsonObject) -> JsonObject:
     """Make a newly generated schema require every property, including nullable ones."""
-    def strict(node):
+
+    def strict(node: JsonValue) -> None:
         if isinstance(node, dict):
             node.pop("default", None)
             if node.get("type") == "object":
-                node["required"] = list(node.get("properties", {}))
+                properties = node.get("properties", {})
+                if not isinstance(properties, dict):
+                    raise ValueError("Object schema properties must be a mapping")
+                node["required"] = list(properties)
                 node["additionalProperties"] = False
             for value in node.values():
                 strict(value)

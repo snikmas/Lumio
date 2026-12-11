@@ -11,6 +11,8 @@ Credentials, environment files, unregistered inbox files and process locks are
 excluded. Unknown application state is refused rather than silently omitted.
 """
 
+from __future__ import annotations
+
 import ctypes
 import errno
 import fcntl
@@ -23,9 +25,11 @@ import stat
 import tempfile
 import time
 import zipfile
+from collections.abc import Iterator
 from contextlib import ExitStack, closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path, PurePosixPath
+from typing import IO, TYPE_CHECKING, Literal, NotRequired, TypedDict
 from uuid import UUID
 
 from study_abroad.infrastructure.documents import (
@@ -36,6 +40,29 @@ from study_abroad.infrastructure.documents import (
 from study_abroad.infrastructure.documents import (
     MAX_BYTES as MAX_DOCUMENT_BYTES,
 )
+
+if TYPE_CHECKING:
+    from pydantic import JsonValue
+
+    from study_abroad.domain.json_data import JsonObject
+
+type ArchiveKind = Literal["sqlite", "original", "export", "registration", "public_evidence"]
+
+
+class FileDigest(TypedDict):
+    size: int
+    sha256: str
+
+
+class ArchiveEntry(FileDigest):
+    kind: ArchiveKind
+
+
+class ArchiveReceipt(TypedDict):
+    files: int
+    bytes: int
+    consistency: NotRequired[str]
+
 
 FORMAT = "lumio-offline-workspace-v1"
 MANIFEST = "manifest.json"
@@ -64,7 +91,7 @@ class ArchiveError(ValueError):
     """A safe recovery precondition failed; no existing destination is replaced."""
 
 
-def safe_path(path):
+def safe_path(path: Path | str) -> Path:
     """Reject symlink components without resolving through them."""
     path = Path(os.path.abspath(path))
     for part in (path, *path.parents):
@@ -73,7 +100,7 @@ def safe_path(path):
     return path
 
 
-def _name(value):
+def _name(value: object) -> str:
     if not isinstance(value, str) or "\\" in value or "\x00" in value:
         raise ArchiveError("Invalid archive path.")
     parts = value.split("/")
@@ -84,7 +111,7 @@ def _name(value):
     return value
 
 
-def _kind(name):
+def _kind(name: str) -> ArchiveKind:
     _name(name)
     if name in DATABASES:
         return "sqlite"
@@ -100,7 +127,7 @@ def _kind(name):
 
 
 @contextmanager
-def workspace_lock(workspace, *, create=False):
+def workspace_lock(workspace: Path | str, *, create: bool = False) -> Iterator[Path]:
     workspace = safe_path(workspace)
     if create:
         workspace.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -124,7 +151,7 @@ def workspace_lock(workspace, *, create=False):
 
 
 @contextmanager
-def _legacy_locks(workspace):
+def _legacy_locks(workspace: Path) -> Iterator[None]:
     """Also reject observed active manual workers/turns, without claiming completeness."""
     paths = [workspace / "research-worker.lock", workspace / ".gmail-connection.lock"]
     for directory in (
@@ -151,8 +178,8 @@ def _legacy_locks(workspace):
         yield
 
 
-def _files(workspace):
-    result = []
+def _files(workspace: Path) -> list[tuple[str, Path, ArchiveKind]]:
+    result: list[tuple[str, Path, ArchiveKind]] = []
     ignored = {
         LOCK,
         "research-worker.lock",
@@ -173,7 +200,7 @@ def _files(workspace):
     }
     directories = {"chats", "originals", "exports", ".registration-recovery", "programme-evidence"}
 
-    def visit(directory):
+    def visit(directory: Path) -> None:
         for path in sorted(directory.iterdir()):
             name = path.relative_to(workspace).as_posix()
             # Do not open/stat credential files, even when someone put one here.
@@ -205,7 +232,7 @@ def _files(workspace):
     return result
 
 
-def _digest(path):
+def _digest(path: Path) -> FileDigest:
     digest, size = hashlib.sha256(), 0
     with path.open("rb") as stream:
         while block := stream.read(1024 * 1024):
@@ -216,11 +243,11 @@ def _digest(path):
     return {"size": size, "sha256": digest.hexdigest()}
 
 
-def _connect(path):
+def _connect(path: Path) -> sqlite3.Connection:
     return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)
 
 
-def _check_database(path):
+def _check_database(path: Path) -> None:
     try:
         with closing(_connect(path)) as db:
             if db.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
@@ -231,10 +258,10 @@ def _check_database(path):
         raise ArchiveError("Workspace database cannot be read as SQLite.") from None
 
 
-def _snapshot_database(source, destination):
+def _snapshot_database(source: Path, destination: Path) -> None:
     deadline = time.monotonic() + 30
 
-    def progress(status, remaining, total):
+    def progress(status: int, remaining: int, total: int) -> None:
         if time.monotonic() > deadline:
             raise ArchiveError("Database snapshot timed out; stop all clients and workers.")
 
@@ -249,7 +276,7 @@ def _snapshot_database(source, destination):
     _check_database(destination)
 
 
-def _copy_file(source, destination):
+def _copy_file(source: Path, destination: Path) -> None:
     fd = os.open(source, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0))
     with os.fdopen(fd, "rb") as incoming:
         before = os.fstat(incoming.fileno())
@@ -265,7 +292,7 @@ def _copy_file(source, destination):
             )
 
 
-def _copy_stream(incoming, outgoing, limit):
+def _copy_stream(incoming: IO[bytes], outgoing: IO[bytes], limit: int) -> None:
     copied = 0
     while block := incoming.read(min(1024 * 1024, limit - copied + 1)):
         copied += len(block)
@@ -274,8 +301,10 @@ def _copy_stream(incoming, outgoing, limit):
         outgoing.write(block)
 
 
-def _document_records(directory, manifest):
-    records = []
+def _document_records(
+    directory: Path, manifest: dict[str, ArchiveEntry]
+) -> list[tuple[str, JsonValue, bool]]:
+    records: list[tuple[str, JsonValue, bool]] = []
     database = directory / "applications.sqlite3"
     if database.exists():
         with closing(_connect(database)) as db:
@@ -298,17 +327,26 @@ def _document_records(directory, manifest):
     return records
 
 
-def _export_link(identifier, record, recovery):
+def _export_link(identifier: str, record: JsonObject, recovery: bool) -> tuple[str, int]:
     try:
-        draft_id = UUID(record["draft_id"])
+        draft_value = record["draft_id"]
+        if not isinstance(draft_value, str):
+            raise ValueError
+        draft_id = UUID(draft_value)
         version, format = record["draft_version"], record["format"]
         edition = record["renderer_edition"]
-        if type(version) is not int or not 0 < version <= 2**63 - 1 or format not in EXPORT_FORMATS:
+        if (
+            type(version) is not int
+            or not 0 < version <= 2**63 - 1
+            or not isinstance(format, str)
+            or format not in EXPORT_FORMATS
+        ):
             raise ValueError
         expected = export_document_id(draft_id, version, format)
         if (
             recovery
             or UUID(identifier) != expected
+            or not isinstance(record["document_id"], str)
             or UUID(record["document_id"]) != expected
             or record["relative_path"] != f"exports/{expected}.{format}"
             or record["filename"] != export_filename(draft_id, version, format)
@@ -325,12 +363,14 @@ def _export_link(identifier, record, recovery):
     return str(draft_id), version
 
 
-def _documents(directory, manifest, *, allow_unpublished_exports=False):
+def _documents(
+    directory: Path, manifest: dict[str, ArchiveEntry], *, allow_unpublished_exports: bool = False
+) -> set[str]:
     try:
         records = _document_records(directory, manifest)
     except (sqlite3.Error, json.JSONDecodeError, UnicodeDecodeError):
         raise ArchiveError("Stored document metadata cannot be validated.") from None
-    exports = {}
+    exports: dict[str, tuple[str, int]] = {}
     for identifier, record, recovery in records:
         if not isinstance(record, dict):
             raise ArchiveError("Invalid stored document metadata.")
@@ -351,6 +391,7 @@ def _documents(directory, manifest, *, allow_unpublished_exports=False):
             link = _export_link(identifier, record, recovery)
             if name in exports:
                 raise ArchiveError("Duplicate generated export records.")
+            assert isinstance(name, str)
             exports[name] = link
             kind = "export"
         elif not isinstance(name, str) or not ORIGINAL.fullmatch(name):
@@ -389,7 +430,7 @@ def _documents(directory, manifest, *, allow_unpublished_exports=False):
     return unpublished
 
 
-def backup(workspace, archive, *, stopped=False):
+def backup(workspace: Path | str, archive: Path | str, *, stopped: bool = False) -> ArchiveReceipt:
     if stopped is not True:
         raise ArchiveError(
             "Stop ALL Lumio clients and workers, then pass --stopped to acknowledge offline backup."
@@ -403,7 +444,7 @@ def backup(workspace, archive, *, stopped=False):
         files = _files(workspace)
         with tempfile.TemporaryDirectory(prefix="lumio-snapshot-") as temporary:
             snapshot = Path(temporary)
-            manifest = {}
+            manifest: dict[str, ArchiveEntry] = {}
             for name, source, kind in files:
                 destination = snapshot / name
                 destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
@@ -454,7 +495,7 @@ def backup(workspace, archive, *, stopped=False):
     }
 
 
-def _manifest(source):
+def _manifest(source: zipfile.ZipFile) -> dict[str, ArchiveEntry]:
     infos = source.infolist()
     names = [info.filename for info in infos]
     if len(infos) > MAX_FILES + 1 or len(names) != len(set(names)) or names.count(MANIFEST) != 1:
@@ -472,7 +513,7 @@ def _manifest(source):
             )
     if source.getinfo(MANIFEST).file_size > 4 * 1024 * 1024:
         raise ArchiveError("Archive manifest exceeds its size limit.")
-    metadata = json.loads(source.read(MANIFEST))
+    metadata: JsonValue = json.loads(source.read(MANIFEST))
     if (
         not isinstance(metadata, dict)
         or metadata.get("format") != FORMAT
@@ -482,21 +523,25 @@ def _manifest(source):
     files = metadata.get("files")
     if not isinstance(files, dict) or not files or set(files) != set(names) - {MANIFEST}:
         raise ArchiveError("Archive members do not match its manifest.")
+    result: dict[str, ArchiveEntry] = {}
     for name, entry in files.items():
+        if not isinstance(entry, dict):
+            raise ArchiveError("Invalid archive member metadata.")
+        size, checksum = entry.get("size"), entry.get("sha256")
         if (
-            not isinstance(entry, dict)
-            or entry.get("kind") != _kind(name)
-            or type(entry.get("size")) is not int
-            or entry["size"] < 0
-            or entry["size"] != source.getinfo(name).file_size
-            or not isinstance(entry.get("sha256"), str)
-            or not re.fullmatch(r"[a-f0-9]{64}", entry["sha256"])
+            entry.get("kind") != _kind(name)
+            or type(size) is not int
+            or size < 0
+            or size != source.getinfo(name).file_size
+            or not isinstance(checksum, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", checksum)
         ):
             raise ArchiveError("Invalid archive member metadata.")
-    return files
+        result[name] = {"size": size, "sha256": checksum, "kind": _kind(name)}
+    return result
 
 
-def _publish_restore(staging, destination):
+def _publish_restore(staging: Path, destination: Path) -> None:
     """Atomically publish a whole directory, including against a racing creator."""
     unsupported = "Restore needs Linux and a filesystem that supports exclusive rename."
     libc = ctypes.CDLL(None, use_errno=True)
@@ -515,7 +560,7 @@ def _publish_restore(staging, destination):
         raise ArchiveError(f"Restore could not publish the workspace: {os.strerror(error)}.")
 
 
-def restore(archive, destination):
+def restore(archive: Path | str, destination: Path | str) -> ArchiveReceipt:
     archive, destination = safe_path(archive), safe_path(destination)
     if destination.exists() or not destination.parent.is_dir():
         raise ArchiveError(

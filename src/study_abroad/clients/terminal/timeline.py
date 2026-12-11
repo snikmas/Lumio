@@ -1,8 +1,19 @@
 """One monotonic request timeline over the existing local observation stream."""
 
 import time
+from collections.abc import Callable
 from uuid import uuid4
 
+from pydantic import TypeAdapter
+
+from study_abroad.clients.terminal.contracts import (
+    ActivityEvent,
+    ChatMessage,
+    ChatView,
+    EventDisplay,
+    UsageSnapshot,
+    terminal_messages,
+)
 from study_abroad.clients.terminal.rendering import (
     show_detail,
     show_event,
@@ -14,15 +25,23 @@ from study_abroad.infrastructure.provider_usage import COUNTERS, TurnUsage
 
 
 class TurnTimeline:
-    def __init__(self, publish, *, route, scope="turn", after_message_id=None, clock=None):
+    def __init__(
+        self,
+        publish: EventDisplay,
+        *,
+        route: str,
+        scope: str = "turn",
+        after_message_id: str | None = None,
+        clock: Callable[[], float] | None = None,
+    ) -> None:
         self.publish = publish
         self.clock = clock or time.monotonic
         self.started = self.clock()
         self.identifier = str(uuid4())
         self.scope = scope
         self.usage = TurnUsage()
-        self.spans = {}
-        self.counted = set()
+        self.spans: dict[str | None, ActivityEvent] = {}
+        self.counted: set[str | None] = set()
         self.models = 0
         self.last_elapsed = 0.0
         self.record(
@@ -35,25 +54,25 @@ class TurnTimeline:
             }
         )
 
-    def record(self, event, *, content=None):
+    def record(self, event: ActivityEvent, *, content: str | None = None) -> None:
         elapsed = max(self.last_elapsed, self.clock() - self.started, 0.0)
         self.last_elapsed = elapsed
         event = {**event, "turn": self.identifier, "elapsed": elapsed}
         self.publish(event, content=content)
 
-    def message(self, role, message_id, content):
+    def message(self, role: str, message_id: str | None, content: str) -> None:
         if content:
             self.record(
                 {"kind": "message", "phase": "finish", "role": role, "message_id": message_id},
                 content=content,
             )
 
-    def observe(self, event):
-        event = dict(event)
+    def observe(self, event: ActivityEvent) -> None:
+        event = event.copy()
         span = event.get("span")
         if event["kind"] == "model":
             if event["phase"] == "start":
-                parent = self.spans.get(event.get("parent"), {})
+                parent: ActivityEvent = self.spans.get(event.get("parent"), {})
                 event["display"] = parent.get("kind") != "model"
                 if event["display"]:
                     if event.get("name") == "agent.model":
@@ -63,7 +82,8 @@ class TurnTimeline:
                         event["status"] = "running"
                 self.spans[span] = event
             else:
-                event["display"] = self.spans.get(span, {}).get("display", True)
+                previous: ActivityEvent = self.spans.get(span, {})
+                event["display"] = previous.get("display", True)
                 if event.get("leaf") and span not in self.counted:
                     self.counted.add(span)
                     self.usage.add(event.get("usage"))
@@ -71,7 +91,7 @@ class TurnTimeline:
             self.spans[span] = event
         self.record(event)
 
-    def finish(self, status, *, pending=False):
+    def finish(self, status: str, *, pending: bool = False) -> None:
         self.record(
             {
                 "kind": "turn",
@@ -84,20 +104,21 @@ class TurnTimeline:
         )
 
 
-def usage_lines(usage):
-    calls = usage["calls"]
+def usage_lines(usage: dict[str, int] | UsageSnapshot | None) -> tuple[str, str]:
+    snapshot = TypeAdapter(UsageSnapshot).validate_python(usage)
+    calls = snapshot["calls"]
     labels = ("Input", "Output", "Cached input", "Reasoning")
     values = []
     for key, label in zip(COUNTERS, labels, strict=True):
-        covered = usage["coverage"][key]
-        count = f"{usage['totals'][key]:,}" if covered else "not reported"
+        covered = snapshot["coverage"][key]
+        count = f"{snapshot['totals'][key]:,}" if covered else "not reported"
         if covered and covered < calls:
             count += f" (partial: {covered}/{calls} calls)"
         values.append(f"{label}: {count}")
     return (" · ".join(values[:2]), " · ".join(values[2:]))
 
 
-def show_timeline_event(event, *, content=None):
+def show_timeline_event(event: ActivityEvent, *, content: str | None = None) -> None:
     kind, phase = event["kind"], event["phase"]
     elapsed = event.get("elapsed")  # Legacy activity never receives invented timing.
     if kind == "message":
@@ -144,7 +165,7 @@ def show_timeline_event(event, *, content=None):
             show_event("tool-call", event["name"], elapsed=elapsed)
         else:
             status = "failed" if phase == "error" else "completed"
-            parts = [event["name"], status]
+            parts: list[str] = [event["name"], status]
             if phase == "error":
                 parts.append(event.get("code") or "operation_failed")
             if type(event.get("count")) is int:
@@ -154,26 +175,26 @@ def show_timeline_event(event, *, content=None):
             show_event("tool-message", " · ".join(parts), elapsed=elapsed)
 
 
-def visible_messages(view):
+def visible_messages(view: ChatView) -> list[ChatMessage]:
     """Match published chat replies; tool decisions remain available in /tools."""
     return [
         message
-        for message in view["messages"]
+        for message in terminal_messages(view)
         if message["type"] in {"human", "ai"}
         and message["data"]["content"]
         and not message["data"].get("tool_calls")
     ]
 
 
-def last_visible_message_id(view):
+def last_visible_message_id(view: ChatView) -> str | None:
     return next((message["data"].get("id") for message in reversed(visible_messages(view))), None)
 
 
-def show_history(view, events, display):
+def show_history(view: ChatView, events: list[ActivityEvent], display: EventDisplay) -> None:
     """Replay retained groups once; hydrate message references from checkpoints."""
     messages = visible_messages(view)
     positions = {m["data"].get("id"): i for i, m in enumerate(messages) if m["data"].get("id")}
-    groups = {}
+    groups: dict[str, list[ActivityEvent]] = {}
     legacy = []
     for event in events:
         if event.get("turn"):

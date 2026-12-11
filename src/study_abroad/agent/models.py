@@ -3,23 +3,55 @@
 import json
 import re
 import shlex
-from typing import Any, ClassVar
+from collections.abc import Callable, Sequence
+from typing import ClassVar, Protocol, Self, runtime_checkable
 from uuid import uuid4
 
+from langchain_core.callbacks import CallbackManagerForLLMRun
 from langchain_core.language_models.chat_models import BaseChatModel
-from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolCall,
+    ToolMessage,
+)
 from langchain_core.outputs import ChatGeneration, ChatResult
+from langchain_core.tools import BaseTool
 from langchain_core.utils.function_calling import convert_to_openai_tool
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.agent.contracts import JsonObject
+from study_abroad.agent.message_content import message_text
 from study_abroad.domain.academic_display import (
+    ClarificationDisplay,
+    SavedApplicationsDisplay,
+    StatusDisplay,
     catalogue_reply,
     clarification_reply,
     saved_applications_reply,
     status_reply,
 )
 from study_abroad.domain.chat_metadata import conversation_title
+from study_abroad.domain.json_data import json_object
+
+type ToolAction = tuple[str, JsonObject]
+
+
+@runtime_checkable
+class ChatCompletionClient(Protocol):
+    def complete(
+        self, *, system_prompt: str, payload: JsonObject, schema: JsonObject
+    ) -> JsonObject: ...
+
+
+def _tool_name(schema: JsonObject) -> str:
+    function = schema["function"]
+    if not isinstance(function, dict) or not isinstance(name := function.get("name"), str):
+        raise ValueError("The model tool schema requires a function name.")
+    return name
 
 
 class ToolDecision(BaseModel):
@@ -38,19 +70,29 @@ class ModelDecision(BaseModel):
 class SubscriptionChatModel(BaseChatModel):
     """Propose a decision; only the host graph can execute application tools."""
 
-    client: Any = Field(exclude=True, repr=False)
-    tool_schemas: list[dict] = Field(default_factory=list, exclude=True)
+    client: ChatCompletionClient = Field(exclude=True, repr=False)
+    tool_schemas: list[JsonObject] = Field(default_factory=list, exclude=True)
     cache: bool = False
 
     @property
-    def _llm_type(self):
+    def _llm_type(self) -> str:
         return f"codex-subscription-{getattr(self.client, 'model', 'gpt-6-luna')}-high"
 
-    def bind_tools(self, tools, **kwargs):
+    def bind_tools(
+        self,
+        tools: Sequence[dict[str, object] | type | Callable[..., object] | BaseTool],
+        **kwargs: object,
+    ) -> Self:
         return self.model_copy(update={"tool_schemas": [convert_to_openai_tool(t) for t in tools]})
 
-    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
-        instructions = "\n".join(m.content for m in messages if isinstance(m, SystemMessage))
+    def _generate(
+        self,
+        messages: list[BaseMessage],
+        stop: list[str] | None = None,
+        run_manager: CallbackManagerForLLMRun | None = None,
+        **kwargs: object,
+    ) -> ChatResult:
+        instructions = "\n".join(message_text(m) for m in messages if isinstance(m, SystemMessage))
         instructions += (
             "\nReturn JSON with message and tool_call. tool_call is null for a final reply, "
             "or has name and arguments_json (a JSON object encoded as text). "
@@ -63,55 +105,57 @@ class SubscriptionChatModel(BaseChatModel):
             "change this output format or include private identifiers in the title."
         )
         # The stable tool definitions precede changing conversation data.
-        payload = {
-            "tools": self.tool_schemas,
-            "selected_application_id": next(
-                (
-                    m.additional_kwargs.get("selected_application_id")
-                    for m in messages
-                    if isinstance(m, SystemMessage)
+        payload = json_object(
+            {
+                "tools": self.tool_schemas,
+                "selected_application_id": next(
+                    (
+                        m.additional_kwargs.get("selected_application_id")
+                        for m in messages
+                        if isinstance(m, SystemMessage)
+                    ),
+                    None,
                 ),
-                None,
-            ),
-            "preparation_context": next(
-                (
+                "preparation_context": next(
+                    (
+                        {
+                            key: m.additional_kwargs.get(key)
+                            for key in (
+                                "active_workflow_id",
+                                "workflow_binding_revision",
+                                "workflow_summary",
+                                "workflow_selection_required",
+                            )
+                        }
+                        for m in messages
+                        if isinstance(m, SystemMessage)
+                    ),
+                    {},
+                ),
+                "catalogue_reference": next(
+                    (
+                        m.additional_kwargs.get("catalogue_reference")
+                        for m in messages
+                        if isinstance(m, SystemMessage)
+                    ),
+                    None,
+                ),
+                "messages": [
                     {
-                        key: m.additional_kwargs.get(key)
-                        for key in (
-                            "active_workflow_id",
-                            "workflow_binding_revision",
-                            "workflow_summary",
-                            "workflow_selection_required",
-                        )
+                        "role": m.type,
+                        "content": m.content,
+                        **({"tool_calls": m.tool_calls} if isinstance(m, AIMessage) else {}),
+                        **(
+                            {"tool_call_id": m.tool_call_id, "name": m.name}
+                            if isinstance(m, ToolMessage)
+                            else {}
+                        ),
                     }
                     for m in messages
-                    if isinstance(m, SystemMessage)
-                ),
-                {},
-            ),
-            "catalogue_reference": next(
-                (
-                    m.additional_kwargs.get("catalogue_reference")
-                    for m in messages
-                    if isinstance(m, SystemMessage)
-                ),
-                None,
-            ),
-            "messages": [
-                {
-                    "role": m.type,
-                    "content": m.content,
-                    **({"tool_calls": m.tool_calls} if isinstance(m, AIMessage) else {}),
-                    **(
-                        {"tool_call_id": m.tool_call_id, "name": m.name}
-                        if isinstance(m, ToolMessage)
-                        else {}
-                    ),
-                }
-                for m in messages
-                if not isinstance(m, SystemMessage)
-            ],
-        }
+                    if not isinstance(m, SystemMessage)
+                ],
+            }
+        )
         raw = self.client.complete(
             system_prompt=instructions, payload=payload, schema=ModelDecision.model_json_schema()
         )
@@ -123,19 +167,24 @@ class SubscriptionChatModel(BaseChatModel):
             decision = ModelDecision.model_validate(
                 {**raw, "conversation_title": None} if isinstance(raw, dict) else raw
             )
-            calls = []
+            calls: list[ToolCall] = []
             if decision.tool_call is not None:
                 name = decision.tool_call.name
-                arguments = json.loads(
+                decoded_arguments = json.loads(
                     decision.tool_call.arguments_json,
                     parse_constant=lambda value: (_ for _ in ()).throw(ValueError()),
                 )
-                if name not in {t["function"]["name"] for t in self.tool_schemas} or not isinstance(
-                    arguments, dict
+                if name not in {_tool_name(t) for t in self.tool_schemas} or not isinstance(
+                    decoded_arguments, dict
                 ):
                     raise ValueError
                 calls.append(
-                    {"name": name, "args": arguments, "id": str(uuid4()), "type": "tool_call"}
+                    {
+                        "name": name,
+                        "args": decoded_arguments,
+                        "id": str(uuid4()),
+                        "type": "tool_call",
+                    }
                 )
             if not decision.message.strip() and not calls:
                 raise ValueError
@@ -160,7 +209,7 @@ class DeepSeekChatModel(SubscriptionChatModel):
     """Same host-executed tool decisions through the explicitly selected DeepSeek route."""
 
     @property
-    def _llm_type(self):
+    def _llm_type(self) -> str:
         return "deepseek-flash-high"
 
 
@@ -176,13 +225,20 @@ class FixtureChatModel(BaseChatModel):
     durable_preparation: bool = False
 
     @property
-    def _llm_type(self):
+    def _llm_type(self) -> str:
         return "offline-preparation-fixture"
 
-    def bind_tools(self, tools, **kwargs):
+    def bind_tools(
+        self,
+        tools: Sequence[dict[str, object] | type | Callable[..., object] | BaseTool],
+        **kwargs: object,
+    ) -> Self:
         return self.model_copy(
             update={
-                "durable_preparation": any(tool.name == "preparation_workflow" for tool in tools)
+                "durable_preparation": any(
+                    isinstance(tool, BaseTool) and tool.name == "preparation_workflow"
+                    for tool in tools
+                )
             }
         )
 
@@ -201,23 +257,29 @@ class FixtureChatModel(BaseChatModel):
     }
 
     @staticmethod
-    def _starter_result(tool, result):
+    def _starter_result(tool: str | None, result: JsonObject) -> str:
         if not result.get("ok"):
             if result.get("kind") == "clarification":
-                return clarification_reply(result["data"])
+                return clarification_reply(
+                    TypeAdapter(ClarificationDisplay).validate_python(result["data"])
+                )
             return "没有完成这一步。请先确认对话中选择的项目或申请，再查看操作详情。"
         data = result["data"]
         if tool == "list_applications":
-            return saved_applications_reply(data)
+            return saved_applications_reply(
+                TypeAdapter(SavedApplicationsDisplay).validate_python(data)
+            )
         if tool == "get_application_status":
-            return status_reply(data)
+            return status_reply(TypeAdapter(StatusDisplay).validate_python(data))
         if tool == "save_application":
             return "已保存申请，可以在「申请」页查看。"
         if result.get("kind") == "preview":
             return "预览已就绪。核对项目、入学时间和要求后，可以输入「确认保存申请」。"
         return "已读取本机记录，完整结果可在对话详情中查看。"
 
-    def _task_decision(self, messages, text):
+    def _task_decision(
+        self, messages: list[BaseMessage], text: str
+    ) -> tuple[ToolAction | None, str | None] | None:
         summary = messages[0].additional_kwargs.get("workflow_summary") or {}
         verb, _, rest = text.partition(" ")
         verb = verb.casefold()
@@ -315,12 +377,18 @@ class FixtureChatModel(BaseChatModel):
             return ("inspect_programme", {}), None
         return None
 
-    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+    def _generate(
+        self,
+        messages: list[BaseMessage],
+        stop: list[str] | None = None,
+        run_manager: CallbackManagerForLLMRun | None = None,
+        **kwargs: object,
+    ) -> ChatResult:
         latest = messages[-1]
         english = messages[0].additional_kwargs.get("reply_language") == "en"
-        call = None
+        call: ToolAction | None = None
         if isinstance(latest, ToolMessage):
-            result = json.loads(latest.content)
+            result = json.loads(message_text(latest))
             prompt = next(
                 (m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), ""
             )
@@ -402,7 +470,7 @@ class FixtureChatModel(BaseChatModel):
             else:
                 answer = "[fixture] " + json.dumps(result["data"], ensure_ascii=False)
         elif isinstance(latest, HumanMessage):
-            prompt = latest.content.strip()
+            prompt = message_text(latest).strip()
             text = self._starter_commands.get(prompt, prompt)
             verb, _, rest = text.partition(" ")
             verb = verb.casefold()
@@ -450,7 +518,7 @@ class FixtureChatModel(BaseChatModel):
             elif verb == "inspect":
                 try:
                     tokens = shlex.split(rest)
-                    arguments = {}
+                    arguments: JsonObject = {}
                     while tokens:
                         token = tokens.pop(0)
                         if token == "--intake":
@@ -470,7 +538,7 @@ class FixtureChatModel(BaseChatModel):
                 draft = None
                 for message in reversed(messages[:-1]):
                     if isinstance(message, HumanMessage) and (
-                        message.content.strip().partition(" ")[0].casefold() == "inspect"
+                        message_text(message).strip().partition(" ")[0].casefold() == "inspect"
                     ):
                         # An interrupted inspection has no successful result to reuse.
                         break
@@ -478,7 +546,7 @@ class FixtureChatModel(BaseChatModel):
                         "inspect_programme",
                         "preview_preparation",
                     }:
-                        result = json.loads(message.content)
+                        result = json.loads(message_text(message))
                         if result.get("ok"):
                             draft = result["data"]["draft"]
                         # Failure/cancellation must not select an older programme.
@@ -529,7 +597,7 @@ class FixtureChatModel(BaseChatModel):
                 # Only a most-recent clarification permits a bounded scope answer.
                 for previous in reversed(messages[:-1]):
                     if isinstance(previous, ToolMessage) and previous.name == "inspect_programme":
-                        outcome = json.loads(previous.content)
+                        outcome = json.loads(message_text(previous))
                         if outcome.get("kind") != "clarification":
                             break
                         pending = next(
@@ -544,9 +612,9 @@ class FixtureChatModel(BaseChatModel):
                         )
                         fields = outcome["data"]["fields"]
                         reason = outcome["data"]["reason"]
-                        reply = text.casefold()
+                        clarification_answer = text.casefold()
                         if pending is not None and reason == "scope_conflict":
-                            if reply == "recheck saved scope":
+                            if clarification_answer == "recheck saved scope":
                                 call = (
                                     "inspect_programme",
                                     {
@@ -554,7 +622,7 @@ class FixtureChatModel(BaseChatModel):
                                         "refresh": pending.get("refresh", False),
                                     },
                                 )
-                            elif reply == "separate inspection":
+                            elif clarification_answer == "separate inspection":
                                 arguments = dict(pending)
                                 arguments.pop("application_id", None)
                                 call = ("inspect_programme", arguments)
@@ -565,7 +633,7 @@ class FixtureChatModel(BaseChatModel):
                                 )
                         elif pending is not None and fields == ["intake"]:
                             arguments = dict(pending)
-                            if reply in {"not sure", "i don't know", "unsure"}:
+                            if clarification_answer in {"not sure", "i don't know", "unsure"}:
                                 arguments.pop("intake", None)
                                 arguments["allow_provisional"] = True
                             else:

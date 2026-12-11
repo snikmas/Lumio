@@ -12,12 +12,12 @@ from study_abroad.infrastructure.private_files import private_directory, private
 PROVIDERS = ("codex-subscription-sol", "codex-subscription", "deepseek", "fixture")
 
 
-def xdg(name, fallback):
+def xdg(name: str, fallback: str) -> Path:
     value = os.environ.get(name)
     return Path(value) if value and Path(value).is_absolute() else Path.home() / fallback
 
 
-def hosts(text):
+def hosts(text: str) -> list[str]:
     values = sorted(set(text.lower().replace(",", " ").split()))
     if not values or any(
         len(value) > 253
@@ -45,17 +45,17 @@ class Preferences:
     activity: bool = True
 
     @property
-    def active_workspace(self):
+    def active_workspace(self) -> Path:
         return Path(self.fixture_workspace if self.provider == "fixture" else self.workspace)
 
 
 class PreferenceStore:
-    def __init__(self):
+    def __init__(self) -> None:
         self.path = xdg("XDG_CONFIG_HOME", ".config") / "lumio/terminal.json"
-        self.warning = None
+        self.warning: str | None = None
         self.damaged = False
 
-    def load(self):
+    def load(self) -> tuple[Preferences, bool]:
         if not self.path.exists() and not self.path.is_symlink():
             return Preferences(), True
         private_file(self.path)
@@ -93,7 +93,7 @@ class PreferenceStore:
             )
             return Preferences(), False
 
-    def save(self, prefs, *, reset=False):
+    def save(self, prefs: Preferences, *, reset: bool = False) -> None:
         if self.damaged and not reset:
             return  # Never silently replace malformed preferences.
         private_directory(self.path.parent)

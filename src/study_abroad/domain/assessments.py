@@ -1,11 +1,25 @@
 """Bounded AI opinions; references establish scope, not institutional endorsement."""
 
-from typing import Annotated, Literal
+from collections.abc import Mapping
+from typing import Annotated, Literal, Self, TypedDict
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints, TypeAdapter
 
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.structured_output import strict_schema
+
+
+class AssessmentOpportunity(TypedDict):
+    id: str
+
+
+class AssessmentScope(TypedDict):
+    allowed_source_refs: dict[str, JsonValue]
+    opportunities: list[AssessmentOpportunity]
+
+
+_scope = TypeAdapter(AssessmentScope)
 
 AssessmentKind = Literal["matches", "profile_review", "writing_review", "writing_outline"]
 Perspective = Literal["balanced", "sceptical", "opportunity", "fit_story"]
@@ -72,12 +86,13 @@ class AssessmentResult(Output):
     rubric: list[RubricItem] = Field(default_factory=list, max_length=16)
 
     @classmethod
-    def provider_schema(cls):
+    def provider_schema(cls) -> JsonObject:
         """Codex strict structured output requires every object property explicitly."""
         return strict_schema(cls.model_json_schema())
 
-    def validate_scope(self, kind, payload):
+    def validate_scope(self, kind: AssessmentKind, payload: Mapping[str, JsonValue]) -> Self:
         """Reject invented references/identities and incomplete kind-specific results."""
+        scope = _scope.validate_python(payload)
         sections = {
             "readers": "profile_review",
             "matches": "matches",
@@ -87,8 +102,8 @@ class AssessmentResult(Output):
         }
         if any(getattr(self, section) and kind != owner for section, owner in sections.items()):
             raise ValueError("Output contains sections from another assessment kind")
-        allowed = payload["allowed_source_refs"]
-        selected = {item["id"] for item in payload["opportunities"]}
+        allowed = scope["allowed_source_refs"]
+        selected = {item["id"] for item in scope["opportunities"]}
         matches = [str(item.opportunity_id) for item in self.matches]
         if not self.summary.strip() or len(matches) != len(set(matches)):
             raise ValueError("Invalid assessment")
@@ -109,7 +124,7 @@ class AssessmentResult(Output):
             not self.outline or any(not section.points for section in self.outline)
         ):
             raise ValueError("Writing outline needs sections and points")
-        citations = [*self.evidence, *self.concerns]
+        citations: list[Evidence | RequirementAssessment] = [*self.evidence, *self.concerns]
         for reader in self.readers:
             citations.extend(reader.evidence)
             citations.extend(reader.concerns)

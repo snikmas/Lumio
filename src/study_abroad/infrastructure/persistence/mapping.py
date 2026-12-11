@@ -2,9 +2,11 @@
 
 from study_abroad.domain.models import (
     ApplicationDraft,
+    FeeEstimate,
     NextAction,
     ProgrammeTarget,
     Requirement,
+    ScholarshipOpportunity,
     SourceEvidence,
 )
 from study_abroad.infrastructure.persistence.models import (
@@ -65,8 +67,8 @@ def row_to_draft(row: ApplicationDraftRow) -> ApplicationDraft:
         requirements_complete=row.requirements_complete,
         application_kind=row.application_kind,
         scholarship_target_id=row.scholarship_target_id,
-        fees=row.fees,
-        scholarships=row.scholarships,
+        fees=[FeeEstimate.model_validate(item) for item in row.fees],
+        scholarships=[ScholarshipOpportunity.model_validate(item) for item in row.scholarships],
         source_gaps=row.source_gaps,
         target=ProgrammeTarget.model_validate(row.target, from_attributes=True),
         next_action=NextAction.model_validate(row.next_action, from_attributes=True),

@@ -5,12 +5,13 @@ from copy import deepcopy
 from pathlib import Path
 
 from study_abroad.application.errors import SourceNotFound
+from study_abroad.domain.json_data import ModelData
 from study_abroad.domain.models import ApplicationDraft, SourceMode
 
 
 class FixtureProgrammeSource:
     def __init__(self, directory: Path) -> None:
-        self._records = {}
+        self._records: dict[str, ModelData] = {}
         paths = sorted(directory.glob("*.json"))
         if not paths:
             raise SourceNotFound("No programme fixtures found in the selected directory.")
@@ -24,7 +25,7 @@ class FixtureProgrammeSource:
                 raise ValueError("Multiple fixtures use the same programme URL.")
             self._records[url] = draft.model_dump()
 
-    def read(self, source_url: str) -> dict:
+    def read(self, source_url: str) -> ModelData:
         try:
             return deepcopy(self._records[source_url])
         except KeyError:

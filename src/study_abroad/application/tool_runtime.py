@@ -1,29 +1,44 @@
 """Explicit tool composition; no settings, credentials, or source-mode fallback."""
 
+from __future__ import annotations
+
+import builtins
 import os
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import TYPE_CHECKING, Unpack
 from uuid import UUID, uuid5
 
 from alembic.util.exc import CommandError
+from langchain_core.tools import BaseTool
 from sqlalchemy.exc import SQLAlchemyError
 
 from study_abroad.agent.tools import build_tools
 from study_abroad.application.errors import ApplicationStorageBusy, ApplicationStorageError
+from study_abroad.application.operation_context import OperationContext
+from study_abroad.application.ports import ProgrammeSource
 from study_abroad.application.programme_inspection import LiveProgrammeInspectionService
-from study_abroad.domain.models import ApplicationDraft
+from study_abroad.domain.json_data import JsonObject, json_object
+from study_abroad.domain.models import Application, ApplicationDraft
+from study_abroad.domain.workflow import TargetResolution, WorkflowStatus
 from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
 from study_abroad.infrastructure.persistence.database import (
     create_sqlite_engine,
     initialize_database,
     sqlite_storage_busy,
 )
+from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
+from study_abroad.infrastructure.providers.deepseek import DeepSeekClient
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
+
+if TYPE_CHECKING:
+    from study_abroad.application.workflow import WorkflowService
 
 
 # One development allowance across chat sessions and temporary application
 # workspaces. Tests can inject their own ledger without contacting a provider.
-def default_development_ledger():
+def default_development_ledger() -> Path:
     project = Path(__file__).resolve().parents[3]
     if (project / "pyproject.toml").is_file() and (project / "src/study_abroad").is_dir():
         # Preserve existing source installs' allowance, including web/terminal sharing.
@@ -48,13 +63,19 @@ DEEPSEEK_EXTRACTION_TIMEOUT_SECONDS = 180
 class WorkspaceApplications:
     """Open storage on demand; reads migrate existing databases but never create them."""
 
-    def __init__(self, path: Path, *, source_adapter=None, inspection_service=None):
+    def __init__(
+        self,
+        path: Path,
+        *,
+        source_adapter: ProgrammeSource | None = None,
+        inspection_service: LiveProgrammeInspectionService | None = None,
+    ) -> None:
         self.path = path
         self.source_adapter = source_adapter
         self.inspection_service = inspection_service
 
     @contextmanager
-    def _open(self, *, initialize: bool = False):
+    def _open(self, *, initialize: bool = False) -> Iterator[SQLiteApplicationRepository]:
         try:
             if not initialize and not self.path.is_file():
                 raise ApplicationStorageError("No workspace database exists at the selected path.")
@@ -73,11 +94,11 @@ class WorkspaceApplications:
         with self._open(initialize=True) as repository:
             return repository.save(draft)
 
-    def get(self, application_id: UUID):
+    def get(self, application_id: UUID) -> Application:
         with self._open() as repository:
             return repository.get(application_id)
 
-    def list(self):
+    def list(self) -> list[Application]:
         # A new workspace has no applications yet. stat() distinguishes absence
         # from inaccessible storage; existing invalid files still go through _open.
         try:
@@ -89,7 +110,7 @@ class WorkspaceApplications:
         with self._open() as repository:
             return repository.list()
 
-    def _workflow(self, repository):
+    def _workflow(self, repository: SQLiteApplicationRepository) -> WorkflowService:
         from study_abroad.application.workflow import WorkflowService
         from study_abroad.infrastructure.documents import LocalDocumentStore
         from study_abroad.infrastructure.persistence.workflow import SQLiteWorkflowRepository
@@ -104,15 +125,15 @@ class WorkspaceApplications:
             submission_adapter=None,
         )
 
-    def safe_save(self, draft: ApplicationDraft):
+    def safe_save(self, draft: ApplicationDraft) -> UUID | TargetResolution:
         with self._open(initialize=True) as repository:
             return self._workflow(repository).safe_save_application(draft)
 
-    def status(self, application_id: UUID):
+    def status(self, application_id: UUID) -> WorkflowStatus:
         with self._open() as repository:
             return self._workflow(repository).get_application_status(application_id)
 
-    def review_findings(self, application_id: UUID, version: int):
+    def review_findings(self, application_id: UUID, version: int) -> builtins.list[JsonObject]:
         from study_abroad.application.errors import WorkflowConflict
         from study_abroad.application.manual_source_review import application_reviews
         from study_abroad.infrastructure.persistence.preparation_workflows import (
@@ -144,14 +165,28 @@ class WorkspaceApplications:
                         "reviewed_intakes": receipt["reviewed_intakes"],
                     }
                 )
-            return reviews
+            return [json_object(review) for review in reviews]
 
-    def prepare_inquiry_draft(self, arguments, **context):
+    def prepare_inquiry_draft(
+        self, arguments: object, **context: Unpack[OperationContext]
+    ) -> JsonObject:
         from study_abroad.application.gmail_drafts import prepare_inquiry
 
-        return prepare_inquiry(self, arguments, **context)
+        return json_object(
+            prepare_inquiry(
+                self,
+                arguments,
+                action_id=context.get("action_id"),
+                selected_application_id=context.get("selected_application_id"),
+                chat_id=context.get("chat_id"),
+                expected_binding_revision=context.get("expected_binding_revision"),
+                permission_check=context.get("permission_check"),
+            )
+        )
 
-    def saved_preparation(self, operation, arguments, **context):
+    def saved_preparation(
+        self, operation: str, arguments: object, **context: Unpack[OperationContext]
+    ) -> JsonObject:
         from study_abroad.application.saved_preparation import SavedPreparationAccess, failure
         from study_abroad.infrastructure.persistence.preparation_workflows import (
             PreparationTransaction,
@@ -169,18 +204,21 @@ class WorkspaceApplications:
         except ApplicationStorageError:
             return failure("application_storage_error").model_dump(mode="json")
 
-    def portal_review(self, **context):
+    def portal_review(
+        self, **context: Unpack[OperationContext]
+    ) -> tuple[JsonObject, JsonObject | None]:
         from study_abroad.application.portal_assistant import read_portal_review
 
         @contextmanager
-        def access():
+        def access() -> Iterator[WorkflowService]:
             with self._open() as repository:
                 yield self._workflow(repository)
 
-        return read_portal_review(access, **context)
+        result, reference = read_portal_review(access, **context)
+        return json_object(result), json_object(reference) if reference is not None else None
 
 
-def fixture_tools(*, database: Path, fixtures: Path):
+def fixture_tools(*, database: Path, fixtures: Path) -> list[BaseTool]:
     source = FixtureProgrammeSource(fixtures)
     repository = WorkspaceApplications(database, source_adapter=source)
     return build_tools(
@@ -202,7 +240,7 @@ def live_inspection_service(
     source_hosts: list[str],
     budget_ledger: Path | None = None,
     search_provider: str = "none",
-):
+) -> LiveProgrammeInspectionService:
     from study_abroad.infrastructure.providers.codex_subscription import (
         SUBSCRIPTION_MODELS,
         CodexSubscriptionClient,
@@ -222,8 +260,10 @@ def live_inspection_service(
     if not hosts:
         raise ValueError("Live inspection requires explicit source hosts.")
     if provider in SUBSCRIPTION_MODELS:
-        client = CodexSubscriptionClient(model=SUBSCRIPTION_MODELS[provider])
-        route = client.route
+        client: CodexSubscriptionClient | DeepSeekClient = CodexSubscriptionClient(
+            model=SUBSCRIPTION_MODELS[provider]
+        )
+        route = "codex-subscription:" + SUBSCRIPTION_MODELS[provider] + ":high"
     elif provider == "deepseek":
         from study_abroad.infrastructure.providers.deepseek import DeepSeekClient
 
@@ -260,7 +300,7 @@ def live_tools(
     provider: str,
     budget_ledger: Path | None = None,
     search_provider: str = "none",
-):
+) -> list[BaseTool]:
     service = live_inspection_service(
         provider=provider,
         cache=cache,

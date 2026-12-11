@@ -1,11 +1,14 @@
 """Short preparation transactions share the application database and write reservation."""
 
+from collections.abc import Iterator
 from contextlib import contextmanager
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 from pydantic import ValidationError
 from sqlalchemy import select
 
+from study_abroad.application.preparation_stages import StageArtifact, StageName
 from study_abroad.application.preparation_workflows import (
     PreparationArtifact,
     PreparationWorkflow,
@@ -17,17 +20,19 @@ from study_abroad.infrastructure.persistence.models import (
     PreparationBindingRow,
     PreparationStageRow,
     PreparationWorkflowRow,
+    ResearchJobRow,
 )
 from study_abroad.infrastructure.persistence.workflow import (
     SQLiteWorkflowRepository,
     WorkflowTransaction,
 )
 
+if TYPE_CHECKING:
+    from study_abroad.application.tool_runtime import WorkspaceApplications
+
 
 class PreparationTransaction(WorkflowTransaction):
-    def active_chat_job(self, chat_id):
-        from study_abroad.infrastructure.persistence.models import ResearchJobRow
-
+    def active_chat_job(self, chat_id: UUID) -> ResearchJobRow | None:
         return self.session.scalar(
             select(ResearchJobRow).where(
                 ResearchJobRow.chat_id == chat_id,
@@ -35,9 +40,7 @@ class PreparationTransaction(WorkflowTransaction):
             )
         )
 
-    def active_job(self, workflow_id):
-        from study_abroad.infrastructure.persistence.models import ResearchJobRow
-
+    def active_job(self, workflow_id: UUID) -> ResearchJobRow | None:
         return self.session.scalar(
             select(ResearchJobRow).where(
                 ResearchJobRow.workflow_id == workflow_id,
@@ -45,9 +48,7 @@ class PreparationTransaction(WorkflowTransaction):
             )
         )
 
-    def has_research_job(self, workflow_id):
-        from study_abroad.infrastructure.persistence.models import ResearchJobRow
-
+    def has_research_job(self, workflow_id: UUID) -> bool:
         return (
             self.session.scalar(
                 select(ResearchJobRow.job_id)
@@ -74,7 +75,7 @@ class PreparationTransaction(WorkflowTransaction):
             )
         return workflow
 
-    def workflows(self, chat_id: UUID, *, limit=51):
+    def workflows(self, chat_id: UUID, *, limit: int | None = 51) -> list[PreparationWorkflow]:
         identifiers = self.session.scalars(
             select(PreparationWorkflowRow.workflow_id)
             .where(PreparationWorkflowRow.chat_id == chat_id)
@@ -83,7 +84,7 @@ class PreparationTransaction(WorkflowTransaction):
         ).all()
         return [self.load(chat_id, identifier) for identifier in identifiers]
 
-    def put_workflow(self, workflow: PreparationWorkflow, *, expected_revision: int | None):
+    def put_workflow(self, workflow: PreparationWorkflow, *, expected_revision: int | None) -> None:
         workflow = PreparationWorkflow.model_validate(workflow.model_dump())
         row = self.session.get(PreparationWorkflowRow, workflow.workflow_id)
         if row is None:
@@ -99,13 +100,13 @@ class PreparationTransaction(WorkflowTransaction):
         row.payload = workflow.model_dump(mode="json")
         self.session.flush()
 
-    def binding(self, chat_id: UUID):
+    def binding(self, chat_id: UUID) -> tuple[PreparationWorkflow | None, int]:
         row = self.session.get(PreparationBindingRow, chat_id)
         if row is None:
             return None, 0
         return self.load(chat_id, row.workflow_id), row.revision
 
-    def activate(self, chat_id: UUID, workflow_id: UUID, expected_revision: int):
+    def activate(self, chat_id: UUID, workflow_id: UUID, expected_revision: int) -> None:
         self.load(chat_id, workflow_id)
         row = self.session.get(PreparationBindingRow, chat_id)
         if (row.revision if row else 0) != expected_revision:
@@ -165,7 +166,7 @@ class PreparationTransaction(WorkflowTransaction):
             )
         return artifact
 
-    def put_artifact(self, artifact: PreparationArtifact):
+    def put_artifact(self, artifact: PreparationArtifact) -> None:
         artifact = PreparationArtifact.model_validate(artifact.model_dump())
         self.load(artifact.chat_id, artifact.workflow_id)
         self.session.add(
@@ -177,9 +178,7 @@ class PreparationTransaction(WorkflowTransaction):
         )
         self.session.flush()
 
-    def stages(self, workflow):
-        from study_abroad.application.preparation_stages import StageArtifact
-
+    def stages(self, workflow: PreparationWorkflow) -> dict[StageName, StageArtifact]:
         rows = self.session.scalars(
             select(PreparationStageRow).where(
                 PreparationStageRow.workflow_id == workflow.workflow_id,
@@ -213,9 +212,7 @@ class PreparationTransaction(WorkflowTransaction):
             result[artifact.stage] = artifact
         return result
 
-    def put_stage(self, artifact):
-        from study_abroad.application.preparation_stages import StageArtifact
-
+    def put_stage(self, artifact: StageArtifact) -> None:
         artifact = StageArtifact.model_validate(artifact.model_dump())
         self.load(artifact.chat_id, artifact.workflow_id)
         row = self.session.get(PreparationStageRow, artifact.artifact_id)
@@ -236,7 +233,9 @@ class PreparationTransaction(WorkflowTransaction):
         row.payload = artifact.model_dump(mode="json")
         self.session.flush()
 
-    def action(self, chat_id: UUID, action_id: str, fingerprint: str):
+    def action(
+        self, chat_id: UUID, action_id: str, fingerprint: str
+    ) -> PreparationActionRow | None:
         row = self.session.get(PreparationActionRow, (chat_id, action_id))
         if row is not None:
             if row.fingerprint != fingerprint:
@@ -246,7 +245,15 @@ class PreparationTransaction(WorkflowTransaction):
             self.load(chat_id, row.workflow_id)
         return row
 
-    def put_action(self, chat_id, action_id, fingerprint, workflow_id, *, status="done"):
+    def put_action(
+        self,
+        chat_id: UUID,
+        action_id: str,
+        fingerprint: str,
+        workflow_id: UUID,
+        *,
+        status: str = "done",
+    ) -> PreparationActionRow:
         row = PreparationActionRow(
             chat_id=chat_id,
             action_id=action_id,
@@ -260,15 +267,15 @@ class PreparationTransaction(WorkflowTransaction):
 
 
 class WorkspacePreparationRepository:
-    def __init__(self, applications):
+    def __init__(self, applications: "WorkspaceApplications") -> None:
         self.applications = applications
 
     @property
-    def exists(self):
+    def exists(self) -> bool:
         return self.applications.path.is_file()
 
     @contextmanager
-    def transaction(self, *, write=True):
+    def transaction(self, *, write: bool = True) -> Iterator[PreparationTransaction]:
         with self.applications._open(initialize=write) as applications:
             with SQLiteWorkflowRepository(applications.engine).transaction(write=write) as tx:
                 try:

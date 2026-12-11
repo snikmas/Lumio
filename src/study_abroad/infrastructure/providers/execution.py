@@ -1,6 +1,6 @@
 """Context-local permission checks for an owned provider invocation."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
 
@@ -8,7 +8,7 @@ _guard: ContextVar[Callable[[], None] | None] = ContextVar("provider_execution_g
 
 
 @contextmanager
-def provider_execution(guard: Callable[[], None]):
+def provider_execution(guard: Callable[[], None]) -> Iterator[None]:
     token = _guard.set(guard)
     try:
         yield

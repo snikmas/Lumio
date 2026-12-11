@@ -6,7 +6,8 @@ from datetime import date
 from functools import lru_cache
 from graphlib import CycleError, TopologicalSorter
 from pathlib import Path
-from typing import Literal
+from typing import Literal, Self
+from uuid import UUID
 
 from pydantic import Field, HttpUrl, model_validator
 
@@ -76,7 +77,7 @@ class ProgrammeDirectory(DomainModel):
     programmes: list[DirectoryProgramme]
 
     @model_validator(mode="after")
-    def check_coverage(self):
+    def check_coverage(self) -> Self:
         sources = {source.key: source for source in self.sources}
         if len(sources) != len(self.sources):
             raise ValueError("Duplicate programme directory source key")
@@ -111,7 +112,7 @@ class AcademicUnitDirectory(DomainModel):
     units: list[AcademicUnit]
 
     @model_validator(mode="after")
-    def check_attribution(self):
+    def check_attribution(self) -> Self:
         sources = {source.key: source for source in self.sources}
         if len(sources) != len(self.sources):
             raise ValueError("Duplicate academic unit source key")
@@ -163,7 +164,7 @@ def read_academic_units(
     return snapshot.model_copy(deep=True)
 
 
-def programme_directory_counts(profiles: Iterable[UniversityProfile]):
+def programme_directory_counts(profiles: Iterable[UniversityProfile]) -> dict[UUID, int]:
     paths = directory_files(DATA_PATH)
     counts = {}
     for profile in profiles:
@@ -181,13 +182,18 @@ def programme_directory_counts(profiles: Iterable[UniversityProfile]):
     return counts
 
 
-def directory_files(directory: Path):
+def directory_files(directory: Path) -> dict[UUID, Path]:
     return {identity(f"university:{path.stem}"): path for path in directory.glob("*.json")}
 
 
 # Retain all 165 institutions, including count and translated-display revisions.
 @lru_cache(maxsize=512)
-def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int, _names=None):
+def _read_snapshot(
+    path: Path,
+    official_domains: tuple[str, ...],
+    _mtime_ns: int,
+    _names: tuple[int, int] | None = None,
+) -> ProgrammeDirectory:
     snapshot = DirectorySnapshot.model_validate_json(path.read_bytes())
     if path.stem != snapshot.key:
         raise ValueError("Programme directory filename must match its university key")
@@ -215,7 +221,9 @@ def _read_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int
 
 
 @lru_cache(maxsize=256)
-def _read_academic_snapshot(path: Path, official_domains: tuple[str, ...], _mtime_ns: int):
+def _read_academic_snapshot(
+    path: Path, official_domains: tuple[str, ...], _mtime_ns: int
+) -> AcademicUnitDirectory:
     snapshot = AcademicUnitSnapshot.model_validate_json(path.read_bytes())
     if path.stem != snapshot.key:
         raise ValueError("Academic unit filename must match its university key")
@@ -244,7 +252,10 @@ def check_official_urls(
             or url.password
             or not (
                 url.host in exact_hosts
-                or any(url.host == domain or url.host.endswith(f".{domain}") for domain in domains)
+                or any(
+                    url.host == domain or (url.host or "").endswith(f".{domain}")
+                    for domain in domains
+                )
             )
         ):
             raise ValueError("Directory URLs must use the university's official HTTPS hosts")

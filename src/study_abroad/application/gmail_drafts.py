@@ -1,5 +1,18 @@
 """Local-only inquiry proposals under the chat's selected application and consent."""
 
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import TYPE_CHECKING
+
+from study_abroad.application.gmail_records import InquiryBody
+from study_abroad.application.operation_result import OperationResult
+from study_abroad.application.support_views import InquiryAction, InquiryReceipt
+from study_abroad.domain.json_data import JsonObject
+
+if TYPE_CHECKING:
+    from study_abroad.application.tool_runtime import WorkspaceApplications
+
 from uuid import NAMESPACE_URL, UUID, uuid5
 
 from pydantic import Field, ValidationError
@@ -32,14 +45,14 @@ class InquiryDraftRequest(ContractModel):
     attachments: list[InquiryAttachment] = Field(default_factory=list, max_length=5)
 
 
-def safe_inquiry_arguments(arguments):
+def safe_inquiry_arguments(arguments: object) -> JsonObject:
     try:
         return InquiryDraftRequest.model_validate(arguments).model_dump(mode="json")
     except (ValidationError, ValueError, TypeError):
         return {"invalid_arguments": True}
 
 
-def failure(code):
+def failure(code: str) -> OperationResult[InquiryReceipt]:
     messages = {
         "inquiry_context_required": "Use a consented chat with an explicitly selected application.",
         "context_conflict": (
@@ -79,15 +92,15 @@ def failure(code):
 
 
 def prepare_inquiry(
-    applications,
-    arguments,
+    applications: WorkspaceApplications,
+    arguments: object,
     *,
-    action_id,
-    chat_id,
-    selected_application_id,
-    expected_binding_revision,
-    permission_check,
-):
+    action_id: str | None = None,
+    chat_id: UUID | str | None = None,
+    selected_application_id: UUID | str | None = None,
+    expected_binding_revision: int | None = None,
+    permission_check: Callable[[], None] | None = None,
+) -> OperationResult[InquiryReceipt]:
     # Import here to avoid importing the model graph while composing its tools.
     from study_abroad.agent.chat import ChatError
 
@@ -120,20 +133,27 @@ def prepare_inquiry(
                 GmailPilot._application(MailTx(base), app_id)
                 permission_check()
                 tx = MailTx(base)
-                previous = tx.get("inquiry_action:" + action_key)
+                previous = tx.record("inquiry_action:" + action_key, InquiryAction)
                 if previous:
                     if previous["fingerprint"] != fingerprint:
                         return failure("action_conflict")
                     return previous["result"]
-                payload = request.model_dump(
-                    mode="json", exclude={"application_id", "expected_application_version"}
-                )
-                payload["application_version"] = request.expected_application_version
+                payload: InquiryBody = {
+                    "application_version": request.expected_application_version,
+                    "question": request.question,
+                    "recipient": request.recipient,
+                    "subject": request.subject,
+                    "body": request.body,
+                    "attachments": [
+                        {"document_id": str(item.document_id), "version": item.version}
+                        for item in request.attachments
+                    ],
+                }
                 identifier = str(uuid5(NAMESPACE_URL, "lumio:inquiry-draft:" + action_key))
                 row = GmailPilot.save_local_draft(
                     tx, service, app_id, payload, identifier, permission_check=permission_check
                 )
-                result = {
+                result: OperationResult[InquiryReceipt] = {
                     "ok": True,
                     "data": {
                         "application_id": app_id,

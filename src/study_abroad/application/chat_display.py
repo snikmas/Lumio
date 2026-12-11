@@ -2,7 +2,14 @@
 
 import json
 
+from pydantic import TypeAdapter
+
+from study_abroad.application.readback_views import ReadbackDocument, ReadbackReceipt
+from study_abroad.application.session_views import SerializedMessage
 from study_abroad.domain.academic_display import (
+    ClarificationDisplay,
+    SavedApplicationsDisplay,
+    StatusDisplay,
     catalogue_reply,
     chinese_name,
     clarification_reply,
@@ -12,7 +19,7 @@ from study_abroad.domain.academic_display import (
 )
 
 
-def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
+def chinese_readback(text: str, previous: SerializedMessage, *, fixture: bool) -> str | None:
     if not isinstance(text, str):
         return None
     if text == "Pending work stopped.":
@@ -28,7 +35,9 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
 
     try:
         message = previous["data"]
-        result = json.loads(message["content"])
+        result = TypeAdapter(ReadbackReceipt).validate_json(
+            TypeAdapter(str).validate_python(message["content"])
+        )
         name = message.get("name")
         data = result.get("data") or {}
         # Only reinterpret receipts and the offline model's known templates.
@@ -36,7 +45,9 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
             error = result.get("error") or {}
             if fixture or text.startswith((error.get("message") or "\0", f"{error.get('code')}:")):
                 if result.get("kind") == "clarification":
-                    return clarification_reply(data)
+                    return clarification_reply(
+                        TypeAdapter(ClarificationDisplay).validate_python(data)
+                    )
                 explanations = {
                     "application_not_found": "找不到这份申请。请重新选择已保存的申请。",
                     "document_not_found": "找不到这份文档。请核对文档及其所属申请。",
@@ -49,7 +60,7 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                     "preparation_review_required": "请先核对研究预览，再确认是否保存申请。",
                 }
                 return explanations.get(
-                    error.get("code"), "本次操作未完成。请展开原始回复查看原因。"
+                    error.get("code", ""), "本次操作未完成。请展开原始回复查看原因。"
                 )
         elif name in {"update_preferences", "forget_preferences"} and text.startswith(
             "Proposed preference change: "
@@ -85,7 +96,7 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                 "interrupted": "已中断",
                 "awaiting_clarification": "等待补充信息",
             }
-            state = states.get(data.get("state"), data.get("state") or "待核对")
+            state = states.get(data.get("state", ""), data.get("state") or "待核对")
             note = (
                 " 已发出的请求可能仍会完成，后续结果不会自动发布。"
                 if data.get("dispatched_work_may_finish")
@@ -109,11 +120,13 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
             )
         elif fixture:
             if name == "list_applications" and text.startswith(("本机", "[fixture]")):
-                return saved_applications_reply(data)
+                return saved_applications_reply(
+                    TypeAdapter(SavedApplicationsDisplay).validate_python(data)
+                )
             if name == "get_catalogue_detail" and text.startswith("[离线体验]"):
                 return catalogue_reply(data["record"])
             if name == "get_application_status":
-                return status_reply(data)
+                return status_reply(TypeAdapter(StatusDisplay).validate_python(data))
             if text.startswith("[fixture]") and name in {
                 "inspect_programme",
                 "preview_preparation",
@@ -132,7 +145,9 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                 if name == "save_application":
                     return "已保存申请，可在「申请」页查看。"
                 if name == "get_application":
-                    target = (data.get("application") or data).get("draft", {}).get("target", {})
+                    target = (
+                        data.get("application", {}).get("draft") or data.get("draft") or {}
+                    ).get("target", {})
                     title = " · ".join(
                         filter(
                             None,
@@ -153,7 +168,11 @@ def chinese_readback(text: str, previous: dict, *, fixture: bool) -> str | None:
                         "cv": "简历",
                         "other": "其他材料",
                     }
-                    rows = data["documents"] if name == "list_application_documents" else [data]
+                    rows = (
+                        data["documents"]
+                        if name == "list_application_documents"
+                        else [TypeAdapter(ReadbackDocument).validate_python(data)]
+                    )
                     lines = [
                         f"{kinds.get(row['kind'], '文档')} · 版本 {row['document_version']} · "
                         + ("已关联" if row["association"] == "attached" else "未关联")

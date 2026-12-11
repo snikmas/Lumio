@@ -6,6 +6,12 @@ from uuid import UUID
 from langchain_core.tools import BaseTool
 
 from study_abroad.agent.application_tools import build_application_tools
+from study_abroad.agent.contracts import (
+    InquiryDraftAccess,
+    PortalReviewAccess,
+    ReviewReader,
+    SavedPreparationAccess,
+)
 from study_abroad.agent.gmail_draft_tools import build_gmail_draft_tools
 from study_abroad.agent.portal_tools import build_portal_tools
 from study_abroad.agent.preparation_tools import build_preparation_tools
@@ -38,10 +44,10 @@ def build_tools(
     inspection_service: LiveProgrammeInspectionService | None = None,
     save_handler: Callable[[ApplicationDraft], UUID | TargetResolution] | None = None,
     status_reader: Callable[[UUID], ApplicationStatus] | None = None,
-    review_reader: Callable[[UUID, int], list[dict]] | None = None,
-    saved_preparation_access: Callable | None = None,
-    portal_review_access: Callable | None = None,
-    inquiry_draft_access: Callable | None = None,
+    review_reader: ReviewReader | None = None,
+    saved_preparation_access: SavedPreparationAccess | None = None,
+    portal_review_access: PortalReviewAccess | None = None,
+    inquiry_draft_access: InquiryDraftAccess | None = None,
 ) -> list[BaseTool]:
     """Select a source mode once; tool arguments cannot switch provider or storage."""
     if (source_adapter is None) == (inspection_service is None):

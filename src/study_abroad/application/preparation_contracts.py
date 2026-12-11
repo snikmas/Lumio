@@ -2,7 +2,7 @@
 
 import re
 import unicodedata
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self, overload
 from uuid import UUID
 
 from pydantic import (
@@ -23,7 +23,7 @@ class ContractModel(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
 
-def normalize_intake(value):
+def normalize_intake(value: str) -> str:
     """Accept a year/academic year or a bounded named season, term or admissions round.
 
     Examples: 2027, 2027/28, September 2027, Fall 2027, Round 2, early admission.
@@ -61,7 +61,15 @@ def normalize_intake(value):
     return value
 
 
-def intake_identity(value):
+@overload
+def intake_identity(value: str) -> str: ...
+
+
+@overload
+def intake_identity(value: None) -> None: ...
+
+
+def intake_identity(value: str | None) -> str | None:
     """Canonical identity for the supported grammar, without changing display text."""
     if value is None:
         return None
@@ -114,7 +122,9 @@ def intake_identity(value):
     return " ".join(tokens)
 
 
-def intake_evidence_relation(source, requested):
+def intake_evidence_relation(
+    source: str | None, requested: str | None
+) -> Literal["established", "unestablished", "conflict"]:
     """Distinguish exact scope, a same-year precision gap, and conflicting scope.
 
     A source's year-only label cannot establish a requested month/term. This
@@ -142,7 +152,7 @@ class InspectProgrammeRequest(ContractModel):
 
     @field_validator("intake")
     @classmethod
-    def valid_intake(cls, value):
+    def valid_intake(cls, value: str | None) -> str | None:
         return normalize_intake(value) if value is not None else None
 
 
@@ -169,7 +179,7 @@ class PreparationProvenance(ContractModel):
     coverage: InspectionCoverage | None = None
 
     @model_validator(mode="after")
-    def live_inspection_coverage(self):
+    def live_inspection_coverage(self) -> Self:
         # Older retained previews predate this disclosure. Enrich their read
         # projection without rewriting drafts, artifacts or source-stage policy.
         if self.mode == "live" and self.coverage is None:

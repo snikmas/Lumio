@@ -1,6 +1,6 @@
 """Explicit, local writing requirements; catalogue identity is resolved by the service."""
 
-from typing import Literal
+from typing import Literal, Self
 from urllib.parse import urlsplit
 from uuid import UUID
 
@@ -19,14 +19,14 @@ class WritingBrief(BaseModel):
 
     @field_validator("prompt", "target_label")
     @classmethod
-    def nonempty(cls, value):
+    def nonempty(cls, value: str) -> str:
         if not value.strip():
             raise ValueError("Enter the exact prompt and a target label.")
         return value
 
     @field_validator("source_url")
     @classmethod
-    def public_url(cls, value):
+    def public_url(cls, value: str) -> str:
         if value:
             parsed = urlsplit(value)
             if (
@@ -42,7 +42,7 @@ class WritingBrief(BaseModel):
         return value
 
     @model_validator(mode="after")
-    def target(self):
+    def target(self) -> Self:
         if self.opportunity_id is None:
             if self.kind != "custom":
                 raise ValueError("Choose a catalogue target or an explicit custom target.")

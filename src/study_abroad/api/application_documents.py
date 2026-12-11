@@ -3,7 +3,11 @@
 from uuid import UUID
 
 from fastapi import APIRouter
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
+
+from study_abroad.api.contracts import Respond
+from study_abroad.application.browser import BrowserWorkspace
 
 
 class AttachDocument(BaseModel):
@@ -14,11 +18,11 @@ class AttachDocument(BaseModel):
     expected_document_version: int = Field(ge=1, strict=True)
 
 
-def create_application_documents_router(workspace, respond):
+def create_application_documents_router(workspace: BrowserWorkspace, respond: Respond) -> APIRouter:
     router = APIRouter()
 
     @router.post("/api/applications/{application_id}/documents")
-    def attach(application_id: UUID, body: AttachDocument):
+    def attach(application_id: UUID, body: AttachDocument) -> JSONResponse:
         return respond(
             workspace.mutate(
                 str(body.action_id),

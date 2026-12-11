@@ -3,12 +3,13 @@
 import re
 from datetime import date
 from decimal import Decimal
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
 from pydantic import (
     AwareDatetime,
     Field,
+    SerializerFunctionWrapHandler,
     StringConstraints,
     field_serializer,
     field_validator,
@@ -16,6 +17,7 @@ from pydantic import (
     model_validator,
 )
 
+from study_abroad.domain.json_data import JsonObject, ModelData, json_object
 from study_abroad.domain.models import DomainModel, Qualification
 
 ProfileText = Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)]
@@ -55,7 +57,7 @@ class ProfileSelection(DomainModel):
     label: Label
 
     @model_validator(mode="after")
-    def selection_shape(self):
+    def selection_shape(self) -> Self:
         if (self.kind == "reference") != (self.entity_id is not None):
             raise ValueError("Only a reference selection requires an entity ID.")
         return self
@@ -74,7 +76,7 @@ class IntakeChoice(DomainModel):
     end_year: IntakeYear | None = None
 
     @model_validator(mode="after")
-    def intake_shape(self):
+    def intake_shape(self) -> Self:
         required = {
             "undecided": set(),
             "year": {"year"},
@@ -87,16 +89,18 @@ class IntakeChoice(DomainModel):
         }
         if supplied != required:
             raise ValueError(f"Supply only the fields required for the {self.kind} intake.")
-        if self.end_year is not None and self.end_year != self.year + 1:
+        if self.end_year is not None and self.year is not None and self.end_year != self.year + 1:
             raise ValueError("An academic year must end in the following calendar year.")
         return self
 
-    def label(self):
+    def label(self) -> str:
         if self.kind == "undecided":
             return ""
         if self.kind == "term":
+            assert self.term is not None
             return f"{self.term.capitalize()} {self.year}"
         if self.kind == "month":
+            assert self.month is not None
             return f"{MONTH_NAMES[self.month - 1]} {self.year}"
         if self.kind == "academic_year":
             return f"{self.year}/{self.end_year}"
@@ -115,7 +119,7 @@ class ProfileRecord(DomainModel):
     source_document_version: int | None = Field(default=None, strict=True, ge=1)
 
     @model_validator(mode="after")
-    def source_pair(self):
+    def source_pair(self) -> Self:
         if (self.source_document_id is None) != (self.source_document_version is None):
             raise ValueError("A source requires both a linked document ID and its version.")
         return self
@@ -139,7 +143,7 @@ class TestScoreRecord(ProfileRecord):
 
     @field_validator("overall", "component_scores", mode="before")
     @classmethod
-    def reject_boolean_scores(cls, value):
+    def reject_boolean_scores(cls, value: object) -> object:
         if isinstance(value, bool) or (
             isinstance(value, dict) and any(isinstance(v, bool) for v in value.values())
         ):
@@ -147,7 +151,7 @@ class TestScoreRecord(ProfileRecord):
         return value
 
     @model_validator(mode="after")
-    def score_scale(self):
+    def score_scale(self) -> Self:
         if self.overall is None and not self.component_scores:
             raise ValueError("Enter an overall or component score.")
         if self.test_type == "custom":
@@ -203,7 +207,7 @@ class LanguageRecord(ProfileRecord):
     certification: ShortText = ""
 
     @model_validator(mode="after")
-    def explicit_assessment(self):
+    def explicit_assessment(self) -> Self:
         if self.level == "other" and not self.level_note:
             raise ValueError("Describe the language level when choosing other.")
         if self.assessment == "certified" and not self.certification:
@@ -232,7 +236,7 @@ class RefereeRecord(ProfileRecord):
 
     @field_validator("email")
     @classmethod
-    def valid_email(cls, value):
+    def valid_email(cls, value: str) -> str:
         if value and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value):
             raise ValueError("Enter a valid email address.")
         return value
@@ -246,7 +250,7 @@ class ProfileFields(DomainModel):
     referees: list[RefereeRecord] = Field(default_factory=list, max_length=30)
 
     @model_validator(mode="after")
-    def unique_record_ids(self):
+    def unique_record_ids(self) -> Self:
         ids = [record.id for key in RECORD_FIELDS for record in getattr(self, key)]
         if len(ids) != len(set(ids)):
             raise ValueError("Each profile record must have a unique ID.")
@@ -268,7 +272,9 @@ class ProfileFields(DomainModel):
 
     @field_validator("destination_choices")
     @classmethod
-    def unique_destination_codes(cls, choices):
+    def unique_destination_codes(
+        cls, choices: list[DestinationChoice] | None
+    ) -> list[DestinationChoice] | None:
         if choices is not None and len({choice.code.casefold() for choice in choices}) != len(
             choices
         ):
@@ -278,12 +284,12 @@ class ProfileFields(DomainModel):
     @field_serializer(
         "school", "prior_major", "intended_subject", "intake_choice", when_used="json-unless-none"
     )
-    def serialize_selection(self, value):
-        return value.model_dump(mode="json", exclude_none=True)
+    def serialize_selection(self, value: ProfileSelection | IntakeChoice) -> JsonObject:
+        return json_object(value.model_dump(mode="json", exclude_none=True))
 
     @model_serializer(mode="wrap")
-    def serialize_fields(self, handler):
-        fields = handler(self)
+    def serialize_fields(self, handler: SerializerFunctionWrapHandler) -> ModelData:
+        fields: ModelData = handler(self)
         # Keep legacy save fingerprints stable and distinguish omission from clearing a choice.
         for key in STRUCTURED_FIELDS - self.model_fields_set:
             fields.pop(key, None)

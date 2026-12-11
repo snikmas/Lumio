@@ -33,7 +33,7 @@ class ScheduleDate:
         # it could still be the recorded day at the source.
         return max(0, (self.value - local_now.astimezone(EARLIEST_CALENDAR).date()).days)
 
-    def reached(self, local_now: datetime, *, opening=False) -> bool:
+    def reached(self, local_now: datetime, *, opening: bool = False) -> bool:
         if isinstance(self.value, datetime):
             elapsed = local_now.astimezone(UTC) - self.value.astimezone(UTC)
             # A published closing minute is still in progress at its first second.

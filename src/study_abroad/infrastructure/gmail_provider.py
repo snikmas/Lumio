@@ -3,9 +3,24 @@
 import base64
 import json
 import time
+from collections.abc import Callable
+from contextlib import AbstractContextManager
+from typing import TypedDict, Unpack
 from urllib.parse import urlencode
 
 import httpx
+from pydantic import TypeAdapter
+
+from study_abroad.domain.json_data import JsonObject, json_object
+
+
+class RequestOptions(TypedDict, total=False):
+    data: dict[str, str]
+    params: dict[str, str | int]
+    json: JsonObject
+
+
+type Dispatch = Callable[[], AbstractContextManager[object]]
 
 SCOPES = frozenset(
     {
@@ -17,7 +32,7 @@ CALLBACK_PATH = "/api/gmail/oauth/callback"
 
 
 class GmailError(ValueError):
-    def __init__(self, code="gmail_unavailable"):
+    def __init__(self, code: str = "gmail_unavailable") -> None:
         self.code = code
         super().__init__(
             "Gmail action stopped. Check the saved state; reconnect if access expired."
@@ -25,17 +40,38 @@ class GmailError(ValueError):
 
 
 class GoogleGmail:
-    def __init__(self, client_id, client_secret="", *, transport=None):
+    def __init__(
+        self,
+        client_id: str,
+        client_secret: str = "",
+        *,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
         self.client_id = client_id
         self.client_secret = client_secret
         self.transport = transport
 
-    def _request(self, method, url, *, dispatch, **kwargs):
+    def _request(
+        self,
+        method: str,
+        url: str,
+        *,
+        dispatch: Dispatch,
+        token: str | None = None,
+        **kwargs: Unpack[RequestOptions],
+    ) -> JsonObject:
         # Each HTTP step is admitted separately, including reconciliation's raw read.
         with dispatch():
-            return self._transport_request(method, url, **kwargs)
+            return self._transport_request(method, url, token=token, **kwargs)
 
-    def _transport_request(self, method, url, *, token=None, **kwargs):
+    def _transport_request(
+        self,
+        method: str,
+        url: str,
+        *,
+        token: str | None = None,
+        **kwargs: Unpack[RequestOptions],
+    ) -> JsonObject:
         # trust_env=False prevents ambient proxies/netrc from receiving mail or authorization.
         try:
             deadline = time.monotonic() + 20
@@ -60,13 +96,13 @@ class GoogleGmail:
                     result = json.loads(content) if content else {}
                     if not isinstance(result, dict):
                         raise GmailError()
-                    return result
+                    return json_object(result)
         except (httpx.HTTPError, ValueError) as error:
             if isinstance(error, GmailError):
                 raise
             raise GmailError() from None
 
-    def authorization_url(self, redirect, state, challenge):
+    def authorization_url(self, redirect: str, state: str, challenge: str) -> str:
         return "https://accounts.google.com/o/oauth2/v2/auth?" + urlencode(
             {
                 "client_id": self.client_id,
@@ -82,7 +118,9 @@ class GoogleGmail:
             }
         )
 
-    def exchange(self, code, verifier, redirect, *, dispatch):
+    def exchange(
+        self, code: str, verifier: str, redirect: str, *, dispatch: Dispatch
+    ) -> JsonObject:
         return self._request(
             "POST",
             "https://oauth2.googleapis.com/token",
@@ -97,7 +135,7 @@ class GoogleGmail:
             },
         )
 
-    def refresh(self, refresh, *, dispatch):
+    def refresh(self, refresh: str, *, dispatch: Dispatch) -> JsonObject:
         return self._request(
             "POST",
             "https://oauth2.googleapis.com/token",
@@ -110,7 +148,7 @@ class GoogleGmail:
             },
         )
 
-    def revoke(self, refresh, *, dispatch):
+    def revoke(self, refresh: str, *, dispatch: Dispatch) -> None:
         self._request(
             "POST",
             "https://oauth2.googleapis.com/revoke",
@@ -118,15 +156,16 @@ class GoogleGmail:
             data={"token": refresh},
         )
 
-    def profile(self, token, *, dispatch):
-        return self._request(
+    def profile(self, token: str, *, dispatch: Dispatch) -> str:
+        result = self._request(
             "GET",
             "https://gmail.googleapis.com/gmail/v1/users/me/profile",
             dispatch=dispatch,
             token=token,
         )["emailAddress"]
+        return TypeAdapter(str).validate_python(result)
 
-    def send(self, token, raw, *, dispatch):
+    def send(self, token: str, raw: bytes, *, dispatch: Dispatch) -> JsonObject:
         return self._request(
             "POST",
             "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
@@ -135,7 +174,7 @@ class GoogleGmail:
             json={"raw": base64.urlsafe_b64encode(raw).decode()},
         )
 
-    def thread(self, token, thread_id, *, dispatch):
+    def thread(self, token: str, thread_id: str, *, dispatch: Dispatch) -> JsonObject:
         return self._request(
             "GET",
             f"https://gmail.googleapis.com/gmail/v1/users/me/threads/{thread_id}",
@@ -144,7 +183,9 @@ class GoogleGmail:
             params={"format": "full"},
         )
 
-    def sent_candidates(self, token, message_id, *, dispatch):
+    def sent_candidates(
+        self, token: str, message_id: str, *, dispatch: Dispatch
+    ) -> list[JsonObject]:
         result = self._request(
             "GET",
             "https://gmail.googleapis.com/gmail/v1/users/me/messages",
@@ -152,7 +193,7 @@ class GoogleGmail:
             token=token,
             params={"q": f"in:sent rfc822msgid:{message_id}", "maxResults": 2},
         )
-        messages = result.get("messages", [])
+        messages = TypeAdapter(list[dict[str, str]]).validate_python(result.get("messages", []))
         if result.get("nextPageToken") or len(messages) != 1:
             return []
         return [

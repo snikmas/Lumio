@@ -1,5 +1,6 @@
 """Deadline notifications in the protected local browser API."""
 
+from collections.abc import Callable
 from typing import Literal
 from uuid import UUID
 
@@ -9,7 +10,7 @@ from fastapi.responses import JSONResponse
 from pydantic import Field, StrictBool
 
 from study_abroad.agent.chat import ChatError
-from study_abroad.application.browser import safe_failure
+from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.deadline_notifications import (
     DeadlineNotifications,
     NotificationSettings,
@@ -35,23 +36,25 @@ class DeadlineConfirmation(DomainModel):
     applicant_confirmed: StrictBool
 
 
-def create_deadline_notifications_router(workspace):
+def create_deadline_notifications_router(workspace: BrowserWorkspace) -> APIRouter:
     router = APIRouter(prefix="/api/deadline-notifications")
     service = DeadlineNotifications(workspace)
 
-    def respond(operation, *args, **kwargs):
+    def respond[**P, T](
+        operation: Callable[P, T], *args: P.args, **kwargs: P.kwargs
+    ) -> JSONResponse:
         try:
-            return {"ok": True, "data": jsonable_encoder(operation(*args, **kwargs))}
+            return JSONResponse(jsonable_encoder({"ok": True, "data": operation(*args, **kwargs)}))
         except ChatError as error:
             status = 422 if error.code == "invalid_quiet_hours" else 404
             return JSONResponse(safe_failure(error), status_code=status)
 
-    @router.get("")
-    def inbox():
+    @router.get("", response_model=None)
+    def inbox() -> JSONResponse:
         return respond(service.inbox)
 
-    @router.get("/applications/{application_id}")
-    def application_deadline(application_id: UUID):
+    @router.get("/applications/{application_id}", response_model=None)
+    def application_deadline(application_id: UUID) -> JSONResponse:
         if not workspace.applications.path.exists():
             raise ApplicationNotFound("Application was not found.")
         with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
@@ -67,10 +70,12 @@ def create_deadline_notifications_router(workspace):
                 "deadline_needs_review": state.deadline_needs_review,
                 "evidence": app.draft.evidence,
             }
-        return {"ok": True, "data": jsonable_encoder(view)}
+        return JSONResponse(jsonable_encoder({"ok": True, "data": jsonable_encoder(view)}))
 
-    @router.put("/applications/{application_id}")
-    def confirm_application_deadline(application_id: UUID, data: DeadlineConfirmation):
+    @router.put("/applications/{application_id}", response_model=None)
+    def confirm_application_deadline(
+        application_id: UUID, data: DeadlineConfirmation
+    ) -> JSONResponse:
         if not workspace.applications.path.exists():
             raise ApplicationNotFound("Application was not found.")
         try:
@@ -80,18 +85,20 @@ def create_deadline_notifications_router(workspace):
             raise
         except ValueError as error:
             return JSONResponse(safe_failure(error), status_code=422)
-        return {"ok": True, "data": {"application_id": application_id}}
+        return JSONResponse(
+            jsonable_encoder({"ok": True, "data": {"application_id": application_id}})
+        )
 
-    @router.patch("/settings")
-    def update_settings(data: NotificationSettings):
+    @router.patch("/settings", response_model=None)
+    def update_settings(data: NotificationSettings) -> JSONResponse:
         return respond(service.update_settings, data.model_dump(exclude_unset=True))
 
-    @router.patch("/watch/{saved_id}")
-    def update_watch(saved_id: UUID, data: WatchAction):
+    @router.patch("/watch/{saved_id}", response_model=None)
+    def update_watch(saved_id: UUID, data: WatchAction) -> JSONResponse:
         return respond(service.update_watch, saved_id, watch=data.watch)
 
-    @router.patch("/{notification_id}")
-    def update_item(notification_id: UUID, data: NotificationAction):
+    @router.patch("/{notification_id}", response_model=None)
+    def update_item(notification_id: UUID, data: NotificationAction) -> JSONResponse:
         return respond(service.update_item, notification_id, action=data.action)
 
     return router

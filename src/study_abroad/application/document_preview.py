@@ -1,10 +1,14 @@
 """Passive local preview of verified bytes from the document store."""
 
+from __future__ import annotations
+
 import re
 import struct
+from collections.abc import Iterator, Mapping
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Literal, Never
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 from zlib import error as CompressionError
@@ -24,6 +28,9 @@ from study_abroad.domain.writing_rich_text import (
     RichTextRun,
 )
 from study_abroad.infrastructure.documents import MAX_BYTES
+
+type BlockType = Literal["paragraph", "heading1", "heading2", "bullet", "ordered"]
+
 
 MAX_PAGES = 100
 MAX_XML_BYTES = 2 * 1024 * 1024
@@ -100,12 +107,12 @@ with Image.open(path, formats=[kind]) as image:
 
 
 class _PassiveXML(ET.TreeBuilder):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__()
         self.depth = 0
         self.nodes = 0
 
-    def start(self, tag, attrs):
+    def start(self, tag: str, attrs: dict[str, str]) -> ET.Element[str]:
         self.depth += 1
         self.nodes += 1
         if self.depth > 48 or self.nodes > MAX_XML_NODES or len(attrs) > 64:
@@ -118,18 +125,18 @@ class _PassiveXML(ET.TreeBuilder):
             },
         )
 
-    def end(self, tag):
+    def end(self, tag: str) -> ET.Element[str]:
         self.depth -= 1
         if tag.startswith(STRICT_WORD):
             tag = tag.replace(STRICT_WORD, WORD, 1)
         return super().end(tag)
 
-    def doctype(self, *_):
+    def doctype(self, *_: str | None) -> Never:
         # ElementTree calls this before resolving any declared entities.
         raise ValueError("Document XML declarations are unsupported.")
 
 
-def _check_zip_directory(content):
+def _check_zip_directory(content: bytes) -> int:
     position = content.rfind(b"PK\x05\x06", max(0, len(content) - 65_557))
     if position < 0 or position + ZIP_END.size > len(content):
         raise ValueError("The document archive is incomplete.")
@@ -146,10 +153,10 @@ def _check_zip_directory(content):
         or position + ZIP_END.size + comment_size != len(content)
     ):
         raise ValueError("The document archive exceeds the preview limits.")
-    return entries
+    return int(entries)
 
 
-def _xml_part(archive, name):
+def _xml_part(archive: ZipFile, name: str) -> ET.Element[str] | None:
     try:
         entry = archive.getinfo(name)
     except KeyError:
@@ -163,25 +170,25 @@ def _xml_part(archive, name):
     return ET.fromstring(data, parser=ET.XMLParser(target=_PassiveXML()))
 
 
-def _find(node, path):
+def _find(node: ET.Element[str] | None, path: str) -> ET.Element[str] | None:
     if node is None:
         return None
     return node.find("/".join(WORD + step for step in path.split("/")))
 
 
-def _value(node, path, attr="val"):
+def _value(node: ET.Element[str] | None, path: str, attr: str = "val") -> str | None:
     match = _find(node, path)
     return match.get(WORD + attr) if match is not None else None
 
 
-def _mark(node, name, inherited=False):
+def _mark(node: ET.Element[str] | None, name: str, inherited: bool = False) -> bool:
     element = _find(node, name)
     if element is None:
         return inherited
     return element.get(WORD + "val") not in {"0", "false", "off"}
 
 
-def _validate_docx_content(node):
+def _validate_docx_content(node: ET.Element[str]) -> None:
     kind = node.tag.removeprefix(WORD)
     if kind != "t" and node.text and node.text.strip(" \t\r\n"):
         raise ValueError("The document contains unsupported text.")
@@ -196,20 +203,22 @@ def _validate_docx_content(node):
         _validate_docx_content(child)
 
 
-def _style_map(styles):
+def _style_map(styles: ET.Element[str] | None) -> dict[str | None, ET.Element[str]]:
     if styles is None or styles.tag != WORD + "styles":
         return {}
     return {node.get(WORD + "styleId"): node for node in styles.findall(WORD + "style")}
 
 
-def _number(value):
+def _number(value: str | None) -> int | None:
     if value is not None and re.fullmatch(r"[+-]?[0-9]{1,10}", value.strip()):
         return int(value)
     return None
 
 
-def _numbering_entries(root, tag, attr):
-    entries = {}
+def _numbering_entries(
+    root: ET.Element[str], tag: str, attr: str
+) -> dict[int, ET.Element[str] | None]:
+    entries: dict[int, ET.Element[str] | None] = {}
     for node in root.findall(WORD + tag):
         key = _number(node.get(WORD + attr))
         if key is not None:
@@ -217,7 +226,9 @@ def _numbering_entries(root, tag, attr):
     return entries
 
 
-def _simple_level(abstract):
+def _simple_level(
+    abstract: ET.Element[str],
+) -> tuple[Literal["ordered", "bullet"], int | None] | None:
     levels = abstract.findall(WORD + "lvl")
     tags = {child.tag.removeprefix(WORD) for child in abstract if child.tag.startswith(WORD)}
     if (
@@ -255,17 +266,22 @@ def _simple_level(abstract):
     return None
 
 
-def _numbering_map(numbering):
+def _numbering_map(
+    numbering: ET.Element[str] | None,
+) -> tuple[dict[int, Literal["ordered", "bullet"]], set[str]]:
     if numbering is None or numbering.tag != WORD + "numbering":
         return {}, set()
-    linked_styles = {node.get(WORD + "val") for node in numbering.iter(WORD + "pStyle")}
-    linked_styles.discard(None)
+    linked_styles = {
+        value
+        for node in numbering.iter(WORD + "pStyle")
+        if (value := node.get(WORD + "val")) is not None
+    }
     levels = {
         key: _simple_level(node)
         for key, node in _numbering_entries(numbering, "abstractNum", "abstractNumId").items()
         if node is not None
     }
-    instances = {}
+    instances: dict[int, Literal["ordered", "bullet"]] = {}
     for identifier, node in _numbering_entries(numbering, "num", "numId").items():
         if identifier <= 0 or node is None or not len(node):
             continue
@@ -276,7 +292,8 @@ def _numbering_map(numbering):
             or set(reference.attrib) != {WORD + "val"}
         ):
             continue
-        definition = levels.get(_number(reference.get(WORD + "val")))
+        reference_id = _number(reference.get(WORD + "val"))
+        definition = levels.get(reference_id) if reference_id is not None else None
         if definition is None:
             continue
         kind, start = definition
@@ -302,8 +319,10 @@ def _numbering_map(numbering):
     return instances, linked_styles
 
 
-def _style_may_number(style_key, styles, linked_styles):
-    visited = set()
+def _style_may_number(
+    style_key: str | None, styles: Mapping[str | None, ET.Element[str]], linked_styles: set[str]
+) -> bool:
+    visited: set[str] = set()
     while style_key is not None:
         if style_key in visited or len(visited) >= 32:
             return True
@@ -323,19 +342,25 @@ def _style_may_number(style_key, styles, linked_styles):
     return False
 
 
-def _block_type(properties, style_key, style, numbers, style_numbering):
+def _block_type(
+    properties: ET.Element[str] | None,
+    style_key: str | None,
+    style: ET.Element[str] | None,
+    numbers: Mapping[int, Literal["ordered", "bullet"]],
+    style_numbering: bool,
+) -> tuple[BlockType, int | None]:
     style_properties = _find(style, "pPr")
-    heading = None
+    heading: Literal["heading1", "heading2"] | None = None
     for paragraph_properties in (properties, style_properties):
         level = _value(paragraph_properties, "outlineLvl")
         if level in {"0", "1"}:
-            heading = f"heading{int(level) + 1}"
+            heading = "heading1" if level == "0" else "heading2"
             break
     if heading is None:
         for name in (style_key, _value(style, "name")):
             key = (name or "").casefold().replace(" ", "")
             if key in {"heading1", "heading2"}:
-                heading = key
+                heading = "heading1" if key == "heading1" else "heading2"
                 break
 
     direct = properties.findall(WORD + "numPr") if properties is not None else []
@@ -353,7 +378,7 @@ def _block_type(properties, style_key, style, numbers, style_numbering):
     identifier = _number(identifiers[0].get(WORD + "val"))
     if identifier == 0:
         return heading or "paragraph", None
-    kind = numbers.get(identifier)
+    kind = numbers.get(identifier) if identifier is not None else None
     if (
         kind is None
         or heading is not None
@@ -364,7 +389,7 @@ def _block_type(properties, style_key, style, numbers, style_numbering):
     return kind, identifier
 
 
-def _inline_runs(paragraph):
+def _inline_runs(paragraph: ET.Element[str]) -> Iterator[ET.Element[str]]:
     for element in paragraph:
         if element.tag == WORD + "r":
             yield element
@@ -373,7 +398,11 @@ def _inline_runs(paragraph):
             yield from element.findall(WORD + "r")
 
 
-def _paragraph_content(paragraph, styles, paragraph_style):
+def _paragraph_content(
+    paragraph: ET.Element[str],
+    styles: Mapping[str | None, ET.Element[str]],
+    paragraph_style: ET.Element[str] | None,
+) -> Iterator[RichTextRun | None]:
     paragraph_marks = _find(paragraph_style, "rPr")
     for run in _inline_runs(paragraph):
         properties = _find(run, "rPr")
@@ -397,7 +426,7 @@ def _paragraph_content(paragraph, styles, paragraph_style):
             yield RichTextRun(text="".join(parts), bold=bold, italic=italic)
 
 
-def _read_docx(content):
+def _read_docx(content: bytes) -> tuple[RichText, set[int]]:
     entries = _check_zip_directory(content)
     with ZipFile(BytesIO(content)) as archive:
         names = archive.namelist()
@@ -420,7 +449,7 @@ def _read_docx(content):
         and style.get(WORD + "default") in {"true", "1", "on"}
     )
 
-    blocks = []
+    blocks: list[RichTextBlock] = []
     page_breaks = set()
     pending_break = False
     ordered_ids = set()
@@ -479,7 +508,7 @@ def _read_docx(content):
     return document, page_breaks
 
 
-def _page_count(directory, filename):
+def _page_count(directory: Path, filename: str) -> int:
     info = directory / "info"
     with info.open("wb") as output:
         _run_local(directory, "/usr/bin/pdfinfo", filename, stdout=output)
@@ -491,12 +520,12 @@ def _page_count(directory, filename):
     return int(count[1])
 
 
-def _preview_image(directory, filename, format):
+def _preview_image(directory: Path, filename: str, format: str) -> bytes:
     _run_local(directory, "/usr/bin/python3", "-I", "-c", _DECODE_IMAGE, filename, format)
     return _read_output(directory / "preview.png", 12 * 1024 * 1024)
 
 
-def _preview_pdf(directory, content, page):
+def _preview_pdf(directory: Path, content: bytes, page: int) -> tuple[bytes, str, int]:
     tail = re.search(rb"startxref\s+(\d{1,10})\s+%%EOF\s*\Z", content[-1024:])
     if not content.startswith(b"%PDF-") or tail is None:
         raise LocalRenderError

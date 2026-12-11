@@ -6,12 +6,26 @@ never an instruction to repeat research. Document projections contain no names,
 paths, hashes or extracted contents.
 """
 
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import TYPE_CHECKING, TypedDict, Unpack
+
+from study_abroad.application.operation_context import OperationContext
+from study_abroad.domain.json_data import JsonObject
+from study_abroad.domain.models import Application
+from study_abroad.infrastructure.persistence.preparation_workflows import PreparationTransaction
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.workflow import WorkflowService
+
 import hashlib
 import json
 from typing import Literal
 from uuid import UUID
 
-from pydantic import Field, ValidationError
+from pydantic import Field, TypeAdapter, ValidationError
 
 from study_abroad.application.errors import (
     ApplicationNotFound,
@@ -99,7 +113,14 @@ class SavedPreparationAction(ContractModel):
     retry_count: int = 0
 
 
-REQUESTS = {
+type SavedRequest = (
+    ApplicationDocumentsRequest
+    | DocumentMetadataRequest
+    | SavedRefreshRequest
+    | AttachDocumentRequest
+)
+
+REQUESTS: dict[str, type[SavedRequest]] = {
     "list_application_documents": ApplicationDocumentsRequest,
     "get_document_metadata": DocumentMetadataRequest,
     "attach_application_document": AttachDocumentRequest,
@@ -108,7 +129,7 @@ REQUESTS = {
 MUTATIONS = {"attach_application_document", "refresh_saved_requirements"}
 
 
-def safe_arguments(operation, arguments):
+def safe_arguments(operation: str, arguments: object) -> object:
     """Validate before retaining or tracing model-proposed document arguments."""
     if operation not in REQUESTS:
         return arguments
@@ -120,18 +141,26 @@ def safe_arguments(operation, arguments):
         return {"invalid_arguments": True}
 
 
-def render_result(operation, result):
+class SavedResultError(TypedDict, total=False):
+    code: str
+    message: str
+    next_action: str | None
+
+
+def render_result(operation: str, result: JsonObject) -> str:
     if not result.get("ok"):
-        error = result.get("error", {})
+        error = TypeAdapter(SavedResultError).validate_python(result.get("error", {}))
         text = f"{error.get('code', 'operation_failed')}: {error.get('message', 'Action failed.')}"
-        if error.get("next_action"):
-            text += " " + error["next_action"]
+        if next_action := error.get("next_action"):
+            text += " " + next_action
         return text
-    data = result["data"]
-    heading = f"Application {data['application_id']}, version {data['application_version']}. "
-    if operation == "attach_application_document":
+    data = SavedPreparationResult.model_validate(result).data
+    if data is None:
+        raise ValueError("A successful saved-preparation result requires data.")
+    heading = f"Application {data.application_id}, version {data.application_version}. "
+    if operation == "attach_application_document" and isinstance(data, SavedMutationReceipt):
         return (
-            heading + f"Document {data['document_id']} is associated. "
+            heading + f"Document {data.document_id} is associated. "
             "Association only; suitability and requirement satisfaction are unconfirmed. "
             "This is the committed action receipt; reload status for subsequent changes."
         )
@@ -141,26 +170,27 @@ def render_result(operation, result):
             "Eligibility, document suitability and readiness remain unconfirmed. "
             "This is the committed action receipt; reload status for subsequent changes."
         )
-    documents = data.get("documents", [data])
+    documents = data.documents if isinstance(data, ApplicationDocuments) else [data]
     lines = [
         heading
         + (
-            f"{data['total_count']} associated document(s)."
-            if "total_count" in data
+            f"{data.total_count} associated document(s)."
+            if isinstance(data, ApplicationDocuments)
             else "Registered document metadata."
         )
     ]
     lines.extend(
-        f"{item['document_id']}: {item['kind']}, version {item['document_version']}, "
-        f"{item['association']} ({item['mode']})."
+        f"{item.document_id}: {item.kind}, version {item.document_version}, "
+        f"{item.association} ({item.mode})."
         for item in documents
+        if isinstance(item, DocumentMetadata)
     )
-    if data.get("next_offset") is not None:
-        lines.append(f"More results at offset {data['next_offset']}.")
+    if isinstance(data, ApplicationDocuments) and data.next_offset is not None:
+        lines.append(f"More results at offset {data.next_offset}.")
     return "\n".join(lines)
 
 
-def failure(code):
+def failure(code: str) -> SavedPreparationResult:
     messages = {
         "invalid_arguments": "Arguments do not match the saved-preparation request schema.",
         "application_not_found": "The saved application was not found.",
@@ -213,23 +243,30 @@ def failure(code):
 
 
 class SavedPreparationAccess:
-    def __init__(self, workflow, *, source_mode, context_transaction=None):
+    def __init__(
+        self,
+        workflow: WorkflowService,
+        *,
+        source_mode: str,
+        context_transaction: Callable[[WorkflowTransaction], PreparationTransaction] | None = None,
+    ) -> None:
         self.workflow = workflow
         self.source_mode = source_mode
         self.context_transaction = context_transaction
 
     def perform(
         self,
-        operation,
-        arguments,
+        operation: str,
+        arguments: object,
         *,
-        action_id=None,
-        caller_scope="direct",
-        selected_application_id=None,
-        chat_id=None,
-        expected_binding_revision=None,
-        permission_check=None,
-    ):
+        action_id: str | None = None,
+        caller_scope: str = "direct",
+        selected_application_id: UUID | str | None = None,
+        chat_id: UUID | str | None = None,
+        expected_binding_revision: int | None = None,
+        permission_check: Callable[[], None] | None = None,
+        turn_application_id: UUID | str | None = None,
+    ) -> JsonObject:
         if operation not in REQUESTS or not isinstance(arguments, dict):
             return failure("invalid_arguments").model_dump(mode="json")
         try:
@@ -261,7 +298,12 @@ class SavedPreparationAccess:
             result = failure("invalid_arguments")
         return result.model_dump(mode="json")
 
-    def _document(self, tx, app, document_id):
+    def _document(
+        self,
+        tx: WorkflowTransaction,
+        app: Application,
+        document_id: UUID,
+    ) -> DocumentMetadata:
         document = tx.get("document", document_id, Document)
         attached = document_id in tx.preparation(app.application_id).document_ids
         # An exact unassociated ID can be explicitly selected. There is no
@@ -284,15 +326,14 @@ class SavedPreparationAccess:
 
     def _context(
         self,
-        tx,
-        app,
-        operation,
-        *,
-        selected_application_id,
-        chat_id,
-        expected_binding_revision,
-        **_,
-    ):
+        tx: WorkflowTransaction,
+        app: Application,
+        operation: str,
+        **context_values: Unpack[OperationContext],
+    ) -> None:
+        selected_application_id = context_values.get("selected_application_id")
+        chat_id = context_values.get("chat_id")
+        expected_binding_revision = context_values.get("expected_binding_revision")
         if selected_application_id and UUID(str(selected_application_id)) != app.application_id:
             raise PreparationWorkflowError("context_conflict", "Conflicting selection.")
         if chat_id and self.context_transaction:
@@ -315,15 +356,22 @@ class SavedPreparationAccess:
                             "workflow_recovery_required", "Use task policy."
                         )
 
-    def _perform(self, operation, request, **context):
+    def _perform(
+        self,
+        operation: str,
+        request: SavedRequest,
+        **context: Unpack[OperationContext],
+    ) -> SavedPreparationResult:
         workflow = self.workflow
         if operation not in MUTATIONS:
             with workflow.records.transaction(write=False) as tx:
                 app = tx.application(request.application_id)
-                if operation == "get_document_metadata":
+                if isinstance(request, DocumentMetadataRequest):
                     return SavedPreparationResult(
                         ok=True, data=self._document(tx, app, request.document_id)
                     )
+                if not isinstance(request, ApplicationDocumentsRequest):
+                    raise TypeError("A document listing request is required.")
                 ids = sorted(tx.preparation(app.application_id).document_ids, key=str)
                 selected = ids[request.offset : request.offset + request.limit]
                 end = request.offset + len(selected)
@@ -339,6 +387,15 @@ class SavedPreparationAccess:
                         next_offset=end if end < len(ids) else None,
                     ),
                 )
+        if not isinstance(request, SavedRefreshRequest):
+            raise TypeError("A saved mutation request is required.")
+        if operation not in {"attach_application_document", "refresh_saved_requirements"}:
+            raise ValueError("A saved mutation operation is required.")
+        mutation: Literal["attach_application_document", "refresh_saved_requirements"] = (
+            "attach_application_document"
+            if operation == "attach_application_document"
+            else "refresh_saved_requirements"
+        )
         action_id = context["action_id"]
         if not isinstance(action_id, str) or not 1 <= len(action_id) <= 128:
             return failure("action_required")
@@ -350,7 +407,7 @@ class SavedPreparationAccess:
             action_key=key,
             fingerprint=fingerprint,
             application_id=request.application_id,
-            operation=operation,
+            operation=mutation,
         )
         with workflow.records.transaction() as tx:
             prior = tx.saved_action(key, SavedPreparationAction)
@@ -362,7 +419,7 @@ class SavedPreparationAccess:
                 tx, request.application_id, request.expected_application_version
             )
             self._context(tx, app, operation, **context)
-            if operation == "attach_application_document":
+            if isinstance(request, AttachDocumentRequest):
                 self._document(tx, app, request.document_id)
                 try:
                     workflow._attach_document(
@@ -380,7 +437,7 @@ class SavedPreparationAccess:
                     data=SavedMutationReceipt(
                         application_id=app.application_id,
                         application_version=tx.application(app.application_id).version,
-                        operation=operation,
+                        operation=mutation,
                         document_id=request.document_id,
                         association_only=True,
                     ),
@@ -389,8 +446,9 @@ class SavedPreparationAccess:
                 return result
             if {str(item.mode) for item in app.draft.evidence} != {self.source_mode}:
                 return failure("source_mode_conflict")
-            if context["permission_check"]:
-                context["permission_check"]()
+            permission_check = context.get("permission_check")
+            if permission_check:
+                permission_check()
             if tx.pending_saved_refresh(app.application_id):
                 return failure("outcome_unknown")
             # A successful saved recheck starts a new future cycle. Failed
@@ -426,6 +484,8 @@ class SavedPreparationAccess:
             latest = max(matching, key=lambda item: item.sequence) if matching else None
             retries = 0
             if latest and latest.result and not latest.result.ok:
+                if latest.result.error is None:
+                    return failure("outcome_unknown")
                 code = latest.result.error.code
                 rejected = {
                     "application_conflict",
@@ -451,7 +511,7 @@ class SavedPreparationAccess:
             tx.put_saved_action(key, action)
 
         # Only the intent is committed here. No transaction spans network calls.
-        def complete(tx, code=None):
+        def complete(tx: WorkflowTransaction, code: str | None = None) -> None:
             current = tx.application(app.application_id)
             self._context(tx, current, operation, **context)
             if context["permission_check"]:
@@ -460,7 +520,7 @@ class SavedPreparationAccess:
             result.data = SavedMutationReceipt(
                 application_id=current.application_id,
                 application_version=current.version,
-                operation=operation,
+                operation=mutation,
                 saved_update=code is None,
             )
             tx.put_saved_action(key, action.model_copy(update={"result": result}))
@@ -479,14 +539,14 @@ class SavedPreparationAccess:
             # These rejections prove that this refresh's publish transaction
             # rolled back. Preserve a known failure, rather than trapping all
             # later deliberate actions behind an uncertain intent.
-            code = (
+            failure_code: object = (
                 "application_conflict"
                 if isinstance(error, WorkflowConflict)
                 else error.code
                 if isinstance(error, PreparationWorkflowError)
                 else getattr(error, "code", None)
             )
-            if code in {
+            if isinstance(failure_code, str) and failure_code in {
                 "application_conflict",
                 "context_conflict",
                 "workflow_recovery_required",
@@ -495,14 +555,15 @@ class SavedPreparationAccess:
             }:
                 with workflow.records.transaction() as tx:
                     current = tx.application(app.application_id)
-                    result = failure(code)
+                    result = failure(failure_code)
                     result.data = SavedMutationReceipt(
                         application_id=current.application_id,
                         application_version=current.version,
-                        operation=operation,
+                        operation=mutation,
                     )
                     tx.put_saved_action(key, action.model_copy(update={"result": result}))
                 return result
             raise
         with workflow.records.transaction(write=False) as tx:
-            return tx.saved_action(key, SavedPreparationAction).result
+            saved = tx.saved_action(key, SavedPreparationAction)
+            return saved.result if saved and saved.result else failure("outcome_unknown")

@@ -1,52 +1,21 @@
 'use client'
 
+import { useWorkspacePolling } from './use-workspace-polling'
+import {restoredSelection} from './workspace-selection'
+
+import { useCallback,useEffect,useRef,useState } from 'react'
+import { assistantMutation,assistantReceiptPath,assistantRecoveryMessage,receiptResult,rememberAssistantReceipt,restoreAssistantReceipt,type AssistantReceiptMarker } from './assistant-actions'
+import { rememberChatCreation,reserveChat,restoreChatCreation,type ChatCreation } from './chat-creation'
+import { currentLanguage,t } from './language'
 import * as responses from './response-schemas'
-import {useNotice} from "./use-notice"
-import {t, currentLanguage, type Language} from './language'
-import {useCallback, useEffect, useRef, useState} from 'react'
-import {assistantMutation, assistantReceiptPath, assistantRecoveryMessage, receiptResult, rememberAssistantReceipt, restoreAssistantReceipt, type AssistantReceiptMarker, type AssistantMutation} from './assistant-actions'
-import {rememberChatCreation, reserveChat, restoreChatCreation, type ChatCreation} from './chat-creation'
-import type {CatalogueFilters} from './catalogue'
-import {api, ApiError, bootstrap, json, type AISettings, type Application, type Chat, type ChatSummary, type Connection, type Detail, type Document, type ResearchJob, type ResearchJobList, type ResearchRequest} from './workspace-api'
+import { useNotice } from "./use-notice"
+import { api,ApiError,bootstrap,json,type AISettings,type Application,type Chat,type ChatSummary,type Connection,type Detail,type Document,type ResearchJob,type ResearchJobList,type ResearchRequest } from './workspace-api'
 
-export type CatalogueReference = {opportunity_id: string; label: string; filters: Partial<CatalogueFilters>}
+import type { AssistantAttempt,AssistantIntent,CatalogueReference } from './workspace-assistant-types'
+export { researchJobMatchesChat } from './research-chat-context'
+export type { CatalogueReference } from './workspace-assistant-types'
 
-type AssistantIntent =
-  | {operation: 'message'; language: Language; message: string; draft?: string; reference: CatalogueReference | null}
-  | {operation: 'continue'; draft?: string}
-  | {operation: 'consent'}
-
-type AssistantAttempt = {
-  intent: AssistantIntent
-  chatId: string | null
-  snapshot: Chat | null
-  cancelled: boolean
-  run?: () => Promise<void>
-  dispatch?: AssistantMutation<responses.ResponseOf<typeof responses.SessionReceiptSchema>>
-  granting?: boolean
-}
-
-function restoredSelection(key: string) {
-  try {
-    const id = sessionStorage.getItem(key)
-    if (!id || /^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/i.test(id)) return id
-    sessionStorage.removeItem(key)
-  } catch { /* Browser storage may be disabled; server records remain available. */ }
-  return null
-}
-
-export function researchJobMatchesChat(chat: Chat | null, job: ResearchJob) {
-  if (!chat || chat.session_id !== job.chat_id || job.workflow_revision !== job.current_workflow_revision) return false
-  // The context token was computed with the active summary. The separate
-  // workflow list may already reflect a newer worker transition.
-  const active = chat.workflow_summary
-  const workflow = active?.workflow_id === job.workflow_id
-    ? active : chat.workflows.find(item => item.workflow_id === job.workflow_id)
-  if (!workflow) return false
-  return workflow.workflow_revision === job.workflow_revision && workflow.phase === job.workflow_phase
-    && (job.state !== 'awaiting_clarification'
-      || workflow.pending_clarification?.question_revision === job.clarification?.question_revision)
-}
+import { researchJobMatchesChat } from './research-chat-context'
 
 type DraftChat = Pick<ChatSummary, 'session_id' | 'title' | 'selected_application_id'>
 
@@ -197,18 +166,7 @@ export function useWorkspace() {
     }
   }, [])
 
-  useEffect(() => {
-    let disposed = false
-    let timer: number
-    const poll = async () => {
-      if (document.visibilityState === 'visible') await refresh()
-      if (!disposed) timer = window.setTimeout(poll, 4000)
-    }
-    void poll()
-    const focused = () => void refresh()
-    window.addEventListener('focus', focused)
-    return () => {disposed = true; window.clearTimeout(timer); window.removeEventListener('focus', focused); generation.current++}
-  }, [refresh, chatId, applicationId])
+  useWorkspacePolling(refresh, chatId, applicationId, generation)
 
   function selectChat(id: string | null, reserving = false) {
     if (identity.current.chatId === id) return

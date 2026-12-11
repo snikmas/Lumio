@@ -1,8 +1,12 @@
 """Compose shared local operations without reading provider settings or secrets."""
 
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
+from typing import Literal
 
+from study_abroad.application.ports import ProgrammeSource
+from study_abroad.application.programme_inspection import LiveProgrammeInspectionService
 from study_abroad.application.workflow import WorkflowService
 from study_abroad.infrastructure.documents import LocalDocumentStore
 from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
@@ -21,10 +25,10 @@ def open_workflow(
     workspace: Path,
     fixtures: Path | None = None,
     *,
-    fixture_outcome: str = "handoff",
-    source_adapter=None,
-    inspection_service=None,
-):
+    fixture_outcome: Literal["success", "rejection", "timeout", "handoff"] = "handoff",
+    source_adapter: ProgrammeSource | None = None,
+    inspection_service: LiveProgrammeInspectionService | None = None,
+) -> Iterator[WorkflowService]:
     if fixtures is None and source_adapter is None and inspection_service is None:
         raise ValueError("Supply explicit fixture sources or a configured inspection service.")
     catalogue = FixtureCatalogue(fixtures) if fixtures is not None else None

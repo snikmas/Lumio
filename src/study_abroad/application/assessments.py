@@ -1,5 +1,28 @@
 """Consent-bound, immutable assessment snapshots and durable single-dispatch runs."""
 
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from pathlib import Path
+from typing import TYPE_CHECKING, overload
+
+from pydantic import JsonValue, TypeAdapter
+
+from study_abroad.agent.models import ChatCompletionClient
+from study_abroad.application.support_views import (
+    AssessmentInputs,
+    AssessmentListing,
+    AssessmentPayload,
+    AssessmentRecord,
+    AssessmentSource,
+)
+from study_abroad.domain.assessments import AssessmentKind
+from study_abroad.domain.json_data import JsonObject, json_object
+
+if TYPE_CHECKING:
+    from study_abroad.application.ai_settings import RuntimeSettings
+    from study_abroad.application.browser import BrowserWorkspace
+
 import copy
 import fcntl
 import hashlib
@@ -43,15 +66,27 @@ _PROVIDER_LOCK = threading.RLock()
 EMAIL = re.compile(r"[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9-]+(?:\.[A-Z0-9-]+)+", re.I)
 
 
-def encode(value):
+def encode(value: object) -> str:
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
 
 
-def digest(value):
+def digest(value: object) -> str:
     return hashlib.sha256(encode(value).encode()).hexdigest()
 
 
-def minimize(value):
+@overload
+def minimize(value: JsonObject) -> JsonObject: ...
+
+
+@overload
+def minimize(value: str) -> str: ...
+
+
+@overload
+def minimize(value: JsonValue) -> JsonValue: ...
+
+
+def minimize(value: JsonValue) -> JsonValue:
     """Keep structured facts; exclude contact addresses, file locations and original bytes."""
     if isinstance(value, dict):
         return {
@@ -69,7 +104,7 @@ def minimize(value):
     return value
 
 
-def usage_counters(value):
+def usage_counters(value: object) -> dict[str, int | dict[str, int]] | None:
     """Only preserve numeric provider-reported counters, never raw diagnostics."""
     allowed = {
         "input_tokens",
@@ -87,10 +122,11 @@ def usage_counters(value):
     }
     if not isinstance(value, dict):
         return None
-    result = {
+    counters_input: Mapping[object, object] = value
+    result: dict[str, int | dict[str, int]] = {
         key: item
-        for key, item in value.items()
-        if key in allowed and type(item) is int and item >= 0
+        for key, item in counters_input.items()
+        if isinstance(key, str) and key in allowed and type(item) is int and item >= 0
     }
     for key in (
         "input_tokens_details",
@@ -98,12 +134,14 @@ def usage_counters(value):
         "output_tokens_details",
         "completion_tokens_details",
     ):
-        detail = value.get(key)
+        detail = counters_input.get(key)
         if isinstance(detail, dict):
+            detail_input: Mapping[object, object] = detail
             counters = {
                 name: count
-                for name, count in detail.items()
-                if name in {"cached_tokens", "reasoning_tokens"}
+                for name, count in detail_input.items()
+                if isinstance(name, str)
+                and name in {"cached_tokens", "reasoning_tokens"}
                 and type(count) is int
                 and count >= 0
             }
@@ -115,14 +153,14 @@ def usage_counters(value):
 class Assessments:
     def __init__(
         self,
-        workspace,
-        settings,
+        workspace: BrowserWorkspace,
+        settings: RuntimeSettings,
         *,
-        discovery=None,
-        writing=None,
-        provider_factory=None,
-        clock=None,
-    ):
+        discovery: DiscoveryService | None = None,
+        writing: Writing | None = None,
+        provider_factory: Callable[[str], ChatCompletionClient] | None = None,
+        clock: Callable[[], datetime] | None = None,
+    ) -> None:
         self.workspace = workspace
         self.settings = settings
         self.path = workspace.workspace / "assessments.sqlite3"
@@ -131,12 +169,15 @@ class Assessments:
         self.provider_factory = provider_factory or self._provider
         self.clock = clock or (lambda: datetime.now(UTC))
 
-    def _provider(self, route):
+    def _provider(self, route: str) -> ChatCompletionClient:
         # Isolate mutable usage/request state from the runtime's concurrent chat calls.
-        return copy.deepcopy(self.settings.for_route(route).model.client)
+        client = getattr(self.settings.for_route(route).model, "client", None)
+        if not isinstance(client, ChatCompletionClient):
+            raise ChatError("assessment_provider_failed", "This route has no assessment provider.")
+        return copy.deepcopy(client)
 
     @contextmanager
-    def database(self):
+    def database(self) -> Iterator[sqlite3.Connection]:
         try:
             private_directory(self.path.parent)
             private_file(self.path)
@@ -155,7 +196,12 @@ class Assessments:
                 "assessment_storage_error", "Assessments could not be accessed."
             ) from None
 
-    def snapshot(self, kind, opportunity_ids=(), draft_id=None):
+    def snapshot(
+        self,
+        kind: AssessmentKind,
+        opportunity_ids: Sequence[UUID | str] = (),
+        draft_id: UUID | str | None = None,
+    ) -> tuple[AssessmentInputs, dict[str, str]]:
         identifiers = [str(UUID(str(value))) for value in opportunity_ids]
         if kind not in KINDS or len(identifiers) > 4 or len(set(identifiers)) != len(identifiers):
             raise ChatError(
@@ -175,9 +221,13 @@ class Assessments:
             raise ChatError(
                 "assessment_brief_required", "Save a writing brief with its prompt first."
             )
-        if draft:
+        if draft and brief is not None:
             linked_id = brief.get("opportunity_id")
-            linked_ids = [str(UUID(linked_id))] if linked_id is not None else []
+            linked_ids = (
+                [str(UUID(TypeAdapter(str).validate_python(linked_id)))]
+                if linked_id is not None
+                else []
+            )
             if identifiers and identifiers != linked_ids:
                 raise ChatError(
                     "invalid_assessment",
@@ -188,17 +238,17 @@ class Assessments:
             identifiers = linked_ids
         profile = self.workspace.profile.get()
         fields = minimize(profile["fields"])
-        refs = {
+        refs: dict[str, JsonObject] = {
             f"profile.{key}": {"kind": "confirmed_profile_field", "field": key}
             for key, value in fields.items()
             if value not in (None, "", [], {})
         }
-        opportunities = []
+        opportunities: list[AssessmentSource] = []
         versions = {}
         for identifier in identifiers:
             source = self.discovery.get(UUID(identifier)).model_dump(mode="json")
             # Bookmarks, notes and unrelated applicant state are deliberately absent.
-            item = {
+            source_item: JsonObject = {
                 key: source[key]
                 for key in (
                     "kind",
@@ -213,8 +263,9 @@ class Assessments:
                 )
                 if key in source
             }
-            item = minimize(item)
-            item["id"] = identifier
+            source_item = minimize(source_item)
+            source_item["id"] = identifier
+            item = TypeAdapter(AssessmentSource).validate_python(source_item)
             if not item.get("evidence"):
                 raise ChatError(
                     "assessment_source_unavailable",
@@ -230,14 +281,14 @@ class Assessments:
                     "url": evidence["url"],
                     "source_version": evidence["source_version"],
                 }
-        data = {
+        data: AssessmentPayload = {
             "kind": kind,
             "profile": {"version": profile["version"], "fields": fields},
             "opportunities": opportunities,
             "writing": None,
             "allowed_source_refs": refs,
         }
-        if draft:
+        if draft and brief is not None:
             data["writing"] = {
                 "draft_id": str(draft_id),
                 "version": draft["version"],
@@ -259,10 +310,15 @@ class Assessments:
             "data": data,
         }, versions
 
-    def preview(self, kind, opportunity_ids=(), draft_id=None):
+    def preview(
+        self,
+        kind: AssessmentKind,
+        opportunity_ids: Sequence[UUID | str] = (),
+        draft_id: UUID | str | None = None,
+    ) -> AssessmentRecord:
         inputs, versions = self.snapshot(kind, opportunity_ids, draft_id)
         route = self.settings.get()["route"]
-        record = {
+        record: AssessmentRecord = {
             "assessment_id": str(uuid4()),
             "kind": kind,
             "status": "preview",
@@ -298,20 +354,20 @@ class Assessments:
         return {**record, "stale": False}
 
     @staticmethod
-    def row(db, identifier):
+    def row(db: sqlite3.Connection, identifier: UUID | str) -> AssessmentRecord:
         row = db.execute("SELECT record FROM assessments WHERE id=?", (str(identifier),)).fetchone()
         if row is None:
             raise ChatError("assessment_not_found", "This assessment was not found.")
-        return json.loads(row["record"])
+        return TypeAdapter(AssessmentRecord).validate_json(row["record"])
 
     @staticmethod
-    def save(db, record):
+    def save(db: sqlite3.Connection, record: AssessmentRecord) -> None:
         db.execute(
             "UPDATE assessments SET status=?,record=? WHERE id=?",
             (record["status"], encode(record), record["assessment_id"]),
         )
 
-    def is_stale(self, record):
+    def is_stale(self, record: AssessmentRecord) -> bool:
         try:
             inputs, _ = self.snapshot(
                 record["kind"],
@@ -322,12 +378,12 @@ class Assessments:
         except (ChatError, ApplicationStorageError, RecordNotFound, ValueError, KeyError):
             return True
 
-    def _owner_path(self, identifier):
+    def _owner_path(self, identifier: UUID | str) -> Path:
         directory = private_directory(self.path.parent / ".assessment-locks")
         return private_file(directory / f"{UUID(str(identifier))}.lock")
 
     @contextmanager
-    def _run_owner(self, identifier):
+    def _run_owner(self, identifier: UUID | str) -> Iterator[bool]:
         with self._owner_path(identifier).open("r+b") as handle:
             try:
                 fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -339,30 +395,38 @@ class Assessments:
             finally:
                 fcntl.flock(handle, fcntl.LOCK_UN)
 
-    def _owned(self, identifier):
+    def _owned(self, identifier: UUID | str) -> bool:
         with self._run_owner(identifier) as acquired:
             return not acquired
 
-    def _interrupt_expired(self, record, *, queued=False):
+    def _interrupt_expired(
+        self,
+        record: AssessmentRecord,
+        *,
+        queued: bool = False,
+    ) -> AssessmentRecord:
         if (
             record["status"] == "running"
+            and record["started_at"] is not None
             and self.clock() - datetime.fromisoformat(record["started_at"]) > RUN_WINDOW
             and (queued or not self._owned(record["assessment_id"]))
         ):
             record.update(
-                status="interrupted",
-                completed_at=self.clock().isoformat(),
-                error={
-                    "code": "assessment_interrupted",
-                    "message": (
-                        "This run did not finish within its recovery window. "
-                        "Its outcome is unknown; it was not repeated."
-                    ),
-                },
+                {
+                    "status": "interrupted",
+                    "completed_at": self.clock().isoformat(),
+                    "error": {
+                        "code": "assessment_interrupted",
+                        "message": (
+                            "This run did not finish within its recovery window. "
+                            "Its outcome is unknown; it was not repeated."
+                        ),
+                    },
+                }
             )
         return record
 
-    def detail(self, identifier):
+    def detail(self, identifier: UUID | str) -> AssessmentRecord:
         with self.database() as db:
             db.execute("BEGIN IMMEDIATE")
             record = self.row(db, identifier)
@@ -372,7 +436,14 @@ class Assessments:
                 self.save(db, record)
         return {**record, "stale": self.is_stale(record)}
 
-    def listing(self, *, kind=None, draft_id=None, limit=20, offset=0):
+    def listing(
+        self,
+        *,
+        kind: AssessmentKind | None = None,
+        draft_id: UUID | str | None = None,
+        limit: int = 20,
+        offset: int = 0,
+    ) -> AssessmentListing:
         if not self.path.exists():
             return {"entries": [], "total_count": 0, "next_offset": None}
         where, values = [], []
@@ -382,7 +453,9 @@ class Assessments:
                 values.append(str(value))
         clause = " WHERE " + " AND ".join(where) if where else ""
         with self.database() as db:
-            total = db.execute("SELECT COUNT(*) FROM assessments" + clause, values).fetchone()[0]
+            total = TypeAdapter(int).validate_python(
+                db.execute("SELECT COUNT(*) FROM assessments" + clause, values).fetchone()[0]
+            )
             ids = [
                 row["id"]
                 for row in db.execute(
@@ -398,7 +471,12 @@ class Assessments:
             "next_offset": offset + limit if offset + limit < total else None,
         }
 
-    def run(self, identifier, expected_fingerprint, consent):
+    def run(
+        self,
+        identifier: UUID | str,
+        expected_fingerprint: str,
+        consent: bool,
+    ) -> AssessmentRecord:
         if consent is not True:
             raise ChatError(
                 "assessment_consent_required", "Consent to the exact preview is required."
@@ -420,7 +498,7 @@ class Assessments:
             if current["status"] != "preview":
                 return {**current, "stale": self.is_stale(current)}
             record.pop("stale")
-            record.update(status="running", started_at=self.clock().isoformat())
+            record.update({"status": "running", "started_at": self.clock().isoformat()})
             self.save(db, record)
         # Durable claim is committed before any provider dispatch. No database lock spans I/O.
         # Queued claims have not dispatched and retain their recovery window.
@@ -441,7 +519,7 @@ class Assessments:
                 return self.detail(identifier)
             return self._complete_run(record)
 
-    def _complete_run(self, record):
+    def _complete_run(self, record: AssessmentRecord) -> AssessmentRecord:
         identifier = record["assessment_id"]
         try:
             if record["fixture"]:
@@ -456,18 +534,20 @@ class Assessments:
                 try:
                     raw = provider.complete(
                         system_prompt=SYSTEM_PROMPT,
-                        payload=copy.deepcopy(record["inputs"]["data"]),
+                        payload=json_object(record["inputs"]["data"]),
                         schema=AssessmentResult.provider_schema(),
                     )
                 finally:
                     record["usage"] = usage_counters(getattr(provider, "last_usage", None))
             try:
                 result = AssessmentResult.model_validate(raw).validate_scope(
-                    record["kind"], record["inputs"]["data"]
+                    record["kind"], json_object(record["inputs"]["data"])
                 )
-                if record["kind"] == "writing_review" and any(
-                    item.before not in record["inputs"]["data"]["writing"]["text"]
-                    for item in result.suggestions
+                writing = record["inputs"]["data"]["writing"]
+                if (
+                    record["kind"] == "writing_review"
+                    and writing is not None
+                    and any(item.before not in writing["text"] for item in result.suggestions)
                 ):
                     raise ValueError("Suggestion does not quote the draft")
             except (ValueError, TypeError, KeyError):
@@ -475,7 +555,7 @@ class Assessments:
                     "assessment_invalid_output",
                     "The provider returned an invalid assessment. No result was accepted.",
                 ) from None
-            record.update(status="succeeded", result=result.model_dump(mode="json"))
+            record.update({"status": "succeeded", "result": result.model_dump(mode="json")})
         except Exception as error:
             code = (
                 error.code
@@ -484,20 +564,22 @@ class Assessments:
                 else "assessment_provider_failed"
             )
             record.update(
-                status="failed",
-                error={
-                    "code": code,
-                    "message": (
-                        "The provider returned an invalid assessment. No result was accepted."
-                        if code == "assessment_invalid_output"
-                        else "Saved inputs changed while waiting. Create a new preview."
-                        if code == "assessment_stale"
-                        else (
-                            "The selected provider could not complete this assessment. "
-                            "No fallback or automatic retry was used."
-                        )
-                    ),
-                },
+                {
+                    "status": "failed",
+                    "error": {
+                        "code": code,
+                        "message": (
+                            "The provider returned an invalid assessment. No result was accepted."
+                            if code == "assessment_invalid_output"
+                            else "Saved inputs changed while waiting. Create a new preview."
+                            if code == "assessment_stale"
+                            else (
+                                "The selected provider could not complete this assessment. "
+                                "No fallback or automatic retry was used."
+                            )
+                        ),
+                    },
+                }
             )
         record["completed_at"] = self.clock().isoformat()
         with self.database() as db:
@@ -509,8 +591,8 @@ class Assessments:
         return self.detail(identifier)
 
     @staticmethod
-    def fixture_result(record):
-        result = {
+    def fixture_result(record: AssessmentRecord) -> JsonObject:
+        result: JsonObject = {
             "summary": (
                 "Synthetic fixture assessment. No model was called; "
                 "this is not an applicant evaluation."

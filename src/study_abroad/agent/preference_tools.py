@@ -2,16 +2,26 @@
 
 import hashlib
 import json
+from collections.abc import Sequence
 from typing import Literal
 
-from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
 from langchain_core.runnables import RunnableConfig
+from langchain_core.tools import BaseTool
 from pydantic import BaseModel, ConfigDict, Field
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.agent.contracts import (
+    JsonObject,
+    PreferenceProposal,
+    RuntimeContext,
+    runtime_context,
+)
+from study_abroad.agent.message_content import message_text
 from study_abroad.agent.tool_support import make_tool
-from study_abroad.application.browser import safe_failure
+from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.profile import PREFERENCE_FIELDS
+from study_abroad.domain.json_data import json_object
 from study_abroad.domain.profile import ProfileFields
 
 PreferenceKey = Literal[
@@ -29,7 +39,7 @@ class ReadPreferences(Arguments):
 
 
 class UpdatePreferences(Arguments):
-    patch: dict = Field(min_length=1, max_length=6)
+    patch: JsonObject = Field(min_length=1, max_length=6)
     expected_version: int = Field(ge=0, strict=True)
 
 
@@ -37,23 +47,29 @@ class ForgetPreferences(ReadPreferences):
     expected_version: int = Field(ge=0, strict=True)
 
 
-def preference_proposal(chat_id, operation, patch, expected_version):
+def preference_proposal(
+    chat_id: str | None, operation: str, patch: JsonObject | None, expected_version: int
+) -> PreferenceProposal:
     if operation not in PREFERENCE_OPERATIONS or not patch or not set(patch) <= PREFERENCE_FIELDS:
         raise ChatError("invalid_preference", "Choose reusable study preferences only.")
     checked = ProfileFields.model_validate(patch).model_dump(mode="json")
-    payload = {"patch": {key: checked[key] for key in patch}, "expected_version": expected_version}
+    checked_patch: JsonObject = {key: checked[key] for key in patch}
+    payload = {"patch": checked_patch, "expected_version": expected_version}
     token = hashlib.sha256(
         json.dumps([chat_id, operation, payload], sort_keys=True).encode()
     ).hexdigest()[:20]
     return {
         "token": token,
         "operation": operation,
-        **payload,
+        "patch": checked_patch,
+        "expected_version": expected_version,
         "confirmation": f"confirm preference {token}",
     }
 
 
-def active_preference_proposal(chat_id, messages):
+def active_preference_proposal(
+    chat_id: str, messages: Sequence[BaseMessage]
+) -> tuple[str | None, PreferenceProposal | None]:
     """Resolve a retained active proposal using only the chat checkpoint."""
     for message in reversed(messages):
         if isinstance(message, HumanMessage) or (
@@ -61,7 +77,7 @@ def active_preference_proposal(chat_id, messages):
         ):
             break
         if isinstance(message, ToolMessage) and message.name in PREFERENCE_OPERATIONS:
-            data = json.loads(message.content)
+            data = json.loads(message_text(message))
             proposal = data.get("data", {}).get("proposal")
             if data.get("ok") and isinstance(proposal, dict):
                 version = proposal.get("expected_version")
@@ -76,8 +92,8 @@ def active_preference_proposal(chat_id, messages):
     return None, None
 
 
-def trusted_context(config):
-    context = config.get("configurable", {})
+def trusted_context(config: RunnableConfig) -> RuntimeContext:
+    context = runtime_context(config)
     permission = context.get("saved_preparation_permission_check")
     if not context.get("thread_id") or not callable(permission):
         raise ChatError("session_required", "Use preferences through a consented chat session.")
@@ -85,34 +101,38 @@ def trusted_context(config):
     return context
 
 
-def build_preference_tools(workspace):
+def build_preference_tools(workspace: BrowserWorkspace) -> list[BaseTool]:
     profile = workspace.profile
 
-    def get_preferences(config: RunnableConfig, fields):
+    def get_preferences(config: RunnableConfig, fields: list[PreferenceKey]) -> JsonObject:
         try:
             trusted_context(config)
-            return {"ok": True, "data": profile.preferences(fields)}
+            return json_object({"ok": True, "data": profile.preferences(fields)})
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    def change(config, patch, expected_version, operation):
+    def change(
+        config: RunnableConfig, patch: JsonObject, expected_version: int, operation: str
+    ) -> JsonObject:
         try:
             context = trusted_context(config)
             if (
                 context.get("current_user_message", "").strip().casefold()
                 == "cancel preference change"
             ):
-                return {
-                    "ok": True,
-                    "data": {
-                        "saved": False,
-                        "cancelled": True,
-                        "message": "Preference change cancelled. Nothing was saved.",
-                    },
-                }
+                return json_object(
+                    {
+                        "ok": True,
+                        "data": {
+                            "saved": False,
+                            "cancelled": True,
+                            "message": "Preference change cancelled. Nothing was saved.",
+                        },
+                    }
+                )
             proposal = preference_proposal(context["thread_id"], operation, patch, expected_version)
             patch = proposal["patch"]
-            payload = {"patch": patch, "expected_version": expected_version}
+            payload: JsonObject = {"patch": patch, "expected_version": expected_version}
             # Only an exact new user confirmation of a trusted, retained proposal authorizes
             # a write. Source text, tool arguments, old user turns and model booleans do not.
             if not (
@@ -130,26 +150,32 @@ def build_preference_tools(workspace):
                         "is no longer active. Review a new proposal before saving.",
                     )
                 current = profile.preferences(list(patch))
-                return {
-                    "ok": True,
-                    "data": {
-                        "saved": False,
-                        "proposal": proposal,
-                        "current": current,
-                        "message": "Review the proposed preference change and confirm to save it.",
-                    },
-                }
-            if not context.get("preparation_action_id"):
+                return json_object(
+                    {
+                        "ok": True,
+                        "data": {
+                            "saved": False,
+                            "proposal": proposal,
+                            "current": current,
+                            "message": (
+                                "Review the proposed preference change and confirm to save it."
+                            ),
+                        },
+                    }
+                )
+            action_id = context.get("preparation_action_id")
+            if not action_id:
                 raise ChatError("session_required", "The preference action has no replay identity.")
             result = workspace.mutate(
-                context["preparation_action_id"],
+                action_id,
                 f"preferences:{context['thread_id']}",
                 operation,
                 payload,
                 lambda: profile.patch_preferences(patch, expected_version),
             )
-            if result.get("ok"):
-                result["data"].update(
+            data = result.get("data")
+            if result.get("ok") and isinstance(data, dict):
+                data.update(
                     saved=True,
                     operation=operation,
                     receipt_id=context["preparation_action_id"],
@@ -158,17 +184,26 @@ def build_preference_tools(workspace):
                         "snapshots and submitted records are retained."
                     ),
                 )
-            return result
+            return json_object(result)
         except (ChatError, ValueError) as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    def update_preferences(config: RunnableConfig, patch, expected_version):
-        return change(config, patch, expected_version, "update_preferences")
+    def update_preferences(
+        config: RunnableConfig, patch: JsonObject, expected_version: int
+    ) -> JsonObject:
+        return json_object(change(config, patch, expected_version, "update_preferences"))
 
-    def forget_preferences(config: RunnableConfig, fields, expected_version):
+    def forget_preferences(
+        config: RunnableConfig, fields: list[PreferenceKey], expected_version: int
+    ) -> JsonObject:
         defaults = ProfileFields().model_dump(mode="json")
-        return change(
-            config, {key: defaults[key] for key in fields}, expected_version, "forget_preferences"
+        return json_object(
+            change(
+                config,
+                {key: defaults[key] for key in fields},
+                expected_version,
+                "forget_preferences",
+            )
         )
 
     return [

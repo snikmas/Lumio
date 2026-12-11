@@ -1,26 +1,32 @@
 """Agent adapters over the same catalogue and saved snapshots used by browser controls."""
 
 import re
-from typing import Literal
+from collections.abc import Callable
+from typing import Literal, Unpack
 from uuid import UUID
 
 from langchain_core.runnables import RunnableConfig
-from pydantic import Field
+from langchain_core.tools import BaseTool
+from pydantic import BaseModel, Field, TypeAdapter
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.agent.contracts import JsonObject
 from study_abroad.agent.preference_tools import Arguments, trusted_context
 from study_abroad.agent.tool_support import make_tool
-from study_abroad.application.browser import safe_failure
+from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.catalogue_matching import (
     country_key,
     intake_matches,
     subject_key,
     university_matches,
 )
-from study_abroad.application.discovery import BOOKMARK_FIELDS
+from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
+from study_abroad.application.discovery_views import DiscoveryFilters
 from study_abroad.application.funding_preparation import FundingPreparationService
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
+from study_abroad.domain.json_data import json_object
+from study_abroad.domain.workflow import Opportunity
 
 CURATED_SEARCH_COVERAGE = (
     "Search covers curated opportunities only; total_count counts matching curated records, "
@@ -74,72 +80,82 @@ class Bookmark(CatalogueDetail):
     note: str | None = Field(default=None, max_length=5000)
 
 
-def build_catalogue_tools(workspace, discovery):
+def build_catalogue_tools(
+    workspace: BrowserWorkspace, discovery: DiscoveryService
+) -> list[BaseTool]:
     funding_preparations = FundingPreparationService(workspace, discovery)
 
-    def compact(item):
+    def compact(item: Opportunity) -> JsonObject:
         details = item.catalogue
-        return {
-            "record": {
-                "opportunity_id": str(item.opportunity_id),
-                "university_id": str(item.university_id) if item.university_id else None,
-                "kind": item.kind,
-                "name": item.name,
-                "name_zh": academic_names().get(item.name),
-                "institution_zh": academic_names().get(item.target.institution),
-                "mode": item.mode,
-                "target": item.target.model_dump(
-                    mode="json",
-                    include={
-                        "institution",
-                        "programme",
-                        "qualification",
-                        "intake",
-                        "country",
-                        "campus",
-                        "study_mode",
-                    },
-                ),
-                "catalogue": {
-                    "subject": details.subject,
-                    "funding_state": details.funding_state,
-                    "benefit_type": details.benefit_type,
-                    "funding_ids": [str(key) for key in details.funding_ids],
-                    "programme_ids": [str(key) for key in details.programme_ids],
-                }
-                if details
-                else None,
-            },
-            "source_refs": [
-                {"evidence_id": str(evidence.evidence_id), "url": str(evidence.url)}
-                for evidence in item.evidence
-            ],
-            "stale": discovery.stale(item),
-        }
+        return json_object(
+            {
+                "record": {
+                    "opportunity_id": str(item.opportunity_id),
+                    "university_id": str(item.university_id) if item.university_id else None,
+                    "kind": item.kind,
+                    "name": item.name,
+                    "name_zh": academic_names().get(item.name),
+                    "institution_zh": academic_names().get(item.target.institution or ""),
+                    "mode": item.mode,
+                    "target": item.target.model_dump(
+                        mode="json",
+                        include={
+                            "institution",
+                            "programme",
+                            "qualification",
+                            "intake",
+                            "country",
+                            "campus",
+                            "study_mode",
+                        },
+                    ),
+                    "catalogue": {
+                        "subject": details.subject,
+                        "funding_state": details.funding_state,
+                        "benefit_type": details.benefit_type,
+                        "funding_ids": [str(key) for key in details.funding_ids],
+                        "programme_ids": [str(key) for key in details.programme_ids],
+                    }
+                    if details
+                    else None,
+                },
+                "source_refs": [
+                    {"evidence_id": str(evidence.evidence_id), "url": str(evidence.url)}
+                    for evidence in item.evidence
+                ],
+                "stale": discovery.stale(item),
+            }
+        )
 
-    def detail(item):
-        return {
-            "record": {
-                **item.model_dump(mode="json", exclude=BOOKMARK_FIELDS),
-                "name_zh": academic_names().get(item.name),
-                "institution_zh": academic_names().get(item.target.institution),
-            },
-            "stale": discovery.stale(item),
-            "preparation": discovery.preparation_capability(item.opportunity_id),
-            "coverage": "Only indexed records and their evidenced scope are covered. "
-            "Directory links are not indexed programmes. Unknown funding is not no funding. "
-            "Stale sources require refresh before consequential claims.",
-        }
+    def detail(item: Opportunity) -> JsonObject:
+        return json_object(
+            {
+                "record": {
+                    **item.model_dump(mode="json", exclude=BOOKMARK_FIELDS),
+                    "name_zh": academic_names().get(item.name),
+                    "institution_zh": academic_names().get(item.target.institution or ""),
+                },
+                "stale": discovery.stale(item),
+                "preparation": discovery.preparation_capability(item.opportunity_id),
+                "coverage": "Only indexed records and their evidenced scope are covered. "
+                "Directory links are not indexed programmes. Unknown funding is not no funding. "
+                "Stale sources require refresh before consequential claims.",
+            }
+        )
 
     def search_catalogue(
-        config: RunnableConfig, use_preferences=False, limit=10, offset=0, **filters
-    ):
+        config: RunnableConfig,
+        use_preferences: bool = False,
+        limit: int = 10,
+        offset: int = 0,
+        **filters: Unpack[DiscoveryFilters],
+    ) -> JsonObject:
         try:
             trusted_context(config)
             preferences = None
             if use_preferences:
                 preferences, saved = workspace.profile.catalogue_preferences()
-                destinations = saved.pop("countries")
+                destinations = saved["countries"]
                 country = filters.get("country")
                 if (
                     country
@@ -151,7 +167,13 @@ def build_catalogue_tools(workspace, discovery):
                         "Destination differs from the current saved preference. Ask which to use.",
                     )
                 filters["countries"] = destinations
-                for field, value in saved.items():
+                preference_fields: tuple[Literal["qualification", "subject", "intake"], ...] = (
+                    "qualification",
+                    "subject",
+                    "intake",
+                )
+                for field in preference_fields:
+                    value = saved[field]
                     if not value:
                         continue
                     explicit = filters.get(field)
@@ -171,26 +193,33 @@ def build_catalogue_tools(workspace, discovery):
                             "Ask which to use.",
                         )
             found = discovery.search(**filters)
-            return {
-                "ok": True,
-                "data": {
-                    "entries": [compact(item) for item in found[offset : offset + limit]],
-                    "total_count": len(found),
-                    "offset": offset,
-                    "limit": limit,
-                    "next_offset": offset + limit if offset + limit < len(found) else None,
-                    "preferences": preferences,
-                    "coverage": CURATED_SEARCH_COVERAGE,
-                    "budget_assessment": "not_assessed; currencies, periods and living costs "
-                    "must be compared explicitly, without invented conversions",
-                },
-            }
+            return json_object(
+                {
+                    "ok": True,
+                    "data": {
+                        "entries": [compact(item) for item in found[offset : offset + limit]],
+                        "total_count": len(found),
+                        "offset": offset,
+                        "limit": limit,
+                        "next_offset": offset + limit if offset + limit < len(found) else None,
+                        "preferences": preferences,
+                        "coverage": CURATED_SEARCH_COVERAGE,
+                        "budget_assessment": "not_assessed; currencies, periods and living costs "
+                        "must be compared explicitly, without invented conversions",
+                    },
+                }
+            )
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
     def catalogue_universities(
-        config: RunnableConfig, university_id=None, q="", country=None, limit=10, offset=0
-    ):
+        config: RunnableConfig,
+        university_id: UUID | None = None,
+        q: str = "",
+        country: str | None = None,
+        limit: int = 10,
+        offset: int = 0,
+    ) -> JsonObject:
         try:
             trusted_context(config)
             found = [
@@ -198,79 +227,98 @@ def build_catalogue_tools(workspace, discovery):
                 for item in discovery.universities()
                 if (university_id is None or item["university_id"] == str(university_id))
                 and university_matches(
-                    q, item["name"], item.get("name_zh"), item.get("aliases", ())
+                    q,
+                    item["name"] or "",
+                    item.get("name_zh"),
+                    TypeAdapter(list[str]).validate_python(item.get("aliases", ())),
                 )
                 and (not country or country_key(country) == country_key(item["country"]))
             ]
             if university_id and not found:
                 raise ChatError("opportunity_not_found", "University is not in this catalogue.")
-            return {
-                "ok": True,
-                "data": {
-                    "entries": found[offset : offset + limit],
-                    "total_count": len(found),
-                    "offset": offset,
-                    "limit": limit,
-                    "next_offset": offset + limit if offset + limit < len(found) else None,
-                },
-            }
+            return json_object(
+                {
+                    "ok": True,
+                    "data": {
+                        "entries": found[offset : offset + limit],
+                        "total_count": len(found),
+                        "offset": offset,
+                        "limit": limit,
+                        "next_offset": offset + limit if offset + limit < len(found) else None,
+                    },
+                }
+            )
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    def get_catalogue_detail(config: RunnableConfig, opportunity_id):
+    def get_catalogue_detail(config: RunnableConfig, opportunity_id: UUID) -> JsonObject:
         try:
             trusted_context(config)
-            return {"ok": True, "data": detail(discovery.get(opportunity_id))}
+            return json_object({"ok": True, "data": detail(discovery.get(opportunity_id))})
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    def get_funding_progress(config: RunnableConfig, opportunity_id):
+    def get_funding_progress(config: RunnableConfig, opportunity_id: UUID) -> JsonObject:
         try:
             trusted_context(config)
             view = funding_preparations.read(opportunity_id)
             record = view["record"]
             reviewed = set(record.reviewed_requirement_ids) if record else set()
-            return {
-                "ok": True,
-                "data": {
-                    "opportunity_id": str(opportunity_id),
-                    "available": view["available"],
-                    "source_status": view["source_status"],
-                    "revision": record.revision if record else None,
-                    "requirements": [
-                        {
-                            "requirement_id": str(requirement.requirement_id),
-                            "text": requirement.text,
-                            "status": (
-                                "reviewed" if requirement.requirement_id in reviewed else "pending"
-                            ),
-                        }
-                        for requirement in record.snapshot.catalogue.requirements
-                    ]
-                    if record
-                    else [],
-                },
-            }
+            catalogue = record.snapshot.catalogue if record else None
+            if record is not None:
+                assert catalogue is not None
+            return json_object(
+                {
+                    "ok": True,
+                    "data": {
+                        "opportunity_id": str(opportunity_id),
+                        "available": view["available"],
+                        "source_status": view["source_status"],
+                        "revision": record.revision if record else None,
+                        "requirements": [
+                            {
+                                "requirement_id": str(requirement.requirement_id),
+                                "text": requirement.text,
+                                "status": (
+                                    "reviewed"
+                                    if requirement.requirement_id in reviewed
+                                    else "pending"
+                                ),
+                            }
+                            for requirement in catalogue.requirements
+                        ]
+                        if catalogue is not None
+                        else [],
+                    },
+                }
+            )
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    def compare_catalogue(config: RunnableConfig, opportunity_ids):
+    def compare_catalogue(config: RunnableConfig, opportunity_ids: list[UUID]) -> JsonObject:
         try:
             trusted_context(config)
             if len(set(opportunity_ids)) != len(opportunity_ids):
                 raise ChatError("invalid_comparison", "Choose distinct catalogue records.")
-            return {
-                "ok": True,
-                "data": {
-                    "entries": [detail(discovery.get(key)) for key in opportunity_ids],
-                    "comparison_note": "Preserve cost currency/period, campus, intake, mode and "
-                    "benefit scope. Missing data/tuition discounts never establish full funding.",
-                },
-            }
+            return json_object(
+                {
+                    "ok": True,
+                    "data": {
+                        "entries": [detail(discovery.get(key)) for key in opportunity_ids],
+                        "comparison_note": (
+                            "Preserve cost currency/period, campus, intake, mode "
+                            "and benefit scope. "
+                            "Missing data/tuition discounts never establish full funding."
+                        ),
+                    },
+                }
+            )
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    def list_saved_catalogue(config: RunnableConfig, limit=10, offset=0):
+    def list_saved_catalogue(
+        config: RunnableConfig, limit: int = 10, offset: int = 0
+    ) -> JsonObject:
         try:
             trusted_context(config)
             saved = discovery.saved_catalogue()
@@ -281,33 +329,41 @@ def build_catalogue_tools(workspace, discovery):
                     if item["entity_type"] == "institution"
                     else item["snapshot"]["kind"]
                 )
+                assert isinstance(kind, str)
                 counts[kind] += 1
-            return {
-                "ok": True,
-                "data": {
-                    "entries": saved[offset : offset + limit],
-                    "total_count": len(saved),
-                    "counts": counts,
-                    "offset": offset,
-                    "limit": limit,
-                    "next_offset": offset + limit if offset + limit < len(saved) else None,
-                    "scope": "Institution and opportunity bookmarks only, not applications; "
-                    "use list_applications for applications. Institution current profiles are "
-                    "not saved snapshots. Directory breadth and applicant eligibility are not "
-                    "established. Counts cover the whole read, including unavailable records. "
-                    "Pages are ordered by casefolded label, entity type and ID; offset paging "
-                    "is not an immutable snapshot across concurrent edits.",
-                },
-            }
+            return json_object(
+                {
+                    "ok": True,
+                    "data": {
+                        "entries": saved[offset : offset + limit],
+                        "total_count": len(saved),
+                        "counts": counts,
+                        "offset": offset,
+                        "limit": limit,
+                        "next_offset": offset + limit if offset + limit < len(saved) else None,
+                        "scope": "Institution and opportunity bookmarks only, not applications; "
+                        "use list_applications for applications. Institution current profiles are "
+                        "not saved snapshots. Directory breadth and applicant eligibility are not "
+                        "established. Counts cover the whole read, including unavailable records. "
+                        "Pages are ordered by casefolded label, entity type and ID; offset paging "
+                        "is not an immutable snapshot across concurrent edits.",
+                    },
+                }
+            )
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
     def catalogue_bookmark(
-        config: RunnableConfig, opportunity_id, action, expected_revision, note=None
-    ):
+        config: RunnableConfig,
+        opportunity_id: UUID,
+        action: Literal["save", "unsave", "note"],
+        expected_revision: int,
+        note: str | None = None,
+    ) -> JsonObject:
         try:
             context = trusted_context(config)
-            if not context.get("preparation_action_id"):
+            action_id = context.get("preparation_action_id")
+            if not action_id:
                 raise ChatError("session_required", "The save action has no replay identity.")
             text = context.get("current_user_message", "").strip().casefold()
             text = re.sub(r"^(?:(?:please|can you|could you|would you)\s+)+", "", text)
@@ -333,32 +389,34 @@ def build_catalogue_tools(workspace, discovery):
                 raise ChatError("invalid_note", "Supply the requested note explicitly.")
             if action == "unsave" and note is not None:
                 raise ChatError("invalid_note", "Removing a saved item does not accept a note.")
-            payload = {
+            payload: JsonObject = {
                 "opportunity_id": str(opportunity_id),
                 "action": action,
                 "expected_revision": expected_revision,
                 "note": note,
             }
-            return workspace.mutate(
-                context["preparation_action_id"],
-                f"saved:{opportunity_id}",
-                action,
-                payload,
-                lambda: (
-                    discovery.unsave(opportunity_id, expected_revision=expected_revision)
-                    if action == "unsave"
-                    else discovery.save(
-                        opportunity_id,
-                        expected_revision=expected_revision,
-                        note=note,
-                        note_only=action == "note",
-                    )
-                ),
+            return json_object(
+                workspace.mutate(
+                    action_id,
+                    f"saved:{opportunity_id}",
+                    action,
+                    payload,
+                    lambda: (
+                        discovery.unsave(opportunity_id, expected_revision=expected_revision)
+                        if action == "unsave"
+                        else discovery.save(
+                            opportunity_id,
+                            expected_revision=expected_revision,
+                            note=note,
+                            note_only=action == "note",
+                        )
+                    ),
+                )
             )
         except ChatError as error:
-            return safe_failure(error)
+            return json_object(safe_failure(error))
 
-    definitions = [
+    definitions: list[tuple[str, type[BaseModel], Callable[..., JsonObject], str]] = [
         (
             "catalogue_universities",
             UniversitySearch,

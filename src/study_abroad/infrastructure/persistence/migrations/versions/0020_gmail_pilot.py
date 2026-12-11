@@ -9,7 +9,7 @@ branch_labels = None
 depends_on = None
 
 
-def upgrade():
+def upgrade() -> None:
     op.create_table(
         "gmail_pilot",
         sa.Column("key", sa.String(200), primary_key=True),
@@ -17,7 +17,7 @@ def upgrade():
     )
 
 
-def downgrade():
+def downgrade() -> None:
     if op.get_bind().scalar(sa.text("SELECT count(*) FROM gmail_pilot")):
         raise RuntimeError("Gmail evidence exists; retain it before downgrading.")
     op.drop_table("gmail_pilot")

@@ -1,8 +1,17 @@
 """Conservative target matching and ownership for explicit applicant choices."""
 
+from collections.abc import Iterable
+from typing import overload
 from uuid import UUID, uuid4, uuid5
 
 from study_abroad.application.preparation_contracts import intake_identity
+from study_abroad.domain.models import (
+    Application,
+    ApplicationDraft,
+    EvidenceState,
+    Qualification,
+    Requirement,
+)
 from study_abroad.domain.workflow import TargetMatch
 
 IDENTITY_FIELDS = (
@@ -17,11 +26,21 @@ IDENTITY_FIELDS = (
 CORE_FIELDS = ("institution", "programme", "qualification", "intake")
 
 
-def normalized(value):
+@overload
+def normalized(value: str) -> str: ...
+
+
+@overload
+def normalized(value: None) -> None: ...
+
+
+def normalized(value: str | None) -> str | None:
     return " ".join(str(value).casefold().split()) if value is not None else None
 
 
-def award_identity(draft):
+def award_identity(
+    draft: ApplicationDraft,
+) -> tuple[str | None, Qualification | None, str | None] | None:
     if draft.application_kind != "scholarship":
         return None
     selected = next(
@@ -34,7 +53,9 @@ def award_identity(draft):
     )
 
 
-def target_matches(draft, applications):
+def target_matches(
+    draft: ApplicationDraft, applications: Iterable[Application]
+) -> list[TargetMatch]:
     matches = []
     for app in applications:
         other = app.draft
@@ -73,10 +94,12 @@ def target_matches(draft, applications):
     return matches
 
 
-def independently_owned_draft(draft, *, namespace: UUID | None = None):
+def independently_owned_draft(
+    draft: ApplicationDraft, *, namespace: UUID | None = None
+) -> ApplicationDraft:
     """Detach persistence children, optionally retaining stable scope-owned IDs."""
 
-    def owned_id(previous):
+    def owned_id(previous: UUID) -> UUID:
         return uuid4() if namespace is None else uuid5(namespace, str(previous))
 
     draft = draft.model_copy(deep=True)
@@ -90,9 +113,9 @@ def independently_owned_draft(draft, *, namespace: UUID | None = None):
     for requirement in draft.requirements:
         requirement.requirement_id = owned_id(requirement.requirement_id)
         requirement.evidence_ids = [evidence_ids[i] for i in requirement.evidence_ids]
-    for item in draft.fees:
-        item.fee_id = owned_id(item.fee_id)
-        item.evidence_ids = [evidence_ids[i] for i in item.evidence_ids]
+    for fee in draft.fees:
+        fee.fee_id = owned_id(fee.fee_id)
+        fee.evidence_ids = [evidence_ids[i] for i in fee.evidence_ids]
     for item in draft.scholarships:
         previous_id = item.scholarship_id
         item.scholarship_id = owned_id(item.scholarship_id)
@@ -102,9 +125,14 @@ def independently_owned_draft(draft, *, namespace: UUID | None = None):
     return draft
 
 
-def requirement_signature(requirement):
+def requirement_signature(
+    requirement: Requirement,
+) -> tuple[str, str, EvidenceState, str, str | None]:
     """IDs/fetch times do not change fulfilment; changed scope/rule/support does."""
-    return tuple(
-        getattr(requirement, key)
-        for key in ("text", "applicable_scope", "evidence_state", "fulfilment", "document_kind")
+    return (
+        requirement.text,
+        requirement.applicable_scope,
+        requirement.evidence_state,
+        requirement.fulfilment,
+        requirement.document_kind,
     )

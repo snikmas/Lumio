@@ -2,14 +2,20 @@
 
 import json
 import sqlite3
+from collections.abc import Mapping
 from contextlib import closing
 
+from pydantic import TypeAdapter
+
+from study_abroad.agent.contracts import JsonObject
+from study_abroad.application.sessions import ChatSessions
+from study_abroad.clients.terminal.contracts import ActivityEvent, UsageSnapshot
 from study_abroad.infrastructure.local_activity import bounded, safe_text
 from study_abroad.infrastructure.private_files import private_file, private_sidecars
 from study_abroad.infrastructure.provider_usage import COUNTERS, validated_usage
 
 
-def retained_event(event):
+def retained_event(event: Mapping[str, object]) -> ActivityEvent:
     # No raw args/results, provider payloads, diagnostics or duplicate messages.
     strings = (
         "kind",
@@ -29,7 +35,7 @@ def retained_event(event):
         "text",
         "code",
     )
-    result = {
+    result: JsonObject = {
         key: safe_text(event[key], limit=6000 if key == "text" else 200)
         for key in strings
         if isinstance(event.get(key), str)
@@ -40,23 +46,22 @@ def retained_event(event):
     usage = event.get("usage")
     if isinstance(usage, dict):
         if event.get("kind") == "turn" and "calls" in usage:
+            snapshot = TypeAdapter(UsageSnapshot).validate_python(usage)
             result["usage"] = {
-                "calls": usage["calls"],
-                **{
-                    name: {key: usage[name][key] for key in COUNTERS}
-                    for name in ("totals", "coverage")
-                },
+                "calls": snapshot["calls"],
+                "totals": {key: snapshot["totals"][key] for key in COUNTERS},
+                "coverage": {key: snapshot["coverage"][key] for key in COUNTERS},
             }
         else:
-            result["usage"] = validated_usage(usage)
-    return result
+            result["usage"] = {key: value for key, value in validated_usage(usage).items()}
+    return TypeAdapter(ActivityEvent).validate_python(result)
 
 
 class ActivityHistory:
-    def __init__(self, runtime):
+    def __init__(self, runtime: ChatSessions) -> None:
         self.path = runtime.store.directory / "terminal-activity.sqlite3"
 
-    def _open(self):
+    def _open(self) -> sqlite3.Connection:
         private_file(self.path)
         db = sqlite3.connect(self.path, timeout=5)
         db.execute(
@@ -66,7 +71,7 @@ class ActivityHistory:
         private_sidecars(self.path)
         return db
 
-    def append(self, chat, event):
+    def append(self, chat: str, event: ActivityEvent) -> None:
         with closing(self._open()) as db, db:
             db.execute(
                 "INSERT INTO events(chat,payload) VALUES(?,?)",
@@ -79,7 +84,7 @@ class ActivityHistory:
             )
         private_sidecars(self.path)
 
-    def read(self, chat):
+    def read(self, chat: str) -> list[ActivityEvent]:
         if not self.path.exists():
             return []
         with closing(self._open()) as db:

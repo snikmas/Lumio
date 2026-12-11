@@ -1,5 +1,8 @@
 """Terminal chats over the shared persistent session service."""
 
+from __future__ import annotations
+
+import argparse
 import json
 from pathlib import Path
 
@@ -7,6 +10,12 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.programme_inspection import ResearchFailure
+from study_abroad.clients.terminal.contracts import (
+    ChatView,
+    SessionSummary,
+    complete_chat_view,
+    terminal_messages,
+)
 from study_abroad.clients.terminal.preparation_controls import run_preparation_control
 from study_abroad.clients.terminal.preparation_tasks import control, run_task_control
 from study_abroad.infrastructure.persistence.sessions import SessionStore
@@ -28,7 +37,7 @@ HELP = (
 )
 
 
-def add_chat_commands(commands):
+def add_chat_commands(commands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     chat = commands.add_parser("chat", help="Start or resume a persistent agent chat")
     chat.add_argument("--workspace", type=Path, default=Path("data"))
     chat.add_argument(
@@ -92,7 +101,7 @@ def add_chat_commands(commands):
     sessions.add_argument("--json", action="store_true")
 
 
-def _list(sessions):
+def _list(sessions: list[SessionSummary]) -> None:
     for item in sessions:
         print(
             f"{item['session_id']}  {item['title']}  [{item['route']}; recorded {item['status']}]"
@@ -101,13 +110,13 @@ def _list(sessions):
         print("No saved chats.")
 
 
-def _show(view, *, history=False):
+def _show(view: ChatView, *, history: bool = False) -> None:
     print(f"Chat: {view['session_id']} [{view['route']}]")
     if view["pending"]:
         print(
             "Pending work retained. Use /continue to retry it or /stop to discard pending actions."
         )
-    messages = view["messages"] if history else view["messages"][-1:]
+    messages = terminal_messages(view) if history else terminal_messages(view)[-1:]
     for message in messages:
         data = message["data"]
         if message["type"] in {"human", "ai"} and data["content"]:
@@ -116,7 +125,7 @@ def _show(view, *, history=False):
             print(f"tool: {data.get('name')} (result retained)")
 
 
-def run_chat(args):
+def run_chat(args: argparse.Namespace) -> None:
     if args.command == "sessions":
         rows = SessionStore(args.workspace / "chats").list()
         print(json.dumps({"sessions": rows, "limit": 50})) if args.json else _list(rows)
@@ -198,11 +207,11 @@ def run_chat(args):
                 ) from None
             if not isinstance(arguments, dict):
                 raise ChatError("invalid_arguments", "--workflow-args must be a JSON object.")
-            result = control(
+            workflow_result = control(
                 runtime, identifier, args.workflow, arguments, action_id=args.workflow_action_id
             )
-            print(json.dumps({"session_id": identifier, **result}, ensure_ascii=False))
-            if not result.get("ok") and result.get("kind") != "clarification":
+            print(json.dumps({"session_id": identifier, **workflow_result}, ensure_ascii=False))
+            if not workflow_result.get("ok") and workflow_result.get("kind") != "clarification":
                 raise SystemExit(1)
             return
         try:
@@ -280,10 +289,11 @@ def run_chat(args):
             elif command == "/continue":
                 view = runtime.continue_pending(identifier)
             elif command == "/stop":
-                view = runtime.stop(identifier)
-                if view["status"] == "stopping":
+                stopped = runtime.stop(identifier)
+                if not complete_chat_view(stopped) or stopped["status"] == "stopping":
                     print("Stop requested; the active worker stops at the next safe boundary.")
                     continue
+                view = stopped
             elif command == "/local-only":
                 runtime.consent(identifier, granted=False)
                 print("Cloud context consent revoked for this chat.")

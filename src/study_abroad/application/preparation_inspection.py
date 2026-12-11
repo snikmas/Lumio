@@ -2,10 +2,10 @@
 
 import json
 from collections.abc import Mapping
-from typing import Any
+from typing import Literal, Unpack
 from uuid import UUID, uuid5
 
-from pydantic import HttpUrl, TypeAdapter, ValidationError
+from pydantic import HttpUrl, JsonValue, TypeAdapter, ValidationError
 
 from study_abroad.application.errors import (
     ApplicationNotFound,
@@ -13,6 +13,7 @@ from study_abroad.application.errors import (
     SourceIntakeMismatch,
     SourceNotFound,
 )
+from study_abroad.application.ports import ApplicationReader, ApplicationRepository, ProgrammeSource
 from study_abroad.application.preparation import inspect_programme, preview_preparation
 from study_abroad.application.preparation_contracts import (
     ContractModel,
@@ -30,24 +31,35 @@ from study_abroad.application.preparation_contracts import (
     intake_identity,
 )
 from study_abroad.application.preparation_recovery import safe_error
-from study_abroad.application.programme_inspection import ResearchFailure
+from study_abroad.application.programme_inspection import (
+    LiveProgrammeInspectionService,
+    ResearchFailure,
+    ResearchFailureMetadata,
+)
 from study_abroad.application.target_resolution import (
     IDENTITY_FIELDS,
     independently_owned_draft,
     normalized,
 )
-from study_abroad.domain.models import NextAction, PreparationState, ProgrammeTarget
+from study_abroad.domain.models import (
+    ActionOwner,
+    ApplicationDraft,
+    NextAction,
+    PreparationState,
+    ProgrammeTarget,
+    SourceMode,
+)
 
 _INTAKE_EVIDENCE_ACTION = "Find official evidence establishing the requested intake."
 _INTAKE_GAP_PREFIX = "Requested intake "
 _INTAKE_GAP_SUFFIX = " is not established by the source evidence."
 
 
-def requested_intake_evidence_gap(intake):
+def requested_intake_evidence_gap(intake: str) -> str:
     return f"{_INTAKE_GAP_PREFIX}{intake}{_INTAKE_GAP_SUFFIX}"
 
 
-def has_requested_intake_evidence_task(draft):
+def has_requested_intake_evidence_task(draft: ApplicationDraft) -> bool:
     """Recognize the assembler's durable task without inferring a sourced intake."""
     action = draft.next_action
     if not (
@@ -79,7 +91,12 @@ class ResolvedPreparation(ContractModel):
     selected_application_id: UUID | None = None
 
 
-def resolve_preparation(request, *, repository=None, selected_application_id=None):
+def resolve_preparation(
+    request: InspectProgrammeRequest | Mapping[str, JsonValue | UUID],
+    *,
+    repository: ApplicationReader | None = None,
+    selected_application_id: UUID | str | None = None,
+) -> ResolvedPreparation | PreparationClarification | PreparationFailure:
     """Resolve requested scope before any source or provider dispatch."""
     try:
         request = InspectProgrammeRequest.model_validate(
@@ -103,7 +120,7 @@ def resolve_preparation(request, *, repository=None, selected_application_id=Non
             return _failure("application_not_found", "The selected application was not found.")
         except ApplicationStorageError:
             return _failure("storage_unavailable", "Saved application access is unavailable.")
-        conflicts = []
+        conflicts: list[Literal["source_url", "intake", "application_id"]] = []
         if url is not None and str(url) != str(target.candidate_url):
             conflicts.append("source_url")
         if (
@@ -123,7 +140,7 @@ def resolve_preparation(request, *, repository=None, selected_application_id=Non
             )
         url = url or target.candidate_url
         intake = intake or target.intake
-    missing = []
+    missing: list[Literal["source_url", "intake", "application_id"]] = []
     if url is None:
         missing.append("source_url")
     if intake is None and not request.allow_provisional:
@@ -138,6 +155,7 @@ def resolve_preparation(request, *, repository=None, selected_application_id=Non
                 "If you are not sure yet, choose a provisional inspection with intake undecided."
             )
         return _clarify(request, selected_application_id, missing, " ".join(questions))
+    assert url is not None
     return ResolvedPreparation(
         request=request,
         source_url=url,
@@ -147,7 +165,14 @@ def resolve_preparation(request, *, repository=None, selected_application_id=Non
     )
 
 
-def _clarify(request, selected_application_id, fields, question, *, reason="missing_scope"):
+def _clarify(
+    request: InspectProgrammeRequest,
+    selected_application_id: UUID | None,
+    fields: list[Literal["source_url", "intake", "application_id"]],
+    question: str,
+    *,
+    reason: Literal["missing_scope", "scope_conflict"] = "missing_scope",
+) -> PreparationClarification:
     return PreparationClarification(
         data=PreparationClarificationData(
             fields=fields,
@@ -161,12 +186,12 @@ def _clarify(request, selected_application_id, fields, question, *, reason="miss
 
 
 def prepare_programme(
-    request: InspectProgrammeRequest | Mapping[str, Any],
+    request: InspectProgrammeRequest | Mapping[str, JsonValue | UUID],
     *,
-    source_adapter=None,
-    inspection_service=None,
-    repository=None,
-    selected_application_id: UUID | None = None,
+    source_adapter: ProgrammeSource | None = None,
+    inspection_service: LiveProgrammeInspectionService | None = None,
+    repository: ApplicationRepository | None = None,
+    selected_application_id: UUID | str | None = None,
 ) -> PreparationResult:
     """Compose the same reusable resolution and preview validation operations."""
     resolved = resolve_preparation(
@@ -186,7 +211,7 @@ def prepare_programme(
             # Read evidence in its own declared scope; do not relabel fixture evidence.
             draft = inspect_programme(str(url), source_adapter=source_adapter)
             provenance = PreparationProvenance(
-                mode="fixture",
+                mode=SourceMode.FIXTURE,
                 warnings=["Controlled fixture evidence; no current web fetch was performed."],
                 requested_intake=intake,
                 checked_at=min((e.checked_at for e in draft.evidence), default=None),
@@ -197,12 +222,7 @@ def prepare_programme(
         return _failure(
             error.code,
             str(error),
-            **{
-                key: value
-                for key, value in error.metadata.items()
-                if key in {"previous_evidence_available", "cached_evidence_stale"}
-                and (value is None or isinstance(value, bool))
-            },
+            **error.metadata,
         )
     except SourceIntakeMismatch:
         return _failure("source_intake_mismatch", "The source evidence establishes another intake.")
@@ -215,7 +235,9 @@ def prepare_programme(
     return assemble_preparation_preview(resolved, draft, provenance)
 
 
-def assemble_preparation_preview(resolved, draft, provenance):
+def assemble_preparation_preview(
+    resolved: ResolvedPreparation, draft: ApplicationDraft, provenance: PreparationProvenance
+) -> PreparationResult:
     """Apply B1 evidence scope rules to an already inspected, unsaved candidate."""
     request = resolved.request
     url, intake = resolved.source_url, resolved.intake
@@ -270,7 +292,7 @@ def assemble_preparation_preview(resolved, draft, provenance):
                 if intake is None
                 else _INTAKE_EVIDENCE_ACTION
             ),
-            owner="applicant" if intake is None else "agent",
+            owner=ActionOwner.APPLICANT if intake is None else ActionOwner.AGENT,
             reason=gap,
             blocker=gap,
         )
@@ -296,5 +318,13 @@ def assemble_preparation_preview(resolved, draft, provenance):
     )
 
 
-def _failure(code, message, **metadata):
-    return PreparationFailure(error=safe_error(code, **metadata))
+def _failure(
+    code: str, message: str, **metadata: Unpack[ResearchFailureMetadata]
+) -> PreparationFailure:
+    return PreparationFailure(
+        error=safe_error(
+            code,
+            previous_evidence_available=metadata.get("previous_evidence_available"),
+            cached_evidence_stale=metadata.get("cached_evidence_stale"),
+        )
+    )

@@ -3,11 +3,29 @@
 import calendar
 import re
 import sys
+from collections.abc import Sequence
 from functools import cache
 from pathlib import Path
 from threading import Lock
+from typing import Protocol
 
 from study_abroad.domain.academic_display import academic_names
+
+
+class TranslationResult(Protocol):
+    @property
+    def hypotheses(self) -> list[list[str]]: ...
+
+
+class TranslationModel(Protocol):
+    def translate_batch(
+        self, source: list[list[str]], *, beam_size: int, max_decoding_length: int
+    ) -> Sequence[TranslationResult]: ...
+
+
+class Tokenizer(Protocol):
+    def encode(self, text: str, *, out_type: type[str]) -> list[str]: ...
+
 
 MODEL_DIR = Path(sys.prefix) / "share" / "zhidu" / "translate-en_zh-1_9"
 _MODEL_LOCK = Lock()
@@ -20,7 +38,7 @@ _DATE = re.compile(
 )
 
 
-def _calendar_date(match):
+def _calendar_date(match: re.Match[str]) -> str:
     day = match[1] or match[4]
     month = _MONTHS[(match[2] or match[3]).title()]
     return f"{match[5]}年{month}月" + (f"{int(day)}日" if day else "")
@@ -65,7 +83,7 @@ def installed() -> bool:
 
 
 @cache
-def _load_model():
+def _load_model() -> tuple[TranslationModel, Tokenizer]:
     from ctranslate2 import Translator
     from sentencepiece import SentencePieceProcessor
 
@@ -75,7 +93,7 @@ def _load_model():
     )
 
 
-def _infer(text, model, tokenizer):
+def _infer(text: str, model: TranslationModel, tokenizer: Tokenizer) -> str:
     tokens = tokenizer.encode(text.strip(), out_type=str)
     inputs = [tokens[i : i + 100] for i in range(0, len(tokens), 100)]
     outputs = model.translate_batch(inputs, beam_size=4, max_decoding_length=240)
@@ -83,7 +101,7 @@ def _infer(text, model, tokenizer):
     return re.sub(r"[\ue000-\uf8ff]", "", decoded)
 
 
-def _sentence(text, model, tokenizer):
+def _sentence(text: str, model: TranslationModel, tokenizer: Tokenizer) -> str:
     if not re.search(r"[a-z]", text):
         return text
     if text.strip() in _GLOSSARY:
@@ -117,7 +135,7 @@ def _sentence(text, model, tokenizer):
             end = stop
     fragments.append(text[end:])
 
-    def interleave(values):
+    def interleave(values: list[str]) -> str:
         return "".join(x + y for x, y in zip(fragments, [*values, ""], strict=True))
 
     markers = [str(918273000 + i) for i in range(len(replacements))]
@@ -138,7 +156,7 @@ def _sentence(text, model, tokenizer):
     return text[: len(text) - len(text.lstrip())] + translated + text[len(text.rstrip()) :]
 
 
-def _prose(text, model, tokenizer):
+def _prose(text: str, model: TranslationModel, tokenizer: Tokenizer) -> str:
     return "".join(
         _sentence(sentence, model, tokenizer) for sentence in re.split(r"(?<=[.!?])(?=\s)", text)
     )

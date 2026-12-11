@@ -4,18 +4,26 @@ import fcntl
 import json
 import sqlite3
 import time
+from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID, uuid4
 
+from pydantic import TypeAdapter
+
 from study_abroad.agent.chat import ChatError
+from study_abroad.domain.chat_records import SessionInfo as SessionInfo
+from study_abroad.domain.chat_records import SessionSummary as SessionSummary
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.private_files import (
     private_directory,
     private_file,
     private_sidecars,
 )
 
+_session_info = TypeAdapter(SessionInfo)
+_session_summary = TypeAdapter(SessionSummary)
 _PROJECTION_WAIT_SECONDS = 5.0
 
 
@@ -27,13 +35,13 @@ def session_id(value: str) -> str:
 
 
 class SessionStore:
-    def __init__(self, directory: Path):
+    def __init__(self, directory: Path) -> None:
         self.directory = Path(directory)
         self.database = self.directory / "sessions.sqlite3"
         self.checkpoints = self.directory / "checkpoints.sqlite3"
 
     @contextmanager
-    def connection(self, *, create=False):
+    def connection(self, *, create: bool = False) -> Iterator[sqlite3.Connection]:
         if not create and not self.database.exists():
             raise ChatError("session_not_found", "No saved chat was found.")
         try:
@@ -55,7 +63,7 @@ class SessionStore:
             ) from None
 
     @staticmethod
-    def _migrate(connection):
+    def _migrate(connection: sqlite3.Connection) -> None:
         connection.execute("BEGIN IMMEDIATE")
         version = connection.execute("PRAGMA user_version").fetchone()[0]
         if version == 0:
@@ -115,10 +123,10 @@ class SessionStore:
         *,
         title: str,
         route: str,
-        policy: dict,
-        cloud_consent=False,
+        policy: JsonObject,
+        cloud_consent: bool = False,
         reservation_id: str | None = None,
-    ) -> dict:
+    ) -> SessionInfo:
         if not isinstance(title, str) or not 1 <= len(title.strip()) <= 120:
             raise ChatError("invalid_title", "Chat title must contain 1 to 120 characters.")
         identifier = session_id(reservation_id) if reservation_id else str(uuid4())
@@ -144,7 +152,7 @@ class SessionStore:
             )
         return self.get(identifier)
 
-    def get(self, identifier: str) -> dict:
+    def get(self, identifier: str) -> SessionInfo:
         identifier = session_id(identifier)
         with self.connection() as connection:
             row = connection.execute(
@@ -154,9 +162,9 @@ class SessionStore:
             raise ChatError("session_not_found", "The selected chat was not found.")
         result = dict(row)
         result["policy"] = json.loads(result["policy"])
-        return result
+        return _session_info.validate_python(result)
 
-    def list(self, *, limit: int | None = 50) -> list[dict]:
+    def list(self, *, limit: int | None = 50) -> list[SessionSummary]:
         if not self.database.exists():
             return []
         with self.connection() as connection:
@@ -166,9 +174,9 @@ class SessionStore:
                 "ORDER BY updated_at DESC,session_id LIMIT ?",
                 (-1 if limit is None else limit,),
             ).fetchall()
-        return [dict(row) for row in rows]
+        return [_session_summary.validate_python(dict(row)) for row in rows]
 
-    def accept_reservation(self, identifier: str, label: str):
+    def accept_reservation(self, identifier: str, label: str) -> None:
         plain = "".join(character if character.isprintable() else " " for character in label)
         title = " ".join(plain.split())[:80].rstrip()
         with self.connection() as connection:
@@ -179,17 +187,17 @@ class SessionStore:
                 (title, title, session_id(identifier)),
             )
 
-    def save_generated_title(self, identifier: str, title: str):
+    def save_generated_title(self, identifier: str, title: str) -> None:
         from study_abroad.domain.chat_metadata import conversation_title
 
-        title = conversation_title(title)
-        if not title:
+        generated = conversation_title(title)
+        if not generated:
             return
         with self.connection() as connection:
             connection.execute(
                 "UPDATE chat_sessions SET title=?,title_source='generated' "
                 "WHERE session_id=? AND title_source='pending'",
-                (title, session_id(identifier)),
+                (generated, session_id(identifier)),
             )
 
     def update(
@@ -197,10 +205,10 @@ class SessionStore:
         identifier: str,
         *,
         status: str,
-        error_code=None,
-        stop_requested=False,
-        expected_consent_revision=None,
-    ):
+        error_code: str | None = None,
+        stop_requested: bool | None = False,
+        expected_consent_revision: int | None = None,
+    ) -> None:
         identifier = session_id(identifier)
         self.get(identifier)
         with self.connection() as connection:
@@ -220,7 +228,9 @@ class SessionStore:
             if updated.rowcount != 1:
                 raise ChatError("consent_conflict", "Chat permission changed before dispatch.")
 
-    def clear_stop(self, identifier: str, *, expected_updated_at: str, include_turn=False) -> bool:
+    def clear_stop(
+        self, identifier: str, *, expected_updated_at: str, include_turn: bool = False
+    ) -> bool:
         """Clear only the preexisting stop an explicit new action observed."""
         identifier = session_id(identifier)
         with self.connection() as connection:
@@ -232,7 +242,7 @@ class SessionStore:
             )
             return result.rowcount == 1
 
-    def finish_turn(self, identifier: str, *, pending: bool):
+    def finish_turn(self, identifier: str, *, pending: bool) -> None:
         with self.connection() as connection:
             connection.execute(
                 "UPDATE chat_sessions SET status=CASE WHEN ? THEN 'pending' "
@@ -249,10 +259,10 @@ class SessionStore:
         identifier: str,
         *,
         route: str,
-        policy: dict,
+        policy: JsonObject,
         granted: bool,
         expected_revision: int | None = None,
-    ):
+    ) -> int:
         """A stale client cannot grant permission to a newly selected route."""
         with self.connection() as connection:
             result = connection.execute(
@@ -272,9 +282,9 @@ class SessionStore:
                 if expected_revision is not None:
                     raise ChatError("consent_conflict", "Chat permission changed; reload consent.")
                 raise ChatError("session_mode_mismatch", "Chat route changed; reload consent.")
-            return result["consent_revision"]
+            return int(result["consent_revision"])
 
-    def transition_route(self, info: dict, *, route: str, policy: dict):
+    def transition_route(self, info: SessionInfo, *, route: str, policy: JsonObject) -> None:
         """Atomically record explicit route consent, retaining all execution metadata.
 
         Caller owns the chat and workspace write locks. A concurrent revocation or
@@ -337,7 +347,9 @@ class SessionStore:
             )
             return cleared.rowcount == 1
 
-    def request_stop(self, identifier: str, *, route: str, policy: dict, foreground=False):
+    def request_stop(
+        self, identifier: str, *, route: str, policy: JsonObject, foreground: bool = False
+    ) -> None:
         """Record cancellation intent before waiting for workspace/job locks."""
         update = (
             "turn_stop_requested=1"
@@ -361,7 +373,7 @@ class SessionStore:
                 )
 
     @contextmanager
-    def claim(self, identifier: str):
+    def claim(self, identifier: str) -> Iterator[None]:
         identifier = session_id(identifier)
         self.get(identifier)
         # Reject concurrent mutations immediately. An existing read projection
@@ -370,7 +382,7 @@ class SessionStore:
             yield
 
     @contextmanager
-    def observe(self, identifier: str):
+    def observe(self, identifier: str) -> Iterator[None]:
         """Project recovery availability without competing for turn ownership."""
         identifier = session_id(identifier)
         self.get(identifier)
@@ -378,7 +390,9 @@ class SessionStore:
             yield
 
     @contextmanager
-    def _lock(self, identifier, *, projection=False, shared=False, wait=False):
+    def _lock(
+        self, identifier: str, *, projection: bool = False, shared: bool = False, wait: bool = False
+    ) -> Iterator[None]:
         try:
             locks = private_directory(self.directory / "locks")
             suffix = ".projection" if projection else ""

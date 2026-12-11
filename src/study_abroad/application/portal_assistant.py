@@ -1,5 +1,24 @@
 """Minimal read-only portal projection; navigation references stay in app-local artifacts."""
 
+from __future__ import annotations
+
+from collections.abc import Callable
+from contextlib import AbstractContextManager
+from typing import TYPE_CHECKING
+
+from pydantic import TypeAdapter
+
+from study_abroad.application.support_views import (
+    PortalReference,
+    PortalReviewData,
+    PortalReviewResult,
+)
+from study_abroad.domain.json_data import JsonObject, json_object
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.workflow import WorkflowService
+
 from uuid import UUID
 
 from study_abroad.application import hit_portal_route as hit
@@ -43,19 +62,21 @@ STATUS_TEXT = {
 }
 
 
-def failure(code, message):
+def failure(code: str, message: str) -> tuple[PortalReviewResult, None]:
     return {"ok": False, "error": {"code": code, "message": message}}, None
 
 
 def read_portal_review(
-    workflow_access,
+    workflow_access: Callable[[], AbstractContextManager[WorkflowService]],
     *,
-    selected_application_id,
-    turn_application_id,
-    chat_id,
-    expected_binding_revision,
-    permission_check,
-):
+    selected_application_id: UUID | str | None = None,
+    turn_application_id: UUID | str | None = None,
+    chat_id: UUID | str | None = None,
+    expected_binding_revision: int | None = None,
+    permission_check: Callable[[], None] | None = None,
+    action_id: str | None = None,
+    caller_scope: str = "direct",
+) -> tuple[PortalReviewResult, PortalReference | None]:
     """Host context/consent are required; no application ID or authority comes from tool args."""
     if (
         not selected_application_id
@@ -96,7 +117,11 @@ def read_portal_review(
     return result
 
 
-def _projection(service, tx, application_id):
+def _projection(
+    service: PortalPilot,
+    tx: WorkflowTransaction,
+    application_id: UUID,
+) -> tuple[PortalReviewResult, PortalReference | None]:
     app = tx.application(application_id)
     record = tx.maybe("portal_preparation", application_id, PortalPreparation)
     if record is None:
@@ -146,6 +171,7 @@ def _projection(service, tx, application_id):
         if (
             approval_state == "stale"
             and package_state == "current"
+            and package is not None
             and approval.actor == service.actor
             and approval.created_at <= now
             and approval.package_id == package.package_id
@@ -158,10 +184,13 @@ def _projection(service, tx, application_id):
     pending = service._pending(history)
     handoff_state = (
         "current"
-        if package_state == "current" and any(
+        if package_state == "current"
+        and any(
             h.handoff_id == record.handoff_id and h.package_id == record.package_id for h in history
         )
-        else "history_only" if history else "not_saved"
+        else "history_only"
+        if history
+        else "not_saved"
     )
     status = (
         "outcome_unknown"
@@ -193,7 +222,7 @@ def _projection(service, tx, application_id):
         else "review_available"
     )
     # No fact values, filenames, receipts, source text, digests, record/document IDs or URLs.
-    data = {
+    data: PortalReviewData = {
         "state": status,
         "package": package_state,
         "facts": facts_state,
@@ -208,7 +237,7 @@ def _projection(service, tx, application_id):
         "live_execution": "unavailable",
         "institution_confirmed": False,
     }
-    navigation = {
+    navigation: PortalReference = {
         "application_id": str(application_id),
         "application_version": app.version,
         "preparation_revision": record.revision,
@@ -217,10 +246,12 @@ def _projection(service, tx, application_id):
     return {"ok": True, "data": data}, navigation
 
 
-def render_portal_review(result):
-    if not result.get("ok"):
-        return result["error"]["message"]
-    data = result["data"]
+def render_portal_review(result: object) -> str:
+    parsed = json_object(result)
+    if not parsed.get("ok"):
+        error = TypeAdapter(JsonObject).validate_python(parsed["error"])
+        return TypeAdapter(str).validate_python(error["message"])
+    data = TypeAdapter(PortalReviewData).validate_python(parsed["data"])
     text = STATUS_TEXT[data["state"]]
     packages = {
         "not_prepared": "not prepared",

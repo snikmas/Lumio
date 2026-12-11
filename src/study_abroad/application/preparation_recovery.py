@@ -5,9 +5,11 @@ An execution generation is not a retry allowance. Controls recheck this policy
 under the workspace transaction, in addition to their ownership/version guards.
 """
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 
 from study_abroad.application.preparation_contracts import PreparationError
+from study_abroad.application.preparation_workflows import PreparationWorkflow
 
 
 @dataclass(frozen=True)
@@ -19,7 +21,7 @@ class RecoveryRule:
     refresh: bool = False
 
 
-def rule_for(code):
+def rule_for(code: str | None) -> RecoveryRule:
     if code == "fixture_snapshot_unavailable":
         return RecoveryRule(
             "input",
@@ -171,7 +173,12 @@ def rule_for(code):
     )
 
 
-def safe_error(code, *, previous_evidence_available=None, cached_evidence_stale=None):
+def safe_error(
+    code: str | None,
+    *,
+    previous_evidence_available: bool | None = None,
+    cached_evidence_stale: bool | None = None,
+) -> PreparationError:
     # Preserve bounded machine codes, including legacy extension codes; never raw messages.
     if (
         not isinstance(code, str)
@@ -194,7 +201,14 @@ def safe_error(code, *, previous_evidence_available=None, cached_evidence_stale=
     )
 
 
-def allowed_actions(workflow, *, code=None, stale=False, can_continue=False, busy=False):
+def allowed_actions(
+    workflow: PreparationWorkflow,
+    *,
+    code: str | None = None,
+    stale: bool = False,
+    can_continue: bool = False,
+    busy: bool = False,
+) -> list[str]:
     actions = ["show"]
     if workflow.phase == "completed" or busy:
         return actions
@@ -221,7 +235,9 @@ def allowed_actions(workflow, *, code=None, stale=False, can_continue=False, bus
     return actions
 
 
-def next_action(code, actions, *, retry_count=0, historical=False):
+def next_action(
+    code: str | None, actions: Sequence[str], *, retry_count: int = 0, historical: bool = False
+) -> str:
     rule = rule_for(code)
     if "continue" in actions:
         text = "Continue from committed work without repeating the previous operation."

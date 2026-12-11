@@ -1,19 +1,40 @@
 """Manual profile operations and explicit, version-checked application reuse."""
 
+from __future__ import annotations
+
 import json
+from collections.abc import Sequence, Set
+from typing import TYPE_CHECKING
+from uuid import UUID
+
+from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.catalogue_matching import COUNTRY_KEYS, SUBJECT_KEYS, search_key
+from study_abroad.application.profile_views import (
+    CataloguePreferences,
+    PreferencesView,
+    ProfileView,
+)
+from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.domain.profile import (
     RECORD_FIELDS,
     STRUCTURED_FIELDS,
     ApplicationProfileSnapshot,
+    DestinationChoice,
+    IntakeChoice,
     ManualProfile,
     ProfileDocument,
     ProfileFields,
+    ProfileSelection,
 )
 from study_abroad.domain.workflow import ConfirmedFact, Document
 from study_abroad.infrastructure.persistence.models import WorkspaceProfileRow
+from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
+
+if TYPE_CHECKING:
+    from study_abroad.application.browser import BrowserWorkspace
+
 
 PREFERENCE_FIELDS = frozenset(
     {"degree_goal", "subject_goal", "destinations", "intake_goal", "study_preferences", "budget"}
@@ -29,15 +50,19 @@ PROFILE_FACT_KEYS = {
 CATALOGUE_PREFERENCES = {"destinations", "degree_goal", "subject_goal", "intake_goal", "budget"}
 
 
-def preference_label(key, choice):
-    if key == "intended_subject":
+def preference_label(
+    key: str, choice: ProfileSelection | list[DestinationChoice] | IntakeChoice
+) -> str | list[str]:
+    if isinstance(choice, ProfileSelection):
         return choice.label
-    if key == "destination_choices":
+    if isinstance(choice, list):
         return [destination.label for destination in choice]
     return choice.label()
 
 
-def merge_fields(current, incoming, *, partial=False):
+def merge_fields(
+    current: ProfileFields, incoming: ProfileFields, *, partial: bool = False
+) -> ProfileFields:
     """Keep omitted choices and reconcile edits made through either representation."""
     supplied = incoming.model_fields_set
     existing = current.model_dump(mode="json")
@@ -67,12 +92,12 @@ def merge_fields(current, incoming, *, partial=False):
     return ProfileFields.model_validate(values)
 
 
-def read_profile(tx):
+def read_profile(tx: WorkflowTransaction) -> ManualProfile:
     row = tx.session.get(WorkspaceProfileRow, 1)
     return ManualProfile.model_validate(row.payload) if row else ManualProfile()
 
 
-def store_profile(tx, profile):
+def store_profile(tx: WorkflowTransaction, profile: ManualProfile) -> None:
     row = tx.session.get(WorkspaceProfileRow, 1)
     payload = profile.model_dump(mode="json")
     if row is None:
@@ -81,12 +106,12 @@ def store_profile(tx, profile):
         row.payload = payload
 
 
-def require_version(profile, expected):
+def require_version(profile: ManualProfile, expected: int) -> None:
     if profile.version != expected:
         raise ChatError("profile_conflict", "Profile changed; reload before confirming this edit.")
 
 
-def fact_values(fields):
+def fact_values(fields: ProfileFields) -> dict[str, str]:
     """Project confirmed labels to stable fact keys."""
     values = {}
     for key, value in fields.model_dump(mode="json", exclude=set(PREFERENCE_PAIRS)).items():
@@ -108,31 +133,34 @@ def fact_values(fields):
 
 
 class BrowserProfile:
-    def __init__(self, workspace):
+    def __init__(self, workspace: BrowserWorkspace) -> None:
         self.workspace = workspace
 
-    def _view(self, profile, tx=None):
+    def _view(self, profile: ManualProfile, tx: WorkflowTransaction | None = None) -> ProfileView:
         data = profile.model_dump(mode="json")
+        if profile.documents:
+            assert tx is not None
         data["documents"] = [
             {
                 **link.model_dump(mode="json"),
                 **self.workspace.document_view(tx.get("document", link.document_id, Document)),
             }
             for link in profile.documents
+            if tx is not None
         ]
         data["extraction"] = {
             "available": False,
             "reason": "Document extraction is unavailable. Enter and confirm details manually.",
         }
-        return data
+        return TypeAdapter(ProfileView).validate_python(data)
 
-    def get(self):
+    def get(self) -> ProfileView:
         if not self.workspace.applications.path.exists():
             return self._view(ManualProfile())
         with self.workspace.workflow() as service, service.records.transaction(write=False) as tx:
             return self._view(read_profile(tx), tx)
 
-    def save(self, fields, expected_version):
+    def save(self, fields: ProfileFields | JsonObject, expected_version: int) -> ProfileView:
         fields = ProfileFields.model_validate(fields)
         with (
             self.workspace.workflow(initialize=True) as service,
@@ -149,7 +177,9 @@ class BrowserProfile:
             return self._view(profile, tx)
 
     @staticmethod
-    def _validate_record_sources(fields, profile, tx):
+    def _validate_record_sources(
+        fields: ProfileFields, profile: ManualProfile, tx: WorkflowTransaction
+    ) -> None:
         links = {link.document_id: link.document_version for link in profile.documents}
         for key in RECORD_FIELDS:
             for record in getattr(fields, key):
@@ -167,14 +197,14 @@ class BrowserProfile:
                         "A record source changed; relink the original and review the record.",
                     )
 
-    def _confirmed(self):
+    def _confirmed(self) -> ManualProfile:
         if not self.workspace.applications.path.exists():
             return ManualProfile()
         with self.workspace.workflow() as service, service.records.transaction(write=False) as tx:
             return read_profile(tx)
 
     @staticmethod
-    def _preferences_view(profile, selected):
+    def _preferences_view(profile: ManualProfile, selected: Set[str]) -> PreferencesView:
         values = profile.fields.model_dump(mode="json")
         return {
             "version": profile.version,
@@ -183,14 +213,14 @@ class BrowserProfile:
             "provenance": {"source": "applicant_confirmed_workspace_profile", "scope": "private"},
         }
 
-    def preferences(self, fields=None):
+    def preferences(self, fields: Sequence[str] | None = None) -> PreferencesView:
         """Read only requested confirmed preferences, without private facts or originals."""
         selected = PREFERENCE_FIELDS if fields is None else set(fields)
         if not selected <= PREFERENCE_FIELDS:
             raise ChatError("invalid_preference", "Only reusable study preferences are available.")
         return self._preferences_view(self._confirmed(), selected)
 
-    def catalogue_preferences(self):
+    def catalogue_preferences(self) -> tuple[PreferencesView, CataloguePreferences]:
         """Use picker identities for search and keep the confirmed labels for readback."""
         profile = self._confirmed()
         fields = profile.fields
@@ -201,7 +231,7 @@ class BrowserProfile:
                 for choice in fields.destination_choices
             ]
         subject = fields.intended_subject
-        subject_value = fields.subject_goal
+        subject_value: str | None = fields.subject_goal
         if subject:
             subject_value = (
                 subject.entity_id
@@ -215,7 +245,7 @@ class BrowserProfile:
             "intake": fields.intake_choice.label() if fields.intake_choice else fields.intake_goal,
         }
 
-    def patch_preferences(self, patch, expected_version):
+    def patch_preferences(self, patch: JsonObject, expected_version: int) -> JsonObject:
         """Partial confirmed edit; application snapshots and applicant facts are untouched."""
         if not patch or not set(patch) <= PREFERENCE_FIELDS:
             raise ChatError("invalid_preference", "Choose specific reusable study preferences.")
@@ -232,12 +262,14 @@ class BrowserProfile:
             store_profile(tx, profile)
             return {
                 "version": profile.version,
-                "changed_fields": sorted(patch),
+                "changed_fields": [field for field in sorted(patch)],
                 "confirmed_at": profile.confirmed_at.isoformat(),
                 "application_snapshots_changed": False,
             }
 
-    def attach(self, document_id, document_version, expected_version):
+    def attach(
+        self, document_id: UUID, document_version: int, expected_version: int
+    ) -> ProfileView:
         with (
             self.workspace.workflow(initialize=True) as service,
             service.records.transaction() as tx,
@@ -260,7 +292,7 @@ class BrowserProfile:
                 store_profile(tx, profile)
             return self._view(profile, tx)
 
-    def preview(self, application_id):
+    def preview(self, application_id: UUID) -> JsonObject:
         with self.workspace.workflow() as service, service.records.transaction(write=False) as tx:
             app = tx.application(application_id)
             profile = read_profile(tx)
@@ -270,7 +302,7 @@ class BrowserProfile:
             return {
                 "expected_profile_version": profile.version,
                 "expected_application_version": app.version,
-                "profile": self._view(profile, tx),
+                "profile": json_object(self._view(profile, tx)),
                 "previous_snapshot": (
                     state.profile_snapshot.model_dump(mode="json")
                     if state.profile_snapshot
@@ -298,7 +330,9 @@ class BrowserProfile:
                 ],
             }
 
-    def apply(self, application_id, expected_profile_version, expected_application_version):
+    def apply(
+        self, application_id: UUID, expected_profile_version: int, expected_application_version: int
+    ) -> JsonObject:
         with self.workspace.workflow() as service, service.records.transaction() as tx:
             profile = read_profile(tx)
             require_version(profile, expected_profile_version)

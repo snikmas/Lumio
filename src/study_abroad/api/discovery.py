@@ -1,5 +1,6 @@
 """Protected by the containing loopback browser app's cookie/origin/CSRF policy."""
 
+from collections.abc import Callable, Mapping
 from typing import Literal
 from uuid import UUID
 
@@ -9,11 +10,16 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.api.contracts import JsonObject, error_code
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.catalogue_explore import explore
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.errors import ApplicationStorageError
-from study_abroad.application.funding_preparation import FundingPreparationService
+from study_abroad.application.funding_preparation import (
+    FundingPreparation,
+    FundingPreparationService,
+)
+from study_abroad.application.sessions import ChatSessions
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 from study_abroad.infrastructure.sources.programme_directory import (
     programme_directory_counts,
@@ -71,8 +77,8 @@ class FundingRefreshInput(FundingEditInput):
     review_token: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
-def result_response(result):
-    code = result.get("error", {}).get("code") if not result.get("ok") else None
+def result_response(result: Mapping[str, object]) -> JSONResponse:
+    code = error_code(result)
     missing = {
         "document_not_found",
         "opportunity_not_found",
@@ -84,7 +90,7 @@ def result_response(result):
     return JSONResponse(jsonable_encoder(result), status_code=status)
 
 
-def create_discovery_router(runtime):
+def create_discovery_router(runtime: ChatSessions) -> APIRouter:
     router = APIRouter()
     workspace = BrowserWorkspace(runtime)
     service = DiscoveryService(workspace)
@@ -104,24 +110,28 @@ def create_discovery_router(runtime):
         benefit_type: BenefitType | None = None,
         offset: int = Query(default=0, ge=0),
         limit: int = Query(default=25, ge=1, le=100),
-    ):
-        return {
-            "ok": True,
-            "data": service.listing(
-                q=q,
-                country=country,
-                qualification=qualification,
-                subject=subject,
-                intake=intake,
-                funding=funding,
-                kind=kind,
-                university_id=university_id,
-                provider_category=provider_category,
-                benefit_type=benefit_type,
-                offset=offset,
-                limit=limit,
-            ),
-        }
+    ) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": service.listing(
+                        q=q,
+                        country=country,
+                        qualification=qualification,
+                        subject=subject,
+                        intake=intake,
+                        funding=funding,
+                        kind=kind,
+                        university_id=university_id,
+                        provider_category=provider_category,
+                        benefit_type=benefit_type,
+                        offset=offset,
+                        limit=limit,
+                    ),
+                }
+            )
+        )
 
     @router.get("/api/catalogue/explore")
     def explore_catalogue(
@@ -134,42 +144,50 @@ def create_discovery_router(runtime):
         limit: int = Query(default=25, ge=1, le=100),
         university_id: UUID | None = None,
         programme_offset: int = Query(default=0, ge=0),
-    ):
-        return {
-            "ok": True,
-            "data": explore(
-                service,
-                tab=tab,
-                query=query,
-                country=country,
-                degree=degree,
-                subject=subject,
-                offset=offset,
-                limit=limit,
-                university_id=university_id,
-                programme_offset=programme_offset,
-            ),
-        }
+    ) -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": explore(
+                        service,
+                        tab=tab,
+                        query=query,
+                        country=country,
+                        degree=degree,
+                        subject=subject,
+                        offset=offset,
+                        limit=limit,
+                        university_id=university_id,
+                        programme_offset=programme_offset,
+                    ),
+                }
+            )
+        )
 
     @router.get("/api/catalogue/universities")
-    def universities():
+    def universities() -> JSONResponse:
         profiles = service.university_profiles.values()
         counts = programme_directory_counts(profiles)
         awards = scholarship_directory_counts(profiles)
-        return {
-            "ok": True,
-            "data": [
+        return JSONResponse(
+            jsonable_encoder(
                 {
-                    **item,
-                    "programme_directory_count": counts.get(UUID(item["university_id"])),
-                    "scholarship_directory_count": awards.get(UUID(item["university_id"])),
+                    "ok": True,
+                    "data": [
+                        {
+                            **item,
+                            "programme_directory_count": counts.get(UUID(item["university_id"])),
+                            "scholarship_directory_count": awards.get(UUID(item["university_id"])),
+                        }
+                        for item in service.universities()
+                    ],
                 }
-                for item in service.universities()
-            ],
-        }
+            )
+        )
 
-    @router.get("/api/catalogue/universities/{university_id}")
-    def university(university_id: UUID):
+    @router.get("/api/catalogue/universities/{university_id}", response_model=None)
+    def university(university_id: UUID) -> JSONResponse:
         found = next(
             (
                 item
@@ -196,47 +214,70 @@ def create_discovery_router(runtime):
             # The dedicated endpoint still reports unavailability.
             enrichment = None
             enrichment_status = "unavailable"
-        return {
-            "ok": True,
-            "data": {
-                **found,
-                "programme_directory_count": counts.get(university_id),
-                "scholarship_directory_count": scholarship_directory_counts([profile]).get(
-                    university_id
-                ) if profile else None,
-                "entries": service.listing(university_id=university_id)["entries"],
-                "enrichment": enrichment.model_dump(mode="json") if enrichment else None,
-                "enrichment_status": enrichment_status,
-            },
-        }
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": {
+                        **found,
+                        "programme_directory_count": counts.get(university_id),
+                        "scholarship_directory_count": scholarship_directory_counts([profile]).get(
+                            university_id
+                        )
+                        if profile
+                        else None,
+                        "entries": service.listing(university_id=university_id)["entries"],
+                        "enrichment": enrichment.model_dump(mode="json") if enrichment else None,
+                        "enrichment_status": enrichment_status,
+                    },
+                }
+            )
+        )
 
-    @router.get("/api/catalogue/universities/{university_id}/enrichment")
-    def university_enrichment(university_id: UUID):
+    @router.get("/api/catalogue/universities/{university_id}/enrichment", response_model=None)
+    def university_enrichment(university_id: UUID) -> JSONResponse:
         if university_id not in service.university_profiles:
-            return result_response(safe_failure(
-                ChatError("opportunity_not_found", "University is not in the covered catalogue.")
-            ))
+            return result_response(
+                safe_failure(
+                    ChatError(
+                        "opportunity_not_found", "University is not in the covered catalogue."
+                    )
+                )
+            )
         try:
             enrichment = read_university_enrichment(university_id)
         except (OSError, ValueError):
             return JSONResponse(
-                safe_failure(ChatError(
-                    "enrichment_unavailable", "University enrichment is temporarily unavailable."
-                )),
+                safe_failure(
+                    ChatError(
+                        "enrichment_unavailable",
+                        "University enrichment is temporarily unavailable.",
+                    )
+                ),
                 status_code=503,
             )
-        return {
-            "ok": True,
-            "data": enrichment.model_dump(mode="json") if enrichment else None,
-        }
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": enrichment.model_dump(mode="json") if enrichment else None,
+                }
+            )
+        )
 
-    @router.get("/api/catalogue/universities/{university_id}/scholarship-directory")
-    def scholarship_directory(university_id: UUID):
+    @router.get(
+        "/api/catalogue/universities/{university_id}/scholarship-directory", response_model=None
+    )
+    def scholarship_directory(university_id: UUID) -> JSONResponse:
         profile = service.university_profiles.get(university_id)
         if profile is None:
-            return result_response(safe_failure(
-                ChatError("opportunity_not_found", "University is not in the covered catalogue.")
-            ))
+            return result_response(
+                safe_failure(
+                    ChatError(
+                        "opportunity_not_found", "University is not in the covered catalogue."
+                    )
+                )
+            )
         directory = read_scholarship_directory(profile)
         try:
             details = read_scholarship_details(profile)
@@ -244,20 +285,32 @@ def create_discovery_router(runtime):
         except (OSError, ValueError):
             details = []
             details_status = "unavailable"
-        data = directory.model_dump(mode="json") if directory else {
-            "sources": [], "awards": [], "checked_on": None,
-        }
-        return {
-            "ok": True,
-            "data": {
-                **data,
-                "details": [public_scholarship_detail(row) for row in details],
-                "details_status": details_status,
-            },
-        }
+        data = (
+            directory.model_dump(mode="json")
+            if directory
+            else {
+                "sources": [],
+                "awards": [],
+                "checked_on": None,
+            }
+        )
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": {
+                        **data,
+                        "details": [public_scholarship_detail(row) for row in details],
+                        "details_status": details_status,
+                    },
+                }
+            )
+        )
 
-    @router.get("/api/catalogue/universities/{university_id}/programme-directory")
-    def programme_directory(university_id: UUID):
+    @router.get(
+        "/api/catalogue/universities/{university_id}/programme-directory", response_model=None
+    )
+    def programme_directory(university_id: UUID) -> JSONResponse:
         profile = service.university_profiles.get(university_id)
         if profile is None:
             return result_response(
@@ -273,24 +326,32 @@ def create_discovery_router(runtime):
         except (OSError, ValueError):
             # Keep valid programme listings available when the separate structure is invalid.
             academic_units = None
-        return {
-            "ok": True,
-            "data": {**directory, "academic_units": academic_units},
-        }
+        return JSONResponse(
+            jsonable_encoder(
+                {
+                    "ok": True,
+                    "data": {**directory, "academic_units": academic_units},
+                }
+            )
+        )
 
-    @router.get("/api/catalogue/{opportunity_id}")
-    def detail(opportunity_id: UUID):
+    @router.get("/api/catalogue/{opportunity_id}", response_model=None)
+    def detail(opportunity_id: UUID) -> JSONResponse:
         try:
-            return {
-                "ok": True,
-                "data": service.get(opportunity_id).model_dump(
-                    mode="json", exclude=BOOKMARK_FIELDS
-                ),
-            }
+            return JSONResponse(
+                jsonable_encoder(
+                    {
+                        "ok": True,
+                        "data": service.get(opportunity_id).model_dump(
+                            mode="json", exclude=BOOKMARK_FIELDS
+                        ),
+                    }
+                )
+            )
         except ChatError as error:
             return result_response(safe_failure(error))
 
-    def funding_record(record):
+    def funding_record(record: FundingPreparation) -> JsonObject:
         return record.model_dump(
             mode="json",
             exclude={
@@ -306,13 +367,15 @@ def create_discovery_router(runtime):
         )
 
     @router.get("/api/funding-preparations")
-    def list_funding():
-        return {"ok": True, "data": jsonable_encoder(funding.list_preparations())}
+    def list_funding() -> JSONResponse:
+        return JSONResponse(
+            jsonable_encoder({"ok": True, "data": jsonable_encoder(funding.list_preparations())})
+        )
 
-    @router.get("/api/funding-preparations/{opportunity_id}/handoff")
+    @router.get("/api/funding-preparations/{opportunity_id}/handoff", response_model=None)
     def open_funding_handoff(
         opportunity_id: UUID, funding_preparation_id: UUID, expected_revision: int = Query(ge=1)
-    ):
+    ) -> JSONResponse:
         try:
             destination = funding.handoff(
                 opportunity_id,
@@ -321,16 +384,20 @@ def create_discovery_router(runtime):
             )
         except ChatError as error:
             return result_response(safe_failure(error))
-        return {"ok": True, "data": {"handoff_url": destination}}
+        return JSONResponse(jsonable_encoder({"ok": True, "data": {"handoff_url": destination}}))
 
     @router.get("/api/funding-preparations/{opportunity_id}")
-    def read_funding(opportunity_id: UUID):
+    def read_funding(opportunity_id: UUID) -> JSONResponse:
         view = funding.read(opportunity_id)
         record = view["record"]
-        return {"ok": True, "data": {**view, "record": funding_record(record) if record else None}}
+        return JSONResponse(
+            jsonable_encoder(
+                {"ok": True, "data": {**view, "record": funding_record(record) if record else None}}
+            )
+        )
 
     @router.put("/api/funding-preparations/{opportunity_id}")
-    def start_funding(opportunity_id: UUID, data: FundingStartInput):
+    def start_funding(opportunity_id: UUID, data: FundingStartInput) -> JSONResponse:
         return result_response(
             workspace.mutate(
                 str(data.action_id),
@@ -343,7 +410,7 @@ def create_discovery_router(runtime):
         )
 
     @router.put("/api/funding-preparations/{opportunity_id}/refresh")
-    def refresh_funding(opportunity_id: UUID, data: FundingRefreshInput):
+    def refresh_funding(opportunity_id: UUID, data: FundingRefreshInput) -> JSONResponse:
         return result_response(
             workspace.mutate(
                 str(data.action_id),
@@ -358,7 +425,7 @@ def create_discovery_router(runtime):
     @router.put("/api/funding-preparations/{opportunity_id}/checklist/{requirement_id}")
     def review_funding_requirement(
         opportunity_id: UUID, requirement_id: UUID, data: FundingChecklistInput
-    ):
+    ) -> JSONResponse:
         return result_response(
             workspace.mutate(
                 str(data.action_id),
@@ -381,7 +448,7 @@ def create_discovery_router(runtime):
     )
     def link_funding_document(
         opportunity_id: UUID, requirement_id: UUID, document_id: UUID, data: FundingDocumentInput
-    ):
+    ) -> JSONResponse:
         return result_response(
             workspace.mutate(
                 str(data.action_id),
@@ -405,7 +472,7 @@ def create_discovery_router(runtime):
             )
         )
 
-    def university_saved_response(execute):
+    def university_saved_response[T](execute: Callable[[], T]) -> JSONResponse:
         try:
             return result_response({"ok": True, "data": execute()})
         except ChatError as error:
@@ -414,30 +481,32 @@ def create_discovery_router(runtime):
             return JSONResponse(safe_failure(error), status_code=503)
 
     @router.get("/api/saved/universities")
-    def saved_universities():
+    def saved_universities() -> JSONResponse:
         return university_saved_response(service.saved_universities)
 
     @router.put("/api/saved/universities/{university_id}")
-    def save_university(university_id: UUID):
-        def execute():
+    def save_university(university_id: UUID) -> JSONResponse:
+        def execute() -> JsonObject:
             bookmark = service.save_university(university_id)
             return {**bookmark.model_dump(mode="json"), "saved": True}
 
         return university_saved_response(execute)
 
     @router.delete("/api/saved/universities/{university_id}")
-    def unsave_university(university_id: UUID):
-        def execute():
+    def unsave_university(university_id: UUID) -> JSONResponse:
+        def execute() -> JsonObject:
             service.unsave_university(university_id)
             return {"university_id": str(university_id), "saved": False}
 
         return university_saved_response(execute)
 
     @router.get("/api/saved")
-    def saved():
-        return {"ok": True, "data": service.saved()}
+    def saved() -> JSONResponse:
+        return JSONResponse(jsonable_encoder({"ok": True, "data": service.saved()}))
 
-    def save_action(opportunity_id, data, *, note_only=False):
+    def save_action(
+        opportunity_id: UUID, data: SaveInput, *, note_only: bool = False
+    ) -> JSONResponse:
         result = workspace.mutate(
             str(data.action_id),
             f"saved:{opportunity_id}",
@@ -453,15 +522,15 @@ def create_discovery_router(runtime):
         return result_response(result)
 
     @router.put("/api/saved/{opportunity_id}")
-    def save(opportunity_id: UUID, data: SaveInput):
+    def save(opportunity_id: UUID, data: SaveInput) -> JSONResponse:
         return save_action(opportunity_id, data)
 
     @router.put("/api/saved/{opportunity_id}/note")
-    def note(opportunity_id: UUID, data: NoteInput):
+    def note(opportunity_id: UUID, data: NoteInput) -> JSONResponse:
         return save_action(opportunity_id, data, note_only=True)
 
     @router.post("/api/saved/{opportunity_id}/undo")
-    def undo_unsave(opportunity_id: UUID, data: UndoSaveInput):
+    def undo_unsave(opportunity_id: UUID, data: UndoSaveInput) -> JSONResponse:
         return result_response(
             workspace.mutate(
                 str(data.action_id),
@@ -473,7 +542,9 @@ def create_discovery_router(runtime):
         )
 
     @router.delete("/api/saved/{opportunity_id}")
-    def unsave(opportunity_id: UUID, action_id: UUID, expected_revision: int = Query(ge=0)):
+    def unsave(
+        opportunity_id: UUID, action_id: UUID, expected_revision: int = Query(ge=0)
+    ) -> JSONResponse:
         result = workspace.mutate(
             str(action_id),
             f"saved:{opportunity_id}",

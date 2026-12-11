@@ -18,6 +18,7 @@ from pathlib import Path
 from uuid import uuid4
 from zoneinfo import ZoneInfo
 
+from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.infrastructure.local_activity import SummaryObserver
 from study_abroad.infrastructure.private_files import private_directory, private_file
 from study_abroad.infrastructure.providers.codex_subscription import (
@@ -44,10 +45,10 @@ OUTPUT_MICROCNY_PER_TOKEN = 8
 class DevelopmentBudget:
     """One shared ledger, atomic pre-dispatch reservations, no failed-call refunds."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path) -> None:
         self.path = Path(path)
 
-    def _open(self):
+    def _open(self) -> sqlite3.Connection:
         private_directory(self.path.parent)
         private_file(self.path)
         connection = sqlite3.connect(self.path, timeout=5)
@@ -93,14 +94,20 @@ class DevelopmentBudget:
                 "development_budget_unavailable", "Cost reservation failed."
             ) from None
 
-    def settle(self, identifier: str, usage: dict) -> None:
+    def settle(self, identifier: str, usage: object) -> None:
         # OMP normalizes uncached/cached input into disjoint input/cacheRead/cacheWrite.
         names = ("input", "output", "cacheRead", "cacheWrite")
-        if not isinstance(usage, dict) or any(
-            type(usage.get(name)) is not int or usage[name] < 0 for name in names
-        ):
-            return  # Unknown metadata retains the full conservative reservation.
-        cost = (usage["input"] + usage["cacheRead"] + usage["cacheWrite"]) * 2 + usage["output"] * 8
+        if not isinstance(usage, dict):
+            return
+        counts: dict[str, int] = {}
+        for name in names:
+            count: object = usage.get(name)
+            if not isinstance(count, int) or type(count) is not int or count < 0:
+                return  # Unknown metadata retains the full conservative reservation.
+            counts[name] = count
+        cost = (counts["input"] + counts["cacheRead"] + counts["cacheWrite"]) * 2 + counts[
+            "output"
+        ] * 8
         if cost <= 0:
             return
         try:
@@ -164,8 +171,12 @@ class DeepSeekClient:
     """Same structured-object contract as subscription extraction/chat clients."""
 
     def __init__(
-        self, *, ledger_path: Path, timeout_seconds: float = 90, context_scope="public_sources"
-    ):
+        self,
+        *,
+        ledger_path: Path,
+        timeout_seconds: float = 90,
+        context_scope: str = "public_sources",
+    ) -> None:
         if not math.isfinite(timeout_seconds) or timeout_seconds <= 0:
             raise ValueError("Provider timeout must be positive.")
         if context_scope not in {"public_sources", "chat"}:
@@ -173,13 +184,18 @@ class DeepSeekClient:
         self.budget = DevelopmentBudget(ledger_path)
         self.timeout_seconds = timeout_seconds
         self.context_scope = context_scope
-        self.last_usage = None
-        self.last_stop_reason = None
+        self.last_usage: JsonObject | None = None
+        self.last_stop_reason: str | None = None
 
     @traced("deepseek.complete", "llm", provider="deepseek", model=MODEL)
     def complete(
-        self, *, system_prompt: str, payload: dict, schema: dict, web_search=False
-    ) -> dict:
+        self,
+        *,
+        system_prompt: str,
+        payload: JsonObject,
+        schema: JsonObject,
+        web_search: bool = False,
+    ) -> JsonObject:
         self.last_usage = None
         self.last_stop_reason = None
         if web_search:
@@ -236,7 +252,8 @@ class DeepSeekClient:
             stop_reason = raw.get("stop_reason")
             self.last_stop_reason = (
                 stop_reason
-                if stop_reason in {"stop", "length", "error", "aborted", "toolUse"}
+                if isinstance(stop_reason, str)
+                and stop_reason in {"stop", "length", "error", "aborted", "toolUse"}
                 else None
             )
             if stop_reason != "stop":
@@ -250,12 +267,15 @@ class DeepSeekClient:
                 raise ProviderError(
                     "invalid_provider_output", "DeepSeek did not complete its JSON response."
                 )
+            content = raw["content"]
+            if not isinstance(content, str):
+                raise ValueError
             result = json.loads(
-                raw["content"], parse_constant=lambda value: (_ for _ in ()).throw(ValueError())
+                content, parse_constant=lambda value: (_ for _ in ()).throw(ValueError())
             )
             if not isinstance(result, dict):
                 raise ValueError
-            return result
+            return json_object(result)
         except ProviderError:
             raise
         except (OSError, ValueError, KeyError, TypeError, UnicodeError):
@@ -265,7 +285,7 @@ class DeepSeekClient:
 
     operation = "completion"
 
-    def _invoke_request(self, serialized: str, size: int) -> dict:
+    def _invoke_request(self, serialized: str, size: int) -> JsonObject:
         binary = shutil.which("omp")
         if binary is None:
             raise ProviderError(
@@ -305,7 +325,7 @@ class DeepSeekClient:
         except (OSError, ValueError, TypeError):
             raise ProviderError("provider_failure", "Native request setup failed.") from None
 
-    def _dispatch(self, binary: str, directory: Path, size: int) -> dict:
+    def _dispatch(self, binary: str, directory: Path, size: int) -> JsonObject:
         argv = [
             binary,
             "--mode",
@@ -339,7 +359,7 @@ class DeepSeekClient:
         summary = SummaryObserver(ROUTE, "Provider-returned reasoning (not a summary)")
         observing = self.operation != "search" and summary.enabled
 
-        def drain_summary():
+        def drain_summary() -> None:
             output = directory / "reasoning.json"
             if not observing or not output.exists():
                 return
@@ -419,6 +439,7 @@ class DeepSeekClient:
                         reservation = self.budget.reserve(maximum)
                         (directory / "armed").write_text("1")
                         command = {"type": "prompt", "message": "Return the requested JSON object."}
+                        assert process.stdin is not None
                         process.stdin.write((json.dumps(command) + "\n").encode())
                         process.stdin.flush()
                     output = directory / "response.json"
@@ -427,7 +448,7 @@ class DeepSeekClient:
                             raise ProviderError(
                                 "invalid_provider_output", "DeepSeek response exceeded its limit."
                             )
-                        raw = json.loads(output.read_text())
+                        raw = json_object(json.loads(output.read_text()))
                         if reservation is None or not (directory / "dispatched").exists():
                             raise _failure(str(raw.get("error", "")).encode())
                         if (

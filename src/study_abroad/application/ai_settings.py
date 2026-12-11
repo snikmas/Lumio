@@ -1,17 +1,50 @@
 """Versioned new-chat defaults and immutable runtimes for recorded chat routes."""
 
+from __future__ import annotations
+
 import shutil
 import sqlite3
 import threading
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
+from typing import TYPE_CHECKING, TypedDict
+
+from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.session_views import RuntimeConfiguration
 from study_abroad.infrastructure.private_files import (
     private_directory,
     private_file,
     private_sidecars,
 )
 from study_abroad.infrastructure.providers.codex_subscription import SUBSCRIPTION_MODELS
+
+if TYPE_CHECKING:
+    from study_abroad.application.sessions import ChatSessions
+
+
+class RouteChoice(TypedDict):
+    route: str
+    provider: str
+    provider_label: str
+    model: str
+    model_label: str
+    reasoning: str
+    selectable: bool
+    availability: str
+    reason: str
+
+
+class SettingsDefault(TypedDict):
+    version: int
+    route: str
+
+
+class SettingsView(SettingsDefault):
+    choices: list[RouteChoice]
+    scope: str
+
 
 SUBSCRIPTION_ROUTES = {
     f"codex-subscription:{model}:high": provider for provider, model in SUBSCRIPTION_MODELS.items()
@@ -20,29 +53,32 @@ DEEPSEEK_ROUTE = "deepseek:deepseek-flash:high"
 
 
 class RuntimeSettings:
-    def __init__(self, runtime, *, runtime_factory=None):
+    def __init__(
+        self, runtime: ChatSessions, *, runtime_factory: Callable[[str], ChatSessions] | None = None
+    ) -> None:
         self.initial = runtime
-        self.configuration = getattr(runtime, "runtime_configuration", None)
+        self.configuration = runtime.runtime_configuration
         self.path = runtime.applications.path.parent / "ai-settings.sqlite3"
         self._runtimes = {runtime.route: runtime}
         self._lock = threading.RLock()
         self._factory = runtime_factory or self._build
 
-    def _build(self, provider):
+    def _build(self, provider: str) -> ChatSessions:
         from study_abroad.application.chat_runtime import create_chat_runtime
 
         if self.configuration is None:
             raise ChatError(
                 "route_unconfigured", "Restart with an explicit provider configuration."
             )
-        return create_chat_runtime(**{**self.configuration, "provider": provider})
+        configuration: RuntimeConfiguration = {**self.configuration, "provider": provider}
+        return create_chat_runtime(**configuration)
 
-    def choices(self):
+    def choices(self) -> list[RouteChoice]:
         live = self.initial.policy.get("mode") == "live" and bool(
-            (self.configuration or {}).get("source_hosts")
+            self.configuration is not None and self.configuration["source_hosts"]
         )
         cli = shutil.which("codex") is not None
-        choices = []
+        choices: list[RouteChoice] = []
         for route, provider in SUBSCRIPTION_ROUTES.items():
             model = SUBSCRIPTION_MODELS[provider]
             selectable = live and cli
@@ -96,7 +132,7 @@ class RuntimeSettings:
         return choices
 
     @contextmanager
-    def _database(self):
+    def _database(self) -> Iterator[sqlite3.Connection]:
         try:
             private_directory(self.path.parent)
             private_file(self.path)
@@ -115,11 +151,15 @@ class RuntimeSettings:
                 "settings_storage_error", "AI settings could not be accessed."
             ) from None
 
-    def _default(self, db):
+    def _default(self, db: sqlite3.Connection) -> SettingsDefault:
         row = db.execute("SELECT version,route FROM defaults WHERE id=1").fetchone()
-        return dict(row) if row else {"version": 0, "route": self.initial.route}
+        return (
+            TypeAdapter(SettingsDefault).validate_python(dict(row))
+            if row
+            else {"version": 0, "route": self.initial.route}
+        )
 
-    def get(self):
+    def get(self) -> SettingsView:
         if self.path.exists():
             with self._database() as db:
                 default = self._default(db)
@@ -127,7 +167,7 @@ class RuntimeSettings:
             default = {"version": 0, "route": self.initial.route}
         return {**default, "choices": self.choices(), "scope": "new_chats_only"}
 
-    def save(self, route, expected_version):
+    def save(self, route: str, expected_version: int) -> SettingsView:
         choice = next((item for item in self.choices() if item["route"] == route), None)
         if not choice or not choice["selectable"]:
             raise ChatError(
@@ -147,7 +187,7 @@ class RuntimeSettings:
             )
         return self.get()
 
-    def for_route(self, route):
+    def for_route(self, route: str) -> ChatSessions:
         with self._lock:
             if route not in self._runtimes:
                 provider = SUBSCRIPTION_ROUTES.get(route)
@@ -165,7 +205,7 @@ class RuntimeSettings:
                 self._runtimes[route] = candidate
             return self._runtimes[route]
 
-    def for_chat(self, identifier):
+    def for_chat(self, identifier: str) -> ChatSessions:
         info = self.initial.store.get(identifier)
         runtime = self.for_route(info["route"])
         if runtime.policy != info["policy"]:
@@ -176,7 +216,7 @@ class RuntimeSettings:
             )
         return runtime
 
-    def new_chat(self, title, *, reservation_id=None):
+    def new_chat(self, title: str, *, reservation_id: str | None = None) -> dict[str, str]:
         if reservation_id is not None:
             try:
                 saved = self.initial.store.get(reservation_id)

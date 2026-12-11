@@ -22,8 +22,10 @@ import signal
 import socket
 import subprocess
 import time
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from pathlib import Path
+from types import FrameType
 
 from study_abroad.application.workspace_archive import (
     ArchiveError,
@@ -34,7 +36,17 @@ from study_abroad.application.workspace_archive import (
 )
 
 
-def _project(path):
+class LaunchArguments(argparse.Namespace):
+    dev: bool
+    api_port: int
+    web_port: int
+    workspace: Path
+    provider: str
+    source_host: list[str] | None
+    fixtures_dir: Path | None
+
+
+def _project(path: str | Path) -> Path:
     project = safe_path(path)
     if (
         not (project / "pyproject.toml").is_file()
@@ -53,14 +65,14 @@ def _project(path):
     return project
 
 
-def _executable(name):
+def _executable(name: str) -> str:
     executable = shutil.which(name)
     if executable is None:
         raise ArchiveError(f"Install {name} first; no global tools are installed automatically.")
     return executable
 
 
-def _frontend_tools(project):
+def _frontend_tools(project: Path) -> str:
     node, pnpm = _executable("node"), _executable("pnpm")
     version = subprocess.check_output([node, "--version"], text=True, timeout=10).strip()
     manifest = json.loads((project / "frontend/package.json").read_text())
@@ -75,7 +87,7 @@ def _frontend_tools(project):
     return pnpm
 
 
-def _environment(project):
+def _environment(project: Path) -> dict[str, str]:
     environment = os.environ.copy()
     environment["UV_PROJECT_ENVIRONMENT"] = str(project / ".venv")
     environment["PYTHONPATH"] = str(project / "src")
@@ -84,7 +96,7 @@ def _environment(project):
     return environment
 
 
-def setup(project):
+def setup(project: str | Path) -> None:
     project = _project(project)
     pnpm = _frontend_tools(project)
     environment = _environment(project)
@@ -116,7 +128,7 @@ def setup(project):
     print("Local dependencies and production frontend are ready. No provider login was performed.")
 
 
-def _available_port(port):
+def _available_port(port: int) -> None:
     with socket.socket() as listener:
         # Linux permits reuse after a clean shutdown with residual TIME_WAIT.
         # A listening socket still prevents this bind, even with SO_REUSEADDR.
@@ -131,7 +143,7 @@ def _available_port(port):
             ) from None
 
 
-def _ready(port, process, *, timeout=30):
+def _ready(port: int, process: subprocess.Popen[bytes], *, timeout: float = 30) -> None:
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         if process.poll() is not None:
@@ -146,7 +158,7 @@ def _ready(port, process, *, timeout=30):
     )
 
 
-def _worker_ready(fd, process, *, timeout=30):
+def _worker_ready(fd: int, process: subprocess.Popen[bytes], *, timeout: float = 30) -> None:
     """The child acknowledges readiness only while holding its workspace flock."""
     if select.select([fd], [], [], timeout)[0]:
         message = os.read(fd, 32)
@@ -160,7 +172,12 @@ def _worker_ready(fd, process, *, timeout=30):
     raise ArchiveError("Research worker did not become ready; inspect the output above.")
 
 
-def _stop(children, *, worker=None, grace=5):
+def _stop(
+    children: Sequence[subprocess.Popen[bytes]],
+    *,
+    worker: subprocess.Popen[bytes] | None = None,
+    grace: float = 5,
+) -> None:
     # Each child starts in its own session. Do not pkill a name or touch an
     # already-running service belonging to another checkout or workspace.
     for child in children:
@@ -203,7 +220,9 @@ def _stop(children, *, worker=None, grace=5):
         child.wait(timeout=None if child is worker else 2)
 
 
-def run(project, args, *, langsmith_project=None):
+def run(
+    project: str | Path, args: LaunchArguments, *, langsmith_project: str | None = None
+) -> None:
     project = _project(project)
     pnpm = _frontend_tools(project)
     python = project / ".venv/bin/python"
@@ -254,14 +273,14 @@ def run(project, args, *, langsmith_project=None):
     if langsmith_project is not None:
         backend += ["--langsmith-project", langsmith_project]
     frontend = [pnpm, "dev" if args.dev else "start", "--port", str(args.web_port)]
-    children = []
+    children: list[subprocess.Popen[bytes]] = []
     worker = None
     previous = {}
     stopping = False
     registering = False
     stop_pending = False
 
-    def stop_requested(signum, frame):
+    def stop_requested(signum: int, frame: FrameType | None) -> None:
         nonlocal stop_pending
         if stopping:
             return  # Keep provider cleanup alive if Ctrl+C is repeated.
@@ -271,7 +290,7 @@ def run(project, args, *, langsmith_project=None):
         raise KeyboardInterrupt
 
     @contextmanager
-    def register_child():
+    def register_child() -> Iterator[None]:
         # Defer the Python exception, without blocking OS signals inherited by
         # the child. A stop during Popen must not escape before we own its PID.
         nonlocal registering
@@ -352,7 +371,7 @@ def run(project, args, *, langsmith_project=None):
                     signal.signal(signum, handler)
 
 
-def main(argv=None, *, project=None):
+def main(argv: list[str] | None = None, *, project: Path | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
@@ -404,7 +423,7 @@ def main(argv=None, *, project=None):
     )
     recover.add_argument("--archive", type=Path, required=True)
     recover.add_argument("--destination", type=Path, required=True)
-    args = parser.parse_args(argv)
+    args = parser.parse_args(argv, namespace=LaunchArguments())
     try:
         if args.command == "setup":
             setup(args.project)

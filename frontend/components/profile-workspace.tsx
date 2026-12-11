@@ -1,33 +1,28 @@
 'use client'
 
-import * as responses from '@/lib/response-schemas'
-import {useNotice} from "../lib/use-notice"
-import {currentLanguage, localizedLabels, t} from '../lib/language'
-import {useCallback, useEffect, useRef, useState} from 'react'
-import {useAcademicLabel} from '@/lib/academic-names'
-import type {Workspace} from '@/lib/use-workspace'
-import {api, ApiError, json, type Document} from '@/lib/workspace-api'
+import { budgetPeriods,degreeNames,formatValue,labels,savedFields } from './profile-field-display'
+
+import { ProfileDocuments } from './profile-documents'
+
+import { useAcademicLabel } from '@/lib/academic-names'
 import {
-  adoptProfile, confirmSavedProfile, emptyReference, hasProfileEdits, intakeLabel,
-  receiveProfile, saveProfileFields, startEditor, validateProfileDraft,
-  type Editor, type ProfileData, type ProfileDraft, type ProfileErrors, type ProfileFields,
+adoptProfile,confirmSavedProfile,emptyReference,hasProfileEdits,
+receiveProfile,saveProfileFields,startEditor,validateProfileDraft,
+type Editor,
+type ProfileDraft,type ProfileErrors,type ProfileFields
 } from '@/lib/profile-editor'
 import {
-  findPriorMajor, findSchool, searchIntendedSubjects, searchPriorMajors, searchSchools, suggestSchoolsFromEducation,
-  type SchoolReference,
+findPriorMajor,findSchool,searchIntendedSubjects,searchPriorMajors,searchSchools,suggestSchoolsFromEducation,
+type SchoolReference,
 } from '@/lib/profile-reference'
-import {DestinationPicker, IntakePicker, ProfileLookup} from './profile-controls'
+import * as responses from '@/lib/response-schemas'
+import type { Workspace } from '@/lib/use-workspace'
+import { api,ApiError,json } from '@/lib/workspace-api'
+import { useCallback,useEffect,useRef,useState } from 'react'
+import { currentLanguage,t } from '../lib/language'
+import { useNotice } from "../lib/use-notice"
+import { DestinationPicker,IntakePicker,ProfileLookup } from './profile-controls'
 import styles from './profile-workspace.module.css'
-
-const labels: Record<keyof ProfileFields, string> = localizedLabels({
-  education: '教育背景', school: '就读或毕业学校', prior_major: '原专业',
-  background: '相关经历与成绩', degree_goal: '目标学位', subject_goal: '意向专业',
-  intended_subject: '意向专业', destinations: '意向国家或地区', destination_choices: '意向国家或地区',
-  intake_goal: '预计入学时间', intake_choice: '预计入学时间',
-  study_preferences: '学习偏好与个人目标', budget: '预算',
-})
-const degreeNames = localizedLabels({bachelor: '本科', master: '硕士', phd: '博士'})
-const budgetPeriods = localizedLabels({year: '每年', month: '每月', total: '整个课程'})
 const currencies = ['CNY', 'GBP', 'USD', 'EUR', 'SGD', 'AUD', 'CAD', 'NZD', 'HKD', 'JPY', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK']
 
 function schoolOption(school: SchoolReference, query = '') {
@@ -48,21 +43,6 @@ function schoolOptions(query: string) {
 
 function majorOptions(query: string) {
   return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: t("专业代码 {0}", major.source.code)}))
-}
-
-function savedFields(fields: ProfileFields, chinese: (value?: string | null) => string) {
-  return [
-    {label: labels.school, value: formatValue(chinese(fields.school?.label))},
-    {label: labels.prior_major, value: formatValue(chinese(fields.prior_major?.label))},
-    {label: labels.education, value: formatValue(fields.education)},
-    {label: labels.background, value: formatValue(fields.background)},
-    {label: labels.degree_goal, value: formatValue(fields.degree_goal)},
-    {label: labels.intended_subject, value: formatValue(chinese(fields.intended_subject?.label ?? fields.subject_goal))},
-    {label: labels.destination_choices, value: formatValue(fields.destination_choices?.map(choice => choice.label) ?? fields.destinations)},
-    {label: labels.intake_choice, value: fields.intake_choice ? intakeLabel(fields.intake_choice) : formatValue(fields.intake_goal)},
-    {label: labels.study_preferences, value: formatValue(fields.study_preferences)},
-    {label: labels.budget, value: formatValue(fields.budget)},
-  ]
 }
 
 export function Profile({workspace: w, onDirtyChange, section='facts',onDocuments}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; section?:'facts'|'experience';onDocuments?:()=>void}) {
@@ -333,122 +313,6 @@ function BudgetFields({budget, onChange}: {
   </div>
 }
 
-const documentKinds = localizedLabels({other: '其他', transcript: '成绩单', language_test: '语言成绩', cv: '简历', statement: '个人陈述'})
-
-function ProfileDocuments({workspace: w, profile, reloading, reloadProfile, onProfile}: {
-  workspace: Workspace; profile: ProfileData; reloading: boolean
-  reloadProfile: () => Promise<void>; onProfile: (profile: ProfileData) => void
-}) {
-  const chinese = useAcademicLabel()
-  const [file, setFile] = useState<File | null>(null)
-  const [kind, setKind] = useState('other')
-  const [chosen, setChosen] = useState('')
-  const [notice, setNotice] = useNotice()
-  const [stored, setStored] = useState<Document | null>(null)
-  const [conflictVersion, setConflictVersion] = useState<number | null>(null)
-  const fileRef = useRef<HTMLInputElement>(null)
-  const blocked = w.busy || w.uncertain || reloading
-  const needsRefresh = conflictVersion !== null && profile.version <= conflictVersion
-  const linked = new Set(profile.documents.map(document => document.document_id))
-
-  async function link(original: Document, actionId: string, expectedVersion: number, uploaded: boolean) {
-    try {
-      onProfile(await api('/profile/documents', responses.ProfileDataSchema, json({
-        action_id: actionId, expected_version: expectedVersion,
-        document_id: original.document_id, document_version: original.version,
-      })))
-    } catch (error) {
-      if (!(error instanceof ApiError) || error.code !== 'profile_conflict') throw error
-      setConflictVersion(expectedVersion)
-      await reloadProfile()
-      return
-    }
-    setConflictVersion(null)
-    if (uploaded) setStored(null)
-    setChosen('')
-    setNotice(uploaded ? "原件已保存到文档库并关联资料。" : "已关联同一份本地原件。")
-  }
-
-  async function upload() {
-    if (blocked || needsRefresh || (!file && !stored)) return
-    setNotice('')
-    if (stored) {
-      const linkId = crypto.randomUUID()
-      await w.execute(() => link(stored, linkId, profile.version, true))
-      return
-    }
-    if (!file) return
-    const uploadId = crypto.randomUUID(), linkId = crypto.randomUUID(), expectedVersion = profile.version
-    // An uncertain response replays the same action IDs. Once upload returns,
-    // both replay and a new association attempt use its original receipt.
-    let receipt: Document | null = null
-    await w.execute(async () => {
-      if (!receipt) receipt = await api('/documents', responses.DocumentSchema, {
-        method: 'POST', body: file, headers: {
-          'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
-          'X-Document-Kind': kind, 'X-Action-ID': uploadId,
-        },
-      })
-      setStored(receipt)
-      setFile(null)
-      if (fileRef.current) fileRef.current.value = ''
-      await link(receipt, linkId, expectedVersion, true)
-    })
-  }
-
-  return <section className={`profile-documents ${styles.documents}`}>
-    <h2>{t("关联资料原件")}</h2>
-    <p>{t("上传的原件会保存在文档库并关联到资料。目前不会自动填写上方表单，请手动填写需要使用的信息。")}</p>
-    <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>
-      <label>{t("上传原件（最多 20 MiB）")}
-        <input ref={fileRef} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked || Boolean(stored)}
-          onChange={event => setFile(event.target.files?.[0] ?? null)}/>
-      </label>
-      <label>{t("文档类型")}<select value={kind} disabled={blocked || Boolean(stored)} onChange={event => setKind(event.target.value)}>
-        {Object.entries(documentKinds).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
-      </select></label>
-      {stored && <p role="status">「{stored.display_name || stored.filename}{t("」原件已保存在文档库。")}</p>}
-      <button className="primary-button" disabled={(!file && !stored) || blocked || needsRefresh}>
-        {stored ? t("重试关联此原件") : t("上传并关联资料")}
-      </button>
-      {stored && <button type="button" className="outline-button" disabled={blocked} onClick={() => {
-        setNotice("原件已保留在文档库。")
-        setStored(null)
-        setConflictVersion(null)
-      }}>{t("稍后关联")}</button>}
-    </form>
-    {conflictVersion !== null && <div className="connection-notice">
-      <p role="status">{needsRefresh ? t("已保存的资料有更新。请读取最新版本后再关联。")
-        : t("已读取最新资料（版本 {0}）。请核对后重试关联。", profile.version)}</p>
-      {needsRefresh ? <button type="button" className="outline-button" disabled={blocked}
-        onClick={() => void reloadProfile()}>{t("读取最新资料以关联原件")}</button>
-        : <details><summary>{t("核对最新资料")}</summary><dl className={styles.changedFields}>
-          {savedFields(profile.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-        </dl></details>}
-    </div>}
-    <form className="preparation-form" onSubmit={event => {
-      event.preventDefault()
-      const document = w.documents.find(item => item.document_id === chosen)
-      if (!document || blocked || stored || needsRefresh || linked.has(document.document_id)) return
-      const actionId = crypto.randomUUID()
-      setNotice('')
-      void w.execute(() => link(document, actionId, profile.version, false))
-    }}>
-      <label>{t("从文档库选择已有原件")}<select value={chosen} disabled={blocked || Boolean(stored)} onChange={event => setChosen(event.target.value)}>
-        <option value="">{t("选择原件")}</option>
-        {w.documents.filter(document => !linked.has(document.document_id)).map(document => <option key={document.document_id} value={document.document_id}>
-          {document.filename} {t("· 版本")} {document.version}
-        </option>)}
-      </select></label>
-      <button className="outline-button" disabled={!chosen || blocked || Boolean(stored) || needsRefresh || linked.has(chosen)}>{t("关联已有原件")}</button>
-    </form>
-    {notice && <p role="status" className="success-notice">{notice}</p>}
-    {profile.documents.length ? <ul className="profile-document-list">{profile.documents.map(document => <li key={document.document_id}>
-      <a href={`/api/documents/${document.document_id}/download`}>{document.filename}</a><span>{t("版本")} {document.version} {t("· 本地原件")}</span>
-    </li>)}</ul> : <p className="section-description">{t("尚未关联资料原件。")}</p>}
-  </section>
-}
-
 type SnapshotPreview = responses.ResponseOf<typeof responses.ProfileSnapshotPreviewSchema> & {target_id?: string}
 export function ProfileSnapshot({workspace:w}:{workspace:Workspace}) {
   const [preview,setPreview]=useState<SnapshotPreview|null>(null),[error,setError]=useNotice(),[done,setDone]=useState(false)
@@ -458,15 +322,4 @@ export function ProfileSnapshot({workspace:w}:{workspace:Workspace}) {
   async function review(){if(!w.detail)return;const id=w.detail.application.application_id,version=w.detail.application.version,sequence=++request.current;try{const result=await api(`/applications/${id}/profile-snapshot`, responses.ProfileSnapshotPreviewSchema);if(sequence!==request.current||identity.current.id!==id||identity.current.version!==version)return;setPreview({...result,target_id:id});setError('')}catch(e){if(sequence===request.current)setError((e as Error).message)}}
   async function apply(){if(!w.detail||!preview||preview.target_id!==w.detail.application.application_id||preview.expected_application_version!==w.detail.application.version)return;const id=preview.target_id,body={action_id:crypto.randomUUID(),expected_profile_version:preview.expected_profile_version,expected_application_version:preview.expected_application_version,confirmed:true};await w.execute(async()=>{await api(`/applications/${id}/profile-snapshot`, responses.ProfileSnapshotReceiptSchema,json(body));setPreview(null);setDone(true)})}
   return <section className="profile-snapshot"><h2>{t("使用已确认的个人资料")}</h2><p>{t("先预览将用于本申请的资料，核对后再确认。以后修改个人资料不会自动改写本申请。")}</p><button className="outline-button" disabled={w.busy||w.uncertain} onClick={()=>void review()}>{t("预览将用于本申请的资料")}</button>{error&&<p role="alert">{error}</p>}{done&&<p role="status">{t("这些资料已用于当前申请。")}</p>}{preview&&<div className="snapshot-review"><p>{t("资料版本")} {preview.expected_profile_version} {t("· 申请版本")} {preview.expected_application_version}</p><h3>{t("将使用的个人资料")}</h3><dl className="snapshot-fields">{preview.changes.map(c=><div key={c.key}><dt>{labels[c.key.replace(/^profile\./, '') as keyof ProfileFields] || c.key}</dt><dd>{t("已保存：")}{formatValue(c.previous)}</dd><dd>{t("将使用：")}{formatValue(c.proposed)}</dd><dd>{c.status==='unchanged'?t("无变化"):t("请核对变更")}</dd></div>)}</dl><h3>{t("将关联的资料原件")}</h3>{preview.profile.documents.length?<ul>{preview.profile.documents.map(doc=><li key={doc.document_id}>{doc.filename} {t("· 版本")} {doc.version} · {w.detail?.documents.some(d=>d.document_id===doc.document_id)?t("已关联到本申请"):t("确认后新增关联")}</li>)}</ul>:<p>{t("这份资料没有关联原件。")}</p>}{preview.warnings.map((text,i)=><p className="connection-notice" key={i}>{text}</p>)}<p>{t("这里只使用你已确认的资料。是否符合录取条件、材料是否齐全，仍需逐项核对。")}</p><button className="primary-button" disabled={w.busy||w.uncertain} onClick={()=>void apply()}>{t("确认使用这些资料")}</button><button className="outline-button" onClick={()=>setPreview(null)}>{t("取消")}</button></div>}</section>
-}
-
-function formatValue(value: unknown): string {
-  if (value === null || value === undefined || value === '') return t("未填写")
-  if (Array.isArray(value)) return value.join('、') || t("未填写")
-  if (typeof value === 'object') {
-    const budget = value as NonNullable<ProfileFields['budget']>
-    return `${budget.amount} ${budget.currency} ${budgetPeriods[budget.period as keyof typeof budgetPeriods]}`
-  }
-  const label = String(value)
-  return degreeNames[label as keyof typeof degreeNames] ?? label
 }

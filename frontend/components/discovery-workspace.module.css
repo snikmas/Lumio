@@ -89,30 +89,6 @@
   justify-self: start;
 }
 
-.readStatus {
-  margin-block: 1rem;
-}
-
-.readStatus button {
-  margin-top: 10px;
-}
-
-.empty {
-  border: 1px dashed var(--border);
-  border-radius: 14px;
-  margin-block: 24px;
-}
-
-.empty h2 {
-  color: var(--foreground);
-  font-size: 1.25rem;
-  margin-bottom: 10px;
-}
-
-.empty button {
-  margin-top: 14px;
-}
-
 .campusHero {
   position:relative;isolation:isolate;overflow:visible;background:var(--sheet);color:var(--ink);
 }
@@ -313,25 +289,6 @@
   text-underline-offset: 3px;
 }
 
-.awardList {
-  padding-inline-start: 1.25rem;
-  margin: 6px 0 0;
-}
-
-.comparisonHeading {
-  flex-wrap: wrap;
-}
-
-.comparisonHeading h2 {
-  margin-inline-end: auto;
-}
-
-.compareButton[aria-pressed="true"] {
-  border-color: var(--primary);
-  color: var(--primary);
-  font-weight: 600;
-}
-
 .tableScroll {
   max-inline-size: 100%;
   overflow-x: auto;
@@ -346,86 +303,15 @@
   margin: 4px 0 0;
 }
 
-.comparedDeadline + .comparedDeadline,
-.budgetLine + .budgetLine {
-  border-block-start: 1px solid var(--border);
-  padding-block-start: 8px;
-  margin-block-start: 8px;
-}
-
-.evidence {
-  overflow-wrap: anywhere;
-}
-
-.evidence > a {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.evidence > a svg {
-  display: inline;
-  vertical-align: middle;
-}
-
 .removeComparison {
   display: block;
   padding-inline: 2px;
-}
-
-.universityProfile:global(.university-profile) {
-  display: block;
-  padding-block: 0 12px;
-  overflow-wrap: anywhere;
 }
 
 .campusHero {display:flex;flex-direction:column;align-items:stretch;min-block-size:0;border-radius:16px;padding:13px 13px 15px;box-shadow:0 2px 4px #6040200d,0 22px 44px -26px #60402080;transform:rotate(-.7deg);margin-bottom:28px}
 .campusHeroBody {position:relative;padding:16px 8px 4px;max-inline-size:none}
 .campusHeroBody h1 {font:500 clamp(27px,4cqi,38px)/1.12 var(--display-font);letter-spacing:-.02em;margin:8px 50px 8px 0;color:var(--ink)}
 .campusHeroBody>.schoolBookmark {position:absolute;right:6px;top:16px;border-radius:50%}
-.campusLocation {display:flex;align-items:center;gap:7px;color:var(--ink2);font:italic 13px var(--display-font);margin:0}
-
-.campusLocation svg {
-  flex-shrink: 0;
-}
-
-
-.campusSummary {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: start;
-  gap: 8px 24px;
-  padding-block: 4px 8px;
-}
-
-.campusSummary > details {
-  flex: 0 1 auto;
-  max-inline-size: 100%;
-  color: var(--muted-foreground);
-  font-size: 13px;
-}
-
-.campusSummary summary {
-  min-block-size: 44px;
-  align-content: center;
-  cursor: pointer;
-}
-
-.campusLinks {
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-
-.campusLinks a {
-  display: inline-flex;
-  gap: 5px;
-  align-items: center;
-  min-block-size: 44px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  font-size: 14px;
-}
 
 @container workspace (min-width: 1000px) {
   .campusHero {
@@ -485,31 +371,6 @@
   }
 }
 
-.recordHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px clamp(16px, 3cqi, 36px);
-  padding-block: 12px 20px;
-  border-block-end: 1px solid var(--border);
-}
-
-.recordIntro {
-  flex: 1 1 320px;
-  min-inline-size: 0;
-}
-
-.recordIntro h1 {
-  margin-block: 8px 12px;
-  font: 650 clamp(1.8rem, 4cqi, 2.85rem) / 1.15 var(--display-font);
-  text-wrap: balance;
-}
-
-.recordMeta {
-  color: var(--muted-foreground);
-  font-size: 0.9rem;
-}
-
 .recordPhoto {
   flex: 0 1 200px;
   max-inline-size: 100%;
@@ -543,84 +404,6 @@
   }
 }
 
-.feeList {
-  padding-inline: clamp(12px, 2cqi, 24px);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--card);
-}
-
-.feeList > div {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: baseline;
-  gap: 4px 16px;
-  padding-block: 14px;
-}
-
-.feeList > div + div {
-  border-block-start: 1px solid var(--border);
-}
-
-.feeList dt {
-  font-weight: 600;
-}
-
-.feeList dd {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-.feeList dd:last-child {
-  grid-column: 1 / -1;
-  color: var(--muted-foreground);
-  font-size: 0.875rem;
-}
-
-@container workspace (max-width: 500px) {
-  .feeList > div {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.retainedResearch {
-  margin-block: 8px 16px;
-  border-block: 1px solid var(--border);
-}
-
-.retainedResearch > summary,
-.comparisonDetails > summary,
-.conditions > summary {
-  cursor: pointer;
-  min-block-size: 44px;
-  padding-block: 10px;
-  color: var(--primary);
-}
-
-.retainedResearch :global(.research-jobs) {
-  margin-block: 0 12px;
-}
-
-.comparisonSelections {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 20px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.comparisonSelections li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  max-inline-size: 100%;
-}
-
-.comparisonSelections span {
-  overflow-wrap: anywhere;
-}
-
 .shortlistSummary {
   padding-block: 8px;
   border-block-start: 1px solid var(--border);
@@ -628,83 +411,6 @@
 
 .shortlistSummary p {
   margin-block: 6px;
-}
-
-.shortNote {
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  white-space: pre-wrap;
-}
-
-.sortControl {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-block: 12px;
-  font-size: 14px;
-}
-
-.sortControl select {
-  min-block-size: 44px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding-inline: 12px;
-  background: var(--card);
-  color: var(--foreground);
-}
-
-.removalDialog {
-  inline-size: min(34rem, calc(100vw - 32px));
-  max-block-size: calc(100dvh - 48px);
-  overflow: auto;
-  margin: auto;
-  padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
-  color: var(--foreground);
-}
-
-.removalDialog::backdrop {
-  background: #172c246b;
-}
-
-.removalDialog h2 {
-  font-size: 1.4rem;
-}
-
-.removalDialog h3 {
-  font-size: 1rem;
-  margin-block: 16px 4px;
-}
-
-.notePreview {
-  max-block-size: 12rem;
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  padding: 12px;
-  background: var(--background);
-}
-
-.nextDate {
-  padding: 10px 12px;
-  border-inline-start: 3px solid var(--primary);
-  background: var(--background);
-}
-
-.undoNotice {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  margin-block: 12px;
-  background: var(--card);
 }
 
 /* Postcards keep real campus identity and the existing credit links. */
@@ -727,11 +433,6 @@
 }
 
 .schoolHeading { margin: 8px 0 0; }
-
-.campusSummary button[aria-pressed="true"] {
-  border-color: currentColor;
-  font-weight: 700;
-}
 
 .exploreControls {
   --explore-overlay-left: 0px;
@@ -883,7 +584,6 @@
 .exploreAwards .exploreListing::before{content:'';position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(#ffffffa8,transparent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
 .resultsSummary{margin:0 0 18px}
 .resultCount{font:italic 12.5px var(--display-font);color:var(--ink2)}
-.campusSummary{padding:22px 24px;margin-bottom:24px;border-radius:20px;background:var(--sheet);box-shadow:var(--shadow)}
 .savedTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .savedTabs button{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:12px}
 .savedTabs button[aria-current=page]{background:#3A2C1C;color:#FCEEDB}

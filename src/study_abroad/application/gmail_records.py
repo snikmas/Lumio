@@ -141,6 +141,7 @@ class MailThread(TypedDict):
     active: bool
     access_revision: str
     last_attempt: float
+    last_failure: NotRequired[float]
     poll_order: int
     last_successful_check: float | None
     cursor: str | None

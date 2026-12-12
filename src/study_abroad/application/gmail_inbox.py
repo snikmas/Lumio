@@ -125,7 +125,7 @@ def _poll_thread(self: _module.GmailPilot, key: str, row: MailThread, meta: Mail
         with self.transaction() as (tx, _):
             stored = tx.record(key, MailThread)
             if stored and tx.record("connection", MailConnection) == meta:
-                tx.put(key, {**stored, "error": error.code})
+                tx.put(key, {**stored, "error": error.code, "last_failure": self.clock()})
 
 
 def _evidence(

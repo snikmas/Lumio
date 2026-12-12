@@ -1,6 +1,7 @@
 """Gmail browser routes; only the exact validated loopback callback has separate authority."""
 
 import asyncio
+import logging
 import os
 import secrets
 from collections.abc import AsyncIterator
@@ -108,25 +109,41 @@ def create_pilot(workspace: BrowserWorkspace, port: int) -> GmailPilot:
 @asynccontextmanager
 async def gmail_lifespan(app: FastAPI) -> AsyncIterator[None]:
     stop = asyncio.Event()
+    pilot: GmailPilot = app.state.gmail
 
     async def monitor() -> None:
         while not stop.is_set():
             try:
-                await asyncio.to_thread(app.state.gmail.poll)
-            except Exception:
-                # No private exception text, retry of sends, or fabricated successful check.
-                pass
+                await asyncio.to_thread(pilot.poll)
+            except (GmailAccessBusy, GmailError, OSError) as error:
+                category = (
+                    "busy"
+                    if isinstance(error, GmailAccessBusy)
+                    else ("provider" if isinstance(error, GmailError) else "storage")
+                )
+                pilot.monitor_failure = (category, pilot.clock())
+            else:
+                pilot.monitor_failure = None
             try:
                 await asyncio.wait_for(stop.wait(), timeout=30)
             except TimeoutError:
-                pass
+                continue
+
+    def finished(task: asyncio.Task[None]) -> None:
+        if not task.cancelled() and task.exception() is not None:
+            # A programming fault stops this worker. Provider exceptions may contain mail text.
+            pilot.monitor_failure = ("internal", pilot.clock())
+            logging.getLogger(__name__).error(
+                "Gmail background monitoring stopped (internal error)"
+            )
 
     task = asyncio.create_task(monitor())
+    task.add_done_callback(finished)
     try:
         yield
     finally:
         stop.set()
-        await task
+        await asyncio.wait({task})
 
 
 def callback_response(

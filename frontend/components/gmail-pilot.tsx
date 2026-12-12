@@ -72,12 +72,19 @@ const connectionLabel = (status:Status|null) => status ? connectionLabels[status
 
 export function GmailSettings() {
   const [status,setStatus] = useState<Status|null>(null)
+  const [checking,setChecking] = useState(true)
+  const [connectionError,setConnectionError] = useState(false)
   const [account,setAccount] = useState('')
   const [revoke,setRevoke] = useState(false)
   const [busy,setBusy] = useState(false)
   const [error,setError] = useState('')
   const [authorization,setAuthorization] = useState<Authorization|null>(null)
-  const refresh = useCallback(async () => {try {setStatus(await api('/gmail', responses.GmailStatusSchema));setError('')} catch(error) {setError(errorText(error))}},[])
+  const refresh = useCallback(async () => {
+    setChecking(true);setConnectionError(false);setError('')
+    try {setStatus(await api('/gmail', responses.GmailStatusSchema))}
+    catch(error) {setConnectionError(true);setError(errorText(error))}
+    finally {setChecking(false)}
+  },[])
   useEffect(() => {void refresh()},[refresh])
   useEffect(()=>{
     if(!authorization)return
@@ -125,7 +132,18 @@ export function GmailSettings() {
   return <section className={`settings-section ${styles.panel}`} aria-label="Gmail connection">
     <h2>Gmail inquiries & replies</h2>
     <p>Connect one account to send reviewed university inquiries and check only the conversations you choose. Your inbox is not scanned. Stored incoming messages and mailbox evidence are not included in assistant context; outgoing drafts can use text you consent to share in chat.</p>
-    <p role="status">{connectionLabel(status)}{status?.account && ` · ${status.account}`}. Last complete reply check: {when(status?.last_successful_check)}.</p>
+    <p role="status">{checking?'Checking connection…':connectionError?'Connection check failed':connectionLabel(status)}{status?.account && ` · ${status.account}`}. Last complete reply check: {when(status?.last_successful_check)}.</p>
+    {status?.monitoring_problem && <p role="alert">
+      Reply monitoring delayed since {when(status.monitoring_failed_at)}. {
+        status.monitoring_problem === 'internal'
+          ? 'Background checks stopped. Restart the local service. You can still check replies manually.'
+          : status.monitoring_problem === 'storage'
+          ? 'Local storage is unavailable. Check the workspace and refresh.'
+          : status.monitoring_problem === 'busy'
+          ? 'Another mailbox operation is active. Refresh after it finishes.'
+          : 'A provider check failed. Check replies again or refresh after the next automatic check.'
+      }
+    </p>}
     {status?.restore_notice && <p>This workspace copy has no usable Gmail connection. The original installation’s connection is untouched. Connect afresh here.</p>}
     {status?.local_removal==='removed' && <p>The saved connection was removed from this installation.</p>}
     {status?.local_removal==='failed' && <p>The saved connection could not be removed. Unlock the password keyring and retry disconnecting before reconnecting.</p>}
@@ -134,7 +152,7 @@ export function GmailSettings() {
     <label>Expected Gmail address<input type="email" disabled={busy} value={account} onChange={event=>{setAccount(event.target.value);if(authorization)void cancelConnection()}} autoComplete="off"/></label>
     <div className={styles.actions}>
       <button className="primary-button" disabled={busy||!account||status?.state==='connected'} onClick={()=>void action('connect')}>{status?.account?'Reconnect Gmail':'Connect Gmail'}</button>
-      <button className="outline-button" disabled={busy} onClick={()=>void refresh()}>Refresh connection</button>
+      <button className="outline-button" disabled={busy||checking} onClick={()=>void refresh()}>Refresh connection</button>
       <button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void action('check')}>Check replies now</button>
     </div>
     {activeAuthorization&&<div><p><a href={authorization.authorization_url} target="_blank" rel="noreferrer">Continue in Google’s browser consent screen</a>. This one-use link expires in five minutes. Return here and refresh after consent.</p><button className="outline-button" disabled={busy} onClick={()=>void cancelConnection()}>Cancel Google connection</button></div>}

@@ -140,6 +140,13 @@ def status(self: _module.GmailPilot) -> JsonObject:
         threads = [self._thread_view(tx, row, meta) for _, row in tx.records("thread:", MailThread)]
     monitored = [row for row in threads if row["monitoring"] == "monitoring"]
     checks = [row.get("last_successful_check") for row in monitored]
+    failure = self.monitor_failure if meta.get("state") == "connected" else None
+    failed_checks = [row for row in monitored if row.get("error")]
+    if failed_checks and not failure:
+        failure = (
+            "provider",
+            max(row.get("last_failure", row["last_attempt"]) for row in failed_checks),
+        )
     return json_object(
         {
             **{
@@ -158,6 +165,8 @@ def status(self: _module.GmailPilot) -> JsonObject:
             else None,
             "scopes": sorted(SCOPES),
             "threads": monitored,
+            "monitoring_problem": failure[0] if failure else None,
+            "monitoring_failed_at": failure[1] if failure else None,
             "oauth_flow": self.oauth_flow(),
         }
     )

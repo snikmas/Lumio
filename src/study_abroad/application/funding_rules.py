@@ -79,7 +79,7 @@ def source_rules(app: Application, award: ScholarshipOpportunity) -> list[Fundin
 
 
 def public_link(url: HttpUrl) -> bool:
-    host = url.host or ""
+    host = (url.host or "").rstrip(".")
     if url.scheme != "https" or url.username or url.password:
         return False
     if host == "localhost" or host.endswith((".localhost", ".local")) or "." not in host:

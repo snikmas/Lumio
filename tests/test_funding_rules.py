@@ -196,6 +196,9 @@ def test_nonpublic_and_credential_urls_are_not_displayed():
     for url in (
         "http://example.invalid/",
         "https://localhost/",
+        "https://localhost./",
+        "https://service.local./",
+        "https://service.localhost./",
         "https://127.0.0.1/",
         "https://user:password@example.invalid/",
         "https://192.168.0.1/",

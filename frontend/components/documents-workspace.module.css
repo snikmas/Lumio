@@ -200,8 +200,19 @@
 
 .form,
 .form label {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 8px;
+}
+
+.linkTarget {
+  margin: 0;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--olive);
+  color: var(--ink);
+  font-weight: 550;
+  overflow-wrap: anywhere;
 }
 
 .form button {

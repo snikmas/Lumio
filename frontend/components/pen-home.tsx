@@ -387,13 +387,14 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
   const dateLine=today?new Intl.DateTimeFormat(en?'en-GB':'zh-CN',{weekday:'long',day:'numeric',month:'long'}).format(today):''
   const applicationsRef=useRef<HTMLElement>(null)
   const datesRef=useRef<HTMLElement>(null)
-  const intake=activeApp?.target.intake||values.intake_goal
   const dateSummary=overdueDates.length
     ? (en?`${overdueDates.length} overdue`:`${overdueDates.length} 项逾期`)
     : noDates ? (en?'No dates recorded':'暂无日期')
     : nextPersonal ? (en?`Next date · ${longDate(nextPersonal.date)}`:`下一日期 · ${longDate(nextPersonal.date)}`)
     : (en?'Check dates':'查看日期')
   const showingAction=!picked&&recommended&&recommendedAction&&!journeyPending&&!journeyFailed
+  const heroApplication=showingAction?recommended:activeApp
+  const intake=heroApplication?heroApplication.target.intake:values.intake_goal
   const finishedOnly=journey.status==='ready'&&journey.applications.length>0&&!journey.ongoing.length
   const heroCta=finishedOnly&&!picked
     ?{label:en?'Explore programmes':'探索项目',run:explore}
@@ -453,13 +454,15 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
           <h2>{en?'Your roadmap':'申请路线图'}</h2>
           <div className={styles.journeyMeta}>
             {journey.applications.length>1?<label className={styles.activeApp}>
-              <select aria-label={en?'Active application':'当前申请'} value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
+              <select aria-label={en?'Active application':'当前申请'} aria-describedby="roadmap-target" value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
                 {journey.applications.map(a=><option key={a.application_id} value={a.application_id}>{applicationLabel(a.target,a.application_kind,a.scholarship_name)}</option>)}
               </select>
-            </label>:null}
-            <p>{en?`6 milestones · ${savedRows.length} saved`:`6 个里程碑 · 已收藏 ${savedRows.length} 个`}</p>
+            </label>:<p>{en?`6 milestones · ${savedRows.length} saved`:`6 个里程碑 · 已收藏 ${savedRows.length} 个`}</p>}
           </div>
         </div>
+        {activeApp&&journey.applications.length>1&&<p id="roadmap-target" className={styles.roadmapTarget}>
+          {applicationLabel(activeApp.target,activeApp.application_kind,activeApp.scholarship_name)}
+        </p>}
         <div className={styles.path} ref={trackRef}>
           <span className={styles.start} aria-hidden="true"><i/>{en?'START':'起点'}</span>
           <svg ref={pathRef} className={styles.pathLine} aria-hidden="true">

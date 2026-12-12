@@ -427,12 +427,16 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
       }))
     }}>
       <label>{t("文档关联目标")}<select value={applicationId} required disabled={blocked || Boolean(selection.applicationId)}
+        aria-describedby={target?'document-link-target':undefined}
         onChange={event => setApplicationId(event.target.value)}>
         <option value="">{t("选择已保存的申请")}</option>
         {available.map(app => <option key={app.application_id} value={app.application_id}>
           {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
         </option>)}
       </select></label>
+      {target&&<p id="document-link-target" className={styles.linkTarget} aria-live="polite">
+        {applicationLabel(target.draft.target, target.draft.application_kind, selectedAwardName(target.draft))}
+      </p>}
       <button className="primary-button" disabled={blocked || !target || !available.includes(target)}>{t("确认关联")}</button>
     </form> : <p>{w.applications.length ? t("此文件已关联到所有已保存的申请。") : t("请先保存要关联的申请。")}</p>)}
     {submitted && w.error && staleMetadataVersion === null && <div className="connection-notice">

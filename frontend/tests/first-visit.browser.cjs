@@ -68,3 +68,41 @@ test('Starter guides open the requested chapter and dismissal is optional',optio
     assert.equal(await page.evaluate(()=>localStorage.getItem('lumio-welcome-dismissed')),'yes')
   })
 })
+
+for (const width of [390, 720, 1440]) {
+  test(`First visit keeps keyboard focus through a failed country lookup and retry at ${width}px`, options, async () => {
+    let attempts = 0
+    await withReviewFixture(async (page, {requests, reload}) => {
+      await button(page, 'I have a country in mind').press('Enter')
+      const panel = page.getByRole('region', {name:'Where would you like to study?'})
+      const retry = button(panel, 'Try again')
+      const secondFailure = page.waitForResponse(response =>
+        new URL(response.url()).pathname === '/api/catalogue/universities' && response.status() === 503)
+      await retry.press('Enter')
+      await secondFailure
+      await page.waitForFunction(() => document.activeElement?.textContent === 'Try again')
+      assert.equal(attempts, 2)
+      await retry.press('Enter')
+      const picker = panel.getByRole('combobox', {name:'Study destination'})
+      await page.waitForFunction(() => document.activeElement?.tagName === 'SELECT')
+      assert.ok(await picker.evaluate(node => node === document.activeElement && !node.disabled))
+      assert.equal(attempts, 3)
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      await button(panel, 'Back').press('Enter')
+      assert.ok(await welcome(page).evaluate(node => node === document.activeElement))
+      await button(page, 'I know my university').press('Enter')
+      await page.getByLabel('University or programme', {exact:true}).fill('   ')
+      assert.ok(await button(page, 'Find a match').isDisabled())
+      await button(page, 'Back').press('Enter')
+      await button(page, 'Skip').press('Enter')
+      await reload()
+      await page.getByRole('region', {name:'Your route', exact:true}).waitFor()
+      assert.equal(await welcome(page).count(), 0)
+      assert.deepEqual(requests.filter(r => r.method !== 'GET'), [])
+    }, {width, height:width === 720 ? 460 : 920, intercept:async (route, url) => {
+      if (url.pathname !== '/api/catalogue/universities' || ++attempts > 2) return false
+      await route.fulfill({status:503, json:{ok:false, error:{code:'service_unavailable', message:'Synthetic outage'}}})
+      return true
+    }})
+  })
+}

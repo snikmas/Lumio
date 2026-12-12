@@ -2,7 +2,7 @@
 
 import * as responses from '@/lib/response-schemas'
 
-import {useEffect,useState} from 'react'
+import {useEffect,useState,type KeyboardEvent} from 'react'
 import {Activity,ArrowRight,History,UsersRound} from 'lucide-react'
 import {currentLanguage} from '@/lib/language'
 import {api} from '@/lib/workspace-api'
@@ -58,10 +58,25 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
 
   const saved=review?.status==='succeeded' ? review.result : null
   const current=saved?.readers?.find(item=>item.perspective===readers[reader].key)
+  const stale=review?.stale||Boolean(review&&profile&&review.source_versions.profile<profile.version)
   const profileVersion=profile?.version??'—'
   const facts=profile?.fields
   const recorded=profile?Object.values(profileFactValues(facts)).filter(Boolean).length:'—'
   const documents=profile?.documents?.length??'—'
+
+  function moveReader(event:KeyboardEvent<HTMLButtonElement>,index:number) {
+    let next:number
+    switch(event.key) {
+      case 'ArrowRight':next=(index+1)%readers.length;break
+      case 'ArrowLeft':next=(index+readers.length-1)%readers.length;break
+      case 'Home':next=0;break
+      case 'End':next=readers.length-1;break
+      default:return
+    }
+    event.preventDefault()
+    setReader(next)
+    event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
+  }
 
   return <section className={`page-content ${styles.wrap}`}>
     {tab==='panel'&&<>
@@ -72,62 +87,79 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
         detail={en?'profile version':'资料版本'}
       />
       <div className={styles.switcher} role="tablist" aria-label={en?'Readers':'读者'}>
-        {readers.map((item,index)=><button key={item.key} role="tab" aria-selected={reader===index} aria-current={reader===index?'true':undefined} onClick={()=>setReader(index)}>
-          <span className={styles.frame}><img src={`/workspace/art/reader-${item.art}.webp`} alt=""/></span>
-          <span className={styles.tileText}><b className={styles.tileName}>{en?item.name:item.zh}</b><small className={styles.tileQuestion}>{en?item.question:item.questionZh}</small><span className={styles.tileVerdict} data-state={saved?.readers?.some(entry=>entry.perspective===item.key)?'assessed':'empty'}><i/>{saved?.readers?.some(entry=>entry.perspective===item.key)?(en?'Assessed':'已评估'):(en?'Pending':'待评估')}</span></span>
-        </button>)}
+        {readers.map((item,index)=>{
+          const assessed=saved?.readers.some(entry=>entry.perspective===item.key)
+          return <button key={item.key} role="tab" id={`reader-tab-${item.key}`}
+            aria-selected={reader===index} aria-controls="review-reader-panel" tabIndex={reader===index?0:-1}
+            onClick={()=>setReader(index)} onKeyDown={event=>moveReader(event,index)}>
+            <span className={styles.frame}><img src={`/workspace/art/reader-${item.art}.webp`} alt=""/></span>
+            <span className={styles.tileText}>
+              <b className={styles.tileName}>{en?item.name:item.zh}</b>
+              <small className={styles.tileQuestion}>{en?item.question:item.questionZh}</small>
+              <span className={styles.tileVerdict} data-state={assessed?'assessed':'empty'}>
+                <i/>{assessed?(en?'Assessed':'已评估'):(en?'Pending':'待评估')}
+              </span>
+            </span>
+          </button>
+        })}
       </div>
       <div className={styles.readerBody}>
-        <article className={styles.readerMain} id="review-reader-article">
-          <div className={styles.readerHead}>
-            <img src={`/workspace/art/reader-${readers[reader].art}.webp`} alt=""/>
-            <div className={styles.nameBlock}>
-              <h2>{en?`${readers[reader].name} reader`:`${readers[reader].zh}读者`}</h2>
-              {review&&<div className={styles.readerMeta}>
-                <span>{en?`Profile v${review.source_versions.profile}`:`资料 v${review.source_versions.profile}`}</span>
-                {review.created_at&&<><i/><span>{new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long',year:'numeric'}).format(new Date(review.created_at))}</span></>}
-              </div>}
+        <div role="tabpanel" id="review-reader-panel" aria-labelledby={`reader-tab-${readers[reader].key}`}
+          className={styles.readerMain} tabIndex={0}>
+          <article id="review-reader-article">
+            <div className={styles.readerHead}>
+              <img src={`/workspace/art/reader-${readers[reader].art}.webp`} alt=""/>
+              <div className={styles.nameBlock}>
+                <h2>{en?`${readers[reader].name} reader`:`${readers[reader].zh}读者`}</h2>
+                {review&&<div className={styles.readerMeta}>
+                  <span>{en?`Profile v${review.source_versions.profile}`:`资料 v${review.source_versions.profile}`}</span>
+                  {review.created_at&&<><i/><span>{new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long',year:'numeric'}).format(new Date(review.created_at))}</span></>}
+                </div>}
+              </div>
+              <span className={styles.stamp}>{en?'Current record':'当前记录'}<b>{en?`${recorded} facts · ${documents} documents`:`${recorded} 项事实 · ${documents} 份文档`}</b></span>
             </div>
-            <span className={styles.stamp}>{en?'Current record':'当前记录'}<b>{en?`${recorded} facts · ${documents} documents`:`${recorded} 项事实 · ${documents} 份文档`}</b></span>
-          </div>
-          {current?<>
-            <section className={styles.section}>
-              <span className={styles.k}>{en?'Takeaway':'要点'}</span>
-              <p className={styles.takeaway}>{current.takeaway}</p>
-            </section>
-            <section className={styles.section}>
-              <span className={styles.k}>{en?'Impression':'印象'}</span>
-              <p>{current.impression}</p>
-            </section>
-            <section className={styles.section}>
-              <span className={styles.k}>{en?'Evidence cited':'引用的证据'}</span>
-              {current.evidence?.length?<ul>{current.evidence.map((item,index)=><li key={index}><span className={styles.evidenceNumber}>{String(index+1).padStart(2,'0')}</span><div><p>{item.text}</p>{item.source_refs?.length?<em>{item.source_refs.slice(0,2).join(' · ')}</em>:null}</div></li>)}</ul>
-                :<p className={styles.muted}>{en?'None cited.':'未引用证据。'}</p>}
-            </section>
-            <section className={`${styles.section} ${styles.concernsSection}`}>
-              <span className={styles.k}>{en?'Concerns':'疑问'}</span>
-              {current.concerns?.length?<ul className={styles.concerns}>{current.concerns.map((item,index)=><li key={index}>{item.text}</li>)}</ul>
-                :<p className={styles.muted}>{en?'None recorded.':'尚未记录疑问。'}</p>}
-            </section>
-          </>:<section className={styles.section}>
-            <span className={styles.k}>{en?'Before review':'审阅前'}</span>
-            <p>{en?readers[reader].tip:readers[reader].tipZh}</p>
-          </section>}
-          <div className={styles.readerEnd}>
-            <span>{en?'Preview your profile and give consent before each run.':'每次审阅前，请先预览资料并确认授权。'}</span>
-            <button type="button" onClick={()=>{
-              const controls=document.getElementById('review-assessment-controls')
-              controls?.scrollIntoView({block:'start'})
-              controls?.focus({preventScroll:true})
-            }}>{saved?(en?'Run the panel again':'再次运行审阅'):(en?'Set up a review':'准备审阅')}<ArrowRight size={13}/></button>
-          </div>
-        </article>
+            {saved&&stale&&<p className={styles.stale}>
+              {en?'Saved inputs have changed since this review.':'审阅后，已保存的资料有更新。'}
+            </p>}
+            {current?<>
+              <section className={styles.section}>
+                <span className={styles.k}>{en?'Takeaway':'要点'}</span>
+                <p className={styles.takeaway}>{current.takeaway}</p>
+              </section>
+              <section className={styles.section}>
+                <span className={styles.k}>{en?'Impression':'印象'}</span>
+                <p>{current.impression}</p>
+              </section>
+              <section className={styles.section}>
+                <span className={styles.k}>{en?'Evidence cited':'引用的证据'}</span>
+                {current.evidence?.length?<ul>{current.evidence.map((item,index)=><li key={index}><span className={styles.evidenceNumber}>{String(index+1).padStart(2,'0')}</span><div><p>{item.text}</p>{item.source_refs?.length?<em>{item.source_refs.slice(0,2).join(' · ')}</em>:null}</div></li>)}</ul>
+                  :<p className={styles.muted}>{en?'None cited.':'未引用证据。'}</p>}
+              </section>
+              <section className={`${styles.section} ${styles.concernsSection}`}>
+                <span className={styles.k}>{en?'Concerns':'疑问'}</span>
+                {current.concerns?.length?<ul className={styles.concerns}>{current.concerns.map((item,index)=><li key={index}>{item.text}</li>)}</ul>
+                  :<p className={styles.muted}>{en?'None recorded.':'尚未记录疑问。'}</p>}
+              </section>
+            </>:<section className={styles.section}>
+              <span className={styles.k}>{en?'Before review':'审阅前'}</span>
+              <p>{en?readers[reader].tip:readers[reader].tipZh}</p>
+            </section>}
+            <div className={styles.readerEnd}>
+              <span>{en?'Preview your profile and give consent before each run.':'每次审阅前，请先预览资料并确认授权。'}</span>
+              <button type="button" onClick={()=>{
+                const controls=document.getElementById('review-assessment-controls')
+                controls?.scrollIntoView({block:'start'})
+                controls?.focus({preventScroll:true})
+              }}>{saved?(en?'Run the panel again':'再次运行审阅'):(en?'Set up a review':'准备审阅')}<ArrowRight size={13}/></button>
+            </div>
+          </article>
+        </div>
         <aside className={styles.compareStrip} aria-label={en?'Panel summary':'审阅概览'}>
           <section className={styles.railCard}>
             <div className={styles.railHead}><h3>{en?'All four readers':'四位读者'}</h3><span>{saved?.readers?.length??0} {en?'read':'已阅读'}</span></div>
             {readers.map((item,index)=>{
               const found=saved?.readers?.find(entry=>entry.perspective===item.key)
-              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>{setReader(index);document.getElementById('review-reader-article')?.scrollIntoView({behavior:'smooth',block:'start'})}} aria-pressed={reader===index}>
+              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>{setReader(index);document.getElementById('review-reader-panel')?.scrollIntoView({behavior:'smooth',block:'start'})}} aria-pressed={reader===index}>
                 <img src={`/workspace/art/reader-${item.art}.webp`} alt=""/>
                 <b>{en?item.name:item.zh}</b>
                 <span data-state={found?'assessed':'empty'}><i/>{found?(en?'Read':'已阅读'):(en?'Pending':'待评估')}</span>

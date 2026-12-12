@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {ArrowRight, BookOpen, Compass, Search} from 'lucide-react'
 import {countryLabel} from '@/lib/catalogue'
 import {useCatalogueRead} from '@/lib/use-catalogue'
@@ -23,15 +23,29 @@ async function destinations() {
 }
 
 function Destination({english, onPick}: {english: boolean; onPick: (country: string) => void}) {
-  const {data, error, load} = useCatalogueRead(destinations)
+  const {data, error, loading, load} = useCatalogueRead(destinations)
+  const picker = useRef<HTMLSelectElement>(null)
+  const retry = useRef<HTMLButtonElement>(null)
+  const restoreFocus = useRef(false)
+  useEffect(() => {
+    if (loading || !restoreFocus.current) return
+    restoreFocus.current = false
+    if (document.activeElement === document.body) {
+      const next = picker.current ?? retry.current
+      next?.focus()
+    }
+  }, [loading, data, error])
   const [country, setCountry] = useState('')
   const options = (data ?? []).slice().sort((a,b) => countryLabel(a).localeCompare(countryLabel(b)))
   if (error || data?.length === 0) return <p role="status">
     {english ? 'Destinations unavailable.' : '暂时无法加载目的地。'}
-    <button onClick={() => void load()}>{english ? 'Try again' : '重试'}</button>
+    <button ref={retry} disabled={loading} onClick={() => {
+      restoreFocus.current = true
+      void load()
+    }}>{english ? 'Try again' : '重试'}</button>
   </p>
   return <form onSubmit={event => {event.preventDefault(); onPick(country)}}>
-    <select aria-label={english ? 'Study destination' : '留学目的地'} value={country}
+    <select ref={picker} aria-label={english ? 'Study destination' : '留学目的地'} value={country}
       onChange={event => setCountry(event.target.value)} disabled={!data}>
       <option value="">{english ? 'All destinations' : '所有目的地'}</option>
       {options.map(name => <option key={name} value={name}>{countryLabel(name)}</option>)}
@@ -47,6 +61,9 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Prop
   const [step, setStep] = useState<Choice | null>(null)
   const [query, setQuery] = useState('')
   const title = useRef<HTMLHeadingElement>(null)
+  useLayoutEffect(() => {
+    title.current?.focus()
+  }, [step])
   useEffect(() => {
     try { setVisible(localStorage.getItem(preference) !== 'yes') }
     catch (err) {
@@ -61,10 +78,6 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Prop
       if (!(err instanceof DOMException && ['SecurityError','QuotaExceededError'].includes(err.name))) throw err
     }
   }
-  function choose(choice: Choice | null) {
-    setStep(choice)
-    requestAnimationFrame(() => title.current?.focus())
-  }
   function browse(country: string, name: string) {
     dismiss()
     onSearch(country, name)
@@ -77,7 +90,7 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Prop
     <div className={styles.heading}>
       <h2 ref={title} id="welcome-title" tabIndex={-1}>{heading}</h2>
       <button onClick={() => {
-        if (step) choose(null)
+        if (step) setStep(null)
         else {
           dismiss()
           document.querySelector('main')?.focus({preventScroll:true})
@@ -85,12 +98,12 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Prop
       }}>{step ? (en ? 'Back' : '返回') : (en ? 'Skip' : '跳过')}</button>
     </div>
     {!step && <>
-      <p>{en ? 'Explore programmes, save a shortlist and get a checklist when you’re ready to apply. You can start without documents.' : '先探索项目、收藏心仪的选择，准备申请时再看材料清单。现在无需上传文件。'}</p>
+      <p>{en ? 'Compare programmes and save your favourites. No documents needed.' : '比较项目并收藏心仪的选择。无需先上传文档。'}</p>
       <div className={styles.choices}>
-        <button className={styles.primary} onClick={() => choose('destination')}>
+        <button className={styles.primary} onClick={() => setStep('destination')}>
           <Compass size={16} aria-hidden/>{en ? 'I have a country in mind' : '我有目标国家'}
         </button>
-        <button onClick={() => choose('university')}><Search size={16} aria-hidden/>{en ? 'I know my university' : '我有目标大学'}</button>
+        <button onClick={() => setStep('university')}><Search size={16} aria-hidden/>{en ? 'I know my university' : '我有目标大学'}</button>
         <button onClick={() => onAsk(en ? 'I’m not sure where to study. Help me choose, one question at a time.' : '我还不确定去哪儿留学。请每次问我一个问题，帮我选择。')}>
           <img src="/workspace/art/scout.webp" alt=""/>{en ? 'Help me choose' : '帮我选择'}
         </button>

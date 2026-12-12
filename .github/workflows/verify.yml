@@ -74,5 +74,8 @@ jobs:
           trap 'kill -INT "$server" || true' EXIT
           curl -fsS --retry 30 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
           cd frontend
-          JINGDONG_NAVIGATION_QA_URL=http://127.0.0.1:3000 node --test --test-concurrency=1 tests/ui-audit.browser.cjs tests/first-visit.browser.cjs
+          JINGDONG_NAVIGATION_QA_URL=http://127.0.0.1:3000 node --test --test-concurrency=1 \
+            tests/ui-audit.browser.cjs tests/first-visit.browser.cjs tests/home-layout.browser.cjs \
+            tests/application-identity-journey.browser.cjs tests/profile-writing-journey.browser.cjs \
+            tests/reader-guide-journey.browser.cjs
           node --test tests/empty-application.fixture.cjs

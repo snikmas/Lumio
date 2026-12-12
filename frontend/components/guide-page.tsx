@@ -126,20 +126,20 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
   const [selected,setSelected]=useState<ChapterId|null>(null)
   const [storageBlocked,setStorageBlocked]=useState(false)
   const headingRef=useRef<HTMLHeadingElement>(null)
-  const focusHeadingOnChange=useRef(false)
+  const headingAction=useRef<'focus'|'scroll'|null>(null)
   const [,updateExplore]=useCatalogueViewState('explore')
   useEffect(()=>{
-    if(initialChapter)select(initialChapter,true)
+    if(initialChapter)select(initialChapter)
     else setSelected(readChapter())
   },[initialChapter])
   useEffect(()=>{
-    if(!focusHeadingOnChange.current)return
-    focusHeadingOnChange.current=false
-    headingRef.current?.focus({preventScroll:true})
+    if(!headingAction.current)return
+    if(headingAction.current==='focus')headingRef.current?.focus({preventScroll:true})
+    headingAction.current=null
     headingRef.current?.scrollIntoView({behavior:'auto',block:'start'})
   },[selected])
-  function select(id:ChapterId|null,moveToHeading=false) {
-    focusHeadingOnChange.current=moveToHeading
+  function select(id:ChapterId|null,action:'focus'|'scroll'='focus') {
+    headingAction.current=action
     setSelected(id)
     try {
       if(id)sessionStorage.setItem('lumio-guide-stage',id)
@@ -181,7 +181,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
       <span className={styles.category}>{chapter?.category??allChapters}</span>
       <select aria-label="Chapter" className={styles.chapterPicker} value={selected??''} onChange={event=>{
         const next=chapters.find(item=>item.id===event.target.value)
-        select(next?.id??null)
+        select(next?.id??null,'scroll')
       }}>
         <option value="">{allChapters}</option>
         {chapters.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
@@ -196,7 +196,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
     />
       <div className={styles.layout}>
         <div className={styles.list}>{chapters.map((item,index)=>
-          <button key={item.id} className={styles.row} onClick={()=>select(item.id,true)} onKeyDown={event=>moveFocus(event,index)}>
+          <button key={item.id} className={styles.row} onClick={()=>select(item.id)} onKeyDown={event=>moveFocus(event,index)}>
             <span className={styles.num}>{numberOf(index)}</span>
             <ChapterCover id={item.id}/>
             <span>
@@ -209,7 +209,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
         <GuideRail onAsk={onAsk}/>
       </div>
     </>:<>
-      <button className={styles.back} onClick={()=>select(null,true)}><ArrowLeft aria-hidden="true"/>All chapters</button>
+      <button className={styles.back} onClick={()=>select(null)}><ArrowLeft aria-hidden="true"/>All chapters</button>
       <header className={styles.chapterHead}>
         <div>
           <p className={styles.cat}><b>Chapter {numberOf(chapterIndex)}</b> · {chapter.category}</p>
@@ -241,10 +241,10 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
       </div>
       <nav className={styles.next} aria-label="Chapter navigation">
         <span>Chapter {chapterIndex+1} of {chapters.length}</span>
-        {chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id,true)}>Previous: {chapters[chapterIndex-1].title}</button>}
+        {chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id)}>Previous: {chapters[chapterIndex-1].title}</button>}
         {chapterIndex<chapters.length-1
-          ?<button onClick={()=>select(chapters[chapterIndex+1].id,true)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>
-          :<button onClick={()=>select(null,true)}>All chapters</button>}
+          ?<button onClick={()=>select(chapters[chapterIndex+1].id)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>
+          :<button onClick={()=>select(null)}>All chapters</button>}
       </nav>
     </>}
     <p className={styles.foot}>Confirm requirements, deadlines and fees on the university’s website.</p>

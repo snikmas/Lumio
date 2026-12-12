@@ -59,6 +59,7 @@
 .journeyHead h2{font:600 21px/1.2 var(--home-display);letter-spacing:-.015em}
 .journeyMeta{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;min-width:0}
 .journeyMeta p{font:400 12px/1.4 var(--home-body);color:var(--ink3)}
+.home .roadmapTarget{margin-top:6px;font:500 14px/1.5 var(--home-body);color:var(--olive-deep);overflow-wrap:anywhere}
 .activeApp{display:block;min-width:0;max-width:min(260px,100%)}
 .activeApp select{width:100%;padding:3px 6px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--sheet);font:500 12px/1.3 var(--home-body);color:var(--ink)}
 

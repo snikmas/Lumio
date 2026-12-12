@@ -1,8 +1,10 @@
 'use client'
 
 import {createContext, useContext, useEffect, useState, type ReactNode} from 'react'
+import type {GmailDraftSchema, ResponseOf} from '@/lib/response-schemas'
 
 type FileChoice = {document_id: string; version: number}
+type InquirySave = {draft: ResponseOf<typeof GmailDraftSchema> | null; error: string}
 
 export type InquiryEdit = {
   question: string
@@ -22,7 +24,11 @@ export type PortalEdit = {
 }
 
 function createDrafts() {
-  return {inquiries: new Map<string, InquiryEdit>(), portal: new Map<string, PortalEdit>()}
+  return {
+    inquiries: new Map<string, InquiryEdit>(),
+    inquirySaves: new Map<string, Promise<InquirySave>>(),
+    portal: new Map<string, PortalEdit>(),
+  }
 }
 
 const DraftContext = createContext<ReturnType<typeof createDrafts> | null>(null)

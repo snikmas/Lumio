@@ -217,9 +217,11 @@ export function GmailApplication({detail}:{detail:Detail}) {
   const [view,setView]=useState<MailView|null>(null)
   const [status,setStatus]=useState<Status|null>(null)
   const [error,setError]=useState('')
-  const [busy,setBusy]=useState(false)
+  const [acting,setBusy]=useState(false)
   const [selected,setSelected]=useState<Draft|null>(null)
-  const {inquiries} = usePreparationDrafts()
+  const {inquiries, inquirySaves} = usePreparationDrafts()
+  const [saving, setSaving] = useState(() => inquirySaves.get(app.application_id))
+  const busy = acting || Boolean(saving)
   const [compose, setCompose] = useState(() => inquiries.get(app.application_id) ?? blankInquiry())
   const [dirty, setDirty] = useState(() => inquiries.has(app.application_id))
   const {question, recipient, subject, body, attachments, editing} = compose
@@ -231,7 +233,24 @@ export function GmailApplication({detail}:{detail:Detail}) {
   const [correction,setCorrection]=useState('')
   const [confirmedCorrection,setConfirmedCorrection]=useState(false)
   const refresh=useCallback(async()=>{const [mail,connection]=await Promise.all([api(path, responses.GmailMailViewSchema),api('/gmail', responses.GmailStatusSchema)]);setView(mail);setStatus(connection)},[path])
-  useEffect(()=>{void refresh().catch(error=>setError(errorText(error)))},[refresh])
+  useEffect(() => {
+    if (!saving) {
+      void refresh().catch(error => setError(errorText(error)))
+      return
+    }
+    let current = true
+    void saving.then(({draft, error}) => {
+      if (!current) return
+      if (draft) {
+        setCompose(editableInquiry(draft))
+        setDirty(false)
+        setSelected(draft)
+      }
+      setError(error)
+      setSaving(undefined)
+    })
+    return () => {current = false}
+  }, [refresh, saving])
   async function act(run:()=>Promise<unknown>) {
     setBusy(true);setError('')
     try {await run();await refresh()} catch(error) {setError(errorText(error))}
@@ -261,15 +280,23 @@ export function GmailApplication({detail}:{detail:Detail}) {
       responses.GmailDraftSchema, json(payload, editing ? 'PUT' : 'POST'))
     // Leaving during a save must not erase newer edits made after returning.
     if (inquiries.get(app.application_id) === compose) inquiries.delete(app.application_id)
-    setCompose(editableInquiry(local))
-    setDirty(false)
-    setSelected(local)
-    if (status?.state === 'connected') {
+    if (status?.state !== 'connected') return {draft: local, error: ''}
+    try {
       const draft = await api(`${path}/drafts/${local.draft_id}/review`, responses.GmailDraftSchema,
         json({digest: local.digest, revision: local.revision}))
-      setSelected(draft)
-      setCompose(editableInquiry(draft))
+      return {draft, error: ''}
+    } catch (error) {
+      return {draft: local, error: errorText(error)}
     }
+  }
+  function startInquirySave() {
+    if (inquirySaves.has(app.application_id)) return
+    setError('')
+    const pending = saveInquiry()
+      .catch(error => ({draft: null, error: errorText(error)}))
+      .finally(() => inquirySaves.delete(app.application_id))
+    inquirySaves.set(app.application_id, pending)
+    setSaving(pending)
   }
   async function reviewAction(action:'approve'|'revoke') {
     if(!selected)return
@@ -291,13 +318,14 @@ export function GmailApplication({detail}:{detail:Detail}) {
     <p>{copy("You can draft locally without Gmail. Sending requires a connected account and your approval. Emailing the university does not submit your application.", "无需连接 Gmail 即可在本机起草邮件。发送前须连接账号并由你批准。咨询院校不会提交申请。")}</p>
     <button className="outline-button" disabled={busy} onClick={()=>void act(refresh)}>{copy("Check saved mail", "查看已保存的邮件")}</button>
     {error&&<p role="alert">{error}</p>}
-    {dirty && <p role="status">{copy("Unsaved inquiry for this application. It stays in this tab until you reload or close it. Review to save a local draft.", "此申请的咨询邮件尚未保存。刷新或关闭标签页后内容会丢失。点击“核对咨询邮件”即可在本机保存草稿。")}</p>}
+    {saving && <p role="status">{copy("Saving inquiry…", "正在保存咨询邮件…")}</p>}
+    {!saving && dirty && <p role="status">{copy("Unsaved inquiry for this application. It stays in this tab until you reload or close it. Review to save a local draft.", "此申请的咨询邮件尚未保存。刷新或关闭标签页后内容会丢失。点击“核对咨询邮件”即可在本机保存草稿。")}</p>}
     {(dirty || editing || selected) && <button type="button" className="outline-button" disabled={busy} onClick={discardInquiry}>
       {dirty ? copy("Discard unsaved inquiry edits", "放弃未保存的邮件修改") : copy("Start a new inquiry", "新建咨询邮件")}
     </button>}
     <form onSubmit={event => {
       event.preventDefault()
-      if (!busy && !missingAttachments) void act(saveInquiry)
+      if (!busy && !missingAttachments) startInquirySave()
     }}>
       <fieldset disabled={busy} className={styles.composer}>
         <label htmlFor={`${formId}-question`}>{copy("Unresolved question", "待确认的问题")}</label>

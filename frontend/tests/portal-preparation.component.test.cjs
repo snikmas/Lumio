@@ -429,3 +429,27 @@ test('Chinese portal recovery retains user-entered text and localizes stale vers
     assert.equal(await page.getByLabel('法定姓名（与护照一致）').inputValue(), '')
   }, {width: 390})
 })
+
+test('stale HIT edits are selectable by keyboard without enabling another save', async () => {
+  await scenario(async ({page, view, requests}) => {
+    await create(page)
+    await edit(page)
+    const summary = page.getByText('HIT portal preparation', {exact: true})
+    await summary.click()
+    await page.getByLabel('Legal name (match passport)').waitFor({state: 'detached'})
+    view().record.revision++
+    await summary.click()
+    const recovered = page.getByRole('textbox', {name: 'Your unsaved details (read only)'})
+    await recovered.focus()
+    await recovered.press('Control+a')
+    assert.ok(await recovered.evaluate(field => document.activeElement === field && field.readOnly
+      && field.selectionStart === 0 && field.selectionEnd === field.value.length))
+    assert.match(await recovered.inputValue(), /Synthetic Applicant/)
+    assert.match(await recovered.inputValue(), /SYNTH-ONLY/)
+    assert.ok(await page.getByRole('button', {name: 'Save confirmed details'}).isDisabled())
+    assert.equal(requests.length, 1)
+    await page.getByRole('button', {name: /Reload saved details/}).click()
+    await recovered.waitFor({state: 'detached'})
+    assert.equal(await page.getByLabel('Legal name (match passport)').inputValue(), '')
+  }, {width: 390})
+})

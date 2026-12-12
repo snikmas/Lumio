@@ -208,3 +208,44 @@ test('Chinese inquiry controls preserve original names and clearly offer discard
   assert.equal(await message.inputValue(), '')
   assert.deepEqual(writes, [])
 })
+
+test('a pending inquiry save survives changing records and completes once in the returning editor', async t => {
+  const {page} = await visit(t, 'applications/records/' + appId, 390)
+  const selector = page.getByRole('combobox', {name: 'Choose application'})
+  const review = page.getByRole('button', {name: 'Review inquiry', exact: true})
+  const gate = Promise.withResolvers()
+  const started = Promise.withResolvers()
+  const writes = []
+  await page.route('**/api/applications/' + appId + '/gmail/drafts', async route => {
+    const body = route.request().postDataJSON()
+    writes.push(body.action_id)
+    started.resolve()
+    await gate.promise
+    await route.fulfill({json: {ok: true, data: {
+      ...body, draft_id: body.action_id, revision: 1, digest: 'a'.repeat(64), application_id: appId,
+      application_label: 'Synthetic application', account: null, approved_until: null,
+    }}})
+  })
+  await page.getByLabel('Unresolved question', {exact: true}).fill('Which transcript?')
+  await page.getByLabel('One exact recipient', {exact: true}).fill('admissions@example.invalid')
+  await page.getByLabel('Subject', {exact: true}).fill('Transcript')
+  await page.getByLabel('Exact message', {exact: true}).fill('Which transcript should I attach?')
+  try {
+    await review.click()
+    await started.promise
+    await selector.selectOption(otherId)
+    await page.getByRole('heading', {name: /MSc Materials Design/}).waitFor()
+    assert.ok(await review.isEnabled())
+    await selector.selectOption(appId)
+    await page.getByRole('checkbox', {name: /copy.pdf/}).waitFor()
+    assert.ok(await review.isDisabled())
+    await page.getByText('Saving inquiry…', {exact: true}).waitFor()
+    await review.evaluate(button => button.form.requestSubmit())
+  } finally {
+    gate.resolve()
+  }
+  await page.getByRole('heading', {name: 'Review this email'}).waitFor()
+  await page.getByRole('button', {name: 'Start a new inquiry'}).waitFor()
+  assert.equal(await page.getByText(/Unsaved inquiry for this application/).count(), 0)
+  assert.equal(writes.length, 1)
+})

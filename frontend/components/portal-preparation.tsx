@@ -271,7 +271,22 @@ function PreparationEditor({application,documents,onUpdated,reviewReference,draf
     {stale&&<p role="alert">{copy("The application changed. Reload saved details before continuing.", "申请已有变化。请重新读取已保存的资料后再继续。")}</p>}
     {referenceChanged&&<div role="alert"><p>{copy("The saved review changed since this assistant reply. Its earlier package is not current; inspect the saved details before continuing.", "自助手回复以来，已保存的审阅记录发生变化。请先核对最新资料再继续。")}</p><button type="button" className="outline-button" disabled={busy} onClick={()=>void load(true).then(loaded=>{if(loaded)setAcceptedReference(expectedReview)}).catch(error=>setError(message(error)))}>{copy("Read the current saved review", "读取最新的审阅记录")}</button></div>}
     {dirty&&<p role="status">{copy("Unsaved edits stay in this tab until reload or close. Save and review a new package before approval.", "未保存的修改仅保留在当前标签页，刷新或关闭后会丢失。批准前请先保存并核对新的材料包。")}</p>}
-    {changedRevision && <p role="alert">{copy("The saved preparation changed while you were editing. Copy any changes you need before reloading the saved details.", "编辑期间已保存的准备记录发生变化。请先复制需要保留的修改，再重新读取资料。")}</p>}
+    {changedRevision && <div>
+      <p role="alert">{copy("The saved preparation changed while you were editing. Copy any changes you need before reloading the saved details.", "编辑期间已保存的准备记录发生变化。请先复制需要保留的修改，再重新读取资料。")}</p>
+      <label>{copy("Your unsaved details (read only)", "未保存的资料（只读）")}
+        <textarea readOnly rows={6} value={[
+          registration && (registration === 'first_time' ? copy('First-time applicant', '首次申请') : copy('Existing HIT account', '已有哈工大账号')),
+          china && (china === 'true' ? copy('Studying in China', '在中国学习') : copy('Not studying in China', '未在中国学习')),
+          ...Object.entries(facts).map(([key, value]) => portalLabel(key, view.route.fact_labels[key] ?? key) + ' · ' + value),
+          ...Object.entries(selected).flatMap(([slot, choices]) => choices.map(choice => {
+            const label = view.route.documents.find(rule => rule.slot === slot)?.label ?? slot
+            const file = originals.find(doc => doc.document_id === choice.document_id && doc.version === choice.version)
+            const name = file?.display_name || file?.filename || copy('Unavailable original', '原件不可用')
+            return [portalLabel(slot, label), name, copy('version', '版本') + ' ' + choice.version].join(' · ')
+          })),
+        ].filter(Boolean).join('\n')}/>
+      </label>
+    </div>}
     {missingSelections && !editing && view.available && <p role="alert">{copy("Open your details and documents to review changed originals.", "请打开“你的资料和文档”，核对变更后的原件。")}</p>}
     {pending.current&&<button type="button" disabled={busy} className="outline-button" onClick={()=>void act({},true)}>{copy("Recover earlier request", "恢复之前的请求")}</button>}
     <div className="action-row"><button type="button" className="outline-button" disabled={blocked} onClick={()=>void load(true,true,edit).catch(error=>setError(message(error)))}>{copy("Reload saved details (discard unsaved edits)", "重新读取已保存的资料（放弃未保存的修改）")}</button></div>

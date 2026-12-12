@@ -23,6 +23,7 @@ const routeSchema = sourceSchema.extend({
 })
 export type Route = z.infer<typeof routeSchema>
 const leadSchema = z.object({
+  programmeOffset: z.number().int().min(0).max(1_000_000).optional(),
   route: routeSchema, award: awardSchema.nullable(), estimate: estimateSchema,
   intake: z.string().max(80), note: z.string().max(240),
 })

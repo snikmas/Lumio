@@ -39,7 +39,10 @@ test('China funding comparison survives missing tuition, changing the award and 
     try {
       const page=await browser.newPage({viewport:{width:1050,height:875}})
       page.setDefaultTimeout(7500)
-      const errors=[], unexpected=[]
+      const errors=[], unexpected=[], queries=[]
+      const later=school('College A','Shanghai')
+      later.matching_programmes[0].source_url=null
+      later.matching_programme_count=21
       page.on('pageerror',e=>errors.push(e.message))
       await page.route('**/*',route=>{
         const request=route.request()
@@ -49,6 +52,12 @@ test('China funding comparison survives missing tuition, changing the award and 
         const ok=data=>route.fulfill({json:{ok:true,data}})
         if(request.method()==='GET' && url.pathname==='/api/bootstrap') return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
         if(request.method()==='GET' && url.pathname.endsWith('/scholarship-directory')) return ok({awards,checked_on:'2026-12-01',sources:[]})
+        if(request.method()==='GET' && url.pathname==='/api/catalogue/explore') {
+          queries.push(Object.fromEntries(url.searchParams))
+          const campus=url.searchParams.get('query')==='science'?'Shanghai':'Shenzhen'
+          const match={...later,matching_programmes:[{...later.matching_programmes[0],campus}]}
+          return ok({items:[match],total:1,offset:0,limit:1,facets:{degrees:['bachelor'],subjects:[]}})
+        }
         unexpected.push(request.method()+' '+url.pathname)
         return route.abort()
       })
@@ -129,6 +138,27 @@ test('China funding comparison survives missing tuition, changing the award and 
       await page.getByRole('button',{name:'Reopen'}).click()
       assert.equal(await input('Tuition').inputValue(),'45000')
       assert.equal(await input('Housing').inputValue(),'18000')
+      // The saved programme now appears on a later page. Recheck its identity using the active filters.
+      await page.evaluate(()=>{
+        const key='lumio.funding-leads.v1'
+        const [lead]=JSON.parse(localStorage.getItem(key))
+        localStorage.setItem(key,JSON.stringify([{...lead,programmeOffset:20}]))
+      })
+      props.matches[0].matching_programme_count=21
+      props.matches[0].matching_programmes[0].name='Other course'
+      props.searchParams='tab=universities&degree=bachelor&country=China&query=science'
+      await mount()
+      await page.getByText(/Saved leads on this device/).click()
+      await page.getByRole('button',{name:'Reopen'}).click()
+      await status('Only if I win').waitFor()
+      assert.deepEqual(queries.at(-1),{tab:'universities',degree:'bachelor',country:'China',query:'science',
+        university_id:'College A',offset:'0',limit:'1',programme_offset:'20'})
+      props.searchParams=props.searchParams.replace('science','design')
+      await page.evaluate(data=>window.mount(data),props)
+      await status('Outside current results').waitFor()
+      assert.equal(await status('Only if I win').count(),0)
+      assert.equal(queries.at(-1).query,'design')
+      assert.equal(await input('Tuition').inputValue(),'45000')
       assert.deepEqual(errors,[])
       assert.deepEqual(unexpected,[])
     } finally {await browser.close()}

@@ -19,8 +19,9 @@ import sheet from './explore-shelf.module.css'
 
 import { Pager,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
 
-export function PenUniversities({matches,entries,view,update,countries,facets,onOpenUniversity,onAsk,renderBookmark,onBookmarkChange,loading,updating,error,onRetry,pagination,intent}:{
+export function PenUniversities({matches,searchParams,entries,view,update,countries,facets,onOpenUniversity,onAsk,renderBookmark,onBookmarkChange,loading,updating,error,onRetry,pagination,intent}:{
   matches: ExploreUniversity[]
+  searchParams: string
   total: number
   entries: Opportunity[]
   view: CatalogueViewState
@@ -281,7 +282,7 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
           </label>
         </div>
 
-        <FundingPlanner cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
+        <FundingPlanner searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
           today={today} budget={budget} busy={Boolean(loading || updating || error)}/>
 
         {error && <div className={sheet.state} role="alert">

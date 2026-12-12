@@ -16,7 +16,7 @@ type Draft = {
 
 function useDraftState() {
   const [draft, setDraft] = useState<Draft | null>(null)
-  const [target, setTarget] = useState<'saved' | Route | null>(null)
+  const [target, setTarget] = useState<'saved' | {route: Route; programmeOffset: number} | null>(null)
   const [expanded, setExpanded] = useState(false)
   return {draft, setDraft, target, setTarget, expanded, setExpanded}
 }

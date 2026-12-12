@@ -22,6 +22,7 @@ type University
 
 import { universityResourceLinks,type UniversityResources } from '@/lib/catalogue-resource-links'
 
+import {useProgrammePage} from '@/lib/use-programme-page'
 import { useCatalogueRead } from '@/lib/use-catalogue'
 
 
@@ -118,18 +119,8 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
   const universityMatches = pageItems.filter(item => 'university' in item)
   const scholarshipMatches = pageItems.filter(item => 'title' in item)
   const campusMatch = universityMatches.find(item => item.university?.university_id === view.selectedUniversityId)
-  const matchingPageParams = new URLSearchParams(params)
-  matchingPageParams.set('offset', '0')
-  matchingPageParams.set('limit', '1')
-  if (view.selectedUniversityId) matchingPageParams.set('university_id', view.selectedUniversityId)
-  matchingPageParams.set('programme_offset', String(view.programmeOffset))
-  const matchingPageKey = view.selectedUniversityId && view.programmeOffset ? matchingPageParams.toString() : ''
-  const readMatchingPage = useCallback(async () => matchingPageKey ? {
-    key: matchingPageKey, result: await api(`/catalogue/explore?${matchingPageKey}`, responses.ExploreResponseSchema),
-  } : null, [matchingPageKey])
-  const matchingResource = useCatalogueRead(readMatchingPage)
-  const matchingPage = matchingResource.data?.key === matchingPageKey
-    ? matchingResource.data.result.items.find(item => 'university' in item) : null
+  const matchingResource = useProgrammePage(params, view.selectedUniversityId, view.programmeOffset)
+  const matchingPage = matchingResource.listing
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId) ?? campusMatch?.university
   const selected = view.selected && (entries.find(item => item.opportunity_id === view.selected) ?? model.savedItem(view.selected)?.snapshot)
   const matchedProgramme = (view.programmeOffset ? matchingPage : campusMatch)?.matching_programmes.find(
@@ -155,6 +146,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
           {universityTab
             ? <PenUniversities
                 matches={universityMatches}
+                searchParams={params}
                 total={page?.total ?? 0}
                 entries={entries}
                 view={view}
@@ -452,9 +444,6 @@ export function UniversityDetail({university, model, matching, active = true, wo
   function compareProgramme(programme: ExploreProgramme) {
     const listing = matching?.listing
     if (!listing) return null
-    if (matching.offset && !programme.opportunity_id) {
-      return <p>{copy('Search for this programme by name to bring it into the first 20 results for funding comparison.', '请按项目名称搜索，使其进入前 20 项结果后再比较资助。')}</p>
-    }
     const cards = universityCards([{...listing, programme_contributed_match: true,
       matching_programmes: [programme],
       matching_opportunity_ids: programme.opportunity_id ? [programme.opportunity_id] : []}], model.entries)
@@ -463,7 +452,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
       const full = draft && draft.leads.length >= 3 && !draft.leads.some(lead => lead.route.id === route.id)
       return full ? <p key={route.id}>{copy('Remove an option in Compare funding to add another.', '请先在比较资助中移除一个选项。')}</p>
         : <button key={route.id} type="button" className="outline-button" onClick={() => {
-          setTarget(route)
+          setTarget({route, programmeOffset: matching.offset})
           model.navigation.back()
         }}>{copy('Compare funding', '比较资助')}{options.length > 1 && ' · ' + directoryDegree([route.level])}</button>
     })

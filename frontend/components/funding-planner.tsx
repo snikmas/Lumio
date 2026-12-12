@@ -4,7 +4,8 @@ import {useEffect, useMemo, useRef, useState} from 'react'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
 import {degreeLabels, type Opportunity} from '@/lib/catalogue'
-import type {UniversityCard} from '@/lib/explore-university-filters'
+import {useProgrammePage} from '@/lib/use-programme-page'
+import {universityCards, type UniversityCard} from '@/lib/explore-university-filters'
 import type {ProfileIntent} from '@/lib/profile-intent'
 import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
 import {cityFit, leadKey, routeChanged, routeChoices, startLead, suggestions, switchAward,
@@ -15,6 +16,7 @@ import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
 type Props = {
+  searchParams: string
   cards: UniversityCard[]
   entries: Opportunity[]
   countries: string[]
@@ -64,7 +66,18 @@ function BudgetFields({limit, update}: {limit: Limit; update: (limit: Limit) => 
   </>
 }
 
-function ComparisonPanel({cards, entries, countries, degrees, today, budget, busy, session}: Props & {
+function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entries, today}: Pick<Props,
+  'cards' | 'searchParams' | 'degrees' | 'entries' | 'today'>) {
+  const school = cards.find(card => card.university.university_id === lead?.route.universityId)
+  const offset = lead?.programmeOffset ?? 0
+  const page = useProgrammePage(searchParams, school?.university.university_id,
+    school && school.match.matching_programme_count > offset ? offset : 0)
+  const route = page.listing && routeChoices(universityCards([page.listing], entries), entries, degrees, today)
+    .find(item => item.id === lead?.route.id)
+  return {...page, route}
+}
+
+function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session}: Props & {
   session: ReturnType<typeof useFundingDraft>
 }) {
   const {draft, setDraft, target, setTarget} = session
@@ -78,7 +91,7 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
   const savedPanel = useRef<HTMLDetailsElement>(null)
   const [focusEditor, setFocusEditor] = useState(false)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
-  const {saved, writable, message, persist} = useLeads()
+  const {saved, loaded, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
   const available = firm ? routes.filter(item => cityFit(item, cities) === 0) : routes
   const schools = Array.from(new Map(available.map(item => [item.universityId, item.university])))
@@ -111,21 +124,35 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
   useEffect(() => {
     if (!target) return
     if (target === 'saved') {
-      if (!savedPanel.current) return
+      if (!loaded) return
+      if (!savedPanel.current) return setTarget(null)
       savedPanel.current.open = true
       savedPanel.current.querySelector('summary')?.focus({preventScroll: true})
       savedPanel.current.scrollIntoView({block: 'center'})
     } else {
-      const existing = leads.findIndex(lead => lead.route.id === target.id)
-      if (existing >= 0) edit(existing)
-      else if (leads.length < 3) {
-        add([makeLead(target)])
+      const existing = leads.findIndex(lead => lead.route.id === target.route.id)
+      if (existing >= 0) {
+        change({active: existing, leads: leads.map((lead, index) => index === existing
+          ? {...lead, programmeOffset: target.programmeOffset} : lead)})
+        setFocusEditor(true)
+      } else if (leads.length < 3) {
+        add([{...makeLead(target.route), programmeOffset: target.programmeOffset}])
         setFocusEditor(true)
       }
     }
     setTarget(null)
-  }, [target, saved, setTarget])
-  const live = leads.map(lead => available.find(route => route.id === lead.route.id))
+  }, [target, loaded, saved, setTarget])
+  const first = leads.map(lead => routes.find(route => route.id === lead.route.id))
+  const scope = {cards, searchParams, degrees, entries, today}
+  const pages = [
+    useLeadPage(first[0] ? undefined : leads[0], scope),
+    useLeadPage(first[1] ? undefined : leads[1], scope),
+    useLeadPage(first[2] ? undefined : leads[2], scope),
+  ]
+  const live = leads.map((_, index) => {
+    const route = first[index] ?? pages[index].route
+    return route && (!firm || cityFit(route, cities) === 0) ? route : undefined
+  })
   const directories = [
     useLeadAwards(leads[0], live[0], today),
     useLeadAwards(leads[1], live[1], today),
@@ -135,7 +162,8 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
   const exclusions = leads.map((lead, index) => {
     const route = live[index]
     const directory = directories[index]
-    if (busy) return copy('Checking current results', '正在核实搜索结果')
+    if (busy || pages[index].loading) return copy('Checking current results', '正在核实搜索结果')
+    if (pages[index].error) return copy('Could not check programme', '无法核实项目')
     if (!route) return copy('Outside current results', '不在当前搜索结果中')
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
     if (lead.award && (directory.error || directory.loading || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
@@ -158,8 +186,8 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
       <label className={styles.check}><input type="checkbox" checked={firm} onChange={event => change({firm: event.target.checked})}/>
         {copy('Require a matching campus', '仅限校区名称匹配')}</label>
     </div>
-    <p>{copy('Use the university filters for destination, subject and degree. We compare the first 20 programme matches per university plus indexed programmes. Campus limits require an exact recorded campus name.', '请通过大学筛选设置目的地、专业与学位。比较每校前 20 条匹配及已索引项目。校区限制需与已记录校区名称完全一致。')}</p>
-    {!busy && !available.length && <p className={styles.warning}>{copy('No listings available to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
+    <p>{copy('Use the university filters for destination, subject and degree. The menus list the first 20 matches per university plus indexed programmes. Add other matches from the university page. Campus limits require an exact recorded campus name.', '请通过大学筛选设置目的地、专业与学位。下拉菜单列出各校前 20 条匹配及已索引项目。可从大学页面添加其他匹配项目。校区限制需与已记录校区名称完全一致。')}</p>
+    {!busy && !available.length && !live.some(Boolean) && <p className={styles.warning}>{copy('No listings available to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
     {leads.length < 3 && <>
       <div className={styles.actions}>
         {!leads.length && <button className={styles.primary} type="button" disabled={busy || !picks.length}
@@ -192,7 +220,10 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
       </div>)}
     </details>}
     {current && <>
-      {leads.some(item => !available.some(route => route.id === item.route.id)) &&
+      {pages.map((page, index) => page.error && <button key={index} type="button" onClick={() => void page.load()}>
+        {copy('Retry programme check', '重新核实项目')} · {leads[index].route.title}
+      </button>)}
+      {!busy && live.some((route, index) => !route && !pages[index].error && !pages[index].loading) &&
         <p className={styles.warning}>{copy('Some choices are outside these filters or missing from the latest results. Saved figures stay separate from new searches.', '部分选项不在当前筛选或最新结果中。已保存的费用与新搜索分开保留。')}</p>}
       <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}/>
       <div className={styles.editor} key={active}>

@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   python:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
@@ -19,8 +19,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - run: sudo apt-get update && sudo apt-get install -y libseccomp2 python3-pil poppler-utils fontconfig fonts-noto-cjk libreoffice-writer
+      - run: sudo apt-get update && sudo apt-get install -y util-linux libseccomp2 python3-pil poppler-utils fontconfig fonts-noto-cjk libreoffice-writer
       - run: uv sync --frozen
+      - name: Verify confined document previews and PDF export
+        run: |
+          /usr/bin/setpriv --version
+          /usr/bin/setpriv --help | grep -F -- '--landlock-access'
+          uv run --frozen python - <<'PY'
+          from study_abroad.clients.local_render_check import render_capabilities
+          results = render_capabilities()
+          for name, error in results:
+              print(name, error or "ready")
+          if any(error for _, error in results):
+              raise SystemExit(1)
+          PY
       - name: Check Python contracts
         if: matrix.shard == 0
         run: |

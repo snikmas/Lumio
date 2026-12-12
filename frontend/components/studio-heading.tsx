@@ -2,7 +2,6 @@ import type { ReactNode, Ref } from 'react'
 import styles from './studio-heading.module.css'
 
 interface StudioHeadingProps {
-  eyebrow: ReactNode
   title: ReactNode
   deck: ReactNode
   metric: ReactNode
@@ -10,10 +9,9 @@ interface StudioHeadingProps {
   headingRef?: Ref<HTMLHeadingElement>
 }
 
-export function StudioHeading({eyebrow, title, deck, metric, detail, headingRef}: StudioHeadingProps) {
+export function StudioHeading({title, deck, metric, detail, headingRef}: StudioHeadingProps) {
   return <header className={styles.heading}>
     <div className={styles.lead}>
-      <p className={styles.eyebrow}>{eyebrow}</p>
       <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{title}</h1>
       <p className={styles.deck}>{deck}</p>
     </div>

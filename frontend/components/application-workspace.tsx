@@ -4,7 +4,7 @@ import * as responses from '@/lib/response-schemas'
 
 import {t, type Language} from '../lib/language'
 import {useCallback,useEffect,useRef,useState,type CSSProperties,type FocusEvent} from 'react'
-import {Bell,ChevronRight,ClipboardCheck,BookOpen,GraduationCap,House,Menu,PenLine,Settings2,SlidersHorizontal,UserRound,X} from 'lucide-react'
+import {Bell,ChevronRight,ClipboardCheck,BookOpen,GraduationCap,House,Menu,PanelLeftClose,PanelLeftOpen,PenLine,Settings2,SlidersHorizontal,UserRound,X} from 'lucide-react'
 import {ChineseDisplayProvider} from '@/lib/chinese-display'
 import pen from './pen-workspace.module.css'
 import PenHome from './pen-home'
@@ -339,14 +339,19 @@ export default function ApplicationWorkspace() {
         </button>)}
   </nav>
   const pageTitle=english&&page==='我的资料'?'Profile':t(page)
-  return <ChineseDisplayProvider connection={w.connection}><div data-studio={section?true:undefined} data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
+  const sidebarAction=layout.compactNavigation
+    ? (english?'Expand sidebar':'展开侧栏') : (english?'Collapse sidebar':'收起侧栏')
+  return <ChineseDisplayProvider connection={w.connection}><div data-compact-nav={layout.compactNavigation||undefined} data-studio={section?true:undefined} data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
     <title>{t('{0} · 留学申请工作台', t(BRAND_NAME))}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
     <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen} className={`sidebar ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label={t("关闭导航")}><X size={20}/></button>
-      <button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}><span className={pen.brandWord}>{t(BRAND_NAME)}<span className={pen.brandDot} aria-hidden="true"/></span><small>{language==='en'?'Application studio':'申请工作台'}</small></button>
-      <nav className="side-nav" aria-label={t("主导航")}><p className={pen.navLabel}>{language==='en'?'Workspace':'工作台'}</p>{destinations.map(({label,title,icon:Icon})=>{
+      <button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}>
+        {layout.compactNavigation?<span className={pen.brandMark}>L</span>
+          :<span className={pen.brandWord}>{t(BRAND_NAME)}<span className={pen.brandDot} aria-hidden="true"/></span>}
+      </button>
+      <nav className="side-nav" aria-label={t("主导航")}>{destinations.map(({label,title,icon:Icon})=>{
         const active=label==='探索'?page==='探索':page===label||(label==='我的资料'&&page==='文档')
         const visible=language==='en'?title:t(label)
         return <button key={title} className={`nav-item ${active?'active':''}`} onClick={()=>label==='探索'?openCatalogue('universities'):changePage(label)} title={visible} aria-current={active?'page':undefined}><Icon aria-hidden="true" size={20}/><span>{visible}</span></button>
@@ -358,6 +363,10 @@ export default function ApplicationWorkspace() {
     </aside>
     <main data-page={page} ref={mainRef} tabIndex={-1} aria-label={t(page)} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={revealMainFocus} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
       <header className="topbar">
+        {!layout.tablet&&layout.sidebarWidth>0&&<button className={pen.sidebarToggle} aria-label={sidebarAction} title={sidebarAction}
+          aria-controls="workspace-navigation" onClick={layout.toggleNavigation}>
+          {layout.compactNavigation?<PanelLeftOpen size={18}/>:<PanelLeftClose size={18}/>}
+        </button>}
         <span className={pen.intake}>
           <span className={section?undefined:pen.crumbNow}>{pageTitle}</span>
           {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:(section||intake)&&<span className={pen.crumbDetail}>

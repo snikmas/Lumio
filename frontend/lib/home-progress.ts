@@ -23,6 +23,17 @@ export function homeSubmission(submission: HomeJourneyApplication['submission'])
   return view
 }
 
+// Only shorten known plan prompts. Applicant tasks and official requirements keep their wording.
+const planTitles = new Map([
+  ['Refresh the source requirements before continuing preparation.', 'Check the official requirements'],
+  ['Resolve the consequential target choice before route-specific preparation.', 'Confirm your application details'],
+  ['Resume this paused application before starting preparation work.', 'Resume your application'],
+  ['Review the listed source gaps and missing evidence with the applicant.', 'Review missing sources and evidence'],
+  ['Review the current application package and applicant-owned actions.', 'Review your application and next steps'],
+  ['Follow up with the institution on the recorded date.', 'Follow up on the scheduled date'],
+  ['Check the institution application portal for an update.', 'Check your application portal'],
+])
+
 export function homeNextAction(app: HomeJourneyApplication, plan: HomePlan | undefined, day: string) {
   const submission = homeSubmission(app.submission)
   if (app.submission?.state === 'outcome_unknown') return {text:submission.action,reason:submission.detail,requirementId:undefined}
@@ -32,7 +43,15 @@ export function homeNextAction(app: HomeJourneyApplication, plan: HomePlan | und
   if (!app.closed && app.follow_up_at && app.follow_up_at <= day) return {text:'Follow up with the institution',reason:`Follow-up due ${app.follow_up_at}.`,requirementId:undefined}
   if (app.closed) return {text:'Review the recorded result',reason:app.result?.text ?? 'This application is closed.',requirementId:undefined}
   if (plan && plan.version !== app.version) return {text:'Review the changed application plan',reason:'The plan and progress were read at different versions. Refresh before relying on the next action.',requirementId:undefined}
-  if (plan) return {text:plan.next_action.description,reason:plan.next_action.blocker ?? plan.next_action.reason,requirementId:undefined}
+  if (plan) {
+    const {description,blocker,reason}=plan.next_action
+    const detail=blocker??reason
+    return {
+      text:planTitles.get(description)??description,
+      reason:detail==='Initial requirements have not been established.'?'No requirements confirmed yet.':detail,
+      requirementId:undefined,
+    }
+  }
   if (!app.submission && app.stage==='prepare') return {text:'Review application requirements',reason:'Open the application plan to check unresolved requirements and source evidence.',requirementId:undefined}
   return {text:submission.action,reason:submission.detail,requirementId:undefined}
 }

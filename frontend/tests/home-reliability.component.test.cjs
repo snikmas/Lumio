@@ -168,3 +168,37 @@ test('closed results stay visible while discovery remains the next step', {timeo
     await page.getByRole('region',{name:'Application overview'}).getByText('Admission · Result recorded',{exact:true}).waitFor()
   },{applications:[app]})
 })
+
+test('undated awards do not change programme deadlines on the roadmap or checklist',async()=>{
+  const dated=structuredClone(F.degree)
+  dated.catalogue.deadlines=[{
+    label:'Closing date',source_text:'31 December 2026',date:'2026-12-31',
+    time:null,timezone:null,applicable_scope:'All',evidence_ids:[dated.evidence[0].evidence_id],
+  }]
+  const saved=[...F.workspaceFixture({bookmarks:[dated,F.award]}).saved.values()]
+  await inHome(async({page})=>{
+    const choose=page.getByRole('button',{name:/Choose courses/})
+    await page.getByText('1 award saved',{exact:true}).waitFor()
+    assert.ok(await choose.getByText('1 saved',{exact:true}).isVisible())
+    await choose.click()
+    await page.getByRole('heading',{name:'Review your shortlist'}).waitFor()
+    await page.getByText('All saved programmes have verified deadlines.',{exact:true}).waitFor()
+    const checklist=page.getByRole('region',{name:'Current step checklist'})
+    assert.equal(await checklist.getByText(/without a verified date/).count(),0)
+    await checklist.getByText('2 of 3',{exact:true}).waitFor()
+  },{saved})
+})
+
+test('Home shortens system prompts and preserves the same wording in applicant tasks',async()=>{
+  const text='Refresh the source requirements before continuing preparation.'
+  const first=application({stage:'prepare',tasks:[]})
+  const next_action={description:text,reason:'Check the source',blocker:'Initial requirements have not been established.'}
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'Check the official requirements',exact:true}).waitFor()
+    await page.getByText('No requirements confirmed yet.',{exact:true}).waitFor()
+  },{applications:[first],plans:[plan(first,{next_action})]})
+  const second=application({tasks:[{kind:'requirement',requirement_id:'a',text}]})
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:text,exact:true}).waitFor()
+  },{applications:[second],plans:[plan(second,{next_action})]})
+})

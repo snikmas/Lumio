@@ -78,7 +78,7 @@ export function ProfileDocuments({workspace: w, profile, reloading, reloadProfil
   }
 
   return <section className={`profile-documents ${styles.documents}`}>
-    <h2>{t("关联资料原件")}</h2>
+    <h2 className={styles.documentsTitle}>{t("关联资料原件")}</h2>
     <p>{t("上传的原件会保存在文档库并关联到资料。目前不会自动填写上方表单，请手动填写需要使用的信息。")}</p>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>
       <label>{t("上传原件（最多 20 MiB）")}

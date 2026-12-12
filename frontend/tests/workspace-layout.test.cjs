@@ -22,7 +22,7 @@ test('legacy Wren preferences retain supported size limits without changing moti
 test('unsupported stored Wren values use safe existing defaults',()=>{
   for(const raw of [null,'null','[]','true','42','"string"','{}','{"assistant":"500","motion":"true"}','{"assistant":1e999}']) {
     const restored=restoreWorkspaceLayoutPreferences(raw)
-    assert.equal(restored.assistant,336)
+    assert.equal(restored.assistant,360)
     assert.equal(restored.motion,false)
   }
 })

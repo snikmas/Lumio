@@ -38,11 +38,11 @@
   margin: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: 0;
   background: var(--card);
   color: var(--foreground);
-  box-shadow: 0 12px 40px #25312d26;
+  box-shadow: 0 24px 60px -40px #25312daa;
 }
 
 .dialog[open] {

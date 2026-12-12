@@ -1,0 +1,78 @@
+name: Verify application
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y util-linux libseccomp2 python3-pil poppler-utils fontconfig fonts-noto-cjk libreoffice-writer
+      - run: uv sync --frozen
+      - name: Verify confined document previews and PDF export
+        run: |
+          /usr/bin/setpriv --version
+          /usr/bin/setpriv --help | grep -F -- '--landlock-access'
+          uv run --frozen python - <<'PY'
+          from study_abroad.clients.local_render_check import render_capabilities
+          results = render_capabilities()
+          for name, error in results:
+              print(name, error or "ready")
+          if any(error for _, error in results):
+              raise SystemExit(1)
+          PY
+      - name: Check Python contracts
+        if: matrix.shard == 0
+        run: |
+          uv run --frozen ruff check src scripts
+          uv run --frozen mypy src scripts
+      - name: Test Python including offline model, recovery and consent cases
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          mapfile -t files < <(git ls-files 'tests/test*.py' 'tests/**/test*.py' 'tests/*_test.py')
+          selected=()
+          for ((i=SHARD; i<${#files[@]}; i+=SHARDS)); do
+            selected+=("${files[i]}")
+          done
+          test "${#selected[@]}" -gt 0
+          uv run --frozen pytest -q "${selected[@]}"
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.1
+      - run: uv sync --frozen
+      - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+        working-directory: frontend
+      - run: pnpm typecheck && pnpm build && node --test --test-concurrency=2 tests/*.test.cjs
+        working-directory: frontend
+      - name: Verify served navigation and a fresh synthetic application
+        run: |
+          .venv/bin/python scripts/lumio.py run --workspace "$RUNNER_TEMP/fixture" --provider fixture --fixtures-dir tests/fixtures/programmes &
+          server=$!
+          trap 'kill -INT "$server" || true' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
+          cd frontend
+          JINGDONG_NAVIGATION_QA_URL=http://127.0.0.1:3000 node --test tests/ui-audit.browser.cjs
+          node --test tests/empty-application.fixture.cjs

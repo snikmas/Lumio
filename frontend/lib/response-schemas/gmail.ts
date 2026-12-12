@@ -9,6 +9,8 @@ export const GmailStatusSchema = z.object({
   state: z.string(),
   account: z.string().nullable(),
   last_successful_check: z.union([z.number(), z.null()]),
+  monitoring_problem: z.enum(['internal', 'provider', 'busy', 'storage']).nullable().optional(),
+  monitoring_failed_at: z.number().nullable().optional(),
   revocation: z.string().nullable().optional(),
   local_removal: z.string().nullable().optional(),
   restore_notice: z.boolean().nullable().optional(),

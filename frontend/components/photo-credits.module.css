@@ -28,8 +28,8 @@
   padding: 24px;
   background: var(--card);
   color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
 }
 
 .creditsDialog::backdrop {

@@ -1,0 +1,112 @@
+const assert=require('node:assert/strict')
+const {test}=require('node:test')
+const path=require('node:path')
+const {chromium}=require('playwright')
+const {browserBundle}=require('./component-loader.cjs')
+const F=require('./navigation-catalogue-fixture.cjs')
+const bundle=browserBundle(`
+  const React=require('react'),{createRoot}=require('react-dom/client')
+  const Home=require('../components/pen-home.tsx').default,{useHomeJourney}=require('../lib/home-journey.ts')
+  function App(){const journey=useHomeJourney(),[selected,setSelected]=React.useState(null)
+    return React.createElement(Home,{workspace:{connection:{mode:'fixture'},chat:null},journey,selectedApplicationId:selected,
+      onSelectApplication:setSelected,onOpenAction:(...args)=>{window.opened.push(args);return true},
+      onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:()=>true,onOpenFunding:()=>true,onAsk:()=>{}})}
+  createRoot(document.getElementById('root')).render(React.createElement(App))
+`,path.join(__dirname,'home-reliability-entry.cjs'))
+const profile={version:1,documents:[],fields:{education:'',background:'',degree_goal:null,subject_goal:'',destinations:[],intake_goal:'',study_preferences:'',budget:null}}
+function application(overrides={}){return {...F.journeyRecord(structuredClone(F.firstApplication)),...overrides}}
+function plan(app,overrides={}){return {application_id:app.application_id,version:app.version,target:app.target,deadline:null,deadline_needs_review:false,deadline_source_needs_review:false,deadline_source:null,next_action:{description:'Check the plan source requirements',reason:'The official source needs review',blocker:null},blocker_count:0,...overrides}}
+async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[]}={}){
+  const browser=await chromium.launch({headless:true}),errors=[],gates=new Map(),failed=new Set(fail)
+  for(const endpoint of hold){let release;const promise=new Promise(resolve=>{release=resolve});gates.set(endpoint,{promise,release})}
+  try{
+    const page=await browser.newPage({viewport:{width,height:1000}});page.setDefaultTimeout(4000)
+    await page.clock.setFixedTime(new Date('2026-12-12T10:00:00+08:00'))
+    page.on('pageerror',error=>errors.push(error.message))
+    await page.route('**/*',async route=>{
+      const request=route.request(),url=new URL(request.url()),p=url.pathname
+      assert.equal(url.origin,'https://home.example.invalid');assert.equal(request.method(),'GET','No external action or mutation permitted')
+      if(p==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><div id="root"></div></html>'})
+      if(gates.has(p))await gates.get(p).promise
+      if(failed.has(p))return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable',message:'Synthetic failure'}}})
+      const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':profile,'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
+      if(data!==undefined)return route.fulfill({json:{ok:true,data}})
+      if(p.startsWith('/workspace/')||p.startsWith('/illustrations/'))return route.fulfill({status:204,body:''})
+      assert.fail('Unexpected request '+p)
+    })
+    async function mount(){await page.goto('https://home.example.invalid/');await page.evaluate(()=>{window.opened=[]});await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
+    await mount();await run({page,failed,gates,mount});assert.deepEqual(errors,[])
+  }finally{for(const gate of gates.values())gate.release();await browser.close()}
+}
+const submitRow=page=>page.getByRole('listitem').filter({has:page.locator('button').filter({hasText:'Submit and track'})})
+const states={not_submitted:'Not submitted',simulated_success:'Simulation only',failed:'Submission failed',outcome_unknown:'Submission outcome unknown',human_handoff:'Applicant action required',applicant_reported:'Applicant reports submission',institution_acknowledged:'Institution receipt entered by applicant'}
+for(const [state,label] of Object.entries(states))test(`Home honestly presents ${state}`,{timeout:20000},async()=>{
+  const app=application({stage:'waiting',tasks:[],submission:{state,provenance:state==='institution_acknowledged'?'institution_receipt_entered_by_applicant':state==='applicant_reported'||state==='outcome_unknown'?'applicant_report':'fixture',receipt:state==='institution_acknowledged'?'Entered receipt':null,recorded_at:F.checkedAt}})
+  await inHome(async({page})=>{
+    await page.getByRole('region',{name:'Application attention and dates'}).getByText(new RegExp(label)).waitFor()
+    const row=submitRow(page);assert.equal(await row.getAttribute('data-state'),state==='institution_acknowledged'?'done':'active')
+    assert(!(await page.locator('body').innerText()).includes('1 of 1 application submitted'))
+    await row.getByRole('button').click();const checklist=page.getByRole('region',{name:'Current step checklist'})
+    await checklist.getByRole('listitem').filter({hasText:label}).waitFor()
+    if(state==='outcome_unknown')await checklist.getByText(/Check the official application record before retrying/).waitFor()
+    if(state==='institution_acknowledged')await checklist.getByText(/Lumio has not independently verified it/).waitFor()
+  },{applications:[app]})
+})
+test('fixture receipt and missing submission never count as a real receipt across reload',{timeout:20000},async()=>{
+  const app=application({stage:'waiting',tasks:[],submission:{state:'institution_acknowledged',provenance:'fixture',receipt:'Synthetic receipt',recorded_at:F.checkedAt}})
+  await inHome(async({page,mount})=>{for(let reload=0;reload<2;reload++){
+    await page.getByText('Fixture · Institution receipt entered by applicant',{exact:false}).first().waitFor()
+    assert.equal(await submitRow(page).getAttribute('data-state'),'active');await submitRow(page).getByRole('button').click()
+    await page.getByText(/0 institution receipts entered by applicant/).waitFor();if(!reload)await mount()
+  }},{applications:[app]})
+  await inHome(async({page})=>{await page.getByRole('region',{name:'Application attention and dates'}).getByText(/Not submitted/).waitFor()},{applications:[application({stage:'submit',submission:null})]})
+})
+test('selected task wins over document gaps and opens its exact requirement; mixed applications remain independent',{timeout:20000},async()=>{
+  const first=application({stage:'waiting',tasks:[],submission:{state:'institution_acknowledged',provenance:'institution_receipt_entered_by_applicant',receipt:'Manual receipt',recorded_at:F.checkedAt}})
+  const second=application({application_id:'second',stage:'prepare',target:{...first.target,institution:'Eastport'},tasks:[{kind:'requirement',requirement_id:'transcript-id',text:'Provide the transcript'}],submission:null})
+  await inHome(async({page})=>{
+    const select=page.getByRole('combobox',{name:'Active application',exact:true});await select.selectOption('second')
+    await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor();await page.getByRole('button',{name:'Continue my application',exact:true}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[['second','transcript-id']]);assert.match(await page.locator('blockquote').innerText(),/Provide the transcript/)
+    assert.notEqual(await submitRow(page).getAttribute('data-state'),'done');await select.selectOption(first.application_id);assert.equal(await submitRow(page).getAttribute('data-state'),'done');await submitRow(page).getByRole('button').click();await select.selectOption('second');await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor()
+  },{applications:[first,second],width:390})
+})
+test('submission-review tasks and overdue follow-ups remain visible and actionable',{timeout:20000},async()=>{
+  const app=application({stage:'submit',tasks:[{kind:'submission_review',requirement_id:null,text:'Review this package before submitting'}]})
+  await inHome(async({page})=>{await page.getByRole('heading',{name:'Review this package before submitting',exact:true}).waitFor();assert.match(await page.locator('blockquote').innerText(),/Review this package/)},{applications:[app]})
+  app.stage='waiting';app.tasks=[];app.follow_up_at='2026-12-10'
+  await inHome(async({page})=>{await page.getByRole('heading',{name:'Follow up with the institution',exact:true}).waitFor();await page.getByRole('region',{name:'Application attention and dates'}).getByText(/Personal follow-up.*Overdue/).waitFor();await page.getByRole('button',{name:'Continue my application',exact:true}).click();assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,undefined]])},{applications:[app]})
+})
+test('personal plan dates count without bookmarks; uncertain dates remain separate',{timeout:20000},async()=>{
+  const app=application({tasks:[]}),other=application({application_id:'other',tasks:[],target:{...application().target,institution:'Other university'}})
+  await inHome(async({page})=>{
+    await page.getByText(/1 confirmed application deadline this week/).waitFor();const dates=page.getByRole('region',{name:'Application attention and dates'})
+    await dates.getByText(/Confirmed application deadline · December 13 \(Europe\/London\)/).waitFor();await dates.getByText(/Application date needs source review · December 14/).waitFor()
+    await page.getByText(/0 sourced catalogue dates this week/).waitFor();assert(!(await page.locator('body').innerText()).includes('No deadlines this week'))
+    await page.getByRole('heading',{name:'Check the plan source requirements',exact:true}).waitFor()
+  },{applications:[app,other],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z',deadline_timezone:'Europe/London'}),plan(other,{deadline:'2026-12-14T12:00:00Z',deadline_source_needs_review:true})]})
+})
+test('loading and failed reads never imply no deadlines or no pending work; explicit retry recovers',{timeout:25000},async()=>{
+  const app=application()
+  await inHome(async({page,gates})=>{await page.getByText(/Application deadlines are still loading/).waitFor();assert(!(await page.locator('body').innerText()).includes('No deadlines this week'));gates.get('/api/plan').release();await page.getByText(/1 confirmed application deadline this week/).waitFor()},{applications:[app],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z'})],hold:['/api/plan']})
+  await inHome(async({page,failed})=>{await page.getByRole('alert').getByText(/Could not load your application progress/).waitFor();await page.getByRole('heading',{name:'Your next step is unknown until progress can be read.',exact:true}).waitFor();failed.clear();await page.getByRole('button',{name:'Try again',exact:true}).click();await page.getByRole('combobox',{name:'Active application',exact:true}).waitFor()},{applications:[app],fail:['/api/home/journey','/api/plan']})
+  await inHome(async({page})=>{await page.getByRole('alert').getByText(/Part of your workspace/).waitFor();await page.getByText(/Saved catalogue dates could not be read/).waitFor();await page.getByText(/Application deadlines could not be fully read/).waitFor()},{applications:[app],fail:['/api/saved','/api/plan']})
+})
+test('Funding and Writing are explicitly unassessed instead of invented completion',{timeout:20000},async()=>{
+  await inHome(async({page})=>{
+    for(const title of ['Funding','Write statements']){const row=page.getByRole('listitem').filter({has:page.locator('button').filter({hasText:title})});assert.equal(await row.getAttribute('data-state'),'untracked')}
+    await page.getByText('1 award saved',{exact:true}).waitFor()
+    const row=page.getByRole('listitem').filter({has:page.locator('button').filter({hasText:'Funding'})});await row.getByRole('button').click();await page.getByRole('region',{name:'Current step checklist'}).getByText('Not assessed',{exact:true}).waitFor()
+  },{saved:[...F.workspaceFixture({bookmarks:[F.award]}).saved.values()]})
+})
+
+test('changed plan versions and past deadline instants cannot appear as upcoming confirmed dates',{timeout:20000},async()=>{
+  const app=application({tasks:[]}),other=application({application_id:'other',tasks:[]})
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'Review the changed application plan',exact:true}).waitFor()
+    await page.getByText(/0 confirmed application deadlines this week/).waitFor()
+    const dates=page.getByRole('region',{name:'Application attention and dates'})
+    await dates.getByText(/Application date needs source review · December 13/).waitFor()
+    await dates.getByText(/Confirmed application deadline · December 12.*Overdue.*Recorded deadline: 2026-12-12T00:00:00Z/).waitFor()
+  },{applications:[app,other],plans:[plan(app,{version:app.version+1,deadline:'2026-12-13T12:00:00Z'}),plan(other,{deadline:'2026-12-12T00:00:00Z',deadline_passed:true})]})
+})

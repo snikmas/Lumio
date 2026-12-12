@@ -12,10 +12,12 @@ export type CatalogueViewState = Readonly<{
   scholarshipQuery: string
   offset: number
   programmeOffset: number
+  limit: number
   query: string
   country: string
   degree: string
   subject: string
+  language: string
   intake: string
   funding: string
   provider: string
@@ -27,16 +29,22 @@ export type CatalogueViewState = Readonly<{
   scrollY: number
 }>
 
+/** Page sizes the Results per page control offers; the API accepts up to 100. */
+export const RESULT_PAGE_SIZES = [24, 48, 96] as const
+export const DEFAULT_RESULT_PAGE_SIZE = 24
+
 const exploreDefaults: CatalogueViewState = {
   tab: 'universities',
   savedKind: 'all',
   scholarshipQuery: '',
   offset: 0,
   programmeOffset: 0,
+  limit: DEFAULT_RESULT_PAGE_SIZE,
   query: '',
   country: '',
   degree: '',
   subject: '',
+  language: '',
   intake: '',
   funding: '',
   provider: '',
@@ -49,7 +57,7 @@ const exploreDefaults: CatalogueViewState = {
 }
 const savedDefaults = {...exploreDefaults, group: false}
 
-const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'intake', 'funding', 'provider', 'benefit'] as const
+const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'language', 'intake', 'funding', 'provider', 'benefit'] as const
 const selectionKeys = ['selectedUniversityId', 'selected', 'preparing'] as const
 const legacyExploreKey = 'jingdong-discovery-filters'
 
@@ -72,11 +80,33 @@ function restoreView(defaults: CatalogueViewState, raw: string | null): Catalogu
   if (stored.savedKind === 'programme' || stored.savedKind === 'scholarship') view.savedKind = stored.savedKind
   if (typeof stored.offset === 'number' && Number.isSafeInteger(stored.offset) && stored.offset >= 0) view.offset = stored.offset
   if (typeof stored.programmeOffset === 'number' && Number.isSafeInteger(stored.programmeOffset) && stored.programmeOffset >= 0) view.programmeOffset = stored.programmeOffset
+  if (typeof stored.limit === 'number' && (RESULT_PAGE_SIZES as readonly number[]).includes(stored.limit)) view.limit = stored.limit
   if (typeof stored.group === 'boolean') view.group = stored.group
   if (typeof stored.scrollY === 'number' && Number.isFinite(stored.scrollY) && stored.scrollY >= 0) {
     view.scrollY = stored.scrollY
   }
   return view
+}
+
+// Catalogue selections remain in the fragment, never in HTTP requests.
+function catalogueHash(name: CatalogueView, view: CatalogueViewState): string {
+  const parts: string[] = [name, view.tab]
+  if (view.selectedUniversityId) parts.push('university', encodeURIComponent(view.selectedUniversityId))
+  if (view.selected) parts.push('opportunity', encodeURIComponent(view.selected))
+  return '#' + parts.join('/')
+}
+function viewFromHash(name: CatalogueView, base: CatalogueViewState): CatalogueViewState {
+  if (typeof window === 'undefined' || !window.location) return base
+  const parts = window.location.hash.slice(1).split('/')
+  if (parts[0] !== name || !['universities', 'scholarships'].includes(parts[1])) return base
+  const next = {...base, tab: parts[1] as ExploreTab, selectedUniversityId: null as string|null, selected: null as string|null, preparing: null}
+  try {
+    for (let i = 2; i < parts.length - 1; i += 2) {
+      if (parts[i] === 'university') next.selectedUniversityId = decodeURIComponent(parts[i+1])
+      if (parts[i] === 'opportunity') next.selected = decodeURIComponent(parts[i+1])
+    }
+  } catch { return base }
+  return next
 }
 
 type ViewStorage = Pick<Storage, 'getItem' | 'setItem'>
@@ -99,13 +129,34 @@ export function createCatalogueViewStore(
       } catch {
         snapshot = defaults
       }
+      snapshot = viewFromHash(name, snapshot)
     }
     return snapshot
   }
 
+  function restoreLocation() {
+    const current = getSnapshot()
+    const next = viewFromHash(name, current)
+    if (next.tab === current.tab && next.selected === current.selected
+      && next.selectedUniversityId === current.selectedUniversityId) return
+    snapshot = next
+    listeners.forEach(listener => listener())
+  }
+
   function subscribe(listener: () => void) {
+    if (listeners.size === 0 && typeof window !== 'undefined' && window.addEventListener) {
+      restoreLocation()
+      window.addEventListener('popstate', restoreLocation)
+      window.addEventListener('hashchange', restoreLocation)
+    }
     listeners.add(listener)
-    return () => { listeners.delete(listener) }
+    return () => {
+      listeners.delete(listener)
+      if (listeners.size === 0 && typeof window !== 'undefined' && window.removeEventListener) {
+        window.removeEventListener('popstate', restoreLocation)
+        window.removeEventListener('hashchange', restoreLocation)
+      }
+    }
   }
 
   function update(patch: Partial<CatalogueViewState>) {
@@ -114,6 +165,10 @@ export function createCatalogueViewStore(
       getStorage().setItem(key, JSON.stringify(snapshot))
     } catch {
       // Keep the view usable when session storage is unavailable.
+    }
+    if (typeof window !== 'undefined' && window.location?.hash.slice(1).split('/')[0] === name
+      && ['tab', ...selectionKeys].some(key => key in patch)) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + catalogueHash(name, snapshot))
     }
     listeners.forEach(listener => listener())
   }

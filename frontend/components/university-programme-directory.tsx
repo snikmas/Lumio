@@ -11,6 +11,7 @@ import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import {contentText} from '../lib/catalogue-content'
 import styles from './university-programme-directory.module.css'
+import type {DirectoryPreparationSource} from './connected-workspace'
 
 type DirectoryReference = responses.ResponseOf<typeof responses.ProgrammeDirectoryReferenceSchema>
 
@@ -124,9 +125,13 @@ function AcademicUnitList({academic, counts, mapped, programmeCount, choose}: {a
   </details>
 }
 
-type OpportunityLinks = {opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement) => void}
+type OpportunityLinks = {
+  opportunities: Opportunity[]
+  onOpen: (id: string, opener: HTMLElement) => void
+  onPrepareSource?: (source: DirectoryPreparationSource, opener: HTMLElement) => void
+}
 
-function DirectoryListings({directory, opportunities, onOpen}: {directory: Directory} & OpportunityLinks) {
+function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: {directory: Directory} & OpportunityLinks) {
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
   const queryInput = useRef<HTMLInputElement>(null)
@@ -201,65 +206,84 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
       queryInput.current?.focus()
     }}/>}
     {catalog.rows.length > 0 && <>
-    <div className={styles.filters} role="search" aria-label={t('本校学位项目')}>
-      <div><label htmlFor="directory-query">{t('搜索项目')}</label>
+    <div className={styles.toolbar} role="search" aria-label={t('本校学位项目')}>
+      <div className={`${styles.field} ${styles.queryField}`}>
+        <label htmlFor="directory-query">{t('搜索项目')}</label>
         <input id="directory-query" ref={queryInput} type="search" value={filters.query} placeholder={t('项目或院系名称')} onChange={event => update('query', event.target.value)}/>
       </div>
-      <div><label htmlFor="directory-unit">{t('院系')}</label>
+      <div className={styles.field}>
+        <label htmlFor="directory-unit">{t('院系')}</label>
         <select id="directory-unit" value={filters.unit} onChange={event => update('unit', event.target.value)}>
           <option value="">{t('全部院系')}</option>
           {catalog.units.map(unit => <option value={unit} key={unit}>{unit === unspecified ? t(unitUnspecified) : unit}</option>)}
         </select>
       </div>
-      <div><label htmlFor="directory-level">{t('学位')}</label>
+      <div className={styles.field}>
+        <label htmlFor="directory-level">{t('学位')}</label>
         <select id="directory-level" value={filters.level} onChange={event => update('level', event.target.value)}>
           <option value="">{t('全部学位')}</option>
           {catalog.degrees.map(level => <option value={level} key={level}>{levels[level]}</option>)}
         </select>
       </div>
-      <div><label htmlFor="directory-language">{t('授课语言')}</label>
+      <div className={styles.field}>
+        <label htmlFor="directory-language">{t('授课语言')}</label>
         <select id="directory-language" value={filters.language} onChange={event => update('language', event.target.value)}>
           <option value="">{t('全部语言')}</option>
           {catalog.languages.map(language => <option value={language} key={language}>{language}</option>)}
           {catalog.hasUnspecifiedLanguage && <option value={unspecified}>{t('语言待核实')}</option>}
         </select>
       </div>
+      <div className={styles.toolbarFoot}>
+        <p role="status">{results.length ? t('显示 {0} 个，共 {1} 个匹配项目', displayed.length, results.length) : t('没有符合当前筛选的项目。')}</p>
+        {Object.values(filters).some(Boolean) && <button className={styles.clearFilters} onClick={() => {setFilters(emptyFilters); setLimit(pageSize)}}>{t('重置项目筛选')}</button>}
+      </div>
     </div>
-    <div className={styles.resultSummary}>
-      <p role="status">{results.length ? t('显示 {0} 个，共 {1} 个匹配项目', displayed.length, results.length) : t('没有符合当前筛选的项目。')}</p>
-      {Object.values(filters).some(Boolean) && <button className="outline-button" onClick={() => {setFilters(emptyFilters); setLimit(pageSize)}}>{t('重置项目筛选')}</button>}
+    <div className={styles.programmeGrid}>
+      {[...groups].map(([unit, rows]) => <div className={styles.group} key={unit ?? unspecified}>
+        {unit && rows.length > 1 && !/^(majors? and degrees?|专业与学位)$/i.test(unit) && <h3>{unit}</h3>}
+        <ul>{rows.map(row => {
+          const source = catalog.sources.get(row.source_key)
+          const opportunity = row.opportunity
+          const preparationUrl = row.url || source?.url
+          const unverified = source?.audience !== 'international' && !source?.international_admissions && !row.applicant_scope
+          return <li key={row.id} data-programme-row>
+            <h4 className={styles.programmeTitle}>
+            {opportunity ? <button type="button" id={`title-${opportunity.opportunity_id}`} className={styles.programmeLink} onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}><PublicName record={row}/></button> : <a href={row.url ?? source?.url} target="_blank" rel="noreferrer">
+              <PublicName record={row}/>{!row.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/>
+            </a>}
+            </h4>
+            <OriginalPublicName record={row}/>
+            <div className={styles.programmeFacts}>
+              {/* A lone card carries its own unit, since no heading introduces it. */}
+              {rows.length === 1 && row.unit && <span>{row.unit}</span>}
+              <span>{row.degreeLevels.map(level => levels[level]).join(' / ')}</span>
+              <span>{row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</span>
+              {row.campus && <span>{t('校区 · {0}', row.campus)}</span>}
+            </div>
+            {row.applicant_scope && <p className={styles.programmeFlag}>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</p>}
+            {row.admissions_note && <p className={styles.programmeNote}>{row.admissions_note}</p>}
+            {source && <details><summary>{contentText('Programme source and coverage', '项目来源与范围')}</summary>
+              <SourceList sources={[source]} labels={coverageLabels}/>
+            </details>}
+            {unverified && <p className={styles.programmeNote}>{t('国际申请资格待核实')}</p>}
+            {!opportunity && onPrepareSource && preparationUrl && <button type="button" className="outline-button"
+              aria-label={contentText(`Prepare from source: ${publicName(row, language)}`, `从来源开始准备：${publicName(row, language)}`)}
+              onClick={event => onPrepareSource({title: row.name, url: preparationUrl,
+                listing_url: source?.url ?? null, source_scope: source?.scope,
+                checked_on: source?.checked_on, applicant_scope: row.applicant_scope,
+                admissions_note: row.admissions_note}, event.currentTarget)}>
+              {contentText('Prepare from source', '从来源开始准备')}
+            </button>}
+          </li>
+        })}</ul>
+      </div>)}
     </div>
-    {[...groups].map(([unit, rows]) => <div className={styles.group} key={unit ?? unspecified}>
-      {unit && !/^(majors? and degrees?|专业与学位)$/i.test(unit) && <h3>{unit}</h3>}
-      <ul>{rows.map(row => {
-        const source = catalog.sources.get(row.source_key)
-        const opportunity = row.opportunity
-        return <li key={row.id} data-programme-row>
-          <h3 className={styles.programmeTitle}>
-          {opportunity ? <button type="button" id={`title-${opportunity.opportunity_id}`} className={styles.programmeLink} onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}><PublicName record={row}/></button> : <a href={row.url ?? source?.url} target="_blank" rel="noreferrer">
-            <PublicName record={row}/>{!row.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/>
-          </a>}
-          </h3>
-          <OriginalPublicName record={row}/>
-          {row.campus && <p>{t('校区 · {0}', row.campus)}</p>}
-          {row.applicant_scope && <p><strong>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</strong></p>}
-          {row.admissions_note && <p>{row.admissions_note}</p>}
-          {source && <details><summary>{contentText('Programme source and coverage', '项目来源与范围')}</summary>
-            <a href={source.url} target="_blank" rel="noreferrer">{source.label}</a>
-            <p>{t('核对日期')} {source.checked_on} · {coverageLabels[source.coverage]}</p>
-            <p>{source.scope}</p>
-          </details>}
-          <p>{row.degreeLevels.map(level => levels[level]).join(' / ')} · {row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</p>
-          {source?.audience !== 'international' && !source?.international_admissions && !row.applicant_scope && <p>{t('国际申请资格待核实')}</p>}
-        </li>
-      })}</ul>
-    </div>)}
     {displayed.length < results.length && <button className="outline-button" onClick={() => setLimit(current => current + pageSize)}>{t('显示更多项目')}</button>}
     </>}
   </>
 }
 
-export function UniversityProgrammeDirectory({universityId, opportunities, onOpen}: {universityId: string} & OpportunityLinks) {
+export function UniversityProgrammeDirectory({universityId, opportunities, onOpen, onPrepareSource}: {universityId: string} & OpportunityLinks) {
   const read = useCallback(() => api(`/catalogue/universities/${universityId}/programme-directory`, responses.ProgrammeDirectorySchema), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   return <section className={styles.directory} aria-labelledby="university-programme-directory">
@@ -279,7 +303,7 @@ export function UniversityProgrammeDirectory({universityId, opportunities, onOpe
         <a key={source.key} href={source.url} target="_blank" rel="noreferrer">{t('打开官方目录')} · {source.label} <ExternalLink aria-hidden size={14}/></a>,
       )}</div>
     </>}
-    {(data || opportunities.length > 0) && <DirectoryListings directory={data ?? {sources: [], programmes: []}} opportunities={opportunities} onOpen={onOpen}/>}
+    {(data || opportunities.length > 0) && <DirectoryListings directory={data ?? {sources: [], programmes: []}} opportunities={opportunities} onOpen={onOpen} onPrepareSource={onPrepareSource}/>}
     {data && <AdmissionsNotes sources={data.sources}/>}
   </section>
 }

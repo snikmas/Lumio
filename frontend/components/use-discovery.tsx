@@ -43,6 +43,8 @@ import { api } from '@/lib/workspace-api'
 
 
 
+
+
 import { noteDrafts,updateNoteDraft,type NoteDraft } from './discovery-notes'
 
 export type Props = {
@@ -50,6 +52,7 @@ export type Props = {
   onPrepare: (applicationId?: string) => void
   onAsk?: (reference: CatalogueReference, opener: HTMLButtonElement) => void
   onOpenAssistant?: () => void
+  onTracker?: () => void
   renderDeadlineWatch?: (savedId: string) => ReactNode
 }
 

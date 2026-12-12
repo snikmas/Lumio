@@ -81,7 +81,16 @@ for(const width of [1440,390])test(`Gmail routed recovery, review, reconnect and
   const notifications=page.getByRole('region',{name:'Gmail notifications'})
   const id=backend.detail.application.application_id
   const otherId=backend.other_detail.application.application_id
-  async function go(hash) {await page.evaluate(value=>{window.location.hash=value},hash)}
+  async function openIntegration() {
+    const summary = page.locator('summary').filter({hasText:'Gmail integration'})
+    await summary.waitFor()
+    if (!await summary.evaluate(element => element.parentElement.open)) await summary.click()
+  }
+  async function go(hash) {
+    await page.evaluate(value=>{window.location.hash=value},hash)
+    if(hash==='settings') await openIntegration()
+  }
+  await openIntegration()
   async function noOpaqueText(region) {
     const text=await region.innerText()
     assert(!/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}/i.test(text),'Application IDs are not normal content')
@@ -217,6 +226,7 @@ for(const width of [1440,390])test(`Gmail routed recovery, review, reconnect and
   await notifications.getByRole('button',{name:'Mark reply read'}).click()
   await notifications.getByText('No unread university replies.').waitFor()
   await page.getByRole('navigation',{name:'Settings sections'}).getByRole('button',{name:'Settings',exact:true}).click()
+  await openIntegration()
   await settings.getByRole('button',{name:'Disconnect Gmail',exact:true}).click()
   await settings.getByText(/^Not connected/).waitFor()
   await connect()
@@ -248,6 +258,7 @@ for(const width of [1440,390])test(`Gmail routed recovery, review, reconnect and
   await go('settings/notifications')
   await notifications.getByText('No unread university replies.').waitFor()
   await page.getByRole('navigation',{name:'Settings sections'}).getByRole('button',{name:'Settings',exact:true}).click()
+  await openIntegration()
   await settings.getByText('Disconnect and privacy',{exact:true}).click()
   await settings.getByLabel(/Also revoke the Google project grant/).check()
   await settings.getByRole('button',{name:'Disconnect Gmail',exact:true}).click()

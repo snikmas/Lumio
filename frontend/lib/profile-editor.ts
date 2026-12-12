@@ -159,3 +159,22 @@ export function intakePreview(intake: IntakeEdit): string | null {
   const value = intakeValue(intake)
   return value && intakeLabel(value)
 }
+
+// Shared by Home, Profile and the navigation rail. Empty collections and objects
+// are not recorded facts; structured fields use their actual displayed value.
+export function profileFactValues(fields: ProfileFields | null | undefined) {
+  return {
+    education: fields?.education?.trim() ?? '',
+    background: fields?.background?.trim() ?? '',
+    degree_goal: fields?.degree_goal?.trim() ?? '',
+    intended_subject: fields?.intended_subject?.label?.trim() || fields?.subject_goal?.trim() || '',
+    destinations: (fields?.destination_choices?.length || fields?.destinations?.length) ? 'recorded' : '',
+    intake_goal: fields?.intake_choice ? intakeLabel(fields.intake_choice) : fields?.intake_goal?.trim() ?? '',
+    study_preferences: fields?.study_preferences?.trim() ?? '',
+    budget: fields?.budget?.amount?.trim() ?? '',
+  }
+}
+export function profileCompleteness(fields: ProfileFields | null | undefined): number {
+  const facts = Object.values(profileFactValues(fields))
+  return Math.round(facts.filter(Boolean).length / facts.length * 100)
+}

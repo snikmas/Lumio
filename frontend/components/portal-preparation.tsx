@@ -20,7 +20,7 @@ type View = responses.ResponseOf<typeof responses.PortalViewSchema>
 const title = 'Computer Science and Technology · master’s · 2027'
 const phaseLabels:Record<string,string> = {unknown:'Not yet checked',inactive:'Not currently applying or receiving funding',applying:'Applying',accepting:'Considering or accepting an award',holding:'Receiving scholarship benefits'}
 const statusLabels:Record<string,string> = {waiting:'Waiting for you',user_reported:'Completed — your report',outcome_unknown:'Needs checking'}
-const sourceLabels:Record<string,string> = {public_official_guide:'HIT scholarship guide',public_official_major_list:'2027 master’s major list',public_official_portal_entry:'HIT portal introduction',public_official_registration:'HIT first-time registration'}
+const sourceLabels:Record<string,string> = {public_official_master_guide:'HIT master’s admissions guide',public_official_guide:'HIT scholarship guide',public_official_major_list:'2027 master’s major list',public_official_portal_entry:'HIT portal introduction',public_official_registration:'HIT first-time registration'}
 const message = (error:unknown) => error instanceof ApiError ? error.message : 'Could not read your saved preparation. Check saved records before retrying.'
 function dateLabel(value:string, dateOnly=false) {
   const options:Intl.DateTimeFormatOptions = dateOnly
@@ -81,7 +81,7 @@ function NamedStart({linkedAdmissionId,linkedLanguage,onCreated}:{linkedAdmissio
   return <section className={styles.content}>
     <Scope kind={linkedAdmissionId?'scholarship':'admission'} award={route?.award??'HIT International Students Scholarship'} language={language||'Choose your'}/>
     <p>{linkedAdmissionId?'Prepare a separate scholarship application linked to this admission, for the same applicant and teaching language.':'Prepare your details and selected documents here; continue yourself on HIT’s portal. Admission and scholarship applications stay separate.'}</p>
-    {route&&<><RegistrationNote route={route}/><p>Chinese or English instruction · {route.duration_years} years. The scholarship window does not establish the admission deadline.</p><Sources sources={route.sources}/></>}
+    {route&&<><RegistrationNote route={route}/><p>Chinese or English instruction · {route.duration_years} years. The scholarship window does not establish the admission deadline.</p>{route.sources.filter(source => source.provenance === 'public_official_master_guide').map(source => <p key={source.url}>{source.excerpt}</p>)}<p>Confirm the closing time with HIT before applying.</p><Sources sources={route.sources}/></>}
     <label>Instruction language<select aria-label="Instruction language" value={language} onChange={event=>setLanguage(event.target.value)} disabled={busy||Boolean(pending.current)||Boolean(linkedAdmissionId)}><option value="">Select a language</option><option>Chinese</option><option>English</option></select></label>
     <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)} disabled={busy||Boolean(pending.current)}/>This is the exact programme, intake and {linkedAdmissionId?'linked scholarship':'admission'} I want to prepare.</label>
     {error&&<p role="alert">{error}</p>}

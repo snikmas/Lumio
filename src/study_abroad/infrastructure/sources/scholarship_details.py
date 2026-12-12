@@ -112,12 +112,19 @@ def read_scholarship_details(
     profile: UniversityProfile, path: Path = DATA_PATH
 ) -> list[ScholarshipDetail]:
     """Return independent values; missing evidence does not imply no funding exists."""
+    return [row.model_copy(deep=True) for row in validated_details(profile, path)]
+
+
+def validated_details(
+    profile: UniversityProfile, path: Path = DATA_PATH
+) -> tuple[ScholarshipDetail, ...]:
+    """Shared snapshot for read-only search. Serialize only selected rows at the boundary."""
     path = Path(path)
     if not path.exists():
-        return []
+        return ()
     rows = _university_index(path, path.stat().st_mtime_ns).get(profile.university_id, ())
     if not rows:
-        return []
+        return ()
     directory = read_scholarship_directory(profile)
     listed = (
         {(row.title, row.url, row.source_url): row for row in directory.awards} if directory else {}
@@ -144,4 +151,4 @@ def read_scholarship_details(
             ],
             exact_hosts=DIRECTORY_HOSTS.get(row.university_id, frozenset()),
         )
-    return [row.model_copy(deep=True) for row in rows]
+    return rows

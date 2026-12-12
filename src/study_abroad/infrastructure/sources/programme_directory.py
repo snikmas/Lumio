@@ -183,6 +183,15 @@ def programme_directory_counts(profiles: Iterable[UniversityProfile]) -> dict[UU
 
 
 def directory_files(directory: Path) -> dict[UUID, Path]:
+    try:
+        revision = directory.stat().st_mtime_ns
+    except FileNotFoundError:
+        return {}
+    return _files_at_revision(directory, revision).copy()
+
+
+@lru_cache(maxsize=16)
+def _files_at_revision(directory: Path, _revision: int) -> dict[UUID, Path]:
     return {identity(f"university:{path.stem}"): path for path in directory.glob("*.json")}
 
 

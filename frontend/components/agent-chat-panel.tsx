@@ -3,7 +3,7 @@
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
 import {useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {ArrowRightToLine, ArrowUp, Check, ChevronDown, CircleHelp, Copy, Plus, Square} from 'lucide-react'
+import {ArrowRight, Check, ChevronDown, ChevronsRight, CircleHelp, Copy, Paperclip, Plus, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
 import AssistantReply from './assistant-reply'
@@ -34,11 +34,12 @@ type Props = {
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
   onOpenCatalogue?: () => boolean
+  onAttach?: () => void
 }
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue}: Props) {
+export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onAttach}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -285,18 +286,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           <CompanionArt avatar={avatar} className="assistant-avatar"/>
           <div className={styles.identityCopy}>
             <strong>{t(ASSISTANT_NAME)}</strong>
-            <small>{currentLanguage()==='en'?'here, beside you':'就在你身边'}</small>
-            {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
-              {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
-                {targetLabel}
-              </strong></span>}
-              {w.chat && <button disabled={targetBlocked} onClick={() => setChangingTarget(!changingTarget)}
-                aria-expanded={changingTarget} aria-controls="assistant-target-choice">{targetLabel ? t("更换") : t("选择工作目标")}</button>}
-            </div>}
+            <small>{currentLanguage()==='en'?'Application assistant':'申请助手'}</small>
           </div>
         </div>
         <button className={`assistant-icon-button ${styles.collapse}`} onClick={closePanel}
-          aria-label={t("收起 {0} 助手", t(ASSISTANT_NAME))}><ArrowRightToLine aria-hidden size={20}/></button>
+          aria-label={t("收起 {0} 助手", t(ASSISTANT_NAME))}><ChevronsRight aria-hidden size={18}/></button>
       </header>
 
       <div className={`assistant-session ${styles.session}`}>
@@ -369,6 +363,13 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
             </div>
           </details>
         </div>
+        {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
+          {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
+            {targetLabel}
+          </strong></span>}
+          {w.chat && <button disabled={targetBlocked} onClick={() => setChangingTarget(!changingTarget)}
+            aria-expanded={changingTarget} aria-controls="assistant-target-choice">{targetLabel ? t("更换") : t("选择工作目标")}</button>}
+        </div>}
         {w.assistantReference && <div className="assistant-read-scope" aria-label={t("本次提问的目录参考")}>
           <span><small>{t("本次提问的目录参考 · 只读")}</small><strong><AcademicName value={w.assistantReference.label}/></strong></span>
           <button type="button" disabled={approvalOpen || w.busy || w.uncertain} onClick={() => w.setAssistantReference(null)}>{t("移除参考")}</button>
@@ -396,9 +397,18 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
       }}>
         {!w.chat?.messages.length&&!w.busy&&<div className={presentation.wrenWelcome}>
           <img src="/workspace/art/scout.webp" alt=""/>
+          <div className={styles.messageLabel}>{t(ASSISTANT_NAME)}</div>
           <h2>{currentLanguage()==='en'?'A little room to think.':'留一点思考的空间。'}</h2>
           <p>{currentLanguage()==='en'?'Ask about a programme, a requirement or your next step. Choose the application in this chat before using its records.':'你可以问项目、要求或下一步。在对话中选择申请后，再使用其记录。'}</p>
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
+          <div className="assistant-suggestions" role="group" aria-label={currentLanguage()==='en'?'Starter questions':'可以这样开始'}>
+            {(currentLanguage()==='en'
+              ? ['What should I do next?', 'Compare the courses I saved', 'Which deadline is closest?']
+              : ['我下一步该做什么？', '对比我收藏的项目', '最近的截止日期是哪个？']).map(prompt =>
+              <button type="button" key={prompt} disabled={blocked || w.busy} onClick={() => void submitMessage(prompt)}>
+                <span>{prompt}</span><ArrowRight size={13} aria-hidden/>
+              </button>)}
+          </div>
         </div>}
         {needsWorkflowChoice && <p className="connection-notice" role="status">{t("请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。")}</p>}
         {w.chat?.messages.map((item, i, messages) => {
@@ -423,9 +433,11 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             {item.role !== 'human' && <><CompanionArt avatar={avatar} className="assistant-message-avatar"/><span className="sr-only">{t(ASSISTANT_NAME)}：</span></>}
-            <div className="assistant-message-body">{item.role === 'ai'
-              ? <AssistantReply text={display} original={currentLanguage() !== 'en' && item.display_text ? item.text : undefined} citations={item.citations}/>
-              : <p>{display}</p>}
+            <div className="assistant-message-body">
+              {item.role === 'ai' && <div className={styles.messageLabel}>{t(ASSISTANT_NAME)}</div>}
+              {item.role === 'ai'
+                ? <AssistantReply text={display} original={currentLanguage() !== 'en' && item.display_text ? item.text : undefined} citations={item.citations}/>
+                : <p>{display}</p>}
               {item.role === 'ai' && <>
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
@@ -505,9 +517,12 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
               event.preventDefault()
               form.current?.requestSubmit()
             }
-          }} placeholder={t("你想处理什么？")} rows={2} maxLength={20000}/>
-        <div className={`assistant-composer-bottom ${styles.composerBottom}`}>
-          <button type="submit" className="assistant-send" disabled={blocked || !w.assistantDraft.trim()} aria-label={t("发送消息")}><ArrowUp size={20}/></button>
+          }} placeholder={currentLanguage()==='en'?'Ask about this page':'询问这个页面'} rows={2} maxLength={20000}/>
+        <div className={styles.composerActions}>
+          <button type="button" className={styles.attach} disabled={!onAttach}
+            title={currentLanguage()==='en'?'Add a document in Documents':'在文档页添加材料'}
+            onClick={()=>onAttach?.()}><Paperclip aria-hidden size={15}/><span>{currentLanguage()==='en'?'Attach':'添加材料'}</span></button>
+          <button type="submit" className={`assistant-send ${styles.send}`} disabled={blocked || !w.assistantDraft.trim()} aria-label={t("发送消息")}>{currentLanguage()==='en'?'Send':'发送'}</button>
         </div>
       </form>
     </aside>

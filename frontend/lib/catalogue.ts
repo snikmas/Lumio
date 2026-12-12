@@ -33,7 +33,7 @@ const countryTerms: Record<string, readonly string[]> = {
   fi: ["Finland", "芬兰"],
   us: ["United States", "美国", "USA", "United States of America"],
   ca: ["Canada", "加拿大"],
-  hk: ["Hong Kong", "中国香港", "香港", "Hong Kong SAR China"],
+  hk: ["Hong Kong, China", "中国香港", "香港", "Hong Kong", "Hong Kong SAR China"],
   sg: ["Singapore", "新加坡"],
   jp: ["Japan", "日本"],
   au: ["Australia", "澳大利亚"],

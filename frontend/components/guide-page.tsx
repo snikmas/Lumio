@@ -66,6 +66,15 @@ const chapters = [
 ] as const
 type ChapterId = typeof chapters[number]['id']
 
+/* One plate per chapter, drawn from the workspace's own illustrations. */
+const chapterCovers:Record<ChapterId,string> = {
+  direction:'/illustrations/campus-walk.webp',
+  programme:'/illustrations/workspace-quadrangle.webp',
+  writing:'/illustrations/workspace-reading-room.webp',
+  funding:'/illustrations/workspace-riverwalk.webp',
+  after:'/illustrations/campus-autumn-background.webp',
+}
+
 export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   workspace: Workspace
   onNavigate: (page: WorkspacePage) => void
@@ -122,6 +131,12 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   const chapterIndex=chapters.findIndex(item=>item.id===selected)
   const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
   return <div className={`page-content ${styles.guide}`}>
+    <label className={styles.chapterPicker}>Chapter
+      <select value={selected ?? ''} onChange={event=>select((event.target.value || null) as ChapterId|null)}>
+        <option value="">All chapters</option>
+        {chapters.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
+      </select>
+    </label>
     <nav className={styles.guideNav} role="tablist" aria-label="Guide chapters">
       <button id="guide-tab-all" role="tab" aria-selected={!selected} aria-controls="guide-content" tabIndex={!selected?0:-1} onClick={()=>select(null)} onKeyDown={event=>tabKey(event,0)}>All chapters</button>
       {chapters.map((item,index)=><button key={item.id} id={`guide-tab-${item.id}`} role="tab" aria-selected={selected===item.id} aria-controls="guide-content" tabIndex={selected===item.id?0:-1} onClick={()=>select(item.id)} onKeyDown={event=>tabKey(event,index+1)}><FileText size={13} aria-hidden="true"/>{item.title}</button>)}
@@ -130,6 +145,7 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
       {!chapter?<><header className={styles.indexHeading}><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
         <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id,true)}>
           <span className={styles.chapterNumber}>{index+1}</span>
+          <span className={styles.chapterPlate} aria-hidden="true"><img src={chapterCovers[item.id]} alt=""/></span>
           <div><div className={styles.metadata}><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>
         </button>)}</div>
       </>:<>

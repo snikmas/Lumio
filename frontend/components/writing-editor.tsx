@@ -108,7 +108,7 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
     <div className={styles.toolbar} role="group" aria-label={t("文稿格式")}>
       {commands.map(item => {
         const isHistory = item.id === 'undo' || item.id === 'redo'
-        return <button type="button" key={item.id} aria-label={item.title} title={item.title}
+        return <button type="button" key={item.id} aria-label={t(item.title)} title={t(item.title)}
           aria-keyshortcuts={'shortcut' in item ? item.shortcut : undefined}
           aria-pressed={isHistory ? undefined : toolbar.active.includes(item.id)}
           disabled={readOnly || (item.id === 'undo' && !toolbar.canUndo) || (item.id === 'redo' && !toolbar.canRedo)}

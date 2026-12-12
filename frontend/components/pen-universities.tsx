@@ -1,0 +1,349 @@
+'use client'
+
+import { useAcademicLabel } from '@/lib/academic-names'
+import {
+countryLabel,degreeLabels,type Opportunity,type University,
+} from '@/lib/catalogue'
+import { RESULT_PAGE_SIZES,type CatalogueViewState } from '@/lib/catalogue-view-state'
+import type { ExploreUniversity } from '@/lib/explore-catalogue'
+import { money } from '@/lib/opportunity-facts'
+import { annualTuition,filterUniversityCards,subjectChoices,universityCards,universityDeadline } from '@/lib/explore-university-filters'
+import { type ProfileIntent } from '@/lib/profile-intent'
+import {
+Check,ChevronDown,
+Search
+} from 'lucide-react'
+import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
+import sheet from './explore-shelf.module.css'
+
+import { Pager,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
+
+export function PenUniversities({matches,entries,view,update,countries,facets,onOpenUniversity,onAsk,renderBookmark,onBookmarkChange,loading,updating,error,onRetry,pagination,intent}:{
+  matches: ExploreUniversity[]
+  total: number
+  entries: Opportunity[]
+  view: CatalogueViewState
+  update: (patch: Partial<CatalogueViewState>) => void
+  countries: string[]
+  facets?: {degrees: string[]; subjects: string[]; languages?: string[]}
+  onOpenUniversity: (id: string, opener?: HTMLElement | null) => void
+  onAsk?: () => void
+  renderBookmark: (university: University, name: string) => ReactNode
+  onBookmarkChange?: (id: string) => void
+  loading: boolean
+  updating?: boolean
+  error: boolean
+  onRetry: () => void
+  pagination: {offset: number; limit: number; go: (offset: number) => void}
+  intent: ProfileIntent | null
+}) {
+  void onBookmarkChange
+  void onAsk
+  const label = useAcademicLabel()
+  /** Days ahead the next deadline may fall; 0 means any date. */
+  const [closing, setClosing] = useState(0)
+  const [currency, setCurrency] = useState('GBP')
+  const [maxTuition, setMaxTuition] = useState<number | null>(null)
+  const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
+  const [withinBudget, setWithinBudget] = useState(false)
+  // Narrow screens collapse the filter column so results are not pushed off the first screen.
+  const [panelOpen, setPanelOpen] = useState(false)
+  const [advancedOpen, setAdvancedOpen] = useState(false)
+  const dismissed = useRef(false)
+  const today = new Date().toISOString().slice(0, 10)
+  const budget = intent?.budget ?? null
+
+  const cards = useMemo(() => universityCards(matches, entries), [matches, entries])
+  const annualFees = cards.flatMap(card => card.entries.flatMap(annualTuition))
+  const currencies = Array.from(new Set(annualFees.map(fee => fee.currency))).sort()
+  const tuitionValues = annualFees.filter(fee => fee.currency === currency).map(fee => Number(fee.amount))
+  const tuitionCeiling = tuitionValues.length ? Math.max(...tuitionValues) : null
+  const tuitionFloor = tuitionValues.length ? Math.min(...tuitionValues) : null
+
+  const intakeOptions = useMemo(() => Array.from(new Set(
+    entries.map(entry => entry.target.intake?.match(/\b(20\d{2})\b/)?.[1]).filter((value): value is string => Boolean(value)),
+  )).sort(), [entries])
+
+  const degreeValues = listOf(view.degree)
+  const countryValues = listOf(view.country)
+  const subjectValues = subjectChoices(view.subject, facets?.subjects ?? [])
+  const languageValues = listOf(view.language)
+  const intakeValues = listOf(view.intake)
+  const setDegree = (next: string[]) => update({degree: next.join(','), offset: 0, scrollY: 0})
+  const setCountry = (next: string[]) => update({country: next.join(','), offset: 0, scrollY: 0})
+  const setSubject = (next: string[]) => update({subject: next.join('|'), offset: 0, scrollY: 0})
+  const setLanguage = (next: string[]) => update({language: next.join(','), offset: 0, scrollY: 0})
+  const setIntake = (next: string[]) => update({intake: next.join(','), offset: 0, scrollY: 0})
+  const setPageSize = (limit: number) => update({limit, offset: 0, scrollY: 0})
+
+  const filtered = filterUniversityCards(cards, {
+    intake: intakeValues, maxTuition, currency, closing, withinBudget, budget, sort, today,
+  }, label)
+  const shownTotal = filtered.length
+  const offset = Math.min(pagination.offset, Math.max(0, Math.ceil(shownTotal / pagination.limit) - 1) * pagination.limit)
+  const visible = filtered.slice(offset, offset + pagination.limit)
+  const changeLocalFilter = (change: () => void) => {
+    change()
+    update({offset: 0, scrollY: 0})
+  }
+
+  const subjectOptions = (facets?.subjects ?? [])
+    .map(subject => ({value: subject, label: label(subject)}))
+  const countryOptions = countries.slice().sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)))
+    .map(country => ({value: country, label: countryLabel(country)}))
+  const degreeOptions = [
+    {value: 'bachelor', label: degreeLabels.bachelor},
+    {value: 'master', label: degreeLabels.master},
+    {value: 'phd', label: degreeLabels.phd},
+    ...(facets?.degrees?.includes('other') ? [{value: 'other', label: copy('Other', '其他')}] : []),
+  ]
+  const languageOptions = [
+    {value: 'english', label: copy('English', '英语')},
+    {value: 'chinese', label: copy('Chinese', '中文')},
+  ].filter(option => (facets?.languages ?? ['chinese', 'english']).includes(option.value))
+
+  const advancedCount = intakeValues.length + (maxTuition !== null ? 1 : 0) + (closing ? 1 : 0) + (withinBudget ? 1 : 0)
+  const filterCount = degreeValues.length + countryValues.length + subjectValues.length
+    + languageValues.length + advancedCount + (view.query ? 1 : 0)
+  const cleared = filterCount === 0
+
+  // Apply the confirmed profile once per session while the applicant has no
+  // filters of their own. "Show all" is remembered as a deliberate choice.
+  useEffect(() => {
+    if (!intent) return
+    try { if (sessionStorage.getItem('wren-explore-defaults-dismissed') === '1') dismissed.current = true } catch {}
+  }, [intent])
+  useEffect(() => {
+    if (!intent || dismissed.current || loading) return
+    if (view.degree || view.country || view.subject || view.language || view.query || view.intake || maxTuition !== null || closing) return
+    if (intent.degree || intent.country) {
+      update({...(intent.degree ? {degree: intent.degree} : {}),
+        ...(intent.country ? {country: intent.country} : {}),
+        ...(intent.chineseTaught ? {language: 'chinese'} : {}), offset: 0, scrollY: 0})
+    }
+  }, [intent, loading, view.degree, view.country, view.subject, view.language, view.query, view.intake, maxTuition, closing, update])
+
+  function clear() {
+    dismissed.current = true
+    try { sessionStorage.setItem('wren-explore-defaults-dismissed', '1') } catch {}
+    setMaxTuition(null)
+    setClosing(0)
+    setWithinBudget(false)
+    update({subject: '', degree: '', country: '', language: '', query: '', intake: '', offset: 0, scrollY: 0})
+  }
+
+  const totalLabel = shownTotal.toLocaleString()
+  // Held results keep their wording until the new page lands, so the label never
+  // reads "165 match these filters" above a list fetched without them.
+  const settledLabel = (() => {
+    if (loading && !shownTotal) return copy('Searching…', '搜索中…')
+    if (error) return copy('Results unavailable', '结果暂不可用')
+    if (shownTotal === 1) {
+      return filterCount
+        ? copy('1 university matches these filters', '1 所大学符合这些筛选')
+        : copy('1 university in the catalogue', '目录中 1 所大学')
+    }
+    return filterCount
+      ? copy(`${totalLabel} universities match these filters`, `${totalLabel} 所大学符合这些筛选`)
+      : copy(`${totalLabel} universities in the catalogue`, `目录中 ${totalLabel} 所大学`)
+  })()
+  const [heldLabel, setHeldLabel] = useState(settledLabel)
+  useEffect(() => {
+    if (!updating) setHeldLabel(settledLabel)
+  }, [updating, settledLabel])
+  const countLabel = updating ? heldLabel : settledLabel
+  return <div className={sheet.shelfPage}>
+    <h1 className={sheet.srOnly}>{copy('Universities', '大学')}</h1>
+    <div className={sheet.layout}>
+      <aside id="university-filters" className={sheet.filters} data-open={panelOpen}
+        aria-label={copy('Filters', '筛选')}>
+        <button type="button" className={sheet.drawer} aria-expanded={panelOpen} aria-controls="university-filter-body"
+          onClick={() => setPanelOpen(open => !open)}>
+          <span className={sheet.drawerLbl}>{copy('Filters', '筛选')}</span>
+          {filterCount ? <span className={sheet.drawerCount}>{filterCount}</span> : null}
+          <ChevronDown size={12} aria-hidden="true"/>
+        </button>
+
+        <div className={sheet.filterBody} id="university-filter-body">
+          <div className={sheet.filterHead}>
+            <span>{copy('Filters', '筛选')}</span>
+            <button className={sheet.clearAll} onClick={clear} disabled={cleared}>{copy('Clear all', '清除全部')}</button>
+          </div>
+
+          <ShelfLongChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} folded={6}
+            onToggle={value => setCountry(withValue(value, countryValues))}/>
+
+          <ShelfLongChoice legend={copy('Subject', '专业方向')} values={subjectValues} options={subjectOptions}
+            onToggle={value => setSubject(withValue(value, subjectValues))}/>
+
+          <ShelfChoice legend={copy('Degree level', '学位层次')} values={degreeValues} options={degreeOptions}
+            onToggle={value => setDegree(withValue(value, degreeValues))}/>
+
+          <details className={sheet.adv} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
+            <summary>
+              <b>{copy('Advanced filters', '更多筛选')}</b>
+              {advancedCount ? <span className={sheet.advBadge}>{advancedCount}</span> : null}
+              <ChevronDown size={12} aria-hidden="true"/>
+            </summary>
+            <div className={sheet.advBody}>
+              <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Language of instruction', '授课语言')}</span>
+                <div className={sheet.chips}>
+                  {languageOptions.map(option => <button key={option.value} type="button" className={sheet.chip}
+                    aria-pressed={languageValues.includes(option.value)}
+                    onClick={() => setLanguage(withValue(option.value, languageValues))}>{option.label}</button>)}
+                </div>
+                <p className={sheet.help}>{copy('Uses recorded programme teaching languages. Unknown languages do not match.',
+                  '使用项目已记录的授课语言；语言未知的项目不计入筛选结果。')}</p>
+              </div>
+
+              {intakeOptions.length ? <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Intake', '入学时间')}</span>
+                <div className={sheet.chips}>
+                  {intakeOptions.map(intake => <button key={intake} type="button" className={sheet.chip}
+                    aria-pressed={intakeValues.includes(intake)} onClick={() => setIntake(withValue(intake, intakeValues))}>{intake}</button>)}
+                </div>
+              </div> : null}
+
+              {currencies.length > 0 && <div className={sheet.field}>
+                <label className={sheet.fieldLbl}>{copy('Tuition currency', '学费货币')}
+                  <select aria-label={copy('Tuition currency', '学费货币')} value={currency}
+                    onChange={event => changeLocalFilter(() => {setCurrency(event.target.value); setMaxTuition(null)})}>
+                    {Array.from(new Set([currency, ...currencies])).map(value => <option key={value} value={value}>{value}</option>)}
+                  </select>
+                </label>
+              </div>}
+              {tuitionCeiling !== null && <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Tuition, per year', '每年学费')}</span>
+                <p className={sheet.rangeValue}>
+                  <span>{maxTuition === null ? copy('Any tuition', '学费不限') : copy('Up to', '不超过')}</span>
+                  <b>{maxTuition === null ? '' : money({amount: String(maxTuition), currency})}</b>
+                </p>
+                <input type="range" className={sheet.range} min={tuitionFloor ?? 0} max={tuitionCeiling} step={500}
+                  value={maxTuition ?? tuitionCeiling} aria-label={copy('Maximum tuition', '最高学费')}
+                  onChange={event => changeLocalFilter(() => setMaxTuition(Number(event.target.value) >= tuitionCeiling ? null : Number(event.target.value)))}/>
+              </div>}
+              <p className={sheet.help}>{copy('Fee filters use recorded annual tuition in the selected currency. Unknown fees and other periods are excluded; no currency conversion is applied.', '学费筛选仅使用所选货币的已记录年费，排除未知费用及其他周期，不进行汇率换算。')}</p>
+
+              <div className={sheet.field}>
+                <span className={sheet.fieldLbl}>{copy('Deadline within', '截止时间')}</span>
+                <div className={sheet.chips}>
+                  {[30, 90].map(days => <button key={days} type="button" className={sheet.chip}
+                    aria-pressed={closing === days} onClick={() => changeLocalFilter(() => setClosing(value => value === days ? 0 : days))}>
+                    {copy(`${days} days`, `${days} 天内`)}</button>)}
+                  <button type="button" className={sheet.chip} aria-pressed={closing === 0}
+                    onClick={() => changeLocalFilter(() => setClosing(0))}>{copy('Any', '不限')}</button>
+                </div>
+              </div>
+
+              {budget ? <label className={sheet.option} data-checked={withinBudget}>
+                <input type="checkbox" checked={withinBudget} onChange={() => changeLocalFilter(() => setWithinBudget(value => !value))}/>
+                <span className={sheet.box} aria-hidden="true">{withinBudget ? <Check size={7}/> : null}</span>
+                <span className={sheet.optLabel}>{copy('Within my budget', '在我的预算内')}</span>
+              </label> : null}
+            </div>
+          </details>
+
+          <p className={sheet.note}>{copy('Choices inside one group are added; groups narrow one another.',
+            '同一组内多选为合并，不同组之间为递进筛选。')}</p>
+        </div>
+      </aside>
+
+      <div className={sheet.main}>
+        <div className={sheet.tools}>
+          <span className={sheet.count} role="status" aria-live="polite">{countLabel}</span>
+          <label className={sheet.search}>
+            <Search size={14} aria-hidden="true"/>
+            <input value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
+              placeholder={copy('Institution or programme', '大学或项目')}
+              aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
+          </label>
+          <label className={sheet.order}>
+            <span>{copy('Order', '排序')}</span>
+            <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => {
+              const value = event.target.value
+              if (value === 'az' || value === 'close' || value === 'country') changeLocalFilter(() => setSort(value))
+            }}>
+              <option value="close">{copy('Closing soon', '最近截止')}</option>
+              <option value="az">{copy('A – Z', '按名称')}</option>
+              <option value="country">{copy('Country', '按国家')}</option>
+            </select>
+          </label>
+          <label className={`${sheet.order} ${sheet.pageSize}`}>
+            <span>{copy('Per page', '每页')}</span>
+            <select aria-label={copy('Results per page', '每页数量')} value={pagination.limit}
+              onChange={event => setPageSize(Number(event.target.value))}>
+              {RESULT_PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
+            </select>
+          </label>
+        </div>
+
+        {error && <div className={sheet.state} role="alert">
+          <p>{copy('Could not load the search results.', '无法加载搜索结果。')}</p>
+          <button onClick={onRetry}>{copy('Retry', '重试')}</button>
+        </div>}
+
+        {loading && !visible.length && <div className={sheet.skeletonGrid} role="status"
+          aria-label={copy('Searching the catalogue…', '正在搜索目录…')}>
+          {Array.from({length: 6}, (_, index) => <div className={sheet.skCard} key={index}>
+            <span className={sheet.skPlate}/><span className={sheet.skLine}/>
+          </div>)}
+        </div>}
+
+        {!loading && !error && !visible.length && <div className={sheet.state}>
+          <p>{copy('No university matches these filters yet.', '还没有符合这些筛选条件的大学。')}</p>
+          <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
+        </div>}
+
+        {!loading && visible.length > 0 && <p className={sheet.dateNote}>{copy('Deadlines vary by programme. Open a university to check its programme dates.', '截止日期因项目而异。打开大学查看各项目的具体日期。')}</p>}
+        <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
+          {visible.map(({match, university, entries: owned, programmes}) => {
+            const name = copy(university.name, university.name_zh || label(university.name))
+            const prices = owned.flatMap(annualTuition)
+            const tuition = prices.find(price => price.currency === currency) ?? prices[0] ?? null
+            const deadline = universityDeadline({match, university, entries: owned, programmes}, today)
+            const due = deadline ? rowDate(deadline) : null
+            const placeLabel = [university.city, countryLabel(university.country)].filter(Boolean).join(', ')
+            const programmeCount = match.programme_contributed_match ? match.matching_programme_count
+              : Math.max(university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
+            return <article className={sheet.card} key={university.university_id}
+              data-clickable
+              onClick={event => {
+                const target = event.target as HTMLElement
+                if (target.closest('button,a,[data-bookmark]')) return
+                onOpenUniversity(university.university_id, event.currentTarget)
+              }}>
+              <ShelfPlate university={university} name={name}>
+                <span className={sheet.plateSave} data-bookmark>{renderBookmark(university, name)}</span>
+              </ShelfPlate>
+              <div className={sheet.body}>
+                <button type="button" className={sheet.name}
+                  onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget)}}>{name}</button>
+                <p className={sheet.subLine}>
+                  <span className={sheet.place}>{placeLabel || copy('Location not recorded', '地点未记录')}</span>
+                  {programmeCount > 0 ? <>
+                    <span className={sheet.sep} aria-hidden="true">·</span>
+                    <span className={sheet.prog}>{programmeCount.toLocaleString()} {copy('programmes', '个项目')}</span>
+                  </> : null}
+                </p>
+                <div className={sheet.foot}>
+                  {due && <span>
+                    <i className={sheet.footK}>{copy('Next programme deadline', '最近项目截止日期')}</i>
+                    <b className={sheet.footB}>{due}</b>
+                  </span>}
+                  {tuition ? <span className={sheet.fee}>
+                    <i className={sheet.footK}>{copy('Recorded annual tuition', '已记录年费')}</i>
+                    <b className={sheet.footB}>{money(tuition)}</b>
+                  </span> : <span>{copy('Annual tuition not recorded', '年费未记录')}</span>}
+                </div>
+              </div>
+            </article>
+          })}
+        </div>
+
+        {shownTotal > pagination.limit && <Pager offset={offset} limit={pagination.limit} total={shownTotal}
+          go={pagination.go} noun={copy('universities', '所大学')}/>}
+      </div>
+    </div>
+  </div>
+}

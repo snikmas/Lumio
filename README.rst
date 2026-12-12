@@ -28,7 +28,9 @@ occupied.
 For document previews and Chinese PDF export, use a Linux kernel with Landlock
 enabled and a ``setpriv`` that supports Landlock. The renderers also use libseccomp,
 Pillow for system ``/usr/bin/python3``, Poppler, fontconfig with Chinese fonts,
-and LibreOffice Writer. Debian-family package names include ``util-linux``,
+and LibreOffice Writer. The system renderer uses LibreOfficeKit from
+``/usr/lib/libreoffice/program/libmergedlo.so`` because the standard desktop
+launcher needs a socket even in headless mode. Debian-family package names include ``util-linux``,
 ``libseccomp2``, ``python3-pil``, ``poppler-utils``, ``fontconfig``,
 ``fonts-noto-cjk`` and ``libreoffice-writer``. Check your distribution's
 ``setpriv --help`` for ``--landlock-access``. Setup reports the result of a

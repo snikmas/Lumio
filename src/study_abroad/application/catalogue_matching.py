@@ -2,6 +2,7 @@
 
 import re
 from collections.abc import Iterable, Mapping
+from functools import lru_cache
 from typing import NamedTuple
 from unicodedata import normalize
 
@@ -138,6 +139,16 @@ SUBJECT_KEYS = _aliases(SUBJECTS)
 def country_key(value: str | None) -> str:
     key = search_key(value)
     return COUNTRY_KEYS.get(key, key)
+
+
+@lru_cache(maxsize=256)
+def _destinations(country: str) -> frozenset[str]:
+    return frozenset(country_key(name) for name in country.split(",") if name.strip())
+
+
+def country_matches(country: str, destination: str | None) -> bool:
+    choices = _destinations(country)
+    return not choices or country_key(destination) in choices
 
 
 def country_label(value: str) -> str:

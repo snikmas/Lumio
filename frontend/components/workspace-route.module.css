@@ -1,0 +1,108 @@
+/* The full route page: one paper sheet, six stops and a dashed milestone path.
+   The compact six-dot strip on Home keeps using pen-home.module.css. */
+
+.page{width:100%;max-width:none;padding:10px 0 28px}
+
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px 28px;flex-wrap:wrap;margin-bottom:16px;min-width:0}
+.headText{flex:1 1 420px;min-width:0}
+.eyebrow{margin:0 0 9px;font:600 10.5px/1.2 Inter,'Noto Sans SC',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.title{margin:0;font:500 clamp(28px,3.2vw,34px)/1.08 var(--display-font);letter-spacing:-.026em;color:var(--ink);font-variation-settings:'SOFT' 90,'WONK' 1}
+.lede{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink2);max-width:62ch}
+.meta{margin:0 0 3px;font:italic 12px/1.5 var(--display-font);color:var(--ink3);text-align:right;white-space:nowrap}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:16px;align-items:start}
+
+/* The sheet itself. Kind of paper, not kind of ocean. */
+.mapPanel{position:relative;min-width:0;padding:16px;border-radius:18px;background-color:var(--sheet);background-image:radial-gradient(var(--line) .7px,transparent .8px);background-size:18px 18px;box-shadow:var(--shadow)}
+.map{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;column-gap:14px;row-gap:16px;min-width:0}
+
+/* DOM order is 01..06 so tab order stays sensible; row two is placed back-to-front. */
+.cell{position:relative;min-width:0}
+.cell:nth-child(4){grid-column:3;grid-row:2}
+.cell:nth-child(5){grid-column:2;grid-row:2}
+.cell:nth-child(6){grid-column:1;grid-row:2}
+
+/* The route runs through the middle of every pin. Segments meet at pin centres,
+   so the dashes stay joined at any column width. */
+.cell::before{content:'';position:absolute;top:11px;height:0;border-top:2px dashed var(--ink3);opacity:.38;pointer-events:none;z-index:0}
+.cell:nth-child(1)::before,.cell:nth-child(2)::before{left:50%;width:calc(100% + 16px)}
+.cell:nth-child(3)::before{left:50%;width:calc(50% + 20px)}
+/* Row two is entered from the right edge, where the elbow comes down. */
+.cell:nth-child(4)::before{left:50%;width:calc(50% + 20px)}
+.cell:nth-child(5)::before,.cell:nth-child(6)::before{left:50%;width:calc(100% + 16px)}
+/* The path ends at the last stop; the marker is a small cap, not an arrow. */
+.cell:nth-child(6)::after{content:'';position:absolute;top:8px;left:calc(50% - 30px);width:7px;height:7px;border-radius:50%;background:var(--ink3);opacity:.38;pointer-events:none}
+
+/* One elbow joins row one to row two down the right edge. Its height is one row
+   plus the row gap, so it always lands on stop 04's pin centre. */
+.elbow{position:absolute;top:11px;right:0;height:calc(100% + 16px);border-left:2px dashed var(--ink3);opacity:.38;pointer-events:none;z-index:0}
+
+.stop{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;height:100%;min-height:44px;padding:0;border:0;border-radius:14px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.pin{align-self:center;display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:50%;background:var(--muted);box-shadow:0 0 0 3px var(--sheet),inset 0 0 0 1.5px rgba(70,48,26,.2);font:italic 12px/1 var(--display-font);letter-spacing:.01em;color:var(--primary);transition:background .16s var(--ease),color .16s var(--ease)}
+.tile{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:linear-gradient(152deg,var(--muted),var(--paper-2));box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .18s var(--ease)}
+.tile svg{display:block;width:100%;height:100%}
+.name{font:500 15px/1.25 var(--display-font);letter-spacing:-.012em;color:var(--ink);transition:color .16s var(--ease)}
+.desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:0;font-size:11px;line-height:1.45;color:var(--ink2);overflow-wrap:anywhere}
+.open{display:inline-flex;align-items:center;gap:5px;font:italic 11px/1 var(--display-font);color:var(--primary);opacity:0;transition:opacity .16s var(--ease);pointer-events:none}
+
+.stop:hover .pin{background:var(--clay-soft);color:var(--primary)}
+.stop:hover .tile{box-shadow:inset 0 0 0 1px var(--line),var(--shadow)}
+.stop:hover .name{color:var(--primary)}
+.stop:hover .open,.stop:focus-visible .open{opacity:1}
+.stop:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
+
+.aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{min-width:0;padding:16px;border-radius:16px;background:var(--sheet);box-shadow:var(--shadow)}
+.cardTitle{margin:0 0 10px;font:500 15px/1.2 var(--display-font);letter-spacing:-.012em;color:var(--ink)}
+.programme{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0 0 6px;font:500 15px/1.35 var(--display-font);color:var(--ink)}
+.stage{margin:0 0 12px;font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.bar{height:4px;border-radius:999px;background:var(--muted);overflow:hidden}
+.barFill{display:block;height:100%;border-radius:999px;background:var(--clay);transition:width .3s var(--ease)}
+.barLabel{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--ink3)}
+.task{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.taskLabel{margin-right:3px;font:italic 11px var(--display-font);color:var(--ink3)}
+.emptyNote{margin:0 0 12px;font-size:12px;line-height:1.65;color:var(--ink2)}
+.cardLine{margin:0 0 8px;font-size:12px;line-height:1.65;color:var(--ink2)}
+.cardLine:last-child{margin-bottom:0}
+.cardAction{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:14px}
+.card .emptyNote + .cardAction{margin-top:0}
+
+/* Thumbnail vignettes: warm paper shapes, one composition per stop. */
+.artSoft{fill:var(--clay);opacity:.14}
+.artClay{fill:var(--clay);opacity:.3}
+.artInk{fill:var(--ink3);opacity:.16}
+.artButter{fill:var(--butter);opacity:.42}
+.artDot{fill:var(--clay);opacity:.5}
+.artSheet{fill:var(--sheet);opacity:.92}
+.artFrame{fill:none;stroke:var(--line);stroke-width:1.4}
+.artLine{fill:none;stroke:var(--clay);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.artRing{fill:none;stroke:var(--clay);stroke-width:2.4;opacity:.45}
+
+@media(hover:none){
+  .open{opacity:1}
+}
+
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .map{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:18px}
+  .cell:nth-child(4),.cell:nth-child(5),.cell:nth-child(6){grid-column:auto;grid-row:auto}
+
+  /* The snake becomes a single rail down the left side of the column. */
+  .cell:nth-child(1)::before,.cell:nth-child(2)::before,.cell:nth-child(3)::before,.cell:nth-child(4)::before,.cell:nth-child(5)::before,.cell:nth-child(6)::before{top:11px;left:11px;right:auto;width:0;height:calc(100% + 18px);border-top:0;border-left:2px dashed var(--ink3)}
+  .cell:nth-child(6)::before{height:0;border-left:0}
+  .cell:nth-child(6)::after{display:none}
+  .elbow{display:none}
+
+  .stop{display:grid;grid-template-columns:22px minmax(0,1fr) 96px;grid-template-areas:'pin name tile' 'pin desc tile' 'pin open tile';column-gap:12px;row-gap:2px;align-items:start}
+  .pin{grid-area:pin;align-self:start}
+  .tile{grid-area:tile}
+  .name{grid-area:name}
+  .desc{grid-area:desc;min-height:0}
+  .open{grid-area:open;margin-top:2px}
+}
+
+@media(max-width:640px){
+  .meta{text-align:left;white-space:normal}
+  .mapPanel{padding:18px}
+  .head{margin-bottom:16px}
+}

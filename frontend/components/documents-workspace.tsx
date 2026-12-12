@@ -173,10 +173,6 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       <section>
         <h2>{t("文档")}</h2>
         <p>{currentLanguage() === 'en' ? 'Upload once and choose which applications use each file.' : '上传一次，再选择每份文件要用于哪份申请。'}</p>
-        <button type="button" className="outline-button" disabled={uploadOpen && blocked}
-          onClick={event => openUpload(event.currentTarget)} aria-expanded={uploadOpen} aria-controls="document-upload">
-          {currentLanguage() === 'en' ? 'Upload a document' : '上传一份文档'}
-        </button>
         {uploadOpen && <UploadForm workspace={w} input={uploadInput} onCancel={cancelUpload} onStored={file => {
           refreshLibrary()
           if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
@@ -212,8 +208,12 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
         : <FileRow key={entry.document_id} file={entry} attachmentTargetId={attachmentTargetId}
           show={action => setSelection({file: entry, action, applicationId: action === 'attach' ? attachmentTargetId || undefined : undefined})}/>)}
     </ul>
-    {entries && !shown.length && <div className="empty-state"><p>{search ? t("没有匹配的文档。") : t("文档库为空。上传文档或保存一份写作文稿即可开始。")}</p>
-      {!search && onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
+    {entries && !shown.length && <div className="empty-state">
+      <h2>{search ? (currentLanguage() === 'en' ? 'No matching documents' : '没有匹配的文档') : (currentLanguage() === 'en' ? 'Your library is empty' : '文档库为空')}</h2>
+      <p>{search ? (currentLanguage() === 'en' ? 'Try a different name, or clear the search to see everything saved here.' : '换一个名称，或清除搜索以查看这里保存的全部内容。') : (currentLanguage() === 'en' ? 'Upload an original, or save a writing draft — files stay on this device and are only linked when you choose.' : '上传原件，或保存一份写作文稿——文件保存在本机，只在你选择时才建立关联。')}</p>
+      {!search && <div className={styles.emptyActions}>
+        {onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
+      </div>}
     </div>}
     {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label={t("文档库分页")}>
       <button className="outline-button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>{t("上一页")}</button>

@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.api.contracts import JsonObject, error_code
+from study_abroad.application.award_filters import AwardFilters
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.catalogue_explore import explore
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
@@ -137,13 +138,33 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
     def explore_catalogue(
         tab: Literal["universities", "scholarships"],
         query: str = Query(default="", max_length=200),
-        country: str | None = Query(default=None, max_length=100),
-        degree: Literal["bachelor", "master", "phd", "other"] | None = None,
-        subject: str | None = Query(default=None, max_length=100),
+        country: str | None = Query(default=None, max_length=2048),
+        degree: str | None = Query(
+            None,
+            max_length=64,
+            pattern=r"^(bachelor|master|phd|other)(,(bachelor|master|phd|other))*$",
+        ),
+        language: str | None = Query(None, max_length=160, pattern=r"^[a-z]+(,[a-z]+)*$"),
+        subject: str | None = Query(default=None, max_length=2048),
         offset: int = Query(default=0, ge=0),
         limit: int = Query(default=25, ge=1, le=100),
         university_id: UUID | None = None,
         programme_offset: int = Query(default=0, ge=0),
+        award_method: str | None = Query(
+            None,
+            max_length=64,
+            pattern=r"^(automatic|included|application|unknown)(,(automatic|included|application|unknown))*$",
+        ),
+        award_level: str | None = Query(
+            None, max_length=48, pattern=r"^(bachelor|postgraduate)(,(bachelor|postgraduate))*$"
+        ),
+        award_days: int | None = Query(None, ge=1, le=365),
+        award_amount: bool = False,
+        award_international: bool = False,
+        award_ids: str | None = Query(
+            None, max_length=4096, pattern=r"^(none|[a-f0-9-]{36}(,[a-f0-9-]{36})*)$"
+        ),
+        award_sort: Literal["name", "deadline", "amount"] | None = None,
     ) -> JSONResponse:
         return JSONResponse(
             jsonable_encoder(
@@ -155,11 +176,37 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
                         query=query,
                         country=country,
                         degree=degree,
+                        language=language,
                         subject=subject,
                         offset=offset,
                         limit=limit,
                         university_id=university_id,
                         programme_offset=programme_offset,
+                        award_filters=AwardFilters(
+                            methods=frozenset(award_method.split(","))
+                            if award_method
+                            else frozenset(),
+                            levels=frozenset(award_level.split(","))
+                            if award_level
+                            else frozenset(),
+                            days=award_days,
+                            stated_amount=award_amount,
+                            international=award_international,
+                            saved=frozenset(award_ids.split(",")) if award_ids else None,
+                            sort=award_sort or "name",
+                        )
+                        if any(
+                            (
+                                award_method,
+                                award_level,
+                                award_days,
+                                award_amount,
+                                award_international,
+                                award_ids,
+                                award_sort,
+                            )
+                        )
+                        else None,
                     ),
                 }
             )

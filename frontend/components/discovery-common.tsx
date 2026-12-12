@@ -36,6 +36,8 @@ type CatalogueFilters
 
 
 
+
+
 import styles from './discovery-styles'
 
 import { type DiscoveryModel } from './use-discovery'
@@ -47,10 +49,6 @@ export function ReadStatus({resource, label}: {resource: DiscoveryModel['context
   </div>
   const hasContent = resource.data !== null && (!Array.isArray(resource.data) || resource.data.length > 0)
   return resource.loading && !hasContent ? <p role="status" className={styles.readStatus}>{t("正在读取{0}…", label)}</p> : null
-}
-
-export function Empty({title, action, onAction, children}: {title: string; action: string; onAction: () => void; children?: ReactNode}) {
-  return <div className={`empty-state ${styles.empty}`}><h2>{title}</h2>{children && <p>{children}</p>}<button className="primary-button" onClick={onAction}>{action}</button></div>
 }
 
 export function BackButton({onClick, children}: {onClick: () => void; children: ReactNode}) {

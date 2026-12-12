@@ -81,6 +81,7 @@ class GmailPilot:
         self.pending: PendingOAuth | None = None
         self.oauth_lock = threading.Lock()
         self.poll_lock = threading.Lock()
+        self.monitor_failure: tuple[str, float] | None = None
 
     @contextmanager
     def transaction(self, *, write: bool = True) -> Iterator[tuple[MailTx, WorkflowService]]:

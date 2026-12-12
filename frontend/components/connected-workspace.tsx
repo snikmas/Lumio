@@ -15,7 +15,7 @@ import type { ApplicationFocus } from '@/lib/use-workspace-navigation'
 import type {Workflow} from '@/lib/workspace-api'
 import { api } from '@/lib/workspace-api'
 import { ArrowRight,FileText,Plus } from 'lucide-react'
-import { useCallback,useEffect,useId,useRef,useState } from 'react'
+import { useCallback,useEffect,useId,useRef,useState,type FormEvent } from 'react'
 import { ApplicationDeadlineForm } from './application-deadline-form'
 import ApplicationJourneyUpdate from './application-journey-update'
 import styles from './application-records.module.css'
@@ -30,27 +30,61 @@ export function Heading({title, description, children}: {title: string; descript
   return <div className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{children}</div>
 }
 
-function preparationDraft(key: string, preset?: {source_url: string; intake: string}) {
+export type DirectoryPreparationSource = {
+  title: string
+  url: string
+  listing_url: string | null
+  source_scope?: string | null
+  checked_on?: string | null
+  applicant_scope?: string | null
+  admissions_note?: string | null
+}
+
+type PreparationPreset = {
+  source_url: string
+  intake: string
+  intake_note?: string | null
+  opportunity_id?: string
+}
+
+function preparationDraft(key: string, preset?: Pick<PreparationPreset, 'source_url' | 'intake'>, editableSource = false) {
   const initial = {key, url: preset?.source_url ?? '', intake: preset?.intake ?? '', provisional: false}
   try {
     const saved = JSON.parse(sessionStorage.getItem(key) ?? 'null')
     if (saved && typeof saved.url === 'string' && typeof saved.intake === 'string' && typeof saved.provisional === 'boolean') {
-      return {...initial, url: preset?.source_url ?? saved.url, intake: saved.intake, provisional: saved.provisional}
+      return {...initial, url: editableSource ? saved.url : preset?.source_url ?? saved.url,
+        intake: saved.intake, provisional: saved.provisional}
     }
   } catch { /* Storage may be disabled; the current form remains usable. */ }
   return initial
 }
 
-export function PreparationPanel({workspace: w, openApplication, preset, institutionContext, onOpenAssistant}: {workspace: Workspace; openApplication: (applicationId?: string) => void; preset?: {source_url: string; intake: string; intake_note?: string | null; opportunity_id?: string}; institutionContext?: {id:string;name:string}; onOpenAssistant?:()=>void}) {
+export function PreparationPanel({workspace: w, openApplication, preset, directorySource, institutionContext, onOpenAssistant}: {
+  workspace: Workspace
+  openApplication: (applicationId?: string) => void
+  preset?: PreparationPreset
+  directorySource?: DirectoryPreparationSource
+  institutionContext?: {id: string; name: string}
+  onOpenAssistant?: () => void
+}) {
   const chinese = useAcademicLabel()
   const en=currentLanguage()==='en'
   const urlInput=useRef<HTMLInputElement>(null)
-  useEffect(()=>{if(institutionContext)urlInput.current?.focus()},[institutionContext?.id])
+  const intakeInput=useRef<HTMLInputElement>(null)
+  const intakeHint=useId()
+  const headingId=useId()
+  useEffect(()=>{
+    if(directorySource) intakeInput.current?.focus()
+    else if(institutionContext) urlInput.current?.focus()
+  },[institutionContext?.id,directorySource?.title,directorySource?.url])
   const draftKey = `lumio-preparation:${preset ? `${preset.opportunity_id ?? ''}:${preset.source_url}` : institutionContext?.id ?? 'manual'}`
-  const [draft, setDraft] = useState(() => preparationDraft(draftKey, preset))
+  const sourceDraftKey = directorySource ? `${draftKey}:directory:${encodeURIComponent(directorySource.title)}:${encodeURIComponent(directorySource.url)}` : draftKey
+  const initialSource = directorySource ? {source_url: directorySource.url, intake: ''} : preset
+  const [draft, setDraft] = useState(() => preparationDraft(sourceDraftKey, initialSource, Boolean(directorySource)))
+  const [sourceConfirmed, setSourceConfirmed] = useState(false)
   const {url, intake, provisional} = draft
-  const setUrl = (url: string) => setDraft(previous => ({...previous, url}))
-  const setIntake = (intake: string) => setDraft(previous => ({...previous, intake}))
+  const setUrl = (url: string) => {setSourceConfirmed(false); setDraft(previous => ({...previous, url}))}
+  const setIntake = (intake: string) => {setSourceConfirmed(false); setDraft(previous => ({...previous, intake}))}
   const setProvisional = (provisional: boolean) => setDraft(previous => ({...previous, provisional}))
   const workflowLabel = useWorkflowLabel()
   const [answer, setAnswer] = useState('')
@@ -58,9 +92,13 @@ export function PreparationPanel({workspace: w, openApplication, preset, institu
   const [readingChat,setReadingChat]=useState(false)
   const chatRecoveryId=useId()
   useEffect(() => {
-    if (draft.key !== draftKey) {setDraft(preparationDraft(draftKey, preset)); return}
-    try {sessionStorage.setItem(draftKey, JSON.stringify(draft))} catch {}
-  }, [draft, draftKey, preset?.source_url, preset?.intake])
+    if (draft.key !== sourceDraftKey) {
+      setDraft(preparationDraft(sourceDraftKey, initialSource, Boolean(directorySource)))
+      setSourceConfirmed(false)
+      return
+    }
+    try {sessionStorage.setItem(sourceDraftKey, JSON.stringify(draft))} catch {}
+  }, [draft, sourceDraftKey, initialSource?.source_url, initialSource?.intake, Boolean(directorySource)])
   const current = w.chat?.workflow_summary
   const preview = w.chat?.preparation?.data
   const savedApplicationId = current?.phase === 'completed' ? current.result_application_id : null
@@ -80,9 +118,26 @@ export function PreparationPanel({workspace: w, openApplication, preset, institu
     try {await w.checkAssistantRecords()}
     finally {setReadingChat(false)}
   }
-  return <section className="preparation-panel">
-    <div className="section-toolbar"><div><h2 className="section-title">{t("准备一个项目")}</h2><p className="section-description">{preset ? t("已带入所选项目的官方链接和入学时间，研究后由你确认保存。") : t("输入官方项目链接，研究要求后由你确认保存。")}</p></div>{!w.chat && <button className="outline-button" disabled={!w.canCreateChat} aria-describedby={!w.canCreateChat?chatRecoveryId:undefined} onClick={() => void createPreparationChat()}><Plus size={15}/>{t("创建准备对话")}</button>}</div>
+  function startResearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (blocked || !url.trim() || (directorySource && (!intake.trim() || !sourceConfirmed)) || !event.currentTarget.reportValidity()) return
+    void w.enqueueResearch({source_url: url.trim(), intake: intake.trim() || null,
+      allow_provisional: directorySource ? false : provisional}, preset?.opportunity_id)
+  }
+  return <section className="preparation-panel" aria-labelledby={headingId}>
+    <div className="section-toolbar"><div><h2 id={headingId} className="section-title">{t("准备一个项目")}</h2><p className="section-description">{directorySource ? (en?'Review the listed programme and official source, then enter your requested intake before starting research.':'核对目录项目与官方来源，并填写你希望申请的入学时间，再开始研究。') : preset ? t("已带入所选项目的官方链接和入学时间，研究后由你确认保存。") : t("输入官方项目链接，研究要求后由你确认保存。")}</p></div>{!w.chat && <button className="outline-button" disabled={!w.canCreateChat} aria-describedby={!w.canCreateChat?chatRecoveryId:undefined} onClick={() => void createPreparationChat()}><Plus size={15}/>{t("创建准备对话")}</button>}</div>
     {institutionContext&&<p className="connection-notice">{en?`Institution navigation context: ${institutionContext.name}. Supply the exact official programme and intake evidence; this institution hint does not verify admission or eligibility.`:`院校浏览上下文：${institutionContext.name}。请提供准确的官方项目与入学时间证据；院校线索不代表已核实招生或资格。`}</p>}
+    {directorySource && <div className="connection-notice">
+      <p><strong>{en?'Listed programme (local context): ':'目录项目（仅供本地核对）：'}</strong>{directorySource.title}</p>
+      <p>{en?'This directory listing does not verify the exact programme page, current intake or international eligibility. The source may cover several programmes. If this is a shared directory, replace it with the exact official programme page before confirming below.':'目录条目并不代表已核实准确的项目页面、当前入学批次或国际生资格。该来源可能包含多个项目。若该链接为共用目录，请先替换为准确的官方项目页面，再完成下方确认。'}</p>
+      <p>{en?'Only the source URL, intake and provisional setting are sent for research. This title stays here as local context; check that the research result names this programme before saving.':'研究请求仅包含来源网址、入学时间和暂定探索设置。项目名称仅保留在这里供你核对；保存前请确认研究结果对应此项目。'}</p>
+      {directorySource.listing_url && <p><a href={directorySource.listing_url} target="_blank" rel="noreferrer">{en?'Original directory source':'原始目录来源'}</a>{directorySource.checked_on && ` · ${en?'Checked':'核对日期'} ${directorySource.checked_on}`}</p>}
+      {directorySource.source_scope && <p>{directorySource.source_scope}</p>}
+      {directorySource.applicant_scope && <p><strong>{directorySource.applicant_scope === 'domestic_only'
+        ? (en?'Listed for domestic applicants only':'仅列为本地申请者项目')
+        : (en?'Not listed for international admission':'未列为国际生可申请项目')}</strong></p>}
+      {directorySource.admissions_note && <p>{directorySource.admissions_note}</p>}
+    </div>}
     {w.chat&&<p className="section-description">{en?'Research belongs to conversation: ':'研究将保留在对话：'}{w.chat.title}{en?'. Existing application context is unchanged.': '。不会更改已选择的申请。'}</p>}
     {!w.chat&&!w.canCreateChat&&<div id={chatRecoveryId} className="connection-notice" role="status" aria-label={en?'Preparation conversation recovery':'准备对话恢复'}>
       <p>{w.chatId
@@ -94,13 +149,17 @@ export function PreparationPanel({workspace: w, openApplication, preset, institu
     {chatCreationResult&&(chatCreationResult==='created'||!w.chat)&&<p className="connection-notice" role={chatCreationResult==='created'?'status':'alert'}>{chatCreationResult==='created'
       ?en?'A preparation conversation was opened. Cloud approval stays separate; no research has started.':'已打开准备对话。云端授权仍需单独确认，尚未开始研究。'
       :en?'A preparation conversation was not opened. Your source and intake are still here. Check retained records in Wren before deciding whether to retry the same request.':'未打开准备对话。来源链接与入学时间仍保留在这里。请先在助手中检查已保留的记录，再决定是否重试同一请求。'}</p>}
-    <form className="preparation-form" onSubmit={event => {event.preventDefault(); if(!blocked&&url.trim())void w.enqueueResearch({source_url:url.trim(), intake:intake.trim() || null, allow_provisional:provisional}, preset?.opportunity_id)}}>
-      <label>{t("官方项目链接")}<input ref={urlInput} type="url" required readOnly={Boolean(preset)} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
-      <label>{t("入学时间")}<input value={intake} onChange={event => setIntake(event.target.value)} maxLength={100} aria-describedby="research-intake-hint" placeholder={t("2027年9月")}/></label>
-      <p id="research-intake-hint" className="section-description">{t("填写一个入学时间，例如 2027年9月 或 2027年秋季。其他偏好可写入个人资料。")}</p>
+    <form className="preparation-form" onSubmit={startResearch}>
+      <label>{t("官方项目链接")}<input ref={urlInput} type="url" required pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" readOnly={Boolean(preset) && !directorySource} value={url} onChange={event => setUrl(event.target.value)} placeholder="https://…"/></label>
+      <label>{t("入学时间")}<input ref={intakeInput} required={Boolean(directorySource)} pattern={directorySource ? '.*\\S.*' : undefined} value={intake} onChange={event => setIntake(event.target.value)} maxLength={100} aria-describedby={intakeHint} placeholder={t("2027年9月")}/></label>
+      <p id={intakeHint} className="section-description">{t("填写一个入学时间，例如 2027年9月 或 2027年秋季。其他偏好可写入个人资料。")}</p>
       {preset?.intake_note && <p className="section-description">{t("目录时间范围：")}{preset.intake_note}{t("。请填写你的入学时间；留空会先询问，不会替你选择。")}</p>}
-      <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>{t("入学时间未定，先做暂定探索")}</label>
-      <button className="primary-button" disabled={blocked}>{t("研究项目要求")} <ArrowRight size={15}/></button>
+      {!directorySource && <label className="inline-label"><input type="checkbox" checked={provisional} onChange={event => setProvisional(event.target.checked)}/>{t("入学时间未定，先做暂定探索")}</label>}
+      {directorySource && <label className="inline-label"><input type="checkbox" required checked={sourceConfirmed}
+        onChange={event => setSourceConfirmed(event.target.checked)}/>{en
+          ? 'I checked that this link is the exact official programme page and that it matches my requested intake.'
+          : '我已核对该链接为准确的官方项目页面，且对应我希望申请的入学时间。'}</label>}
+      <button className="primary-button" disabled={blocked || Boolean(directorySource && !sourceConfirmed)}>{t("研究项目要求")} <ArrowRight size={15}/></button>
     </form>
     {!w.chat&&w.canCreateChat&&<p className="section-description">{t("先创建或在助手中选择一个对话。")}</p>}
     {w.connection?.mode === 'fixture' && <p className="section-description">{t("离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/")}</p>}
@@ -172,7 +231,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           <button type="button" className="outline-button" onClick={() => (onSelectApplication ?? w.selectApplication)(app.application_id)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}</button>
         </li>)}</ul> : <p>{t("没有进行中的申请。")}</p>}
   </section>
-  return <div className="page-content">
+  return <div className={`page-content ${styles.page}`}>
     <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
     <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
     <details className="manual-research" open={preparing} onToggle={event => {
@@ -195,6 +254,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       w.applicationId ? <p className="empty-state" role="status">{w.error ? t("暂时无法读取所选申请。请重新读取记录。") : t("正在读取已保存的申请…")}</p>
         : w.applications.length ? <p className="empty-state">{t("选择一份申请，查看它的要求与下一步。")}</p>
           : <div className="empty-state">
+            <h2>{currentLanguage()==='en'?'No applications yet':'还没有申请'}</h2>
             <p>{t("成功研究项目后，确认保存便会在这里看到申请。")}</p>
             <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
           </div>

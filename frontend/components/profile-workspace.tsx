@@ -212,7 +212,8 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const savedFact = profile?.fields
   const destinationsText = savedFact ? (savedFact.destination_choices?.map(choice => countryLabel(choice.code || choice.label)).join(', ') || (savedFact.destinations ?? []).map(value => countryLabel(value)).join(', ')) : ''
   const intakeText = savedFact?.intake_choice ? intakeLabel(savedFact.intake_choice) : (savedFact?.intake_goal || '')
-  const budgetValue = savedFact?.budget ? `${Number(savedFact.budget.amount).toLocaleString('en-GB')} ${savedFact.budget.currency} · ${(budgetPeriods[savedFact.budget.period as keyof typeof budgetPeriods] ?? '').toLowerCase()}` : ''
+  const budgetPeriod = savedFact?.budget ? budgetPeriods[savedFact.budget.period as keyof typeof budgetPeriods] ?? '' : ''
+  const budgetAmount = savedFact?.budget ? `${Number(savedFact.budget.amount).toLocaleString('en-GB')} ${savedFact.budget.currency}` : ''
   const facts = profileFactValues(savedFact)
   const completeness = profileCompleteness(savedFact)
   const gaps = savedFact ? [
@@ -258,44 +259,49 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const degreeName = savedForView?.degree_goal ? degreeNames[savedForView.degree_goal] : ''
   const subjectName = chinese(savedForView?.intended_subject?.label ?? savedForView?.subject_goal)
   const destinationLine = destinationsText
+  const savedSchool = savedForView?.school?.entity_id ? findSchool(savedForView.school.entity_id) : undefined
   const stripCells = [
-    {label: en ? 'Degree' : '学位', value: degreeName},
-    {label: en ? 'Subject' : '专业', value: subjectName},
-    {label: en ? 'Destinations' : '意向地区', value: destinationLine},
-    {label: en ? 'Intake' : '入学', value: intakeText},
-    {label: en ? 'Budget' : '预算', value: budgetValue},
+    {label: en ? 'Degree' : '学位', value: degreeName, sub: ''},
+    {label: en ? 'Subject' : '专业', value: subjectName, sub: ''},
+    {label: en ? 'Destinations' : '意向地区', value: destinationLine, sub: savedForView?.destination_choices?.length ? (en?`${savedForView.destination_choices.length} countries`:`${savedForView.destination_choices.length} 个地区`):''},
+    {label: en ? 'Intake' : '入学', value: intakeText, sub: ''},
+    {label: en ? 'Budget' : '预算', value: budgetAmount, sub: budgetPeriod},
   ]
-  type FactRow = {label:string; value:string; source?:string; tone?:'brand'|'clay'}
+  type FactRow = {label:string; value:string; sub?:string; source?:string; tone?:'brand'|'clay'; strong?:boolean; action?:string}
   const recordSource = (documentId?:string|null) => documentId && profile?.documents.some(doc=>doc.document_id===documentId)
     ? (en?'From document':'来自文档') : (en?'Profile record':'资料记录')
-  const educationFacts:FactRow[] = (savedForView?.education_records?.length ? savedForView.education_records.flatMap(record=>[
+  const educationFacts:FactRow[] = savedForView?.education_records?.length ? savedForView.education_records.flatMap(record=>[
     {label:en?'Institution':'学校',value:record.institution,source:recordSource(record.source_document_id)},
-    {label:en?'Degree and result':'学位与成绩',value:[record.degree,record.grade_scale,record.dates].filter(Boolean).join(' · '),source:recordSource(record.source_document_id)},
+    {label:en?'Degree and result':'学位与成绩',value:[record.degree,record.grade_scale].filter(Boolean).join(' · '),sub:record.dates,source:recordSource(record.source_document_id),strong:true},
     ...(record.relevant_modules?[{label:en?'Relevant modules':'相关课程',value:record.relevant_modules,source:recordSource(record.source_document_id)}]:[]),
   ]) : [
-    {label:en?'Institution':'学校',value:chinese(savedForView?.school?.label)||chinese(factsFromNotes.institution),source:savedForView?.school?(conflict?sourceCheck:sourceYou):sourceNotes,tone:conflict?'clay':'brand'},
-    {label:en?'Degree and result':'学位与成绩',value:[factsFromNotes.degree,factsFromNotes.field,factsFromNotes.cgpa,factsFromNotes.grade,factsFromNotes.span].filter(Boolean).join(' · '),source:sourceNotes},
-  ])
+    {label:en?'Institution':'学校',value:chinese(savedForView?.school?.label)||chinese(factsFromNotes.institution),sub:savedSchool?.location.split(' · ').map(part=>t(part)).join(', '),source:savedForView?.school?(conflict?sourceCheck:sourceYou):sourceNotes,tone:conflict?'clay':'brand'},
+    {label:en?'Degree and result':'学位与成绩',value:[factsFromNotes.degree,factsFromNotes.field,factsFromNotes.cgpa,factsFromNotes.grade].filter(Boolean).join(' · '),sub:savedForView?.education||factsFromNotes.span||'',source:sourceNotes,strong:true},
+  ]
   educationFacts.splice(1,0,{label:en?'Prior major':'原专业',value:chinese(savedForView?.prior_major?.label),source:sourceYou})
-  if(savedForView?.education)educationFacts.push({label:en?'Education notes':'教育备注',value:savedForView.education,source:sourceYou})
   const testFacts:FactRow[] = savedForView?.test_scores?.length ? savedForView.test_scores.map(record=>({
-    label:record.test_name||record.test_type,value:[record.overall,...Object.entries(record.component_scores).map(([key,value])=>`${key}: ${value}`),record.test_date,record.scale].filter(Boolean).join(' · '),source:recordSource(record.source_document_id),
-  })) : [{label:en?'Test scores':'考试成绩',value:''}]
-  if(savedForView?.background)testFacts.push({label:en?'Grades and experience notes':'成绩与经历备注',value:savedForView.background,source:sourceYou})
+    label:record.test_name||record.test_type,
+    value:[record.overall,...Object.entries(record.component_scores).map(([key,value])=>`${key}: ${value}`)].filter(Boolean).join(' · '),
+    sub:[record.test_date,record.scale].filter(Boolean).join(' · '),source:recordSource(record.source_document_id),strong:true,
+  })) : [{label:en?'Test scores':'考试成绩',value:'',action:en?'Add a score to notes':'在备注中添加成绩'}]
   const languageFacts:FactRow[] = savedForView?.languages?.length ? savedForView.languages.map(record=>({
-    label:record.language,value:[record.level,record.level_note,record.certification].filter(Boolean).join(' · '),source:recordSource(record.source_document_id),
-  })) : [{label:en?'Languages':'语言',value:''}]
+    label:record.language,value:[record.level,record.level_note].filter(Boolean).join(' · '),sub:record.certification,source:recordSource(record.source_document_id),
+  })) : [{label:en?'Languages':'语言',value:'',action:en?'Add language notes':'添加语言备注'}]
   const goalFacts:FactRow[] = [
     {label:en?'Degree and subject':'学位与专业',value:[degreeName,subjectName].filter(Boolean).join(' · '),source:sourceYou},
     {label:en?'Destinations':'意向地区',value:destinationLine,source:sourceYou},
     {label:en?'Intake':'入学时间',value:intakeText,source:sourceYou},
     {label:en?'Preferences':'学习偏好',value:savedForView?.study_preferences??'',source:sourceYou},
   ]
-  function renderRows(rows:FactRow[],notesOnly=false) {
+  function renderRows(rows:FactRow[]) {
     return <div className={styles.rows}>{rows.map((row,index)=><div className={styles.row} key={`${row.label}-${index}`}>
       <span className={styles.rowLabel}>{row.label}</span>
-      <span className={styles.rowValue} data-empty={!row.value}>{row.value||<><i className={styles.missingDot}/>{notSet}<button type="button" className={styles.emptyAction} onClick={()=>setEditingProfile(true)}>{notesOnly?(en?'Add to notes':'添加到备注'):(en?'Add details':'添加详情')}</button></>}</span>
-      <span className={styles.rowSource} data-tone={row.tone}>{row.value&&row.source}</span>
+      <span className={styles.rowValue} data-empty={!row.value&&!row.sub}>
+        {row.value ? (row.strong?<b>{row.value}</b>:row.value) : row.sub ? null : row.action ? <><i className={styles.missingDot}/>{notSet}</> : '—'}
+        {row.sub?<span className={styles.rowSub}>{row.sub}</span>:null}
+        {!row.value&&row.action?<button type="button" className={styles.emptyAction} onClick={()=>setEditingProfile(true)}>{row.action}</button>:null}
+      </span>
+      <span className={styles.rowSource} data-tone={row.tone} data-document={row.source===(en?'From document':'来自文档')}>{(row.value||row.sub)?row.source:row.action?(en?'Needs you':'待填写'):''}</span>
     </div>)}</div>
   }
   function sectionHead(id:string,title:string) {
@@ -325,16 +331,19 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
         <div className={styles.columns}>
           <div className={styles.stack}>
             {factsView?<>
-              <ul className={styles.strip} aria-label={en?'Profile targets':'申请目标'}>{stripCells.map(cell=><li className={styles.stripCell} key={cell.label}><span className={styles.stripLabel}>{cell.label}</span><span className={styles.stripValue} data-empty={!cell.value}>{cell.value||notSet}</span></li>)}</ul>
+              <ul className={styles.strip} aria-label={en?'Profile targets':'申请目标'}>{stripCells.map(cell=><li className={styles.stripCell} key={cell.label}><span className={styles.stripLabel}>{cell.label}</span><span className={styles.stripValue} data-empty={!cell.value}>{cell.value||'—'}</span>{cell.sub?<span className={styles.stripSub}>{cell.sub}</span>:null}</li>)}</ul>
               <section className={styles.card} aria-labelledby="profile-education">
                 {sectionHead('profile-education',en?'Education':'教育背景')}
                 {renderRows(educationFacts)}
-                {conflict&&!conflictDismissed?<div className={styles.conflict} role="alert"><b>{en?'Check':'请核对'}</b><p>{en?`Your institution field says ${conflict.field}, while your notes refer to ${conflict.text}. Confirm which institution this record describes.`:`“学校”字段为 ${conflict.field}，备注提及 ${conflict.text}。请核对这条记录所属的学校。`}</p><div className={styles.conflictActions}><button onClick={()=>resolveConflict(conflict.text)}>{en?`Use ${conflict.text}`:`使用 ${conflict.text}`}</button><button onClick={()=>setConflictDismissed(true)}>{en?'Keep my field':'保留我的填写'}</button></div></div>:null}
+                {savedForView?.education&&<details className={styles.notes}><summary>{en?'Education notes':'教育备注'}</summary><p>{savedForView.education}</p></details>}
+                {conflict&&!conflictDismissed?<div className={styles.conflict} role="alert"><b>{en?'Check':'请核对'}</b><div><p>{en?`Your institution field says ${conflict.field}, while your notes refer to ${conflict.text}. Confirm which institution this record describes.`:`“学校”字段为 ${conflict.field}，备注提及 ${conflict.text}。请核对这条记录所属的学校。`}</p><div className={styles.conflictActions}><button onClick={()=>resolveConflict(conflict.text)}>{en?`Use ${conflict.text}`:`使用 ${conflict.text}`}</button><button onClick={()=>setConflictDismissed(true)}>{en?'Keep my field':'保留我的填写'}</button></div></div></div>:null}
               </section>
-              <section className={styles.card} aria-labelledby="profile-tests">{sectionHead('profile-tests',en?'Test scores':'考试成绩')}{renderRows(testFacts,true)}</section>
-              <section className={styles.card} aria-labelledby="profile-languages">{sectionHead('profile-languages',en?'Languages':'语言')}{renderRows(languageFacts,true)}</section>
+              <section className={styles.card} aria-labelledby="profile-tests">{sectionHead('profile-tests',en?'Test scores':'考试成绩')}{renderRows(testFacts)}
+                {savedForView?.background&&<details className={styles.notes}><summary>{en?'Grades and experience notes':'成绩与经历备注'}</summary><p>{savedForView.background}</p></details>}
+              </section>
+              <section className={styles.card} aria-labelledby="profile-languages">{sectionHead('profile-languages',en?'Languages':'语言')}{renderRows(languageFacts)}</section>
               <section className={styles.card} aria-labelledby="profile-goals">{sectionHead('profile-goals',en?'Goals':'目标')}{renderRows(goalFacts)}</section>
-              <section className={styles.card} aria-labelledby="profile-budget">{sectionHead('profile-budget',en?'Budget':'预算')}{renderRows([{label:en?'Budget per period':'周期预算',value:budgetValue,source:sourceYou}])}</section>
+              <section className={styles.card} aria-labelledby="profile-budget">{sectionHead('profile-budget',en?'Budget':'预算')}{renderRows([{label:en?(savedFact?.budget?.period==='year'?'Annual budget':savedFact?.budget?.period==='month'?'Monthly budget':'Budget'):(savedFact?.budget?.period==='year'?'年度预算':savedFact?.budget?.period==='month'?'月度预算':'预算'),value:budgetAmount,sub:budgetPeriod,source:sourceYou}])}</section>
             </>:<section className={styles.card} aria-labelledby="profile-experience">
               {sectionHead('profile-experience',en?'Experience':'个人经历')}
               {savedForView?.experiences?.length?savedForView.experiences.map(record=><article className={styles.experience} key={record.id}><p className={styles.experienceDate}>{record.dates||notSet}</p><div><h3>{record.role}</h3><span className={styles.experienceOrg}>{record.organisation}</span><p>{record.contribution}</p>{record.outcome?<p>{record.outcome}</p>:null}{record.evidence?<span className={styles.experienceEvidence}>{record.evidence}</span>:null}</div></article>):<>

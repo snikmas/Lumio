@@ -151,7 +151,8 @@ export default function ApplicationWorkspace() {
     })
     return()=>cancelAnimationFrame(frame)
   },[focusRequest])
-  const mobileNavOpen=mobileOpen&&layout.mobile
+  const drawerEnabled=layout.tablet&&['首页','我的资料','写作','审阅','指南'].includes(page)
+  const mobileNavOpen=mobileOpen&&drawerEnabled
   const modalOpen=assistantOpen&&layout.assistant.compact
   useEffect(()=>{
     if(assistantOpen||!assistantOpener.current)return
@@ -163,7 +164,7 @@ export default function ApplicationWorkspace() {
       launcher?.focus()
     }
   },[assistantOpen])
-  useEffect(()=>{if(!layout.mobile)setMobileOpen(false)},[layout.mobile])
+  useEffect(()=>{if(!drawerEnabled)setMobileOpen(false)},[drawerEnabled])
   useEffect(()=>{
     const dismiss=(event:PointerEvent)=>{if(accountRef.current&&!accountRef.current.contains(event.target as Node))accountRef.current.open=false;if(mobileMoreRef.current&&!mobileMoreRef.current.contains(event.target as Node))mobileMoreRef.current.open=false}
     document.addEventListener('pointerdown',dismiss)
@@ -329,13 +330,13 @@ export default function ApplicationWorkspace() {
   const sections: Partial<Record<WorkspacePage,string>> = {
     '首页': english?'Today':'今天',
     '我的资料': familyView==='experience'?(english?'Experience':'经历'):(english?'Facts':'基本资料'),
-    '写作': english?'Statements':'个人陈述',
-    '审阅': english?'Readers':'评审人',
-    '指南': english?'Chapters':'章节',
+    '写作': english?'Statement':'个人陈述',
+    '审阅': english?'Panel':'评审人',
+    '指南': english?'All chapters':'章节',
   }
   const section=sections[page]
   const pageTitle=english&&page==='我的资料'?'Profile':t(page)
-  return <ChineseDisplayProvider connection={w.connection}><div data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
+  return <ChineseDisplayProvider connection={w.connection}><div data-studio={section?true:undefined} data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${layout.sidebarWidth}px`} as CSSProperties}>
     <title>{t('{0} · 留学申请工作台', t(BRAND_NAME))}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}

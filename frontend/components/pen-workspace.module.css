@@ -82,7 +82,6 @@
 .shell :global(.sample-marker){background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-s);color:var(--ink2);font-size:12px;padding:3px 7px}
 .shell :global(.content-wrap),.shell :global(.page-content){width:100%;max-width:none;margin:0}
 .shell :global(.page-content){padding:22px 0 26px}
-.shell :global(.main-area:is([data-page="我的资料"],[data-page="写作"],[data-page="审阅"],[data-page="指南"]) .page-content){padding-top:26px}
 .shell :global(.page-content) .tabs{margin-bottom:0}
 .shell :global(.page-content) .tabs button{font-size:12.5px}
 .shell :global(.page-content) > :global(.page-heading),.shell :global(.page-content) > :global(.campus-heading){min-block-size:0;background:none;padding:4px 0 20px;border-radius:0;align-items:flex-end;margin:0 0 22px;isolation:auto;border-bottom:1px solid var(--line2)}
@@ -341,3 +340,61 @@
 .shell :global(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):where(:not([data-paper-field]))),.shell :global(select){min-height:44px;padding:10px 12px;font-size:14px}
 .shell .searchButton,.shell .bell,.shell .bell>button{min-width:44px;min-height:44px;width:44px;height:44px}
 @media(max-width:700px){.tabs{gap:4px 16px}.tabs button{font-size:13px}.shell :global(.topbar){gap:4px}.shell :global(.crumb){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Studio pages share the archive's page inset. Keep the toolbar full width. */
+.shell[data-studio]{
+  --studio-top:26px;
+  --studio-inset:34px;
+  --ink3:#8B8C7F;
+  --surface:var(--sheet);
+}
+.shell[data-studio] :global(.main-area){
+  padding:0 var(--studio-inset) 60px;
+  max-width:none;
+}
+.shell[data-studio] :global(.topbar){
+  height:64px;
+  min-height:64px;
+  margin:0 calc(-1 * var(--studio-inset));
+  padding:0 var(--studio-inset);
+}
+.shell[data-studio] :global(.main-area .page-content){
+  padding:var(--studio-top) 0 0;
+  max-width:1172px;
+}
+.shell[data-studio] :global([data-page="写作"] .page-content){max-width:1212px}
+.shell[data-studio] :global([data-page="指南"] .page-content){max-width:1132px}
+@media (min-width:701px) and (pointer:fine){
+  .shell[data-studio] :is(.searchButton,.bell,.bell>button){
+    min-width:34px;min-height:34px;width:34px;height:34px;
+  }
+  .shell[data-studio] .tabs{gap:24px}
+  .shell[data-studio] .tabs button{min-height:39px}
+}
+@media (max-width:1100px){
+  .shell[data-studio]{--studio-top:22px;--studio-inset:24px}
+  .shell[data-studio] :global(.main-area){padding-bottom:56px}
+}
+@media (min-width:701px) and (max-width:900px){
+  .shell[data-studio] :global(.main-area){margin-left:0}
+  .shell[data-studio] :global(.sidebar){display:none;width:248px}
+  .shell[data-studio] :global(.sidebar.mobile-open){display:flex;box-shadow:0 20px 60px #23251f33}
+  .shell[data-studio] :global(.mobile-nav-backdrop){
+    display:block;position:fixed;inset:0;z-index:20;border:0;background:#1e30254d;
+  }
+  .shell[data-studio] :global(.mobile-menu),
+  .shell[data-studio] :global(.mobile-nav-close){
+    display:grid;place-items:center;width:34px;height:34px;
+    border:0;border-radius:var(--r-s);background:transparent;color:var(--ink2);
+  }
+  .shell[data-studio] :global(.mobile-nav-close){position:absolute;right:10px;top:10px}
+}
+@media (max-width:700px){
+  .shell[data-studio] :global(.main-area){padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  .shell[data-studio] :global(.topbar-actions){gap:8px}
+}
+@media (max-width:640px){
+  .shell[data-studio]{--studio-top:14px;--studio-inset:14px}
+  .shell[data-studio] .agentName{display:none}
+  .shell[data-studio] .agentToggle{padding:0 8px}
+}

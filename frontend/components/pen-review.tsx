@@ -14,8 +14,8 @@ import {StudioHeading} from './studio-heading'
 const readers = [
   {key:'balanced',name:'Balanced',zh:'综合视角',art:'balanced',question:'What does the evidence establish?',questionZh:'现有证据能够说明什么？'},
   {key:'sceptical',name:'Sceptical',zh:'审慎视角',art:'sceptical',question:'Which claims need stronger support?',questionZh:'哪些说法需要更充分的支持？'},
-  {key:'opportunity',name:'Opportunity',zh:'机会视角',art:'opportunity',question:'Where could your experience lead?',questionZh:'你的经历可以延伸到哪里？'},
-  {key:'fit_story',name:'Fit and story',zh:'契合与叙事',art:'fit',question:'How do your goals connect to the programme?',questionZh:'你的目标与项目如何关联？'},
+  {key:'opportunity',name:'Opportunity',zh:'机会视角',art:'opportunity',question:'Where could this experience lead?',questionZh:'你的经历可以延伸到哪里？'},
+  {key:'fit_story',name:'Fit and story',zh:'契合与叙事',art:'fit',question:'How do your goals meet the programme?',questionZh:'你的目标与项目如何关联？'},
 ] as const
 
 type Assessment = responses.ResponseOf<typeof responses.AssessmentSchema>
@@ -52,7 +52,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
       <StudioHeading
         eyebrow={en?'Review · four readers':'审阅 · 四位读者'}
         title={en?<>Four readings,<br/>one record.</>:<>四种解读，<br/>一份记录。</>}
-        deck={en?"Four readers look at the same facts from different angles. Select a reader to see what stood out and which claims need more evidence.":'四位读者从不同方向阅读同一份资料。各自保留判断，综合结论呈现共识与分歧。'}
+        deck={en?"The panel reads the same facts from different directions. Verdicts stay separate — the synthesis only reports where they agree and where they don't.":'四位读者从不同方向阅读同一份资料。各自保留判断，综合结论呈现共识与分歧。'}
         metric={profile?`v${review?.source_versions.profile??profile.version}`:'—'}
         detail={<>{en?'profile version':'资料版本'}<br/>{review?.created_at?new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long'}).format(new Date(review.created_at)):(en?'not yet read':'尚未阅读')}</>}
       />
@@ -63,7 +63,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
         </button>)}
       </div>
       <div className={styles.readerBody}>
-        <article className={styles.readerMain}>
+        <article className={styles.readerMain} id="review-reader-article">
           <div className={styles.readerHead}>
             <img src={`/workspace/art/reader-${readers[reader].art}.webp`} alt=""/>
             <div className={styles.nameBlock}>
@@ -85,7 +85,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
             {current?.evidence?.length?<ul>{current.evidence.map((item,index)=><li key={index}><span className={styles.evidenceNumber}>{String(index+1).padStart(2,'0')}</span><div><p>{item.text}</p>{item.source_refs?.length?<em>{item.source_refs.slice(0,2).join(' · ')}</em>:null}</div></li>)}</ul>
               :<p className={styles.muted}>{en?'No evidence has been cited by this reader yet.':'这位读者还没有引用证据。'}</p>}
           </section>
-          <section className={styles.section}>
+          <section className={`${styles.section} ${styles.concernsSection}`}>
             <span className={styles.k}>{en?'CONCERNS':'疑问'}</span>
             {current?.concerns?.length?<ul className={styles.concerns}>{current.concerns.map((item,index)=><li key={index}>{item.text}</li>)}</ul>
               :<p className={styles.muted}>{en?'No concerns have been recorded.':'尚未记录疑问。'}</p>}
@@ -101,7 +101,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
             <div className={styles.railHead}><h3>{en?'All four readers':'四位读者'}</h3><span>{saved?.readers?.length??0} {en?'read':'已阅读'}</span></div>
             {readers.map((item,index)=>{
               const found=saved?.readers?.find(entry=>entry.perspective===item.key)
-              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>setReader(index)} aria-pressed={reader===index}>
+              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>{setReader(index);document.getElementById('review-reader-article')?.scrollIntoView({behavior:'smooth',block:'start'})}} aria-pressed={reader===index}>
                 <img src={`/workspace/art/reader-${item.art}.webp`} alt=""/>
                 <b>{en?item.name:item.zh}</b>
                 <span data-state={found?'assessed':'empty'}><i/>{found?(en?'Read':'已阅读'):(en?'Pending':'待评估')}</span>
@@ -112,6 +112,10 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
           <section className={styles.railCard}>
             <div className={styles.railHead}><h3>{en?'Synthesis':'综合结论'}</h3><span>{saved?(en?'kept open':'保留分歧'):(en?'pending':'待评估')}</span></div>
             <blockquote>{saved?.summary??(en?'The synthesis will appear after the panel reads your confirmed record.':'四位读者阅读已确认资料后，此处会显示综合结论。')}</blockquote>
+            {!saved&&<div className={styles.synthesisSplit}>
+              <div><span className={styles.k}>{en?'Agree':'共识'}</span><p>{en?'Awaiting the four readers.':'等待四位读者评估。'}</p></div>
+              <div><span className={styles.k}>{en?'Disagree':'分歧'}</span><p>{en?'Awaiting the four readers.':'等待四位读者评估。'}</p></div>
+            </div>}
           </section>
           <section className={styles.railCard}>
             <div className={styles.railHead}><h3>{en?'Before the deadlines':'截止前要做'}</h3><span>{saved?.actions?.length??0}</span></div>
@@ -125,9 +129,8 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
         </aside>
       </div>
       <div className={styles.actions}>
-        <p>{readError?(en?'Your profile could not be read, so the panel cannot cite it.':'暂时无法读取资料，审阅无法引用资料。'):(en?'A review is an opinion built from your own records. It does not predict admission.':'审阅是基于你自己记录的判断，不预测录取结果。')}</p>
+        <p>{readError?(en?'Your profile could not be read, so the panel cannot cite it.':'暂时无法读取资料，审阅无法引用资料。'):(en?'A review is an opinion built from your own record. It does not predict admission.':'审阅是基于你自己记录的判断，不预测录取结果。')}</p>
 
-        <button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>
       </div>
     </>}
 
@@ -138,6 +141,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
     </nav>
       <p className={styles.recordMeta}>{en?`Current profile v${profileVersion} · ${recorded} recorded facts · ${documents} documents`:`当前资料 v${profileVersion} · 已记录 ${recorded} 项事实 · ${documents} 份文档`}</p>
       {readError&&<p role="alert">{en?'Your current profile could not be read. Assessment versions below refer to their saved inputs.':'暂时无法读取当前资料。下方评估版本对应其已保存的输入。'}</p>}
+      {tab==='panel'&&<button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>}
       <AssessmentPanel key="profile_review" kind="profile_review" profileVersion={profile?.version} showResult={false} onSelected={setReview}/>
     </div>
 

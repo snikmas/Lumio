@@ -452,12 +452,12 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           <div className={styles.documentFooter}>
             <span><b>{words}</b> {copy('words', '词')}</span>
             <span className={styles.wordMeter} aria-hidden="true"><i style={{width:`${wordLimit ? Math.min(100,words/wordLimit*100) : 0}%`}}/></span>
-            <span>{copy(`${Math.max(1,Math.round(words/140))} min read`, `阅读约 ${Math.max(1,Math.round(words/140))} 分钟`)}</span>
+            <span>{copy(`${Math.ceil(words/140)} min read`, `阅读约 ${Math.ceil(words/140)} 分钟`)}</span>
             <span className={styles.footerSpacer}/>
-            <span>{copy('Not shared', '未分享')}</span>
             <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
             <details className={styles.moreActions}><summary>{copy('More', '更多')}</summary><div>
               <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>
+              <button type="button" className={styles.textButton} disabled={loading} onClick={()=>setDrawer('drafts')}>{copy('My drafts','我的文稿')}</button>
               {dirty&&!conflict&&<button type="button" className={styles.textButton} disabled={blocked} onClick={()=>draft?resetEditor(draft):fresh()}>{t('放弃未保存编辑')}</button>}
               {draft&&<button type="button" className={styles.textButton} onClick={()=>setDrawer('history')}><History size={12} aria-hidden="true"/>{t('历史版本')}</button>}
             </div></details>

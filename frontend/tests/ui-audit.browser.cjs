@@ -136,3 +136,70 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     return true
   }})
 })
+
+test('the five studio pages use the approved 810px layout and keep navigation reachable',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    const main=page.getByRole('main')
+    const drawer=main.locator('button[aria-controls="workspace-navigation"]')
+    async function checkHeading(){
+      const heading=main.getByRole('heading',{level:1})
+      await heading.waitFor()
+      await page.evaluate(()=>document.fonts.ready)
+      assert.equal((await heading.boundingBox()).x,24)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    async function oneRow(items,count){
+      await items.first().waitFor()
+      assert.equal(await items.count(),count)
+      const boxes=await items.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect()))
+      for(const [index,box] of boxes.entries()){
+        assert.equal(box.y,boxes[0].y)
+        assert.ok(box.width>100)
+        if(index)assert.ok(box.x>=boxes[index-1].right)
+      }
+    }
+    await main.getByRole('region',{name:'Your route',exact:true}).waitFor()
+    await checkHeading()
+    await drawer.click()
+    const dialog=page.getByRole('dialog')
+    await button(dialog,'Profile').waitFor()
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({state:'hidden'})
+    assert.ok(await drawer.evaluate(node=>node===document.activeElement))
+    await drawer.click()
+    await button(dialog,'Profile').click()
+    await dialog.waitFor({state:'hidden'})
+    await oneRow(main.getByRole('list',{name:'Profile targets'}).getByRole('listitem'),5)
+    await checkHeading()
+    for(const width of [981,1101,1280]){
+      await page.setViewportSize({width,height:1000})
+      const targets=main.getByRole('list',{name:'Profile targets'})
+      const labels=targets.getByRole('listitem').locator('span:first-child')
+      await page.waitForFunction(()=>document.querySelector('main h1').getBoundingClientRect().x>=232)
+      assert.equal(await labels.count(),5)
+      assert.ok(await labels.evaluateAll(nodes=>nodes.every(node=>
+        node.clientHeight<=Math.ceil(parseFloat(getComputedStyle(node).lineHeight))&&node.scrollWidth<=node.clientWidth
+      )),`Target labels must fit one line at ${width}px`)
+    }
+    await page.setViewportSize({width:810,height:1000})
+    await page.goto(origin+'/#writing')
+    const title=main.getByRole('textbox',{name:'Draft title'})
+    await title.waitFor()
+    await checkHeading()
+    const library=await main.getByRole('region',{name:'Drafts',exact:true}).boundingBox()
+    assert.ok((await title.boundingBox()).y>library.y+library.height)
+    await page.goto(origin+'/#review')
+    await oneRow(main.getByRole('tablist',{name:'Readers'}).getByRole('tab'),4)
+    await checkHeading()
+    await page.goto(origin+'/#guide')
+    await main.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
+    await checkHeading()
+    const last=await button(main,/After you apply/).boundingBox()
+    assert.ok((await main.getByRole('complementary').boundingBox()).y>=last.y+last.height)
+    assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+  },{width:810,intercept:async(route,url)=>{
+    if(!['/api/writing','/api/assessments'].includes(url.pathname))return false
+    await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
+    return true
+  }})
+})

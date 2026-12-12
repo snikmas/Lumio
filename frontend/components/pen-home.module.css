@@ -266,7 +266,7 @@
 }
 .stop[data-state="untracked"] .node { color: var(--ink3); background: var(--paper); }
 
-.applications{margin-top:22px;overflow-wrap:anywhere}
+.applications{scroll-margin-top:88px;margin-top:22px;overflow-wrap:anywhere}
 .applicationHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .applicationHeading h2{font:450 20px/1.3 var(--home-display)}
 .home .applicationCounts{margin-top:5px;font:400 12px/1.5 var(--home-body);color:var(--ink3)}

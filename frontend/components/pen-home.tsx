@@ -427,6 +427,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     ??(en?'No pending task is recorded in the data read here. Check Plan for application details.':'已读取的记录中没有待办事项，请在规划页核对申请详情。')
 
   const dateLine=today?new Intl.DateTimeFormat(en?'en-GB':'zh-CN',{weekday:'long',day:'numeric',month:'long'}).format(today):''
+  const applicationsRef=useRef<HTMLElement>(null)
   const datesRef=useRef<HTMLElement>(null)
   const intake=activeApp?.target.intake||values.intake_goal
   const dateSummary=overdueDates.length
@@ -450,6 +451,12 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         </p>
         <h1>{greeting}{name?`${en?', ':'，'}${firstName(name)}`:''}{en?'.':'。'}</h1>
         <div className={styles.summary}>
+          {journey.status==='ready'&&journey.applications.length>0&&<>
+            <button onClick={()=>{
+              applicationsRef.current?.scrollIntoView({block:'start'})
+              applicationsRef.current?.focus({preventScroll:true})
+            }}>{en?`${journey.applications.length} ${journey.applications.length===1?'application':'applications'}`:`${journey.applications.length} 份申请`}</button> ·{' '}
+          </>}
           {readNote??gapsPhrase}{' · '}
           <button data-alert={overdueDates.length>0} onClick={()=>{
             datesRef.current?.scrollIntoView({block:'center'})
@@ -485,23 +492,6 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         {intake&&<span className={styles.caption}>{intake}</span>}
       </div>
     </section>
-
-    {journey.status==='ready'&&journey.applications.length>0&&<section className={styles.applications} aria-label={en?'Application overview':'申请概览'}>
-      <div className={styles.applicationHeading}>
-        <h2>{en?'Your applications':'你的申请'}</h2>
-        <button className={styles.quiet} onClick={explore}>{en?'Keep exploring':'继续探索'}<ArrowRight size={13} aria-hidden="true"/></button>
-      </div>
-      <p className={styles.applicationCounts}>{en?`${counts.admissions} ongoing admissions · ${counts.funding} funding ${counts.funding===1?'application':'applications'}`:`${counts.admissions} 份进行中的入学申请 · ${counts.funding} 份资助申请`}{' · '}{overviewSavedPending?(en?'Saved options loading':'正在读取收藏'):overviewSavedFailed?(en?'Saved options unavailable':'收藏未能读取'):(en?`${savedOptionCount} saved options`:`${savedOptionCount} 个收藏选项`)}</p>
-      <ul className={styles.applicationCards}>{journey.applications.map(app=>{
-        const action=homeNextAction(app,(plans.data??[]).find(item=>item.application_id===app.application_id),day)
-        return <li key={app.application_id} data-selected={app.application_id===activeApp?.application_id}>
-          <p className={styles.applicationState}>{app.application_kind==='scholarship'?(en?'Funding':'资助'):(en?'Admission':'入学')}{' · '}{homeApplicationState(app,en)}</p>
-          <button className={styles.applicationName} onClick={()=>onOpenAction(app.application_id,action.requirementId)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}<ArrowRight size={14} aria-hidden="true"/></button>
-          <p>{action.text}</p>
-          {journey.applications.length>1&&<button className={styles.quiet} aria-pressed={app.application_id===activeApp?.application_id} onClick={()=>onSelectApplication(app.application_id)}>{en?'Show roadmap':'查看路线图'}</button>}
-        </li>
-      })}</ul>
-    </section>}
 
     <div className={styles.grid}>
       <section className={styles.journey} aria-label={en?'Your route':'申请路线'}>
@@ -619,6 +609,23 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         </section>
       </aside>
     </div>
+
+    {journey.status==='ready'&&journey.applications.length>0&&<section ref={applicationsRef} tabIndex={-1} className={styles.applications} aria-label={en?'Application overview':'申请概览'}>
+      <div className={styles.applicationHeading}>
+        <h2>{en?'Your applications':'你的申请'}</h2>
+        <button className={styles.quiet} onClick={explore}>{en?'Keep exploring':'继续探索'}<ArrowRight size={13} aria-hidden="true"/></button>
+      </div>
+      <p className={styles.applicationCounts}>{en?`${counts.admissions} ongoing admissions · ${counts.funding} funding ${counts.funding===1?'application':'applications'}`:`${counts.admissions} 份进行中的入学申请 · ${counts.funding} 份资助申请`}{' · '}{overviewSavedPending?(en?'Saved options loading':'正在读取收藏'):overviewSavedFailed?(en?'Saved options unavailable':'收藏未能读取'):(en?`${savedOptionCount} saved options`:`${savedOptionCount} 个收藏选项`)}</p>
+      <ul className={styles.applicationCards}>{journey.applications.map(app=>{
+        const action=homeNextAction(app,(plans.data??[]).find(item=>item.application_id===app.application_id),day)
+        return <li key={app.application_id} data-selected={app.application_id===activeApp?.application_id}>
+          <p className={styles.applicationState}>{app.application_kind==='scholarship'?(en?'Funding':'资助'):(en?'Admission':'入学')}{' · '}{homeApplicationState(app,en)}</p>
+          <button className={styles.applicationName} onClick={()=>onOpenAction(app.application_id,action.requirementId)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}<ArrowRight size={14} aria-hidden="true"/></button>
+          <p>{action.text}</p>
+          {journey.applications.length>1&&<button className={styles.quiet} aria-pressed={app.application_id===activeApp?.application_id} onClick={()=>onSelectApplication(app.application_id)}>{en?'Show roadmap':'查看路线图'}</button>}
+        </li>
+      })}</ul>
+    </section>}
 
     <section ref={datesRef} tabIndex={-1} className={styles.attention} aria-label="Application attention and dates">
       {journey.status==='ready'&&journey.applications.length>0&&<div>

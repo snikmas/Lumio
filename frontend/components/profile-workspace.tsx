@@ -75,7 +75,7 @@ function majorOptions(query: string) {
   return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: t("专业代码 {0}", major.source.code)}))
 }
 
-export function Profile({workspace: w, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:ReactNode; onAsk?:()=>void}) {
+export function Profile({workspace: w, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:(counts:{Experience:number;Documents:number})=>ReactNode; onAsk?:()=>void}) {
   const chinese = useAcademicLabel()
   const en=currentLanguage()==='en'
   const [editingProfile,setEditingProfile]=useState(false)
@@ -326,7 +326,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     {!profile && !readError && <p role="status">{t("正在读取资料…")}</p>}
     {profile && fields && <>
       {!editingProfile&&<StudioHeading eyebrow={en?'Profile · knowledge library':'个人资料 · 知识库'} title={en?'Your record.':'你的个人记录。'} deck={en?'Check where each fact came from and resolve differences with your notes. Explore, Writing, Review and Funding use this record.':'一份记录，每条信息都有来源——由你填写，或由文档佐证。探索、写作、审阅与资助都会读取这里的资料。'} metric={`${completeness}%`} detail={<>{en?`${8-gaps.length} of 8 facts`:`8 项信息中已填写 ${8-gaps.length} 项`}<br/>{en?`Profile version ${profile.version}`:`资料版本 ${profile.version}`}</>}/>}
-      {tabs}
+      {tabs?.({Experience:savedForView?.experiences?.length??0,Documents:docCount})}
       <div className={styles.view} hidden={editingProfile}>
         <div className={styles.columns}>
           <div className={styles.stack}>

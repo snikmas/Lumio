@@ -22,7 +22,7 @@ const chapters = [
   },
   {
     id:'programme', title:'Choosing programmes', category:'Shortlisting',
-    description:'Compare official entry requirements, course structure and deadlines before building your shortlist.',
+    description:'Compare official entry requirements, course structure and deadlines before you build a shortlist.',
     article:'Read requirements without filling the gaps yourself',
     sections:[
       {title:'Compare like with like', text:'Use Explore to narrow the university directory by destination and degree. Compare the qualification, intake and subject—not just programme names. For a taught degree, inspect modules, project work and placement arrangements. For research, check supervision and funding conditions.'},
@@ -114,7 +114,8 @@ function readChapter() {
   }
 }
 
-export default function GuidePage({initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
+export default function GuidePage({onCategoryChange,initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
+  onCategoryChange?:(category:string|null)=>void
   initialChapter?: ChapterId|null
   onAsk: () => void
   workspace: Workspace
@@ -170,6 +171,7 @@ export default function GuidePage({initialChapter,workspace, onNavigate, onOpenA
     }
   }
   const chapter=chapters.find(item=>item.id===selected)
+  useEffect(()=>{onCategoryChange?.(chapter?.category??null)},[chapter,onCategoryChange])
   const chapterIndex=chapters.findIndex(item=>item.id===selected)
   const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
   return <div className={`page-content ${styles.guide}`}>
@@ -187,7 +189,7 @@ export default function GuidePage({initialChapter,workspace, onNavigate, onOpenA
       eyebrow="Guide · Five chapters"
       headingRef={headingRef}
       title={<>The application guide<span aria-hidden="true">.</span></>}
-      deck="Practical guidance for each stage of the journey. It describes what this workspace can and cannot do and where you still have to check the institution’s own page."
+      deck="Practical guidance for each stage of the journey. It describes what this workspace can and cannot do — and where you still have to check the institution's own page."
       metric={sectionCount}
       detail={<>sections<br/>read in any order</>}
     />

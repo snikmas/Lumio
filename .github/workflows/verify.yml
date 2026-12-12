@@ -1,0 +1,51 @@
+name: Verify application
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  python:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get update && sudo apt-get install -y libseccomp2 python3-pil poppler-utils fontconfig fonts-noto-cjk libreoffice-writer
+      - run: uv sync --frozen
+      - run: uv run --frozen ruff check src scripts
+      - run: uv run --frozen mypy src scripts
+      - name: Evaluate offline agent recovery, consent and authority boundaries
+        run: uv run --frozen pytest -q tests/test_offline_journey.py tests/test_agent_gmail_drafts.py tests/test_portal_assistant.py
+      - name: Run remaining Python tests
+        run: uv run --frozen pytest -q --ignore=tests/test_offline_journey.py --ignore=tests/test_agent_gmail_drafts.py --ignore=tests/test_portal_assistant.py
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.1
+      - run: uv sync --frozen
+      - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium
+        working-directory: frontend
+      - run: pnpm typecheck && pnpm build && node --test --test-concurrency=2 tests/*.test.cjs
+        working-directory: frontend
+      - name: Verify served navigation and a fresh synthetic application
+        run: |
+          .venv/bin/python scripts/lumio.py run --workspace "$RUNNER_TEMP/fixture" --provider fixture --fixtures-dir tests/fixtures/programmes &
+          server=$!
+          trap 'kill -INT "$server" || true' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
+          cd frontend
+          JINGDONG_NAVIGATION_QA_URL=http://127.0.0.1:3000 node --test tests/ui-audit.browser.cjs
+          node --test tests/empty-application.fixture.cjs

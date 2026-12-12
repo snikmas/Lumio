@@ -11,10 +11,11 @@ type SavedItem = responses.ResponseOf<typeof responses.SavedItemSchema>
 export type WritingTarget = Pick<SavedItem['snapshot'], 'opportunity_id' | 'name' | 'kind'>
 type Selection =
   | {single: true; value: WritingTarget | null; onChange: (target: WritingTarget | null) => void}
-  | {single?: false; value: string[]; onChange: (ids: string[]) => void}
+  | {single?: false; value: string[]; onChange: (ids: string[]) => void; onAvailable: (ids: ReadonlySet<string>) => void}
 
 export function AssessmentOpportunities(props: Selection & {disabled?: boolean}) {
   const {disabled, single, value, onChange} = props
+  const onAvailable = single ? undefined : props.onAvailable
   const en = currentLanguage() === 'en'
   const group = useId()
   const [saved, setSaved] = useState<SavedItem[]>([])
@@ -25,11 +26,15 @@ export function AssessmentOpportunities(props: Selection & {disabled?: boolean})
     let current = true
     setLoading(true)
     setError('')
-    void api('/saved', responses.SavedItemListSchema).then(result => {if (current) setSaved(result)})
+    void api('/saved', responses.SavedItemListSchema).then(result => {
+      if (!current) return
+      setSaved(result)
+      onAvailable?.(new Set(result.map(item => item.opportunity_id)))
+    })
       .catch(cause => {if (current) setError(cause instanceof Error ? cause.message : 'Saved options could not be read.')})
       .finally(() => {if (current) setLoading(false)})
     return () => {current = false}
-  }, [reload])
+  }, [reload, onAvailable])
   if (single && !loading && !error && !saved.length && !value) return null
   const options = saved.map(item => {
     const {name, kind, target} = item.current ?? item.snapshot

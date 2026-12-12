@@ -8,7 +8,7 @@ import { ProfileDocuments } from './profile-documents'
 import { useAcademicLabel } from '@/lib/academic-names'
 import { countryLabel } from '@/lib/catalogue'
 import {
-profileCompleteness,profileFactValues,adoptProfile,confirmSavedProfile,emptyReference,hasProfileEdits,intakeLabel,
+profileCompleteness,profileFactValues,adoptProfile,confirmSavedProfile,emptyReference,editedProfileFields,intakeLabel,
 receiveProfile,saveProfileFields,startEditor,validateProfileDraft,
 type Editor,
 type ProfileDraft,type ProfileErrors,type ProfileFields
@@ -81,7 +81,12 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const en=currentLanguage()==='en'
   const [editingProfile,setEditingProfile]=useState(false)
   const [editSection, setEditSection] = useState('profile-education')
-  const notesOnly = section === 'facts' && (editSection === 'profile-tests' || editSection === 'profile-languages')
+  const [editor, setEditor] = useState<Editor | null>(null)
+  const changed = editor ? editedProfileFields(editor) : []
+  const dirty = changed.length > 0
+  const pendingFacts = changed.some(key => key !== 'background')
+  const notesOnly = section === 'facts' && !pendingFacts && (editSection === 'profile-tests' || editSection === 'profile-languages')
+  const showFacts = pendingFacts || (section === 'facts' && !notesOnly)
   const editorHeading = useRef<HTMLHeadingElement>(null)
   const notesInput = useRef<HTMLTextAreaElement>(null)
   const backgroundInput = useRef<HTMLTextAreaElement>(null)
@@ -90,7 +95,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const returnTo = useRef<HTMLButtonElement | null>(null)
   function openEditor(id: string, button: HTMLButtonElement) {
     returnTo.current = button
-    const keepFullEditor = dirty && !notesOnly && (id === 'profile-tests' || id === 'profile-languages')
+    const keepFullEditor = pendingFacts && (id === 'profile-tests' || id === 'profile-languages')
     setEditSection(keepFullEditor ? 'profile-background' : id)
     setEditingProfile(true)
   }
@@ -107,7 +112,6 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     target?.focus()
     target?.scrollIntoView({block: 'center'})
   }, [editSection, editingProfile, notesOnly])
-  const [editor, setEditor] = useState<Editor | null>(null)
   const [readError, setReadError] = useNotice()
   const [notice, setNotice] = useNotice()
   const [reportedErrors, setErrors] = useState<ProfileErrors>({})
@@ -116,7 +120,6 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const manualReload = useRef(false)
   const loadSequence = useRef(0)
   const mounted = useRef(false)
-  const dirty = editor !== null && hasProfileEdits(editor)
 
   useEffect(() => {onDirtyChange?.(dirty)}, [dirty, onDirtyChange])
   useEffect(() => () => onDirtyChange?.(false), [onDirtyChange])
@@ -431,6 +434,9 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
       </div>
       {editingProfile&&<div className={styles.editHeading}><h2 ref={editorHeading} tabIndex={-1} className={styles.editTitle}>{notesOnly ? (en ? 'Edit shared notes' : '编辑共用备注') : section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit profile facts':'编辑个人资料')}</h2><button type="button" className={styles.outlineBtn} onClick={()=>setEditingProfile(false)}>{en?'View saved profile':'查看已保存资料'}</button></div>}
       <form hidden={!editingProfile} className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
+        {section === 'experience' && pendingFacts && <p role="status" className={styles.help}>{en
+          ? 'You also have unsaved changes in Facts. Saving will confirm both your experience and the profile fields below.'
+          : '基本资料中还有未保存的修改。保存时将同时确认个人经历和下方的基本资料。'}</p>}
         {notesOnly && <fieldset disabled={inputsBlocked}>
           <legend>{en ? 'Tests, languages and experience' : '考试、语言和经历'}</legend>
           <label className={styles.experienceField}>{labels.background}
@@ -442,7 +448,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
             : '这段备注也会显示在个人经历中。请填写考试名称、成绩和日期，或语言水平。已有文档记录会单独保留。'}</p>
         </fieldset>}
         {section==='experience'&&<fieldset disabled={inputsBlocked}><legend>{en?'Experience & achievements':'经历与成就'}</legend><p className={styles.help}>{en?'Record research, work, projects, volunteering and achievements. Include your role, dates, contribution and results.':'记录科研、工作、项目、志愿服务与成就，注明角色、日期、贡献和结果。'}</p><label className={styles.experienceField}>{en?'Your experience':'个人经历'}<textarea rows={12} value={fields.background} maxLength={4000} onChange={event=>edit('background',event.target.value)}/></label><p className={styles.help}>{en?'These notes remain in your confirmed profile. They are not automatically sent to a model.':'这些笔记保存在已确认资料中，不会自动发送给模型。'}</p></fieldset>}
-        <fieldset disabled={inputsBlocked} hidden={section==='experience'||notesOnly}>
+        <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
           <legend>{t("我的教育经历")}</legend>
           <div className={styles.grid}>
             <ProfileLookup label={labels.school} value={fields.school} search={schoolOptions} suggestions={schoolSuggestions}
@@ -459,16 +465,16 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               </label>
               <small id="profile-education-help" className={styles.help}>{t("例如：目前本科大三，预计 2028 年 6 月毕业；也可补充交换或其他学习经历。")}</small>
             </div>
-            <div className={styles.wide}>
+            {section === 'facts' && <div className={styles.wide}>
               <label>{labels.background}
                 <textarea ref={backgroundInput} value={fields.background} rows={3} maxLength={4000} aria-describedby="profile-background-help"
                   onChange={event => edit('background', event.target.value)}/>
               </label>
               <small id="profile-background-help" className={styles.help}>{t("例如：GPA 3.6/4.0、雅思 7.0，以及相关课程、项目、科研或实习。成绩请注明满分或评分标准。")}</small>
-            </div>
+            </div>}
           </div>
         </fieldset>
-        <fieldset disabled={inputsBlocked} hidden={section==='experience'||notesOnly}>
+        <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
           <legend>{t("我的申请意向")}</legend>
           <div className={styles.grid}>
             <label>{labels.degree_goal}
@@ -516,7 +522,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
             </div>
           </div>
         </fieldset>
-        <fieldset disabled={inputsBlocked} hidden={section==='experience'||notesOnly}>
+        <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
           <legend>{t("预算（选填）")}</legend>
           <label className={styles.budgetToggle}>
             <input type="checkbox" ref={budgetInput} checked={fields.budget !== null} onChange={event => edit('budget',

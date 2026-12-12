@@ -8,15 +8,18 @@ import styles from './pen-workspace.module.css'
 
 type Topic = {id: ChapterId | 'agent'; title: string; body: string}
 
-export default function PenHelp({onGuide, onSettings}: {
+type Feedback = {category: number; message: string}
+
+export default function PenHelp({feedback, onFeedback, onGuide, onSettings}: {
+  feedback: Feedback
+  onFeedback: (draft: Feedback) => void
   onGuide: (chapter: ChapterId) => void
   onSettings: () => void
 }) {
   const language = currentLanguage()
   const en = language === 'en'
   const [query, setQuery] = useState('')
-  const [category, setCategory] = useState(0)
-  const [message, setMessage] = useState('')
+  const {category, message} = feedback
   const [notice, setNotice] = useState<'copied' | 'manual' | null>(null)
   const messageRef = useRef<HTMLTextAreaElement>(null)
   const chapters = guideChapters(language)
@@ -86,15 +89,15 @@ export default function PenHelp({onGuide, onSettings}: {
         <h2>{en?'Help us make Lumio better':'帮助我们改进知渡'}</h2>
         <p>{en?'Describe what happened and what you expected. Leave private information out.':'请描述实际情况和预期结果，避免填写隐私信息。'}</p>
         <label>{en?'Category':'类别'}
-          <select value={category} onChange={event=>{setCategory(event.target.selectedIndex);setNotice(null)}}>
+          <select value={category} onChange={event=>{onFeedback({message, category:event.target.selectedIndex});setNotice(null)}}>
             {categories.map((value,index)=><option key={value} value={index}>{value}</option>)}
           </select>
         </label>
         <label>{en?'Your message':'反馈内容'}
-          <textarea required ref={messageRef} value={message} onChange={event=>{setMessage(event.target.value);setNotice(null)}} rows={7}
+          <textarea required ref={messageRef} value={message} onChange={event=>{onFeedback({category, message:event.target.value});setNotice(null)}} rows={7}
             placeholder={en?'What would you like us to know?':'请填写你的反馈'}/>
         </label>
-        <p>{en?'This form only copies feedback. Share it yourself after copying.':'此表单只会复制反馈，复制后请自行分享。'}</p>
+        <p>{en?'Feedback is copied only. Your draft stays here until you reload or close this tab.':'此表单只会复制反馈。刷新或关闭此标签页后，反馈草稿会清空。'}</p>
         <button className="primary-button" disabled={!message.trim()}><Copy size={15} aria-hidden="true"/>{en?'Copy feedback':'复制反馈'}</button>
         {notice&&<p role="status">{notice==='copied'
           ? en?'Feedback copied. Nothing has been sent.':'反馈已复制，尚未发送。'

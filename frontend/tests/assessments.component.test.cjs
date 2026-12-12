@@ -394,3 +394,38 @@ test('Successful profile review focuses the actual result and preserves the inpu
     assert.equal(state.dispatches,1)
   },{width:390})
 })
+
+test('Matches drops four removed historical selections before enabling the current shortlist', async()=>{
+  const ids = [3,4,5,6].map(number=>courseId.slice(0,-1)+number)
+  const previous = record('matches',{id:'old-comparison', ids, status:'succeeded'})
+  await scenario(async(page,state)=>{
+    await page.getByRole('article',{name:'Saved assessment result'}).waitFor()
+    const option = page.getByRole('checkbox',{name:course.name,exact:true})
+    await option.waitFor()
+    assert(await option.isEnabled())
+    const preview = button(page,'Preview new assessment')
+    assert(await preview.isDisabled())
+    await page.getByText(/4 previous selections are no longer saved/).waitFor()
+    await option.press('Space')
+    await preview.press('Enter')
+    await consent(page).and(page.locator(':enabled')).waitFor()
+    assert.deepEqual(state.requests.map(request=>request.body.opportunity_ids), [[courseId]])
+    assert.equal(state.dispatches,0)
+    assert.deepEqual(state.records[1],previous)
+  },{matches:true, history:[previous], width:390})
+})
+
+test('Matches keeps valid selections and requires a fresh preview when one source is removed', async()=>{
+  const previous = record('matches',{id:'old-preview', ids:[courseId, 'removed']})
+  await scenario(async(page,state)=>{
+    await page.getByText(/1 previous selection is no longer saved/).waitFor()
+    assert(await page.getByRole('checkbox',{name:course.name,exact:true}).isChecked())
+    assert(await consent(page).isDisabled())
+    assert(await button(page,'Run assessment').isDisabled())
+    await button(page,'Preview new assessment').click()
+    await consent(page).and(page.locator(':enabled')).waitFor()
+    assert.deepEqual(state.requests.map(request=>request.body.opportunity_ids), [[courseId]])
+    assert.equal(await consent(page).isChecked(),false)
+    assert.equal(state.dispatches,0)
+  },{matches:true, history:[previous]})
+})

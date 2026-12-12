@@ -120,6 +120,7 @@ export default function ApplicationWorkspace() {
   useEffect(()=>{if(page==='设置')setAssistantOpen(false)},[page])
   const [exploreView,updateExplore]=useCatalogueViewState('explore')
   const [starterChapter,setStarterChapter]=useState<ChapterId|null>(null)
+  const [feedback,setFeedback]=useState({message:'',category:0})
   const [familyView,setFamilyState]=useState('')
   function setFamilyView(value:string){
     setFamilyState(value)
@@ -469,7 +470,7 @@ export default function ApplicationWorkspace() {
          <div className={pen.settingsBody}>
            <div hidden={familyView==='notifications'||familyView==='help'}><WorkspaceSettings language={language} onLanguageChange={switchLanguage} timezone={deadlines.inbox?.settings.timezone} section={familyView==='agent'?'agent':'general'} onOpenAssistant={openAssistant} onDirtyChange={navigation.onSettingsDirtyChange} appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset} layoutStorageUnavailable={layout.storageUnavailable}/></div>
            {familyView==='notifications'&&<PenNotifications notifications={deadlines} onOpen={openReminderRecord}/>}
-           {familyView==='help'&&<PenHelp onGuide={chapter=>{if(changePage('指南',undefined,false))setStarterChapter(chapter)}} onSettings={()=>{if(changePage('设置'))setFamilyView('agent')}}/>}
+           {familyView==='help'&&<PenHelp feedback={feedback} onFeedback={setFeedback} onGuide={chapter=>{if(changePage('指南',undefined,false))setStarterChapter(chapter)}} onSettings={()=>{if(changePage('设置'))setFamilyView('agent')}}/>}
          </div>
        </div>:<GuidePage breadcrumb={guideCrumb} allChapters={section} initialChapter={starterChapter} workspace={w} onAsk={openAssistant} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>

@@ -67,11 +67,14 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
 }) {
   const en = currentLanguage() === 'en'
   const flow = useAssessments(kind, draftId)
-  const [opportunities, setOpportunities] = useState<string[]>([])
+  const [available, setAvailable] = useState<ReadonlySet<string> | null>(null)
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [consent, setConsent] = useState(false)
   const result = useRef<HTMLDivElement>(null)
   const focusRun = useRef(false)
   const record = flow.selected
+  const opportunities = selectedIds.filter(id => available?.has(id))
+  const removed = available ? selectedIds.length - opportunities.length : 0
   const selectionKey = [...opportunities].sort().join(',')
   const previewKey = record?.inputs.opportunities.map(item => item.id).sort().join(',') ?? ''
   const selectionChanged = !draftId && selectionKey !== previewKey
@@ -85,7 +88,7 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
   const canConsent = !blocked && !stale && !selectionChanged
 
   useEffect(() => {onSelected?.(record)}, [record, onSelected])
-  useEffect(() => {setOpportunities(record?.inputs.opportunities.map(item => item.id) ?? [])}, [record?.assessment_id])
+  useEffect(() => {setSelectedIds(record?.inputs.opportunities.map(item => item.id) ?? [])}, [record?.assessment_id])
   useEffect(() => {setConsent(false)}, [record, selectionKey, profileVersion, draftVersion, briefVersion, disabled])
   useEffect(() => {
     if (!focusRun.current || flow.busy) return
@@ -127,12 +130,15 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
     <h2>{title}</h2>
     <p>{en ? 'Assessments use confirmed saved facts and selected sources. They are opinions and do not predict admission.'
       : '评估基于已确认的资料和所选来源，仅供参考，无法预测录取结果。'}</p>
-    {!draftId && <AssessmentOpportunities value={opportunities} onChange={setOpportunities} disabled={blocked}/>}
+    {!draftId && <AssessmentOpportunities value={opportunities} onChange={setSelectedIds} onAvailable={setAvailable} disabled={blocked}/>}
+    {removed > 0 && <p role="status">{en
+      ? `${removed} previous ${removed === 1 ? 'selection is' : 'selections are'} no longer saved and will be excluded from new previews. The original assessment is still in history.`
+      : `之前选择的 ${removed} 个项目已不在收藏中，新预览会排除这些项目。原始评估仍保留在历史记录中。`}</p>}
     {disabled && <p role="status">{en ? 'Save your current text and writing brief, and resolve any save conflict before previewing.'
       : '请先保存正文和写作要求，并解决保存冲突后再预览。'}</p>}
     {kind === 'matches' && !opportunities.length && <p>{en ? 'Choose at least one option to preview the comparison.' : '请至少选择一个项目以预览比较内容。'}</p>}
     <div className={styles.actions}>
-      <button type="button" className="primary-button" disabled={blocked || (kind === 'matches' && !opportunities.length)}
+      <button type="button" className="primary-button" disabled={blocked || (kind === 'matches' && !opportunities.length) || (!draftId && !available && Boolean(previewKey))}
         onClick={() => {setConsent(false); void flow.preview(opportunities)}}>
         {en ? (record ? 'Preview new assessment' : 'Preview assessment') : (record ? '预览新评估' : '预览评估')}
       </button>

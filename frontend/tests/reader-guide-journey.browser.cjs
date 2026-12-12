@@ -262,3 +262,24 @@ test('General settings explain local preferences and save the selected language 
     assert.deepEqual(mutations(requests),[])
   },{...phone,hash:'settings'})
 })
+
+test('Help keeps unsent feedback through a Guide round trip only in workspace memory', options, async()=>{
+  await withReviewFixture(async(page,{requests,reload})=>{
+    const draft='A synthetic question about selecting my course'
+    const category=page.getByRole('combobox',{name:'Category'})
+    const message=page.getByRole('textbox',{name:'Your message'})
+    await category.selectOption({label:'Design feedback'})
+    await message.fill(draft)
+    await button(page,/Find the right course/).press('Enter')
+    await heading(page,'Read requirements without filling the gaps yourself').waitFor()
+    await page.goBack()
+    await message.waitFor()
+    assert.equal(await message.inputValue(),draft)
+    assert.equal(await category.inputValue(),'1')
+    await reload()
+    await message.waitFor()
+    assert.equal(await message.inputValue(),'')
+    assert.equal(await category.inputValue(),'0')
+    assert.deepEqual(mutations(requests),[])
+  },{...phone, hash:'settings/help'})
+})

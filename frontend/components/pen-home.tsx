@@ -3,7 +3,8 @@
 import * as responses from '@/lib/response-schemas'
 
 import {ArrowRight,CalendarDays,Check,Files,Lock} from 'lucide-react'
-import {useEffect,useRef,useState} from 'react'
+import CompanionArt from './companion-art'
+import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {useAcademicLabel,useApplicationLabel} from '@/lib/academic-names'
 import {currentLanguage} from '@/lib/language'
 import type {HomeJourney} from '@/lib/home-journey'
@@ -77,7 +78,8 @@ function verifiedDeadlines(opportunity:Opportunity):DeadlineEvent[] {
   })
 }
 
-export default function PenHome({workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
+export default function PenHome({introduction,workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
+  introduction?:ReactNode
   workspace:Workspace;journey:HomeJourney;selectedApplicationId:string|null
   onNavigate:(page:WorkspacePage)=>boolean;onSelectApplication:(id:string)=>void
   onOpenAction:(id?:string,requirementId?:string)=>boolean;onOpenDocuments:(id:string)=>void;onOpenSaved:(kind:SavedKind,id?:string)=>boolean
@@ -402,11 +404,12 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     ?{label:en?'Continue my application':'继续申请',run:()=>onOpenAction(recommended.application_id,recommendedAction?.requirementId)}
     :phase.cta
 
+  const welcome=profileState==='ready'&&!factsDone&&!picked&&!savedOptionCount&&!overviewSavedPending&&!overviewSavedFailed&&introduction
   return <div className={styles.home}>
     <header className={styles.head}>
       <div className={styles.headCopy}>
         <h1>{greeting}{name?`${en?', ':'，'}${firstName(name)}`:''}{en?'.':'。'}</h1>
-        <div className={styles.summary}>
+        {!welcome&&<div className={styles.summary}>
           {journey.status==='ready'&&journey.applications.length>0&&<>
             <button onClick={()=>{
               applicationsRef.current?.scrollIntoView({block:'start'})
@@ -417,7 +420,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
             datesRef.current?.scrollIntoView({block:'center'})
             datesRef.current?.focus({preventScroll:true})
           }}>{dateSummary} <ArrowRight size={12} aria-hidden="true"/></button>
-        </div>
+        </div>}
       </div>
       <div className={styles.date}><span>{dateLine}</span>
         {staleCount>0?<button className={styles.refresh} onClick={refreshResults}>{en?`Refresh ${staleCount} ${staleCount===1?'result':'results'}`:`刷新 ${staleCount} 条结果`}</button>:null}
@@ -425,19 +428,21 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     </header>
 
     {(journeyFailed||plans.error||savedFailed)&&<div role="alert" className={styles.card}><p>{journeyFailed?'Could not load your application progress.':'Part of your workspace could not be read.'} The next action or deadline list may be incomplete.</p><button className={styles.ghost} onClick={()=>{journey.refresh();void plans.load();void saved.load()}}>Try again</button></div>}
-    <section className={styles.hero} aria-labelledby="home-hero-title">
+    <section className={styles.hero} aria-labelledby={welcome?undefined:"home-hero-title"}>
       <div className={styles.heroCopy}>
+        {welcome||<>
         <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&recommended?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
         <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&recommendedAction?recommendedAction.text:headline[displayKey]}</h2>
         <p className={styles.heroBody}>{finishedOnly&&!picked?(en?'Your results are below. You can start another application.':'结果保留在下方。你可以开始新的申请。'):showingAction?`${recommendedAction.reason}${recommendedDate?` · ${recommendedDate.kind==='follow_up'?(en?'Follow-up':'跟进'):(en?'Application deadline':'申请截止')} ${longDate(recommendedDate.date)}`:''}`:heroBody[displayKey]}</p>
+        </>}
         <div className={styles.heroActions}>
-          <button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>
+          {!welcome&&<button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>}
           <button className={styles.quiet} onClick={()=>{phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
             {recommended&&recommended.application_id!==activeApp?.application_id?(en?'Selected roadmap checklist':'所选路线图清单'):(en?`${stopArt[displayKey].caption[0]} checklist`:`${stopArt[displayKey].caption[1]}清单`)}
           </button>
         </div>
         {showingAction&&<p className={styles.context}>
-          <img src="/workspace/art/scout.webp" alt=""/>
+          <CompanionArt/>
           {applicationLabel(recommended.target,recommended.application_kind,recommended.scholarship_name)}
         </p>}
       </div>
@@ -457,7 +462,8 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
               <select aria-label={en?'Active application':'当前申请'} aria-describedby="roadmap-target" value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
                 {journey.applications.map(a=><option key={a.application_id} value={a.application_id}>{applicationLabel(a.target,a.application_kind,a.scholarship_name)}</option>)}
               </select>
-            </label>:<p>{en?`6 milestones · ${savedRows.length} saved`:`6 个里程碑 · 已收藏 ${savedRows.length} 个`}</p>}
+            </label>:<p>{overviewSavedPending||overviewSavedFailed?(en?'6 milestones':'6 个里程碑'):
+              en?`6 milestones · ${savedOptionCount} saved`:`6 个里程碑 · 已收藏 ${savedOptionCount} 个`}</p>}
           </div>
         </div>
         {activeApp&&journey.applications.length>1&&<p id="roadmap-target" className={styles.roadmapTarget}>
@@ -547,7 +553,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         </section>
 
         <section className={styles.wren}>
-          <div className={styles.wrenWho}><img src="/workspace/art/scout.webp" alt=""/><b>{en?'Wren noticed':'Wren 注意到'}</b></div>
+          <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren noticed':'Wren 注意到'}</b></div>
           <blockquote>{insight}</blockquote>
           <button className={styles.ask} onClick={onAsk}>{en?'Ask about this step':'问问这一步'}<ArrowRight size={14} aria-hidden="true"/></button>
         </section>

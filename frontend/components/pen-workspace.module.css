@@ -190,11 +190,9 @@
 .agentToggle:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
 .agentToggle[hidden]{display:none}
 .agentToggle :global(.companion-art){display:block;width:26px;height:26px;border-radius:50%;overflow:hidden;background:var(--paper-2)}
-.agentToggle :global(.companion-art) img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
 .agentToggle svg{display:none}
 .agentName{font:500 12.5px/1 Inter,'Noto Sans SC',sans-serif;color:inherit;letter-spacing:-.002em}
 .wrenWelcome{display:flex;flex-direction:column;padding:0}
-.wrenWelcome img{display:block;width:52px;height:52px;margin:0 0 12px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:1px solid var(--line);background:var(--paper-2)}
 .wrenWelcome h2{font:450 15px/1.5 var(--display-font);color:var(--ink);margin:0 0 8px}
 .wrenWelcome p{font:13.5px/1.6 Inter,sans-serif;color:var(--ink);margin:0 0 8px}
 .wrenPin{position:static;flex:none;margin:0;padding:0 18px 10px;border-radius:0;background:none;box-shadow:none;color:var(--ink2)}
@@ -218,9 +216,8 @@
 .searchDialog input{width:100%;min-width:0;border:0;background:none;font:16px var(--display-font);padding:10px 0}
 .searchDialog form>button{display:grid;place-items:center;width:38px;min-height:38px;background:none;border:0;border-radius:var(--r-s)}
 .searchDialog nav{padding:8px}
-.searchDialog nav button,.catalogueSearch{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;border:0;border-radius:var(--r-s);padding:10px 12px;background:none;width:100%;text-align:left;font:13px/1.3 Inter,sans-serif}
+.searchDialog nav button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;border:0;border-radius:var(--r-s);padding:10px 12px;background:none;width:100%;text-align:left;font:13px/1.3 Inter,sans-serif}
 .searchDialog nav button:hover{background:var(--paper-2)}
-.catalogueSearch{border-top:1px dashed var(--line2);border-radius:0;padding:18px 22px;justify-content:flex-start;color:var(--olive-deep);overflow-wrap:anywhere}
 .review{max-width:none;margin:0;padding:0 0 40px}
 .review>header{padding:4px 0 20px;border-bottom:1px solid var(--line2);margin-bottom:22px}
 .review h1{font:450 clamp(30px,3.2cqi,36px)/1.06 var(--display-font);letter-spacing:-.03em;margin:0 0 8px;font-variation-settings:'SOFT' 90,'WONK' 1}
@@ -323,7 +320,7 @@
 .searchDialog form>button:hover{background:var(--paper-2);color:var(--ink)}
 
 /* Settings: the section index on the left, the section itself on the right. */
-.settingsShell{display:grid;grid-template-columns:212px minmax(0,1fr);gap:24px;align-items:start;max-width:1240px;margin-inline:auto;padding:24px 0 56px}
+.settingsShell{display:grid;grid-template-columns:212px minmax(0,1fr);gap:24px;align-items:start;max-width:1172px;margin-inline:auto;padding:24px 0 56px}
 .settingsNav{position:sticky;top:88px;display:flex;flex-direction:column;gap:1px;padding:0 20px 0 0;background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none}
 .settingsNavLabel{margin:4px 0 12px;font:500 12px/1.2 Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);padding:0 10px}
 .settingsNav button{display:flex;align-items:center;gap:10px;width:100%;min-height:38px;padding:0 10px;border:0;border-radius:var(--r-s);background:none;color:var(--ink2);font:450 13.5px/1 Inter,sans-serif;text-align:start;cursor:pointer}
@@ -336,7 +333,6 @@
 .settingsNav .settingsAgent{background:transparent;border:0;border-top:0;border-radius:var(--r-s);color:var(--ink);font-weight:500;padding:8px 10px;gap:9px;min-height:44px}
 .settingsNav .settingsAgent:hover{border-color:transparent;background:var(--paper-3);color:var(--ink)}
 .settingsAgent :global(.companion-art){display:block;width:30px;height:30px;border-radius:50%;overflow:hidden;background:var(--paper-2);flex:none}
-.settingsAgent :global(.companion-art) img{width:100%;height:100%;object-fit:cover}
 .settingsBody{min-width:0}
 .settingsBody :global(.settings-content){max-width:none;padding-top:0}
 @container workspace (max-width: 860px){
@@ -383,7 +379,6 @@
   margin-inline:auto;
 }
 .shell[data-studio] :global([data-page="写作"] .page-content){max-width:1212px}
-.shell[data-studio] :global([data-page="指南"] .page-content){max-width:1132px}
 @media (min-width:701px) and (pointer:fine){
   .shell[data-studio] :is(.searchButton,.bell,.bell>button){
     min-width:34px;min-height:34px;width:34px;height:34px;
@@ -428,3 +423,33 @@
   .shell[data-studio] .tabs{gap:12px}
   .shell[data-studio] .tabs button{gap:4px}
 }
+
+.shell[data-studio] :global(.main-area h1){
+  font:610 32px/1.16 var(--display-font);
+  letter-spacing:-.035em;
+  overflow-wrap:anywhere;
+}
+.shell[data-studio] :global(.main-area) > .tabs{
+  max-width:1172px;margin:0 auto;
+}
+.searchDialog form{position:sticky;top:0;z-index:1;background:var(--sheet)}
+.searchDialog nav button{color:var(--ink);font-size:14px;min-height:44px;overflow-wrap:anywhere;scroll-margin-block:80px 10px}
+.searchDialog nav button svg{flex:none}
+.searchDialog:has(input:focus) nav button:first-child,
+.searchDialog nav button:focus-visible{background:var(--olive-wash);color:var(--olive-deep)}
+@media (min-width:1101px){
+  .shell[data-studio]:global(:not(.assistant-docked)) .searchButton{
+    display:flex;align-items:center;gap:8px;width:auto;min-height:36px;padding:0 10px;
+    background:var(--sheet);border:1px solid var(--line2);
+  }
+  .shell .searchButton span,.shell .searchButton kbd{display:inline}
+  .shell .searchButton kbd{font:500 11px/1.3 var(--display-font);margin-left:8px}
+  .shell:global(.assistant-docked) .searchButton :is(span,kbd){display:none}
+}
+@media(max-width:700px){
+  .shell[data-studio] :global(.main-area h1){font-size:26px}
+}
+
+.mobileMore summary[aria-current]{background:var(--olive-wash);color:var(--olive-deep);font-weight:600}
+.searchDialog form:focus-within{box-shadow:inset 0 -2px var(--olive)}
+.shell[data-studio] .searchDialog input{min-height:44px}

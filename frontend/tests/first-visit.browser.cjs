@@ -106,3 +106,25 @@ for (const width of [390, 720, 1440]) {
     }})
   })
 }
+
+test('A returning applicant with confirmed profile facts resumes Home without first-visit choices', options, async () => {
+  const profile = {
+    version:2, confirmed_at:'2026-09-01T02:00:00Z', documents:[],
+    fields:{
+      education:'Synthetic University', background:'Synthetic field projects', degree_goal:'master',
+      subject_goal:'Engineering', intake_goal:'September 2027', destinations:['United Kingdom'],
+      study_preferences:'Full-time', budget:null,
+    },
+  }
+  await withReviewFixture(async (page, {requests}) => {
+    await page.getByText('7 of 8 facts · 0 documents', {exact:true}).waitFor()
+    await page.getByRole('heading', {name:'Find your first programme', exact:true}).waitFor()
+    assert.equal(await welcome(page).count(), 0)
+    assert.equal(await page.evaluate(()=>localStorage.getItem('lumio-welcome-dismissed')), null)
+    assert.deepEqual(requests.filter(request=>request.method!=='GET'), [])
+  }, {intercept:async (route,url)=>{
+    if(url.pathname!=='/api/profile') return false
+    await route.fulfill({json:{ok:true,data:profile}})
+    return true
+  }})
+})

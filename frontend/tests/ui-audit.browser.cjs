@@ -224,7 +224,9 @@ test('desktop navigation remembers its width across pages, reloads and the table
       await button(page,expectedWidth===88?'Expand sidebar':'Collapse sidebar').waitFor()
       assert.equal((await sidebar.boundingBox()).width,expectedWidth)
       const links=sidebar.locator('.nav-item')
-      assert.equal(await links.count(),6)
+      assert.equal(await links.count(),8)
+      assert.deepEqual(await links.evaluateAll(nodes=>nodes.map(node=>node.title)),
+        ['Home','Explore','Profile','Writing','Saved','Applications','Review','Guide'])
       assert.ok(await links.evaluateAll(nodes=>nodes.every(node=>{
         const icon=node.querySelector('svg').getBoundingClientRect()
         const label=node.querySelector('span').getBoundingClientRect()
@@ -254,4 +256,102 @@ test('desktop navigation remembers its width across pages, reloads and the table
     await reload()
     await checkSidebar(88)
   },{width:1440})
+})
+
+test('Workspace search routes page names, keeps the award scope and resets between visits',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    const dialog=page.getByRole('dialog',{name:'Search workspace'})
+    const input=dialog.getByRole('textbox',{name:'Search'})
+    async function search(term){
+      await page.keyboard.press('Control+k')
+      await input.waitFor()
+      assert.equal(await input.inputValue(),'')
+      assert.ok(await input.evaluate(node=>node===document.activeElement))
+      await input.fill(term)
+      await input.press('Enter')
+      await dialog.waitFor({state:'hidden'})
+    }
+    await button(page,'I need a scholarship').click()
+    const awards=page.getByRole('searchbox',{name:'Search scholarships'})
+    await awards.waitFor()
+    await search('CAS-ANSO')
+    assert.equal(await awards.inputValue(),'CAS-ANSO')
+    for(const [term,hash] of [
+      ['PROFILE','profile'],['Experience','profile/experience'],['Documents','documents'],
+      ['Explore','explore/universities'],['Saved','saved'],['Plan','applications/plan'],
+      ['Applications','applications/records'],['Scholarships','explore/scholarships'],
+      ['奖学金','explore/scholarships'],['指南','guide'],
+    ]){
+      await search(term)
+      await page.waitForURL(url=>url.hash==='#'+hash)
+    }
+    await button(page,'Search workspace').click()
+    await input.fill('Tideline')
+    await input.press('ArrowDown')
+    assert.ok(await button(dialog,'Search the catalogue for “Tideline”').evaluate(node=>node===document.activeElement))
+    await page.keyboard.press('Escape')
+    assert.ok(await button(page,'Search workspace').evaluate(node=>node===document.activeElement))
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  })
+})
+
+test('Tablet navigation opens from Explore and Settings and links directly to application records',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    for(const hash of ['explore/universities','settings','saved','documents','applications/plan']){
+      await page.goto(origin+'/#'+hash)
+      const drawer=page.locator('#workspace-navigation')
+      await drawer.waitFor({state:'hidden'})
+      const menu=page.locator('.mobile-menu')
+      await menu.press('Enter')
+      await drawer.waitFor()
+      assert.equal(await menu.getAttribute('aria-expanded'),'true')
+      await button(drawer,'My applications').press('Enter')
+      await page.waitForURL('**/#applications/records')
+      await drawer.waitFor({state:'hidden'})
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{width:810})
+})
+
+test('Selected portrait appears in the header and in a contextual Wren greeting',options,async()=>{
+  await withReviewFixture(async(page,{requests,reload})=>{
+    await page.evaluate(()=>localStorage.setItem('jingdong-assistant-avatar-v1','boy-02'))
+    await reload()
+    const portrait='.companion-art-full-portrait:has(img[src="/avatars/boy-02.webp"])'
+    await button(page,'Open Wren').locator(portrait).waitFor()
+    await button(page,'Open Wren').click()
+    const greeting=page.locator('.assistant-welcome-avatar'+portrait)
+    await greeting.waitFor()
+    if(process.env.JINGDONG_QA_ISOLATED_COMPONENTS!=='1'){
+      for(const image of [greeting,button(page,'Open Wren').locator(portrait)]){
+        assert.ok(await image.evaluate(async node=>{
+          const img=node.querySelector('img')
+          await img.decode()
+          const box=node.getBoundingClientRect(),art=img.getBoundingClientRect()
+          return img.naturalWidth>0&&art.left<=box.left&&art.right>=box.right&&art.height>=box.height
+        }))
+      }
+    }
+    await button(page,'How do I check funding eligibility?').waitFor()
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{hash:'explore/scholarships'})
+})
+
+test('Workspace search distinguishes campuses and opens the selected application',options,async()=>{
+  const {workspaceFixture,firstApplication,secondApplication}=require('./navigation-catalogue-fixture.cjs')
+  const other=structuredClone(secondApplication)
+  other.application.draft.target={...firstApplication.application.draft.target,campus:'Other campus',study_mode:'Evening'}
+  await withReviewFixture(async(page,{requests})=>{
+    await page.getByRole('region',{name:'Application overview'}).waitFor()
+    await page.keyboard.press('Control+k')
+    const dialog=page.getByRole('dialog',{name:'Search workspace'})
+    await dialog.getByRole('textbox').fill('tidal')
+    const results=dialog.getByRole('button',{name:/^Application ·/})
+    await results.nth(1).waitFor()
+    assert.equal(new Set(await results.allTextContents()).size,2)
+    await dialog.getByRole('button',{name:/Other campus · Evening/}).click()
+    await page.waitForURL('**/#applications/records/'+other.application.application_id)
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{fixture:workspaceFixture({applications:[firstApplication,other]})})
 })

@@ -1,12 +1,5 @@
 .welcome {
-  box-sizing: border-box;
-  max-width: 1172px;
-  margin: var(--studio-top, 26px) auto 0;
-  background: var(--olive-wash);
   color: var(--ink);
-  padding: clamp(16px, 2vw, 26px);
-  border-radius: var(--r-s);
-  border: 1px solid var(--line);
   container-type: inline-size;
 }
 .heading, .choices, .guides, .welcome form, .welcome button {
@@ -26,14 +19,18 @@
   min-height: 42px; padding: 8px 14px; background: var(--sheet); color: var(--ink);
   border: 1px solid var(--line2); border-radius: var(--r-s); box-sizing: border-box;
 }
-.choices img { width: 23px; height: 23px; object-fit: cover; object-position: top; border-radius: 50% }
+.choices :global(.companion-art) { width: 23px; height: 23px; object-fit: cover; object-position: top; border-radius: 50% }
 .welcome button.primary { background: var(--olive); color: #fff; border-color: var(--olive) }
 .welcome button.primary:hover { background: var(--olive-deep) }
 .welcome button:disabled { opacity: .65; cursor: default }
 .welcome input, .welcome select { font: inherit; max-width: 100%; width: min(100%,320px) }
 .guides { flex-wrap: wrap; gap: 0 15px; margin-top: 10px; color: var(--olive-deep) }
 .guides button { font-size: 12px }
-@container (max-width: 520px) {
+.choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.choices button { min-height:44px; text-align:left }
+.choices svg { flex:none }
+@container (max-width: 438px) {
+  .choices { grid-template-columns:minmax(0,1fr) }
   .choices button, .welcome form button, .welcome input, .welcome select { width: 100%; min-height: 44px }
   .guides { column-gap: 12px }
   .guides svg { display: none }

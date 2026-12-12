@@ -147,6 +147,10 @@ for (const width of [1440, 720, 390]) {
       await button(recommendation, 'Continue my application').press('Enter')
       await page.waitForURL(`**/#applications/records/${admissionId}/requirement/${admissionRequirement}`)
       await page.waitForFunction(id => document.activeElement?.getAttribute('data-requirement-id') === id, admissionRequirement)
+      if (width === 720) {
+        await page.locator('.mobile-menu').press('Enter')
+        await page.getByRole('dialog').getByRole('navigation', {name:'Main navigation'}).waitFor()
+      }
       await button(nav(page), 'Home').press('Enter')
       await readable(roadmap.locator('p').filter({hasText: awardLabel}))
       assert.equal(await select.inputValue(), awardId)
@@ -190,6 +194,10 @@ for (const width of [1440, 720, 390]) {
       await dialog.getByText(awardLabel, {exact: true}).waitFor()
       assert.deepEqual(await dialog.getByRole('listitem').allTextContents(), [waitingLabel, awardLabel])
       await button(dialog, 'Close').press('Enter')
+      if (width === 720) {
+        await page.locator('.mobile-menu').press('Enter')
+        await page.getByRole('dialog').getByRole('navigation', {name:'Main navigation'}).waitFor()
+      }
       await button(nav(page), 'Home').press('Enter')
       await readable(roadmap.locator('p').filter({hasText: awardLabel}))
       await readable(recommendation.getByText(admissionLabel, {exact: true}))

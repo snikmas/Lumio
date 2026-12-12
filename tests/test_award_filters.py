@@ -142,3 +142,30 @@ def test_profile_level_includes_unknowns_but_explicit_level_is_strict(tmp_path: 
         assert profile["total"] > strict["total"] > 0
         assert all(row["award_level"] == "bachelor" for row in strict["items"])
         assert api.get(url, params={**params, "award_known_level": "bad"}).status_code == 422
+
+
+def test_degree_scope_precedes_title_without_excluding_mixed_awards() -> None:
+    service = DiscoveryService(None)
+
+    def awards(query: str, level: str) -> list[str]:
+        result = explore(
+            service,
+            tab="scholarships",
+            query=query,
+            award_filters=AwardFilters(known_level=True, levels=frozenset({level})),
+        )
+        return [row["title"] for row in result["items"]]
+
+    assert "CAS-ANSO Scholarship (2027)" in awards("CAS-ANSO", "postgraduate")
+    assert "CAS-ANSO Scholarship (2027)" not in awards("CAS-ANSO", "bachelor")
+    for level in ("bachelor", "postgraduate"):
+        assert "HIT International Students Scholarship" in awards("HIT", level)
+
+
+def test_institution_alias_does_not_match_architecture() -> None:
+    service = DiscoveryService(None)
+    for query in ("HIT", "hit", "哈工大"):
+        result = explore(service, tab="universities", query=query)
+        assert result["items"][0]["university"]["name"] == "Harbin Institute of Technology"
+        assert result["items"][0]["programme_contributed_match"] is False
+    assert explore(service, tab="universities", query="architecture")["total"] > 1

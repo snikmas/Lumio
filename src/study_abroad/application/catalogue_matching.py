@@ -30,6 +30,26 @@ COUNTRIES = {
     "nz": ("New Zealand", "新西兰"),
 }
 
+# Short university aliases must match whole words. For example, HIT also occurs
+# inside "architecture" in unrelated programme titles.
+UNIVERSITY_ALIASES = {
+    "Harbin Institute of Technology": ("hit", "哈工大"),
+    "University of Science and Technology of China": ("ustc", "中科大"),
+    "Shanghai Jiao Tong University": ("sjtu", "上海交大"),
+    "Zhejiang University": ("zju", "浙大"),
+}
+SHORT_NAMES = frozenset(alias for group in UNIVERSITY_ALIASES.values() for alias in group)
+
+
+def contains_search_terms(terms: Iterable[str], available: str) -> bool:
+    return all(
+        re.search(rf"(?<![a-z]){re.escape(term)}(?![a-z])", available) is not None
+        if term in SHORT_NAMES and term.isascii()
+        else term in available
+        for term in terms
+    )
+
+
 # Alternative spellings for catalogue cities are search terms only. The university's
 # recorded location does not establish the campus where a particular course is taught.
 CITY_ALIASES = {

@@ -17,6 +17,7 @@ from study_abroad.application.award_filters import (
     AwardFilters,
     Process,
     curated_deadline,
+    curated_levels,
     process,
     stated_benefit,
     title_level,
@@ -24,7 +25,9 @@ from study_abroad.application.award_filters import (
 from study_abroad.application.catalogue_matching import (
     COUNTRIES,
     SUBJECTS,
+    UNIVERSITY_ALIASES,
     city_terms,
+    contains_search_terms,
     country_key,
     country_matches,
     search_key,
@@ -112,7 +115,7 @@ _search_value = lru_cache(maxsize=65536)(search_key)
 
 def _text_matches(terms: Sequence[str], *values: str | None) -> bool:
     available = " ".join(_search_value(value) for value in values if value)
-    return all(term in available for term in terms)
+    return contains_search_terms(terms, available)
 
 
 @lru_cache(maxsize=65536)
@@ -126,7 +129,7 @@ def _programme_search_value(value: str | None) -> str:
 
 def _programme_matches(terms: Sequence[str], *values: str | None) -> bool:
     available = " ".join(_programme_search_value(value) for value in values if value)
-    return all(term in available for term in terms)
+    return contains_search_terms(terms, available)
 
 
 def _url(link: HttpUrl | None) -> str | None:
@@ -340,7 +343,10 @@ def _university_results(
             if university
             else ()
         )
-        institution_terms = (*identity, *COUNTRIES.get(country_key(destination), (destination,)))
+        aliases = UNIVERSITY_ALIASES.get(identity[0] or "", ()) if identity else ()
+        institution_terms = (
+            *identity, *aliases, *COUNTRIES.get(country_key(destination), (destination,))
+        )
         institution_match = _programme_matches(query, *institution_terms)
         matches: list[ProgrammeView] = []
         for row, row_subject, extra, recorded_languages in rows:
@@ -447,6 +453,7 @@ class _AwardMatch(NamedTuple):
     method: str | None = None
     deadline: date | None = None
     benefit: tuple[str, Decimal] | None = None
+    scope_levels: frozenset[str] = frozenset()
 
     @property
     def application_process(self) -> Process:
@@ -465,8 +472,11 @@ class _AwardMatch(NamedTuple):
         return self.deadline
 
     @property
-    def level(self) -> str | None:
-        return title_level(f"{self.title} {self.title_en or ''}")
+    def levels(self) -> frozenset[str]:
+        if self.scope_levels:
+            return self.scope_levels
+        level = title_level(f"{self.title} {self.title_en or ''}")
+        return frozenset({level}) if level else frozenset()
 
     def past(self, today: date) -> bool:
         status = self.listing.call_status if self.listing else None
@@ -486,11 +496,11 @@ class _AwardMatch(NamedTuple):
             and self.listing.applicant_scope in {"domestic_only", "not_listed_for_international"}
         ):
             return False
-        level = self.level
-        if level is None:
+        levels = self.levels
+        if not levels:
             if filters.known_level:
                 return False
-        elif filters.levels and level not in filters.levels:
+        elif filters.levels and levels.isdisjoint(filters.levels):
             return False
         if filters.methods and self.application_process not in filters.methods:
             return False
@@ -509,11 +519,15 @@ class _AwardMatch(NamedTuple):
             method=item.catalogue.application_method if item.catalogue else None,
             deadline=curated_deadline(item, today),
             benefit=stated_benefit(item),
+            scope_levels=curated_levels(item),
             title_en=self.title_en or item.name_en,
             title_zh=self.title_zh or item.name_zh,
         )
 
-    def result(self, key: AwardKey) -> ExploreAward:
+    def result(self, key: AwardKey, filters: AwardFilters | None) -> ExploreAward:
+        levels = self.levels
+        if filters and filters.levels:
+            levels &= filters.levels
         return {
             "id": str(uuid5(NAMESPACE_URL, f"lumio:explore:award:{key}")),
             "title": self.title,
@@ -536,7 +550,8 @@ class _AwardMatch(NamedTuple):
             ),
             "closes_on": self.closing.isoformat() if self.closing else None,
             "application_process": self.application_process,
-            "award_level": self.level,
+            "award_level": next(iter(levels)) if len(levels) == 1 else None,
+            "scope_levels": sorted(self.scope_levels),
             "opportunity_id": self.opportunity_id,
             "checked_on": self.checked_on,
             "details": public_scholarship_detail(self.detail) if self.detail else None,
@@ -617,6 +632,7 @@ def _scholarship_results(
                 profile.name_zh,
                 *city_terms(profile.city),
                 *profile.aliases,
+                *UNIVERSITY_ALIASES.get(profile.name, ()),
                 curated.name_en if curated else None,
                 curated.name_zh if curated else None,
                 curated.target.institution if curated else None,
@@ -668,6 +684,7 @@ def _scholarship_results(
             host.name_zh if host else None,
             *city_terms(host.city if host else None),
             *(host.aliases if host else ()),
+            *(UNIVERSITY_ALIASES.get(host.name, ()) if host else ()),
         ):
             continue
         awards[key] = _AwardMatch(
@@ -727,7 +744,7 @@ def explore(
         awards = _scholarship_results(
             service, search_key(query).split(), destination, award_filters
         )
-        page = [row.result(key) for key, row in awards[offset : offset + limit]]
+        page = [row.result(key, award_filters) for key, row in awards[offset : offset + limit]]
         total = len(awards)
         facets = {"degrees": [], "subjects": []}
     return {

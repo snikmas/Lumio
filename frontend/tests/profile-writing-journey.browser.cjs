@@ -483,3 +483,53 @@ test('A rejected global retry restores an unsaved prompt even when the paper sta
     return routeWriting(route, url)
   }})
 })
+
+test('Profile scores and languages open the shared note directly and keep the saved text visible', options, async () => {
+  const profile = {version: 1, documents: [], fields: {
+    education, background: '', budget: null, degree_goal: 'master', subject_goal: 'Statistics',
+    intake_goal: 'Autumn 2027', destinations: [], study_preferences: '',
+  }}
+  await withReviewFixture(async (page, {requests}) => {
+    const notes = textbox(page, 'Experience and grades')
+    await button(page,'Add a score to notes').click()
+    await notes.waitFor()
+    assert.ok(await notes.evaluate(el => el === document.activeElement))
+    assert.equal(await textbox(page, 'Education').count(),0)
+    await notes.fill('IELTS 7.5 in November 2026')
+    await button(page,'Confirm and save profile').click()
+    await button(page,'Return to profile').click()
+    await page.getByRole('region',{name:'Test scores'}).getByText('IELTS 7.5 in November 2026').waitFor()
+    await button(page,'Edit Languages').click()
+    assert.equal(await notes.inputValue(),'IELTS 7.5 in November 2026')
+    assert.equal(requests.filter(item => item.method !== 'GET').length,1)
+    await fits(page)
+  }, {width:390,hash:'profile',intercept:async (route,url)=>{
+    if(url.pathname!=='/api/profile')return false
+    if(route.request().method()==='PUT'){
+      profile.version++
+      Object.assign(profile.fields,route.request().postDataJSON().fields)
+    }
+    return respond(route,profile)
+  }})
+})
+
+for (const language of ['en', 'zh-CN']) {
+  test(`Same course names retain institution and intake in Matches and Writing (${language})`,options,async()=>{
+    const {degree, second, workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
+    const other = {...second, name:degree.name, target:{...second.target, institution:'Second College', programme:degree.name, intake:'January 2028'}}
+    const fixture = workspaceFixture({bookmarks:[degree,other]})
+    await withReviewFixture(async(page,{requests})=>{
+      const en = language==='en'
+      await page.getByRole('checkbox',{name:/Tideline Institute.*September 2027/}).waitFor()
+      await page.getByRole('checkbox',{name:/Second College.*January 2028/}).check()
+      await button(page,en?'Preview assessment':'预览评估').waitFor()
+      await button(page,en?'Writing':'写作').click()
+      await button(page,en?'Start with a prompt':'先添加写作要求').click()
+      await page.getByRole('radio',{name:/Tideline Institute.*September 2027/}).waitFor()
+      await page.getByRole('radio',{name:/Second College.*January 2028/}).check()
+      await textbox(page,en?'Exact official prompt':'官方题目原文').waitFor()
+      await fits(page)
+      assert.equal(requests.filter(item=>item.method!=='GET').length,0)
+    },{width:390,language,fixture,hash:'explore/matches',intercept:writingRoutes()})
+  })
+}

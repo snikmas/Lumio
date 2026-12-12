@@ -321,11 +321,8 @@
   background:none;
   color:var(--ink3);
   font:500 12px/1 Inter,sans-serif;
-  opacity:0;
-  transition:opacity .15s
-}
-.card:hover .iconBtn,.iconBtn:focus-visible{
-  opacity:1
+  min-height:36px;
+  min-width:44px
 }
 .iconBtn:hover{
   color:var(--olive-deep)
@@ -579,12 +576,11 @@
   align-items:center;
   gap:8px
 }
-.companionWho img{
-  width:22px;
-  height:22px;
+.companionWho :global(.companion-art) {
+  width:26px;
+  height:26px;
   border-radius:50%;
-  object-fit:cover;
-  object-position:50% 20%
+  overflow:hidden;
 }
 .companionWho b{
   font:600 12px/1.3 Inter,sans-serif;
@@ -707,7 +703,7 @@
 .profile .documents .documentsTitle{font:500 19px/1.25 var(--display-font);color:var(--ink);margin:0 0 8px}
 @media (max-width:1100px){.columns{gap:28px;grid-template-columns:minmax(0,1fr) 276px}.row{grid-template-columns:132px minmax(0,1fr) 96px;gap:14px}}
 @media (max-width:980px){.columns{grid-template-columns:minmax(0,1fr)}.aside{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}.companion{grid-column:1/-1}}
-@media (max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.stripCell:nth-child(3){border-left:0;padding-left:0}.stripCell:nth-child(4),.stripCell:nth-child(5){border-top:1px solid var(--line)}.stripCell:nth-child(5){grid-column:1/-1;border-left:0;padding-left:0}.row{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 0}.rowSource{text-align:left;padding-top:2px}.experience{grid-template-columns:1fr;gap:6px}.aside{grid-template-columns:minmax(0,1fr)}.iconBtn{opacity:1}.form .grid,.form>fieldset:last-of-type .grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.stripCell:nth-child(3){border-left:0;padding-left:0}.stripCell:nth-child(4),.stripCell:nth-child(5){border-top:1px solid var(--line)}.stripCell:nth-child(5){grid-column:1/-1;border-left:0;padding-left:0}.row{grid-template-columns:minmax(0,1fr);gap:3px;padding:12px 0}.rowSource{text-align:left;padding-top:2px}.experience{grid-template-columns:1fr;gap:6px}.aside{grid-template-columns:minmax(0,1fr)}.form .grid,.form>fieldset:last-of-type .grid{grid-template-columns:minmax(0,1fr)}}
 .stripSub{display:block;margin-top:3px;font:400 12px/1.4 Inter,sans-serif;color:var(--ink3)}
 .rowValue b{font-weight:600}
 .rowSub{display:block;margin-top:2px;font:400 12px/1.5 Inter,sans-serif;color:var(--ink3);white-space:pre-wrap}
@@ -723,6 +719,13 @@
 .conflict>b{flex:none;padding-top:2px}
 .card{transition:background .3s cubic-bezier(.22,.61,.36,1)}
 
-.notes{padding:10px 0;font:400 12px/1.6 Inter,sans-serif;color:var(--ink2)}
+.notes{padding:10px 0;font:400 14px/1.6 Inter,sans-serif;color:var(--ink2)}
 .notes summary{cursor:pointer;color:var(--olive-deep)}
 .notes p{white-space:pre-wrap;overflow-wrap:anywhere}
+
+.notes p { max-height: 16rem; overflow-y: auto; margin-top: 6px }
+.form [hidden] { display: none }
+.editHeading { margin-block: 16px }
+@media (max-width: 700px) {
+  .form :is(input, select, textarea) { font-size: 16px }
+}

@@ -2,13 +2,15 @@
 
 import * as responses from '@/lib/response-schemas'
 
-import {useEffect,useState,type KeyboardEvent} from 'react'
+import {useEffect,useState,useCallback,useRef,type KeyboardEvent} from 'react'
 import {Activity,ArrowRight,History,UsersRound} from 'lucide-react'
 import {currentLanguage} from '@/lib/language'
 import {api} from '@/lib/workspace-api'
 import {profileFactValues, type ProfileData} from '@/lib/profile-editor'
+import {assessmentStatus} from './assessment-identity'
 import {AssessmentPanel} from './assessment-panel'
 import styles from './pen-review.module.css'
+import CompanionArt from './companion-art'
 import {StudioHeading} from './studio-heading'
 
 const readers = [
@@ -49,9 +51,18 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
     return()=>{alive=false}
   },[])
 
-  if(matches) return <section className={styles.wrap}>
+  const results = useRef<HTMLDivElement>(null)
+  const showReview = useCallback(() => {
+    setTab('panel')
+    requestAnimationFrame(() => {
+      results.current?.focus({preventScroll:true})
+      results.current?.scrollIntoView({block:'start'})
+    })
+  }, [])
+
+  if(matches) return <section className={`page-content ${styles.wrap}`}>
     <header className={styles.head}><h1>{en?'Matches':'项目匹配'}</h1><p>{en?'Compare course requirements with the facts you have confirmed.':'将项目要求与已确认的个人资料进行比较。'}</p></header>
-    {readError&&<p role="alert">The current profile could not be read. Each assessment identifies its saved profile version below.</p>}
+    {readError&&<p role="alert">{en?'The current profile could not be read. Each assessment identifies its saved profile version below.':'无法读取当前资料。请核对每份评估标注的资料版本。'}</p>}
     <AssessmentPanel key="matches" kind="matches" profileVersion={profile?.version}/>
     <button className={styles.primary} onClick={onWriting}>{en?'Browse universities':'浏览大学'} <ArrowRight size={15}/></button>
   </section>
@@ -79,6 +90,10 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   }
 
   return <section className={`page-content ${styles.wrap}`}>
+    <nav className={styles.subnav} aria-label={en?'Review sections':'审阅栏目'}>
+      {([['analysis','Analysis','分析',<Activity size={14} key="a"/>],['panel','Panel','多角度审阅',<UsersRound size={14} key="p"/>],['history','History','历史',<History size={14} key="h"/>]] as const).map(([value,label,zh,icon])=>
+        <button key={value} aria-current={tab===value?'page':undefined} onClick={()=>setTab(value)}>{icon}<span>{en?label:zh}</span></button>)}
+    </nav>
     {tab==='panel'&&<>
       <StudioHeading
         title={en?'Profile review':'资料审阅'}
@@ -104,7 +119,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
         })}
       </div>
       <div className={styles.readerBody}>
-        <div role="tabpanel" id="review-reader-panel" aria-labelledby={`reader-tab-${readers[reader].key}`}
+        <div ref={results} role="tabpanel" id="review-reader-panel" aria-labelledby={`reader-tab-${readers[reader].key}`}
           className={styles.readerMain} tabIndex={0}>
           <article id="review-reader-article">
             <div className={styles.readerHead}>
@@ -159,7 +174,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
             <div className={styles.railHead}><h3>{en?'All four readers':'四位读者'}</h3><span>{saved?.readers?.length??0} {en?'read':'已阅读'}</span></div>
             {readers.map((item,index)=>{
               const found=saved?.readers?.find(entry=>entry.perspective===item.key)
-              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>{setReader(index);document.getElementById('review-reader-panel')?.scrollIntoView({behavior:'smooth',block:'start'})}} aria-pressed={reader===index}>
+              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>{setReader(index);showReview()}} aria-pressed={reader===index}>
                 <img src={`/workspace/art/reader-${item.art}.webp`} alt=""/>
                 <b>{en?item.name:item.zh}</b>
                 <span data-state={found?'assessed':'empty'}><i/>{found?(en?'Read':'已阅读'):(en?'Pending':'待评估')}</span>
@@ -176,7 +191,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
             {saved?.actions?.length?<ul className={styles.nextActions}>{saved.actions.map((action,index)=><li key={index}><i/>{action}</li>)}</ul>:<p className={styles.note}>{en?'No review actions recorded yet.':'尚无已记录的审阅行动。'}</p>}
           </section>
           <section className={styles.wren}>
-            <div className={styles.wrenWho}><img src="/workspace/art/scout.webp" alt=""/><b>{en?'Wren':'小渡'}</b></div>
+            <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
             <blockquote>{en?'Check each opinion against the evidence.':'对照证据查看每位读者的判断。'}</blockquote>
             <button type="button" onClick={onAsk??onWriting}>{en?'Ask about this review':'询问这次审阅'}<ArrowRight size={13}/></button>
           </section>
@@ -187,20 +202,9 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
       </div>
     </>}
 
-    <div className={styles.controls} id="review-assessment-controls" tabIndex={-1}>
-    <nav className={styles.subnav} aria-label={en?'Review sections':'审阅栏目'}>
-      {([['analysis','Analysis','分析',<Activity size={14} key="a"/>],['panel','Panel','多角度审阅',<UsersRound size={14} key="p"/>],['history','History','历史',<History size={14} key="h"/>]] as const).map(([value,label,zh,icon])=>
-        <button key={value} aria-current={tab===value?'page':undefined} onClick={()=>setTab(value)}>{icon}<span>{en?label:zh}</span></button>)}
-    </nav>
-      <p className={styles.recordMeta}>{en?`Current profile v${profileVersion} · ${recorded} recorded facts · ${documents} documents`:`当前资料 v${profileVersion} · 已记录 ${recorded} 项事实 · ${documents} 份文档`}</p>
-      {readError&&<p role="alert">{en?'Your current profile could not be read. Assessment versions below refer to their saved inputs.':'暂时无法读取当前资料。下方评估版本对应其已保存的输入。'}</p>}
-      {tab==='panel'&&<button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>}
-      <AssessmentPanel key="profile_review" kind="profile_review" profileVersion={profile?.version} showResult={false} onSelected={setReview}/>
-    </div>
-
     {tab==='analysis'&&<>
       <header className={styles.head}><h1>{en?'Profile review':'资料审阅'}</h1>
-        <p>{review?(en?`Selected assessment reads profile v${review.source_versions.profile} · ${review.status}`:`所选评估读取资料 v${review.source_versions.profile} · ${review.status}`):(en?'No saved assessment selected':'尚未选择已保存的评估')}</p>
+        <p>{review?(en?`Selected assessment reads profile v${review.source_versions.profile} · ${review.status}`:`所选评估读取资料 v${review.source_versions.profile} · ${assessmentStatus(review.status)}`):(en?'No saved assessment selected':'尚未选择已保存的评估')}</p>
         </header>
       <section className={styles.synthesis}>
         <h2>{saved?.summary?(en?'Synthesis':'综合结论'):(en?'No synthesis yet':'尚无综合结论')}</h2>
@@ -225,13 +229,20 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
       <header className={styles.head}><h1>{en?'Review history':'审阅历史'}</h1></header>
       <section className={styles.synthesis}>
         {review?<div className={styles.historyRow}>
-          <b>Profile v{review.source_versions.profile} · {review.status}{review.stale ? ' · stale' : ''}</b>
+          <b>{en?'Profile':'个人资料'} v{review.source_versions.profile} · {assessmentStatus(review.status)}{stale ? (en?' · stale':' · 已过期') : ''}</b>
           <p>{review.created_at?new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long',year:'numeric'}).format(new Date(review.created_at)):(en?'Undated review':'未记录日期')}</p>
           <span>{saved?.readers?.length??0} {en?'readers':'位读者'}</span>
         </div>:<><h2>{en?'Select a saved review':'选择已保存的审阅'}</h2>
-          <p>{en?'Open Assessment history above.':'打开上方的评估历史。'}</p></>}
+          <p>{en?'Choose an entry from Assessment history below.':'请从下方的评估历史中选择一项。'}</p></>}
         <button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>
       </section>
     </>}
+    <div className={styles.controls} id="review-assessment-controls" tabIndex={-1}>
+      <p className={styles.recordMeta}>{en?`Current profile v${profileVersion} · ${recorded} recorded facts · ${documents} documents`:`当前资料 v${profileVersion} · 已记录 ${recorded} 项事实 · ${documents} 份文档`}</p>
+      {readError&&<p role="alert">{en?'Your current profile could not be read. Assessment versions below refer to their saved inputs.':'暂时无法读取当前资料。下方评估版本对应其已保存的输入。'}</p>}
+      {tab==='panel'&&<button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>}
+      <AssessmentPanel key="profile_review" kind="profile_review" historyFirst={tab==='history'} profileVersion={profile?.version} showResult={false} onSelected={setReview} onShowReview={showReview}/>
+    </div>
+
   </section>
 }

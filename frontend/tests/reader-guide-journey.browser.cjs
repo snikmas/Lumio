@@ -169,6 +169,9 @@ for (const viewport of [phone, zoomed]) {
       await consent.and(page.locator(':enabled')).waitFor()
       assert.deepEqual(mutations(requests).map(request => request.payload.opportunity_ids), [[course.opportunity_id]])
       const preview = controls.locator('pre')
+      assert.equal(await preview.isVisible(), false)
+      await controls.getByText('Exact assessment input and source references').press('Enter')
+      await preview.waitFor()
       const data = JSON.parse(await preview.innerText())
       assert.equal(data.opportunities[0].label, course.name)
       assert.equal(data.profile.fields.background, fields.background)
@@ -207,3 +210,55 @@ for (const viewport of [phone, zoomed]) {
     }, {...viewport, hash:'review', fixture:workspaceFixture({bookmarks:[course]}), intercept:reviewHistory()})
   })
 }
+
+for (const language of ['en','zh-CN']) {
+  const en = language === 'en'
+  test('Guide finds chapter text and keeps keyboard focus in filtered results ('+language+')', options, async () => {
+    await withReviewFixture(async (page, {requests}) => {
+      const search=page.getByRole('searchbox',{name:en?'Search all chapters':'搜索全部章节'})
+      await search.fill('xyz-synthetic-miss')
+      await page.getByText(en?/No matching chapters/:/没有匹配的章节/).waitFor()
+      await search.fill(en?'supervision':'导师')
+      await search.press('ArrowDown')
+      const match=button(page,en?/Choosing programmes/:/选择项目/)
+      assert(await focused(match))
+      await match.press('End')
+      assert(await focused(match))
+      await match.press('Enter')
+      const title=heading(page,en?'Read requirements without filling the gaps yourself':'逐项核对申请要求，保留待确认的问题')
+      await title.waitFor()
+      assert(await focused(title))
+      await fits(page)
+      await button(page,en?'All chapters':'全部章节').press('Enter')
+      assert.equal(await search.inputValue(), en?'supervision':'导师')
+      assert.deepEqual(mutations(requests),[])
+    }, {...phone,language,hash:'guide'})
+  })
+
+  test('Help opens the requested chapter over a remembered one ('+language+')',options,async()=>{
+    await withReviewFixture(async (page,{requests})=>{
+      const search=page.getByRole('searchbox',{name:en?'Search help articles':'搜索帮助文章'})
+      await search.fill(en?'motivation':'动机')
+      await button(page,en?/Write a statement/:/撰写申请文书/).press('Enter')
+      const title=heading(page,en?'Write to the actual question':'紧扣院校的文书题目')
+      await title.waitFor()
+      assert(await focused(title))
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('lumio-guide-stage')), 'writing')
+      await fits(page)
+      assert.deepEqual(mutations(requests),[])
+    },{...zoomed,language,hash:'settings/help',storage:{'lumio-guide-stage':'funding'}})
+  })
+}
+
+test('General settings explain local preferences and save the selected language in this browser', options, async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    await page.getByRole('combobox',{name:'Workspace language'}).selectOption('zh-CN')
+    await heading(page,'界面语言').waitFor()
+    assert.equal(await page.evaluate(()=>localStorage.getItem('lumio-language')), 'zh-CN')
+    await heading(page,'提醒时区').waitFor()
+    assert.equal(await page.getByRole('combobox',{name:'工作区语言'}).inputValue(),'zh-CN')
+    await page.getByText(/暂不支持导出整个工作区/).waitFor()
+    await fits(page)
+    assert.deepEqual(mutations(requests),[])
+  },{...phone,hash:'settings'})
+})

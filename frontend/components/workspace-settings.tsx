@@ -111,15 +111,58 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   useEffect(() => {onDirtyChange?.(defaultChanged)}, [defaultChanged, onDirtyChange])
   useEffect(() => () => onDirtyChange?.(false), [onDirtyChange])
 
+  const en = language === 'en'
+  const agent = section === 'agent'
   return <div className="page-content settings-content" data-section={section}>
     <header className="campus-heading settings-heading">
-      <h1>{section==='agent'?'Agent preferences':'Settings'}</h1>
-      <p>{section==='agent'?'Shape how your assistant supports your applications.':'Manage your account and the way your workspace looks.'}</p>
+      <h1>{agent ? en?'Agent preferences':'助手偏好' : en?'Settings':'设置'}</h1>
+      <p>{agent
+        ? en?'Choose a default model, manage chat privacy and personalise Wren.':'选择默认模型、管理对话隐私并设置小渡的形象。'
+        : en?'Manage your local workspace, language and connections.':'管理本地工作区、界面语言和连接。'}</p>
     </header>
-
-    {section==='general'&&<details className="settings-integration"><summary>Gmail integration <span>Inquiries, replies and connection settings</span></summary><GmailSettings/></details>}
-    {section==='general'&&<div className="source-settings-form"><section><h2>Account</h2><p>Your application profile is managed separately in Profile.</p><div className="source-setting-row"><div><h3>Account details</h3><p>This installation uses a local workspace.</p></div><span>No hosted account connected</span></div></section><section><h2>Workspace</h2><p>Choose the defaults that feel right for you.</p><div className="source-setting-row"><div><h3>Appearance</h3><p>Choose how your workspace looks.</p></div><span>Light</span></div><div className="source-setting-row"><div><h3>Language</h3><p>Used for navigation and interface text.</p></div><select aria-label="Workspace language" value={language} onChange={e=>onLanguageChange?.(e.target.value as Language)}><option value="en">English</option><option value="zh-CN">简体中文</option></select></div><div className="source-setting-row"><div><h3>Time zone</h3><p>Deadlines and reminders use this time zone.</p></div><span>{timezone||'Not available'}</span></div></section><section><h2>Privacy & data</h2><div className="source-setting-row"><div><h3>Export your data</h3><p>Individual documents and drafts can be downloaded from their workspaces.</p></div><span>Full workspace export is not connected</span></div><div className="source-setting-row"><div><h3>Delete account</h3><p>This local workspace has no hosted account.</p></div><span>Not available</span></div></section></div>}
-    {section==='agent'&&<section className="source-settings-form source-conversation"><h2>Conversation</h2><p>Preferences apply to new conversations. Existing chats retain their model and consent.</p><div className="source-setting-row"><div><h3>Response style</h3><p>Ask for the level of detail you need in your message.</p></div><span>Follows your message</span></div><div className="source-setting-row"><div><h3>Preferred language</h3><p>The assistant can follow the language of your message.</p></div><span>{language==='en'?'English':'简体中文'}</span></div></section>}
+    {!agent && <>
+      <details className="settings-integration">
+        <summary>{en?'Gmail integration':'Gmail 集成'} <span>{en?'Inquiries, replies and connection settings':'咨询、回复和连接设置'}</span></summary>
+        <GmailSettings/>
+      </details>
+      <div className="source-settings-form">
+        <section>
+          <h2>{en?'Workspace':'工作区'}</h2>
+          <p>{en?'This installation uses a local workspace. Manage application details in Profile.':'你正在使用本地工作区。请在个人资料中管理申请信息。'}</p>
+          <div className="source-setting-row">
+            <div>
+              <h3>{en?'Language':'界面语言'}</h3>
+              <p>{en?'Changes the interface in this browser. Saved documents and drafts keep their original language.':'更改此浏览器中的界面语言。已保存的文件和草稿保留原文。'}</p>
+            </div>
+            <select aria-label={en?'Workspace language':'工作区语言'} value={language} disabled={!onLanguageChange}
+              onChange={event=>onLanguageChange?.(event.target.value==='zh-CN'?'zh-CN':'en')}>
+              <option value="en">English</option><option value="zh-CN">简体中文</option>
+            </select>
+          </div>
+          <div className="source-setting-row">
+            <div><h3>{en?'Appearance':'外观'}</h3><p>{en?'This version uses a light theme.':'当前版本使用浅色主题。'}</p></div>
+            <span>{en?'Light':'浅色'}</span>
+          </div>
+          <div className="source-setting-row">
+            <div>
+              <h3>{en?'Reminder time zone':'提醒时区'}</h3>
+              <p>{en?'Change this in reminder settings. Check each official deadline in the institution’s time zone.':'可在提醒设置中更改。请按院校使用的时区核对官方截止时间。'}</p>
+            </div>
+            <span>{timezone || (en?'Not available':'暂无信息')}</span>
+          </div>
+        </section>
+        <section>
+          <h2>{en?'Privacy & data':'隐私与数据'}</h2>
+          <p>{en?'Download individual files from Documents and saved drafts from Writing. Full workspace export is unavailable.':'可在材料库下载单个文件，在写作页导出已保存的草稿。暂不支持导出整个工作区。'}</p>
+          <p>{en?'This workspace has no hosted account to delete.':'本工作区没有可注销的托管账户。'}</p>
+        </section>
+      </div>
+    </>}
+    {agent && <section className="source-settings-form source-conversation">
+      <h2>{en?'Conversation':'对话'}</h2>
+      <p>{en?'The default model applies to new conversations. Existing chats retain their model and consent.':'默认模型仅用于新对话。已有对话保留原模型和授权。'}</p>
+      <p>{en?'Ask for a language or level of detail in your message. The workspace language controls the interface only.':'请在消息中说明希望使用的语言和详细程度。工作区语言只影响界面。'}</p>
+    </section>}
     <div className="settings-grid">
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
@@ -144,7 +187,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
           </div>
           <div className="settings-save">
             <button className="primary-button" disabled={blocked || !selected?.selectable || !defaultChanged} onClick={() => void saveDefault()}>{t("保存默认模型")}</button>
-            {defaultChanged && <button className="settings-text-button" disabled={blocked} onClick={() => chooseRoute(w.aiSettings!.route)}>{t("放弃更改")}</button>}
+            {defaultChanged && <button className="settings-text-button" disabled={blocked} onClick={() => w.aiSettings && chooseRoute(w.aiSettings.route)}>{t("放弃更改")}</button>}
             <span role="status">{savedNotice || (defaultChanged ? t("有未保存的更改") : selected?.selectable ? t("已是默认设置") : '')}</span>
           </div>
           <div className="provider-list" role="group" aria-labelledby="provider-list-title">
@@ -200,7 +243,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         <div className="avatar-studio">
           <img className="avatar-studio-backdrop" src="/illustrations/campus-autumn-background.webp" alt=""/>
           <div className="avatar-studio-copy">
-            <h2 id="settings-appearance">Your companion</h2>
+            <h2 id="settings-appearance">{en?'Your companion':'你的助手'}</h2>
             <p>{t(ASSISTANT_NAME)}</p>
             <span>{t(avatar.label)}</span>
           </div>
@@ -216,7 +259,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
           <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
             <CompanionArt avatar={option.id} className="avatar-choice-art"/>
-            <span className="avatar-option-label">{option.id===DEFAULT_AVATAR?'Wren':t(option.label)}</span>
+            <span className="avatar-option-label">{option.id===DEFAULT_AVATAR?t(ASSISTANT_NAME):t(option.label)}</span>
             <span className="avatar-option-badges">{option.id === DEFAULT_AVATAR && <span className="avatar-default-badge">{t("默认")}</span>}{appearance.avatar === option.id && <span className="avatar-selected-badge">{t("已选择")}</span>}</span>
           </label>)}</div>
           <div className="avatar-preference-footer">

@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field, TypeAdapter
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.contracts import JsonObject
+from study_abroad.agent.directory_tools import build_directory_tools
 from study_abroad.agent.preference_tools import Arguments, trusted_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
@@ -431,7 +432,8 @@ def build_catalogue_tools(
             search_catalogue,
             "Search curated sourced opportunities before web research, not broader Explore "
             "directory listings. Totals are curated matches only; absence is not nonexistence. "
-            "Use Explore or official directories for broader discovery. Bounded paging. Set "
+            "Use explore_catalogue for broader discovery through the shared Explore directory. "
+            "Bounded paging. Set "
             "use_preferences=true only when asked to use/recall saved preferences; reads current "
             "profile every time. False explores without them. Compact rows include stable "
             "opportunity IDs and source references. Use get_catalogue_detail for specific "
@@ -483,4 +485,4 @@ def build_catalogue_tools(
     return [
         make_tool(name=name, args_schema=schema, func=func, description=description)
         for name, schema, func, description in definitions
-    ]
+    ] + build_directory_tools(discovery)

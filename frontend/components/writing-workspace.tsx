@@ -3,7 +3,7 @@
 import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {currentLanguage, localizedLabels, t} from '../lib/language'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {Check, ChevronDown, Download, History, Plus, Search, X} from 'lucide-react'
 import {api, ApiError, json} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
@@ -20,11 +20,11 @@ type Revision = responses.ResponseOf<typeof responses.WritingRevisionSchema>
 
 type Draft = responses.ResponseOf<typeof responses.WritingDraftSchema>
 type Listing = responses.ResponseOf<typeof responses.WritingListingSchema>
-type Drawer = 'drafts' | 'history'
+type Drawer = 'drafts' | 'history' | 'prompt'
 const copy = (english: string, chinese: string) => currentLanguage() === 'en' ? english : chinese
 const pageSize = 20
 const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
-const drawerTitles: Record<Drawer, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
+const drawerTitles: Record<Exclude<Drawer, 'prompt'>, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
 const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : t("手动修订")
 
 export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk}: {
@@ -44,8 +44,14 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [historyVersion, setHistoryVersion] = useState(0)
   const [historyError, setHistoryError] = useNotice()
   const [drawer, setDrawer] = useState<Drawer | null>(null)
+  const canvas = useRef<HTMLDivElement>(null)
+  const focusAfterCreate = useRef(false)
+  const promptAlert = useRef<HTMLParagraphElement>(null)
+  const [promptEdited, setPromptEdited] = useState(false)
+  const [promptTitle, setPromptTitle] = useState('')
   const [library,setLibrary]=useState(!draftId)
-  const titleField=useRef<HTMLInputElement>(null)
+  const titleField = useRef<HTMLInputElement>(null)
+  const focusNewTitle = useRef(false)
   const [search,setSearch]=useState('')
   const [mode,setMode]=useState<'Prompt'|'Outline'|'Review'|'Ask'>('Review')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -59,7 +65,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const exportMenu = useRef<HTMLDetailsElement>(null)
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useNotice()
-  const [recoveringMutation, setRecoveringMutation] = useState(false)
+  const [failedSave, setFailedSave] = useState<'prompt' | 'editor' | null>(null)
   const [savedAt, setSavedAt] = useState<string | null>(null)
   const [saveFailed, setSaveFailed] = useState(false)
   const autosaveTimer = useRef<number | null>(null)
@@ -72,8 +78,11 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const listingPage = useRef(offset)
   listingPage.current = offset
   const mounted = useRef(true)
-  const editorLocked = loading || mutating
-  const titleLocked = editorLocked || (recoveringMutation && w.uncertain)
+  const pendingPrompt = w.uncertain && failedSave === 'prompt'
+  const promptError = failedSave === 'prompt' && !w.busy
+    ? w.error || copy('Could not confirm this save.', '无法确认是否保存成功。') : ''
+  const editorLocked = loading || mutating || pendingPrompt
+  const titleLocked = editorLocked || (failedSave !== null && w.uncertain)
   const blocked = w.busy || w.uncertain || editorLocked || composing
   const dirty = composing || (draft ? !sameWriting(editor, draft) : Boolean(editor.text || title))
   const leaveSnapshot = useRef({dirty, editor, draft, title})
@@ -81,7 +90,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const characters = [...editor.text].length
   const dirtyCallback = useRef(onDirtyChange)
   dirtyCallback.current = onDirtyChange
-  useEffect(() => {dirtyCallback.current?.(dirty)}, [dirty])
+  useEffect(() => {dirtyCallback.current?.(dirty || promptEdited)}, [dirty, promptEdited])
   useEffect(() => () => dirtyCallback.current?.(false), [])
   useEffect(() => {setSaveFailed(false)}, [editor, title])
 
@@ -132,6 +141,11 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       else void autosaveLatest.current()
     }
   }, [])
+  useLayoutEffect(() => {
+    if (!focusNewTitle.current) return
+    focusNewTitle.current = false
+    titleField.current?.focus()
+  }, [editorSeed.key])
   useEffect(() => {void loadList(offset)}, [offset])
   useEffect(() => {if (draftId) void open(draftId)}, [draftId])
   useEffect(() => {
@@ -139,7 +153,15 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     if (!panel) return
     if (drawer && !panel.open) panel.showModal()
     if (!drawer && panel.open) panel.close()
-  }, [drawer])
+  }, [drawer, pendingPrompt])
+  useEffect(() => {
+    if (drawer === 'prompt' && promptError) promptAlert.current?.focus()
+    if (drawer !== 'prompt' && !w.uncertain && failedSave) setFailedSave(null)
+    if (focusAfterCreate.current && !drawer && !editorLocked) {
+      focusAfterCreate.current = false
+      canvas.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus()
+    }
+  }, [drawer, promptError, w.uncertain, failedSave, editorLocked])
   useEffect(() => {
     function outsideExportMenu(event: PointerEvent) {
       const menu = exportMenu.current
@@ -187,8 +209,25 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   async function canSwitch() {
     if (composing || conflict || w.uncertain) return false
     if (!dirty && !pendingSave.current) return true
+    if (!draft && !editor.text.trim() && !pendingSave.current) {
+      return window.confirm(copy('Discard the unsaved draft title?', '放弃尚未保存的文稿标题？'))
+    }
     const saved = await autosave()
     return saved && Boolean(confirmedDraft.current && sameWriting(latestEditor.current, confirmedDraft.current))
+  }
+
+  function closeDrawer() {
+    if (drawer === 'prompt') {
+      if (mutating) return
+      if (pendingPrompt) {
+        // Keep the fields mounted so a rejected retry can reopen the same form.
+        dialog.current?.close()
+        return
+      }
+      if (promptEdited && !window.confirm(copy('Discard the unsaved prompt?', '放弃尚未保存的写作要求？'))) return
+    }
+    setPromptEdited(false)
+    setDrawer(null)
   }
 
   function fresh() {
@@ -211,6 +250,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   async function mutation(path: string, body: object, operation: 'save' | 'propose' | 'accept' | 'reject' | 'autosave' | 'brief', method = 'POST') {
     const request = ++generation.current
+    const creatingFromPrompt = operation === 'save' && drawer === 'prompt'
     const options = json({action_id: crypto.randomUUID(), ...body}, method)
     const before = latestEditor.current
     const current = () => mounted.current && request === generation.current
@@ -220,11 +260,17 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         const result = await api(path, responses.WritingDraftSchema, options)
         confirmedDraft.current = result
         if (!current()) return
-        setRecoveringMutation(false)
+        setFailedSave(null)
         setDraft(result)
         setLibrary(false)
         onDraftChange?.(result.draft_id, true)
         setTitle(result.title)
+        if (creatingFromPrompt) {
+          focusAfterCreate.current = true
+          setPromptEdited(false)
+          setDrawer(null)
+          setMode('Prompt')
+        }
         if (operation === 'save' || operation === 'accept') {
           setExportVersion(result.version)
           clearHistory()
@@ -241,8 +287,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         if (operation === 'save' || operation === 'accept' || operation === 'autosave') void loadList()
       } catch (error) {
         if (current()) {
-          if (error instanceof ApiError && error.code === 'writing_conflict') setConflict('stale')
-          setRecoveringMutation(!(error instanceof ApiError) || ['outcome_unknown', 'connection_failed'].includes(error.code))
+          setFailedSave(creatingFromPrompt ? 'prompt' : 'editor')
+          if (!creatingFromPrompt && error instanceof ApiError && error.code === 'writing_conflict') setConflict('stale')
         }
         throw error
       } finally {
@@ -257,7 +303,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     const saved = confirmedDraft.current
     const snapshot = latestEditor.current
     const currentTitle = leaveSnapshot.current.title
-    if (!saved && !snapshot.text.trim() && !currentTitle.trim()) return Promise.resolve(true)
+    if (!saved && !snapshot.text.trim()) return Promise.resolve(!currentTitle.trim())
     if (saved && sameWriting(snapshot, saved)) return Promise.resolve(true)
     const body = {text: snapshot.text, rich_text: snapshot.rich_text}
     const firstLine = snapshot.text.trim().split('\n').map(line => line.trim()).find(Boolean) ?? ''
@@ -276,7 +322,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   // Drafts save themselves: no dialog, no save button press.
   useEffect(() => {
-    if (!dirty || conflict || mutating || composing || loading || saveFailed || !mounted.current) return
+    if ((!draft && !editor.text.trim()) || !dirty || conflict || mutating || composing || loading || saveFailed || !mounted.current) return
     if (autosaveTimer.current) window.clearTimeout(autosaveTimer.current)
     autosaveTimer.current = window.setTimeout(() => { void autosave() }, 1100)
     return () => {
@@ -341,7 +387,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   const proposal = draft?.proposal
   const saveDisabled = blocked || !dirty || !editor.text.trim() || characters > 20000 || !title.trim() || Boolean(conflict)
-  const status = loading ? t("正在读取文稿…") : mutating ? t("正在自动保存…") : dirty ? t("编辑将自动保存") : draft ? (savedAt ? t("已自动保存 {0}", savedAt) : t("已保存在本地")) : t("尚未保存")
+  const status = loading ? t("正在读取文稿…") : mutating ? t("正在自动保存…") : !draft && !editor.text.trim() ? t("尚未保存") : dirty ? t("编辑将自动保存") : draft ? (savedAt ? t("已自动保存 {0}", savedAt) : t("已保存在本地")) : t("尚未保存")
   const saveHint = loading ? t("文稿读取完成后可继续编辑。")
     : mutating ? t("正在保存当前版本，请稍候。")
     : composing ? t("完成当前文字输入后即可保存。")
@@ -368,8 +414,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     .filter(phrase=>lowerText.includes(phrase))
   const newDraftButton = <button type="button" className="primary-button" disabled={blocked} onClick={async()=>{
     if(!await canSwitch())return
+    focusNewTitle.current = true
     fresh()
-    requestAnimationFrame(()=>titleField.current?.focus())
   }}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
 
   return <div className={`page-content ${styles.workspace}`} data-view={draft?'editor':library&&!dirty?'library':'new'}>
@@ -413,7 +459,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         </>}
       </div>}
       <div className={styles.editorLayout}>
-        <div className={styles.canvas}>
+        <div className={styles.canvas} ref={canvas}>
       <div className={styles.documentHeader}>
         <div className={styles.documentIdentity}>
           <p className={styles.state} role="status">{status}</p>
@@ -453,12 +499,14 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             {draft&&<p className={styles.draftMeta} data-testid="writing-draft-meta">{copy('Version', '版本')} {draft.version}</p>}
             <div className={styles.promptNote}>
               <span className={styles.eyebrow}>{copy('Your brief', '写作要求')}</span>
-              {draft?.brief?.prompt ? <>
+              {pendingPrompt ? <p>{copy('Retry the pending prompt before editing.', '请先重试保存写作要求，再编辑正文。')}</p> : draft?.brief?.prompt ? <>
                 <blockquote>{draft.brief.prompt}</blockquote>
                 {draft.brief.word_limit!==null&&<p>{copy('Word limit', '字数上限')}: {draft.brief.word_limit}</p>}
-              </> : <p>{draft
-                ? copy('Add the official prompt and word limit in the Prompt tab.', '在 Prompt 标签中添加官方题目和字数限制。')
-                : copy('Save a draft to add the official prompt and word limit.', '保存文稿后可添加官方题目和字数限制。')}</p>}
+              </> : !draft && !editor.text.trim() ?
+                <button className={styles.startPrompt} disabled={blocked} onClick={() => {setPromptTitle(title); setDrawer('prompt')}}>
+                  <Plus size={15} aria-hidden="true"/>{copy('Start with a prompt', '先添加写作要求')}
+                </button>
+                : <p>{copy('Add the official prompt and word limit in the Prompt tab.', '在 Prompt 标签中添加官方题目和字数限制。')}</p>}
             </div>
           </div>
           <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
@@ -470,7 +518,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
             <details className={styles.moreActions}><summary>{copy('More', '更多')}</summary><div>
               <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>
-              <button type="button" className={styles.textButton} disabled={loading} onClick={()=>setDrawer('drafts')}>{copy('My drafts','我的文稿')}</button>
+              <button type="button" className={styles.textButton} disabled={loading || pendingPrompt} onClick={()=>setDrawer('drafts')}>{copy('My drafts','我的文稿')}</button>
               {dirty&&!conflict&&<button type="button" className={styles.textButton} disabled={blocked} onClick={()=>draft?resetEditor(draft):fresh()}>{t('放弃未保存编辑')}</button>}
               {draft&&<button type="button" className={styles.textButton} onClick={()=>setDrawer('history')}><History size={12} aria-hidden="true"/>{t('历史版本')}</button>}
             </div></details>
@@ -547,11 +595,20 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     </div>
     <p className={styles.footNote}>{copy("Nothing is submitted or shared automatically. AI feedback requires your consent.", "不会自动提交或分享文稿。请求 AI 反馈前，请先查看并确认授权。")}</p>
 
-    <dialog ref={dialog} className={styles.drawer} aria-labelledby="writing-drawer-title" onClose={() => setDrawer(null)}>
+    <dialog ref={dialog} className={styles.drawer} aria-labelledby="writing-drawer-title"
+      onCancel={event => {event.preventDefault(); closeDrawer()}}>
       {drawer && <>
-        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawerTitles[drawer]}</h2>
-          <button className={styles.close} type="button" aria-label={t("关闭写作面板")} onClick={() => setDrawer(null)} autoFocus><X size={22} aria-hidden="true" /></button>
+        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawer === 'prompt' ? copy('Start with a prompt', '先添加写作要求') : drawerTitles[drawer]}</h2>
+          <button className={styles.close} type="button" aria-label={t("关闭写作面板")} disabled={drawer === 'prompt' && mutating} onClick={closeDrawer} autoFocus><X size={22} aria-hidden="true" /></button>
         </header>
+        {drawer === 'prompt' && !draft && <div onChange={() => setPromptEdited(true)}>
+          <WritingBriefEditor brief={null} version={0} disabled={blocked}
+            newDraft={{title:promptTitle, setTitle:setPromptTitle}}
+            onSave={brief => mutation('/writing', {title:promptTitle.trim(), text:editor.text, brief}, 'save')}/>
+          {promptError && <p className="connection-notice" role="alert" tabIndex={-1} ref={promptAlert}>{promptError}</p>}
+          {pendingPrompt && <button type="button" disabled={w.busy} className="outline-button"
+            onClick={() => void w.retry()}>{t('重试同一请求')}</button>}
+        </div>}
         {drawer === 'drafts' && <section aria-label={t("本地文稿")} aria-busy={listLoading || loading}>
           {listError && <p role="alert">{t("暂时无法读取我的文稿。当前编辑内容已保留。")} <button type="button" className={styles.textButton} onClick={() => void loadList()}>{t("重新读取")}</button></p>}
           {listLoading && <p role="status">{t("正在读取文稿…")}</p>}

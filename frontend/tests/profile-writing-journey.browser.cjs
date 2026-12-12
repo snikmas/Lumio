@@ -130,7 +130,14 @@ function writingRoutes() {
       return respond(route, draft)
     }
     if ((method === 'POST' && path === '/writing') || (method === 'PUT' && path === entry)) {
-      if (method === 'POST') draft.title = body.title
+      if (method === 'POST') {
+        assert.ok(body.text.trim() || body.brief?.prompt.trim(), 'An empty draft needs a real brief')
+        draft.title = body.title
+        if (body.brief) {
+          draft.brief = body.brief
+          draft.brief_version = 1
+        }
+      }
       draft.version++
       const meta = {version: draft.version, kind: draft.version === 1 ? 'original' : 'manual',
         created_at: '2026-12-12T10:00:00Z', proposal_id: null}
@@ -208,3 +215,271 @@ for (const width of [1440, 390]) {
     }, {width, hash: 'writing', intercept: writingRoutes()})
   })
 }
+
+for (const width of [1440, 320]) {
+  test(`A prompt can start a saved zero-word draft and survive the first paragraph at ${width}px`, options, async () => {
+    const prompt = '  Explain your motivation.\nWhat did you learn?  '
+    const routeWriting = writingRoutes()
+    let loseResponse = width === 320
+    await withReviewFixture(async (page, {requests, reload}) => {
+      await button(page, 'New draft').click()
+      const field = textbox(page, 'Draft title')
+      await field.fill(title)
+      await button(page, 'Start with a prompt').press('Enter')
+      const panel = page.getByRole('dialog', {name: 'Start with a prompt'})
+      const create = button(panel, 'Save prompt and create draft')
+      assert.equal(await textbox(panel, 'Draft title').inputValue(), title)
+      assert.ok(await create.isDisabled())
+      await textbox(panel, 'Target label (required)').fill(brief.target_label)
+      await textbox(panel, 'Exact official prompt').fill(prompt)
+      const limit = panel.getByRole('spinbutton', {name: 'Word limit (optional)'})
+      await limit.fill('0')
+      assert.ok(await create.isDisabled())
+      await limit.fill(String(brief.word_limit))
+      await textbox(panel, 'Official source URL (optional)').fill(brief.source_url)
+      assert.ok(await panel.evaluate(node => node.scrollWidth <= node.clientWidth + 1))
+      assert.ok(await create.isEnabled())
+      assert.deepEqual(requests.filter(item => item.method !== 'GET'), [])
+      await create.press('Enter')
+      if (width === 320) {
+        await button(panel, 'Retry the same request').waitFor()
+        assert.equal(await textbox(panel, 'Exact official prompt').inputValue(), prompt)
+        assert.ok(await create.isDisabled())
+        await button(panel, 'Retry the same request').press('Enter')
+      }
+      await panel.waitFor({state: 'hidden'})
+      await page.locator('[contenteditable=true]:focus').waitFor()
+      assert.ok(await textbox(page, 'Draft content').evaluate(node => node === document.activeElement))
+      const meta = page.getByTestId('writing-draft-meta')
+      await meta.filter({hasText: 'Version 1'}).waitFor()
+      const posts = requests.filter(item => item.method === 'POST')
+      assert.equal(posts.length, width === 320 ? 2 : 1)
+      assert.equal(posts[0].path, '/writing')
+      assert.equal(posts[0].payload.title, title)
+      assert.equal(posts[0].payload.text, '')
+      assert.deepEqual(posts[0].payload.brief, {...brief, prompt})
+      assert.deepEqual(posts.at(-1).payload, posts[0].payload)
+      await reload()
+      await meta.filter({hasText: 'Version 1'}).waitFor()
+      assert.equal(await textbox(page, 'Draft content').textContent(), '')
+      await openPrompt(page)
+      assert.equal(await textbox(page, 'Exact official prompt').inputValue(), prompt)
+      await textbox(page, 'Draft content').fill(original)
+      await meta.filter({hasText: 'Version 2'}).waitFor()
+      const updates = requests.filter(item => item.method === 'PUT')
+      assert.equal(updates.length, 1)
+      assert.equal(updates[0].path, '/writing/' + draftId)
+      assert.equal(updates[0].payload.expected_version, 1)
+      assert.equal(updates[0].payload.text, original)
+      assert.ok(!Object.hasOwn(updates[0].payload, 'brief'))
+      await reload()
+      await meta.filter({hasText: 'Version 2'}).waitFor()
+      assert.equal(await textbox(page, 'Draft content').textContent(), original)
+      await openPrompt(page)
+      assert.equal(await textbox(page, 'Exact official prompt').inputValue(), prompt)
+      await fits(page)
+    }, {width, hash: 'writing', intercept: async (route, url) => {
+      if (loseResponse && url.pathname === '/api/writing' && route.request().method() === 'POST') {
+        loseResponse = false
+        await route.abort('failed')
+        return true
+      }
+      return routeWriting(route, url)
+    }})
+  })
+}
+
+test('New draft focuses the title once and respects the next keyboard selection', options, async () => {
+  await withReviewFixture(async (page, {requests}) => {
+    const start = button(page, 'Start with a prompt')
+    await start.evaluate(button => {
+      const workspace = button.closest('[data-view]')
+      const observer = new MutationObserver(() => {
+        if (workspace.dataset.view !== 'new') return
+        observer.disconnect()
+        window.initialDraftFocus = document.activeElement
+        button.focus()
+      })
+      observer.observe(workspace, {attributes: true, attributeFilter: ['data-view']})
+    })
+    await button(page, 'New draft').click()
+    const field = textbox(page, 'Draft title')
+    assert.ok(await field.evaluate(node => node === window.initialDraftFocus))
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    assert.ok(await start.evaluate(node => node === document.activeElement))
+    await page.keyboard.press('Enter')
+    await page.getByRole('dialog', {name: 'Start with a prompt'}).waitFor()
+    assert.deepEqual(requests.filter(item => item.method !== 'GET'), [])
+  }, {hash: 'writing', intercept: writingRoutes()})
+})
+
+test('Closing an unfinished prompt asks before discarding and leaves the paper unchanged', options, async () => {
+  await withReviewFixture(async (page, {requests}) => {
+    await button(page, 'New draft').click()
+    await button(page, 'Start with a prompt').press('Enter')
+    const panel = page.getByRole('dialog', {name:'Start with a prompt'})
+    await textbox(panel, 'Draft title').fill(title)
+    await textbox(panel, 'Exact official prompt').fill(brief.prompt)
+    page.once('dialog', dialog => dialog.dismiss())
+    await page.keyboard.press('Escape')
+    assert.equal(await textbox(panel, 'Exact official prompt').inputValue(), brief.prompt)
+    page.once('dialog', dialog => dialog.accept())
+    await button(panel, 'Close writing panel').click()
+    await panel.waitFor({state:'hidden'})
+    assert.equal(await textbox(page, 'Draft title').inputValue(), '')
+    assert.equal(await textbox(page, 'Draft content').textContent(), '')
+    assert.deepEqual(requests.filter(item => item.method !== 'GET'), [])
+  }, {hash:'writing', intercept:writingRoutes()})
+})
+
+async function startPrompt(page) {
+  await button(page, 'New draft').click()
+  await textbox(page, 'Draft title').fill('Initial')
+  await button(page, 'Start with a prompt').click()
+  const panel = page.getByRole('dialog', {name: 'Start with a prompt'})
+  await textbox(panel, 'Draft title').fill(title)
+  await textbox(panel, 'Target label (required)').fill(brief.target_label)
+  await textbox(panel, 'Exact official prompt').fill(brief.prompt)
+  return panel
+}
+
+test('A dismissed prompt with an unknown result cannot absorb edits from another paper', options, async () => {
+  const routeWriting = writingRoutes()
+  let first = true
+  await withReviewFixture(async (page, {requests}) => {
+    const panel = await startPrompt(page)
+    await button(panel, 'Save prompt and create draft').press('Enter')
+    await panel.locator('[role=alert]:focus').waitFor()
+    await page.keyboard.press('Escape')
+    await panel.waitFor({state: 'hidden'})
+    assert.equal(await textbox(page, 'Draft title').inputValue(), 'Initial')
+    assert.ok(await textbox(page, 'Draft title').isDisabled())
+    const paper = textbox(page, 'Draft content')
+    assert.equal(await paper.getAttribute('contenteditable'), 'false')
+    await paper.focus()
+    await page.keyboard.type('Unrelated paragraph')
+    assert.equal(await paper.textContent(), '')
+    await button(page, 'Retry the same request').press('Enter')
+    await page.getByTestId('writing-draft-meta').filter({hasText: 'Version 1'}).waitFor()
+    assert.equal(await textbox(page, 'Draft title').inputValue(), title)
+    assert.equal(await paper.getAttribute('contenteditable'), 'true')
+    assert.equal(await paper.textContent(), '')
+    const writes = requests.filter(item => item.method !== 'GET')
+    assert.deepEqual(writes.map(item => item.method), ['POST', 'POST'])
+    assert.deepEqual(writes[1].payload, writes[0].payload)
+  }, {hash: 'writing', intercept: async (route, url) => {
+    if (first && url.pathname === '/api/writing' && route.request().method() === 'POST') {
+      first = false
+      await route.abort('failed')
+      return true
+    }
+    return routeWriting(route, url)
+  }})
+})
+
+test('Source links are validated and server corrections receive focus inside the prompt panel', options, async () => {
+  const routeWriting = writingRoutes()
+  let reject = true
+  await withReviewFixture(async (page, {requests}) => {
+    const panel = await startPrompt(page)
+    const create = button(panel, 'Save prompt and create draft')
+    const source = textbox(panel, 'Official source URL (optional)')
+    for (const link of ['invalid', 'ftp://example.invalid', 'https://name@example.invalid', 'https://example.invalid/two words']) {
+      await source.fill(link)
+      assert.ok(await create.isDisabled())
+      assert.equal(await source.getAttribute('aria-invalid'), 'true')
+    }
+    assert.deepEqual(requests.filter(item => item.method !== 'GET'), [])
+    await source.fill(brief.source_url)
+    await create.press('Enter')
+    await panel.locator('[role=alert]:focus').filter({hasText: 'Use a valid public URL.'}).waitFor()
+    assert.equal(await textbox(panel, 'Exact official prompt').inputValue(), brief.prompt)
+    await source.fill('')
+    await create.press('Enter')
+    await panel.waitFor({state: 'hidden'})
+    await page.getByTestId('writing-draft-meta').filter({hasText: 'Version 1'}).waitFor()
+    const writes = requests.filter(item => item.method !== 'GET')
+    assert.equal(writes.length, 2)
+    assert.notEqual(writes[0].payload.action_id, writes[1].payload.action_id)
+    assert.equal(writes[1].payload.brief.source_url, '')
+  }, {hash: 'writing', intercept: async (route, url) => {
+    if (reject && url.pathname === '/api/writing' && route.request().method() === 'POST') {
+      reject = false
+      await route.fulfill({status: 422, json: {ok: false, error: {code: 'validation_error', message: 'Use a valid public URL.'}}})
+      return true
+    }
+    return routeWriting(route, url)
+  }})
+})
+
+test('A saved scholarship stays distinct from a programme or custom target after reload', options, async () => {
+  const {award, degree, workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
+  const fixture = workspaceFixture({bookmarks: [degree, award]})
+  await withReviewFixture(async (page, {requests, reload}) => {
+    const panel = await startPrompt(page)
+    const select = (scope, item) => scope.getByRole('radio', {name: item.name, exact: true})
+    await select(panel, degree).check()
+    await button(panel, 'Use a custom target').click()
+    assert.equal(await textbox(panel, 'Target label (required)').inputValue(), brief.target_label)
+    await select(panel, award).check()
+    assert.ok(await textbox(panel, 'Target label (required)').isHidden())
+    await button(panel, 'Save prompt and create draft').click()
+    await page.getByTestId('writing-draft-meta').filter({hasText: 'Version 1'}).waitFor()
+    const writes = requests.filter(item => item.method !== 'GET')
+    assert.equal(writes.length, 1)
+    assert.deepEqual(writes[0].payload.brief, {
+      kind: 'scholarship', opportunity_id: award.opportunity_id, target_label: award.name,
+      prompt: brief.prompt, word_limit: null, source_url: '',
+    })
+    await reload()
+    await openPrompt(page)
+    await select(page, award).waitFor()
+    assert.ok(await select(page, award).isChecked())
+    assert.ok(!(await select(page, degree).isChecked()))
+    await fits(page)
+  }, {hash: 'writing', width: 390, fixture, intercept: writingRoutes()})
+})
+
+test('A rejected global retry restores an unsaved prompt even when the paper started blank', options, async () => {
+  const routeWriting = writingRoutes()
+  let attempts = 0
+  await withReviewFixture(async (page, {requests}) => {
+    await button(page, 'New draft').click()
+    await button(page, 'Start with a prompt').click()
+    const panel = page.getByRole('dialog', {name: 'Start with a prompt'})
+    await textbox(panel, 'Draft title').fill(title)
+    await textbox(panel, 'Target label (required)').fill(brief.target_label)
+    await textbox(panel, 'Exact official prompt').fill(brief.prompt)
+    await button(panel, 'Save prompt and create draft').click()
+    await panel.locator('[role=alert]:focus').waitFor()
+    await page.keyboard.press('Escape')
+    await panel.waitFor({state: 'hidden'})
+    await button(page, 'Retry the same request').click()
+    await panel.locator('[role=alert]:focus').filter({hasText: 'Check target.'}).waitFor()
+    assert.equal(await textbox(panel, 'Draft title').inputValue(), title)
+    assert.equal(await textbox(panel, 'Target label (required)').inputValue(), brief.target_label)
+    assert.equal(await textbox(panel, 'Exact official prompt').inputValue(), brief.prompt)
+    await textbox(panel, 'Target label (required)').fill('Corrected target')
+    await button(panel, 'Save prompt and create draft').click()
+    await page.getByTestId('writing-draft-meta').filter({hasText: 'Version 1'}).waitFor()
+    const writes = requests.filter(item => item.method !== 'GET')
+    assert.equal(writes.length, 3)
+    assert.deepEqual(writes[1].payload, writes[0].payload)
+    assert.notEqual(writes[2].payload.action_id, writes[1].payload.action_id)
+    assert.equal(writes[2].payload.brief.target_label, 'Corrected target')
+    assert.equal(writes[2].payload.brief.prompt, brief.prompt)
+  }, {hash: 'writing', intercept: async (route, url) => {
+    if (url.pathname === '/api/writing' && route.request().method() === 'POST') {
+      attempts++
+      if (attempts === 1) {
+        await route.abort('failed')
+        return true
+      }
+      if (attempts === 2) {
+        await route.fulfill({status: 422, json: {ok: false, error: {code: 'validation_error', message: 'Check target.'}}})
+        return true
+      }
+    }
+    return routeWriting(route, url)
+  }})
+})

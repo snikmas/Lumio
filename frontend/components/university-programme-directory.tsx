@@ -11,6 +11,7 @@ import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import {contentText} from '../lib/catalogue-content'
 import styles from './university-programme-directory.module.css'
+import type {DirectoryPreparationSource} from './connected-workspace'
 
 type DirectoryReference = responses.ResponseOf<typeof responses.ProgrammeDirectoryReferenceSchema>
 
@@ -124,9 +125,13 @@ function AcademicUnitList({academic, counts, mapped, programmeCount, choose}: {a
   </details>
 }
 
-type OpportunityLinks = {opportunities: Opportunity[]; onOpen: (id: string, opener: HTMLElement) => void}
+type OpportunityLinks = {
+  opportunities: Opportunity[]
+  onOpen: (id: string, opener: HTMLElement) => void
+  onPrepareSource?: (source: DirectoryPreparationSource, opener: HTMLElement) => void
+}
 
-function DirectoryListings({directory, opportunities, onOpen}: {directory: Directory} & OpportunityLinks) {
+function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: {directory: Directory} & OpportunityLinks) {
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
   const queryInput = useRef<HTMLInputElement>(null)
@@ -239,6 +244,7 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
         <ul>{rows.map(row => {
           const source = catalog.sources.get(row.source_key)
           const opportunity = row.opportunity
+          const preparationUrl = row.url || source?.url
           const unverified = source?.audience !== 'international' && !source?.international_admissions && !row.applicant_scope
           return <li key={row.id} data-programme-row>
             <h4 className={styles.programmeTitle}>
@@ -260,6 +266,14 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
               <SourceList sources={[source]} labels={coverageLabels}/>
             </details>}
             {unverified && <p className={styles.programmeNote}>{t('国际申请资格待核实')}</p>}
+            {!opportunity && onPrepareSource && preparationUrl && <button type="button" className="outline-button"
+              aria-label={contentText(`Prepare from source: ${publicName(row, language)}`, `从来源开始准备：${publicName(row, language)}`)}
+              onClick={event => onPrepareSource({title: row.name, url: preparationUrl,
+                listing_url: source?.url ?? null, source_scope: source?.scope,
+                checked_on: source?.checked_on, applicant_scope: row.applicant_scope,
+                admissions_note: row.admissions_note}, event.currentTarget)}>
+              {contentText('Prepare from source', '从来源开始准备')}
+            </button>}
           </li>
         })}</ul>
       </div>)}
@@ -269,7 +283,7 @@ function DirectoryListings({directory, opportunities, onOpen}: {directory: Direc
   </>
 }
 
-export function UniversityProgrammeDirectory({universityId, opportunities, onOpen}: {universityId: string} & OpportunityLinks) {
+export function UniversityProgrammeDirectory({universityId, opportunities, onOpen, onPrepareSource}: {universityId: string} & OpportunityLinks) {
   const read = useCallback(() => api(`/catalogue/universities/${universityId}/programme-directory`, responses.ProgrammeDirectorySchema), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   return <section className={styles.directory} aria-labelledby="university-programme-directory">
@@ -289,7 +303,7 @@ export function UniversityProgrammeDirectory({universityId, opportunities, onOpe
         <a key={source.key} href={source.url} target="_blank" rel="noreferrer">{t('打开官方目录')} · {source.label} <ExternalLink aria-hidden size={14}/></a>,
       )}</div>
     </>}
-    {(data || opportunities.length > 0) && <DirectoryListings directory={data ?? {sources: [], programmes: []}} opportunities={opportunities} onOpen={onOpen}/>}
+    {(data || opportunities.length > 0) && <DirectoryListings directory={data ?? {sources: [], programmes: []}} opportunities={opportunities} onOpen={onOpen} onPrepareSource={onPrepareSource}/>}
     {data && <AdmissionsNotes sources={data.sources}/>}
   </section>
 }

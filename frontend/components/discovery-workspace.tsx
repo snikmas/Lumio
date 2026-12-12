@@ -34,7 +34,7 @@ import { readUniversityResults } from '@/lib/read-university-results'
 
 import { profileIntent,type ProfileIntent } from '@/lib/profile-intent'
 
-import { PreparationPanel } from './connected-workspace'
+import { PreparationPanel,type DirectoryPreparationSource } from './connected-workspace'
 
 import { FundingPreparationPanel } from './funding-preparation-panel'
 
@@ -227,19 +227,29 @@ export function ScholarshipSheet({active,onClose,children}:{active:boolean;onClo
   return <dialog ref={dialog} className={styles.scholarshipSheet} aria-label="Scholarship details" onCancel={event=>{event.preventDefault();onClose()}}><button className="outline-button" autoFocus onClick={onClose}>Close scholarship details</button>{children}</dialog>
 }
 
-export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity}: {
+export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity, onPrepareSource}: {
   programme: ExploreProgramme
   hasOpportunity: (id?: string | null) => boolean
   openOpportunity: (id: string, target: HTMLElement) => void
+  onPrepareSource?: (source: DirectoryPreparationSource, opener: HTMLElement) => void
 }) {
   const {opportunity_id: id} = programme
   const source = programme.url || programme.source_url
   const scope = programmeRestriction(programme.applicant_scope)
-  const link = id && hasOpportunity(id) ? <button type="button" className={styles.titleButton} id={`explore-programme-${id}`}
+  const indexed = Boolean(id && hasOpportunity(id))
+  const link = id && indexed ? <button type="button" className={styles.titleButton} id={`explore-programme-${id}`}
     onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={programme}/></button>
     : source ? <a href={source} target="_blank" rel="noreferrer"><PublicName record={programme}/> <ExternalLink aria-hidden size={15}/></a>
       : <PublicName record={programme}/>
   return <>{link}<OriginalPublicName record={programme}/>{scope && <p><strong>{scope}</strong></p>}
+    {!indexed && source && onPrepareSource && <button type="button" className="outline-button"
+      aria-label={copy(`Prepare from source: ${programme.name}`, `从来源开始准备：${programme.name}`)}
+      onClick={event => onPrepareSource({title: programme.name, url: source,
+        listing_url: programme.source_url, source_scope: programme.source_scope,
+        checked_on: programme.checked_on, applicant_scope: programme.applicant_scope,
+        admissions_note: programme.admissions_note}, event.currentTarget)}>
+      {copy('Prepare from source', '从来源开始准备')}
+    </button>}
     {programme.admissions_note && <p>{programme.admissions_note}</p>}
     {programme.source_url && <details><summary>{copy('Programme source and coverage', '项目来源与范围')}</summary>
       <p><a href={programme.source_url} target="_blank" rel="noreferrer">{copy('Official source', '官方来源')}</a>{programme.checked_on && ` · ${copy('Checked', '核对日期')} ${programme.checked_on}`}</p>
@@ -402,7 +412,13 @@ export function UniversityDetail({university, model, matching, active = true, wo
   const [section, setSection] = useState<'programmes' | 'scholarships'>('programmes')
   const [browseAll, setBrowseAll] = useState(false)
   const [preparing,setPreparing]=useState(false)
-  const prepareButton=useRef<HTMLButtonElement>(null)
+  const [directorySource, setDirectorySource] = useState<DirectoryPreparationSource | null>(null)
+  const prepareButton=useRef<HTMLElement | null>(null)
+  function prepareFromSource(source: DirectoryPreparationSource, opener: HTMLElement) {
+    prepareButton.current = opener
+    setDirectorySource(source)
+    setPreparing(true)
+  }
   const allProgrammes = browseAll || !matching?.count
   const focusProgrammeList = useRef(false)
   useEffect(() => {
@@ -442,7 +458,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
               {university.evidence.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}
             </details> : null}
             {/* Only a directory-only institution needs the paste-a-link route. */}
-            {university.coverage_status === 'institution_directory' && <button ref={prepareButton} type="button" className={styles.prepareLink} aria-expanded={preparing} onClick={()=>setPreparing(true)}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
+            {university.coverage_status === 'institution_directory' && <button type="button" className={styles.prepareLink} aria-expanded={preparing && !directorySource} onClick={event=>{prepareButton.current=event.currentTarget;setDirectorySource(null);setPreparing(true)}}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
           </div>
           {links.length > 0 && <div className={styles.campusResourceLinks}>
             {links.map(({url, label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={13}/></a>)}
@@ -461,8 +477,8 @@ export function UniversityDetail({university, model, matching, active = true, wo
     </section>
     }</UniversityContent>
     {active&&preparing&&<div>
-      <PreparationPanel key={university.university_id} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
-      <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{copy('Cancel programme-link entry','取消输入项目链接')}</button>
+      <PreparationPanel key={JSON.stringify([university.university_id, directorySource?.title, directorySource?.url])} directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
+      <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>
     </div>}
     <div id="campus-programmes" hidden={section !== 'programmes'}>
       {matching && !browseAll && matching.count > 0 && <section className={styles.exploreMatches} aria-labelledby="explore-matching-programmes">
@@ -473,7 +489,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
         </div> : matching.listing ? <ul>{matching.listing.matching_programmes.map(programme =>
           <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels])}>
             <ExploreProgrammeLink programme={programme} hasOpportunity={id => model.entries.some(item => item.opportunity_id === id)}
-              openOpportunity={model.navigation.openOpportunity}/>
+              openOpportunity={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>
           </li>)}</ul> : <p role="status">{exploreText('Loading matching programmes…', '正在读取匹配项目…')}</p>}
         {matching.pageSize < matching.count && <div className={styles.exploreToolbarRow}>
           <button type="button" className="outline-button" disabled={!matching.offset}
@@ -484,7 +500,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
         <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(true)}}>{copy('Browse all programmes', '浏览所有项目')}</button>
       </section>}
       <div className={styles.itemSection} hidden={!allProgrammes}>
-        {allProgrammes && <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity}/>}
+        {allProgrammes && <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>}
       </div>
       {allProgrammes && Boolean(matching?.count) && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
     </div>

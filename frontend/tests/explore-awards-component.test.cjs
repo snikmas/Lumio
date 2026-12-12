@@ -8,6 +8,7 @@ const bundle = browserBundle(`
   const React = require('react')
   const {createRoot} = require('react-dom/client')
   const {PenScholarships} = require('../components/pen-scholarships.tsx')
+  const {useCatalogueLocation} = require('../lib/use-catalogue-location.ts')
   const root = createRoot(document.getElementById('root'))
   function App({items, entries}) {
     const [view, setView] = React.useState({country:'', scholarshipQuery:'', offset:0})
@@ -23,6 +24,17 @@ const bundle = browserBundle(`
       pagination: {limit: 24, offset: 0},
     })
   }
+  function Mobile() {
+    const navigation = useCatalogueLocation('explore')
+    const items = Array.from({length:24}, (_, i)=>({id:String(i), title:'Award '+(i+1), country:'Canada'}))
+    return React.createElement('div', {ref:navigation.body,tabIndex:-1},
+      React.createElement('div',{hidden:navigation.location!=='list'},
+        React.createElement(PenScholarships,{items,entries:[],total:24,view:navigation.view,
+          update:navigation.update,onFilters(){},countries:[],onOpen:navigation.openOpportunity,
+          savedItems:[],pagination:{limit:24,offset:0}})),
+      navigation.location==='opportunity' && React.createElement('button',{onClick:navigation.back},'Close details'))
+  }
+  window.mobile = () => root.render(React.createElement(Mobile))
   window.mount = props => root.render(React.createElement(App, props))
 `, path.join(__dirname,'explore-awards-entry.cjs'))
 
@@ -81,6 +93,18 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.waitForFunction(() => !window.params.award_amount)
       assert.equal(await page.evaluate(() => window.view.country), 'Canada')
       assert.equal(await page.evaluate(() => window.view.scholarshipQuery), 'Vancouver')
+      await page.setViewportSize({width:390,height:844})
+      await page.addStyleTag({content:'*{box-sizing:border-box}#root{container:workspace / inline-size}'+bundle.css})
+      await page.evaluate(()=>window.mobile())
+      await page.getByRole('searchbox',{name:'Search scholarships'}).fill('Award')
+      const title = page.getByRole('button',{name:'Award 18',exact:true})
+      await title.evaluate(button=>button.scrollIntoView({block:'center'}))
+      const y = await title.evaluate(button=>button.getBoundingClientRect().top)
+      await title.click()
+      await page.getByRole('button',{name:'Close details'}).click()
+      assert.equal(await title.evaluate(button=>document.activeElement===button),true)
+      assert(Math.abs((await title.boundingBox()).y - y)<2)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       assert.deepEqual(errors, [])
     } finally {
       await browser.close()

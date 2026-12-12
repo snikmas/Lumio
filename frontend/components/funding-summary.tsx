@@ -35,7 +35,12 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
   const closest = inScope.find(row => row.result.group === 'over')
   const hasMatch = inScope.some(row => ['now', 'win'].includes(row.result.group))
   return <>
-    <p>{copy('Your estimates, ordered by budget group and personal cost. Check the intake and terms before relying on an award.', '以下为个人估算，按预算组别和自付费用排列。请先核实入学批次和奖项条件。')}</p>
+    {inScope.length > 0 && inScope.every(row => row.result.group === 'unknown')
+      ? <p className={styles.warning}>{copy(
+        'Affordability is still unknown for these options. Check your budget, currencies and any missing costs. Select a scholarship to compare its coverage.',
+        '暂无足够信息判断这些选项是否在预算内。请核实预算、币种和缺失金额。选择奖学金后可比较资助范围。'
+      )}</p>
+      : <p>{copy('Your estimates, ordered by budget group and personal cost. Check the intake and terms before relying on an award.', '以下为个人估算，按预算组别和自付费用排列。请先核实入学批次和奖项条件。')}</p>}
     <div className={styles.results}>
       {ranked.map(({lead, index, result, timing}) => {
         const {route, award, estimate} = lead

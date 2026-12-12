@@ -9,8 +9,19 @@ const bundle = browserBundle(
   "const React = require('react');const {createRoot} = require('react-dom/client');" +
   "const {PenUniversities} = require('../components/pen-universities.tsx');" +
   "const root = createRoot(document.getElementById('root'));" +
-  "window.mount = props => root.render(React.createElement(PenUniversities, {...props, update(){},onOpenUniversity(){}," +
-  "renderBookmark(){return null},onRetry(){},pagination:{offset:0,limit:24,go(){}}}))",
+  "const {FundingDraftProvider} = require('../components/funding-draft.tsx');" +
+  "const {PenSaved} = require('../components/pen-saved.tsx');" +
+  `function Session(props) {
+    const [saved,setSaved] = React.useState(false)
+    const [kind,setKind] = React.useState('all')
+    window.showSaved = () => setSaved(true)
+    return React.createElement(FundingDraftProvider, null, saved ?
+      React.createElement(PenSaved, {kind,onKind:setKind, counts:{all:0,programme:0,scholarship:0,schools:0},
+        courses:[],awards:[],schools:[],savedItems:[],compare:{entries:[]},onExplore:()=>setSaved(false)}) :
+      React.createElement(PenUniversities, {...props, update(){},onOpenUniversity(){},
+        renderBookmark(){return null},onRetry(){},pagination:{offset:0,limit:24,go(){}}}))
+  }
+  window.mount = props => root.render(React.createElement(Session,props))`,
   path.join(__dirname,'funding-entry.cjs'))
 
 const school = (name, campus) => ({
@@ -95,6 +106,29 @@ test('China funding comparison survives missing tuition, changing the award and 
       assert.equal(await status('Only if I win').count(),0)
       await page.setViewportSize({width:375,height:820})
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+      await fill('Tuition',35000)
+      await fill('Housing',8000)
+      await page.evaluate(()=>window.showSaved())
+      await page.getByRole('button',{name:'All saved 1'}).waitFor()
+      await page.getByRole('button',{name:'Courses 0'}).click()
+      await status('No courses saved yet.').waitFor()
+      await page.getByRole('button',{name:'Scholarships 0'}).click()
+      await status('No scholarships saved yet.').waitFor()
+      await page.getByRole('button',{name:'View all saved options'}).click()
+      await page.getByRole('button',{name:'Open saved comparison'}).click()
+      await page.getByRole('button',{name:'Reopen'}).click()
+      const edit = page.getByRole('button',{name:'Edit costs'})
+      assert.equal(await edit.count(),1)
+      assert.equal(await input('Tuition').inputValue(),'35000')
+      assert.equal(await input('Housing').inputValue(),'8000')
+      await edit.click()
+      await page.waitForFunction(()=>document.activeElement.tagName==='H3' && document.activeElement.getBoundingClientRect().bottom<innerHeight)
+      await page.getByRole('button',{name:'Reset comparison'}).click()
+      await page.getByRole('button',{name:'Discard unsaved changes'}).click()
+      assert.equal(await edit.count(),0)
+      await page.getByRole('button',{name:'Reopen'}).click()
+      assert.equal(await input('Tuition').inputValue(),'45000')
+      assert.equal(await input('Housing').inputValue(),'18000')
       assert.deepEqual(errors,[])
       assert.deepEqual(unexpected,[])
     } finally {await browser.close()}

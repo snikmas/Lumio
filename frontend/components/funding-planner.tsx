@@ -1,11 +1,13 @@
 'use client'
 
-import {useEffect, useMemo, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
+import {useFundingDraft} from './funding-draft'
+import {useLeads} from './funding-leads'
 import {degreeLabels, type Opportunity} from '@/lib/catalogue'
 import type {UniversityCard} from '@/lib/explore-university-filters'
 import type {ProfileIntent} from '@/lib/profile-intent'
 import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
-import {cityFit, leadKey, routeChanged, routeChoices, savedLeads, startLead, storageKey, suggestions, switchAward,
+import {cityFit, leadKey, routeChanged, routeChoices, startLead, suggestions, switchAward,
   type Lead, type Route} from '@/lib/funding-routes'
 import {Amount, FundingEditor, useLeadAwards} from './funding-editor'
 import {FundingSummary, leadTitle} from './funding-summary'
@@ -27,52 +29,6 @@ function initialBudget(budget: Props['budget'], countries: string[]): Limit {
   return {amount: budget ? String(budget.amount) : '', minimum: '',
     currency: budget?.currency ?? (countries[0] === 'United Kingdom' ? 'GBP' : 'CNY'),
     period: period === 'month' || period === 'total' ? period : 'year'}
-}
-
-function readSaved(): Lead[] | null {
-  try {
-    const raw: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
-    const parsed = savedLeads.safeParse(raw)
-    return parsed.success ? parsed.data : null
-  } catch (error) {
-    if (error instanceof SyntaxError || error instanceof DOMException) return null
-    throw error
-  }
-}
-
-function useLeads() {
-  const [saved, setSaved] = useState<Lead[]>([])
-  const [message, setMessage] = useState('')
-  const [writable, setWritable] = useState(false)
-  useEffect(() => {
-    const refresh = () => {
-      const leads = readSaved()
-      setWritable(leads !== null)
-      if (leads) setSaved(leads)
-      else setMessage(copy('Saved leads unavailable. You can still compare.', '本地线索无法读取，仍可比较。'))
-    }
-    refresh()
-    window.addEventListener('storage', refresh)
-    return () => window.removeEventListener('storage', refresh)
-  }, [])
-  const persist = (lead: Lead, remove: boolean) => {
-    const latest = readSaved()
-    if (!latest) return setMessage(copy('Could not read this browser’s leads.', '无法读取本地线索。'))
-    const next = latest.filter(item => leadKey(item) !== leadKey(lead))
-    if (!remove) next.unshift(lead)
-    if (next.length > 12) return setMessage(copy('You have 12 leads. Remove one to save another.', '已保存 12 条线索。请移除一条后再保存。'))
-    const valid = savedLeads.safeParse(next)
-    if (!valid.success) return setMessage(copy('Check currency, dates and amounts before saving.', '请先核实币种、日期和金额。'))
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(valid.data))
-      setSaved(valid.data)
-      setMessage(remove ? copy('Lead removed.', '已移除线索。') : copy('Saved in this browser.', '已保存在此浏览器。'))
-    } catch (error) {
-      if (!(error instanceof DOMException)) throw error
-      setMessage(copy('Browser storage unavailable. Changes were not saved.', '本地存储不可用，更改未保存。'))
-    }
-  }
-  return {saved, writable, message, persist}
 }
 
 function BudgetFields({limit, update}: {limit: Limit; update: (limit: Limit) => void}) {
@@ -108,14 +64,20 @@ function BudgetFields({limit, update}: {limit: Limit; update: (limit: Limit) => 
   </>
 }
 
-function ComparisonPanel({cards, entries, countries, degrees, today, budget, busy}: Props) {
-  const [limit, setLimit] = useState<Limit>(() => initialBudget(budget, countries))
-  const [cities, setCities] = useState('')
-  const [firm, setFirm] = useState(false)
-  const [leads, setLeads] = useState<Lead[]>([])
-  const [active, setActive] = useState(0)
-  const [school, setSchool] = useState('')
-  const [programme, setProgramme] = useState('')
+function ComparisonPanel({cards, entries, countries, degrees, today, budget, busy, session}: Props & {
+  session: ReturnType<typeof useFundingDraft>
+}) {
+  const {draft, setDraft, target, setTarget} = session
+  const state = draft ?? {
+    limit: initialBudget(budget, countries), cities: '', firm: false,
+    leads: [], active: 0, school: '', programme: '',
+  }
+  const {limit, cities, firm, leads, active, school, programme} = state
+  const change = (patch: Partial<typeof state>) => setDraft({...state, ...patch})
+  const editor = useRef<HTMLHeadingElement>(null)
+  const savedPanel = useRef<HTMLDetailsElement>(null)
+  const [focusEditor, setFocusEditor] = useState(false)
+  const [confirmDiscard, setConfirmDiscard] = useState(false)
   const {saved, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
   const available = firm ? routes.filter(item => cityFit(item, cities) === 0) : routes
@@ -125,16 +87,44 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
   const picks = suggestions(available, limit, cities, firm, countries)
   const current = leads[active]
   const result = current && costResult(current.estimate, limit, Boolean(current.award))
-  const update = (lead: Lead) => setLeads(leads.map((item, index) => index === active ? lead : item))
+  const update = (lead: Lead) => change({leads: leads.map((item, index) => index === active ? lead : item)})
   function add(next: Lead[]) {
-    setActive(leads.length)
-    setLeads([...leads, ...next].slice(0, 3))
+    const existing = leads.findIndex(item => leadKey(item) === leadKey(next[0]))
+    if (existing >= 0) return edit(existing)
+    change({active: leads.length, leads: [...leads, ...next].slice(0, 3)})
   }
   function remove(slot: number) {
-    setLeads(leads.filter((_, index) => index !== slot))
-    setActive(active === slot ? 0 : active > slot ? active - 1 : active)
+    change({leads: leads.filter((_, index) => index !== slot),
+      active: active === slot ? 0 : active > slot ? active - 1 : active})
   }
   const makeLead = (route: Route) => startLead(route, limit.currency)
+  function edit(index: number) {
+    change({active: index})
+    setFocusEditor(true)
+  }
+  useEffect(() => {
+    if (!focusEditor || !editor.current) return
+    editor.current.focus({preventScroll: true})
+    editor.current.scrollIntoView({block: 'start'})
+    setFocusEditor(false)
+  }, [focusEditor])
+  useEffect(() => {
+    if (!target) return
+    if (target === 'saved') {
+      if (!savedPanel.current) return
+      savedPanel.current.open = true
+      savedPanel.current.querySelector('summary')?.focus({preventScroll: true})
+      savedPanel.current.scrollIntoView({block: 'center'})
+    } else {
+      const existing = leads.findIndex(lead => lead.route.id === target.id)
+      if (existing >= 0) edit(existing)
+      else if (leads.length < 3) {
+        add([makeLead(target)])
+        setFocusEditor(true)
+      }
+    }
+    setTarget(null)
+  }, [target, saved, setTarget])
   const live = leads.map(lead => available.find(route => route.id === lead.route.id))
   const directories = [
     useLeadAwards(leads[0], live[0], today),
@@ -152,15 +142,24 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
     return ''
   })
   return <div className={styles.panel}>
-    <BudgetFields limit={limit} update={setLimit}/>
+    <BudgetFields limit={limit} update={limit => change({limit})}/>
+    {draft && <div className={styles.actions}>
+      <span>{copy('Draft kept while you navigate. Save each lead before reloading.', '切换页面时保留草稿。刷新前请分别保存线索。')}</span>
+      {confirmDiscard ? <>
+        <button type="button" onClick={() => {setDraft(null); setConfirmDiscard(false)}}>
+          {copy('Discard unsaved changes', '放弃未保存的更改')}
+        </button>
+        <button type="button" onClick={() => setConfirmDiscard(false)}>{copy('Keep editing', '继续编辑')}</button>
+      </> : <button type="button" onClick={() => setConfirmDiscard(true)}>{copy('Reset comparison', '重置比较')}</button>}
+    </div>}
     <div className={styles.fields}>
       <label>{copy('Preferred cities, separated by commas', '偏好城市，用逗号分隔')}
-        <input placeholder="Shanghai, Shenzhen" value={cities} onChange={event => setCities(event.target.value)}/></label>
-      <label className={styles.check}><input type="checkbox" checked={firm} onChange={event => setFirm(event.target.checked)}/>
+        <input placeholder="Shanghai, Shenzhen" value={cities} onChange={event => change({cities: event.target.value})}/></label>
+      <label className={styles.check}><input type="checkbox" checked={firm} onChange={event => change({firm: event.target.checked})}/>
         {copy('Require a matching campus', '仅限校区名称匹配')}</label>
     </div>
     <p>{copy('Use the university filters for destination, subject and degree. We compare the first 20 programme matches per university plus indexed programmes. Campus limits require an exact recorded campus name.', '请通过大学筛选设置目的地、专业与学位。比较每校前 20 条匹配及已索引项目。校区限制需与已记录校区名称完全一致。')}</p>
-    {!busy && !available.length && <p className={styles.warning}>{copy('No eligible listing to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
+    {!busy && !available.length && <p className={styles.warning}>{copy('No listings available to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
     {leads.length < 3 && <>
       <div className={styles.actions}>
         {!leads.length && <button className={styles.primary} type="button" disabled={busy || !picks.length}
@@ -169,12 +168,12 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
       </div>
       <div className={styles.fields}>
         <label>{copy('University to compare', '选择大学')}
-          <select value={chosenSchool.length ? school : ''} disabled={busy} onChange={event => {setSchool(event.target.value); setProgramme('')}}>
+          <select value={chosenSchool.length ? school : ''} disabled={busy} onChange={event => change({school: event.target.value, programme: ''})}>
             <option value="">{copy('Choose university', '选择大学')}</option>
             {schools.map(([id, name]) => <option value={id} key={id}>{name}</option>)}
           </select></label>
         <label>{copy('Programme and degree', '项目与学位')}
-          <select value={candidate?.id || ''} disabled={busy || !chosenSchool.length} onChange={event => setProgramme(event.target.value)}>
+          <select value={candidate?.id || ''} disabled={busy || !chosenSchool.length} onChange={event => change({programme: event.target.value})}>
             <option value="">{copy('Choose programme', '选择项目')}</option>
             {chosenSchool.map(item => <option key={item.id} value={item.id}>
               {[item.title, degreeLabels[item.level] || item.level, item.campus, item.intake].filter(Boolean).join(' · ')}
@@ -183,19 +182,21 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
         <button type="button" disabled={!candidate || busy} onClick={() => candidate && add([makeLead(candidate)])}>{copy('Add to comparison', '加入比较')}</button>
       </div>
     </>}
-    {saved.length > 0 && <details><summary>{copy('Saved leads on this device', '此设备上的线索')} · {saved.length}</summary>
+    {leads.length === 3 && <p>{copy('Three options selected. Remove one to add or reopen another.', '已选三个选项。请先移除一个，再添加或重新打开其他线索。')}</p>}
+    {saved.length > 0 && <details ref={savedPanel}><summary>{copy('Saved leads on this device', '此设备上的线索')} · {saved.length}</summary>
       {saved.map(item => <div key={leadKey(item)} className={styles.saved}>
         <span>{item.route.university} · {leadTitle(item)} · {item.award?.title || copy('No award', '无奖项')}</span>
-        <button type="button" disabled={leads.length >= 3} onClick={() => add([item])}>{copy('Reopen', '重新打开')}</button>
+        <button type="button" disabled={leads.length >= 3 && !leads.some(lead => leadKey(lead) === leadKey(item))}
+          onClick={() => {add([item]); setFocusEditor(true)}}>{copy('Reopen', '重新打开')}</button>
         <button type="button" onClick={() => persist(item, true)}>{copy('Forget', '删除线索')}</button>
       </div>)}
     </details>}
     {current && <>
       {leads.some(item => !available.some(route => route.id === item.route.id)) &&
         <p className={styles.warning}>{copy('Some choices are outside these filters or missing from the latest results. Saved figures stay separate from new searches.', '部分选项不在当前筛选或最新结果中。已保存的费用与新搜索分开保留。')}</p>}
-      <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={setActive} remove={remove}/>
+      <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}/>
       <div className={styles.editor} key={active}>
-        <h3>{current.route.university} · {current.route.title}</h3>
+        <h3 ref={editor} tabIndex={-1}>{current.route.university} · {current.route.title}</h3>
         {snapshot && routeChanged(current.route, snapshot) && <p className={styles.warning}>
           {copy('The current programme record differs. Check tuition, conditions and dates before using the saved estimate.', '当前项目记录已有变化，请核实费用、条件和日期。')}</p>}
         {!current.route.intake && <label>{copy('Planned intake, unverified', '计划入学批次，未核实')}
@@ -215,12 +216,15 @@ function ComparisonPanel({cards, entries, countries, degrees, today, budget, bus
 }
 
 export function FundingPlanner(props: Props) {
-  const [visited, setVisited] = useState(false)
-  return <details className={styles.planner} onToggle={event => {if (event.currentTarget.open) setVisited(true)}}>
+  const session = useFundingDraft()
+  const {expanded, setExpanded, target} = session
+  const visible = expanded || Boolean(target)
+  useEffect(() => {if (target) setExpanded(true)}, [target, setExpanded])
+  return <details className={styles.planner} open={visible} onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary>
       <span>{copy('Compare funding', '比较资助')}</span>
       <span>{copy('Check what you would pay with and without a scholarship', '比较获得与未获得奖学金的自付费用')}</span>
     </summary>
-    {visited && <ComparisonPanel {...props}/>}
+    {visible && <ComparisonPanel {...props} session={session}/>}
   </details>
 }

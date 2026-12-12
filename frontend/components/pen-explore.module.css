@@ -4,7 +4,7 @@
   --ink:#1E2321;--ink2:#5B6360;--brand:#4A342A;--brand-soft:#E8DCCF;--brand-deep:#3A2820;
   --clay:#A8562F;--clay-tint:#F3DCCC;--accent-text:#7A3C1D;--green:#4F6B45;--gold:#C08A2E;--coral:#A33A1B;
   --display:var(--display-font,Fraunces,Georgia,'Noto Serif SC',serif);--ui:Inter,'Noto Sans SC','PingFang SC',sans-serif;
-  width:100%;max-width:1160px;margin-inline:auto;display:flex;flex-direction:column;gap:16px;padding:0 0 24px;color:var(--ink);
+  width:100%;max-width:1172px;margin-inline:auto;display:flex;flex-direction:column;gap:16px;padding:0 0 24px;color:var(--ink);
 }
 .page h1,.page h2,.page h3,.page p,.page span,.page b,.page dt,.page dd,.page legend,.page button,.page select,.page input{letter-spacing:normal}
 
@@ -31,7 +31,7 @@
    height when empty, so the results never jump as the first filter goes on. */
 .activeRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:0 0 6px;min-height:36px}
 .activeRow[data-empty=true]{padding-bottom:6px}
-.aChip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 5px 0 9px;border:1px solid #E4D3B7;border-radius:0;background:transparent;color:var(--ink);font:500 12px/1 var(--ui);white-space:nowrap;flex:0 0 auto}
+.aChip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 5px 0 9px;border:1px solid #E4D3B7;border-radius:0;background:transparent;color:var(--ink);font:500 12px/1 var(--ui);white-space:normal;max-width:100%;overflow-wrap:anywhere;height:auto;min-height:26px}
 .aChip svg{color:var(--ink2);flex:none}
 .aChip:hover{border-color:#D3BE9C}
 .aChip:hover svg{color:var(--clay)}
@@ -60,12 +60,13 @@
 .clearAll{border:0;background:none;padding:0;color:var(--brand);font:500 13px/1.3 Inter,sans-serif}
 .clearAll:disabled{color:#B8A48C;cursor:default}
 
-.searchField{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink2)}
+.searchTools{display:flex;align-items:center;gap:10px;min-width:0}
+.searchField{display:flex;flex:1;min-width:0;align-items:center;gap:7px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink2)}
 .searchField svg{flex:none}
 .searchField input{flex:1;min-width:0;border:0;background:none;padding:7px 0;font:13px/1.3 Inter,sans-serif;color:var(--ink)}
 .searchField input:focus,.searchField input:focus-visible{outline:none;box-shadow:none}
 .searchField input::placeholder{color:var(--ink2)}
-.searchField:focus-within{border-color:var(--brand);background:transparent}
+.searchField:focus-within,.sort:focus-within{outline:2px solid var(--brand);outline-offset:2px}
 
 .group{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;min-width:0}
 .key{display:flex;align-items:center;gap:6px;font:600 13px/1.2 Inter,sans-serif;color:var(--ink);padding:0}
@@ -123,7 +124,7 @@
 .layoutSwitch button[aria-pressed=true]{background:var(--surface);color:var(--brand-deep);box-shadow:0 1px 2px #2B2E2414}
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .sort{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink)}
-.sort select{border:0;background:none;appearance:none;font:13px/1.2 Inter,sans-serif;color:var(--ink);padding:0;cursor:pointer}
+.page .results .sort select{border:0;background:none;appearance:none;outline:none;font:13px/1.2 Inter,sans-serif;color:var(--ink);padding:0;cursor:pointer}
 .sort svg{flex:none;color:var(--ink2)}
 
 /* How many results a page holds: a view control beside the count, not a filter. */
@@ -321,19 +322,19 @@
   .filterToggleMobile{display:inline-flex;margin-left:auto}
   .filters[data-open=false]{display:none}
   .filters{width:100%;position:static;max-height:none;overflow:visible;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
-  .filters>.filterHead,.filters>.searchField,.filters>.rule,.filters>.originBlock,.filters>.help,.filters>.advanced,.filters>.railAsk{flex:1 1 100%}
+  .filters>.filterHead,.filters>.rule,.filters>.originBlock,.filters>.help,.filters>.advanced,.filters>.railAsk{flex:1 1 100%}
   .filters>.group{flex:1 1 160px}
   /* One scroll area, not two: the folded rail scrolls, its long lists do not. */
   .filters .choiceScroll{max-height:none;overflow:visible;padding-right:0;margin-right:0}
-  /* The selected-award panel joins the stack under the list it describes:
-     identity on the left, dates and actions on the right, the checks across the foot. */
-  .detail{width:100%;position:static;max-height:none;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 26px;align-content:start;align-items:start}
-  .detailHead{grid-column:1/-1;padding-bottom:10px}
-  .detailIdentity{display:flex;flex-direction:column;gap:9px;grid-column:1;min-width:0}
-  .detailFacts{display:flex;flex-direction:column;gap:9px;grid-column:2;min-width:0}
-  .detailFacts .rule{display:none}
-  .detailVerify{display:flex;flex-direction:column;gap:8px;grid-column:1/-1;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-  .detailVerify .verify{gap:7px}
+  .detail{display:none}
+  .searchTools .searchField input:not([type=checkbox]){font-size:16px}
+  .filterToggleMobile{min-height:44px}
+  .awardActions button{min-height:44px}
+  .pageHead{align-items:center;gap:8px}
+  .sub{display:none}
+  .headTools{width:100%;justify-content:space-between}
+  .activeRow[data-empty=true]{display:none}
+
 }
 @container workspace (max-width:640px){
   .page{gap:12px}
@@ -391,7 +392,7 @@
 .awardRow{grid-template-columns:minmax(0,1fr) auto;gap:12px}
 @container workspace (max-width:640px){.awardRow{grid-template-columns:minmax(0,1fr)}.awardSide{grid-column:1}.awardActions{gap:20px}.resultsHead{row-gap:8px}}
 
-.filters .searchField input:not([type=checkbox]){min-height:44px;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:14px}
+.page .searchTools .searchField input:not([type=checkbox]){min-height:44px;padding:8px 0;border:0;border-radius:0;background:transparent;font-size:16px}
 .searchField{min-height:44px;border-radius:var(--r-s)}
 .choice{min-height:36px}.clearAll,.filterToggle,.showAll{min-height:44px}
 @container workspace (max-width:900px){.choice{min-height:44px}}

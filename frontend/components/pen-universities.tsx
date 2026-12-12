@@ -156,7 +156,13 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
   }, [updating, settledLabel])
   const countLabel = updating ? heldLabel : settledLabel
   return <div className={sheet.shelfPage}>
-    <h1 className={sheet.srOnly}>{copy('Universities', '大学')}</h1>
+    <h1 className={sheet.title}>{copy('Universities', '大学')}</h1>
+    <label className={sheet.search}>
+      <Search size={14} aria-hidden="true"/>
+      <input data-paper-field maxLength={200} value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
+        placeholder={copy('University, programme or city', '大学、项目或城市')}
+        aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
+    </label>
     <div className={sheet.layout}>
       <aside id="university-filters" className={sheet.filters} data-open={panelOpen}
         aria-label={copy('Filters', '筛选')}>
@@ -255,12 +261,6 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
       <div className={sheet.main}>
         <div className={sheet.tools}>
           <span className={sheet.count} role="status" aria-live="polite">{countLabel}</span>
-          <label className={sheet.search}>
-            <Search size={14} aria-hidden="true"/>
-            <input value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
-              placeholder={copy('Institution or programme', '大学或项目')}
-              aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
-          </label>
           <label className={sheet.order}>
             <span>{copy('Order', '排序')}</span>
             <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => {
@@ -317,13 +317,13 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
               onClick={event => {
                 const target = event.target as HTMLElement
                 if (target.closest('button,a,[data-bookmark]')) return
-                onOpenUniversity(university.university_id, event.currentTarget)
+                onOpenUniversity(university.university_id, event.currentTarget.querySelector<HTMLButtonElement>('button[data-university-title]'))
               }}>
               <ShelfPlate university={university} name={name}>
                 <span className={sheet.plateSave} data-bookmark>{renderBookmark(university, name)}</span>
               </ShelfPlate>
               <div className={sheet.body}>
-                <button type="button" className={sheet.name}
+                <button type="button" data-university-title id={`university-${university.university_id}`} className={sheet.name}
                   onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget)}}>{name}</button>
                 <p className={sheet.subLine}>
                   <span className={sheet.place}>{placeLabel || copy('Location not recorded', '地点未记录')}</span>

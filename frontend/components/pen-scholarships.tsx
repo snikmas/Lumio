@@ -83,6 +83,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   const [activeId, setActiveId] = useState<string | null>(null)
   // Narrow screens fold the rail away so the awards stay on the first screen.
   const [panelOpen, setPanelOpen] = useState(false)
+  const filterToggle = useRef<HTMLButtonElement>(null)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const customDestination = useRef(false)
   const today = new Date().toISOString().slice(0, 10)
@@ -190,8 +191,8 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     ...countryValues.map(countryLabel),
   ].filter(Boolean).join(' · ')
   const summary = copy(
-    'Search by award, university or city. Check the teaching campus and eligibility for each programme.',
-    '按奖学金、大学或城市搜索。请逐一核实项目的授课校区和申请资格。'
+    'Check the teaching campus and eligibility for each programme.',
+    '请逐一核实项目的授课校区和申请资格。'
   )
 
   function conditionChips(row: ScholarshipRow) {
@@ -251,15 +252,20 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     return <article key={item.id} id={`explore-award-${item.id}`} className={styles.awardRow} data-active={active}>
       <span className={styles.seal} aria-hidden="true">{crestOf(item.university_name ?? '')}</span>
       <div className={styles.awardMain}>
-        <button className={styles.awardPick} aria-current={active ? 'true' : undefined}
-          onClick={() => setActiveId(id)}><PublicName record={item}/></button>
+        <button id={`pick-award-${item.id}`} className={styles.awardPick} aria-current={active ? 'true' : undefined}
+          onClick={event => {
+            setActiveId(id)
+            if (filterToggle.current?.getClientRects().length) onOpen(id, event.currentTarget, item)
+          }}><PublicName record={item}/></button>
         <p className={styles.provider}>{provider}</p>
         {item.destination_is_external && <p className={styles.provider}>{copy('External study destination', '校外就读目的地')}: {item.country ? countryLabel(item.country) : copy('Not verified', '尚未核实')}</p>}
         <ul className={styles.tags}>
           {callState === 'closed' ? <li className={styles.tag} data-kind="closed">{copy('Closed call', '申请已截止')}</li> : null}
           {callState === 'historical' ? <li className={styles.tag} data-kind="closed">{copy('Historical listing', '往期资料')}</li> : null}
           {chips.map(chip => <li key={chip[0]} className={styles.tag}>{copy(chip[0], chip[1])}</li>)}
-          <li className={styles.tag}>{awardLevel
+          <li className={styles.tag}>{item.scope_levels?.length
+            ? item.scope_levels.map(levelLabel).join(' · ')
+            : awardLevel
             ? copy(`Title suggests ${levelLabel(awardLevel)}`, `名称提示${levelLabel(awardLevel)}`)
             : copy('Level unconfirmed', '层次待核实')}</li>
         </ul>
@@ -275,7 +281,10 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <div className={styles.awardActions}>
           {opportunity ? <button className={styles.saveText} data-saved={Boolean(saved(opportunity.opportunity_id))}
             onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Saved', '已收藏') : copy('Save', '收藏')}</button> : null}
-          <button className={styles.openAward} onClick={event => onOpen(id, event.currentTarget, item)}>{copy('Open', '查看')}</button>
+          <button id={`open-award-${item.id}`} className={styles.openAward} onClick={event => {
+            setActiveId(id)
+            onOpen(id, event.currentTarget, item)
+          }}>{copy('Open', '查看')}</button>
         </div>
       </div>
     </article>
@@ -326,7 +335,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           <div><dt>{copy('Application', '申请方式')}</dt><dd className={styles.detailLong} title={application ?? undefined}>{application || copy('Not recorded', '未记录')}</dd></div>
         </dl>
         <div className={styles.detailActions}>
-          <button className={styles.openApplication} onClick={event => onOpen(id, event.currentTarget, item)}>{copy('View award details', '查看奖学金详情')}<ArrowUpRight size={14} aria-hidden="true"/></button>
+          <button id={`award-details-${item.id}`} className={styles.openApplication} onClick={event => onOpen(id, event.currentTarget, item)}>{copy('View award details', '查看奖学金详情')}<ArrowUpRight size={14} aria-hidden="true"/></button>
           {opportunity ? <button className={styles.trackAward} data-saved={Boolean(saved(opportunity.opportunity_id))}
             onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Tracking', '已跟踪') : copy('Track this award', '跟踪此奖学金')}{saved(opportunity.opportunity_id) ? <Check size={14} aria-hidden="true"/> : <Plus size={14} aria-hidden="true"/>}</button> : null}
         </div>
@@ -363,6 +372,20 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
       <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
     </section>
 
+    <div className={styles.searchTools}>
+      <label className={styles.searchField}>
+        <Search size={14} aria-hidden="true"/>
+        <input data-paper-field maxLength={200} value={view.scholarshipQuery} onChange={event => update({scholarshipQuery: event.target.value, offset: 0, scrollY: 0})}
+          type="search" placeholder={copy('Award, university or city', '奖学金、学校或城市')} aria-label={copy('Search scholarships', '搜索奖学金')}/>
+      </label>
+      <button ref={filterToggle} className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
+        aria-controls="award-filters"
+        aria-label={filterCount ? `${copy('Filters', '筛选')} (${filterCount})` : copy('Filters', '筛选')}
+        onClick={() => setPanelOpen(open => !open)}>
+        <SlidersHorizontal size={14} aria-hidden="true"/>{copy('Filters', '筛选')}
+      </button>
+    </div>
+
     <div className={styles.body}>
       <aside id="award-filters" className={styles.filters} aria-label={copy('Filters', '筛选')} data-open={panelOpen}>
         <div className={styles.filterHead}>
@@ -371,12 +394,6 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
             {cleared ? copy('Clear all', '清除') : `${copy('Clear', '清除')} ${filterCount}`}
           </button>
         </div>
-
-        <label className={styles.searchField}>
-          <Search size={14} aria-hidden="true"/>
-          <input value={view.scholarshipQuery} onChange={event => update({scholarshipQuery: event.target.value, offset: 0, scrollY: 0})}
-            type="search" placeholder={copy('Award, university or city', '奖学金、学校或城市')} aria-label={copy('Search scholarships', '搜索奖学金')}/>
-        </label>
 
         <fieldset className={styles.group}>
           <legend className={styles.key}>{copy('Award view', '奖学金视图')}</legend>
@@ -391,7 +408,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <ChoiceGroup legend={copy('Level', '层次')} values={levelValues} options={levelOptions}
           selected={levelValues.length} onToggle={value => setLevelValues(withValue(value, levelValues))}/>
         <p className={styles.help}>{levelValues.length
-          ? copy('Showing only titles that indicate the selected level.', '仅显示名称提示所选层次的奖学金。')
+          ? copy('Matches use recorded degree scope or title clues. Check individual eligibility.', '按已记录的适用学位或名称提示筛选，请另行核实个人资格。')
           : copy('Unclear levels stay visible until you select a level.', '未选择层次时，层次待核实的奖学金也会显示。')}</p>
 
         <ShelfLongChoice legend={copy('Destination', '目的国家')} values={countryValues} folded={6}
@@ -463,12 +480,6 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           {filterCount ? <span className={styles.onCount}>{filterCount === 1
             ? copy('1 filter on', '已启用 1 项')
             : copy(`${filterCount} filters on`, `已启用 ${filterCount} 项`)}</span> : null}
-          <button className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
-            aria-controls="award-filters"
-            aria-label={filterCount ? `${copy('Filters', '筛选')} (${filterCount})` : copy('Filters', '筛选')}
-            onClick={() => setPanelOpen(open => !open)}>
-            <SlidersHorizontal size={14} aria-hidden="true"/>{copy('Filters', '筛选')}
-          </button>
           <div className={styles.headTools}>
             <PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>
             <label className={styles.sort}>
@@ -508,7 +519,8 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           <p>{cleared && !relevant
             ? copy('No awards are indexed yet. Check the source of an award you already know.', '暂时还没有收录奖学金。可以先核对已知奖项的官方来源。')
             : copy('No award matches these filters yet.', '还没有符合这些筛选条件的奖学金。')}</p>
-          {view.scholarshipQuery && <p>{copy('For a campus in another city, search programmes first, then try the university name here.', '如需查找异地校区，请先搜索项目，再用学校名称查找奖学金。')}</p>}
+          {levelValues.length > 0 && <button onClick={() => setLevelValues([])}>{copy('Clear level filter', '清除学位筛选')}</button>}
+          {!levelValues.length && view.scholarshipQuery && <p>{copy('For a campus in another city, search programmes first, then try the university name here.', '如需查找异地校区，请先搜索项目，再用学校名称查找奖学金。')}</p>}
           {amount === 'stated' && <button onClick={() => setAmount('any')}>{copy('Include awards without an indexed amount', '包括尚未收录金额的奖项')}</button>}
           {cleared && !relevant ? null : <button onClick={clear}>{copy('Clear filters', '清除筛选条件')}</button>}
         </div>}

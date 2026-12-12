@@ -34,7 +34,7 @@ import { readUniversityResults } from '@/lib/read-university-results'
 
 import { profileIntent,type ProfileIntent } from '@/lib/profile-intent'
 
-import { PreparationPanel,type DirectoryPreparationSource } from './connected-workspace'
+import { directoryDegree,directoryDraftKey,PreparationPanel,type DirectoryPreparationSource } from './connected-workspace'
 
 import { PortalPreparationLauncher } from './portal-preparation'
 import { FundingPreparationPanel } from './funding-preparation-panel'
@@ -242,10 +242,13 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
     onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={programme}/></button>
     : source ? <a href={source} target="_blank" rel="noreferrer"><PublicName record={programme}/> <ExternalLink aria-hidden size={15}/></a>
       : <PublicName record={programme}/>
-  return <>{link}<OriginalPublicName record={programme}/>{scope && <p><strong>{scope}</strong></p>}
+  return <>{link}<OriginalPublicName record={programme}/>
+    <span> · {directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
+    {scope && <p><strong>{scope}</strong></p>}
     {!indexed && source && onPrepareSource && <button type="button" className="outline-button"
       aria-label={copy(`Prepare from source: ${programme.name}`, `从来源开始准备：${programme.name}`)}
       onClick={event => onPrepareSource({title: programme.name, url: source,
+        levels: programme.levels, campus: programme.campus, source_key: programme.source_key, opportunity_id: id,
         listing_url: programme.source_url, source_scope: programme.source_scope,
         checked_on: programme.checked_on, applicant_scope: programme.applicant_scope,
         admissions_note: programme.admissions_note}, event.currentTarget)}>
@@ -486,7 +489,9 @@ export function UniversityDetail({university, model, matching, active = true, wo
         onPrepare(id)
       }}/>}
     {active&&preparing&&<div>
-      <PreparationPanel key={JSON.stringify([university.university_id, directorySource?.title, directorySource?.url])} directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
+      <PreparationPanel key={directorySource ? directoryDraftKey(university.university_id, directorySource) : university.university_id}
+        directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant}
+        institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
       <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>
     </div>}
     <div id="campus-programmes" hidden={section !== 'programmes'}>
@@ -496,7 +501,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
           <p>{exploreText('Could not load matching programmes.', '无法加载匹配项目。')}</p>
           <button type="button" className="outline-button" onClick={() => void matching.retry()}>{t("重试")}</button>
         </div> : matching.listing ? <ul>{matching.listing.matching_programmes.map(programme =>
-          <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels])}>
+          <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels, programme.campus])}>
             <ExploreProgrammeLink programme={programme} hasOpportunity={id => model.entries.some(item => item.opportunity_id === id)}
               openOpportunity={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>
           </li>)}</ul> : <p role="status">{exploreText('Loading matching programmes…', '正在读取匹配项目…')}</p>}

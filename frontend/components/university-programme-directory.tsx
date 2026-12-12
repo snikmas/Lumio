@@ -131,6 +131,26 @@ type OpportunityLinks = {
   onPrepareSource?: (source: DirectoryPreparationSource, opener: HTMLElement) => void
 }
 
+function programmeOpportunity(row: DirectoryProgramme, opportunities: Opportunity[]) {
+  if (row.opportunity_id) return opportunities.find(item => item.opportunity_id === row.opportunity_id)
+  if (!row.url || row.additional_levels?.length) return undefined
+  const candidates = opportunities.filter(({target}) =>
+    (target.qualification ?? null) === row.level && (target.campus ?? '').trim().toLowerCase() === (row.campus ?? '').trim().toLowerCase(),
+  )
+  return directoryOpportunity(candidates, row.name, row.url)
+}
+
+function indexedProgramme(opportunity: Opportunity): DirectoryProgramme & {opportunity: Opportunity} {
+  const {qualification, campus, candidate_url} = opportunity.target
+  return {
+    opportunity, opportunity_id: opportunity.opportunity_id,
+    name: opportunity.name, name_en: opportunity.name_en, name_zh: opportunity.name_zh,
+    url: candidate_url, source_key: '', unit: null, languages: [], campus,
+    level: qualification === 'bachelor' || qualification === 'master' || qualification === 'phd' || qualification === 'other'
+      ? qualification : null,
+  }
+}
+
 function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: {directory: Directory} & OpportunityLinks) {
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
@@ -139,19 +159,13 @@ function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: 
   const catalog = useMemo(() => {
     const collator = new Intl.Collator(language, {sensitivity: 'base', numeric: true})
     const academic = new Map(directory.academic_units?.units.map(unit => [unit.name, unit.parent ?? null]))
-    const additional: DirectoryProgramme[] = opportunities.filter(opportunity =>
-      !directory.programmes.some(row => directoryOpportunity([opportunity], row.name, row.url)),
-    ).map(opportunity => ({
-      name: opportunity.name, name_en: opportunity.name_en, name_zh: opportunity.name_zh,
-      url: opportunity.target.candidate_url, source_key: '',
-      opportunity_id: opportunity.opportunity_id, unit: null, languages: [],
-      level: ['bachelor', 'master', 'phd', 'other'].includes(opportunity.target.qualification ?? '')
-        ? opportunity.target.qualification as DirectoryProgramme['level'] : null,
-    }))
-    const rows = [...directory.programmes, ...additional].map(row => {
-      const opportunity = row.opportunity_id ? opportunities.find(item => item.opportunity_id === row.opportunity_id) : directoryOpportunity(opportunities, row.name, row.url)
+    const listed = directory.programmes.map(row => {
+      const opportunity = programmeOpportunity(row, opportunities)
       return {...row, opportunity, name_en: row.name_en || opportunity?.name_en, name_zh: row.name_zh || opportunity?.name_zh}
-    }).sort((a, b) => {
+    })
+    const linked = new Set(listed.map(row => row.opportunity?.opportunity_id))
+    const additional = opportunities.filter(item => !linked.has(item.opportunity_id)).map(indexedProgramme)
+    const rows = [...listed, ...additional].sort((a, b) => {
       // Keep usable in-app actions on the first page when the full directory arrives.
       if (Boolean(a.opportunity) !== Boolean(b.opportunity)) return a.opportunity ? -1 : 1
       if (a.unit !== b.unit) return a.unit && b.unit ? collator.compare(a.unit, b.unit) : a.unit ? -1 : 1
@@ -269,6 +283,9 @@ function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: 
             {!opportunity && onPrepareSource && preparationUrl && <button type="button" className="outline-button"
               aria-label={contentText(`Prepare from source: ${publicName(row, language)}`, `从来源开始准备：${publicName(row, language)}`)}
               onClick={event => onPrepareSource({title: row.name, url: preparationUrl,
+                levels: row.degreeLevels.filter(level => level !== unspecified),
+                campus: row.campus, unit: row.unit, languages: row.languages,
+                source_key: row.source_key, opportunity_id: row.opportunity_id,
                 listing_url: source?.url ?? null, source_scope: source?.scope,
                 checked_on: source?.checked_on, applicant_scope: row.applicant_scope,
                 admissions_note: row.admissions_note}, event.currentTarget)}>

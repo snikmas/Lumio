@@ -1,0 +1,203 @@
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
+require('./component-loader.cjs')
+const F = require('./navigation-catalogue-fixture.cjs')
+const {emptyEstimate, costResult, costs, fundingTiming, minorUnits, budgetMaximum} = require('../lib/funding-costs.ts')
+const {startLead, directoryAwards, routeChoices, compareLeads, suggestions, leadKey, savedLeads, switchAward,
+  coverageCounts, routeChanged} = require('../lib/funding-routes.ts')
+const {profileIntent} = require('../lib/profile-intent.ts')
+const {universityCards, filterUniversityCards, applicationClose} = require('../lib/explore-university-filters.ts')
+const today = '2026-12-12'
+const limit = {amount:'30000',minimum:'',currency:'CNY',period:'year'}
+function plan(tuition, housing) {
+  const estimate = emptyEstimate('CNY')
+  for (const key of costs) estimate.lines[key] = {cost:'0',coverage:'excluded',benefit:''}
+  estimate.lines.tuition = {cost:tuition,coverage:'direct',benefit:''}
+  estimate.lines.housing.cost = housing
+  return estimate
+}
+const match = {university:F.institution,programme_contributed_match:false,matching_programmes:[],matching_programme_count:0}
+const [route] = routeChoices(universityCards([match],[F.degree,F.award]),[F.degree,F.award],['master'],today)
+
+test('classifies all four budget cases without counting unknowns as zero or assuming awards', () => {
+  const cases = [['6000','22000','now'], ['45000','20000','win'], ['24000','','unknown'], ['34000','38000','over']]
+  for (const [tuition,housing,group] of cases) {
+    const value = costResult(plan(tuition,housing),limit,true)
+    assert.equal(value.group,group)
+  }
+  const conditional = costResult(plan('45000','20000'),limit,true)
+  assert.equal(conditional.before,6500000)
+  assert.equal(conditional.after,2000000)
+  assert.equal(conditional.unfundedGap,3500000)
+  assert.equal(costResult(plan('34000','38000'),limit,true).gap,800000)
+  assert.equal(costResult(plan('25000','20000'),limit,false).group,'over')
+  const missing = plan('45000','20000')
+  missing.lines.tuition.coverage = 'unknown'
+  assert.equal(costResult(missing,limit,true).group,'unknown')
+  assert.equal(costResult(missing,limit,false).group,'over')
+})
+
+test('a partial award can leave a minimum gap with insurance still unconfirmed', () => {
+  const value = plan('50000','0')
+  value.lines.insurance = {cost:'',coverage:'unknown',benefit:''}
+  value.lines.travel.cost = '4000'
+  const result = costResult(value,{...limit,amount:'0'},true)
+  assert.equal(result.group,'unknown')
+  assert.equal(result.minimumGap,400000)
+  assert.equal(result.gap,null)
+  assert.deepEqual(result.missing,['insurance'])
+  assert.deepEqual(result.unclear,['insurance'])
+  const repaid = plan('50000','0')
+  repaid.lines.travel = {cost:'4000',coverage:'repaid',benefit:'3000'}
+  assert.equal(costResult(repaid,limit,true).reimbursed,300000)
+  assert.equal(costResult(repaid,limit,true).after,100000)
+  assert.deepEqual(coverageCounts([value,repaid],'travel'),{excluded:1,unknown:0,reimbursed:1})
+  assert.deepEqual(coverageCounts([value,repaid],'insurance'),{excluded:1,unknown:1,reimbursed:0})
+  repaid.lines.travel.benefit='4000.01'
+  assert.deepEqual(costResult(repaid,limit,true).invalid,['travel'])
+})
+
+test('annualizes monthly budgets, checks range, exact decimals and refuses silent conversions', () => {
+  assert.equal(minorUnits('0.29'),29)
+  for (const value of ['','-1','1.111','3e5','NaN','0x20','Infinity','2,000']) assert.equal(minorUnits(value),null)
+  assert.equal(budgetMaximum({...limit,currency:''}),null)
+  const range = {...limit,minimum:'1200',amount:'2500',period:'month'}
+  const estimate = plan('45000','20000')
+  assert.equal(costResult(estimate,range,true).crossesRange,true)
+  assert.equal(costResult(estimate,range,true).group,'win')
+  assert.equal(costResult(estimate,{...range,amount:'999'},true).group,'unknown')
+  assert.equal(costResult(estimate,{...range,currency:'GBP'},true).group,'unknown')
+  assert.equal(costResult(estimate,{...range,period:'total'},true).group,'unknown')
+  estimate.years='3'
+  estimate.later='130000'
+  estimate.renewed='40000'
+  const result=costResult(estimate,{...limit,period:'total',amount:'60000'},true)
+  assert.equal(result.fullBefore,19500000)
+  assert.equal(result.fullAfter,6000000)
+  assert.equal(result.notRenewed,15000000)
+  assert.equal(result.group,'win')
+})
+
+test('uses only evidenced application closes and surfaces earlier prerequisites and payment risk', () => {
+  const event = (date,event,phase,evidence_ids=['verified']) => ({date,event,phase,evidence_ids})
+  const entry = {...F.degree,evidence:[{evidence_id:'verified'}],catalogue:{...F.degree.catalogue,deadlines:[
+    event('2026-12-13','application','opening'),event('2026-12-14','decision'),event('2026-12-15','reference'),
+    event('2026-12-16','funding_application','closing'),event('2026-12-17','application','closing',[]),
+    event('2027-01-05','application','closing') ]}}
+  assert.equal(applicationClose(entry,today),'2027-01-05')
+  const dates=fundingTiming('2027-01-05','2027-01-04',{...emptyEstimate('CNY'), prerequisite:'2026-12-19',
+    deposit:'2027-02-01',decision:'2027-02-08',payment:'2027-03-01'},today)
+  assert.equal(dates.first.kind,'prerequisite')
+  assert.equal(dates.beforeDecision,true)
+  assert.equal(dates.beforePayment,true)
+})
+
+test('school-level filtering does not bring back unrelated or unsourced programmes', () => {
+  const second={...F.degree,opportunity_id:'future',target:{...F.degree.target,intake:'2028'}}
+  const known={...F.degree,target:{...F.degree.target,intake:'2027'}}
+  const matches=[{...match,matching_programmes:[{name:'Another programme',levels:['master'],url:'https://test.invalid/unknown'}]}]
+  const cards = universityCards(matches,[known,second])
+  const filtered=filterUniversityCards(cards,{today,closing:0,maxTuition:null,intake:['2027'],sort:'az'})
+  const routes=routeChoices(filtered,[F.degree,F.award],['master'],today)
+  assert.equal(routes.length,1)
+  assert.equal(routes[0].intake,'2027')
+  assert.equal(routes[0].linked[0].title,F.award.name)
+})
+
+test('directory leads retain exact degree and campus, never inherit an award or a guaranteed city', () => {
+  const programme={name:'Planning',levels:['bachelor','master'],url:'https://test.invalid/programme',campus:null}
+  const rows=routeChoices(universityCards([{...match,matching_programmes:[programme,{...programme,campus:'Shanghai'},
+    {...programme,applicant_scope:'domestic_only',name:'Domestic'}]}],[]),[],[],today)
+  assert.equal(rows.length,4)
+  assert.equal(new Set(rows.map(row=>row.id)).size,4)
+  assert.equal(rows[0].linked.length,0)
+  assert.equal(suggestions(rows,limit,'Shanghai',true,[])[0].campus,'Shanghai')
+  assert.equal(suggestions(rows,limit,match.university.city,true,[]).length,0)
+  const listing={title:'Undergraduate and Postgraduate Scholarship',url:'https://test.invalid/award'}
+  const directory={awards:[listing,{...listing,title:'Master scholarship'}, {...listing,title:'Domestic',applicant_scope:'domestic_only'},
+    {...listing,title:'Past',closes_on:'2026-01-01'}, {...listing,title:'External',destination_is_external:true}, {...listing,title:'Old',call_status:'historical'}]}
+  const options=directoryAwards(rows[0],directory,today,'2027')
+  assert.equal(options.length,1)
+  assert.equal(options[0].linked,false)
+  assert.equal(startLead(rows[0],'CNY').estimate.lines.tuition.cost,'')
+})
+
+test('keeps the same linked route on reload, separates changes and clears award-specific facts', () => {
+  const lead=startLead(route,'GBP')
+  assert.equal(lead.estimate.lines.tuition.cost,'')
+  lead.estimate.lines.tuition.cost='12345'
+  assert.equal(lead.award.title,F.award.name)
+  lead.estimate.lines.tuition.coverage = 'direct'
+  lead.estimate.decision='2027-01-03'
+  const [saved] = savedLeads.parse(JSON.parse(JSON.stringify([lead])))
+  assert.equal(leadKey(saved),leadKey(lead))
+  assert.equal(routeChanged(saved.route,route),false)
+  assert.equal(routeChanged(saved.route,{...route,deadline:'2027-10-15'}),true)
+  const next=switchAward(lead,null)
+  assert.equal(next.estimate.lines.tuition.cost,'12345')
+  assert.equal(next.estimate.lines.tuition.coverage,'unknown')
+  assert.equal(next.estimate.decision,'')
+  assert.notEqual(leadKey(saved),leadKey(next))
+  assert.equal(savedLeads.safeParse([{...lead,estimate:{}}]).success,false)
+})
+
+test('ranks the smallest comparable shortfall and preserves every chosen destination', () => {
+  const saved = startLead(route,'CNY')
+  const leads = ['44000','38000','60000'].map(amount=>({...saved,estimate:plan('34000',amount)}))
+  assert.deepEqual(compareLeads(leads,limit,today).map(item=>item.index),[1,0,2])
+  const profile=profileIntent({destination_choices:[{code:'CN',label:'China'},{code:'GB',label:'UK'}],
+    budget:{amount:'0',currency:'CNY',period:'year'}})
+  assert.deepEqual(profile.countries,['China','United Kingdom'])
+  assert.equal(profile.budget.amount,0)
+  const options = [route, {...route,universityId:'second'}, {...route,universityId:'third'}, {...route,universityId:'cn',country:'China'}]
+  const picks = suggestions(options,limit,'',false,profile.countries)
+  assert.equal(picks.length,3)
+  assert.equal(new Set(picks.map(item=>item.country)).size,2)
+})
+
+test('current restrictions win over indexed links, including a different intake spelling', () => {
+  const linked=route.linked[0]
+  const row = {title:linked.title,url:linked.url,source_url:'https://test.invalid/listing'}
+  for (const excluded of [{applicant_scope:'domestic_only'}, {not_expected_for_new_entrants_in:'2027/28'},
+    {call_status:'historical'},{destination_is_external:true},{closes_on:'2026-01-01'}]) {
+    assert.deepEqual(directoryAwards(route,{awards:[{...row,...excluded}]},today,'September 2027'),[])
+  }
+  const checked={...row,reviewed_facts:{application_deadline_iso:'2026-01-01'}}
+  assert.deepEqual(directoryAwards(route,{awards:[row],details:[checked]},today,'September 2027'),[])
+  assert.equal(directoryAwards(route,{awards:[{...row,not_expected_for_new_entrants_in:'2027/28'}]},today,'2028')[0].linked,true)
+  const cards = universityCards([{...match,restricted_opportunity_ids:[F.degree.opportunity_id]}],[F.degree])
+  assert.deepEqual(routeChoices(cards,[F.degree],['master'],today),[])
+  const shenzhen = {...route,campus:'深圳校区',aliases:['Shenzhen','深圳']}
+  assert.equal(suggestions([shenzhen],limit,'Shenzhen',true,[]).length,1)
+})
+
+test('orders affordable options by personal cost without the award and indicates the upper range', () => {
+  const saved=startLead(route,'CNY')
+  const rows=compareLeads([{...saved,estimate:plan('28000','0')},{...saved,estimate:plan('10000','6000')}],
+    {...limit,minimum:'20000'},today)
+  assert.deepEqual(rows.map(row=>row.index),[1,0])
+  assert.equal(rows[1].result.crossesRange,true)
+})
+
+test('only prefills supported tuition for this international intake', () => {
+  const quote={...F.degree.fees[0],fee_category:'tuition',student_category:'International',academic_year:'2027/28',evidence_state:'supported'}
+  for (const [extra,expected] of [[{},'12345'],[{academic_year:'2024/25'},''],[{evidence_state:'conflicting'},''],[{student_category:'Domestic'},'']]) {
+    const entry={...F.degree,catalogue:{...F.degree.catalogue,costs:[{...quote,...extra}]}}
+    const [choice]=routeChoices(universityCards([match],[entry]),[entry],['master'],today)
+    assert.equal(startLead(choice,'GBP').estimate.lines.tuition.cost,expected)
+  }
+})
+
+test('a narrower query preserves the indexed identity, restrictions and bilingual campus', () => {
+  const entry={...F.degree,target:{...F.degree.target,campus:'深圳校区'}}
+  const id=entry.opportunity_id
+  const row={name:entry.name,url:entry.target.candidate_url,levels:['master'],campus:'深圳校区',campus_aliases:['Shenzhen','深圳'],
+    source_key:'courses',applicant_scope:null,opportunity_id:id}
+  const choice=programmes=>routeChoices(universityCards([{...match,matching_programmes:programmes,
+    indexed_campus_aliases:{[id]:row.campus_aliases}}],[entry]),[entry,F.award],['master'],today)[0]
+  const broad=choice([]), focused=choice([row])
+  assert.equal(routeChanged(broad,focused),false)
+  assert.equal(suggestions([broad],limit,'Shenzhen',true,[]).length,1)
+  const restricted={title:'  Harbour  Tuition Discount ',url:F.award.target.candidate_url,applicant_scope:'domestic_only'}
+  assert.deepEqual(directoryAwards(broad,{awards:[restricted]},today,'2027'),[])
+})

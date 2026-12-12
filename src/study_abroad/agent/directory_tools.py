@@ -27,7 +27,9 @@ COVERAGE = (
     "University totals count institutions, not programmes; scholarship totals count awards. "
     "Keep source dates, applicant restrictions and unknowns. A missing result does not prove "
     "nonexistence. Unknown qualification, language, deadline, funding or eligibility is not a "
-    "negative finding. Award level/international filters retain some unknown scopes and do not "
+    "negative finding. City hits include listing institutions, not necessarily teaching campuses. "
+    "Award levels are title clues. Unless award_known_level is set, unclear levels stay visible. "
+    "Award level and international filters do not "
     "establish eligibility. Directory-only rows have no opportunity_id: do not invent one or "
     "save/start preparation from a directory identifier. Open the official source, clarify the "
     "programme/admission route and intake, then request supported research explicitly. "
@@ -55,7 +57,12 @@ class DirectoryQuery(Arguments):
         default_factory=list, max_length=2
     )
     award_days: int | None = Field(default=None, ge=1, le=365, strict=True)
-    award_amount: bool = False
+    award_known_level: bool = Field(
+        default=False, strict=True, description="Require a single degree group in the award title."
+    )
+    award_amount: bool = Field(
+        default=False, description="Only indexed amounts with currency, excluding text-only terms."
+    )
     award_international: bool = False
     award_ids: list[UUID] | None = Field(default=None, max_length=100)
     award_sort: Literal["name", "deadline", "amount"] | None = None
@@ -71,6 +78,13 @@ class DirectoryDetail(Arguments):
     name: str = Field(min_length=1, max_length=500)
     url: str | None = Field(default=None, max_length=2048)
     level: DegreeLevel | None = None
+    campus: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=500,
+        pattern=r"\S",
+        description="Exact programme campus from Explore, preserving the original wording.",
+    )
 
 
 def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
@@ -93,6 +107,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                     methods=frozenset(request.award_methods),
                     levels=frozenset(request.award_levels),
                     days=request.award_days,
+                    known_level=request.award_known_level,
                     stated_amount=request.award_amount,
                     international=request.award_international,
                     saved=frozenset(str(key) for key in request.award_ids)
@@ -106,6 +121,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                         request.award_methods,
                         request.award_levels,
                         request.award_days,
+                        request.award_known_level,
                         request.award_amount,
                         request.award_international,
                         request.award_ids is not None,
@@ -146,6 +162,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
         name: str,
         url: str | None = None,
         level: DegreeLevel | None = None,
+        campus: str | None = None,
     ) -> JsonObject:
         try:
             trusted_context(config)
@@ -162,6 +179,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                         row.name == name
                         and (url is None or str(row.url) == url)
                         and (level is None or level in (row.level, *row.additional_levels))
+                        and (campus is None or row.campus == campus)
                     ):
                         records.append(row.model_dump(mode="json"))
                         sources.extend(
@@ -170,6 +188,8 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                             if source.key == row.source_key
                         )
             else:
+                if campus is not None:
+                    raise ChatError("invalid_request", "Campus applies only to programme listings.")
                 awards = read_scholarship_directory(profile)
                 if awards is not None:
                     checked_on = awards.checked_on.isoformat()
@@ -186,7 +206,9 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
             if len(records) != 1:
                 raise ChatError(
                     "directory_choice_required",
-                    "Several listings match; choose the exact URL and degree level.",
+                    "Several listings match. Choose the exact URL, degree level and campus."
+                    if kind == "programme"
+                    else "Several awards match. Choose the exact URL.",
                 )
             return json_object(
                 {
@@ -226,7 +248,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                 "programmes per university (use university_id). Preserve unknown scopes and "
                 "source dates; totals and filters never establish eligibility. For curated "
                 "opportunity_id use get_catalogue_detail; directory-only rows use "
-                "get_directory_detail with exact university ID/name/URL."
+                "get_directory_detail with exact university ID/name/URL and programme level/campus."
             ),
         ),
         make_tool(
@@ -236,7 +258,8 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
             description=(
                 "Read an exact directory listing and official source provenance from Explore. "
                 "Use exact university_id, kind and name from explore_catalogue; include URL "
-                "and programme level to resolve duplicates. "
+                "and the exact programme level and campus to resolve duplicates. "
+                "Pass the original campus field, not a campus alias or the university city. "
                 "Does not research, save or start an application. "
                 "Scholarship reviewed facts are available through explore_catalogue results; "
                 "this read retains original listing restrictions and source coverage."

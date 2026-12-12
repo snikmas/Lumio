@@ -1,0 +1,226 @@
+'use client'
+
+import {useEffect, useMemo, useState} from 'react'
+import {degreeLabels, type Opportunity} from '@/lib/catalogue'
+import type {UniversityCard} from '@/lib/explore-university-filters'
+import type {ProfileIntent} from '@/lib/profile-intent'
+import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
+import {cityFit, leadKey, routeChanged, routeChoices, savedLeads, startLead, storageKey, suggestions, switchAward,
+  type Lead, type Route} from '@/lib/funding-routes'
+import {Amount, FundingEditor, useLeadAwards} from './funding-editor'
+import {FundingSummary, leadTitle} from './funding-summary'
+import {copy} from './pen-explore-controls'
+import styles from './funding-planner.module.css'
+
+type Props = {
+  cards: UniversityCard[]
+  entries: Opportunity[]
+  countries: string[]
+  degrees: string[]
+  today: string
+  budget: ProfileIntent['budget']
+  busy: boolean
+}
+
+function initialBudget(budget: Props['budget'], countries: string[]): Limit {
+  const period = budget?.period
+  return {amount: budget ? String(budget.amount) : '', minimum: '',
+    currency: budget?.currency ?? (countries[0] === 'United Kingdom' ? 'GBP' : 'CNY'),
+    period: period === 'month' || period === 'total' ? period : 'year'}
+}
+
+function readSaved(): Lead[] | null {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(storageKey) ?? '[]')
+    const parsed = savedLeads.safeParse(raw)
+    return parsed.success ? parsed.data : null
+  } catch (error) {
+    if (error instanceof SyntaxError || error instanceof DOMException) return null
+    throw error
+  }
+}
+
+function useLeads() {
+  const [saved, setSaved] = useState<Lead[]>([])
+  const [message, setMessage] = useState('')
+  const [writable, setWritable] = useState(false)
+  useEffect(() => {
+    const refresh = () => {
+      const leads = readSaved()
+      setWritable(leads !== null)
+      if (leads) setSaved(leads)
+      else setMessage(copy('Saved leads unavailable. You can still compare.', '本地线索无法读取，仍可比较。'))
+    }
+    refresh()
+    window.addEventListener('storage', refresh)
+    return () => window.removeEventListener('storage', refresh)
+  }, [])
+  const persist = (lead: Lead, remove: boolean) => {
+    const latest = readSaved()
+    if (!latest) return setMessage(copy('Could not read this browser’s leads.', '无法读取本地线索。'))
+    const next = latest.filter(item => leadKey(item) !== leadKey(lead))
+    if (!remove) next.unshift(lead)
+    if (next.length > 12) return setMessage(copy('You have 12 leads. Remove one to save another.', '已保存 12 条线索。请移除一条后再保存。'))
+    const valid = savedLeads.safeParse(next)
+    if (!valid.success) return setMessage(copy('Check currency, dates and amounts before saving.', '请先核实币种、日期和金额。'))
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(valid.data))
+      setSaved(valid.data)
+      setMessage(remove ? copy('Lead removed.', '已移除线索。') : copy('Saved in this browser.', '已保存在此浏览器。'))
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error
+      setMessage(copy('Browser storage unavailable. Changes were not saved.', '本地存储不可用，更改未保存。'))
+    }
+  }
+  return {saved, writable, message, persist}
+}
+
+function BudgetFields({limit, update}: {limit: Limit; update: (limit: Limit) => void}) {
+  const maximum = budgetMaximum(limit)
+  return <>
+    <strong>{copy('How much can you pay without a scholarship?', '如果没有奖学金，你可以承担多少费用？')}</strong>
+    <div className={styles.fields}>
+      <label>{copy('Maximum out of pocket', '自付上限')}
+        <Amount label={copy('Maximum out of pocket', '自付上限')} value={limit.amount} onChange={amount => update({...limit, amount})}/></label>
+      <label>{copy('Lower end, if a range', '预算下限（可选）')}
+        <Amount label={copy('Lower end of budget', '预算下限')} value={limit.minimum} onChange={minimum => update({...limit, minimum})}/></label>
+      <label>{copy('Budget currency', '预算币种')}
+        <input value={limit.currency} maxLength={3} aria-invalid={!/^[A-Z]{3}$/.test(limit.currency)}
+          onChange={event => update({...limit, currency: event.target.value.toUpperCase().replace(/[^A-Z]/g, '')})}/></label>
+      <label>{copy('Budget period', '预算周期')}
+        <select value={limit.period} onChange={event => {
+          const period = event.target.value
+          if (period === 'year' || period === 'month' || period === 'total') update({...limit, period})
+        }}>
+          <option value="year">{copy('Per year', '每年')}</option>
+          <option value="month">{copy('Per month', '每月')}</option>
+          <option value="total">{copy('Whole degree', '全学程')}</option>
+        </select>
+      </label>
+    </div>
+    <div className={styles.actions}>
+      <button type="button" onClick={() => update({...limit, minimum: '', amount: '0'})}>{copy('I need full funding', '需要全额资助')}</button>
+      <button type="button" onClick={() => update({...limit, minimum: '', amount: ''})}>{copy('I don’t know yet', '暂不确定')}</button>
+      {maximum !== null && limit.period === 'month' && <span>{moneyText(maximum, limit.currency)} / {copy('12 months', '12 个月')}</span>}
+    </div>
+    {maximum === null && (limit.amount || limit.minimum) &&
+      <p role="alert">{copy('Check the range and currency. Use up to two decimal places.', '请核对范围和币种，金额最多保留两位小数。')}</p>}
+  </>
+}
+
+function ComparisonPanel({cards, entries, countries, degrees, today, budget, busy}: Props) {
+  const [limit, setLimit] = useState<Limit>(() => initialBudget(budget, countries))
+  const [cities, setCities] = useState('')
+  const [firm, setFirm] = useState(false)
+  const [leads, setLeads] = useState<Lead[]>([])
+  const [active, setActive] = useState(0)
+  const [school, setSchool] = useState('')
+  const [programme, setProgramme] = useState('')
+  const {saved, writable, message, persist} = useLeads()
+  const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
+  const available = firm ? routes.filter(item => cityFit(item, cities) === 0) : routes
+  const schools = Array.from(new Map(available.map(item => [item.universityId, item.university])))
+  const chosenSchool = available.filter(item => item.universityId === school)
+  const candidate = chosenSchool.find(item => item.id === programme)
+  const picks = suggestions(available, limit, cities, firm, countries)
+  const current = leads[active]
+  const result = current && costResult(current.estimate, limit, Boolean(current.award))
+  const update = (lead: Lead) => setLeads(leads.map((item, index) => index === active ? lead : item))
+  function add(next: Lead[]) {
+    setActive(leads.length)
+    setLeads([...leads, ...next].slice(0, 3))
+  }
+  function remove(slot: number) {
+    setLeads(leads.filter((_, index) => index !== slot))
+    setActive(active === slot ? 0 : active > slot ? active - 1 : active)
+  }
+  const makeLead = (route: Route) => startLead(route, limit.currency)
+  const live = leads.map(lead => available.find(route => route.id === lead.route.id))
+  const directories = [
+    useLeadAwards(leads[0], live[0], today),
+    useLeadAwards(leads[1], live[1], today),
+    useLeadAwards(leads[2], live[2], today),
+  ]
+  const snapshot = live[active]
+  const exclusions = leads.map((lead, index) => {
+    const route = live[index]
+    const directory = directories[index]
+    if (busy) return copy('Checking current results', '正在核实搜索结果')
+    if (!route) return copy('Outside current results', '不在当前搜索结果中')
+    if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
+    if (lead.award && (directory.error || directory.loading || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
+    return ''
+  })
+  return <div className={styles.panel}>
+    <BudgetFields limit={limit} update={setLimit}/>
+    <div className={styles.fields}>
+      <label>{copy('Preferred cities, separated by commas', '偏好城市，用逗号分隔')}
+        <input placeholder="Shanghai, Shenzhen" value={cities} onChange={event => setCities(event.target.value)}/></label>
+      <label className={styles.check}><input type="checkbox" checked={firm} onChange={event => setFirm(event.target.checked)}/>
+        {copy('Require a matching campus', '仅限校区名称匹配')}</label>
+    </div>
+    <p>{copy('Use the university filters for destination, subject and degree. We compare the first 20 programme matches per university plus indexed programmes. Campus limits require an exact recorded campus name.', '请通过大学筛选设置目的地、专业与学位。比较每校前 20 条匹配及已索引项目。校区限制需与已记录校区名称完全一致。')}</p>
+    {!busy && !available.length && <p className={styles.warning}>{copy('No eligible listing to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
+    {leads.length < 3 && <>
+      <div className={styles.actions}>
+        {!leads.length && <button className={styles.primary} type="button" disabled={busy || !picks.length}
+          onClick={() => add(picks.map(makeLead))}>{copy('Suggest up to 3 routes', '推荐最多三个选项')}</button>}
+        {!leads.length && <span>{copy('We prioritize tuition evidence, city, funding links and upcoming dates.', '优先考虑学费信息、城市、资助关联和临近日期。')}</span>}
+      </div>
+      <div className={styles.fields}>
+        <label>{copy('University to compare', '选择大学')}
+          <select value={chosenSchool.length ? school : ''} disabled={busy} onChange={event => {setSchool(event.target.value); setProgramme('')}}>
+            <option value="">{copy('Choose university', '选择大学')}</option>
+            {schools.map(([id, name]) => <option value={id} key={id}>{name}</option>)}
+          </select></label>
+        <label>{copy('Programme and degree', '项目与学位')}
+          <select value={candidate?.id || ''} disabled={busy || !chosenSchool.length} onChange={event => setProgramme(event.target.value)}>
+            <option value="">{copy('Choose programme', '选择项目')}</option>
+            {chosenSchool.map(item => <option key={item.id} value={item.id}>
+              {[item.title, degreeLabels[item.level] || item.level, item.campus, item.intake].filter(Boolean).join(' · ')}
+            </option>)}
+          </select></label>
+        <button type="button" disabled={!candidate || busy} onClick={() => candidate && add([makeLead(candidate)])}>{copy('Add to comparison', '加入比较')}</button>
+      </div>
+    </>}
+    {saved.length > 0 && <details><summary>{copy('Saved leads on this device', '此设备上的线索')} · {saved.length}</summary>
+      {saved.map(item => <div key={leadKey(item)} className={styles.saved}>
+        <span>{item.route.university} · {leadTitle(item)} · {item.award?.title || copy('No award', '无奖项')}</span>
+        <button type="button" disabled={leads.length >= 3} onClick={() => add([item])}>{copy('Reopen', '重新打开')}</button>
+        <button type="button" onClick={() => persist(item, true)}>{copy('Forget', '删除线索')}</button>
+      </div>)}
+    </details>}
+    {current && <>
+      {leads.some(item => !available.some(route => route.id === item.route.id)) &&
+        <p className={styles.warning}>{copy('Some choices are outside these filters or missing from the latest results. Saved figures stay separate from new searches.', '部分选项不在当前筛选或最新结果中。已保存的费用与新搜索分开保留。')}</p>}
+      <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={setActive} remove={remove}/>
+      <div className={styles.editor} key={active}>
+        <h3>{current.route.university} · {current.route.title}</h3>
+        {snapshot && routeChanged(current.route, snapshot) && <p className={styles.warning}>
+          {copy('The current programme record differs. Check tuition, conditions and dates before using the saved estimate.', '当前项目记录已有变化，请核实费用、条件和日期。')}</p>}
+        {!current.route.intake && <label>{copy('Planned intake, unverified', '计划入学批次，未核实')}
+          <input maxLength={80} placeholder={copy('e.g. September 2027', '如 2027 年 9 月')} value={current.intake}
+            onChange={event => update({...switchAward(current, null), intake: event.target.value})}/></label>}
+        <FundingEditor lead={current} result={result} directory={directories[active]} update={update}/>
+        <label>{copy('Why keep this lead?', '收藏理由')}
+          <input maxLength={240} value={current.note} onChange={event => update({...current, note: event.target.value})}/></label>
+        <p>{copy('Saving keeps this option, sources, estimates and note in this browser. Anyone using it can see them. Your budget stays out of the saved lead. No application starts.', '仅在此浏览器保存选项、来源、估算和备注。使用此浏览器的人都可查看。不会保存预算或启动申请。')}</p>
+        <button type="button" className={styles.primary} disabled={!writable || Boolean(result.invalid.length)}
+          onClick={() => persist(current, false)}>{saved.some(item => leadKey(item) === leadKey(current))
+            ? copy('Update saved lead', '更新线索') : copy('Save lead on this device', '在此设备保存线索')}</button>
+      </div>
+    </>}
+    {message && <p role="status">{message}</p>}
+  </div>
+}
+
+export function FundingPlanner(props: Props) {
+  const [visited, setVisited] = useState(false)
+  return <details className={styles.planner} onToggle={event => {if (event.currentTarget.open) setVisited(true)}}>
+    <summary>
+      <span>{copy('Compare funding', '比较资助')}</span>
+      <span>{copy('Check what you would pay with and without a scholarship', '比较获得与未获得奖学金的自付费用')}</span>
+    </summary>
+    {visited && <ComparisonPanel {...props}/>}
+  </details>
+}

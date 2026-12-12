@@ -5,6 +5,7 @@ import {FundingRulesPanel} from './funding-rules-panel'
 import * as responses from '@/lib/response-schemas'
 import { AcademicName,OriginalAcademicNames,useApplicationLabel,useWorkflowLabel,useAcademicLabel } from '@/lib/academic-names'
 import { intakeLabel } from '../lib/catalogue-display'
+import { degreeLabels } from '@/lib/catalogue'
 import { currentLanguage,t } from '../lib/language'
 import { GmailApplication } from './gmail-pilot'
 import { ManualReviewHistory } from './manual-source-review'
@@ -34,12 +35,31 @@ export function Heading({title, description, children}: {title: string; descript
 
 export type DirectoryPreparationSource = {
   title: string
+  levels: string[]
+  campus?: string | null
+  unit?: string | null
+  languages?: string[]
   url: string
+  source_key: string | null
+  opportunity_id?: string | null
   listing_url: string | null
   source_scope?: string | null
   checked_on?: string | null
   applicant_scope?: string | null
   admissions_note?: string | null
+}
+
+export function directoryDraftKey(institutionId: string, source: DirectoryPreparationSource) {
+  const route = [
+    institutionId, source.source_key, source.listing_url, source.opportunity_id,
+    source.title, source.url, source.levels, source.campus, source.unit, source.languages ?? [],
+  ]
+  return `lumio-preparation:directory:${JSON.stringify(route)}`
+}
+
+export function directoryDegree(levels: string[]) {
+  if (!levels.length) return t('学位待核实')
+  return levels.map(level => level === 'other' ? t('其他学位或方向') : degreeLabels[level] ?? level).join(' / ')
 }
 
 type PreparationPreset = {
@@ -75,12 +95,14 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
   const intakeInput=useRef<HTMLInputElement>(null)
   const intakeHint=useId()
   const headingId=useId()
+  const institutionId = institutionContext?.id ?? 'manual'
+  const sourceDraftKey = directorySource
+    ? directoryDraftKey(institutionId, directorySource)
+    : `lumio-preparation:${preset ? `${preset.opportunity_id ?? ''}:${preset.source_url}` : institutionId}`
   useEffect(()=>{
     if(directorySource) intakeInput.current?.focus()
     else if(institutionContext) urlInput.current?.focus()
-  },[institutionContext?.id,directorySource?.title,directorySource?.url])
-  const draftKey = `lumio-preparation:${preset ? `${preset.opportunity_id ?? ''}:${preset.source_url}` : institutionContext?.id ?? 'manual'}`
-  const sourceDraftKey = directorySource ? `${draftKey}:directory:${encodeURIComponent(directorySource.title)}:${encodeURIComponent(directorySource.url)}` : draftKey
+  },[sourceDraftKey])
   const initialSource = directorySource ? {source_url: directorySource.url, intake: ''} : preset
   const [draft, setDraft] = useState(() => preparationDraft(sourceDraftKey, initialSource, Boolean(directorySource)))
   const [sourceConfirmed, setSourceConfirmed] = useState(false)
@@ -130,7 +152,9 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
     <div className="section-toolbar"><div><h2 id={headingId} className="section-title">{t("准备一个项目")}</h2><p className="section-description">{directorySource ? (en?'Review the listed programme and official source, then enter your requested intake before starting research.':'核对目录项目与官方来源，并填写你希望申请的入学时间，再开始研究。') : preset ? t("已带入所选项目的官方链接和入学时间，研究后由你确认保存。") : t("输入官方项目链接，研究要求后由你确认保存。")}</p></div>{!w.chat && <button className="outline-button" disabled={!w.canCreateChat} aria-describedby={!w.canCreateChat?chatRecoveryId:undefined} onClick={() => void createPreparationChat()}><Plus size={15}/>{t("创建准备对话")}</button>}</div>
     {institutionContext&&<p className="connection-notice">{en?`Institution navigation context: ${institutionContext.name}. Supply the exact official programme and intake evidence; this institution hint does not verify admission or eligibility.`:`院校浏览上下文：${institutionContext.name}。请提供准确的官方项目与入学时间证据；院校线索不代表已核实招生或资格。`}</p>}
     {directorySource && <div className="connection-notice">
-      <p><strong>{en?'Listed programme (local context): ':'目录项目（仅供本地核对）：'}</strong>{directorySource.title}</p>
+      <p><strong>{en?'Listed programme (local context): ':'目录项目（仅供本地核对）：'}</strong>
+        {[directorySource.title, directoryDegree(directorySource.levels), directorySource.campus,
+          directorySource.unit, directorySource.languages?.join(' / ')].filter(Boolean).join(' · ')}</p>
       <p>{en?'This directory listing does not verify the exact programme page, current intake or international eligibility. The source may cover several programmes. If this is a shared directory, replace it with the exact official programme page before confirming below.':'目录条目并不代表已核实准确的项目页面、当前入学批次或国际生资格。该来源可能包含多个项目。若该链接为共用目录，请先替换为准确的官方项目页面，再完成下方确认。'}</p>
       <p>{en?'Only the source URL, intake and provisional setting are sent for research. This title stays here as local context; check that the research result names this programme before saving.':'研究请求仅包含来源网址、入学时间和暂定探索设置。项目名称仅保留在这里供你核对；保存前请确认研究结果对应此项目。'}</p>
       {directorySource.listing_url && <p><a href={directorySource.listing_url} target="_blank" rel="noreferrer">{en?'Original directory source':'原始目录来源'}</a>{directorySource.checked_on && ` · ${en?'Checked':'核对日期'} ${directorySource.checked_on}`}</p>}

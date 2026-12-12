@@ -33,8 +33,15 @@ export function annualTuition(entry: Opportunity): Money[] {
   })
 }
 
+export function applicationClose(entry: Opportunity, today: string) {
+  const deadlines = (entry.catalogue.deadlines ?? []).filter(row =>
+    row.phase !== 'opening' && (!row.event || row.event === 'application'
+      || (entry.kind === 'scholarship' && row.event === 'funding_application')))
+  return nextCatalogueDeadline({...entry, catalogue: {...entry.catalogue, deadlines}}, today)?.date
+}
+
 export function universityDeadline(card: UniversityCard, today: string): string | null {
-  return card.entries.map(entry => nextCatalogueDeadline(entry, today)?.date)
+  return card.entries.map(entry => applicationClose(entry, today))
     .filter((value): value is string => Boolean(value && value >= today)).sort()[0] ?? null
 }
 
@@ -53,19 +60,27 @@ export function filterUniversityCards(cards: UniversityCard[], filters: Universi
   label: (name: string) => string = name => name): UniversityCard[] {
   const {intake, maxTuition, currency, closing, withinBudget, budget, sort, today} = filters
   const needsProgramme = intake.length > 0 || maxTuition !== null || closing > 0 || withinBudget
-  const rows = needsProgramme ? cards.filter(card => card.entries.some(entry => {
+  function matches(entry: Opportunity) {
     if (intake.length && !intake.some(year => (entry.target.intake ?? '').includes(year))) return false
     const fees = annualTuition(entry)
     if (maxTuition !== null && !fees.some(fee => fee.currency === currency && Number(fee.amount) <= maxTuition)) return false
     if (withinBudget && (!budget || budget.period !== 'year'
       || !fees.some(fee => fee.currency === budget.currency && Number(fee.amount) <= budget.amount))) return false
     if (closing) {
-      const date = nextCatalogueDeadline(entry, today)?.date
+      const date = applicationClose(entry, today)
       const days = date ? (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today}T00:00:00Z`)) / 86400000 : NaN
       if (!Number.isFinite(days) || days < 0 || days > closing) return false
     }
     return true
-  })) : [...cards]
+  }
+  const rows = needsProgramme ? cards.flatMap(card => {
+    const entries = card.entries.filter(matches)
+    if (!entries.length) return []
+    const ids = new Set(entries.map(item => item.opportunity_id))
+    const programmes = card.programmes.filter(row => row.opportunity_id && ids.has(row.opportunity_id))
+    return [{...card, entries, programmes, match: {...card.match, programme_contributed_match: true,
+      matching_programme_count: entries.length}}]
+  }) : [...cards]
   return rows.sort((a, b) => {
     const name = () => label(a.university.name).localeCompare(label(b.university.name))
     if (sort === 'country') return a.university.country.localeCompare(b.university.country) || name()

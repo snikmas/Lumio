@@ -136,5 +136,11 @@ def test_subscription_adapter_supplies_nested_schema_and_executes_directory_requ
         "phd",
         "other",
     ]
+    assert nested["properties"]["award_known_level"]["default"] is False
+    prompt = " ".join(client.calls[0]["system_prompt"].split())
+    assert "without winning an award" in prompt
+    assert "only if I win" in prompt and "missing costs as zero" in prompt
+    assert "Never invent odds" in prompt
+    assert "authorize reads, not research, saving or starting" in prompt
     assert nested["additionalProperties"] is False
     assert rt.applications.list() == []

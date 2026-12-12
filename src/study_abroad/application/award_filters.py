@@ -18,6 +18,7 @@ class AwardFilters:
     methods: frozenset[str] = frozenset()
     levels: frozenset[str] = frozenset()
     days: int | None = None
+    known_level: bool = False
     stated_amount: bool = False
     international: bool = False
     saved: frozenset[str] | None = None

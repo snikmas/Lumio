@@ -24,6 +24,7 @@ from study_abroad.application.award_filters import (
 from study_abroad.application.catalogue_matching import (
     COUNTRIES,
     SUBJECTS,
+    city_terms,
     country_key,
     country_matches,
     search_key,
@@ -154,12 +155,15 @@ def _programme_rows(snapshot: _SnapshotKey[ProgrammeDirectory]) -> tuple[Program
     rows: list[ProgrammeRow] = []
     for row in directory.programmes:
         source = sources[row.source_key]
+        campuses = city_terms(row.campus)
         rows.append(
             (
                 {
                     "name_en": row.name_en,
                     "name_zh": row.name_zh,
                     "name": row.name,
+                    "campus": row.campus,
+                    "campus_aliases": list(campuses[1:]),
                     "levels": list(
                         dict.fromkeys(
                             level for level in (row.level, *row.additional_levels) if level
@@ -175,7 +179,7 @@ def _programme_rows(snapshot: _SnapshotKey[ProgrammeDirectory]) -> tuple[Program
                     "opportunity_id": None,
                 },
                 _directory_subject(row.name),
-                (row.unit, row.campus),
+                (row.unit, *campuses),
                 tuple(row.languages),
             )
         )
@@ -185,12 +189,15 @@ def _programme_rows(snapshot: _SnapshotKey[ProgrammeDirectory]) -> tuple[Program
 def _curated_programme(item: Opportunity) -> ProgrammeRow:
     target = item.target
     subject = item.catalogue.subject if item.catalogue else target.major
+    campuses = city_terms(target.campus)
     return (
         {
             "name": item.name,
             "name_en": item.name_en,
             "name_zh": item.name_zh,
             "levels": [target.qualification] if target.qualification else [],
+            "campus": target.campus,
+            "campus_aliases": list(campuses[1:]),
             "url": str(target.candidate_url),
             "source_key": None,
             "source_url": str(target.candidate_url),
@@ -199,13 +206,18 @@ def _curated_programme(item: Opportunity) -> ProgrammeRow:
             "opportunity_id": str(item.opportunity_id),
         },
         _display_subject(subject) if subject else None,
-        (target.programme, target.major, target.campus),
+        (target.programme, target.major, *campuses),
         (),
     )
 
 
-def _programme_identity(row: ProgrammeView) -> tuple[str, str, tuple[str, ...]]:
-    return (search_key(row["name"]), (row["url"] or "").rstrip("/"), tuple(row["levels"]))
+def _programme_identity(row: ProgrammeView) -> tuple[str, str, tuple[str, ...], str]:
+    return (
+        search_key(row["name"]),
+        (row["url"] or "").rstrip("/"),
+        tuple(row["levels"]),
+        search_key(row.get("campus")),
+    )
 
 
 def _country_options(service: DiscoveryService) -> list[str]:
@@ -322,6 +334,7 @@ def _university_results(
             (
                 TypeAdapter(str | None).validate_python(university["name"]),
                 TypeAdapter(str | None).validate_python(university.get("name_zh")),
+                *city_terms(TypeAdapter(str | None).validate_python(university.get("city"))),
                 *TypeAdapter(list[str]).validate_python(university.get("aliases", [])),
             )
             if university
@@ -388,6 +401,18 @@ def _university_results(
                         ),
                         "matching_opportunity_ids": [
                             row["opportunity_id"] for row in matches if row["opportunity_id"]
+                        ],
+                        "indexed_campus_aliases": {
+                            row["opportunity_id"]: row.get("campus_aliases", [])
+                            for row in matches
+                            if row["opportunity_id"] and row.get("campus_aliases")
+                        },
+                        "restricted_opportunity_ids": [
+                            row["opportunity_id"]
+                            for row in matches
+                            if row["opportunity_id"]
+                            and row["applicant_scope"]
+                            in {"domestic_only", "not_listed_for_international"}
                         ],
                         "matching_programme_offset": programme_offset,
                         "matching_programmes": matches[
@@ -461,7 +486,11 @@ class _AwardMatch(NamedTuple):
             and self.listing.applicant_scope in {"domestic_only", "not_listed_for_international"}
         ):
             return False
-        if filters.levels and self.level and self.level not in filters.levels:
+        level = self.level
+        if level is None:
+            if filters.known_level:
+                return False
+        elif filters.levels and level not in filters.levels:
             return False
         if filters.methods and self.application_process not in filters.methods:
             return False
@@ -473,6 +502,16 @@ class _AwardMatch(NamedTuple):
                 and 0 <= (closing - today).days <= filters.days
             )
         return True
+
+    def with_opportunity(self, item: Opportunity, today: date) -> _AwardMatch:
+        return self._replace(
+            opportunity_id=str(item.opportunity_id),
+            method=item.catalogue.application_method if item.catalogue else None,
+            deadline=curated_deadline(item, today),
+            benefit=stated_benefit(item),
+            title_en=self.title_en or item.name_en,
+            title_zh=self.title_zh or item.name_zh,
+        )
 
     def result(self, key: AwardKey) -> ExploreAward:
         return {
@@ -546,7 +585,15 @@ def _scholarship_results(
 ) -> list[tuple[AwardKey, _AwardMatch]]:
     today = service.clock().date()
     awards: dict[AwardKey, _AwardMatch] = {}
-    directory_awards: dict[AwardKey, _AwardMatch] = {}
+    indexed = {
+        (
+            _search_value(item.name),
+            str(item.target.candidate_url).rstrip("/"),
+            str(item.university_id) if item.university_id else "",
+        ): item
+        for item in service.catalogue.values()
+        if item.kind == "scholarship"
+    }
     translations = academic_names()
     for profile in service.university_profiles.values():
         directory = read_scholarship_directory(profile)
@@ -557,7 +604,7 @@ def _scholarship_results(
         )
         candidates = []
         for key, award in rows:
-            directory_awards[key] = award
+            curated = indexed.pop(key, None)
             if not country_matches(country, award.country):
                 continue
             if query and not _text_matches(
@@ -566,9 +613,16 @@ def _scholarship_results(
                 award.title_en,
                 award.title_zh,
                 translations.get(award.title),
+                profile.name,
+                profile.name_zh,
+                *city_terms(profile.city),
+                *profile.aliases,
+                curated.name_en if curated else None,
+                curated.name_zh if curated else None,
+                curated.target.institution if curated else None,
             ):
                 continue
-            candidates.append((key, award))
+            candidates.append((key, award, curated))
         if not candidates:
             continue
         try:
@@ -580,7 +634,7 @@ def _scholarship_results(
         except (OSError, ValueError):
             details = {}
             missing_status = "unavailable"
-        for key, award in candidates:
+        for key, award, curated in candidates:
             detail = details.get(
                 (
                     award.title,
@@ -595,62 +649,35 @@ def _scholarship_results(
                 )
             elif missing_status == "unavailable":
                 award = award._replace(details_status=missing_status)
-            directory_awards[key] = award
-            awards[key] = award
-    for item in service.catalogue.values():
-        if item.kind != "scholarship" or (
-            query
-            and not _text_matches(
-                query, item.name, item.name_en, item.name_zh, translations.get(item.name)
-            )
-        ):
-            continue
-        profile_for_item = (
-            service.university_profiles.get(item.university_id) if item.university_id else None
-        )
-        university_id = str(item.university_id) if item.university_id else None
-        url = str(item.target.candidate_url)
-        key = (_search_value(item.name), url.rstrip("/"), university_id or "")
-        record = directory_awards.get(key)
-        # "Multiple countries" is an unstructured scope label.
-        destination = (
-            record.country
-            if record is not None
-            else profile_for_item.country
-            if profile_for_item
-            else item.target.country
-        )
-        if not profile_for_item and country_key(destination) not in COUNTRIES:
+            awards[key] = award.with_opportunity(curated, today) if curated else award
+    for key, item in indexed.items():
+        host = service.university_profiles.get(item.university_id) if item.university_id else None
+        destination = host.country if host else item.target.country
+        if not host and country_key(destination) not in COUNTRIES:
             destination = None
         if not country_matches(country, destination):
             continue
-        if record is None:
-            name = (
-                profile_for_item.name
-                if profile_for_item
-                else item.target.institution
-                if university_id
-                else None
-            )
-            checked_on = item.catalogue.checked_at.date().isoformat() if item.catalogue else None
-            record = _AwardMatch(
-                item.name,
-                url,
-                university_id,
-                name,
-                destination,
-                checked_on,
-                title_en=item.name_en,
-                title_zh=item.name_zh,
-            )
-        awards[key] = record._replace(
-            opportunity_id=str(item.opportunity_id),
-            method=item.catalogue.application_method if item.catalogue else None,
-            deadline=curated_deadline(item, today),
-            benefit=stated_benefit(item),
-            title_en=record.title_en or item.name_en,
-            title_zh=record.title_zh or item.name_zh,
-        )
+        if query and not _text_matches(
+            query,
+            item.name,
+            item.name_en,
+            item.name_zh,
+            translations.get(item.name),
+            item.target.institution,
+            host.name if host else None,
+            host.name_zh if host else None,
+            *city_terms(host.city if host else None),
+            *(host.aliases if host else ()),
+        ):
+            continue
+        awards[key] = _AwardMatch(
+            item.name,
+            str(item.target.candidate_url),
+            key[2] or None,
+            host.name if host else item.target.institution if item.university_id else None,
+            destination,
+            item.catalogue.checked_at.date().isoformat() if item.catalogue else None,
+        ).with_opportunity(item, today)
     if filters is None:
         return sorted(awards.items())
     results = sorted((key, row) for key, row in awards.items() if row.matches(filters, today))

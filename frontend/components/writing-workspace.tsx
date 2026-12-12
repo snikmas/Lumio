@@ -3,7 +3,7 @@
 import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {currentLanguage, localizedLabels, t} from '../lib/language'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {Check, ChevronDown, Download, History, Plus, Search, X} from 'lucide-react'
 import {api, ApiError, json} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
@@ -50,7 +50,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [promptEdited, setPromptEdited] = useState(false)
   const [promptTitle, setPromptTitle] = useState('')
   const [library,setLibrary]=useState(!draftId)
-  const titleField=useRef<HTMLInputElement>(null)
+  const titleField = useRef<HTMLInputElement>(null)
+  const focusNewTitle = useRef(false)
   const [search,setSearch]=useState('')
   const [mode,setMode]=useState<'Prompt'|'Outline'|'Review'|'Ask'>('Review')
   const dialog = useRef<HTMLDialogElement>(null)
@@ -140,6 +141,11 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       else void autosaveLatest.current()
     }
   }, [])
+  useLayoutEffect(() => {
+    if (!focusNewTitle.current) return
+    focusNewTitle.current = false
+    titleField.current?.focus()
+  }, [editorSeed.key])
   useEffect(() => {void loadList(offset)}, [offset])
   useEffect(() => {if (draftId) void open(draftId)}, [draftId])
   useEffect(() => {
@@ -408,8 +414,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     .filter(phrase=>lowerText.includes(phrase))
   const newDraftButton = <button type="button" className="primary-button" disabled={blocked} onClick={async()=>{
     if(!await canSwitch())return
+    focusNewTitle.current = true
     fresh()
-    requestAnimationFrame(()=>titleField.current?.focus())
   }}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
 
   return <div className={`page-content ${styles.workspace}`} data-view={draft?'editor':library&&!dirty?'library':'new'}>

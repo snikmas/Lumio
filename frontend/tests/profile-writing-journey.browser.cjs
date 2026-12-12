@@ -289,6 +289,30 @@ for (const width of [1440, 320]) {
   })
 }
 
+test('New draft focuses the title once and respects the next keyboard selection', options, async () => {
+  await withReviewFixture(async (page, {requests}) => {
+    const start = button(page, 'Start with a prompt')
+    await start.evaluate(button => {
+      const workspace = button.closest('[data-view]')
+      const observer = new MutationObserver(() => {
+        if (workspace.dataset.view !== 'new') return
+        observer.disconnect()
+        window.initialDraftFocus = document.activeElement
+        button.focus()
+      })
+      observer.observe(workspace, {attributes: true, attributeFilter: ['data-view']})
+    })
+    await button(page, 'New draft').click()
+    const field = textbox(page, 'Draft title')
+    assert.ok(await field.evaluate(node => node === window.initialDraftFocus))
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    assert.ok(await start.evaluate(node => node === document.activeElement))
+    await page.keyboard.press('Enter')
+    await page.getByRole('dialog', {name: 'Start with a prompt'}).waitFor()
+    assert.deepEqual(requests.filter(item => item.method !== 'GET'), [])
+  }, {hash: 'writing', intercept: writingRoutes()})
+})
+
 test('Closing an unfinished prompt asks before discarding and leaves the paper unchanged', options, async () => {
   await withReviewFixture(async (page, {requests}) => {
     await button(page, 'New draft').click()

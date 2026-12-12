@@ -235,6 +235,22 @@ def test_fixed_docx_is_deterministic_and_plain_txt_is_exact(mixed_revision):
     assert not page_breaks
 
 
+def test_installed_writer_kit_runs_in_confined_child(tmp_path, monkeypatch):
+    library = tmp_path / "libmergedlo.so"
+    library.touch()
+    monkeypatch.setattr(writing_render, "OFFICE_KIT", library)
+    monkeypatch.setattr(writing_render, "_pdf_fonts", lambda *_: ("Latin", "CJK"))
+
+    def convert(directory: Path, *command: str) -> None:
+        assert command == (SYSTEM_PYTHON, "-IS", "-c", writing_render._WRITER_KIT, str(library))
+        source = (directory / "document.docx").read_bytes()
+        assert document_preview._read_docx(source)[0].as_text() == "Local 中文"
+        (directory / "document.pdf").write_bytes(b"%PDF-synthetic")
+
+    monkeypatch.setattr(writing_render, "_run_local", convert)
+    assert render_revision({"version": 1, "text": "Local 中文"}, "pdf") == b"%PDF-synthetic"
+
+
 def test_two_page_pdf_and_rebuilt_docx_preview(office_tools, mixed_revision):
     pdf = render_revision(mixed_revision, "pdf")
     directory = office_tools
@@ -287,8 +303,9 @@ def test_docx_keeps_link_labels_and_ignores_never_rendered_relationships(office_
     converted = []
 
     def observe(directory, *command, **options):
-        if "--convert-to" in command:
-            clean = Path(command[-1]).read_bytes()
+        if "--convert-to" in command or writing_render._WRITER_KIT in command:
+            source = Path(command[-1]) if "--convert-to" in command else directory / "document.docx"
+            clean = source.read_bytes()
             assert clean != archive
             with ZipFile(BytesIO(clean)) as rendered:
                 assert all(

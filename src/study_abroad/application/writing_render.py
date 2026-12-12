@@ -30,6 +30,7 @@ CONTENT_TYPES_NS = "http://schemas.openxmlformats.org/package/2006/content-types
 DEFAULT_CJK_FONT = "Noto Sans CJK SC"
 DEFAULT_LATIN_FONT = "Liberation Sans"
 OFFICE = "/usr/lib/libreoffice/program/soffice.bin"
+OFFICE_KIT = Path(OFFICE).with_name("libmergedlo.so")
 XML_INVALID = re.compile(r"[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]")
 CJK = re.compile(
     r"[\u1100-\u11ff\u2e80-\u31ff\u3400-\u9fff\ua960-\ua97f\uac00-\ud7ff\uf900-\ufaff"
@@ -399,8 +400,56 @@ def _pdf_fonts(document: RichText, directory: Path) -> tuple[str, str]:
     )
 
 
+# The desktop launcher requires a socket even with --headless. The stable
+# LibreOfficeKit C interface loads Writer inside our confined child instead.
+# Only the first three fields of each table in LibreOfficeKit.h are needed.
+_WRITER_KIT = """
+import sys
+from ctypes import (
+    CDLL, CFUNCTYPE, POINTER, Structure, c_char_p, c_int, c_size_t, c_void_p, sizeof,
+)
+from pathlib import Path
+
+class DocumentClass(Structure):
+    _fields_ = [
+        ("size", c_size_t),
+        ("destroy", CFUNCTYPE(None, c_void_p)),
+        ("save_as", CFUNCTYPE(c_int, c_void_p, c_char_p, c_char_p, c_char_p)),
+    ]
+
+class OfficeClass(Structure):
+    _fields_ = [
+        ("size", c_size_t),
+        ("destroy", CFUNCTYPE(None, c_void_p)),
+        ("load", CFUNCTYPE(POINTER(POINTER(DocumentClass)), c_void_p, c_char_p)),
+    ]
+
+def url(name: str) -> bytes:
+    return (Path.cwd() / name).as_uri().encode()
+
+library = Path(sys.argv[1])
+hook = CDLL(str(library)).libreofficekit_hook_2
+hook.argtypes = (c_char_p, c_char_p)
+hook.restype = POINTER(POINTER(OfficeClass))
+office = hook(bytes(library.parent), url("profile-kit"))
+if not office or not office[0] or office[0].contents.size < sizeof(OfficeClass):
+    sys.exit(1)
+try:
+    doc = office[0].contents.load(office, url("document.docx"))
+    if not doc or not doc[0] or doc[0].contents.size < sizeof(DocumentClass):
+        sys.exit(1)
+    try:
+        if not doc[0].contents.save_as(doc, url("document.pdf"), b"pdf", None):
+            sys.exit(1)
+    finally:
+        doc[0].contents.destroy(doc)
+finally:
+    office[0].contents.destroy(office)
+"""
+
+
 def _office_installations() -> Iterator[tuple[str, Path | None]]:
-    yield OFFICE, None
+    yield str(OFFICE_KIT) if OFFICE_KIT.is_file() else OFFICE, None
     # The Codex headless distribution exposes a shell wrapper on PATH. Use its
     # actual binary and grant access only to the bundled Office installation.
     wrapper = shutil.which("soffice")
@@ -425,20 +474,23 @@ def _render_pdf(document: RichText, *, page_breaks: Set[int] = frozenset()) -> b
         target = directory / "document.pdf"
         for index, (binary, tree) in enumerate(_office_installations()):
             try:
-                _run_local(
-                    directory,
-                    binary,
-                    f"-env:UserInstallation={(directory / f'profile-{index}').as_uri()}",
-                    "--headless",
-                    "--norestore",
-                    "--nodefault",
-                    "--convert-to",
-                    "pdf:writer_pdf_Export",
-                    "--outdir",
-                    str(directory),
-                    str(source),
-                    office_tree=tree,
-                )
+                if binary == str(OFFICE_KIT):
+                    _run_local(directory, "/usr/bin/python3", "-IS", "-c", _WRITER_KIT, binary)
+                else:
+                    _run_local(
+                        directory,
+                        binary,
+                        f"-env:UserInstallation={(directory / f'profile-{index}').as_uri()}",
+                        "--headless",
+                        "--norestore",
+                        "--nodefault",
+                        "--convert-to",
+                        "pdf:writer_pdf_Export",
+                        "--outdir",
+                        str(directory),
+                        str(source),
+                        office_tree=tree,
+                    )
                 content = _read_output(target)
                 if content.startswith(b"%PDF-"):
                     return content

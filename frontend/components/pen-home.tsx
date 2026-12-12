@@ -12,6 +12,7 @@ import {startUniversityBrowse,type SavedKind} from '@/lib/catalogue-view-state'
 import {nextCatalogueDeadline,savedOpportunity} from '@/lib/catalogue'
 import {SOURCE_STATUS_REFRESH_MS,useCatalogueRead,useSavedReads} from '@/lib/use-catalogue'
 import {homeDates,homeNextAction,homeSubmission} from '@/lib/home-progress'
+import {homeApplicationCounts,homeApplicationState,homeRecommendation} from '@/lib/home-application-progress'
 import type {Workspace} from '@/lib/use-workspace'
 import {api} from '@/lib/workspace-api'
 import {profileFactValues, profileCompleteness, type ProfileData} from '@/lib/profile-editor'
@@ -227,6 +228,13 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     &&personalDates.length===0&&!nextEvent
   const activePlan=(plans.data??[]).find(item=>item.application_id===activeApp?.application_id)
   const nextAction=activeApp?homeNextAction(activeApp,activePlan,day):null
+  const recommended=homeRecommendation(journey.applications,plans.data??[],day)
+  const recommendedAction=recommended?homeNextAction(recommended,(plans.data??[]).find(item=>item.application_id===recommended.application_id),day):null
+  const recommendedDate=personalDates.find(event=>event.applicationId===recommended?.application_id&&event.confirmed&&(recommended?.stage!=='waiting'||event.kind==='follow_up'))
+  const counts=homeApplicationCounts(journey.applications)
+  const savedOptionCount=(saved.data?.length??0)+(universities.data?.length??0)
+  const overviewSavedPending=savedPending||(universities.loading&&universities.data===null)
+  const overviewSavedFailed=savedFailed||Boolean(universities.error)
   const staleCount=savedRows.filter(row=>row.stale).length
 
   const hour=today?.getHours()??9
@@ -282,7 +290,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
   const stopStatus:Record<StopKey,string>={
     choose:readNote??(savedProgrammeCount?(en?`${savedProgrammeCount} saved${undatedCount?` · ${undatedCount} without a date`:''}`:`已收藏 ${savedProgrammeCount} 个${undatedCount?` · ${undatedCount} 个无日期`:''}`):(en?'Nothing saved yet':'尚未收藏')),
     profile:readNote??(profileOpen?(en?`${factsMissing} facts missing${evidence?'':' · add evidence'}`:`还差 ${profileOpen} 项`):(en?'Complete':'已完成')),
-    plan:readNote??(journey.ongoing.length?(en?`${journey.ongoing.length} in preparation`:`${journey.ongoing.length} 份在准备`):(en?'Opens after the profile':'资料齐备后开启')),
+    plan:readNote??(journey.ongoing.length?(en?`${counts.preparing} preparing · ${counts.waiting} waiting`:`${counts.preparing} 份准备中 · ${counts.waiting} 份等待中`):(en?'Opens after the profile':'资料齐备后开启')),
     write:en?'Open Writing to see your drafts':'此处不统计',
     funding:readNote??(scholarshipCount?(en?`${scholarshipCount} ${scholarshipCount===1?'award':'awards'} saved`:`已收藏 ${scholarshipCount} 个资助`):(en?'None saved':'暂无收藏')),
     submit:journeyPending||journeyFailed?readNote??'':activeApp?submissionView.label:(en?'Blocked: no application yet':'受阻：还没有申请'),
@@ -297,7 +305,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
       ?`${gapsPhrase}. Add your education, grades and study goals in Profile.`
       :`${gapsPhrase}。工作区其余部分读取的就是这些资料。`),
     plan:readNote??(journey.ongoing.length
-      ?(en?`${journey.ongoing.length} ${journey.ongoing.length===1?'application':'applications'} in preparation, each with its own requirements.`:`${journey.ongoing.length} 份申请在准备，每份各有自己的要求。`)
+      ?(en?`${counts.preparing} preparing · ${counts.waiting} waiting. Each application keeps its own requirements.`:`${counts.preparing} 份准备中 · ${counts.waiting} 份等待中。每份申请各有自己的要求。`)
       :(en?'Turn saved programmes into dated applications. Opens once the profile can be compared.':'把收藏的项目变成有日期的申请；资料可比对后开启。')),
     write:en?'Draft, review and keep every version. Wren reads your notes; it never writes over them.':'撰写、审阅并保留每个版本。Wren 阅读你的文稿，不会覆写。',
     funding:readNote??(en
@@ -426,9 +434,12 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     : noDates ? (en?'No dates recorded':'暂无日期')
     : nextPersonal ? (en?`Next date · ${longDate(nextPersonal.date)}`:`下一日期 · ${longDate(nextPersonal.date)}`)
     : (en?'Check dates':'查看日期')
-  const showingAction=!picked&&activeApp&&nextAction&&!journeyPending&&!journeyFailed
-  const heroCta=activeApp&&!picked
-    ?{label:en?'Continue my application':'继续申请',run:()=>onOpenAction(activeApp.application_id,nextAction?.requirementId)}
+  const showingAction=!picked&&recommended&&recommendedAction&&!journeyPending&&!journeyFailed
+  const finishedOnly=journey.status==='ready'&&journey.applications.length>0&&!journey.ongoing.length
+  const heroCta=finishedOnly&&!picked
+    ?{label:en?'Explore programmes':'探索项目',run:explore}
+    :recommended&&!picked
+    ?{label:en?'Continue my application':'继续申请',run:()=>onOpenAction(recommended.application_id,recommendedAction?.requirementId)}
     :phase.cta
 
   return <div className={styles.home}>
@@ -454,18 +465,18 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
     {(journeyFailed||plans.error||savedFailed)&&<div role="alert" className={styles.card}><p>{journeyFailed?'Could not load your application progress.':'Part of your workspace could not be read.'} The next action or deadline list may be incomplete.</p><button className={styles.ghost} onClick={()=>{journey.refresh();void plans.load();void saved.load()}}>Try again</button></div>}
     <section className={styles.hero} aria-labelledby="home-hero-title">
       <div className={styles.heroCopy}>
-        <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
-        <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&nextAction?nextAction.text:headline[displayKey]}</h2>
-        <p className={styles.heroBody}>{showingAction?nextAction.reason:heroBody[displayKey]}</p>
+        <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&recommended?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
+        <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&recommendedAction?recommendedAction.text:headline[displayKey]}</h2>
+        <p className={styles.heroBody}>{finishedOnly&&!picked?(en?'Your recorded results remain below. You can keep exploring and start another application.':'已记录的结果保留在下方。你可以继续探索并开始新的申请。'):showingAction?`${recommendedAction.reason}${recommendedDate?` · ${recommendedDate.kind==='follow_up'?(en?'Follow-up':'跟进'):(en?'Application deadline':'申请截止')} ${longDate(recommendedDate.date)}`:''}`:heroBody[displayKey]}</p>
         <div className={styles.heroActions}>
           <button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>
           <button className={styles.quiet} onClick={()=>{phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
-            {en?`${stopArt[displayKey].caption[0]} checklist`:`${stopArt[displayKey].caption[1]}清单`}
+            {recommended&&recommended.application_id!==activeApp?.application_id?(en?'Selected roadmap checklist':'所选路线图清单'):(en?`${stopArt[displayKey].caption[0]} checklist`:`${stopArt[displayKey].caption[1]}清单`)}
           </button>
         </div>
         <p className={styles.context}>
           <img src="/workspace/art/scout.webp" alt=""/>
-          {showingAction?applicationLabel(activeApp.target,activeApp.application_kind,activeApp.scholarship_name):stopStatus[displayKey]}
+          {showingAction?applicationLabel(recommended.target,recommended.application_kind,recommended.scholarship_name):stopStatus[displayKey]}
         </p>
       </div>
       <div className={styles.heroArt}>
@@ -474,6 +485,23 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         {intake&&<span className={styles.caption}>{intake}</span>}
       </div>
     </section>
+
+    {journey.status==='ready'&&journey.applications.length>0&&<section className={styles.applications} aria-label={en?'Application overview':'申请概览'}>
+      <div className={styles.applicationHeading}>
+        <h2>{en?'Your applications':'你的申请'}</h2>
+        <button className={styles.quiet} onClick={explore}>{en?'Keep exploring':'继续探索'}<ArrowRight size={13} aria-hidden="true"/></button>
+      </div>
+      <p className={styles.applicationCounts}>{en?`${counts.admissions} ongoing admissions · ${counts.funding} funding ${counts.funding===1?'application':'applications'}`:`${counts.admissions} 份进行中的入学申请 · ${counts.funding} 份资助申请`}{' · '}{overviewSavedPending?(en?'Saved options loading':'正在读取收藏'):overviewSavedFailed?(en?'Saved options unavailable':'收藏未能读取'):(en?`${savedOptionCount} saved options`:`${savedOptionCount} 个收藏选项`)}</p>
+      <ul className={styles.applicationCards}>{journey.applications.map(app=>{
+        const action=homeNextAction(app,(plans.data??[]).find(item=>item.application_id===app.application_id),day)
+        return <li key={app.application_id} data-selected={app.application_id===activeApp?.application_id}>
+          <p className={styles.applicationState}>{app.application_kind==='scholarship'?(en?'Funding':'资助'):(en?'Admission':'入学')}{' · '}{homeApplicationState(app,en)}</p>
+          <button className={styles.applicationName} onClick={()=>onOpenAction(app.application_id,action.requirementId)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}<ArrowRight size={14} aria-hidden="true"/></button>
+          <p>{action.text}</p>
+          {journey.applications.length>1&&<button className={styles.quiet} aria-pressed={app.application_id===activeApp?.application_id} onClick={()=>onSelectApplication(app.application_id)}>{en?'Show roadmap':'查看路线图'}</button>}
+        </li>
+      })}</ul>
+    </section>}
 
     <div className={styles.grid}>
       <section className={styles.journey} aria-label={en?'Your route':'申请路线'}>
@@ -597,7 +625,7 @@ export default function PenHome({workspace,journey,selectedApplicationId,onNavig
         <h2><Files size={18} aria-hidden="true"/>{en?'Applications':'申请'}</h2>
         <ul className={styles.attentionList}>{journey.applications.map(app=>{
           const action=homeNextAction(app,(plans.data??[]).find(item=>item.application_id===app.application_id),day)
-          const isFeatured=showingAction&&app.application_id===activeApp.application_id
+          const isFeatured=showingAction&&app.application_id===recommended.application_id
           return <li key={app.application_id}>
             <button onClick={()=>onOpenAction(app.application_id,action.requirementId)}>
               {applicationLabel(app.target,app.application_kind,app.scholarship_name)}

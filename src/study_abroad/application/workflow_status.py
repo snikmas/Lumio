@@ -72,6 +72,11 @@ def application_status(
         status.progress = "This application record is archived."
         description = "Review the archived application record."
         blocker = None
+    elif journey.stage == "waiting" and journey.document_request:
+        status.progress = "An applicant-recorded document request needs attention."
+        description = journey.document_request.text
+        reason = "This request was recorded by the applicant; no document has been submitted."
+        blocker = None
     elif journey.stage == "waiting":
         status.progress = "Submission is recorded. An application result is pending."
         description = (

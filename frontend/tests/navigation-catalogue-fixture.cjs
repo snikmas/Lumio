@@ -179,21 +179,21 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
           const destination = item.destination_is_external ? item.destination_country ?? null : school.country
           if (country && country !== destination) continue
           const details = directory?.details?.filter(detail => detail.title === item.title && detail.url === item.url && detail.source_url === item.source_url) ?? []
-          items.push({...item, id: item.opportunity_id || createHash('sha256').update(school.university_id + item.title).digest('hex'),
+          items.push({applicant_scope:null, not_expected_for_new_entrants_in:null, closes_on:null, ...item, id: item.opportunity_id || createHash('sha256').update(school.university_id + item.title).digest('hex'),
             university_name: school.name, university_id: school.university_id, country: destination, listing_country: school.country,
-            checked_on: item.checked_on ?? directory?.checked_on, details: details.length === 1 ? details[0] : null,
+            checked_on: item.checked_on ?? directory?.checked_on ?? null, details: details.length === 1 ? details[0] : null,
             details_status: directory?.details_status === 'unavailable' ? 'unavailable' : details.length === 1 ? 'available' : 'not_indexed'})
         }
       }
     } else {
       for (const school of schools) {
         const directory = programmeDirectories[school.university_id]
-        const sourced = (directory?.programmes || []).map(row => ({...row, levels: [row.level, ...(row.additional_levels || [])],
-          source_url: directory.sources.find(s => s.key === row.source_key)?.url,
+        const sourced = (directory?.programmes || []).map(row => ({opportunity_id:null, applicant_scope:null, url:null, ...row, levels: [row.level, ...(row.additional_levels || [])],
+          source_url: directory.sources.find(s => s.key === row.source_key)?.url ?? null,
           checked_on: directory.sources.find(s => s.key === row.source_key)?.checked_on,
           source_scope: directory.sources.find(s => s.key === row.source_key)?.scope}))
         const curated = entries.filter(e => e.kind === 'programme' && e.university_id === school.university_id)
-          .map(e => ({name: e.name, levels: [e.target.qualification], url: e.target.candidate_url, subject: e.catalogue.subject, opportunity_id: e.opportunity_id}))
+          .map(e => ({source_key:null, source_url:null, applicant_scope:null, name: e.name, levels: [e.target.qualification], url: e.target.candidate_url, subject: e.catalogue.subject, opportunity_id: e.opportunity_id}))
         const programmes = [...curated, ...sourced].filter(row => matches(school.name, school.name_zh, school.country, row.name) &&
           (!params.get('degree') || row.levels.includes(params.get('degree'))) && (!params.get('subject') || row.subject === params.get('subject')))
         if (programmes.length) items.push({university: {...school, programme_directory_count: directory?.programmes.length ?? null,

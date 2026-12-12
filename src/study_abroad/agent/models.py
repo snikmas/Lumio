@@ -24,6 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.contracts import JsonObject
+from study_abroad.agent.fixture_discovery import fixture_discovery
 from study_abroad.agent.message_content import message_text
 from study_abroad.domain.academic_display import (
     ClarificationDisplay,
@@ -223,6 +224,7 @@ class FixtureChatModel(BaseChatModel):
 
     cache: bool = False
     durable_preparation: bool = False
+    directory_discovery: bool = False
 
     @property
     def _llm_type(self) -> str:
@@ -235,6 +237,10 @@ class FixtureChatModel(BaseChatModel):
     ) -> Self:
         return self.model_copy(
             update={
+                "directory_discovery": any(
+                    isinstance(tool, BaseTool) and tool.name == "explore_catalogue"
+                    for tool in tools
+                ),
                 "durable_preparation": any(
                     isinstance(tool, BaseTool) and tool.name == "preparation_workflow"
                     for tool in tools
@@ -392,7 +398,11 @@ class FixtureChatModel(BaseChatModel):
             prompt = next(
                 (m.content for m in reversed(messages[:-1]) if isinstance(m, HumanMessage)), ""
             )
-            if latest.name == "get_catalogue_detail" and result.get("ok"):
+            discovery = fixture_discovery(messages, english) if self.directory_discovery else None
+            if discovery is not None:
+                _, answer = discovery
+                answer = answer or "[Offline demo] Directory read finished."
+            elif latest.name == "get_catalogue_detail" and result.get("ok"):
                 record = result["data"]["record"]
                 if english:
                     requirements = (record.get("catalogue") or {}).get("requirements", [])
@@ -509,12 +519,17 @@ class FixtureChatModel(BaseChatModel):
                 if self.durable_preparation and not reference
                 else None
             )
+            discovery = fixture_discovery(messages, english) if self.directory_discovery else None
             if reference:
                 call = ("get_catalogue_detail", {"opportunity_id": reference["opportunity_id"]})
             elif task_decision is not None:
                 call, task_answer = task_decision
                 if task_answer:
                     answer = task_answer
+            elif discovery is not None:
+                call, discovery_answer = discovery
+                if discovery_answer:
+                    answer = discovery_answer
             elif verb == "inspect":
                 try:
                     tokens = shlex.split(rest)

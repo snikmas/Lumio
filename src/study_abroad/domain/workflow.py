@@ -186,6 +186,7 @@ class ApplicationLifecycle(DomainModel):
     institution_receipt: RecordedLifecycleText | None = None
     follow_up_at: date | None = None
     result: RecordedLifecycleText | None = None
+    document_request: RecordedLifecycleText | None = None
 
 
 class JourneySubmission(DomainModel):
@@ -209,6 +210,7 @@ class ApplicationJourneyStatus(DomainModel):
     submission: JourneySubmission | None
     follow_up_at: date | None
     result: RecordedLifecycleText | None
+    document_request: RecordedLifecycleText | None = None
     award_phase: AwardPhase = "unknown"
     award_phase_recorded_at: AwareDatetime | None = None
 
@@ -220,6 +222,7 @@ class PreparationRecord(DomainModel):
     confirmations: dict[str, RequirementConfirmation] = Field(default_factory=dict)
     answers: list[AdministrativeAnswer] = Field(default_factory=list)
     conflicts: dict[str, list[str]] = Field(default_factory=dict)
+    reviewed_funding_rule_tokens: list[str] = Field(default_factory=list)
     history: list[JsonObject] = Field(default_factory=list)
     profile_snapshot: ApplicationProfileSnapshot | None = None
     # Additive JSON fields: pre-existing workflow records use these defaults.

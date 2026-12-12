@@ -329,6 +329,8 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
         "attach_application_document",
         "refresh_saved_requirements",
         "search_catalogue",
+        "explore_catalogue",
+        "get_directory_detail",
         "catalogue_universities",
         "research_job",
         "get_catalogue_detail",

@@ -1,0 +1,111 @@
+'use client'
+
+import {useEffect, useRef, useState} from 'react'
+import {ArrowRight, BookOpen, Compass, Search} from 'lucide-react'
+import {countryLabel} from '@/lib/catalogue'
+import {useCatalogueRead} from '@/lib/use-catalogue'
+import {UniversityListSchema} from '@/lib/response-schemas'
+import {api} from '@/lib/workspace-api'
+import styles from './first-visit.module.css'
+
+const preference = 'lumio-welcome-dismissed'
+type Choice = 'destination' | 'university'
+type Props = {
+  english: boolean
+  onSearch: (country: string, query: string) => void
+  onAsk: (prompt: string) => void
+  onGuide: (chapter: 'direction' | 'programme') => void
+}
+
+async function destinations() {
+  const schools = await api('/catalogue/universities', UniversityListSchema)
+  return [...new Set(schools.map(school => school.country).filter(Boolean))]
+}
+
+function Destination({english, onPick}: {english: boolean; onPick: (country: string) => void}) {
+  const {data, error, load} = useCatalogueRead(destinations)
+  const [country, setCountry] = useState('')
+  const options = (data ?? []).slice().sort((a,b) => countryLabel(a).localeCompare(countryLabel(b)))
+  if (error || data?.length === 0) return <p role="status">
+    {english ? 'Destinations unavailable.' : '暂时无法加载目的地。'}
+    <button onClick={() => void load()}>{english ? 'Try again' : '重试'}</button>
+  </p>
+  return <form onSubmit={event => {event.preventDefault(); onPick(country)}}>
+    <select aria-label={english ? 'Study destination' : '留学目的地'} value={country}
+      onChange={event => setCountry(event.target.value)} disabled={!data}>
+      <option value="">{english ? 'All destinations' : '所有目的地'}</option>
+      {options.map(name => <option key={name} value={name}>{countryLabel(name)}</option>)}
+    </select>
+    <button className={styles.primary} disabled={!data || (!!country && !options.includes(country))}>
+      {english ? 'Show universities' : '查看大学'}<ArrowRight size={15} aria-hidden/>
+    </button>
+  </form>
+}
+
+export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Props) {
+  const [visible, setVisible] = useState(false)
+  const [step, setStep] = useState<Choice | null>(null)
+  const [query, setQuery] = useState('')
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    try { setVisible(localStorage.getItem(preference) !== 'yes') }
+    catch (err) {
+      if (!(err instanceof DOMException && err.name === 'SecurityError')) throw err
+      setVisible(true)
+    }
+  }, [])
+  function dismiss() {
+    setVisible(false)
+    try { localStorage.setItem(preference, 'yes') }
+    catch (err) {
+      if (!(err instanceof DOMException && ['SecurityError','QuotaExceededError'].includes(err.name))) throw err
+    }
+  }
+  function choose(choice: Choice | null) {
+    setStep(choice)
+    requestAnimationFrame(() => title.current?.focus())
+  }
+  function browse(country: string, name: string) {
+    dismiss()
+    onSearch(country, name)
+  }
+  if (!visible) return null
+  const heading = step === 'university' ? (en ? 'What do you have in mind?' : '你想申请哪里？')
+    : step === 'destination' ? (en ? 'Where would you like to study?' : '你想去哪里留学？')
+    : (en ? 'Where are you starting from?' : '从哪里开始？')
+  return <section className={styles.welcome} aria-labelledby="welcome-title">
+    <div className={styles.heading}>
+      <h2 ref={title} id="welcome-title" tabIndex={-1}>{heading}</h2>
+      <button onClick={() => {
+        if (step) choose(null)
+        else {
+          dismiss()
+          document.querySelector('main')?.focus({preventScroll:true})
+        }
+      }}>{step ? (en ? 'Back' : '返回') : (en ? 'Skip' : '跳过')}</button>
+    </div>
+    {!step && <>
+      <p>{en ? 'Explore programmes, save a shortlist and get a checklist when you’re ready to apply. You can start without documents.' : '先探索项目、收藏心仪的选择，准备申请时再看材料清单。现在无需上传文件。'}</p>
+      <div className={styles.choices}>
+        <button className={styles.primary} onClick={() => choose('destination')}>
+          <Compass size={16} aria-hidden/>{en ? 'I have a country in mind' : '我有目标国家'}
+        </button>
+        <button onClick={() => choose('university')}><Search size={16} aria-hidden/>{en ? 'I know my university' : '我有目标大学'}</button>
+        <button onClick={() => onAsk(en ? 'I’m not sure where to study. Help me choose, one question at a time.' : '我还不确定去哪儿留学。请每次问我一个问题，帮我选择。')}>
+          <img src="/workspace/art/scout.webp" alt=""/>{en ? 'Help me choose' : '帮我选择'}
+        </button>
+      </div>
+    </>}
+    {step === 'destination' && <Destination english={en} onPick={country => browse(country, '')}/>}
+    {step === 'university' && <form onSubmit={event => {event.preventDefault(); if (query.trim()) browse('', query.trim())}}>
+      <input type="search" maxLength={200} value={query} onChange={event => setQuery(event.target.value)}
+        placeholder={en ? 'University or programme' : '大学或项目'} aria-label={en ? 'University or programme' : '大学或项目'}/>
+      <button className={styles.primary} disabled={!query.trim()}>{en ? 'Find a match' : '搜索'}<ArrowRight size={15} aria-hidden/></button>
+    </form>}
+    <div className={styles.guides}>
+      <BookOpen size={14} aria-hidden/>
+      <button onClick={() => onGuide('direction')}>{en ? 'Before you start' : '开始之前'}</button>
+      <button onClick={() => onGuide('programme')}>{en ? 'Choosing programmes' : '如何选择项目'}</button>
+    </div>
+  </section>
+}

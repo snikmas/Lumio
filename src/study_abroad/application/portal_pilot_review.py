@@ -81,6 +81,9 @@ def _record(
 
 def start(self: _module.PortalPilot, request: StartPreparation) -> PortalReceipt:
     payload = request.model_dump(mode="json")
+    if not request.resume_existing:
+        # Requests retained before the resume option have no such field in their digest.
+        payload.pop("resume_existing")
     with self.records.transaction() as tx:
         if previous := self._replay(tx, request.action_id, payload):
             return previous
@@ -91,6 +94,25 @@ def start(self: _module.PortalPilot, request: StartPreparation) -> PortalReceipt
                 raise WorkflowConflict("Select the exact linked admission application.")
             if request.instruction_language != admission.instruction_language:
                 raise WorkflowConflict("Use the linked admission's instruction language.")
+        if request.resume_existing:
+            matches = [
+                item
+                for item in tx.list("portal_preparation", PortalPreparation)
+                if item.actor == self.actor
+                and item.route_id == hit.ROUTE_ID
+                and item.instruction_language == request.instruction_language
+                and item.linked_admission_id == request.linked_admission_id
+                and tx.application(item.application_id).draft.application_kind
+                == request.application_kind
+                and not tx.preparation(item.application_id).archived
+            ]
+            if len(matches) > 1:
+                raise WorkflowConflict(
+                    "Several saved preparations match. Choose the intended record in Applications."
+                )
+            if matches:
+                existing, _ = self._bound(tx, matches[0].application_id)
+                return self._record(tx, request.action_id, payload, existing)
         # Named route is a real independently owned application, not a fixture ID.
         app = tx.create_application(hit.named_draft(request.application_kind))
         record = PortalPreparation(

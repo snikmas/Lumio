@@ -97,6 +97,7 @@ def journey_status(
         submission=submission,
         follow_up_at=lifecycle.follow_up_at,
         result=lifecycle.result,
+        document_request=lifecycle.document_request,
         award_phase=lifecycle.award_phase,
         award_phase_recorded_at=lifecycle.award_phase_recorded_at,
     )
@@ -188,6 +189,15 @@ def application_journey(
                 "text": "Reconcile the uncertain portal submission before retrying",
             }
         ]
+    if stage == "waiting" and lifecycle.document_request:
+        tasks.insert(
+            0,
+            {
+                "kind": "document_request",
+                "requirement_id": None,
+                "text": lifecycle.document_request.text,
+            },
+        )
     if progress.closed:
         tasks = []
 
@@ -274,6 +284,19 @@ def update_lifecycle(
                 raise ChatError("application_conflict", "Select a valid scholarship phase.")
             lifecycle.award_phase = value
             lifecycle.award_phase_recorded_at = now
+        elif operation == "document_request":
+            text = TypeAdapter(str | None).validate_python(value)
+            if text and (
+                lifecycle.result
+                or not (lifecycle.applicant_reported_at or lifecycle.institution_receipt)
+            ):
+                raise ChatError(
+                    "application_conflict", "Record submission before adding a document request."
+                )
+            if lifecycle.document_request is None or lifecycle.document_request.text != text:
+                lifecycle.document_request = (
+                    RecordedLifecycleText(text=text, recorded_at=now) if text else None
+                )
         elif operation == "follow_up":
             if value and not (lifecycle.applicant_reported_at or lifecycle.institution_receipt):
                 raise ChatError(

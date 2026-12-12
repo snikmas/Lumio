@@ -4,13 +4,14 @@ import * as responses from '@/lib/response-schemas'
 import {useId, useState} from 'react'
 import {api, json} from '../lib/workspace-api'
 import type {HomeJourneyApplication} from '../lib/home-journey'
-import {t} from '../lib/language'
+import {t,currentLanguage} from '../lib/language'
 import styles from './deadline-notifications.module.css'
 
 const operations = {
   applicant_reported: '本人提交记录',
   institution_acknowledged: '学校回执',
   follow_up: '跟进日期',
+  document_request: '补充材料请求',
   result: '录取结果',
 } as const
 type Operation = keyof typeof operations
@@ -19,6 +20,7 @@ function recordedValue(row: HomeJourneyApplication, operation: Operation) {
   switch (operation) {
     case 'applicant_reported': return row.applicant_reported
     case 'institution_acknowledged': return row.submission?.state === 'institution_acknowledged' ? row.submission.receipt ?? '' : ''
+    case 'document_request': return row.document_request?.text ?? ''
     case 'follow_up': return row.follow_up_at ?? ''
     case 'result': return row.result?.text ?? ''
   }
@@ -28,6 +30,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
   applicationId: string
   onSaved: () => void
 }) {
+  const en=currentLanguage()==='en'
   const [row, setRow] = useState<HomeJourneyApplication | null>(null)
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -88,13 +91,14 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     <h3 id={heading}>{t('记录申请进展')}</h3>
     {row && <fieldset disabled={busy}>
       <label htmlFor={typeId}>{t('记录类型')}</label><select id={typeId} value={operation} onChange={event => choose(event.target.value as Operation, row)}>
-        {Object.entries(operations).map(([key, label]) => <option key={key} value={key} disabled={key === 'follow_up' && !row.follow_up_at && !row.applicant_reported && row.submission?.state !== 'institution_acknowledged'}>{t(label)}</option>)}
+        {Object.entries(operations).map(([key, label]) => <option key={key} value={key} disabled={((key === 'follow_up'&&!row.follow_up_at)||(key === 'document_request'&&!row.document_request))&&!row.applicant_reported&&row.submission?.state!=='institution_acknowledged'}>{key==='document_request'?(en?'Document request':label):t(label)}</option>)}
       </select>
       {operation === 'applicant_reported'
         ? <label className={styles.check}><input type="checkbox" checked={value === true} onChange={event => setValue(event.target.checked)}/>{t('我已提交这份申请')}</label>
-        : <label>{t(operation === 'institution_acknowledged' ? '学校回执编号或原文' : operations[operation])}
+        : <label>{operation==='document_request'?(en?'Requested document (recorded by you)':'补充材料请求（由你记录）'):t(operation === 'institution_acknowledged' ? '学校回执编号或原文' : operations[operation])}
           <input type={operation === 'follow_up' ? 'date' : 'text'} maxLength={1000} value={String(value)} onChange={event => setValue(event.target.value)}/>
         </label>}
+      {operation==='document_request'&&<p>{en?'Enter the request you received. Clear this field to mark it resolved or dismiss it. This does not submit a document.':'填写你收到的请求。清空此栏以标记已解决或关闭请求。本操作不会提交材料。'}</p>}
     </fieldset>}
     {message && <p role="alert">{t(message)}</p>}
     <div className={styles.actions}>

@@ -1,0 +1,70 @@
+const {test} = require('node:test')
+const assert = require('node:assert/strict')
+const {withReviewFixture, button, nav} = require('./review-preview.cjs')
+const options = {skip: !(process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL), timeout: 45000}
+const welcome = page => page.getByRole('heading', {name:'Where are you starting from?'})
+
+for (const width of [390, 1440]) {
+  test('First visit starts with only a country at '+width, options, async () => {
+    await withReviewFixture(async (page, {requests}) => {
+      await welcome(page).waitFor()
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true)
+      await button(page,'I have a country in mind').click()
+      await page.getByLabel('Study destination').selectOption('Canada')
+      const result = page.waitForRequest(req => {
+        const url = new URL(req.url())
+        return url.pathname==='/api/catalogue/explore' && url.searchParams.get('country')==='Canada'
+          && !url.searchParams.has('degree') && !url.searchParams.has('query')
+      })
+      await button(page,'Show universities').click()
+      await result
+      await page.getByText('Evergreen College',{exact:true}).first().waitFor()
+      await button(nav(page),'Home').click()
+      await page.getByRole('region',{name:'Current step checklist'}).waitFor()
+      assert.equal(await welcome(page).count(),0)
+      assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+    }, {width})
+  })
+}
+
+test('Known target opens Explore with an explicit search and no previous country filter',options,async()=>{
+  await withReviewFixture(async page=>{
+    await button(page,'I know my university').click()
+    await page.getByLabel('University or programme',{exact:true}).fill('Tideline Institute')
+    const result = page.waitForRequest(req=>{
+      const url = new URL(req.url())
+      return url.pathname==='/api/catalogue/explore' && url.searchParams.get('query')==='Tideline Institute'
+        && !url.searchParams.has('country')
+    })
+    await button(page,'Find a match').click()
+    await result
+    await page.getByText('Tideline Institute',{exact:true}).first().waitFor()
+  })
+})
+
+test('Asking for help drafts a question without sending or replacing a student edit',options,async()=>{
+  await withReviewFixture(async (page,{requests})=>{
+    await button(page,'Help me choose').click()
+    const input=page.locator('#assistant-input')
+    await input.waitFor()
+    assert.match(await input.inputValue(),/one question at a time/)
+    await input.fill('I have a question about my choices')
+    await input.press('Escape')
+    await button(page,'Help me choose').click()
+    assert.equal(await input.inputValue(),'I have a question about my choices')
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  })
+})
+
+test('Starter guides open the requested chapter and dismissal is optional',options,async()=>{
+  await withReviewFixture(async page=>{
+    for(const [chapter, heading] of [['Before you start','Build your application on confirmed facts'],['Choosing programmes','Read requirements without filling the gaps yourself']]){
+      await button(page,chapter).click()
+      await page.getByRole('heading',{name:heading,exact:true}).waitFor()
+      await button(nav(page),'Home').click()
+    }
+    await button(page,'Skip').click()
+    assert.equal(await welcome(page).count(),0)
+    assert.equal(await page.evaluate(()=>localStorage.getItem('lumio-welcome-dismissed')),'yes')
+  })
+})

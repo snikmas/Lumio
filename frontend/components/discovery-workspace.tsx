@@ -36,6 +36,7 @@ import { profileIntent,type ProfileIntent } from '@/lib/profile-intent'
 
 import { PreparationPanel,type DirectoryPreparationSource } from './connected-workspace'
 
+import { PortalPreparationLauncher } from './portal-preparation'
 import { FundingPreparationPanel } from './funding-preparation-panel'
 
 import { ResearchJobsPanel } from './research-jobs'
@@ -408,6 +409,9 @@ export type MatchingProgrammes = {
   retry: () => Promise<void>
 }
 
+// Stable catalogue identity for cn-harbin-technology, independent of display language.
+const hitUniversityId = '38304897-a461-5107-b1b4-9996825dd807'
+
 export function UniversityDetail({university, model, matching, active = true, workspace, onPrepare, onOpenAssistant}: {university: UniversityResources; model: DiscoveryModel; matching?: MatchingProgrammes; active?: boolean} & Pick<Props,'workspace'|'onPrepare'|'onOpenAssistant'>) {
   const [section, setSection] = useState<'programmes' | 'scholarships'>('programmes')
   const [browseAll, setBrowseAll] = useState(false)
@@ -476,6 +480,11 @@ export function UniversityDetail({university, model, matching, active = true, wo
       {overview}
     </section>
     }</UniversityContent>
+    {active && university.university_id === hitUniversityId &&
+      <PortalPreparationLauncher showProgramme onCreated={id => {
+        void workspace.refresh()
+        onPrepare(id)
+      }}/>}
     {active&&preparing&&<div>
       <PreparationPanel key={JSON.stringify([university.university_id, directorySource?.title, directorySource?.url])} directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
       <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>

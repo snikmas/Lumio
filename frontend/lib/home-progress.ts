@@ -27,7 +27,7 @@ export function homeNextAction(app: HomeJourneyApplication, plan: HomePlan | und
   const submission = homeSubmission(app.submission)
   if (app.submission?.state === 'outcome_unknown') return {text:submission.action,reason:submission.detail,requirementId:undefined}
   const task = app.tasks[0]
-  if (task) return {text:task.text,reason:task.kind === 'follow_up' ? `Follow-up due ${app.follow_up_at ?? 'now'}.` : task.kind==='requirement'?'This task is recorded in the application requirements checklist.':submission.detail,
+  if (task) return {text:task.text,reason:task.kind === 'follow_up' ? `Follow-up due ${app.follow_up_at ?? 'now'}.` : task.kind==='document_request'?'This document request was recorded by the applicant. Open progress to resolve or clear it.':task.kind==='requirement'?'This task is recorded in the application requirements checklist.':submission.detail,
     requirementId:task.requirement_id ?? undefined}
   if (!app.closed && app.follow_up_at && app.follow_up_at <= day) return {text:'Follow up with the institution',reason:`Follow-up due ${app.follow_up_at}.`,requirementId:undefined}
   if (app.closed) return {text:'Review the recorded result',reason:app.result?.text ?? 'This application is closed.',requirementId:undefined}

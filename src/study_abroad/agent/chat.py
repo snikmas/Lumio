@@ -92,6 +92,8 @@ def contextual_read(call: ToolCall, selected_application_id: str | None = None) 
         )
     return name in {
         "search_catalogue",
+        "explore_catalogue",
+        "get_directory_detail",
         "get_catalogue_detail",
         "compare_catalogue",
         "catalogue_universities",

@@ -362,7 +362,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
             </section>
             <section className={styles.companion}>
               <div className={styles.companionWho}><img src="/workspace/art/scout.webp" alt=""/><b>{en?'Wren noticed':'Wren 提示'}</b></div>
-              <p>{gaps.length?(en?`${gaps.length} profile facts still need your input. Start with your education and goals.`:`还有 ${gaps.length} 项资料需要填写。可先从教育背景与目标开始。`):(en?'Your core facts are saved. Review the sources before using them in an application.':'核心资料已保存。在用于申请前，请核对信息来源。')}</p>
+              <p>{gaps.length?(en?`You can add your ${gaps[0]} when you’re ready. Only saved facts count towards your profile.`:`你可以补充${gaps[0]}。只有已保存的信息才计入完整度。`):(en?'Your core facts are saved. Review the sources before using them in an application.':'核心资料已保存。在用于申请前，请核对信息来源。')}</p>
               {onAsk?<button onClick={onAsk}>{en?'Ask about this record':'询问这份资料'}<ArrowRight size={13} aria-hidden="true"/></button>:null}
             </section>
           </aside>

@@ -493,7 +493,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               event.preventDefault();setMode(values[next]);event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
             }}>{value}</button>)}</div>
             <section id="writing-tools-panel" role="tabpanel" aria-labelledby={`writing-mode-${mode}`}>
-              <div className={styles.toolHeading}><h2>{mode==='Review'?'Reviewer':mode}</h2><span>Writing workspace</span></div>
+              <div className={styles.toolHeading}><h2>{mode==='Review'?'Reviewer':mode}</h2></div>
               {mode==='Prompt'&&<WritingBriefEditor key={`${draft.draft_id}:${draft.brief_version ?? 0}`} brief={draft.brief ?? null} version={draft.brief_version ?? 0} disabled={blocked || dirty || Boolean(conflict)}
                 onSave={brief => mutation(`/writing/${draft.draft_id}/brief`, {expected_brief_version: draft.brief_version ?? 0, brief}, 'brief', 'PUT')}/>}
               {mode==='Outline'&&<AssessmentPanel key={`outline:${draft.draft_id}`} kind="writing_outline" draftId={draft.draft_id} draftVersion={draft.version} briefVersion={draft.brief_version ?? 0} disabled={blocked || dirty || Boolean(conflict) || !draft.brief?.prompt.trim()}/>}

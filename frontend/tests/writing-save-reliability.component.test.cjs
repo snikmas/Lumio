@@ -169,3 +169,20 @@ test('paragraphs follow nonempty editor blocks and stock phrases update locally'
     assert.equal(state.writes.length,0)
   },{newDraft:true})
 })
+
+test('saved draft export options fit the narrow paper and close with Escape',async()=>{
+  await scenario(async(page,state)=>{
+    await page.setViewportSize({width:320,height:800})
+    const toggle=page.locator('details > summary').filter({hasText:/^Export$/})
+    await toggle.click()
+    const menu=toggle.locator('+ div')
+    const rect=await menu.boundingBox()
+    assert.ok(rect.x>=0&&rect.x+rect.width<=320)
+    assert.equal(await menu.getByRole('combobox').count(),2)
+    await menu.getByRole('combobox').first().focus()
+    await page.keyboard.press('Escape')
+    assert.equal(await menu.isVisible(),false)
+    assert.ok(await toggle.evaluate(node=>node===document.activeElement))
+    assert.equal(state.writes.length,0)
+  })
+})

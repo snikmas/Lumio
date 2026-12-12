@@ -122,7 +122,7 @@
   font-size: 1.0625rem;
 }
 
-.exports {
+.documentHeader {
   position: relative;
 }
 
@@ -138,9 +138,9 @@
 .exportMenu {
   position: absolute;
   z-index: 2;
-  inset-block-start: calc(100% + 6px);
-  inset-inline-end: 0;
-  inline-size: min(248px, calc(100cqi - 28px));
+  inset-block-start: 100%;
+  inset-inline-end: 8px;
+  inline-size: min(248px, calc(100% - 16px));
   padding: 12px;
   border: 1px solid var(--border);
   border-radius: 0;
@@ -430,7 +430,6 @@
     flex-basis: 100%;
     min-inline-size: 0;
   }
-  .exportMenu {inset-inline-start: 0; inset-inline-end: auto;}
   .paperBody {min-block-size: 360px;}
 }
 
@@ -445,9 +444,8 @@
 .modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px;border-bottom:1px solid var(--line);background:var(--paper-2)}
 .modes button{background:none;border:0;border-radius:var(--r-s);padding:7px 2px;font:500 12px/1.2 Inter,sans-serif;min-height:32px;color:var(--ink2)}
 .modes button[aria-selected=true]{background:var(--olive-wash);color:var(--olive-deep);font-weight:600;box-shadow:none}
-.toolHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-block:0;border-bottom:1px solid var(--line)}
+.toolHeading{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 16px;border-block:0;border-bottom:1px solid var(--line)}
 .toolHeading h2{font:450 16px var(--display-font, Georgia, serif);letter-spacing:-.012em;margin:0}
-.toolHeading span{font:500 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
 .toolBody{padding:16px;font-size:12.5px;line-height:1.65}
 .toolBody h3{font:450 16px var(--display-font, Georgia, serif);letter-spacing:-.012em}
 .toolBody p{font-size:12px;line-height:1.7;color:var(--ink2);margin:10px 0 16px}

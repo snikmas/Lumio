@@ -53,11 +53,13 @@ REGISTRATION_NOTE = (
     "as a general contact address; Gmail inquiries do not guarantee portal notices. "
     "No forwarding or second mailbox is configured."
 )
+MASTER_GUIDE = "https://studyathit.hit.edu.cn/18359/list.htm"
 GUIDE = "https://studyathit.hit.edu.cn/18367/list.htm"
 MAJORS = (
     "https://studyathit.hit.edu.cn/_upload/article/files/35/e9/"
     "6ff584e9476e944f31dd009f9492/f5d2ea59-f62e-457a-bc94-40e1d8dcefff.xlsx"
 )
+GUIDES_REVIEWED = datetime(2026, 12, 12, tzinfo=UTC)
 CHECKED_AT = datetime(2026, 12, 8, tzinfo=UTC)
 SCOPE = f"{INSTITUTION}; {FACULTY}; master's {PROGRAMME}; 2027; {AWARD}"
 FACT_LABELS = {
@@ -243,8 +245,8 @@ WARNINGS = [
     ),
     (
         "Scholarship window: 1 November 2026 through 20 April 2027. Exact closing time/time zone "
-        "is not published in the cited guide; admission's independent deadline is not "
-        "established here."
+        "is not published in the cited guide. The separate self-financed master's "
+        "application closes on 31 May 2027. Do not use it for scholarship funding."
     ),
     (
         "No separate ban on accepting other awards is evidenced. Applying simultaneously "
@@ -292,13 +294,23 @@ def sources() -> list[dict[str, str]]:
     return [
         {
             "url": GUIDE,
-            "checked_at": CHECKED_AT.isoformat(),
+            "checked_at": GUIDES_REVIEWED.isoformat(),
             "scope": SCOPE,
             "provenance": "public_official_guide",
             "excerpt": (
                 "Postgraduate documents; 2026-11-01 to 2027-04-20; no simultaneous "
                 "scholarship applications; no multiple scholarship benefits. Individual "
                 "eligibility unassessed."
+            ),
+        },
+        {
+            "url": MASTER_GUIDE,
+            "checked_at": GUIDES_REVIEWED.isoformat(),
+            "scope": SCOPE,
+            "provenance": "public_official_master_guide",
+            "excerpt": (
+                "Self-financed master's applications run from 1 November 2026 through "
+                "31 May 2027. HIT International Students Scholarship closes on 20 April 2027."
             ),
         },
         {
@@ -337,7 +349,7 @@ def named_draft(kind: str) -> ApplicationDraft:
             {
                 "url": s["url"],
                 "excerpt": s["excerpt"],
-                "checked_at": CHECKED_AT,
+                "checked_at": datetime.fromisoformat(s["checked_at"]),
                 "applicable_scope": s["scope"],
                 "source_version": ROUTE_ID,
                 "mode": "manual",

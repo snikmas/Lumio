@@ -114,7 +114,8 @@ function readChapter() {
   }
 }
 
-export default function GuidePage({workspace, onNavigate, onOpenApplication, onAsk}: {
+export default function GuidePage({initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
+  initialChapter?: ChapterId|null
   onAsk: () => void
   workspace: Workspace
   onNavigate: (page: WorkspacePage) => void
@@ -125,7 +126,10 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication, onA
   const headingRef=useRef<HTMLHeadingElement>(null)
   const focusHeadingOnChange=useRef(false)
   const [,updateExplore]=useCatalogueViewState('explore')
-  useEffect(()=>{setSelected(readChapter())},[])
+  useEffect(()=>{
+    if(initialChapter)select(initialChapter,true)
+    else setSelected(readChapter())
+  },[initialChapter])
   useEffect(()=>{
     if(!focusHeadingOnChange.current)return
     focusHeadingOnChange.current=false

@@ -75,6 +75,7 @@ class StartPreparation(ApplicantInput):
     instruction_language: Literal["Chinese", "English"]
     linked_admission_id: UUID | None = None
     confirmed_exact_route: Literal[True]
+    resume_existing: bool = Field(default=False, strict=True)
 
     @model_validator(mode="after")
     def linked_award(self) -> Self:

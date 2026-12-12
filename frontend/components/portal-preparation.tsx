@@ -59,7 +59,7 @@ function NamedStart({linkedAdmissionId,linkedLanguage,onCreated}:{linkedAdmissio
   async function start() {
     if(lock.current||(!pending.current&&(!confirmed||!language)))return
     lock.current=true;setBusy(true);setError('')
-    const request=pending.current??{action_id:crypto.randomUUID(),application_kind:linkedAdmissionId?'scholarship':'admission',instruction_language:language,linked_admission_id:linkedAdmissionId??null,confirmed_exact_route:true}
+    const request=pending.current??{action_id:crypto.randomUUID(),application_kind:linkedAdmissionId?'scholarship':'admission',instruction_language:language,linked_admission_id:linkedAdmissionId??null,confirmed_exact_route:true,resume_existing:true}
     pending.current=request
     if (!saveRecoveryMarker(key,request)) {
       setError(recoveryStorageMessage)
@@ -84,13 +84,14 @@ function NamedStart({linkedAdmissionId,linkedLanguage,onCreated}:{linkedAdmissio
     {route&&<><RegistrationNote route={route}/><p>Chinese or English instruction · {route.duration_years} years. The scholarship window does not establish the admission deadline.</p>{route.sources.filter(source => source.provenance === 'public_official_master_guide').map(source => <p key={source.url}>{source.excerpt}</p>)}<p>Confirm the closing time with HIT before applying.</p><Sources sources={route.sources}/></>}
     <label>Instruction language<select aria-label="Instruction language" value={language} onChange={event=>setLanguage(event.target.value)} disabled={busy||Boolean(pending.current)||Boolean(linkedAdmissionId)}><option value="">Select a language</option><option>Chinese</option><option>English</option></select></label>
     <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)} disabled={busy||Boolean(pending.current)}/>This is the exact programme, intake and {linkedAdmissionId?'linked scholarship':'admission'} I want to prepare.</label>
+    <p>Starting again opens your saved preparation for this route and teaching language. No forms are sent.</p>
     {error&&<p role="alert">{error}</p>}
     <button type="button" className="primary-button" disabled={busy||!route||(!pending.current&&(!confirmed||!language))} onClick={()=>void start()}>{busy?'Saving preparation…':pending.current?'Recover earlier creation request':linkedAdmissionId?'Prepare linked scholarship':'Start HIT preparation'}</button>
   </section>
 }
-export function PortalPreparationLauncher({onCreated}:{onCreated:(id:string)=>void}) {
+export function PortalPreparationLauncher({onCreated,showProgramme=false}:{onCreated:(id:string)=>void;showProgramme?:boolean}) {
   const [open,setOpen]=useState(false)
-  return <details className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}><summary>Prepare HIT · 2027 master’s</summary>{open&&<NamedStart onCreated={id=>{setOpen(false);onCreated(id)}}/>}</details>
+  return <details className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}><summary>{showProgramme ? 'Prepare at HIT · '+title : 'Prepare HIT · 2027 master’s'}</summary>{open&&<NamedStart onCreated={id=>{setOpen(false);onCreated(id)}}/>}</details>
 }
 function ExactPackage({value,route}:{value:Package;route:Route}) {
   return <section aria-label="Package to review" className={styles.package}>

@@ -1,15 +1,16 @@
 'use client'
 
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
-import {ArrowRight, FileText} from 'lucide-react'
+import {ArrowLeft, ArrowRight} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
 import {startUniversityBrowse, useCatalogueViewState} from '@/lib/catalogue-view-state'
+import {StudioHeading} from './studio-heading'
 import styles from './guide-page.module.css'
 
 const chapters = [
   {
-    id:'direction', title:'Before you start', category:'Foundations', art:'before',
+    id:'direction', title:'Before you start', category:'Foundations',
     description:'Gather the facts you know, separate your goals from your background, and keep evidence close.',
     article:'Build your application on confirmed facts',
     sections:[
@@ -20,7 +21,7 @@ const chapters = [
     ],
   },
   {
-    id:'programme', title:'Choosing programmes', category:'Shortlisting', art:'programmes',
+    id:'programme', title:'Choosing programmes', category:'Shortlisting',
     description:'Compare official entry requirements, course structure and deadlines before building your shortlist.',
     article:'Read requirements without filling the gaps yourself',
     sections:[
@@ -31,18 +32,18 @@ const chapters = [
     ],
   },
   {
-    id:'writing', title:'Writing statements', category:'Writing', art:'writing',
+    id:'writing', title:'Writing statements', category:'Writing',
     description:'Answer the official question with specific evidence, keep your voice, and revise a saved draft.',
     article:'Write to the actual question',
     sections:[
-      {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. The current Writing workspace saves your title and document, but does not persist a course-specific prompt or word limit. Keep the official brief available while drafting.'},
+      {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. Save the draft first, then add the official prompt and word limit in Writing. Check them against the portal before you export.'},
       {title:'Use evidence, not a template', text:'Choose experiences that explain why this subject is a sensible next step. Describe your own contribution and result, then connect them to what you want to learn. A possible outline is motivation, relevant evidence, programme connection and next steps; adapt it to the question rather than treating it as a rule.'},
       {title:'Save before checking', text:'Writing saves drafts locally and retains revisions. Save the current text before running local structure and formatting checks. Those checks report counts and self-review questions; they do not provide an admissions score or an independent reader verdict. Preview a formatting proposal before accepting it.'},
       {title:'Export the right version', text:'Choose a saved version when exporting. Download DOCX, PDF or TXT, use print, or store a supported export in Documents. Unsaved text is not part of that saved-version export. Check the final file against the application portal’s instructions.'},
     ],
   },
   {
-    id:'funding', title:'Funding', category:'Funding', art:'funding',
+    id:'funding', title:'Funding', category:'Funding',
     description:'Check eligibility, coverage and separate award deadlines alongside your admission plan.',
     article:'Plan funding as its own decision',
     sections:[
@@ -53,7 +54,7 @@ const chapters = [
     ],
   },
   {
-    id:'after', title:'After you apply', category:'Late stage', art:'after',
+    id:'after', title:'After you apply', category:'Late stage',
     description:'Keep acknowledgements, requests, decisions and your own next action with each application.',
     article:'Keep every application’s next step visible',
     sections:[
@@ -66,33 +67,65 @@ const chapters = [
 ] as const
 type ChapterId = typeof chapters[number]['id']
 
-/* One plate per chapter, drawn from the workspace's own illustrations. */
-const chapterCovers:Record<ChapterId,string> = {
-  direction:'/illustrations/campus-walk.webp',
-  programme:'/illustrations/workspace-quadrangle.webp',
-  writing:'/illustrations/workspace-reading-room.webp',
-  funding:'/illustrations/workspace-riverwalk.webp',
-  after:'/illustrations/campus-autumn-background.webp',
+const covers: Record<ChapterId, [string, string]> = {
+  direction:['campus-walk','10% 56%'],
+  programme:['workspace-quadrangle','64% 50%'],
+  writing:['workspace-reading-room','44% 55%'],
+  funding:['campus-autumn-background','52% 60%'],
+  after:['workspace-riverwalk','62% 58%'],
 }
 
-export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
+const sectionCount=chapters.reduce((total,chapter)=>total+chapter.sections.length,0)
+const numberOf=(index:number)=>String(index+1).padStart(2,'0')
+
+function ChapterCover({id}:{id:ChapterId}) {
+  const [name,objectPosition]=covers[id]
+  return <span className={styles.plate}>
+    <img src={`/illustrations/${name}.webp`} alt="" style={{objectPosition}}/>
+  </span>
+}
+
+function GuideRail({onAsk}:{onAsk:()=>void}) {
+  return <aside className={styles.rail}>
+    <section className={styles.instructions}>
+      <h2>How to use this</h2>
+      <ol>
+        <li><div><b>Read one chapter before the step</b>Each one matches a stage on your route.</div></li>
+        <li><div><b>Keep the official page open</b>Check the institution’s wording as you go.</div></li>
+        <li><div><b>Try the action at the end</b>Each chapter takes you to the relevant part of your workspace.</div></li>
+      </ol>
+      <p>Use the guide alongside your own application records.</p>
+    </section>
+    <section className={styles.wren}>
+      <h2><img src="/workspace/art/scout.webp" alt=""/>Wren suggests</h2>
+      <blockquote>“Start with chapter one if your record is thin. Start with chapter two if you already know your subject.”</blockquote>
+      <button onClick={onAsk}>Ask where to start <ArrowRight size={13} aria-hidden="true"/></button>
+    </section>
+  </aside>
+}
+
+function readChapter() {
+  try {
+    const saved=sessionStorage.getItem('lumio-guide-stage')
+    return chapters.find(chapter=>chapter.id===saved)?.id??null
+  } catch(error) {
+    if(!(error instanceof DOMException&&error.name==='SecurityError'))throw error
+    return null
+  }
+}
+
+export default function GuidePage({workspace, onNavigate, onOpenApplication, onAsk}: {
+  onAsk: () => void
   workspace: Workspace
   onNavigate: (page: WorkspacePage) => void
   onOpenApplication: OpenApplication
 }) {
   const [selected,setSelected]=useState<ChapterId|null>(null)
-  const [remembered,setRemembered]=useState<ChapterId|null>(null)
+  const [storageBlocked,setStorageBlocked]=useState(false)
   const headingRef=useRef<HTMLHeadingElement>(null)
   const focusHeadingOnChange=useRef(false)
   const [,updateExplore]=useCatalogueViewState('explore')
-  useEffect(()=>{
-    try {
-      const saved=sessionStorage.getItem('lumio-guide-stage')
-      const id=chapters.find(chapter=>chapter.id===saved)?.id??null
-      setRemembered(id)
-      setSelected(id)
-    } catch {}
-  },[])
+  useEffect(()=>{setSelected(readChapter())},[])
   useEffect(()=>{
     if(!focusHeadingOnChange.current)return
     focusHeadingOnChange.current=false
@@ -102,20 +135,25 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   function select(id:ChapterId|null,moveToHeading=false) {
     focusHeadingOnChange.current=moveToHeading
     setSelected(id)
-    if(id) {
-      setRemembered(id)
-      try {sessionStorage.setItem('lumio-guide-stage',id)} catch {}
-    } else {
-      try {sessionStorage.removeItem('lumio-guide-stage')} catch {}
+    try {
+      if(id)sessionStorage.setItem('lumio-guide-stage',id)
+      else sessionStorage.removeItem('lumio-guide-stage')
+      setStorageBlocked(false)
+    } catch(error) {
+      if(!(error instanceof DOMException&&['SecurityError','QuotaExceededError'].includes(error.name)))throw error
+      setStorageBlocked(true)
     }
   }
-  function tabKey(event:KeyboardEvent<HTMLButtonElement>,index:number) {
-    const count=chapters.length+1
-    const next=event.key==='Home'?0:event.key==='End'?count-1:event.key==='ArrowRight'?(index+1)%count:event.key==='ArrowLeft'?(index+count-1)%count:-1
-    if(next<0)return
+  function moveFocus(event:KeyboardEvent<HTMLButtonElement>,index:number) {
+    const count=chapters.length
+    const targets:Record<string,number>={
+      Home:0,End:count-1,ArrowRight:(index+1)%count,ArrowDown:(index+1)%count,
+      ArrowLeft:(index+count-1)%count,ArrowUp:(index+count-1)%count,
+    }
+    const next=targets[event.key]
+    if(next===undefined)return
     event.preventDefault()
-    select(next===0?null:chapters[next-1].id)
-    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
+    event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus()
   }
   function openAction(id:ChapterId) {
     if(id==='direction')onNavigate('我的资料')
@@ -131,34 +169,78 @@ export default function GuidePage({workspace, onNavigate, onOpenApplication}: {
   const chapterIndex=chapters.findIndex(item=>item.id===selected)
   const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
   return <div className={`page-content ${styles.guide}`}>
+    {storageBlocked&&<p role="status">Your browser cannot remember this chapter between visits.</p>}
     <label className={styles.chapterPicker}>Chapter
-      <select value={selected ?? ''} onChange={event=>select((event.target.value || null) as ChapterId|null)}>
+      <select value={selected??''} onChange={event=>{
+        const next=chapters.find(item=>item.id===event.target.value)
+        select(next?.id??null)
+      }}>
         <option value="">All chapters</option>
         {chapters.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
     </label>
-    <nav className={styles.guideNav} role="tablist" aria-label="Guide chapters">
-      <button id="guide-tab-all" role="tab" aria-selected={!selected} aria-controls="guide-content" tabIndex={!selected?0:-1} onClick={()=>select(null)} onKeyDown={event=>tabKey(event,0)}>All chapters</button>
-      {chapters.map((item,index)=><button key={item.id} id={`guide-tab-${item.id}`} role="tab" aria-selected={selected===item.id} aria-controls="guide-content" tabIndex={selected===item.id?0:-1} onClick={()=>select(item.id)} onKeyDown={event=>tabKey(event,index+1)}><FileText size={13} aria-hidden="true"/>{item.title}</button>)}
-    </nav>
-    <div id="guide-content" role="tabpanel" aria-labelledby={`guide-tab-${selected??'all'}`}>
-      {!chapter?<><header className={styles.indexHeading}><h1 ref={headingRef} tabIndex={-1}>The application guide</h1><p>Five chapters · Practical guidance for your application workspace</p></header>
-        <div className={styles.chapters}>{chapters.map((item,index)=><button key={item.id} onClick={()=>select(item.id,true)}>
-          <span className={styles.chapterNumber}>{index+1}</span>
-          <span className={styles.chapterPlate} aria-hidden="true"><img src={chapterCovers[item.id]} alt=""/></span>
-          <div><div className={styles.metadata}><span>{item.category}</span></div><h2>{item.title}</h2><p>{item.description}</p><small>{remembered===item.id?'Open chapter again':'Start chapter'}</small></div>
-        </button>)}</div>
-      </>:<>
-        <p className={styles.breadcrumb}><button onClick={()=>select(null,true)}>Guide</button><span>›</span>Chapter {chapterIndex+1}<span>›</span>{chapter.title}</p>
-        <div className={styles.articleLayout}>
-          <article className={styles.article}><header><h1 ref={headingRef} tabIndex={-1}>{chapter.article}</h1><p>{chapter.description}</p></header>
-            {chapter.sections.map((section,index)=><section key={section.title} id={`guide-${chapter.id}-${index}`} tabIndex={-1}><h2>{section.title}</h2><p>{section.text}</p></section>)}
-            <button className="outline-button" onClick={()=>openAction(chapter.id)}>{actionLabel}<ArrowRight size={14} aria-hidden="true"/></button>
-          </article>
-          <aside className={styles.contents} aria-label="On this page"><h2>On this page</h2>{chapter.sections.map((section,index)=><a key={section.title} href={`#guide-${chapter.id}-${index}`} onClick={event=>{event.preventDefault();const target=document.getElementById(`guide-${chapter.id}-${index}`);target?.scrollIntoView({behavior:'auto',block:'start'});target?.focus({preventScroll:true})}}>{section.title}</a>)}</aside>
+    {!chapter?<><StudioHeading
+      eyebrow="Guide · Five chapters"
+      headingRef={headingRef}
+      title={<>The application guide<span aria-hidden="true">.</span></>}
+      deck="Practical guidance for each stage of the journey. It describes what this workspace can and cannot do and where you still have to check the institution’s own page."
+      metric={sectionCount}
+      detail={<>sections<br/>read in any order</>}
+    />
+      <div className={styles.layout}>
+        <div className={styles.list}>{chapters.map((item,index)=>
+          <button key={item.id} className={styles.row} onClick={()=>select(item.id,true)} onKeyDown={event=>moveFocus(event,index)}>
+            <span className={styles.num}>{numberOf(index)}</span>
+            <ChapterCover id={item.id}/>
+            <span>
+              <span className={styles.cat}>{item.category}</span>
+              <span className={styles.title}>{item.title}</span>
+              <span className={styles.description}>{item.description}</span>
+            </span>
+            <span className={styles.open}>Open <ArrowRight aria-hidden="true"/></span>
+          </button>)}
         </div>
-        <nav className={styles.nextChapter} aria-label="Chapter navigation"><span>Chapter {chapterIndex+1} of {chapters.length}</span>{chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id,true)}>Previous: {chapters[chapterIndex-1].title}</button>}{chapterIndex<chapters.length-1?<button onClick={()=>select(chapters[chapterIndex+1].id,true)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>:<button onClick={()=>select(null,true)}>All chapters</button>}</nav>
-      </>}
-    </div>
+        <GuideRail onAsk={onAsk}/>
+      </div>
+    </>:<>
+      <button className={styles.back} onClick={()=>select(null,true)}><ArrowLeft aria-hidden="true"/>All chapters</button>
+      <header className={styles.chapterHead}>
+        <div>
+          <p className={styles.cat}><b>Chapter {numberOf(chapterIndex)}</b> · {chapter.category}</p>
+          <h1 ref={headingRef} tabIndex={-1}>{chapter.article}</h1>
+          <p className={styles.deck}>{chapter.description}</p>
+        </div>
+        <ChapterCover id={chapter.id}/>
+      </header>
+      <div className={styles.body}>
+        <article className={styles.article}>
+          {chapter.sections.map((section,index)=>
+            <section key={section.title} id={`guide-${chapter.id}-${index}`} tabIndex={-1}>
+              <h2><i aria-hidden="true">{numberOf(index)}</i>{section.title}</h2>
+              <p>{section.text}</p>
+            </section>)}
+          <button className={`primary-button ${styles.go}`} onClick={()=>openAction(chapter.id)}>{actionLabel}<ArrowRight size={14} aria-hidden="true"/></button>
+        </article>
+        <aside className={styles.contents} aria-label="On this page">
+          <h2>On this page</h2>
+          <ol>{chapter.sections.map((section,index)=><li key={section.title}>
+            <a href={`#guide-${chapter.id}-${index}`} onClick={event=>{
+              event.preventDefault()
+              const target=document.getElementById(`guide-${chapter.id}-${index}`)
+              target?.scrollIntoView({block:'start'})
+              target?.focus({preventScroll:true})
+            }}><span aria-hidden="true">{numberOf(index)}</span>{section.title}</a>
+          </li>)}</ol>
+        </aside>
+      </div>
+      <nav className={styles.next} aria-label="Chapter navigation">
+        <span>Chapter {chapterIndex+1} of {chapters.length}</span>
+        {chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id,true)}>Previous: {chapters[chapterIndex-1].title}</button>}
+        {chapterIndex<chapters.length-1
+          ?<button onClick={()=>select(chapters[chapterIndex+1].id,true)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>
+          :<button onClick={()=>select(null,true)}>All chapters</button>}
+      </nav>
+    </>}
+    <p className={styles.foot}>Guidance only. Always confirm requirements, deadlines and fees on the institution’s own page.</p>
   </div>
 }

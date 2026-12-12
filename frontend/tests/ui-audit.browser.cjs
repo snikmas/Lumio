@@ -72,3 +72,67 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     return true
   }})
 })
+
+test('approved workspace layouts keep controls and rails in the served desktop shell',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    const main=page.getByRole('main')
+    const heading=name=>main.getByRole('heading',{name,exact:true})
+    async function rightOf(left,right) {
+      await left.waitFor()
+      await right.waitFor()
+      const a=await left.boundingBox(),b=await right.boundingBox()
+      assert.ok(b.x>=a.x+a.width,'The rail must sit beside the content')
+      assert.ok(b.y<a.y+a.height && a.y<b.y+b.height,'Both columns should start in the same row')
+    }
+    const route=main.getByRole('region',{name:'Your route',exact:true})
+    const knowledge=main.getByRole('region',{name:'Knowledge library',exact:true})
+    await rightOf(route,knowledge)
+    const dates=main.getByRole('region',{name:'Application attention and dates'})
+    assert.ok((await dates.boundingBox()).y>(await route.boundingBox()).y)
+
+    await page.goto(origin+'/#profile')
+    await heading('Your record.').waitFor()
+    await rightOf(main.getByRole('list',{name:'Profile targets'}),main.getByRole('complementary',{name:'Profile completeness'}))
+    await button(main,'Edit Education').click()
+    await heading('Edit profile facts').waitFor()
+    await button(main,'View saved profile').click()
+    await button(main,'Experience').click()
+    await heading('Experience').waitFor()
+    await button(main,'Facts').click()
+    await heading('Education').waitFor()
+
+    await page.goto(origin+'/#writing')
+    const paper=main.getByRole('textbox',{name:'Draft content'})
+    await rightOf(main.getByRole('region',{name:'Drafts',exact:true}),main.getByRole('textbox',{name:'Draft title'}))
+    await rightOf(paper,main.getByRole('complementary',{name:'Checks and versions'}))
+
+    await page.goto(origin+'/#review')
+    const readers=main.getByRole('tablist',{name:'Readers'}).getByRole('tab')
+    await readers.first().waitFor()
+    assert.equal(await readers.count(),4)
+    for(const reader of await readers.all()){
+      assert.ok((await reader.locator('img').boundingBox()).width>155)
+    }
+    await readers.nth(2).click()
+    await heading('Opportunity reader').waitFor()
+    await rightOf(main.getByRole('article'),main.getByRole('complementary',{name:'Panel summary'}))
+
+    await page.goto(origin+'/#guide')
+    const before=main.getByRole('button',{name:/Before you start/})
+    await rightOf(before,main.getByRole('complementary'))
+    await before.focus()
+    await before.press('ArrowDown')
+    assert.ok(await main.getByRole('button',{name:/Choosing programmes/}).evaluate(node=>node===document.activeElement))
+    await page.keyboard.press('Enter')
+    await heading('Read requirements without filling the gaps yourself').waitFor()
+    await main.getByRole('link',{name:'Separate the deadlines'}).click()
+    assert.ok(await page.locator('#guide-programme-2').evaluate(node=>node===document.activeElement))
+    await button(main,'All chapters').click()
+    await heading('The application guide').waitFor()
+    assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+  },{width:1440,intercept:async(route,url)=>{
+    if(route.request().method()!=='GET'||!['/api/writing','/api/assessments'].includes(url.pathname))return false
+    await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
+    return true
+  }})
+})

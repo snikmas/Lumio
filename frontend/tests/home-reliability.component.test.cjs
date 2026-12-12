@@ -46,7 +46,8 @@ for(const [state,label] of Object.entries(states))test(`Home honestly presents $
     await page.getByRole('region',{name:'Application attention and dates'}).getByText(new RegExp(label)).waitFor()
     const row=submitRow(page);assert.equal(await row.getAttribute('data-state'),state==='institution_acknowledged'?'done':'active')
     assert(!(await page.locator('body').innerText()).includes('1 of 1 application submitted'))
-    await row.getByRole('button').click();const checklist=page.getByRole('region',{name:'Current step checklist'})
+    await row.getByRole('button',{name:'Continue this step',exact:true}).waitFor()
+    await row.getByRole('button',{name:/Submit and track/}).click();const checklist=page.getByRole('region',{name:'Current step checklist'})
     await checklist.getByRole('listitem').filter({hasText:label}).waitFor()
     if(state==='outcome_unknown')await checklist.getByText(/Check the official application record before retrying/).waitFor()
     if(state==='institution_acknowledged')await checklist.getByText(/Lumio has not independently verified it/).waitFor()
@@ -56,7 +57,7 @@ test('fixture receipt and missing submission never count as a real receipt acros
   const app=application({stage:'waiting',tasks:[],submission:{state:'institution_acknowledged',provenance:'fixture',receipt:'Synthetic receipt',recorded_at:F.checkedAt}})
   await inHome(async({page,mount})=>{for(let reload=0;reload<2;reload++){
     await page.getByText('Fixture · Institution receipt entered by applicant',{exact:false}).first().waitFor()
-    assert.equal(await submitRow(page).getAttribute('data-state'),'active');await submitRow(page).getByRole('button').click()
+    assert.equal(await submitRow(page).getAttribute('data-state'),'active');await submitRow(page).getByRole('button',{name:/Submit and track/}).click()
     await page.getByText(/0 institution receipts entered by applicant/).waitFor();if(!reload)await mount()
   }},{applications:[app]})
   await inHome(async({page})=>{await page.getByRole('region',{name:'Application attention and dates'}).getByText(/Not submitted/).waitFor()},{applications:[application({stage:'submit',submission:null})]})
@@ -68,7 +69,7 @@ test('selected task wins over document gaps and opens its exact requirement; mix
     const select=page.getByRole('combobox',{name:'Active application',exact:true});await select.selectOption('second')
     await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor();await page.getByRole('button',{name:'Continue my application',exact:true}).click()
     assert.deepEqual(await page.evaluate(()=>window.opened),[['second','transcript-id']]);assert.match(await page.locator('blockquote').innerText(),/Provide the transcript/)
-    assert.notEqual(await submitRow(page).getAttribute('data-state'),'done');await select.selectOption(first.application_id);assert.equal(await submitRow(page).getAttribute('data-state'),'done');await submitRow(page).getByRole('button').click();await select.selectOption('second');await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor()
+    assert.notEqual(await submitRow(page).getAttribute('data-state'),'done');await select.selectOption(first.application_id);assert.equal(await submitRow(page).getAttribute('data-state'),'done');await submitRow(page).getByRole('button',{name:/Submit and track/}).click();await select.selectOption('second');await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor()
   },{applications:[first,second],width:390})
 })
 test('submission-review tasks and overdue follow-ups remain visible and actionable',{timeout:20000},async()=>{

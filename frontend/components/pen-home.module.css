@@ -205,7 +205,6 @@
   .primary,.ghost,.primaryWide,.quiet,.ask,.summary button{min-height:44px;font-size:14px}
 }
 .cardSub,.kFine,.count,.note,.hint,.fine{font-size:12px}
-@media (max-width:768px){.rail{grid-row:1}.phase{order:-1;grid-column:1/-1;padding:16px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet)}.journey{grid-row:2}}
 @media (min-width:981px) and (max-width:1180px){
   .stop{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)}
   .art{width:min(150px,calc(100% - 28px))}

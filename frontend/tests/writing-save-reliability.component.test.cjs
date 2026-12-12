@@ -186,3 +186,18 @@ test('saved draft export options fit the narrow paper and close with Escape',asy
     assert.equal(state.writes.length,0)
   })
 })
+
+test('Writing keeps the full More menu inside the paper when footer actions wrap',async()=>{
+  await scenario(async(page,state)=>{
+    const toggle=page.locator('details > summary').filter({hasText:/^More$/})
+    await toggle.click()
+    const menu=toggle.locator('+ div')
+    for(const width of [320,350,390,1161]){
+      await page.setViewportSize({width,height:800})
+      const rect=await menu.boundingBox()
+      assert.ok(rect.x>=0&&rect.x+rect.width<=width,`Menu must fit at ${width}px`)
+      await menu.getByRole('button',{name:'My drafts',exact:true}).click({trial:true})
+    }
+    assert.equal(state.writes.length,0)
+  })
+})

@@ -29,9 +29,16 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     await page.getByRole('region',{name:'Current step checklist'}).waitFor()
     await page.waitForFunction(()=>performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/api/home/journey')&&entry.responseEnd>0))
     if(width<=768){
-      const checklist=await page.getByRole('region',{name:'Current step checklist'}).boundingBox()
+      const checklist=page.getByRole('region',{name:'Current step checklist'})
       const journey=await page.getByRole('region',{name:'Your route',exact:true}).boundingBox()
-      assert(checklist.y<journey.y,'Current checklist must precede the long route')
+      assert.ok((await checklist.boundingBox()).y>=journey.y+journey.height,'The approved route precedes the milestone rail')
+      const jump=button(page,/ checklist$/i)
+      assert.ok((await jump.boundingBox()).y<journey.y,'The checklist shortcut must precede the route')
+      await jump.press('Enter')
+      assert.ok(await checklist.evaluate(node=>{
+        const rect=node.getBoundingClientRect()
+        return document.activeElement===node&&rect.top<window.innerHeight&&rect.bottom>0
+      }),'Keyboard users can skip the entire route to the current checklist')
       await page.getByRole('button',{name:/Open Wren/}).filter({visible:true}).click()
       await page.locator('.assistant-panel-open').waitFor()
       await page.keyboard.press('Escape')

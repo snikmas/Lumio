@@ -56,6 +56,12 @@ test('China funding comparison survives missing tuition, changing the award and 
           queries.push(Object.fromEntries(url.searchParams))
           const campus=url.searchParams.get('query')==='science'?'Shanghai':'Shenzhen'
           const match={...later,matching_programmes:[{...later.matching_programmes[0],campus}]}
+          if (url.searchParams.get('query')==='broader') {
+            match.matching_programme_count=49
+            match.matching_programmes=Array.from({length:20},(_,i)=>({
+              ...later.matching_programmes[0],name:'Other course '+(20+i),
+            }))
+          }
           return ok({items:[match],total:1,offset:0,limit:1,facets:{degrees:['bachelor'],subjects:[]}})
         }
         unexpected.push(request.method()+' '+url.pathname)
@@ -145,7 +151,9 @@ test('China funding comparison survives missing tuition, changing the award and 
         localStorage.setItem(key,JSON.stringify([{...lead,programmeOffset:20}]))
       })
       props.matches[0].matching_programme_count=21
-      props.matches[0].matching_programmes[0].name='Other course'
+      props.matches[0].matching_programmes=Array.from({length:20},(_,i)=>({
+        ...props.matches[0].matching_programmes[0],name:'Other course '+i,
+      }))
       props.searchParams='tab=universities&degree=bachelor&country=China&query=science'
       await mount()
       await page.getByText(/Saved leads on this device/).click()
@@ -158,6 +166,13 @@ test('China funding comparison survives missing tuition, changing the award and 
       await status('Outside current results').waitFor()
       assert.equal(await status('Only if I win').count(),0)
       assert.equal(queries.at(-1).query,'design')
+      props.matches[0].matching_programme_count=49
+      props.searchParams=props.searchParams.replace('design','broader')
+      await page.evaluate(data=>window.mount(data),props)
+      await status('Programme not yet verified').waitFor()
+      await page.getByText(/A programme may have moved to another page/).waitFor()
+      assert.equal(await status('Outside current results').count(),0)
+      assert.equal(await status('Only if I win').count(),0)
       assert.equal(await input('Tuition').inputValue(),'45000')
       assert.deepEqual(errors,[])
       assert.deepEqual(unexpected,[])

@@ -15,7 +15,7 @@ const original = {
 const deadline = '2027-11-25T23:30:00-05:00'
 const timezone = 'Asia/Shanghai'
 
-async function visit(t, hash, width) {
+async function visit(t, hash, width, language = 'en') {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({viewport: {width, height: 844}, serviceWorkers: 'block', reducedMotion: 'reduce'})
@@ -83,6 +83,7 @@ async function visit(t, hash, width) {
     }
     return fixture.handle(route)
   })
+  await page.addInitScript(locale => localStorage.setItem('lumio-language', locale), language)
   await page.goto('http://127.0.0.1:3000/#' + hash)
   await page.addStyleTag({content: bundle.css})
   await page.addScriptTag({content: bundle.script})
@@ -197,11 +198,9 @@ test('notification settings show both calendar days for an instant that crosses 
 })
 
 test('Chinese inquiry controls preserve original names and clearly offer discard', async t => {
-  const {page, writes} = await visit(t, 'applications/records/' + appId, 390)
-  await page.getByLabel('Exact message', {exact: true}).waitFor()
-  await page.evaluate(() => {document.documentElement.lang = 'zh-CN'})
-  await page.getByLabel('Exact message', {exact: true}).fill('Applicant text')
+  const {page, writes} = await visit(t, 'applications/records/' + appId, 390, 'zh-CN')
   const message = page.getByLabel('完整邮件正文', {exact: true})
+  await message.fill('Applicant text')
   assert.equal(await message.inputValue(), 'Applicant text')
   await page.getByRole('checkbox', {name: /copy.pdf · 版本 3/}).waitFor()
   await page.getByRole('button', {name: '放弃未保存的邮件修改'}).click()

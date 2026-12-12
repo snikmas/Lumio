@@ -74,7 +74,9 @@ function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entr
     school && school.match.matching_programme_count > offset ? offset : 0)
   const route = page.listing && routeChoices(universityCards([page.listing], entries), entries, degrees, today)
     .find(item => item.id === lead?.route.id)
-  return {...page, route}
+  const checked = (school?.match.matching_programmes.length ?? 0) + (page.listing?.matching_programmes.length ?? 0)
+  const uncheckedPages = Boolean(searchParams && school && !route && school.match.matching_programme_count > checked)
+  return {...page, route, uncheckedPages}
 }
 
 function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session}: Props & {
@@ -164,6 +166,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     const directory = directories[index]
     if (busy || pages[index].loading) return copy('Checking current results', '正在核实搜索结果')
     if (pages[index].error) return copy('Could not check programme', '无法核实项目')
+    if (!route && pages[index].uncheckedPages) return copy('Programme not yet verified', '项目暂未核实')
     if (!route) return copy('Outside current results', '不在当前搜索结果中')
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
     if (lead.award && (directory.error || directory.loading || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
@@ -223,7 +226,12 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       {pages.map((page, index) => page.error && <button key={index} type="button" onClick={() => void page.load()}>
         {copy('Retry programme check', '重新核实项目')} · {leads[index].route.title}
       </button>)}
-      {!busy && live.some((route, index) => !route && !pages[index].error && !pages[index].loading) &&
+      {!busy && pages.some(page => page.uncheckedPages && !page.error && !page.loading) &&
+        <p className={styles.warning}>{copy(
+          'A programme may have moved to another page. Find it under Matching programmes and choose Compare funding again to recheck it. Your edits will stay.',
+          '项目可能已移至其他页。请在“匹配项目”中找到该项目，再次选择“比较资助”进行核实。已编辑的内容会保留。'
+        )}</p>}
+      {!busy && live.some((route, index) => !route && !pages[index].uncheckedPages && !pages[index].error && !pages[index].loading) &&
         <p className={styles.warning}>{copy('Some choices are outside these filters or missing from the latest results. Saved figures stay separate from new searches.', '部分选项不在当前筛选或最新结果中。已保存的费用与新搜索分开保留。')}</p>}
       <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}/>
       <div className={styles.editor} key={active}>

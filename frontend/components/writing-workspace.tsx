@@ -10,6 +10,7 @@ import type {Workspace} from '@/lib/use-workspace'
 import {sameWriting, writingContent, type SavedWritingContent, type WritingSnapshot} from '@/lib/writing-content'
 import {downloadWriting, printWriting, type WritingFormat} from '@/lib/writing-export'
 import {WritingEditor, WritingPreview} from './writing-editor'
+import {LibraryIntro} from './library-intro'
 import styles from './writing-workspace.module.css'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {AssessmentPanel} from './assessment-panel'
@@ -351,11 +352,15 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : !dirty ? t("当前版本已保存；修改正文后可保存新修订。")
     : draft ? t("保存后会新增一个修订版本，保留先前版本。") : t("可以保存原稿，随后继续修订或导出。")
 
+  const emptyLibrary = !listLoading && !listError && listing.total_count === 0
+  const showLibraryTools = listing.total_count > 0
+  const newDraftButton = <button type="button" className="primary-button" disabled={blocked} onClick={() => {void canSwitch().then(ok => {if (ok) fresh()})}}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
+
   return <div className={`page-content ${styles.workspace}`} data-view={library?'library':draft?'editor':'new'}>
     <nav className={styles.writingTabs} aria-label="Writing sections"><button disabled={blocked} aria-current={library?'page':undefined} onClick={async()=>{if(await canSwitch()){fresh();setLibrary(true)}}}>Drafts</button>{draft&&<button disabled={loading} aria-current={!library?'page':undefined} onClick={()=>setLibrary(false)}>Statement editor</button>}</nav>
     {(library||!draft)&&<header className={styles.pageHeader}>
-      <div><h1>{library?'Your writing':'Start a new statement'}</h1><p>{library?`${listing.total_count} saved drafts · Your local writing library`:'Start with your own words. Your draft and saved revisions stay together.'}</p></div>
-      {library&&<button type="button" className="primary-button" disabled={blocked} onClick={() => {void canSwitch().then(ok => {if (ok) fresh()})}}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>}
+      <div><h1>{library?'Your writing':'Start a new statement'}</h1>{(!library||showLibraryTools)&&<p>{library?`${listing.total_count} saved ${listing.total_count===1?'draft':'drafts'} · Your local writing library`:'Start with your own words. Your draft and saved revisions stay together.'}</p>}</div>
+      {library&&(showLibraryTools||listError)&&newDraftButton}
     </header>}
     {listError && <div className={styles.libraryError} role="alert">
       <p>{t("暂时无法读取我的文稿。当前编辑内容已保留，请检查本地服务后重试。")}</p>
@@ -365,10 +370,13 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     {saveFailed && <p className="connection-notice" role="alert">Your save was not confirmed. Your editing text is retained. Check the save error before trying again.</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     {library&&<section className={styles.library}>
-      <label className={styles.librarySearch}>Search drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label>
+      {showLibraryTools&&<label className={styles.librarySearch}>Search drafts<input type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by title"/></label>}
       <div className={styles.libraryList} aria-label="Draft library">
         {listLoading&&<p role="status">Loading your drafts…</p>}
-        {!listLoading&&!listError&&!listing.entries.length&&<div className={styles.libraryEmpty}><h2>No drafts yet</h2><p>Start with the official question and a first paragraph.</p></div>}
+        {emptyLibrary&&<LibraryIntro library="writing" title="Start your first draft"
+          description="Add the application prompt, then write a few lines about why you chose the programme. You can come back to revise them.">
+          {newDraftButton}
+        </LibraryIntro>}
         {!listLoading&&listing.entries.length>0&&!listing.entries.some(item=>item.title.toLowerCase().includes(search.toLowerCase()))&&<p>No matching drafts on this page.</p>}
         {listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><div className={styles.libraryRow} key={item.draft_id}><div><h2>{item.title}</h2><p>Saved locally · Version {item.version}</p></div><span className={styles.savedBadge}>Saved</span><button className="outline-button" disabled={blocked} onClick={async()=>{if(await canSwitch())void open(item.draft_id)}} aria-label={`Open draft: ${item.title}`}>Open draft</button></div>)}
         {(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>Previous</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>setOffset(listing.next_offset!)}>Next</button></div>}

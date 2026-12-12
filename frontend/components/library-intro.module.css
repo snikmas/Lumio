@@ -1,0 +1,53 @@
+.intro {
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px 6%;
+  padding-block: 24px;
+  min-width: 0;
+}
+
+.copy {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+
+.copy h2 {
+  margin: 0 0 10px;
+  font: 450 clamp(23px, 3cqi, 30px)/1.18 var(--display-font);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.copy p {
+  margin: 0;
+  max-width: 48ch;
+  font: 14px/1.65 Inter, sans-serif;
+  color: var(--ink2);
+}
+
+.copy button {
+  margin-top: 20px;
+  min-height: 44px;
+}
+
+.intro img {
+  flex: 1 1 250px;
+  min-width: 0;
+  width: 100%;
+  max-width: 45%;
+  height: clamp(180px, 24cqi, 260px);
+  object-fit: cover;
+  border: 1px solid var(--line2);
+  padding: 6px;
+  background: var(--sheet);
+}
+
+@container (max-width: 600px) {
+  .intro img {
+    max-width: 100%;
+    height: 156px;
+  }
+}

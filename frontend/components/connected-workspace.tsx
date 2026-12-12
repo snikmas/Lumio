@@ -233,32 +233,37 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   </section>
   return <div className={`page-content ${styles.page}`}>
     <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
-    <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
-    <details className="manual-research" open={preparing} onToggle={event => {
-      setPreparing(event.currentTarget.open)
-      if (event.currentTarget.open) setStartedPreparation(true)
-    }}>
-      <summary>{t("已有官方项目链接？手动准备")}</summary>
-      {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication} onOpenAssistant={openAssistant}/>}
-      {preparing && <ResearchJobsPanel workspace={w} openApplication={openPreparedApplication}/>}
-    </details>
-    {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
-      <select value={w.applicationId || ''} onChange={event => (onSelectApplication ?? w.selectApplication)(event.target.value || null)}>
-        <option value="">{t("请选择")}</option>
-        {w.applications.map(app => <option key={app.application_id} value={app.application_id}>
-          {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
-        </option>)}
-      </select>
-    </label>}
-    {!detail && (
-      w.applicationId ? <p className="empty-state" role="status">{w.error ? t("暂时无法读取所选申请。请重新读取记录。") : t("正在读取已保存的申请…")}</p>
-        : w.applications.length ? <p className="empty-state">{t("选择一份申请，查看它的要求与下一步。")}</p>
-          : <div className="empty-state">
-            <h2>{currentLanguage()==='en'?'No applications yet':'还没有申请'}</h2>
-            <p>{t("成功研究项目后，确认保存便会在这里看到申请。")}</p>
-            <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
-          </div>
-    )}
+    <div className={styles.entrySelection}>
+      {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
+        <select value={w.applicationId || ''} onChange={event => (onSelectApplication ?? w.selectApplication)(event.target.value || null)}>
+          <option value="">{t("请选择")}</option>
+          {w.applications.map(app => <option key={app.application_id} value={app.application_id}>
+            {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
+          </option>)}
+        </select>
+      </label>}
+      {!detail && (
+        w.applicationId ? <p className="empty-state" role="status">{w.error ? t("暂时无法读取所选申请。请重新读取记录。") : t("正在读取已保存的申请…")}</p>
+          : w.applications.length ? <p className="empty-state">{t("选择一份申请，查看它的要求与下一步。")}</p>
+            : <div className="empty-state">
+              <h2>{currentLanguage()==='en'?'No applications yet':'还没有申请'}</h2>
+              <p>{t("成功研究项目后，确认保存便会在这里看到申请。")}</p>
+              <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
+            </div>
+      )}
+    </div>
+    <section className={styles.entryStarts} aria-label={currentLanguage()==='en'?'Start an application':'开始申请'}>
+      <h2>{currentLanguage()==='en'?'Start an application':'开始申请'}</h2>
+      <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
+      <details className="manual-research" open={preparing} onToggle={event => {
+        setPreparing(event.currentTarget.open)
+        if (event.currentTarget.open) setStartedPreparation(true)
+      }}>
+        <summary>{t("已有官方项目链接？手动准备")}</summary>
+        {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication} onOpenAssistant={openAssistant}/>}
+        {preparing && <ResearchJobsPanel workspace={w} openApplication={openPreparedApplication}/>}
+      </details>
+    </section>
     {focus?.kind === 'requirement' && application && !requirementAvailable && <p ref={node => {destination.current = node}} tabIndex={-1}>{t("目前无法查看此事项。")}</p>}
     {focus?.kind === 'acknowledgement' && <section ref={destination} tabIndex={-1} aria-label={t("机构确认收件")}>
       <h2 className="section-title">{t("机构确认收件")}</h2>

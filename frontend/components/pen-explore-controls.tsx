@@ -39,7 +39,6 @@ export function ShelfPlate({university, name, children}:{university: University;
   return <span className={`${sheet.plate} ${photo ? '' : sheet.plateMono}`}>
     {photo ? <img src={photo} alt="" loading="lazy" onError={() => setFailed(photo)}/> : null}
     {photo ? null : <span className={sheet.mono} aria-hidden="true">{crestOf(name)}</span>}
-    {photo ? null : <span className={sheet.noplate}>{copy('No photograph', '暂无照片')}</span>}
     {children}
   </span>
 }

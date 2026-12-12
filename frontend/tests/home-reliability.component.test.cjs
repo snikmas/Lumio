@@ -89,7 +89,7 @@ test('personal plan dates count without bookmarks; uncertain dates remain separa
 test('loading and failed reads never imply no deadlines or no pending work; explicit retry recovers',{timeout:25000},async()=>{
   const app=application()
   await inHome(async({page,gates})=>{await page.getByText(/Application deadlines are still loading/).waitFor();assert(!(await page.locator('body').innerText()).includes('No deadlines this week'));gates.get('/api/plan').release();await page.getByText(/1 confirmed application deadline this week/).waitFor()},{applications:[app],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z'})],hold:['/api/plan']})
-  await inHome(async({page,failed})=>{await page.getByRole('alert').getByText(/Could not load your application progress/).waitFor();await page.getByRole('heading',{name:'Your next step is unknown until progress can be read.',exact:true}).waitFor();failed.clear();await page.getByRole('button',{name:'Try again',exact:true}).click();await page.getByRole('combobox',{name:'Active application',exact:true}).waitFor()},{applications:[app],fail:['/api/home/journey','/api/plan']})
+  await inHome(async({page,failed})=>{await page.getByRole('alert').getByText(/Could not load your application progress/).waitFor();await page.getByRole('heading',{name:'Your next step is unknown until progress can be read.',exact:true}).waitFor();failed.clear();await page.getByRole('button',{name:'Try again',exact:true}).click();await page.getByRole('combobox',{name:'Active application',exact:true}).waitFor()},{applications:[app,application({application_id:'second'})],fail:['/api/home/journey','/api/plan']})
   await inHome(async({page})=>{await page.getByRole('alert').getByText(/Part of your workspace/).waitFor();await page.getByText(/Saved catalogue dates could not be read/).waitFor();await page.getByText(/Application deadlines could not be fully read/).waitFor()},{applications:[app],fail:['/api/saved','/api/plan']})
 })
 test('Funding and Writing are explicitly unassessed instead of invented completion',{timeout:20000},async()=>{
@@ -109,4 +109,17 @@ test('changed plan versions and past deadline instants cannot appear as upcoming
     await dates.getByText(/Application date needs source review · December 13/).waitFor()
     await dates.getByText(/Confirmed application deadline · December 12.*Overdue.*Recorded deadline: 2026-12-12T00:00:00Z/).waitFor()
   },{applications:[app,other],plans:[plan(app,{version:app.version+1,deadline:'2026-12-13T12:00:00Z'}),plan(other,{deadline:'2026-12-12T00:00:00Z',deadline_passed:true})]})
+})
+
+test('one application shows its action once above the roadmap and opens the exact requirement',async()=>{
+  const app=application({tasks:[{kind:'requirement',requirement_id:'transcript',text:'Supply your transcript'}]})
+  await inHome(async({page})=>{
+    const overview=page.getByRole('region',{name:'Application attention and dates'})
+    await overview.getByText('No personal deadlines or follow-ups recorded.').waitFor()
+    await page.getByRole('heading',{name:'Supply your transcript',exact:true}).waitFor()
+    assert.equal(await overview.getByText(/Supply your transcript/).count(),0)
+    assert.equal(await page.getByRole('combobox',{name:'Active application'}).count(),0)
+    await overview.getByRole('button').click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'transcript']])
+  },{applications:[app],width:320})
 })

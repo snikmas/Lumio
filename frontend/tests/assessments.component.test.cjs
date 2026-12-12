@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..')
 const draftId = '95e8a0e0-c66a-40a2-b0a8-000000000001'
 const courseId = '95e8a0e0-c66a-40a2-b0a8-000000000002'
 const date = '2026-12-12T00:00:00+00:00'
+const displayDate = new Intl.DateTimeFormat('en', {dateStyle: 'medium', timeStyle: 'short',timeZone:'UTC'}).format(new Date(date))
 const fields = {education:'Synthetic university',background:'Synthetic project',degree_goal:'master',subject_goal:'Computing',destinations:['China'],intake_goal:'2027',study_preferences:'',budget:null}
 const course = {opportunity_id:courseId,university_id:null,kind:'programme',name:'Synthetic computing course',
   target:{institution:'Synthetic university',programme:'Computing',country:'China',intake:'2027',candidate_url:'https://university.invalid/requirements'},
@@ -47,7 +48,7 @@ async function scenario(run,{matches=false,writing=false,history=[],historyFailu
   const state={profileVersion:8,records:structuredClone(history),requests:[],dispatches:0,historyFailure,loseRun,failRun,
     draft:{draft_id:draftId,title:'Synthetic statement',text:'Synthetic text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief:null,brief_version:0}}
   try {
-    const page=await browser.newPage({viewport:{width,height:1000},serviceWorkers:'block'})
+    const page=await browser.newPage({timezoneId:'UTC',viewport:{width,height:1000},serviceWorkers:'block'})
     page.setDefaultTimeout(6000)
     const errors=[]
     page.on('pageerror',error=>errors.push(error.message))
@@ -156,8 +157,12 @@ test('Review preserves old source versions, runs only with exact consent, and re
     await page.getByText('Selected assessment reads profile v4 · succeeded',{exact:true}).waitFor()
     await page.getByText('Current profile v8 ·',{exact:false}).waitFor()
     await button(page,'History').click()
+    await button(page,`${displayDate} · profile v4 · succeeded · stale`).waitFor()
     assert.match(await page.locator('b').filter({hasText:'Profile v4'}).textContent(),/Profile v4/)
     await button(page,'Preview new assessment').click()
+    await page.getByRole('region', {name:'Assessment inputs'}).waitFor()
+    assert.equal(await page.locator('pre').isVisible(),false)
+    await page.getByText('Exact assessment input and source references').click()
     await page.getByText('Preview fingerprint:').waitFor()
     assert.match(await page.locator('pre').textContent(),/Synthetic university/)
     await runPreview(page)
@@ -170,7 +175,7 @@ test('Review preserves old source versions, runs only with exact consent, and re
     await runPreview(page)
     await page.getByRole('status').filter({hasText:'Profile v9 · succeeded'}).waitFor()
     await page.getByText('Assessment history',{exact:true}).click()
-    await button(page,`${date} · profile v4 · succeeded · stale`).click()
+    await button(page,`${displayDate} · profile v4 · succeeded · stale`).click()
     await page.getByText('Profile v4 · succeeded',{exact:false}).first().waitFor()
     assert.equal(state.requests.filter(item=>item.p.endsWith('/run')).length,2)
     assert.equal(state.records.length,3)
@@ -179,6 +184,7 @@ test('Review preserves old source versions, runs only with exact consent, and re
 
 test('a history read failure is visible and retry can reveal a genuinely empty history',async()=>{
   await scenario(async(page,state)=>{
+    await page.getByRole('alert').filter({hasText:'history could not be read'}).waitFor()
     await page.getByText('Assessment history',{exact:true}).click()
     await page.getByRole('alert').filter({hasText:'history could not be read'}).waitFor()
     assert.equal(await page.getByText('No assessments recorded.',{exact:true}).count(),0)
@@ -223,7 +229,7 @@ test('a running record cannot be dispatched again and interrupted recovery remai
 test('history pagination keeps earlier reviews available with their original profile versions',async()=>{
   await scenario(async page=>{
     await page.getByText('Assessment history',{exact:true}).click()
-    const oldest=`${date} · profile v1 · succeeded · stale`
+    const oldest=`${displayDate} · profile v1 · succeeded · stale`
     assert.equal(await button(page,oldest).count(),0)
     await button(page,'Load older assessments').click()
     await button(page,oldest).click()
@@ -315,4 +321,111 @@ test('wire parsing retains nullable versions, full results and exact source meta
   assert.equal(AssessmentSchema.safeParse(missingVersions).success,false)
   const brief={opportunity_id:null,target_label:'Synthetic',kind:'custom',prompt:'Describe the project',word_limit:null,source_url:''}
   assert.deepEqual(WritingDraftSchema.parse({draft_id:draftId,title:'Synthetic',text:'Text',version:1,versions:[],proposal:null,brief,brief_version:2}).brief,brief)
+})
+
+for (const width of [390, 1440]) {
+  test(`Saved prompt edits survive tool changes, guard AI and require confirmation to discard at ${width}px`,async()=>{
+    await scenario(async(page,state)=>{
+      const prompt = page.getByRole('textbox',{name:'Exact official prompt'})
+      const limit = page.getByRole('spinbutton',{name:'Word limit (optional)'})
+      const tools = page.getByRole('tablist',{name:'Writing tools'})
+      const mode = name => tools.getByRole('tab',{name,exact:true})
+      await mode('Prompt').click()
+      await page.getByRole('textbox',{name:'Target label (required)'}).fill('Synthetic target')
+      await prompt.fill('Previous question')
+      await limit.fill('500')
+      await button(page,'Save writing brief').click()
+      await page.getByRole('heading',{name:'Official prompt · brief v1'}).waitFor()
+      assert.ok((await prompt.boundingBox()).width >= 240)
+      await prompt.fill('Revised question')
+      await limit.fill('250')
+      await mode('Prompt').press('ArrowRight')
+      await mode('Outline').and(page.locator('[aria-selected=true]')).waitFor()
+      await button(page,'Preview assessment').waitFor()
+      assert.ok(await button(page,'Preview assessment').isDisabled())
+      await mode('Review').click()
+      assert.ok(await button(page,'Preview assessment').isDisabled())
+      await button(page,'Return to prompt').click()
+      assert.equal(await prompt.inputValue(),'Revised question')
+      assert.equal(await limit.inputValue(),'250')
+      page.once('dialog',dialog=>dialog.dismiss())
+      await button(page,'New draft').click()
+      assert.equal(await limit.inputValue(),'250')
+      await button(page,'Focus mode').click()
+      assert.ok(await prompt.isHidden())
+      await button(page,'Show tools').click()
+      assert.equal(await prompt.inputValue(),'Revised question')
+      page.once('dialog',dialog=>dialog.accept())
+      await button(page,'Discard brief edits').click()
+      assert.equal(await prompt.inputValue(),'Previous question')
+      assert.equal(await limit.inputValue(),'500')
+      await prompt.fill('Revised question')
+      await limit.fill('250')
+      await button(page,'Save writing brief').click()
+      await page.getByRole('heading',{name:'Official prompt · brief v2'}).waitFor()
+      await mode('Outline').click()
+      await button(page,'Preview assessment').click()
+      await consent(page).waitFor()
+      assert.equal(state.records[0].inputs.data.writing.brief.word_limit,250)
+      assert.equal(state.records[0].inputs.data.writing.brief.prompt,'Revised question')
+      assert.equal(state.dispatches,0)
+    },{writing:true,width})
+  })
+}
+
+test('Successful profile review focuses the actual result and preserves the input disclosure',async()=>{
+  await scenario(async (page,state)=>{
+    await button(page,'Set up a review').click()
+    await button(page,'Preview assessment').click()
+    const preview=page.getByRole('region',{name:'Assessment inputs'})
+    await preview.getByText(/Confirmed profile/).click()
+    await preview.getByText('Synthetic project',{exact:true}).waitFor()
+    await page.getByText('Exact assessment input and source references').click()
+    assert.deepEqual(JSON.parse(await page.locator('pre').innerText()),state.records[0].inputs.data)
+    await runPreview(page)
+    await page.waitForFunction(()=>document.activeElement?.id==='review-reader-panel')
+    const panel=page.getByRole('tabpanel')
+    await panel.getByText('Evidence retained',{exact:true}).waitFor()
+    const top=(await panel.boundingBox()).y
+    assert.ok(top>=0 && top<400)
+    await button(page,'Run the panel again').click()
+    await button(page,'Read review results').click()
+    await page.waitForFunction(()=>document.activeElement?.id==='review-reader-panel')
+    assert.equal(state.dispatches,1)
+  },{width:390})
+})
+
+test('Matches drops four removed historical selections before enabling the current shortlist', async()=>{
+  const ids = [3,4,5,6].map(number=>courseId.slice(0,-1)+number)
+  const previous = record('matches',{id:'old-comparison', ids, status:'succeeded'})
+  await scenario(async(page,state)=>{
+    await page.getByRole('article',{name:'Saved assessment result'}).waitFor()
+    const option = page.getByRole('checkbox',{name:course.name,exact:true})
+    await option.waitFor()
+    assert(await option.isEnabled())
+    const preview = button(page,'Preview new assessment')
+    assert(await preview.isDisabled())
+    await page.getByText(/4 previous selections are no longer saved/).waitFor()
+    await option.press('Space')
+    await preview.press('Enter')
+    await consent(page).and(page.locator(':enabled')).waitFor()
+    assert.deepEqual(state.requests.map(request=>request.body.opportunity_ids), [[courseId]])
+    assert.equal(state.dispatches,0)
+    assert.deepEqual(state.records[1],previous)
+  },{matches:true, history:[previous], width:390})
+})
+
+test('Matches keeps valid selections and requires a fresh preview when one source is removed', async()=>{
+  const previous = record('matches',{id:'old-preview', ids:[courseId, 'removed']})
+  await scenario(async(page,state)=>{
+    await page.getByText(/1 previous selection is no longer saved/).waitFor()
+    assert(await page.getByRole('checkbox',{name:course.name,exact:true}).isChecked())
+    assert(await consent(page).isDisabled())
+    assert(await button(page,'Run assessment').isDisabled())
+    await button(page,'Preview new assessment').click()
+    await consent(page).and(page.locator(':enabled')).waitFor()
+    assert.deepEqual(state.requests.map(request=>request.body.opportunity_ids), [[courseId]])
+    assert.equal(await consent(page).isChecked(),false)
+    assert.equal(state.dispatches,0)
+  },{matches:true, history:[previous]})
 })

@@ -106,7 +106,13 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
       target.focus({preventScroll: true})
       shouldFocus.current = false
     }
-    window.scrollTo(0, position?.y ?? 0)
+    window.scrollTo({top: position?.y ?? 0, behavior: 'instant'})
+    if (opener && !opener.closest('[hidden]')) {
+      const bounds = opener.getBoundingClientRect()
+      if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+        opener.scrollIntoView({block: 'center', behavior: 'instant'})
+      }
+    }
     if (position) position.y = window.scrollY
   })
 

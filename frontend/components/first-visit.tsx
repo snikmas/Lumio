@@ -1,7 +1,8 @@
 'use client'
 
 import {useEffect, useLayoutEffect, useRef, useState} from 'react'
-import {ArrowRight, BookOpen, Compass, Search} from 'lucide-react'
+import CompanionArt from './companion-art'
+import {ArrowRight, BookOpen, Compass, Search, GraduationCap} from 'lucide-react'
 import {countryLabel} from '@/lib/catalogue'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {UniversityListSchema} from '@/lib/response-schemas'
@@ -12,6 +13,8 @@ const preference = 'lumio-welcome-dismissed'
 type Choice = 'destination' | 'university'
 type Props = {
   english: boolean
+  dismiss: () => void
+  onFunding: () => void
   onSearch: (country: string, query: string) => void
   onAsk: (prompt: string) => void
   onGuide: (chapter: 'direction' | 'programme') => void
@@ -56,14 +59,8 @@ function Destination({english, onPick}: {english: boolean; onPick: (country: str
   </form>
 }
 
-export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Props) {
+export function useWelcome(){
   const [visible, setVisible] = useState(false)
-  const [step, setStep] = useState<Choice | null>(null)
-  const [query, setQuery] = useState('')
-  const title = useRef<HTMLHeadingElement>(null)
-  useLayoutEffect(() => {
-    title.current?.focus()
-  }, [step])
   useEffect(() => {
     try { setVisible(localStorage.getItem(preference) !== 'yes') }
     catch (err) {
@@ -78,15 +75,26 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Prop
       if (!(err instanceof DOMException && ['SecurityError','QuotaExceededError'].includes(err.name))) throw err
     }
   }
+  return {visible,dismiss}
+}
+
+export default function FirstVisit({english: en, onSearch, onAsk, onGuide, onFunding, dismiss}: Props) {
+  const [step, setStep] = useState<Choice | null>(null)
+  const [query, setQuery] = useState('')
+  const title = useRef<HTMLHeadingElement>(null)
+  const previousStep = useRef(step)
+  useLayoutEffect(() => {
+    if (previousStep.current !== step) title.current?.focus()
+    previousStep.current = step
+  }, [step])
   function browse(country: string, name: string) {
     dismiss()
     onSearch(country, name)
   }
-  if (!visible) return null
   const heading = step === 'university' ? (en ? 'What do you have in mind?' : '你想申请哪里？')
     : step === 'destination' ? (en ? 'Where would you like to study?' : '你想去哪里留学？')
     : (en ? 'Where are you starting from?' : '从哪里开始？')
-  return <section className={styles.welcome} aria-labelledby="welcome-title">
+  return <section data-welcome className={styles.welcome} aria-labelledby="welcome-title">
     <div className={styles.heading}>
       <h2 ref={title} id="welcome-title" tabIndex={-1}>{heading}</h2>
       <button onClick={() => {
@@ -104,8 +112,9 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide}: Prop
           <Compass size={16} aria-hidden/>{en ? 'I have a country in mind' : '我有目标国家'}
         </button>
         <button onClick={() => setStep('university')}><Search size={16} aria-hidden/>{en ? 'I know my university' : '我有目标大学'}</button>
+        <button onClick={() => {dismiss(); onFunding()}}><GraduationCap size={16} aria-hidden/>{en ? 'I need a scholarship' : '我需要奖学金'}</button>
         <button onClick={() => onAsk(en ? 'I’m not sure where to study. Help me choose, one question at a time.' : '我还不确定去哪儿留学。请每次问我一个问题，帮我选择。')}>
-          <img src="/workspace/art/scout.webp" alt=""/>{en ? 'Help me choose' : '帮我选择'}
+          <CompanionArt/>{en ? 'Help me choose' : '帮我选择'}
         </button>
       </div>
     </>}

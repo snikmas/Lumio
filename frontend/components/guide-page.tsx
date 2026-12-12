@@ -6,67 +6,13 @@ import {ArrowLeft, ArrowRight} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
 import {startUniversityBrowse, useCatalogueViewState} from '@/lib/catalogue-view-state'
+import CompanionArt from './companion-art'
 import {StudioHeading} from './studio-heading'
 import styles from './guide-page.module.css'
 
-const chapters = [
-  {
-    id:'direction', title:'Before you start', category:'Foundations',
-    description:'Gather your school records and documents.',
-    article:'Build your application on confirmed facts',
-    sections:[
-      {title:'Start with what you know', text:'In Profile, record your current or previous school, prior subject and education. Keep the subject you have studied separate from the subject you want to study next. You can leave undecided goals open rather than guess.'},
-      {title:'Make experience specific', text:'Write down your role, what you contributed, what changed and what evidence supports the result. Include dates and the grading scale for any scores. Lumio currently stores these as your own background notes, not independently verified claims.'},
-      {title:'Keep documents reusable', text:'Upload an original once in Documents, then confirm which applications it belongs to. Check each institution’s language, certification and file-format requirements. Upload separate versions when those requirements differ.'},
-      {title:'Confirm before using', text:'Saving your profile confirms that record. It does not rewrite an existing application. Review the sourced requirements and the information being used before confirming an application.'},
-    ],
-  },
-  {
-    id:'programme', title:'Choosing programmes', category:'Shortlisting',
-    description:'Compare courses, entry requirements and deadlines.',
-    article:'Read requirements without filling the gaps yourself',
-    sections:[
-      {title:'Compare like with like', text:'Use Explore to narrow the university directory by destination and degree. Compare the qualification, intake and subject—not just programme names. For a taught degree, inspect modules, project work and placement arrangements. For research, check supervision and funding conditions.'},
-      {title:'Read the exact requirements', text:'Open the official source and check academic, subject, language and document requirements individually. A grade requirement does not replace a prerequisite module. Requirements may differ by intake and applicant category; unresolved differences should remain marked for checking.'},
-      {title:'Separate the deadlines', text:'Confirm the programme and intake first, then check whether international applicants have a separate deadline. Admission, scholarships and document submission can close on different dates. Check the institution’s timezone as well as the date.'},
-      {title:'Turn a shortlist into preparation', text:'Saving a programme keeps it as a candidate. Open the saved programme, start preparation, inspect the sourced preview and confirm the application. That application then has its own checklist, documents and next action.'},
-    ],
-  },
-  {
-    id:'writing', title:'Writing statements', category:'Writing',
-    description:'Support your answer with specific examples.',
-    article:'Write to the actual question',
-    sections:[
-      {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. Save the draft first, then add the official prompt and word limit in Writing. Check them against the portal before you export.'},
-      {title:'Use evidence, not a template', text:'Choose experiences that explain why this subject is a sensible next step. Describe your own contribution and result, then connect them to what you want to learn. A possible outline is motivation, relevant evidence, programme connection and next steps; adapt it to the question rather than treating it as a rule.'},
-      {title:'Save before checking', text:'Writing saves drafts locally and retains revisions. Save the current text before running local structure and formatting checks. Those checks report counts and self-review questions; they do not provide an admissions score or an independent reader verdict. Preview a formatting proposal before accepting it.'},
-      {title:'Export the right version', text:'Choose a saved version when exporting. Download DOCX, PDF or TXT, use print, or store a supported export in Documents. Unsaved text is not part of that saved-version export. Check the final file against the application portal’s instructions.'},
-    ],
-  },
-  {
-    id:'funding', title:'Funding', category:'Funding',
-    description:'Check eligibility, costs and award deadlines.',
-    article:'Plan funding as its own decision',
-    sections:[
-      {title:'Check what the award covers', text:'In Explore, open Scholarships and read the official award source. Separate tuition support from living costs, travel and other expenses. Check the award period, renewal conditions and currency; a headline amount does not establish total affordability.'},
-      {title:'Confirm eligibility', text:'Check degree level, subject, applicant category and any destination or residency restrictions. Some awards are automatic with admission; others require a separate form, nomination or supporting documents. Do not assume that admission makes you eligible.'},
-      {title:'Keep award dates separate', text:'An award may close before admission or require an offer first. Record and check the actual award deadline and its dependency on the programme. Keep several possible funding routes rather than treating an unconfirmed award as secured.'},
-      {title:'Use your own budget', text:'The optional Profile budget records an amount, currency and period. Use a consistent period when comparing it with official costs. Confirm exchange rates, living-cost assumptions and uncovered expenses separately; the profile does not guarantee a funding outcome.'},
-    ],
-  },
-  {
-    id:'after', title:'After you apply', category:'Late stage',
-    description:'Track replies, requests and offer conditions.',
-    article:'Keep every application’s next step visible',
-    sections:[
-      {title:'Record what actually happened', text:'Track each application separately. An applicant-reported submission is different from an institution-confirmed acknowledgement or decision. Keep the portal receipt, message or official record that supports the update.'},
-      {title:'Follow up on requests', text:'Check the official portal and institutional messages for missing documents, interview invitations or other requests. Record the next action and deadline for that application. Uploading a file into Lumio does not submit it to the institution.'},
-      {title:'Compare conditions before deciding', text:'Read offer conditions, deposit dates, funding terms and any deferral rules from the institution. Payments, declarations, signatures and offer acceptance remain your responsibility; the workspace does not take those actions for you.'},
-      {title:'Keep the record current', text:'Open Plan to review the recorded requirement that needs attention. Keep waiting, decisions and outcomes attached to the relevant application rather than treating your whole shortlist as one shared status.'},
-    ],
-  },
-] as const
-type ChapterId = typeof chapters[number]['id']
+import {currentLanguage} from '@/lib/language'
+import {guideChapters, matchesChapter, type ChapterId} from './guide-chapters'
+export type {ChapterId} from './guide-chapters'
 
 const covers: Record<ChapterId, [string, string]> = {
   direction:['campus-walk','10% 56%'],
@@ -76,7 +22,6 @@ const covers: Record<ChapterId, [string, string]> = {
   after:['workspace-riverwalk','62% 58%'],
 }
 
-const sectionCount=chapters.reduce((total,chapter)=>total+chapter.sections.length,0)
 const numberOf=(index:number)=>String(index+1).padStart(2,'0')
 
 function ChapterCover({id}:{id:ChapterId}) {
@@ -87,24 +32,26 @@ function ChapterCover({id}:{id:ChapterId}) {
 }
 
 function GuideRail({onAsk}:{onAsk:()=>void}) {
+  const en = currentLanguage() === 'en'
   return <aside className={styles.rail}>
     <section className={styles.instructions}>
-      <h2>How to use this guide</h2>
+      <h2>{en?'How to use this guide':'如何使用指南'}</h2>
       <ol>
-        <li>Choose your current stage.</li>
-        <li>Check the university’s website.</li>
-        <li>Try the action at the end.</li>
+        <li>{en?'Choose your current stage.':'选择你当前的申请阶段。'}</li>
+        <li>{en?'Check the university’s website.':'到大学官网核实信息。'}</li>
+        <li>{en?'Try the action at the end.':'按章节末尾的提示继续。'}</li>
       </ol>
     </section>
     <section className={styles.wren}>
-      <h2><img src="/workspace/art/scout.webp" alt=""/>Wren suggests</h2>
-      <blockquote>“Already know your subject? Start with chapter two.”</blockquote>
-      <button onClick={onAsk}>Ask where to start <ArrowRight size={13} aria-hidden="true"/></button>
+      <h2><CompanionArt/>{en?'Wren suggests':'小渡的建议'}</h2>
+      <blockquote>{en?'“Already know your subject? Start with chapter two.”':'“已经确定专业方向？可以先读第二章。”'}</blockquote>
+      <button onClick={onAsk}>{en?'Ask where to start':'询问从哪里开始'} <ArrowRight size={13} aria-hidden="true"/></button>
     </section>
   </aside>
 }
 
 function readChapter() {
+  const chapters = guideChapters(currentLanguage())
   try {
     const saved=sessionStorage.getItem('lumio-guide-stage')
     return chapters.find(chapter=>chapter.id===saved)?.id??null
@@ -123,8 +70,14 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
   onNavigate: (page: WorkspacePage) => void
   onOpenApplication: OpenApplication
 }) {
-  const [selected,setSelected]=useState<ChapterId|null>(null)
+  const en = currentLanguage() === 'en'
+  const chapters = guideChapters(currentLanguage())
+  const [query,setQuery] = useState('')
+  const filtered = chapters.filter(item => matchesChapter(item, query))
+  const sectionCount = filtered.reduce((sum, chapter) => sum + chapter.sections.length, 0)
+  const [selected,setSelected]=useState<ChapterId|null>(initialChapter ?? null)
   const [storageBlocked,setStorageBlocked]=useState(false)
+  const listRef=useRef<HTMLDivElement>(null)
   const headingRef=useRef<HTMLHeadingElement>(null)
   const headingAction=useRef<'focus'|'scroll'|null>(null)
   const [,updateExplore]=useCatalogueViewState('explore')
@@ -151,7 +104,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
     }
   }
   function moveFocus(event:KeyboardEvent<HTMLButtonElement>,index:number) {
-    const count=chapters.length
+    const count=filtered.length
     const targets:Record<string,number>={
       Home:0,End:count-1,ArrowRight:(index+1)%count,ArrowDown:(index+1)%count,
       ArrowLeft:(index+count-1)%count,ArrowUp:(index+count-1)%count,
@@ -173,46 +126,68 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
   }
   const chapter=chapters.find(item=>item.id===selected)
   const chapterIndex=chapters.findIndex(item=>item.id===selected)
-  const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
+  const actions: Record<ChapterId, string> = {
+    direction: en ? 'Open profile' : '打开个人资料',
+    programme: en ? 'Explore universities' : '探索大学',
+    writing: en ? 'Open writing workspace' : '打开写作工作区',
+    funding: en ? 'Explore scholarships' : '探索奖学金',
+    after: en ? 'Open application plan' : '打开申请计划',
+  }
+  const indexLabel = en ? allChapters || 'All chapters' : '全部章节'
   return <div className={`page-content ${styles.guide}`}>
-    {storageBlocked&&<p role="status">Your browser cannot remember this chapter between visits.</p>}
+    {storageBlocked&&<p role="status">{en?'Your browser cannot remember this chapter between visits.':'浏览器无法保留你的阅读进度。'}</p>}
     {breadcrumb&&createPortal(<>
       <span aria-hidden="true" className={styles.sep}>/</span>
-      <span className={styles.category}>{chapter?.category??allChapters}</span>
-      <select aria-label="Chapter" className={styles.chapterPicker} value={selected??''} onChange={event=>{
+      <span className={styles.category}>{chapter?.category??indexLabel}</span>
+      <select aria-label={en?'Chapter':'章节'} className={styles.chapterPicker} value={selected??''} onChange={event=>{
         const next=chapters.find(item=>item.id===event.target.value)
         select(next?.id??null,'scroll')
       }}>
-        <option value="">{allChapters}</option>
+        <option value="">{indexLabel}</option>
         {chapters.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
     </>,breadcrumb)}
     {!chapter?<><StudioHeading
       headingRef={headingRef}
-      title={<>The application guide<span aria-hidden="true">.</span></>}
-      deck="Start with any chapter."
+      title={en ? <>The application guide<span aria-hidden="true">.</span></> : '留学申请指南'}
+      deck={en ? 'Start with any chapter.' : '从你需要的章节开始。'}
       metric={sectionCount}
-      detail="sections"
+      detail={en ? 'sections' : '节'}
     />
       <div className={styles.layout}>
-        <div className={styles.list}>{chapters.map((item,index)=>
+        <div className={styles.index}>
+          <label className={styles.search}>
+            <span className="sr-only">{en ? 'Search all chapters' : '搜索全部章节'}</span>
+            <input type="search" value={query} placeholder={en ? 'Search topics and chapter text' : '搜索主题和章节正文'}
+              onChange={event => setQuery(event.target.value)}
+              onKeyDown={event => {
+                if (event.nativeEvent.isComposing) return
+                if (event.key === 'ArrowDown' || event.key === 'Enter') {
+                  event.preventDefault()
+                  listRef.current?.querySelector('button')?.focus()
+                }
+              }}/>
+          </label>
+        <div ref={listRef} className={styles.list}>{filtered.map((item,index)=>
           <button key={item.id} className={styles.row} onClick={()=>select(item.id)} onKeyDown={event=>moveFocus(event,index)}>
-            <span className={styles.num}>{numberOf(index)}</span>
+            <span className={styles.num}>{numberOf(chapters.indexOf(item))}</span>
             <ChapterCover id={item.id}/>
             <span>
               <span className={styles.title}>{item.title}</span>
               <span className={styles.description}>{item.description}</span>
             </span>
-            <span className={styles.open}>Open <ArrowRight aria-hidden="true"/></span>
+            <span className={styles.open}>{en?'Open':'打开'} <ArrowRight aria-hidden="true"/></span>
           </button>)}
+        </div>
+          {!filtered.length && <p role="status">{en ? 'No matching chapters. Try another word.' : '没有匹配的章节，请尝试其他关键词。'}</p>}
         </div>
         <GuideRail onAsk={onAsk}/>
       </div>
     </>:<>
-      <button className={styles.back} onClick={()=>select(null)}><ArrowLeft aria-hidden="true"/>All chapters</button>
+      <button className={styles.back} onClick={()=>select(null)}><ArrowLeft aria-hidden="true"/>{en?'All chapters':'全部章节'}</button>
       <header className={styles.chapterHead}>
         <div>
-          <p className={styles.cat}><b>Chapter {numberOf(chapterIndex)}</b> · {chapter.category}</p>
+          <p className={styles.cat}><b>{en ? `Chapter ${numberOf(chapterIndex)}` : `第 ${chapterIndex+1} 章`}</b> · {chapter.category}</p>
           <h1 ref={headingRef} tabIndex={-1}>{chapter.article}</h1>
           <p className={styles.deck}>{chapter.description}</p>
         </div>
@@ -225,10 +200,10 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
               <h2><i aria-hidden="true">{numberOf(index)}</i>{section.title}</h2>
               <p>{section.text}</p>
             </section>)}
-          <button className={`primary-button ${styles.go}`} onClick={()=>openAction(chapter.id)}>{actionLabel}<ArrowRight size={14} aria-hidden="true"/></button>
+          <button className={`primary-button ${styles.go}`} onClick={()=>openAction(chapter.id)}>{actions[chapter.id]}<ArrowRight size={14} aria-hidden="true"/></button>
         </article>
-        <aside className={styles.contents} aria-label="On this page">
-          <h2>On this page</h2>
+        <aside className={styles.contents} aria-label={en?'On this page':'本章目录'}>
+          <h2>{en?'On this page':'本章目录'}</h2>
           <ol>{chapter.sections.map((section,index)=><li key={section.title}>
             <a href={`#guide-${chapter.id}-${index}`} onClick={event=>{
               event.preventDefault()
@@ -239,14 +214,14 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
           </li>)}</ol>
         </aside>
       </div>
-      <nav className={styles.next} aria-label="Chapter navigation">
-        <span>Chapter {chapterIndex+1} of {chapters.length}</span>
-        {chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id)}>Previous: {chapters[chapterIndex-1].title}</button>}
+      <nav className={styles.next} aria-label={en?'Chapter navigation':'章节导航'}>
+        <span>{en ? `Chapter ${chapterIndex+1} of ${chapters.length}` : `第 ${chapterIndex+1} 章，共 ${chapters.length} 章`}</span>
+        {chapterIndex>0&&<button onClick={()=>select(chapters[chapterIndex-1].id)}>{en?'Previous: ':'上一章 · '}{chapters[chapterIndex-1].title}</button>}
         {chapterIndex<chapters.length-1
-          ?<button onClick={()=>select(chapters[chapterIndex+1].id)}>Next: {chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>
-          :<button onClick={()=>select(null)}>All chapters</button>}
+          ?<button onClick={()=>select(chapters[chapterIndex+1].id)}>{en?'Next: ':'下一章 · '}{chapters[chapterIndex+1].title} <ArrowRight size={13}/></button>
+          :<button onClick={()=>select(null)}>{en?'All chapters':'全部章节'}</button>}
       </nav>
     </>}
-    <p className={styles.foot}>Confirm requirements, deadlines and fees on the university’s website.</p>
+    <p className={styles.foot}>{en?'Confirm requirements, deadlines and fees on the university’s website.':'请在大学官网核实申请要求、截止日期和费用。'}</p>
   </div>
 }

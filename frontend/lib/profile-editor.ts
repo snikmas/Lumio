@@ -60,8 +60,12 @@ export function startEditor(profile: ProfileData): Editor {
   return {profile, draft: profileDraft(profile.fields), external: null}
 }
 
+export function editedProfileFields(editor: Editor): (keyof ProfileDraft)[] {
+  return changedFields(profileDraft(editor.profile.fields), editor.draft).flat()
+}
+
 export function hasProfileEdits(editor: Editor): boolean {
-  return changedFields(profileDraft(editor.profile.fields), editor.draft).length > 0
+  return editedProfileFields(editor).length > 0
 }
 
 export function receiveProfile(editor: Editor | null, incoming: ProfileData): Editor {

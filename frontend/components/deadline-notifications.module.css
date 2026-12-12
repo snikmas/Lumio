@@ -242,3 +242,27 @@
 .empty {
   padding-block: 8px;
 }
+
+.deadlineForm,
+.deadlineForm label,
+.deadlineForm fieldset > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.deadlineForm input:not([type="checkbox"]),
+.deadlineForm select {
+  inline-size: 100%;
+}
+
+.deadlineForm .check input {
+  flex: none;
+}
+
+@container (max-width: 420px) {
+  .deadlineForm {
+    padding-inline: 0;
+    border-inline: 0;
+    border-radius: 0;
+  }
+}

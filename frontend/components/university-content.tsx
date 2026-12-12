@@ -94,10 +94,10 @@ function UniversityContentRead({universityId, fallbackHero, directoryGaps, child
   const gaps = directoryGaps?.map(gap => <p key={gap}>{hasSourcedWebsite && unresolvedWebsiteGaps.has(gap) ? 'Identity is sourced from the Ministry list.' : gap}</p>)
   const unavailable = error || data?.enrichment_status === 'unavailable'
   const overview = <>
-    {unavailable && <div className="connection-notice" role="alert"><p>{contentText('University background and photos could not be refreshed. Programmes and scholarships are still available below.', '暂时无法更新学校背景与照片，仍可浏览下方项目和奖学金。')}</p><button type="button" className="outline-button" onClick={() => void load()}>{contentText('Retry university information', '重试学校信息')}</button></div>}
+    {unavailable && <div className="connection-notice" role="alert"><p>{contentText('University background and photos could not be refreshed. Programmes and scholarships are still available.', '暂时无法更新学校背景与照片，仍可浏览项目和奖学金。')}</p><button type="button" className="outline-button" onClick={() => void load()}>{contentText('Retry university information', '重试学校信息')}</button></div>}
     {!data && loading && <p role="status">{contentText('Loading university background and photos…', '正在读取学校背景与照片…')}</p>}
     {enrichment ? <UniversityOverview enrichment={enrichment} heroPhotoId={photo?.id}/>
-      : data && !unavailable && <p className={styles.note}>{contentText('University background and photos have not yet been added. Use the official links and the programme and scholarship listings below.', '学校简介尚未收录，请查看官方链接及下方项目和奖学金。')}</p>}
+      : data && !unavailable && <p className={styles.note}>{contentText('University background and photos have not yet been added. Use the official links and the programme and scholarship listings.', '学校简介尚未收录，请查看官方链接及项目和奖学金。')}</p>}
   </>
   return children({hero: photo ? <Photo key={photo.id} photo={photo} hero fallback={fallbackHero}/> : fallbackHero, overview, directoryGaps: gaps})
 }

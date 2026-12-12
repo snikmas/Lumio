@@ -254,6 +254,7 @@ class ExploreAward(TypedDict):
     closes_on: str | None
     application_process: str
     award_level: str | None
+    scope_levels: list[str]
     opportunity_id: str | None
     checked_on: str | None
     details: JsonObject | None

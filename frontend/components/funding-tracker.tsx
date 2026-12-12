@@ -6,18 +6,21 @@ import {PublicName} from '@/lib/academic-names'
 import {useSavedOpportunities} from '@/lib/use-catalogue'
 import {nextCatalogueDeadline, savedOpportunity} from '@/lib/catalogue'
 import type {Workspace} from '@/lib/use-workspace'
+import {DeviceLeads, useLeads} from './funding-leads'
 import {Plan} from './connected-workspace'
 import styles from './funding-tracker.module.css'
 
-export default function FundingTracker({workspace, onOpenSaved, onExplore, openApplication, onJourneySaved, renderDeadlineWatch}: {
+export default function FundingTracker({workspace, onOpenSaved, onExplore, onCompare, openApplication, onJourneySaved, renderDeadlineWatch}: {
   workspace: Workspace
   onOpenSaved: (id: string) => boolean
   onExplore: () => boolean
+  onCompare: () => void
   openApplication: (id: string) => void
   onJourneySaved: () => void
   renderDeadlineWatch: (id: string) => ReactNode
 }) {
   const saved = useSavedOpportunities(workspace)
+  const {saved: leads} = useLeads()
   const en = currentLanguage() === 'en'
   const awards = saved.data?.filter(bookmark => savedOpportunity(bookmark).kind === 'scholarship') ?? []
   return <>
@@ -26,9 +29,10 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, openA
         <h1>{en ? 'Saved funding leads' : '已收藏的资助线索'}</h1>
         <p>{en ? 'Bookmarks and date reminders are leads, not scholarship applications. Only sourced dates generate reminders.' : '收藏与日期提醒是线索，不是奖学金申请。只有有来源的日期才会产生提醒。'}</p>
       </header>
+      <DeviceLeads saved={leads} onCompare={onCompare}/>
       {saved.error && <div className={`connection-notice ${styles.readStatus}`} role="alert"><p>{en ? 'Could not read saved funding.' : '无法读取已收藏资助。'} {saved.data !== null && (en ? 'Showing the last retained shortlist.' : '正在显示上次读取的清单。')}</p><button className="outline-button" onClick={() => void saved.load()}>{en ? 'Retry saved funding' : '重新读取资助收藏'}</button></div>}
       {saved.loading && saved.data === null && <p className={styles.state} role="status">{en ? 'Loading saved funding…' : '正在读取资助收藏…'}</p>}
-      {!saved.loading && !saved.error && !awards.length && <p className={styles.state}>{en ? 'No saved funding leads yet.' : '尚无已收藏的资助线索。'}</p>}
+      {!saved.loading && !saved.error && !awards.length && !leads.length && <p className={styles.state}>{en ? 'No saved funding leads yet.' : '尚无已收藏的资助线索。'}</p>}
       <div className={styles.leads}>{awards.map(bookmark => {
         const item=savedOpportunity(bookmark)
         const date = nextCatalogueDeadline(item)

@@ -374,6 +374,7 @@ export const ExploreScholarshipSchema = z.object({
   closes_on: z.string().nullable(),
   application_process: z.enum(['automatic','included','application','unknown']).optional(),
   award_level: z.enum(['bachelor','postgraduate']).nullable().optional(),
+  scope_levels: z.array(z.enum(['bachelor','postgraduate'])).optional(),
   opportunity_id: z.string().nullable(),
   checked_on: z.string().nullable(),
 })

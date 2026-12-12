@@ -58,7 +58,8 @@ function downloadName(file: LibraryFile) {
   return file.entry_type === 'export' ? t("下载此版本") : t("下载原件")
 }
 
-export function Documents({workspace: w, openDraft, onStartWriting, attachmentRequest, onAttachmentRequestHandled}: {
+export function Documents({workspace: w, tabs, openDraft, onStartWriting, attachmentRequest, onAttachmentRequestHandled}: {
+  tabs?: ReactNode
   workspace: Workspace; openDraft: (draftId: string) => void; onStartWriting?: () => void
   attachmentRequest?: DocumentAttachmentRequest | null; onAttachmentRequestHandled?: () => void
 }) {
@@ -148,8 +149,9 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
 
   const search = query.trim().toLocaleLowerCase()
   const matches = (entries || []).filter(entry => {
-    const label = entry.entry_type === 'draft' ? entry.title : fileName(entry)
-    return label.toLocaleLowerCase().includes(search)
+    const labels = entry.entry_type === 'draft' ? [entry.title]
+      : [fileName(entry), entry.filename, CATEGORIES[entry.kind] || CATEGORIES.other]
+    return labels.some(label => label.toLocaleLowerCase().includes(search))
   })
   const pageCount = Math.ceil(matches.length / PAGE_SIZE)
   const currentPage = Math.min(page, Math.max(pageCount - 1, 0))
@@ -164,12 +166,14 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       <button ref={uploadHeadingTrigger} className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
         onClick={event => openUpload(event.currentTarget)}><Upload size={16} aria-hidden="true"/>{t("上传文档")}</button>
     </header>
+    {tabs}
     {attachmentTargetId && <section className={styles.attachmentTarget} aria-label={t("材料关联目标")}>
       <div><strong>{attachmentTarget ? applicationLabel(attachmentTarget.draft.target, attachmentTarget.draft.application_kind,
         selectedAwardName(attachmentTarget.draft)) : t("原申请暂时无法读取")}</strong>
         <p>{t("选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。")}</p></div>
       <button type="button" className="outline-button" disabled={blocked} onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>{t("取消关联目标")}</button>
     </section>}
+    <div className={styles.columns}>
     <aside className={styles.sourceSidebar}>
       <section>
         <h2>{t("文档")}</h2>
@@ -190,9 +194,9 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       <label className="search-box">
         <Search size={17} aria-hidden="true"/>
         <input type="search" aria-label={t("搜索文档")} value={query}
-          onChange={event => {setQuery(event.target.value); setPage(0)}} placeholder={t("搜索文档名称…")}/>
+          onChange={event => {setQuery(event.target.value); setPage(0)}} placeholder={currentLanguage() === 'en' ? 'Search by name or document type…' : '搜索文档名称或类型…'}/>
       </label>
-      {entries && <span>{matches.length} {t("项")}</span>}
+      {entries && <span>{matches.length} {currentLanguage() === 'en' && matches.length === 1 ? 'item' : t("项")}</span>}
     </div> : null}
     {readError && <div className={`connection-notice ${styles.notice}`}>
       <p role="alert">{t("无法读取文档库。")}</p>
@@ -223,6 +227,7 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       <span>{t("第")} {currentPage + 1} {t("页 / 共")} {pageCount} {t("页")}</span>
       <button className="outline-button" disabled={currentPage + 1 >= pageCount} onClick={() => setPage(currentPage + 1)}>{t("下一页")}</button>
     </nav>}
+    </div>
     </div>
     {selection && <FileDialog selection={selection} latestFile={selectedFile || selection.file}
       workspace={w} blocked={blocked} readError={readError} refresh={refreshLibrary}
@@ -305,7 +310,7 @@ function FileRow({file, show, attachmentTargetId}: {file: LibraryFile; show: (ac
         aria-haspopup="dialog" aria-label={fileLabel(file)}>{fileName(file)}</button>
       <small>
         {file.entry_type === 'export' ? t("导出文件 · v{0} · {1}", file.draft_version, file.format.toUpperCase()) : t("上传原件 · {0}", CATEGORIES[file.kind] || CATEGORIES.other)}
-        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} {t("个关联申请（项目）")}
+        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} {currentLanguage() === 'en' && file.application_ids?.length === 1 ? 'linked application' : t("个关联申请（项目）")}
         {file.profile_associated && t(" · 已关联我的资料")}
       </small>
     </span>
@@ -437,6 +442,9 @@ function FileDialog({selection, latestFile, workspace: w, blocked, readError, re
       {target&&<p id="document-link-target" className={styles.linkTarget} aria-live="polite">
         {applicationLabel(target.draft.target, target.draft.application_kind, selectedAwardName(target.draft))}
       </p>}
+      {target && <p>{currentLanguage() === 'en'
+        ? `Check that version ${file.version} meets this application's requirements. Linking keeps the file local.`
+        : `请核对第 ${file.version} 版是否符合此申请的要求。文件仅在本机关联。`}</p>}
       <button className="primary-button" disabled={blocked || !target || !available.includes(target)}>{t("确认关联")}</button>
     </form> : <p>{w.applications.length ? t("此文件已关联到所有已保存的申请。") : t("请先保存要关联的申请。")}</p>)}
     {submitted && w.error && staleMetadataVersion === null && <div className="connection-notice">

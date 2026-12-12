@@ -84,3 +84,21 @@
   .costs > :nth-child(3) { display: none }
   .panel input:not([type=checkbox]), .panel select { font-size: 16px }
 }
+.device {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.device > div { min-width: 0; flex: 1 1 250px }
+.device h2 { font: 500 18px/1.35 var(--display-font); margin: 0 }
+.device p { margin: 4px 0 0; font: 400 14px/1.5 var(--ui); color: var(--ink2) }
+.editor h3 { scroll-margin-block-start: 12px }
+@container (max-width: 500px) {
+  .panel .fields { grid-template-columns: minmax(0, 1fr) }
+  .panel button { min-height: 44px }
+}

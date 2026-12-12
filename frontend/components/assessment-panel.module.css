@@ -8,3 +8,22 @@
 .preview code{overflow-wrap:anywhere}.consent{font-size:13px}.result{display:flex;flex-direction:column;gap:14px}.result small{display:block;overflow-wrap:anywhere;color:var(--ink2,#685d4d)}
 .history ul{padding-left:18px}.history li{padding:5px 0}.history button{max-width:100%;white-space:normal;text-align:left;overflow-wrap:anywhere}.panel button{align-self:flex-start;min-height:44px}
 .result section{padding-top:12px;border-top:1px solid var(--line,#d4c7b5)}
+
+.option { min-width: 0; min-height: 40px; cursor: pointer; overflow-wrap: anywhere }
+.option small { display: block; font-size: 13px; line-height: 1.5; color: var(--ink2) }
+.option > span { min-width: 0 }
+.summary { padding: 16px; background: var(--surface); border-inline-start: 3px solid var(--olive); overflow-wrap: anywhere }
+.summary h3 { font-size: 18px; margin-bottom: 8px }
+.summary h4 { margin-top: 10px }
+.summary dl { display: grid; gap: 10px; margin-bottom: 10px }
+.summary dt { font-weight: 600 }
+.summary dd { margin: 0; white-space: pre-wrap }
+.summary details p, .summary blockquote { margin: 0 0 8px; white-space: pre-wrap }
+.preview, .history, .panel { overflow-wrap: anywhere }
+.resultTarget { scroll-margin-top: 92px }
+.result ol, .result ul, .summary ul { list-style: disc; padding-inline-start: 20px }
+.result ol { list-style: decimal }
+.result li + li, .summary li + li { margin-top: 6px }
+.panel .actions button, .panel button { white-space: normal; max-width: 100%; line-height: 1.35 }
+.panel [role="alert"] { border-inline-start: 3px solid var(--clay); padding-inline-start: 12px }
+.panel .consent { font-size: 14px }

@@ -1,5 +1,7 @@
 'use client'
 
+import {calendarDatePattern, reminderTime} from '../lib/deadline-display'
+import {NotificationTime} from './notification-time'
 import {useNotice} from "../lib/use-notice"
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useAcademicLabel} from '@/lib/academic-names'
@@ -16,19 +18,6 @@ const kindCopy = localizedLabels({
   opportunity_opened: '已到记录的开放',
   opportunity_closed: '已过本轮截止',
 })
-
-const calendarDatePattern = /^\d{4}-\d{2}-\d{2}$/
-
-function notificationDate(value: string, timezone: string) {
-  // A source calendar date has no time or offset to convert.
-  if (calendarDatePattern.test(value)) return value
-  if (!/(?:Z|[+-]\d{2}:\d{2})$/i.test(value)) return null
-  const date = new Date(value)
-  if (!Number.isFinite(date.valueOf())) return null
-  return new Intl.DateTimeFormat(currentLanguage(), {
-    timeZone: timezone, dateStyle: 'medium', timeStyle: 'short', hourCycle: 'h23',
-  }).format(date) + `（${timezone}）`
-}
 
 function sourceLink(value: string) {
   try {
@@ -132,17 +121,15 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
                 {inbox.items.map(notice => {
                   const noticeTitle = notice.title.split(' · ').map(chinese).join(' · ')
                   const dateOnly = calendarDatePattern.test(notice.due_at)
-                  const date = notificationDate(notice.due_at, inbox.settings.timezone)
                   const source = sourceLink(notice.source_url)
                   const needsReview = notice.kind === 'source_review'
                   const status = needsReview ? t("上次记录的日期，来源需核对") : notice.kind === 'deadline_due'
                     ? kindCopy.deadline_due : kindCopy[notice.kind] + (dateOnly ? t("日期") : t("时间"))
                   const funding = notice.event === 'funding_application'
-                  const calendarNote = dateOnly && (notice.source_calendar_timezone
-                    ? t("具体时间未确认 · 来源时区 {0}", notice.source_calendar_timezone) : t("具体时间和时区未确认"))
                   let remaining: string | null = null
                   if (notice.kind === 'deadline_due') {
-                    if (!dateOnly) remaining = notice.days_remaining === 0 ? t("今天截止") : t("还有 {0} 天", notice.days_remaining)
+                    if (!dateOnly) remaining = notice.days_remaining === 0 ? t("今天截止")
+                      : notice.days_remaining === 1 && currentLanguage() === 'en' ? '1 day left' : t("还有 {0} 天", notice.days_remaining)
                     else if (notice.days_remaining > 0) remaining = notice.source_calendar_timezone
                       ? t("距记录的截止日期还有 {0} 天", notice.days_remaining)
                       : t("距记录的截止日期约 {0} 天", notice.days_remaining)
@@ -153,7 +140,7 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
                   return <li key={notice.id} className={styles.notice}>
                     <p className={styles.meta}>{funding && t("资助申请 · ")}{status} · {notice.read ? t("已读") : t("未读")}</p>
                     <h3 tabIndex={-1}>{noticeTitle}</h3>
-                    {date && <p><time dateTime={notice.due_at}>{date}</time>{remaining && ` · ${remaining}`}{calendarNote && ` · ${calendarNote}`}</p>}
+                    <NotificationTime notice={notice} timezone={inbox.settings.timezone} remaining={remaining} className={styles.meta}/>
                     <div className={styles.actions}>
                       <button type="button" className="primary-button" aria-disabled={n.pending}
                         aria-label={`${openLabel}：${noticeTitle}`} onClick={() => closeAfterNavigation(notice)}>{openLabel}</button>
@@ -294,7 +281,7 @@ export function SavedDeadlineWatch({id, notifications: n}: {id: string; notifica
   const available = n.inbox !== null && !n.readError
   const watching = n.inbox?.watched_saved_ids.includes(id) ?? false
   const tracked = n.inbox?.items.find(notice => notice.saved_id === id)
-  const trackedDate = tracked && n.inbox ? notificationDate(tracked.due_at, n.inbox.settings.timezone) : null
+  const trackedDate = tracked && n.inbox ? reminderTime(tracked.due_at, n.inbox.settings.timezone) : null
   const trackedSource = tracked ? sourceLink(tracked.source_url) : null
   return <div className={styles.watch}>
     {available ? <button type="button" className="outline-button" aria-label={t("日期提醒")} aria-pressed={watching}

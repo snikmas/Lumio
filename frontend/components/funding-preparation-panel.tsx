@@ -2,7 +2,7 @@
 
 import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
-import {t, localizedLabels} from '../lib/language'
+import {t, localizedLabels, currentLanguage} from '../lib/language'
 import {AcademicName, useAcademicLabel} from '@/lib/academic-names'
 import {catalogueText, intakeLabel} from '../lib/catalogue-display'
 import {useCallback, useEffect, useId, useRef, useState} from 'react'
@@ -166,7 +166,7 @@ export function FundingPreparationPanel({opportunityId, workspace, openDetails =
 
   const requirements = record?.snapshot.catalogue.requirements ?? []
   const documentRequirements = requirements.filter(item => item.document_kind !== null)
-  const localOriginals = workspace.documents.filter(document => 'mode' in document && document.mode === 'local')
+  const localOriginals = workspace.documents.filter(document => document.mode === 'local' && document.format == null)
   return <section aria-labelledby={headingId} className={styles.panel}>
     <h3 id={headingId} ref={heading} tabIndex={-1}>{t("资助申请准备")}</h3>
     {!sourceCurrent && <div className="connection-notice" role="alert">
@@ -340,7 +340,7 @@ function Checklist({requirements, record, review, documents = []}: {
       {record.document_links?.filter(link => link.requirement_id === requirement.requirement_id).map(link => {
         const original = documents.find(document => document.document_id === link.document_id && document.version === link.document_version)
         return <p key={link.document_id} className={styles.linkedDocument}>
-          {t("本地已关联 ·")} {original ? original.display_name || original.filename : <code>{link.document_id}</code>} · v{link.document_version}
+          {t("本地已关联 ·")} {original ? original.display_name || original.filename : (currentLanguage() === 'en' ? 'Original unavailable' : '原件暂不可用')} · v{link.document_version}
           {original && <a href={`/api/documents/${encodeURIComponent(link.document_id)}/download`}>{t("下载原件")}</a>}
         </p>
       })}
@@ -383,6 +383,10 @@ function DocumentAssociation({requirements, documents, linkDocument}: {
         {document.display_name || document.filename} · v{document.version}
       </option>)}
     </select>
+    {requirement && !originals.length && <p role="status">{currentLanguage() === 'en'
+      ? 'Upload a matching original in Profile → Documents, then return here to link it.'
+      : '请先在“我的资料 → 文档”上传对应类型的原件，再回到此处关联。'}</p>}
+    {selected && <p>{selected.display_name || selected.filename} · v{selected.version}</p>}
     <button className="outline-button" type="submit" disabled={!selected}>{t("保存本地关联")}</button>
   </form>
 }

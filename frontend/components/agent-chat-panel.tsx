@@ -14,6 +14,7 @@ import {chatDate, messageTime} from '@/lib/assistant-history'
 import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
+import type {WorkspacePage} from '@/lib/use-workspace-navigation'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
@@ -22,6 +23,8 @@ import styles from './agent-chat-panel.module.css'
 import presentation from './pen-workspace.module.css'
 
 type Props = {
+  page?: WorkspacePage
+  funding?: boolean
   avatar: AssistantAvatar
   workspace: Workspace
   journeyApplications: readonly HomeJourneyApplication[]
@@ -37,9 +40,42 @@ type Props = {
   onAttach?: () => void
 }
 
+const suggestions:Partial<Record<WorkspacePage, [string,string][]>>={
+  '写作': [
+    ['How can I structure a personal statement?', '如何组织个人陈述？'],
+    ['Help me turn an experience into a specific example', '帮我把一段经历写成具体的例子'],
+    ['What should I check before sharing a draft?', '分享草稿前需要核对什么？'],
+  ],
+  '我的资料': [
+    ['Which profile facts matter for matching?', '哪些个人资料对项目匹配很重要？'],
+    ['How should I explain my grading scale?', '如何说明我的评分制度？'],
+    ['Which experiences should I include?', '我应该填写哪些经历？'],
+  ],
+  '文档': [
+    ['How can I organise evidence for several applications?', '怎样为多份申请整理证明材料？'],
+    ['What should I check on my transcript?', '需要核对成绩单的哪些内容？'],
+  ],
+  '审阅': [
+    ['How should I prioritise feedback?', '如何确定修改意见的优先级？'],
+    ['How can I check whether a claim needs evidence?', '怎么判断哪些内容需要证明材料？'],
+  ],
+}
+function starterQuestions(page?:WorkspacePage,funding?:boolean){
+  const choices=funding?[
+    ['What can a scholarship leave uncovered?', '奖学金可能不包含哪些费用？'],
+    ['How do I check funding eligibility?', '怎么核实奖学金申请资格？'],
+    ['Help me compare two awards', '帮我比较两个奖学金项目'],
+  ]:(page&&suggestions[page])??[
+    ['What should I do next?', '我下一步该做什么？'],
+    ['Compare the courses I saved', '对比我收藏的项目'],
+    ['Which deadline is closest?', '最近的截止日期是哪个？'],
+  ]
+  return choices.map(pair=>pair[currentLanguage()==='en'?0:1])
+}
+
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onAttach}: Props) {
+export default function AgentChatPanel({page,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onAttach}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -396,15 +432,13 @@ export default function AgentChatPanel({avatar, workspace: w, open, onOpenChange
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
         {!w.chat?.messages.length&&!w.busy&&<div className={presentation.wrenWelcome}>
-          <img src="/workspace/art/scout.webp" alt=""/>
+          <CompanionArt avatar={avatar} className="assistant-welcome-avatar"/>
           <div className={styles.messageLabel}>{t(ASSISTANT_NAME)}</div>
           <h2>{currentLanguage()==='en'?'A little room to think.':'留一点思考的空间。'}</h2>
           <p>{currentLanguage()==='en'?'Ask about a programme, a requirement or your next step. Choose the application in this chat before using its records.':'你可以问项目、要求或下一步。在对话中选择申请后，再使用其记录。'}</p>
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
           <div className="assistant-suggestions" role="group" aria-label={currentLanguage()==='en'?'Starter questions':'可以这样开始'}>
-            {(currentLanguage()==='en'
-              ? ['What should I do next?', 'Compare the courses I saved', 'Which deadline is closest?']
-              : ['我下一步该做什么？', '对比我收藏的项目', '最近的截止日期是哪个？']).map(prompt =>
+            {starterQuestions(page,funding).map(prompt =>
               <button type="button" key={prompt} disabled={blocked || w.busy} onClick={() => void submitMessage(prompt)}>
                 <span>{prompt}</span><ArrowRight size={13} aria-hidden/>
               </button>)}

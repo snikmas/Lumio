@@ -2,7 +2,7 @@
 .panel summary { cursor: pointer; font-weight: 600; padding-block: .65rem; }
 .content { padding-block: .5rem; }
 .content label { display: grid; gap: .4rem; margin-block: .9rem; }
-.content input:not([type=checkbox]), .content select { box-sizing: border-box; width: 100%; min-width: 0; padding: .65rem; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
+.content input:not([type=checkbox]), .content select, .content textarea { box-sizing: border-box; width: 100%; min-width: 0; padding: .65rem; color: inherit; background: var(--card); border: 1px solid var(--border); border-radius: 8px; }
 .content .check { display: flex; align-items: flex-start; gap: .65rem; }
 .check input { flex: 0 0 auto; margin-top: .25rem; }
 .content fieldset { min-width: 0; border: 0; padding: 0; }

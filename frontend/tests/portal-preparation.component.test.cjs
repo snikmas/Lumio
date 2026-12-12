@@ -31,6 +31,7 @@ const bundle = browserBundle(`
   const {createRoot} = require('react-dom/client')
   const pen = require('../components/pen-workspace.module.css')
   const {PortalPreparationLauncher,PortalPreparationPanel} = require('../components/portal-preparation.tsx')
+  const {PreparationProvider} = require('../components/preparation-provider.tsx')
   function App() {
     const [selected,select] = React.useState(sessionStorage.getItem('test-selected') || '')
     const [doc,setDoc] = React.useState(${JSON.stringify(original)})
@@ -44,7 +45,7 @@ const bundle = browserBundle(`
         React.createElement('option',{value:'${other}'},'Other university · 2028 · Admission'))),
       selected&&React.createElement(PortalPreparationPanel,{key:selected,application:{application_id:selected,version:1,draft:{}},documents:[doc],onUpdated:()=>{}})))
   }
-  createRoot(document.getElementById('root')).render(React.createElement(App))
+  createRoot(document.getElementById('root')).render(React.createElement(PreparationProvider,null,React.createElement(App)))
 `,path.join(root,'tests/portal-preparation-entry.cjs'))
 
 function initial() {
@@ -363,4 +364,92 @@ test('HIT creation does not dispatch when its recovery identity cannot be retain
     assert.equal(requests.filter(r=>r.path==='/api/portal-pilot/applications').length,0)
     assert.equal(await page.getByRole('button',{name:'Recover earlier creation request',exact:true}).isEnabled(),true)
   })
+})
+
+test('HIT edits survive collapse and switching, never restore confirmations, and can be discarded', async () => {
+  await scenario(async ({page, requests}) => {
+    await create(page)
+    await edit(page)
+    const summary = page.getByText('HIT portal preparation', {exact: true})
+    const name = page.getByLabel('Legal name (match passport)', {exact: true})
+    const selector = page.getByLabel('Selected application', {exact: true})
+    await summary.click()
+    await name.waitFor({state: 'detached'})
+    await summary.click()
+    assert.equal(await name.inputValue(), 'Synthetic Applicant')
+    assert.equal(await page.getByLabel(/^I confirm these applicant details/).isChecked(), false)
+    assert.equal(await page.getByLabel(/^I rechecked the official sources/).isChecked(), false)
+    await selector.selectOption(other)
+    await summary.click()
+    await page.getByText(/This destination and intake are unsupported/).waitFor()
+    assert.equal(await name.count(), 0)
+    await selector.selectOption(id)
+    await summary.click()
+    assert.equal(await name.inputValue(), 'Synthetic Applicant')
+    await page.getByText('Passport · 1 selected', {exact:true}).waitFor()
+    assert.equal(await page.evaluate(() => [sessionStorage, localStorage].some(storage =>
+      Object.values(storage).some(value => /Synthetic Applicant|SYNTH-ONLY/.test(value)))), false)
+    await page.evaluate(() => window.replaceOriginal())
+    const remove = page.getByRole('button', {name: 'Remove unavailable versions'})
+    await remove.waitFor()
+    await page.getByLabel(/^I confirm these applicant details/).check()
+    await page.getByLabel(/^I rechecked the official sources/).check()
+    assert.equal(await page.getByRole('button', {name: 'Save confirmed details'}).isDisabled(), true)
+    await remove.click()
+    await page.getByText('Passport · 0 selected', {exact:true}).waitFor()
+    assert.equal(await page.getByLabel(/^I confirm these applicant details/).isChecked(), false)
+    await page.getByRole('button', {name: 'Reload saved details (discard unsaved edits)'}).click()
+    await page.getByText(/Unsaved edits stay/).waitFor({state: 'hidden'})
+    assert.equal(await name.inputValue(), '')
+    await summary.click()
+    await name.waitFor({state: 'detached'})
+    await summary.click()
+    assert.equal(await name.inputValue(), '')
+    assert.equal(requests.filter(row => row.body.action === 'save').length, 0)
+  }, {width: 390})
+})
+
+test('Chinese portal recovery retains user-entered text and localizes stale versions', async () => {
+  await scenario(async ({page}) => {
+    await create(page)
+    await edit(page)
+    await page.getByText('HIT portal preparation', {exact: true}).click()
+    await page.getByLabel('Legal name (match passport)').waitFor({state: 'detached'})
+    await page.evaluate(() => {
+      document.documentElement.lang = 'zh-CN'
+      window.replaceOriginal()
+    })
+    await page.getByText('哈工大申请系统准备', {exact: true}).click()
+    assert.equal(await page.getByLabel('法定姓名（与护照一致）').inputValue(), 'Synthetic Applicant')
+    await page.getByRole('button', {name: '移除不可用的版本'}).click()
+    await page.getByText('护照 · 0 项已选').click()
+    await page.getByRole('checkbox', {name: /护照.*版本 3/}).waitFor()
+    await page.getByRole('button', {name: /放弃未保存的修改/}).click()
+    await page.getByText(/未保存的修改仅保留/).waitFor({state: 'hidden'})
+    assert.equal(await page.getByLabel('法定姓名（与护照一致）').inputValue(), '')
+  }, {width: 390})
+})
+
+test('stale HIT edits are selectable by keyboard without enabling another save', async () => {
+  await scenario(async ({page, view, requests}) => {
+    await create(page)
+    await edit(page)
+    const summary = page.getByText('HIT portal preparation', {exact: true})
+    await summary.click()
+    await page.getByLabel('Legal name (match passport)').waitFor({state: 'detached'})
+    view().record.revision++
+    await summary.click()
+    const recovered = page.getByRole('textbox', {name: 'Your unsaved details (read only)'})
+    await recovered.focus()
+    await recovered.press('Control+a')
+    assert.ok(await recovered.evaluate(field => document.activeElement === field && field.readOnly
+      && field.selectionStart === 0 && field.selectionEnd === field.value.length))
+    assert.match(await recovered.inputValue(), /Synthetic Applicant/)
+    assert.match(await recovered.inputValue(), /SYNTH-ONLY/)
+    assert.ok(await page.getByRole('button', {name: 'Save confirmed details'}).isDisabled())
+    assert.equal(requests.length, 1)
+    await page.getByRole('button', {name: /Reload saved details/}).click()
+    await recovered.waitFor({state: 'detached'})
+    assert.equal(await page.getByLabel('Legal name (match passport)').inputValue(), '')
+  }, {width: 390})
 })

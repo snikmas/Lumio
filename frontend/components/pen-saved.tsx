@@ -6,6 +6,7 @@ import {PublicName} from '@/lib/academic-names'
 import {nextCatalogueDeadline,type Opportunity,type SavedItem} from '@/lib/catalogue'
 import {currentLanguage} from '@/lib/language'
 import {daysUntil,lengthOf,money,shortDate,tuitionOf} from '@/lib/opportunity-facts'
+import {DeviceLeads, useLeads} from './funding-leads'
 import {LibraryIntro} from './library-intro'
 import styles from './pen-saved.module.css'
 
@@ -38,6 +39,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
   loading: boolean
 }) {
   const byId = new Map(savedItems.map(item => [item.opportunity_id, item]))
+  const {saved: leads, loaded, message} = useLeads()
   const total = counts.all + counts.schools
   const title = kind === 'scholarship' ? copy('Saved scholarships', '收藏的奖学金')
     : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Your shortlist', '收藏')
@@ -75,7 +77,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
     </header>
 
     <nav className={styles.kinds} aria-label={copy('Saved type', '收藏类型')}>
-      {([['all', copy('All saved', '全部'), counts.all + counts.schools],
+      {([['all', copy('All saved', '全部'), total + leads.length],
         ['programme', copy('Courses', '项目'), counts.programme],
         ['scholarship', copy('Scholarships', '奖学金'), counts.scholarship]] as const).map(([value, label, count]) =>
         <button key={value} type="button" aria-pressed={kind === value} className={styles.kind} onClick={() => onKind(value)}>
@@ -85,7 +87,13 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
 
     {loading && <p className={styles.status} role="status">{copy('Reading your saved list…', '正在读取收藏…')}</p>}
 
-    {!loading && total === 0 && <LibraryIntro library="saved"
+    {message && <p role="status">{message}</p>}
+    {kind === 'all' && <DeviceLeads saved={leads} onCompare={onExplore}/>}
+    {!loading && (total + leads.length > 0) && kind !== 'all' && !counts[kind] && <div className={styles.status}>
+      <p>{kind === 'programme' ? copy('No courses saved yet.', '尚未收藏项目。') : copy('No scholarships saved yet.', '尚未收藏奖学金。')}</p>
+      <button type="button" className={styles.ghost} onClick={() => onKind('all')}>{copy('View all saved options', '查看全部收藏')}</button>
+    </div>}
+    {!loading && loaded && total === 0 && !leads.length && <LibraryIntro library="saved"
       title={copy('Save your first option', '收藏第一个选项')}
       description={copy('Use the bookmark in Explore to keep universities, programmes and scholarships together here.', '在探索页点击收藏图标，即可在这里查看大学、项目和奖学金。')}>
       <button type="button" className={styles.primary} onClick={onExplore}>{copy('Explore universities', '去探索大学')} <ArrowRight size={14}/></button>

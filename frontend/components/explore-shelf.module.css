@@ -76,7 +76,7 @@
 .drawer svg{width:18px;height:18px;color:var(--inkC);transition:transform .2s ease}
 .filters[data-open=true] .drawer svg{transform:rotate(180deg)}
 
-.srOnly{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.title{margin:0 0 16px;font:500 34px/1.1 var(--display);color:var(--inkA)}
 
 /* ---------- Toolbar ---------- */
 .main{min-width:0}
@@ -89,7 +89,7 @@
 .shelfPage .search input:not([type='checkbox']){flex:1;min-width:0;border:0;background:none;box-shadow:none;outline:none;
   font:400 12px/1.3 var(--ui);color:var(--inkA)}
 .search input::placeholder{color:var(--inkC)}
-.search:focus-within{border-bottom-color:var(--olive)}
+.search:focus-within{outline:2px solid var(--olive);outline-offset:2px}
 .order{display:flex;align-items:center;gap:5px;font:500 12px/1 var(--ui);letter-spacing:.05em;color:var(--inkC);white-space:nowrap}
 .order select{border:0;background:transparent;font:500 12px/1 var(--ui);color:var(--inkB);padding:3px 0;max-width:132px}
 .order select:hover{color:var(--inkA)}
@@ -172,8 +172,8 @@
 
 /* Readable controls retain their full height in every workspace width. */
 .tools{height:auto;min-height:56px;flex-wrap:wrap;align-items:center;gap:8px 16px}
-.search{flex:1;min-width:200px;width:auto;padding:0;border:0}
-.shelfPage .search input:not([type=checkbox]){min-height:44px;width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--surface);font-size:14px}
+.search{min-width:0;width:100%;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--surface);margin-bottom:12px}
+.shelfPage .search input:not([type=checkbox]){min-height:44px;width:100%;padding:8px 0;border:0;background:transparent;font-size:16px}
 .order select{min-height:44px;padding:8px;font-size:13px}
 .count{font-size:12px;white-space:normal}
 .legend,.fieldLbl,.adv summary{font-size:12px;letter-spacing:.04em}

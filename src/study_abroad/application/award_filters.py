@@ -7,6 +7,7 @@ from decimal import Decimal
 from functools import lru_cache
 from typing import Literal
 
+from study_abroad.domain.models import EvidenceState
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.scholarship_details import ScholarshipDetail
 
@@ -67,6 +68,25 @@ def title_level(title: str) -> str | None:
     if bool(postgraduate) == bool(bachelor):
         return None
     return "postgraduate" if postgraduate else "bachelor"
+
+
+def curated_levels(item: Opportunity) -> frozenset[str]:
+    """Degree scope belongs to the award, independent of applicant eligibility."""
+    award = item.scholarship
+    if not award or award.evidence_state != EvidenceState.SUPPORTED:
+        return frozenset()
+    qualification = award.qualification or item.target.qualification
+    if qualification:
+        return frozenset({"bachelor" if qualification == "bachelor" else "postgraduate"})
+    scope = award.applicable_scope.casefold()
+    if re.search(r"\b(except|excluded?|excluding|ineligible|not|only for)\b", scope):
+        return frozenset()
+    levels: set[str] = set()
+    if re.search(r"\b(bachelor|undergraduate)\b", scope):
+        levels.add("bachelor")
+    if re.search(r"\b(master|phd|doctoral|postgraduate|graduate)\b", scope):
+        levels.add("postgraduate")
+    return frozenset(levels)
 
 
 def curated_deadline(item: Opportunity, today: date) -> date | None:

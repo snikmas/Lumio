@@ -187,13 +187,13 @@
 .source-settings-form{background:transparent;border:0;border-radius:0;padding:0;margin-bottom:26px;box-shadow:none}
 .source-settings-form section+section{border-top:1px solid var(--line);margin-top:18px;padding-top:24px}
 .source-settings-form h2,.settings-section h2{font:500 23px var(--display-font);margin:12px 0 8px}
-.source-settings-form p{font-size:12px;line-height:1.7;color:var(--ink2);margin:4px 0 12px}
+.source-settings-form p{font-size:14px;line-height:1.7;color:var(--ink2);margin:4px 0 12px}
 .source-setting-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
 .source-setting-row:last-child{border:0}
-.source-setting-row h3{font-size:13px;font-weight:600;margin:0}
+.source-setting-row h3{font-size:14px;font-weight:600;margin:0}
 .source-setting-row p{margin-bottom:0}
-.source-setting-row>span,.source-setting-row>select{font-size:12px;max-width:240px;text-align:right;overflow-wrap:anywhere}
-.source-setting-row select{padding:10px 12px;border:1px solid var(--line);border-radius:0;background:transparent}
+.source-setting-row>span,.source-setting-row>select{font-size:14px;max-width:240px;text-align:right;overflow-wrap:anywhere}
+.source-setting-row select{min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:0;background:transparent}
 .settings-grid{gap:20px}
 .settings-section{border:0;border-top:1px solid var(--line);box-shadow:none;border-radius:0;padding:24px 0 4px;background:transparent}
 .settings-section:first-of-type{border-top:0;padding-top:0}

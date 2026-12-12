@@ -17,7 +17,7 @@ export const HomeJourneyTaskSchema = z.union([z.object({
   text: z.string(),
   kind: z.literal('requirement'),
 }), z.object({
-  kind: z.enum(['follow_up', 'submission_review']),
+  kind: z.enum(['follow_up', 'submission_review', 'document_request']),
   requirement_id: z.null(),
   text: z.string(),
 })])
@@ -39,6 +39,7 @@ export const HomeJourneyApplicationSchema = z.object({
     receipt: z.string().nullable(),
     recorded_at: z.string().nullable(),
   }), z.null()]),
+  document_request: z.object({text:z.string(),recorded_at:z.string()}).nullable().optional(),
   follow_up_at: z.string().nullable(),
   result: z.union([z.object({
     text: z.string(),

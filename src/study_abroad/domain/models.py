@@ -17,9 +17,13 @@ from pydantic import (
     ConfigDict,
     Field,
     HttpUrl,
+    SerializerFunctionWrapHandler,
     StringConstraints,
+    model_serializer,
     model_validator,
 )
+
+from study_abroad.domain.json_data import ModelData
 
 NonEmptyText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
@@ -172,6 +176,28 @@ class ScholarshipBenefit(DomainModel):
         return self
 
 
+class FundingRestriction(DomainModel):
+    """An explicit official rule; its phase cannot be inferred from prose."""
+
+    award_key: NonEmptyText
+    intake: NonEmptyText
+    applicant_category: NonEmptyText
+    action: Literal["applying", "accepting", "holding"]
+    scope: Literal["single_university", "all_awards"]
+    text: NonEmptyText
+    evidence_ids: list[UUID] = Field(min_length=1)
+
+
+class FundingDependency(DomainModel):
+    consideration: Literal["automatic", "separate_application", "unknown"] = "unknown"
+    portal_url: HttpUrl | None = None
+    account: NonEmptyText | None = None
+    required_application_number: NonEmptyText | None = None
+    prerequisite: NonEmptyText | None = None
+    deadline_text: NonEmptyText | None = None
+    evidence_ids: list[UUID] = Field(min_length=1)
+
+
 class ScholarshipOpportunity(SourcedDetail):
     """Candidate funding terms, never an award or a funding application."""
 
@@ -183,8 +209,20 @@ class ScholarshipOpportunity(SourcedDetail):
     conditions: list[NonEmptyText] = Field(min_length=1)
     application_method: NonEmptyText
     application_url: HttpUrl | None = None
+    award_key: NonEmptyText | None = None
+    applicant_category: NonEmptyText | None = None
+    funding_restrictions: list[FundingRestriction] = Field(default_factory=list)
+    dependency: FundingDependency | None = None
     consideration_state: Literal["unassessed", "needs_review", "not_applicable", "applicable"]
     note: NonEmptyText
+
+    @model_serializer(mode="wrap")
+    def funding_compatibility_fields(self, handler: SerializerFunctionWrapHandler) -> ModelData:
+        fields: ModelData = handler(self)
+        for key in ("award_key", "applicant_category", "dependency", "funding_restrictions"):
+            if fields.get(key) in (None, []):
+                fields.pop(key, None)
+        return fields
 
 
 class ApplicationDraft(DomainModel):
@@ -236,6 +274,12 @@ class ApplicationDraft(DomainModel):
                 item.evidence_state != EvidenceState.SUPPORTED for item in self.requirements
             ):
                 raise ValueError("Initial requirements need supported evidence")
+        for award in self.scholarships:
+            references = [key for rule in award.funding_restrictions for key in rule.evidence_ids]
+            if award.dependency:
+                references.extend(award.dependency.evidence_ids)
+            if not set(references) <= known_evidence:
+                raise ValueError("Funding rules and dependencies require evidence in this draft")
         return self
 
 

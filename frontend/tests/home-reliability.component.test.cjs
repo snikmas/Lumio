@@ -124,3 +124,47 @@ test('one application shows its action once above the roadmap and opens the exac
     assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'transcript']])
   },{applications:[app],width:320})
 })
+
+test('global next action keeps its target while another roadmap is selected on mobile', {timeout:20000}, async()=>{
+  const waiting=application({stage:'waiting',tasks:[],submission:{state:'institution_acknowledged',provenance:'institution_receipt_entered_by_applicant',receipt:'Synthetic manual receipt',recorded_at:F.checkedAt}})
+  const preparing=application({application_id:'preparing',stage:'prepare',submission:null,target:{...waiting.target,institution:'Eastport'},tasks:[{kind:'requirement',requirement_id:'transcript',text:'Upload the Eastport transcript'}]})
+  const scholarship=application({application_id:'funding',application_kind:'scholarship',scholarship_name:'Eastport scholarship',stage:'prepare',tasks:[],submission:null})
+  const closed=application({application_id:'closed',stage:'result',closed:true,tasks:[],result:{text:'Decision recorded',recorded_at:F.checkedAt}})
+  await inHome(async({page})=>{
+    const overview=page.getByRole('region',{name:'Application overview'})
+    await overview.getByText('2 ongoing admissions · 1 funding application · 0 saved options',{exact:true}).waitFor()
+    await overview.getByText('Admission · Waiting',{exact:true}).waitFor()
+    await overview.getByText('Funding · Preparing',{exact:true}).waitFor()
+    await overview.getByText('Admission · Result recorded',{exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Upload the Eastport transcript',exact:true}).waitFor()
+    await page.getByRole('combobox',{name:'Active application',exact:true}).selectOption(waiting.application_id)
+    await page.getByRole('heading',{name:'Upload the Eastport transcript',exact:true}).waitFor()
+    await page.getByRole('button',{name:'Continue my application',exact:true}).focus();await page.keyboard.press('Enter')
+    assert.deepEqual(await page.evaluate(()=>window.opened),[['preparing','transcript']])
+    assert.equal(await page.getByRole('combobox',{name:'Active application',exact:true}).inputValue(),waiting.application_id)
+    assert.equal(await overview.getByRole('listitem').count(),4)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true)
+  },{applications:[waiting,preparing,scholarship,closed],width:320})
+})
+
+test('an explicit document request on a waiting record surfaces without changing another record', {timeout:20000},async()=>{
+  const first=application({stage:'waiting',submission:{state:'applicant_reported',provenance:'applicant_report',receipt:null,recorded_at:F.checkedAt},tasks:[{kind:'document_request',requirement_id:null,text:'Provide the requested certified translation'}],document_request:{text:'Provide the requested certified translation',recorded_at:F.checkedAt}})
+  const second=application({application_id:'second',tasks:[],submission:null})
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'Provide the requested certified translation',exact:true}).waitFor()
+    const overview=page.getByRole('region',{name:'Application overview'})
+    await overview.getByText('Admission · Document requested',{exact:true}).waitFor()
+    await overview.getByText('Admission · Preparing',{exact:true}).waitFor()
+    await page.getByRole('button',{name:'Continue my application',exact:true}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[first.application_id,undefined]])
+  },{applications:[first,second],width:390})
+})
+
+test('closed results stay visible while discovery remains the next step', {timeout:20000},async()=>{
+  const app=application({stage:'result',closed:true,tasks:[],result:{text:'Synthetic decision',recorded_at:F.checkedAt}})
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'Explore your next options',exact:true}).waitFor()
+    await page.getByRole('button',{name:'Explore programmes',exact:true}).waitFor()
+    await page.getByRole('region',{name:'Application overview'}).getByText('Admission · Result recorded',{exact:true}).waitFor()
+  },{applications:[app]})
+})

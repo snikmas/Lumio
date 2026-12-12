@@ -62,7 +62,12 @@ class LifecycleUpdate(Input):
     action_id: UUID
     expected_version: int = Field(ge=1, strict=True)
     operation: Literal[
-        "applicant_reported", "institution_acknowledged", "follow_up", "result", "award_phase"
+        "applicant_reported",
+        "institution_acknowledged",
+        "follow_up",
+        "result",
+        "award_phase",
+        "document_request",
     ]
     value: Annotated[str, Field(max_length=1000)] | bool | None
 

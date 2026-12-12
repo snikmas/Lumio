@@ -1,5 +1,7 @@
 'use client'
 
+import {FundingRulesPanel} from './funding-rules-panel'
+
 import * as responses from '@/lib/response-schemas'
 import { AcademicName,OriginalAcademicNames,useApplicationLabel,useWorkflowLabel,useAcademicLabel } from '@/lib/academic-names'
 import { intakeLabel } from '../lib/catalogue-display'
@@ -330,6 +332,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         </aside>
       </div>
       <ProfileSnapshot workspace={w} />
+      {application.draft.application_kind === 'scholarship' && <FundingRulesPanel key={application.application_id} applicationId={application.application_id} revision={application.version}/>}
       <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents} onUpdated={() => void w.refresh()} reviewReference={focus?.kind==='portal_review'?focus.reference:undefined} />
     </>}
   </div>

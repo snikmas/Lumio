@@ -331,3 +331,45 @@ def test_adapter_programming_failure_retains_unknown_outcome_and_redacted_locati
     assert "submit:" in caplog.text
     assert "SYNTHETIC-PRIVATE-DOCUMENT" not in caplog.text
     assert "SYNTHETIC-PRIVATE-DOCUMENT" not in result.detail
+
+
+def test_serialized_legacy_scholarships_keep_package_digest_and_new_terms_are_bound(ready):
+    from study_abroad.application.workflow_policy import package_digest
+    from study_abroad.domain.models import ScholarshipOpportunity
+
+    service, application_id, _ = ready
+    package = service.prepare_submission_review(application_id)
+    package.draft.scholarships = [
+        ScholarshipOpportunity.model_validate(
+            {
+                "name": "Synthetic legacy award",
+                "qualification": "master",
+                "benefits": [{"description": "Synthetic benefit", "period": "programme"}],
+                "conditions": ["Synthetic condition"],
+                "application_method": "Synthetic handoff",
+                "consideration_state": "unassessed",
+                "note": "Synthetic hash regression only",
+                "applicable_scope": "Synthetic scope",
+                "evidence_state": "supported",
+                "evidence_ids": [package.draft.evidence[0].evidence_id],
+            }
+        )
+    ]
+    payload = package.model_dump(mode="json", exclude={"digest"})
+    payload["draft"].pop("source_gaps", None)
+    for award in payload["draft"]["scholarships"]:
+        for key in ("award_key", "applicant_category", "funding_restrictions", "dependency"):
+            award.pop(key, None)
+    payload["digest"] = hashlib.sha256(
+        json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    ).hexdigest()
+    with service.records.transaction() as tx:
+        row = tx.session.get(WorkflowRecordRow, ("package", package.package_id))
+        row.payload = payload
+    restored = ReviewPackage.model_validate_json(json.dumps(payload))
+    assert package_digest(restored) == payload["digest"]
+    approval = service.approve_submission(package.package_id, package.package_version)
+    assert approval.package_digest == payload["digest"]
+    assert restored.draft.scholarships
+    restored.draft.scholarships[0].award_key = "Synthetic changed award identity"
+    assert package_digest(restored) != payload["digest"]

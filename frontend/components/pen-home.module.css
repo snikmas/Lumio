@@ -253,3 +253,17 @@
   .heroCopy{padding-bottom:12px}
 }
 .stop[data-state="untracked"] .node { color: var(--ink3); background: var(--paper); }
+
+.applications{margin-top:22px;overflow-wrap:anywhere}
+.applicationHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.applicationHeading h2{font:450 20px/1.3 var(--home-display)}
+.home .applicationCounts{margin-top:5px;font:400 12px/1.5 var(--home-body);color:var(--ink3)}
+.home .applicationCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin-top:12px}
+.applicationCards li{min-width:0;padding:14px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet);font:400 12px/1.5 var(--home-body);color:var(--ink2)}
+.applicationCards li[data-selected=true]{border-color:var(--olive-line)}
+.applicationState{font:550 11px/1.5 var(--home-body);color:var(--olive-deep)}
+.applicationName{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;font:550 14px/1.5 var(--home-body);color:var(--ink)}
+.applicationName svg{flex:none}
+.applicationName:hover{text-decoration:underline;text-underline-offset:3px}
+.applicationCards .quiet{margin-top:5px;min-height:36px}
+.home button:focus-visible,.home select:focus-visible{outline:2px solid var(--olive);outline-offset:3px}

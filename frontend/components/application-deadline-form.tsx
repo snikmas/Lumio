@@ -3,6 +3,7 @@
 import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {t} from '../lib/language'
+import {reminderTime} from '../lib/deadline-display'
 import {intakeLabel} from '@/lib/catalogue-display'
 import {useAcademicLabel} from '@/lib/academic-names'
 import {useEffect, useId, useRef, useState} from 'react'
@@ -107,7 +108,7 @@ function DeadlineFields({view, path, close, confirmed, reload}: {
       {source && <div className="source-evidence">
         <p>{source.excerpt}</p>
         <a href={source.url} target="_blank" rel="noreferrer">{t("查看所选日期来源")}</a>
-        <p>{t("核对时间")} {source.checked_at} · {source.mode === 'fixture' ? t("离线样例来源") : source.mode === 'manual' ? t("操作人手动添加的来源") : t("自动抓取的候选来源")}</p>
+        <p>{t("核对时间")} {reminderTime(source.checked_at, 'UTC') ?? source.checked_at} · {source.mode === 'fixture' ? t("离线样例来源") : source.mode === 'manual' ? t("操作人手动添加的来源") : t("自动抓取的候选来源")}</p>
       </div>}
       <div className={styles.times}>
         <label>{t("截止日期")}<input type="date" required value={date} onChange={event => {setDate(event.target.value); setApproved(false)}}/></label>

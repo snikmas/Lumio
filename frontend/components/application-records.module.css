@@ -92,7 +92,7 @@
 }
 
 .planRow:global(.plan-row) {
-  grid-template-columns: 130px 28px minmax(0, 1fr) 44px;
+  grid-template-columns: minmax(148px, 18%) 28px minmax(0, 1fr) 44px;
   overflow-wrap: anywhere;
 }
 
@@ -109,6 +109,24 @@
   color: var(--foreground);
 }
 
+.planActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.planActions form {
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.planRow :global(.plan-date) {
+  display: grid;
+  gap: 4px;
+}
+
 @container (max-width: 620px) {
   .recordOverview {
     grid-template-columns: minmax(0, 1fr);
@@ -123,12 +141,27 @@
   }
 
   .planRow:global(.plan-row) {
-    grid-template-columns: 28px minmax(0, 1fr) 40px;
+    grid-template-columns: minmax(0, 1fr) 44px;
     gap: 8px;
   }
 
-  .planRow :global(.plan-date) {
+  .planRow :global(.plan-marker) {
+    display: none;
+  }
+
+  .planRow :global(.icon-button) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+  }
+
+  .planTarget {
     grid-column: 1 / -1;
+  }
+
+  .planActions > *, .planActions button {
+    max-width: 100%;
+    white-space: normal;
   }
 }
 

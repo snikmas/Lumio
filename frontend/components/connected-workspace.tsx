@@ -1,5 +1,7 @@
 'use client'
 
+import {reminderTime, sourceTime} from '../lib/deadline-display'
+import {useReminderTimezone} from './preparation-provider'
 import {FundingRulesPanel} from './funding-rules-panel'
 
 import * as responses from '@/lib/response-schemas'
@@ -324,9 +326,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       <div className="application-layout">
         <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label={t("申请要求与来源")}>
           <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>
-          <ManualReviewHistory reviews={detail.manual_reviews || []}/>
-          <GmailApplication key={application.application_id} detail={detail}/>
           <DraftDetails draft={application.draft} savedRecord />
+          <ManualReviewHistory reviews={detail.manual_reviews || []}/>
           <details className={styles.reviews}>
             <summary>{t("人工核对与待处理事项")}</summary>
             <p>{label(applicationStatusText(detail.status.progress))}</p>
@@ -355,6 +356,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           <p className="section-description">{t("需要帮助时，可让助手使用这份申请。")}</p>
         </aside>
       </div>
+      <GmailApplication key={application.application_id} detail={detail}/>
       <ProfileSnapshot workspace={w} />
       {application.draft.application_kind === 'scholarship' && <FundingRulesPanel key={application.application_id} applicationId={application.application_id} revision={application.version}/>}
       <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents} onUpdated={() => void w.refresh()} reviewReference={focus?.kind==='portal_review'?focus.reference:undefined} />
@@ -420,15 +422,17 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
           {item.deadline_source
             ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">{t("查看日期来源")}</a>
             : <a className="plan-source" href={item.target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>}
-          <div><button type="button" className="outline-button" aria-expanded={editing === item.application_id}
+          <div className={styles.planActions}>
+          <button type="button" className="outline-button" aria-expanded={editing === item.application_id}
             onClick={event => {
               if (editing === item.application_id) closeEditor(item.application_id)
               else {
                 opener.current = {applicationId: item.application_id, button: event.currentTarget}
                 setEditing(item.application_id)
               }
-            }}>{item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button></div>
-          {selected && <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>}
+            }}>{item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button>
+          <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>
+          </div>
           {editing === item.application_id && <ApplicationDeadlineForm applicationId={item.application_id} close={() => closeEditor(item.application_id)}
             confirmed={() => {
               closeEditor(item.application_id)
@@ -451,16 +455,18 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
 function Deadline({value, sourceChanged, needsReview, sourceTimezone, passed}: {
   value: string; sourceChanged: boolean; needsReview: boolean; sourceTimezone?: string | null; passed?: boolean
 }) {
-  const zone = value.match(/(Z|[+-]\d{2}:\d{2})$/)?.[0]
-  const timeZone = sourceTimezone ?? (zone ? zone === 'Z' ? 'UTC' : `UTC${zone}` : t("时区待核对"))
-  const seconds = value.match(/T\d{2}:\d{2}:(\d{2})/)?.[1]
-  const localTime = value.slice(11, seconds && seconds !== '00' ? 19 : 16)
+  const reminderZone = useReminderTimezone()
+  const source = sourceTime(value, sourceTimezone)
+  const local = source && reminderZone && reminderZone !== source.zone ? reminderTime(value, reminderZone) : null
   let status = t("已确认时间")
   if (sourceChanged) status = t("来源变化，需复核")
   else if (needsReview) status = t("记录时间，来源需核对")
   else if (passed ?? Date.parse(value) <= Date.now()) status = t("已过记录时间，需复核")
   return <>
-    <time dateTime={value}><strong>{value.slice(0, 10)}</strong><small>{localTime} {timeZone}</small></time>
+    <time dateTime={value}><strong>{source?.date ?? value}</strong>
+      {source && <small>{source.time} {source.zone || t("时区待核对")}</small>}
+    </time>
+    {local && <small>{currentLanguage() === 'en' ? 'Reminder time' : '提醒时间'} · {local}</small>}
     <small>{status}</small>
   </>
 }

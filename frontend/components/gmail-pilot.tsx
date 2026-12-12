@@ -4,6 +4,8 @@ import * as responses from '@/lib/response-schemas'
 import {useCallback, useEffect, useId, useState} from 'react'
 import {api, ApiError, json, type Detail} from '@/lib/workspace-api'
 import {applicationLabel, selectedAwardName} from '@/lib/application-label'
+import {copy} from '../lib/preparation-labels'
+import {usePreparationDrafts, type InquiryEdit} from './preparation-provider'
 import styles from './gmail-pilot.module.css'
 
 
@@ -17,12 +19,12 @@ type Evidence = responses.ResponseOf<typeof responses.GmailEvidenceSchema>
 
 
 type MailView = responses.ResponseOf<typeof responses.GmailMailViewSchema>
-const when = (value:number|null|undefined) => value ? new Date(value * 1000).toLocaleString() : 'Not checked yet'
-const connectionLabels:Record<string,string> = {
-  connected:'Connected', disconnected:'Not connected', connecting:'Connection needs to finish or be removed',
+const when = (value:number|null|undefined) => value ? new Date(value * 1000).toLocaleString() : copy("Not checked yet", "尚未检查")
+const connectionLabels = (): Record<string, string> => ({
+  connected:copy('Connected','已连接'), disconnected:copy('Not connected','未连接'), connecting:'Connection needs to finish or be removed',
   disconnecting:'Stopping access — a request is finishing', gmail_reconnect_required:'Reconnect to check or send mail',
-  gmail_secure_store_locked:'Password keyring is locked', gmail_secure_store_unavailable:'Password keyring is unavailable',
-}
+  gmail_secure_store_locked:'Password keyring is locked', gmail_secure_store_unavailable:copy('Password keyring is unavailable','密码钥匙环不可用'),
+})
 const monitoringLabels:Record<string,string> = {
   monitoring:'Checking replies', stopped:'Reply checks stopped', stopping:'Stopping reply checks — a request is finishing',
   needs_reauthorization:'Not being checked — confirm access again', archived:'Not being checked — application archived',
@@ -68,7 +70,7 @@ function errorText(error:unknown) {
   return error instanceof ApiError ? guidance[error.code] ?? 'Mail is temporarily unavailable. Check the connection and saved inquiry before trying again.'
     : 'Could not check the saved mail records. No send is retried automatically.'
 }
-const connectionLabel = (status:Status|null) => status ? connectionLabels[status.state] ?? 'Connection needs attention' : 'Checking connection…'
+const connectionLabel = (status:Status|null) => status ? connectionLabels()[status.state] ?? copy("Connection needs attention", "需要检查连接") : copy("Checking connection…", "正在检查连接…")
 
 export function GmailSettings() {
   const [status,setStatus] = useState<Status|null>(null)
@@ -129,10 +131,10 @@ export function GmailSettings() {
   }
   const activeAuthorization=authorization&&status?.state!=='connected'&&
     status?.oauth_flow?.id===authorization.flow_id&&Date.now()<authorization.expires_at*1000
-  return <section className={`settings-section ${styles.panel}`} aria-label="Gmail connection">
-    <h2>Gmail inquiries & replies</h2>
-    <p>Connect one account to send reviewed university inquiries and check only the conversations you choose. Your inbox is not scanned. Stored incoming messages and mailbox evidence are not included in assistant context; outgoing drafts can use text you consent to share in chat.</p>
-    <p role="status">{checking?'Checking connection…':connectionError?'Connection check failed':connectionLabel(status)}{status?.account && ` · ${status.account}`}. Last complete reply check: {when(status?.last_successful_check)}.</p>
+  return <section className={`settings-section ${styles.panel}`} aria-label={copy("Gmail connection", "Gmail 连接")}>
+    <h2>{copy("Gmail inquiries & replies", "Gmail 咨询和回复")}</h2>
+    <p>{copy("Connect one account to send reviewed university inquiries and check only the conversations you choose. Your inbox is not scanned. Stored incoming messages and mailbox evidence are not included in assistant context; outgoing drafts can use text you consent to share in chat.", "连接一个账号，用于发送核对过的院校咨询邮件，且只检查你选定的会话。系统不会扫描收件箱，也不会将收到的邮件或邮箱记录加入助手上下文。发件草稿可使用你同意在聊天中分享的文字。")}</p>
+    <p role="status">{checking?copy("Checking connection…", "正在检查连接…"):connectionError?copy("Connection check failed", "连接检查失败"):connectionLabel(status)}{status?.account && ` · ${status.account}`}{copy(". Last complete reply check:", " · 上次完成回复检查")} {when(status?.last_successful_check)}</p>
     {status?.monitoring_problem && <p role="alert">
       Reply monitoring delayed since {when(status.monitoring_failed_at)}. {
         status.monitoring_problem === 'internal'
@@ -149,23 +151,23 @@ export function GmailSettings() {
     {status?.local_removal==='failed' && <p>The saved connection could not be removed. Unlock the password keyring and retry disconnecting before reconnecting.</p>}
     {status?.revocation==='revoked' && <p>Google confirmed project access was revoked.</p>}
     {status?.revocation==='failed' && <p>Google revocation was not confirmed. Local removal is shown separately; review Google Account permissions if needed.</p>}
-    <label>Expected Gmail address<input type="email" disabled={busy} value={account} onChange={event=>{setAccount(event.target.value);if(authorization)void cancelConnection()}} autoComplete="off"/></label>
+    <label>{copy("Expected Gmail address", "要连接的 Gmail 邮箱")}<input type="email" disabled={busy} value={account} onChange={event=>{setAccount(event.target.value);if(authorization)void cancelConnection()}} autoComplete="off"/></label>
     <div className={styles.actions}>
-      <button className="primary-button" disabled={busy||!account||status?.state==='connected'} onClick={()=>void action('connect')}>{status?.account?'Reconnect Gmail':'Connect Gmail'}</button>
-      <button className="outline-button" disabled={busy||checking} onClick={()=>void refresh()}>Refresh connection</button>
-      <button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void action('check')}>Check replies now</button>
+      <button className="primary-button" disabled={busy||!account||status?.state==='connected'} onClick={()=>void action('connect')}>{status?.account?copy("Reconnect Gmail", "重新连接 Gmail"):copy("Connect Gmail", "连接 Gmail")}</button>
+      <button className="outline-button" disabled={busy||checking} onClick={()=>void refresh()}>{copy("Refresh connection", "刷新连接")}</button>
+      <button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void action('check')}>{copy("Check replies now", "立即检查回复")}</button>
     </div>
-    {activeAuthorization&&<div><p><a href={authorization.authorization_url} target="_blank" rel="noreferrer">Continue in Google’s browser consent screen</a>. This one-use link expires in five minutes. Return here and refresh after consent.</p><button className="outline-button" disabled={busy} onClick={()=>void cancelConnection()}>Cancel Google connection</button></div>}
+    {activeAuthorization&&<div><p><a href={authorization.authorization_url} target="_blank" rel="noreferrer">{copy("Continue in Google’s browser consent screen", "前往 Google 页面授权")}</a>. This one-use link expires in five minutes. Return here and refresh after consent.</p><button className="outline-button" disabled={busy} onClick={()=>void cancelConnection()}>{copy("Cancel Google connection", "取消 Google 连接")}</button></div>}
     {error && <p role="alert">{error}</p>}
     {status?.oauth_error && <p role="alert">{guidance[status.oauth_error]??'Google connection did not finish. Start a fresh connection from Settings.'}</p>}
-    <p>Google grants <strong>gmail.readonly (restricted, account-wide mail and settings views)</strong> and <strong>gmail.send (sensitive, send as you)</strong>. Lumio restricts its own reads to your chosen application conversations. Every outgoing email needs separate approval.</p>
-    <details><summary>Disconnect and privacy</summary>
+    <p>{copy("Google grants ", "Google 将授予以下权限 ")}<strong>gmail.readonly {copy("(restricted, account-wide mail and settings views)", "（受限权限，可读取账号下所有邮件和设置）")}</strong> {copy("and", "和")} <strong>gmail.send {copy("(sensitive, send as you)", "（敏感权限，以你的身份发送邮件）")}</strong>{copy(". Lumio restricts its own reads to your chosen application conversations. Every outgoing email needs separate approval.", "。Lumio 只会读取你选定的申请会话。每封发出的邮件都需要单独批准。")}</p>
+    <details><summary>{copy("Disconnect and privacy", "断开连接与隐私")}</summary>
       <p>Reply checks run only while this local service and network are available, with catch-up after wake. No automatic follow-ups, deletion or mailbox changes.</p>
       <label className={styles.check}><input type="checkbox" checked={revoke} onChange={event=>setRevoke(event.target.checked)}/>Also revoke the Google project grant. This can invalidate other clients and scopes of this same Google project, not only Lumio.</label>
       <p>Disconnect first stops pending work. If a request was already admitted, access is shown as stopping until it finishes; retry disconnect to finish removal. No new request starts after disconnect completes. A locked or unavailable Linux password keyring blocks access; there is no file fallback. Backups and copied workspaces require fresh consent.</p>
     </details>
-    <button className="outline-button" disabled={busy} onClick={()=>void action('disconnect')}>{status?.state==='disconnecting'?'Finish disconnecting':'Disconnect Gmail'}</button>
-    <p>Portal status is separate. HIT and ZJU require a non-Gmail registration address; this inquiry service does not promise their registration or decision notices in Gmail.</p>
+    <button className="outline-button" disabled={busy} onClick={()=>void action('disconnect')}>{status?.state==='disconnecting'?copy("Finish disconnecting", "完成断开连接"):copy("Disconnect Gmail", "断开 Gmail 连接")}</button>
+    <p>{copy("Portal status is separate. HIT and ZJU require a non-Gmail registration address; this inquiry service does not promise their registration or decision notices in Gmail.", "院校申请系统状态单独记录。哈工大和浙江大学注册时要求使用非 Gmail 邮箱。此咨询服务不保证 Gmail 会收到注册或录取通知。")}</p>
   </section>
 }
 
@@ -175,9 +177,9 @@ function MailEvidence({item}:{item:Evidence}) {
     <p>{item.application_label} · {item.account}</p>
     <p>From (unverified): {item.from} · Checked {when(item.received_check)}</p>
     <pre>{item.text||'No plain-text message is available here. Open Gmail to review it; active HTML and remote content are not displayed.'}</pre>
-    {item.attachments.length>0 && <ul>{item.attachments.map((file,index)=><li key={index}>{file.filename} · {file.size} bytes · not opened</li>)}</ul>}
+    {item.attachments.length>0 && <ul>{item.attachments.map((file,index)=><li key={index}>{file.filename} · {file.size} {copy("bytes", "字节")} · {copy("not opened", "未打开")}</li>)}</ul>}
     <p>Review the message, then verify any request with the institution before acting.</p>
-    <details><summary>Technical details</summary><p>Application {item.application_id} · conversation {item.thread_id} · message {item.provider_message_id}</p></details>
+    <details><summary>{copy("Technical details", "技术详情")}</summary><p>Application {item.application_id} · conversation {item.thread_id} · message {item.provider_message_id}</p></details>
   </article>
 }
 
@@ -187,12 +189,24 @@ export function GmailNotifications() {
   const refresh=useCallback(async()=>{try {setItems(await api('/gmail/notifications', responses.GmailEvidenceListSchema));setError('')} catch(error) {setError(errorText(error))}},[])
   useEffect(()=>{void refresh();const timer=setInterval(()=>void refresh(),30_000);return()=>clearInterval(timer)},[refresh])
   async function mark(id:string) {try {setItems(await api(`/gmail/notifications/${id}/read`, responses.GmailEvidenceListSchema,json({})))} catch(error) {setError(errorText(error))}}
-  return <section className={styles.panel} aria-label="Gmail notifications"><h2>University replies</h2>
-    <p>Mail is evidence to review, not an automatic application status change or permission to act.</p>
-    <button className="outline-button" onClick={()=>void refresh()}>Refresh mail notifications</button>
-    {error && <p role="alert">{error}</p>}{items.length===0&&!error&&<p>No unread university replies.</p>}
-    {items.map(item=><div key={item.id}><MailEvidence item={item}/><a href={`#applications/records/${item.application_id}`}>Review this application’s mail</a><button className="outline-button" onClick={()=>void mark(item.id)}>Mark reply read</button></div>)}
+  return <section className={styles.panel} aria-label={copy("Gmail notifications", "Gmail 通知")}><h2>{copy("University replies", "院校回复")}</h2>
+    <p>{copy("Mail is evidence to review, not an automatic application status change or permission to act.", "请自行核实邮件内容。邮件不会自动更改申请状态或授权执行操作。")}</p>
+    <button className="outline-button" onClick={()=>void refresh()}>{copy("Refresh mail notifications", "刷新邮件通知")}</button>
+    {error && <p role="alert">{error}</p>}{items.length===0&&!error&&<p>{copy("No unread university replies.", "没有未读的院校回复。")}</p>}
+    {items.map(item=><div key={item.id}><MailEvidence item={item}/><a href={`#applications/records/${item.application_id}`}>{copy("Review this application’s mail", "核对这份申请的邮件")}</a><button className="outline-button" onClick={()=>void mark(item.id)}>{copy("Mark reply read", "将回复标为已读")}</button></div>)}
   </section>
+}
+
+function blankInquiry(): InquiryEdit {
+  return {question: '', recipient: '', subject: '', body: '', attachments: [], editing: null}
+}
+
+function editableInquiry(draft: Draft): InquiryEdit {
+  return {
+    question: draft.question, recipient: draft.recipient, subject: draft.subject, body: draft.body,
+    attachments: draft.attachments.map(({document_id, version}) => ({document_id, version})),
+    editing: {draft_id: draft.draft_id, revision: draft.revision},
+  }
 }
 
 export function GmailApplication({detail}:{detail:Detail}) {
@@ -205,12 +219,13 @@ export function GmailApplication({detail}:{detail:Detail}) {
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const [selected,setSelected]=useState<Draft|null>(null)
-  const [editing,setEditing]=useState<Draft|null>(null)
-  const [question,setQuestion]=useState('')
-  const [recipient,setRecipient]=useState('')
-  const [subject,setSubject]=useState('')
-  const [body,setBody]=useState('')
-  const [files,setFiles]=useState<string[]>([])
+  const {inquiries} = usePreparationDrafts()
+  const [compose, setCompose] = useState(() => inquiries.get(app.application_id) ?? blankInquiry())
+  const [dirty, setDirty] = useState(() => inquiries.has(app.application_id))
+  const {question, recipient, subject, body, attachments, editing} = compose
+  const currentAttachments = attachments.filter(choice => detail.documents.some(file =>
+    file.document_id === choice.document_id && file.version === choice.version))
+  const missingAttachments = currentAttachments.length !== attachments.length
   const [thread,setThread]=useState('')
   const [confirmed,setConfirmed]=useState(false)
   const [correction,setCorrection]=useState('')
@@ -222,7 +237,40 @@ export function GmailApplication({detail}:{detail:Detail}) {
     try {await run();await refresh()} catch(error) {setError(errorText(error))}
     finally {setBusy(false)}
   }
-  function changed(set:(value:string)=>void,value:string) {set(value);setSelected(null)}
+  function changeInquiry(changes: Partial<InquiryEdit>) {
+    const next = {...compose, ...changes}
+    const unsaved = Boolean(next.editing || next.question || next.recipient || next.subject || next.body || next.attachments.length)
+    if (unsaved) inquiries.set(app.application_id, next)
+    else inquiries.delete(app.application_id)
+    setDirty(unsaved)
+    setCompose(next)
+    setSelected(null)
+  }
+  function discardInquiry() {
+    inquiries.delete(app.application_id)
+    setCompose(blankInquiry())
+    setDirty(false)
+    setSelected(null)
+  }
+  async function saveInquiry() {
+    const payload = {
+      action_id: editing?.draft_id ?? crypto.randomUUID(), expected_revision: editing?.revision ?? null,
+      application_version: app.version, question, recipient, subject, body, attachments,
+    }
+    const local = await api(editing ? `${path}/drafts/${editing.draft_id}` : `${path}/drafts`,
+      responses.GmailDraftSchema, json(payload, editing ? 'PUT' : 'POST'))
+    // Leaving during a save must not erase newer edits made after returning.
+    if (inquiries.get(app.application_id) === compose) inquiries.delete(app.application_id)
+    setCompose(editableInquiry(local))
+    setDirty(false)
+    setSelected(local)
+    if (status?.state === 'connected') {
+      const draft = await api(`${path}/drafts/${local.draft_id}/review`, responses.GmailDraftSchema,
+        json({digest: local.digest, revision: local.revision}))
+      setSelected(draft)
+      setCompose(editableInquiry(draft))
+    }
+  }
   async function reviewAction(action:'approve'|'revoke') {
     if(!selected)return
     await act(async()=>setSelected(await api(`${path}/drafts/${selected.draft_id}/${action}`, responses.GmailDraftSchema,json({digest:selected.digest,revision:selected.revision}))))
@@ -237,53 +285,71 @@ export function GmailApplication({detail}:{detail:Detail}) {
   }
   const attempt=view?.attempts.find(row=>row.draft_id===selected?.draft_id)
   const oldMatch=view?.associations?.find(row=>row.thread_id===correction&&row.application_id!==app.application_id)
-  return <section className={styles.panel} aria-label="Application Gmail inquiry">
-    <h2>University inquiry & replies</h2><p>{identity}</p>
-    <p>{connectionLabel(status)}{status?.account&&` · ${status.account}`}. <a href="#settings">Manage Gmail connection</a></p>
-    <p>Prepare an inquiry here or ask the assistant to draft one using consented chat inputs. Local drafting does not need a connected account. This is independent email, not a portal submission or a promise of portal decision notices.</p>
-    <button className="outline-button" disabled={busy} onClick={()=>void act(refresh)}>Check saved mail</button>
+  return <section className={styles.panel} aria-label={copy("Application Gmail inquiry", "申请邮件咨询")}>
+    <h2>{copy("University inquiry & replies", "院校咨询与回复")}</h2><p>{identity}</p>
+    <p>{connectionLabel(status)}{status?.account&&` · ${status.account}`}. <a href="#settings">{copy("Manage Gmail connection", "管理 Gmail 连接")}</a></p>
+    <p>{copy("You can draft locally without Gmail. Sending requires a connected account and your approval. Emailing the university does not submit your application.", "无需连接 Gmail 即可在本机起草邮件。发送前须连接账号并由你批准。咨询院校不会提交申请。")}</p>
+    <button className="outline-button" disabled={busy} onClick={()=>void act(refresh)}>{copy("Check saved mail", "查看已保存的邮件")}</button>
     {error&&<p role="alert">{error}</p>}
-    <button className="outline-button" disabled={busy} onClick={()=>{setSelected(null);setEditing(null);setQuestion('');setRecipient('');setSubject('');setBody('');setFiles([])}}>Start a new inquiry</button>
-    <form onSubmit={event=>{event.preventDefault();void act(async()=>{
-      const payload={action_id:editing?.draft_id??crypto.randomUUID(),expected_revision:editing?.revision??null,application_version:app.version,question,recipient,subject,body,attachments:files.map(id=>({document_id:id,version:detail.documents.find(file=>file.document_id===id)!.version}))}
-      const local=await api(editing?`${path}/drafts/${editing.draft_id}`:`${path}/drafts`, responses.GmailDraftSchema,json(payload,editing?'PUT':'POST'))
-      const draft=status?.state==='connected'?await api(`${path}/drafts/${local.draft_id}/review`, responses.GmailDraftSchema,json({digest:local.digest,revision:local.revision})):local
-      setSelected(draft);setEditing(draft)
-    })}}>
-      <label htmlFor={`${formId}-question`}>Unresolved question</label><textarea id={`${formId}-question`} required maxLength={2000} value={question} onChange={event=>changed(setQuestion,event.target.value)}/>
-      <label>One exact recipient<input type="email" required value={recipient} onChange={event=>changed(setRecipient,event.target.value)}/></label>
-      <label>Subject<input required maxLength={200} value={subject} onChange={event=>changed(setSubject,event.target.value)}/></label>
-      <label htmlFor={`${formId}-body`}>Exact message</label><textarea id={`${formId}-body`} required maxLength={20000} value={body} onChange={event=>changed(setBody,event.target.value)}/>
-      <fieldset><legend>Application attachments</legend>{detail.documents.map(file=><label className={styles.check} key={file.document_id}><input type="checkbox" checked={files.includes(file.document_id)} onChange={event=>{setSelected(null);setFiles(event.target.checked?[...files,file.document_id]:files.filter(id=>id!==file.document_id))}}/>{file.filename} · version {file.version} · {file.size} bytes</label>)}{detail.documents.length===0&&<p>No files linked to this application. Link a document in Documents first.</p>}</fieldset>
-      <button className="outline-button" disabled={busy}>Review inquiry</button>
+    {dirty && <p role="status">{copy("Unsaved inquiry for this application. It stays in this tab until you reload or close it. Review to save a local draft.", "此申请的咨询邮件尚未保存。刷新或关闭标签页后内容会丢失。点击“核对咨询邮件”即可在本机保存草稿。")}</p>}
+    {(dirty || editing || selected) && <button type="button" className="outline-button" disabled={busy} onClick={discardInquiry}>
+      {dirty ? copy("Discard unsaved inquiry edits", "放弃未保存的邮件修改") : copy("Start a new inquiry", "新建咨询邮件")}
+    </button>}
+    <form onSubmit={event => {
+      event.preventDefault()
+      if (!busy && !missingAttachments) void act(saveInquiry)
+    }}>
+      <fieldset disabled={busy} className={styles.composer}>
+        <label htmlFor={`${formId}-question`}>{copy("Unresolved question", "待确认的问题")}</label>
+        <textarea id={`${formId}-question`} required maxLength={2000} value={question} onChange={event => changeInquiry({question: event.target.value})}/>
+        <label>{copy("One exact recipient", "收件人邮箱（仅限一人）")}<input type="email" required value={recipient} onChange={event => changeInquiry({recipient: event.target.value})}/></label>
+        <label>{copy("Subject", "主题")}<input required maxLength={200} value={subject} onChange={event => changeInquiry({subject: event.target.value})}/></label>
+        <label htmlFor={`${formId}-body`}>{copy("Exact message", "完整邮件正文")}</label>
+        <textarea id={`${formId}-body`} required maxLength={20000} value={body} onChange={event => changeInquiry({body: event.target.value})}/>
+        <fieldset><legend>{copy("Application attachments", "申请附件")}</legend>
+          {detail.documents.map(file => <label className={styles.check} key={file.document_id}>
+            <input type="checkbox" checked={currentAttachments.some(choice => choice.document_id === file.document_id)}
+              onChange={event => changeInquiry({attachments: event.target.checked
+                ? [...attachments, {document_id: file.document_id, version: file.version}]
+                : attachments.filter(choice => choice.document_id !== file.document_id)})}/>
+            {file.filename} · {copy("version", "版本")} {file.version} · {file.size} {copy("bytes", "字节")}
+          </label>)}
+          {detail.documents.length === 0 && <p>{copy("No files linked to this application. Link a document in Documents first.", "此申请尚未关联文件。请先在文档库中关联文件。")}</p>}
+          {missingAttachments && <div role="alert">
+            <p>{copy("A selected version is unavailable. Remove it and review the current files before continuing.", "所选的文件版本已不可用。请移除该版本并核对当前文件后再继续。")}</p>
+            <button className="outline-button" type="button" onClick={() => changeInquiry({attachments: currentAttachments})}>{copy("Remove unavailable versions", "移除不可用的版本")}</button>
+          </div>}
+        </fieldset>
+      </fieldset>
+      <button className="outline-button" disabled={busy || missingAttachments}>{copy("Review inquiry", "核对咨询邮件")}</button>
     </form>
-    {view?.drafts.map(row=><button className="outline-button" disabled={busy} key={row.draft_id} onClick={()=>void openReview(row)}>Review saved inquiry: {row.subject}</button>)}
-    {selected&&<section className={styles.evidence} aria-label="Exact email review"><h3>Review this email</h3>
-      <p>{selected.application_label||identity}</p><p>From: {selected.account??'Connect Gmail and reopen this saved inquiry to verify the sending account before approval.'}</p><p>To: {selected.recipient}</p><p>Subject: {selected.subject}</p><pre>{selected.body}</pre>
-      <ul>{selected.attachments.map(file=><li key={file.document_id}>{file.filename} · version {file.version} · {file.size} bytes</li>)}</ul>
-      {!attempt&&<div className={styles.actions}><button className="outline-button" disabled={busy} onClick={()=>{setEditing(selected);setQuestion(selected.question);setRecipient(selected.recipient);setSubject(selected.subject);setBody(selected.body);setFiles(selected.attachments.map(file=>file.document_id));setSelected(null)}}>Edit this inquiry</button><button className="outline-button" disabled={busy||!selected.approved_until} onClick={()=>void reviewAction('revoke')}>Revoke email approval</button></div>}
-      {attempt?<><p role="status">{attempt.state==='sent'?'Sent — Google returned matching send evidence.':'Delivery not confirmed. Do not send this inquiry again.'}</p>{attempt.state==='outcome_unknown'&&<><p>Reconnect with {selected.account} if access expired, then check Sent mail. An absent result or timeout does not prove non-delivery.</p><button className="outline-button" disabled={busy} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/reconcile`, responses.GmailAttemptSchema,json({})))}>Check exact Sent mail</button></>}</>
-        :<><button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>Approve this exact email</button><button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/send`, responses.GmailAttemptSchema,json({digest:selected.digest,revision:selected.revision})))}>Send approved email once</button><p>{selected.approved_until?`Approved until ${when(selected.approved_until)}.`:'Review and approve before sending.'} An edit, changed attachment or application change needs fresh approval.</p></>}
-      <details><summary>Technical details</summary><p>Application {selected.application_id} · version {selected.application_version} · inquiry revision {selected.revision} · fingerprint {selected.digest}</p>{selected.attachments.map(file=><p key={file.document_id}>{file.filename}: SHA-256 {file.sha256}</p>)}{attempt&&<p>Send reference {attempt.provider_message_id??attempt.message_id}</p>}</details>
+    {view?.drafts.map(row=><button className="outline-button" disabled={busy || dirty} key={row.draft_id} onClick={()=>void openReview(row)}>{copy("Review saved inquiry:", "核对已保存的邮件")} {row.subject}</button>)}
+    {selected&&<section className={styles.evidence} aria-label={copy("Exact email review", "核对待发邮件")}><h3>{copy("Review this email", "核对这封邮件")}</h3>
+      <p>{selected.application_label||identity}</p><p>{copy("From:", "发件人")} {selected.account??copy("Connect Gmail and reopen this saved inquiry to verify the sending account before approval.", "请连接 Gmail 并重新打开已保存的邮件，在批准前核实发件账号。")}</p><p>{copy("To:", "收件人")} {selected.recipient}</p><p>{copy("Subject:", "主题")} {selected.subject}</p><pre>{selected.body}</pre>
+      <ul>{selected.attachments.map(file=><li key={file.document_id}>{file.filename} · {copy("version", "版本")} {file.version} · {file.size} {copy("bytes", "字节")}</li>)}</ul>
+      {!attempt&&<div className={styles.actions}><button className="outline-button" disabled={busy} onClick={()=>{changeInquiry(editableInquiry(selected))}}>{copy("Edit this inquiry", "编辑这封咨询邮件")}</button><button className="outline-button" disabled={busy||!selected.approved_until} onClick={()=>void reviewAction('revoke')}>{copy("Revoke email approval", "撤销邮件发送批准")}</button></div>}
+      {attempt?<><p role="status">{attempt.state==='sent'?copy("Sent — Google returned matching send evidence.", "已发送，Google 返回了匹配的发送记录。"):copy("Delivery not confirmed. Do not send this inquiry again.", "发送结果未确认。请勿重复发送。")}</p>{attempt.state==='outcome_unknown'&&<><p>{copy(`Reconnect with ${selected.account} if access expired, then check Sent mail. An absent result or timeout does not prove non-delivery.`, `如果授权过期，请重新连接 ${selected.account}，再核对已发邮件。未找到结果或检查超时均不能证明邮件未发送。`)}</p><button className="outline-button" disabled={busy} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/reconcile`, responses.GmailAttemptSchema,json({})))}>{copy("Check exact Sent mail", "核对已发邮件")}</button></>}</>
+        :<><button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>{copy("Approve this exact email", "批准发送这封邮件")}</button><button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/send`, responses.GmailAttemptSchema,json({digest:selected.digest,revision:selected.revision})))}>{copy("Send approved email once", "发送一次已批准的邮件")}</button><p>{selected.approved_until?`${copy("Approved until", "批准有效期至")} ${when(selected.approved_until)}.`:copy("Review and approve before sending.", "请先核对并批准邮件。")} {copy("An edit, changed attachment or application change needs fresh approval.", "更改邮件、附件或申请后须重新批准。")}</p></>}
+      <details><summary>{copy("Technical details", "技术详情")}</summary><p>Application {selected.application_id} · {copy("version", "版本")} {selected.application_version} · inquiry revision {selected.revision} · fingerprint {selected.digest}</p>{selected.attachments.map(file=><p key={file.document_id}>{file.filename}: SHA-256 {file.sha256}</p>)}{attempt&&<p>Send reference {attempt.provider_message_id??attempt.message_id}</p>}</details>
     </section>}
-    <h3>Conversations & reply checks</h3>
-    {view?.threads.length===0&&<p>No conversation is being checked for this application yet. A reviewed inquiry can start one.</p>}
+    <h3>{copy("Conversations & reply checks", "邮件会话与回复检查")}</h3>
+    {view?.threads.length===0&&<p>{copy("No conversation is being checked for this application yet. A reviewed inquiry can start one.", "此申请尚未跟踪邮件回复。核对咨询邮件后即可开始。")}</p>}
     {view?.threads.map(row=><article className={styles.evidence} key={`${row.account}:${row.generation}:${row.thread_id}`}>
       <p>{row.application_label} · {row.account}</p><p>{monitoringLabels[row.monitoring]??'Reply checks need attention'} · Last complete check: {when(row.last_successful_check)}</p>
       {row.error&&<p>{guidance[row.error]??'Replies could not be checked. Previous messages and check times are preserved.'}</p>}
       <button className="outline-button" disabled={busy||!row.active} onClick={()=>void act(()=>api(`${path}/threads/${encodeURIComponent(row.thread_id)}`, responses.GmailMailViewSchema,{method:'DELETE'}))}>Stop checking replies</button>
       {(row.monitoring==='needs_reauthorization'||row.monitoring==='stopped')&&row.account===status?.account&&<button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:row.thread_id,application_version:app.version,confirmed_application:true})))}>Confirm reply checks for this application</button>}
-      <details><summary>Technical details</summary><p>Conversation {row.thread_id}</p></details>
+      <details><summary>{copy("Technical details", "技术详情")}</summary><p>Conversation {row.thread_id}</p></details>
     </article>)}
-    <details><summary>Add an existing conversation</summary><p>Only add a Gmail conversation you have explicitly identified for {identity}. Lumio does not search your inbox to find it.</p>
-      <label>Gmail conversation ID<input value={thread} onChange={event=>{setThread(event.target.value);setConfirmed(false)}}/></label>
+    <details><summary>{copy("Add an existing conversation", "添加已有会话")}</summary><p>Only add a Gmail conversation you have explicitly identified for {identity}. Lumio does not search your inbox to find it.</p>
+      <label>{copy("Gmail conversation ID", "Gmail 会话编号")}<input value={thread} onChange={event=>{setThread(event.target.value);setConfirmed(false)}}/></label>
       <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/>I confirm this conversation belongs to {identity}, and allow its replies to be checked using {status?.account||'my connected Gmail account'}.</label>
-      <button className="outline-button" disabled={busy||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:thread,application_version:app.version,confirmed_application:true})))}>Confirm conversation</button>
+      <button className="outline-button" disabled={busy||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:thread,application_version:app.version,confirmed_application:true})))}>{copy("Confirm conversation", "确认会话")}</button>
     </details>
-    {!!view?.associations?.some(row=>row.application_id!==app.application_id)&&<details><summary>Correct a conversation match</summary>
-      <label>Conversation to move<select value={correction} onChange={event=>{setCorrection(event.target.value);setConfirmedCorrection(false)}}><option value="">Choose a saved conversation</option>{view.associations.filter(row=>row.application_id!==app.application_id).map(row=><option key={row.thread_id} value={row.thread_id}>Mail for {row.application_label}</option>)}</select></label>
+    {!!view?.associations?.some(row=>row.application_id!==app.application_id)&&<details><summary>{copy("Correct a conversation match", "更正会话关联")}</summary>
+      <label>Conversation to move<select value={correction} onChange={event=>{setCorrection(event.target.value);setConfirmedCorrection(false)}}><option value="">{copy("Choose a saved conversation", "选择已保存的会话")}</option>{view.associations.filter(row=>row.application_id!==app.application_id).map(row=><option key={row.thread_id} value={row.thread_id}>Mail for {row.application_label}</option>)}</select></label>
       {oldMatch&&<><p>From: {oldMatch.application_label}</p><p>To: {identity}</p><label className={styles.check}><input type="checkbox" checked={confirmedCorrection} onChange={event=>setConfirmedCorrection(event.target.checked)}/>Move this conversation and its saved messages from {oldMatch.application_label} to {identity}. Preserve which messages were read.</label>
-        <button className="outline-button" disabled={busy||!confirmedCorrection} onClick={()=>void act(async()=>{await api(`${path}/threads/correct`, responses.GmailMailViewSchema,json({thread_id:oldMatch.thread_id,old_application_id:oldMatch.application_id,old_application_version:oldMatch.application_version,new_application_version:app.version,association_revision:oldMatch.revision,confirmed:true}));setCorrection('');setConfirmedCorrection(false)})}>Correct application match</button></>}
+        <button className="outline-button" disabled={busy||!confirmedCorrection} onClick={()=>void act(async()=>{await api(`${path}/threads/correct`, responses.GmailMailViewSchema,json({thread_id:oldMatch.thread_id,old_application_id:oldMatch.application_id,old_application_version:oldMatch.application_version,new_application_version:app.version,association_revision:oldMatch.revision,confirmed:true}));setCorrection('');setConfirmedCorrection(false)})}>{copy("Correct application match", "更正关联申请")}</button></>}
     </details>}
     {view?.corrections?.map((row,index)=><p key={index}>Conversation moved from {row.old_label} to {row.new_label} on {when(row.at)}. Previous read states were kept.</p>)}
     {view?.messages.map(item=><MailEvidence key={item.id} item={item}/>)}

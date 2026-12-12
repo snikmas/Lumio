@@ -91,6 +91,8 @@ export const ApplicationSchema = z.object({
 })
 
 export const DocumentSchema = z.object({
+  mode: z.enum(['local', 'fixture']).optional(),
+  format: z.enum(['docx', 'pdf', 'txt']).nullable().optional(),
   document_id: z.string(),
   filename: z.string(),
   kind: z.string(),

@@ -315,12 +315,12 @@ def sources() -> list[dict[str, str]]:
         },
         {
             "url": MAJORS,
-            "checked_at": CHECKED_AT.isoformat(),
+            "checked_at": GUIDES_REVIEWED.isoformat(),
             "scope": SCOPE,
             "provenance": "public_official_major_list",
             "excerpt": (
                 "Faculty of Computing / Computer Science and Technology / Chinese-English "
-                "/ 2.5 years (master's major list row 6)."
+                "/ 2.5 years (master's major list, faculty 6, worksheet row 15)."
             ),
         },
         {

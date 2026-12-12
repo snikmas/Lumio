@@ -113,3 +113,15 @@ def test_protected_creation_review_restart_and_strict_no_external_action_contrac
         assert after["handoffs"] == before["handoffs"]
         assert after["approval"]["consumed_at"]
         assert after["handoffs"][-1]["institution_confirmed"] is False
+
+
+def test_programme_evidence_retains_per_source_dates_and_distinct_funding_window() -> None:
+    from study_abroad.application import hit_portal_route as hit
+
+    sources = {s["url"]: s for s in hit.sources()}
+    assert "worksheet row 15" in sources[hit.MAJORS]["excerpt"]
+    assert "31 May 2027" in sources[hit.MASTER_GUIDE]["excerpt"]
+    assert "20 April 2027" in sources[hit.MASTER_GUIDE]["excerpt"]
+    assert sources[hit.REGISTRATION]["checked_at"] != sources[hit.MAJORS]["checked_at"]
+    for item in hit.named_draft("admission").evidence:
+        assert item.checked_at.isoformat() == sources[str(item.url)]["checked_at"]

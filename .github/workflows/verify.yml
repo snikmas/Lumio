@@ -11,18 +11,33 @@ concurrency:
 jobs:
   python:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
       - run: sudo apt-get update && sudo apt-get install -y libseccomp2 python3-pil poppler-utils fontconfig fonts-noto-cjk libreoffice-writer
       - run: uv sync --frozen
-      - run: uv run --frozen ruff check src scripts
-      - run: uv run --frozen mypy src scripts
-      - name: Evaluate offline agent recovery, consent and authority boundaries
-        run: uv run --frozen pytest -q tests/test_offline_journey.py tests/test_agent_gmail_drafts.py tests/test_portal_assistant.py
-      - name: Run remaining Python tests
-        run: uv run --frozen pytest -q --ignore=tests/test_offline_journey.py --ignore=tests/test_agent_gmail_drafts.py --ignore=tests/test_portal_assistant.py
+      - name: Check Python contracts
+        if: matrix.shard == 0
+        run: |
+          uv run --frozen ruff check src scripts
+          uv run --frozen mypy src scripts
+      - name: Test Python including offline model, recovery and consent cases
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          mapfile -t files < <(git ls-files 'tests/test*.py' 'tests/**/test*.py' 'tests/*_test.py')
+          selected=()
+          for ((i=SHARD; i<${#files[@]}; i+=SHARDS)); do
+            selected+=("${files[i]}")
+          done
+          test "${#selected[@]}" -gt 0
+          uv run --frozen pytest -q "${selected[@]}"
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 30

@@ -20,6 +20,17 @@ test('Explore opens HIT preparation, saves once and restores the application pla
     assert.equal(await count(),0,'Requires an empty synthetic workspace')
     const sections=page.getByRole('navigation',{name:'Explore sections'})
     const go=async name=>sections.getByRole('button',{name,exact:true}).click()
+    await go('Scholarships')
+    await page.locator('summary').filter({hasText:'Advanced filters'}).click()
+    const scoped=page.waitForResponse(response=>response.url().includes('award_method=included'))
+    await page.getByRole('button',{name:'Included in admission',exact:true}).click()
+    const matches=(await (await scoped).json()).data
+    assert(matches.total>=3)
+    await page.getByText(matches.total.toLocaleString('en')+' awards match these filters',{exact:true}).waitFor()
+    for(const school of ['Manchester','Nankai','Copernicus']) {
+      await page.locator('article').filter({hasText:school}).first().waitFor()
+    }
+    assert.equal(await count(),0,'Filtering must not create an application')
     await go('Applications')
     await page.getByText('Prepare HIT · 2027 master’s',{exact:true}).click()
     const dates=page.getByText(/Self-financed master's applications/).first()

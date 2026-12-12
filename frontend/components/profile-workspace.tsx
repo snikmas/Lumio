@@ -20,7 +20,7 @@ type SchoolReference,
 import * as responses from '@/lib/response-schemas'
 import type { Workspace } from '@/lib/use-workspace'
 import { api,ApiError,json } from '@/lib/workspace-api'
-import { ArrowRight,Pencil,Upload } from 'lucide-react'
+import { ArrowRight,Pencil,Plus,Upload } from 'lucide-react'
 import { useCallback,useEffect,useRef,useState,type ReactNode } from 'react'
 import { currentLanguage,t } from '../lib/language'
 import { useNotice } from "../lib/use-notice"
@@ -263,30 +263,31 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const stripCells = [
     {label: en ? 'Degree' : '学位', value: degreeName, sub: ''},
     {label: en ? 'Subject' : '专业', value: subjectName, sub: ''},
-    {label: en ? 'Destinations' : '意向地区', value: destinationLine, sub: savedForView?.destination_choices?.length ? (en?`${savedForView.destination_choices.length} countries`:`${savedForView.destination_choices.length} 个地区`):''},
+    {label: en ? 'Destinations' : '意向地区', value: destinationLine, sub: ''},
     {label: en ? 'Intake' : '入学', value: intakeText, sub: ''},
     {label: en ? 'Budget' : '预算', value: budgetAmount, sub: budgetPeriod},
   ]
-  type FactRow = {label:string; value:string; sub?:string; source?:string; tone?:'brand'|'clay'; strong?:boolean; action?:string}
+  type FactRow = {label:string; value:string; sub?:string; source?:string; tone?:'brand'|'clay'; strong?:boolean}
   const recordSource = (documentId?:string|null) => documentId && profile?.documents.some(doc=>doc.document_id===documentId)
     ? (en?'From document':'来自文档') : (en?'Profile record':'资料记录')
+  const degreeResult = [factsFromNotes.degree,factsFromNotes.field,factsFromNotes.cgpa,factsFromNotes.grade].filter(Boolean).join(' · ')
   const educationFacts:FactRow[] = savedForView?.education_records?.length ? savedForView.education_records.flatMap(record=>[
     {label:en?'Institution':'学校',value:record.institution,source:recordSource(record.source_document_id)},
     {label:en?'Degree and result':'学位与成绩',value:[record.degree,record.grade_scale].filter(Boolean).join(' · '),sub:record.dates,source:recordSource(record.source_document_id),strong:true},
     ...(record.relevant_modules?[{label:en?'Relevant modules':'相关课程',value:record.relevant_modules,source:recordSource(record.source_document_id)}]:[]),
   ]) : [
     {label:en?'Institution':'学校',value:chinese(savedForView?.school?.label)||chinese(factsFromNotes.institution),sub:savedSchool?.location.split(' · ').map(part=>t(part)).join(', '),source:savedForView?.school?(conflict?sourceCheck:sourceYou):sourceNotes,tone:conflict?'clay':'brand'},
-    {label:en?'Degree and result':'学位与成绩',value:[factsFromNotes.degree,factsFromNotes.field,factsFromNotes.cgpa,factsFromNotes.grade].filter(Boolean).join(' · '),sub:savedForView?.education||factsFromNotes.span||'',source:sourceNotes,strong:true},
+    {label:en?'Degree and result':'学位与成绩',value:degreeResult,sub:degreeResult ? factsFromNotes.span ?? '' : savedForView?.education ?? '',source:sourceNotes,strong:true},
   ]
   educationFacts.splice(1,0,{label:en?'Prior major':'原专业',value:chinese(savedForView?.prior_major?.label),source:sourceYou})
   const testFacts:FactRow[] = savedForView?.test_scores?.length ? savedForView.test_scores.map(record=>({
     label:record.test_name||record.test_type,
     value:[record.overall,...Object.entries(record.component_scores).map(([key,value])=>`${key}: ${value}`)].filter(Boolean).join(' · '),
     sub:[record.test_date,record.scale].filter(Boolean).join(' · '),source:recordSource(record.source_document_id),strong:true,
-  })) : [{label:en?'Test scores':'考试成绩',value:'',action:en?'Add a score to notes':'在备注中添加成绩'}]
+  })) : []
   const languageFacts:FactRow[] = savedForView?.languages?.length ? savedForView.languages.map(record=>({
     label:record.language,value:[record.level,record.level_note].filter(Boolean).join(' · '),sub:record.certification,source:recordSource(record.source_document_id),
-  })) : [{label:en?'Languages':'语言',value:'',action:en?'Add language notes':'添加语言备注'}]
+  })) : []
   const goalFacts:FactRow[] = [
     {label:en?'Degree and subject':'学位与专业',value:[degreeName,subjectName].filter(Boolean).join(' · '),source:sourceYou},
     {label:en?'Destinations':'意向地区',value:destinationLine,source:sourceYou},
@@ -297,12 +298,14 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     return <div className={styles.rows}>{rows.map((row,index)=><div className={styles.row} key={`${row.label}-${index}`}>
       <span className={styles.rowLabel}>{row.label}</span>
       <span className={styles.rowValue} data-empty={!row.value&&!row.sub}>
-        {row.value ? (row.strong?<b>{row.value}</b>:row.value) : row.sub ? null : row.action ? <><i className={styles.missingDot}/>{notSet}</> : '—'}
+        {row.value ? (row.strong?<b>{row.value}</b>:row.value) : row.sub ? null : '—'}
         {row.sub?<span className={styles.rowSub}>{row.sub}</span>:null}
-        {!row.value&&row.action?<button type="button" className={styles.emptyAction} onClick={()=>setEditingProfile(true)}>{row.action}</button>:null}
       </span>
-      <span className={styles.rowSource} data-tone={row.tone} data-document={row.source===(en?'From document':'来自文档')}>{(row.value||row.sub)?row.source:row.action?(en?'Needs you':'待填写'):''}</span>
+      <span className={styles.rowSource} data-tone={row.tone} data-document={row.source===(en?'From document':'来自文档')}>{(row.value||row.sub)?row.source:null}</span>
     </div>)}</div>
+  }
+  function addNotes(label:string) {
+    return <button type="button" className={styles.emptyAction} onClick={()=>setEditingProfile(true)}>{label}</button>
   }
   function sectionHead(id:string,title:string) {
     return <div className={styles.cardHead}><h2 className={styles.cardTitle} id={id}>{title}</h2><button type="button" className={styles.iconBtn} aria-label={`${en?'Edit':'编辑'} ${title}`} onClick={()=>setEditingProfile(true)}>{en?'Edit':'编辑'}<Pencil size={11} aria-hidden="true"/></button></div>
@@ -325,7 +328,12 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     {readError && <div role="alert" className="connection-notice">{readError} <button className="outline-button" disabled={blocked} onClick={() => void load()}>{t("重新读取资料")}</button></div>}
     {!profile && !readError && <p role="status">{t("正在读取资料…")}</p>}
     {profile && fields && <>
-      {!editingProfile&&<StudioHeading eyebrow={en?'Profile · knowledge library':'个人资料 · 知识库'} title={en?'Your record.':'你的个人记录。'} deck={en?'Check where each fact came from and resolve differences with your notes. Explore, Writing, Review and Funding use this record.':'一份记录，每条信息都有来源——由你填写，或由文档佐证。探索、写作、审阅与资助都会读取这里的资料。'} metric={`${completeness}%`} detail={<>{en?`${8-gaps.length} of 8 facts`:`8 项信息中已填写 ${8-gaps.length} 项`}<br/>{en?`Profile version ${profile.version}`:`资料版本 ${profile.version}`}</>}/>}
+      {!editingProfile&&<StudioHeading
+        title={en?'Your record.':'你的个人记录。'}
+        deck={en?'Check your details and their sources.':'核对个人资料及其来源。'}
+        metric={`${completeness}%`}
+        detail={en?'complete':'资料完整度'}
+      />}
       {tabs?.({Experience:savedForView?.experiences?.length??0,Documents:docCount})}
       <div className={styles.view} hidden={editingProfile}>
         <div className={styles.columns}>
@@ -336,12 +344,12 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
                 {sectionHead('profile-education',en?'Education':'教育背景')}
                 {renderRows(educationFacts)}
                 {savedForView?.education&&<details className={styles.notes}><summary>{en?'Education notes':'教育备注'}</summary><p>{savedForView.education}</p></details>}
-                {conflict&&!conflictDismissed?<div className={styles.conflict} role="alert"><b>{en?'Check':'请核对'}</b><div><p>{en?`Your institution field says ${conflict.field}, while your notes refer to ${conflict.text}. Confirm which institution this record describes.`:`“学校”字段为 ${conflict.field}，备注提及 ${conflict.text}。请核对这条记录所属的学校。`}</p><div className={styles.conflictActions}><button onClick={()=>resolveConflict(conflict.text)}>{en?`Use ${conflict.text}`:`使用 ${conflict.text}`}</button><button onClick={()=>setConflictDismissed(true)}>{en?'Keep my field':'保留我的填写'}</button></div></div></div>:null}
+                {conflict&&!conflictDismissed?<div className={styles.conflict} role="alert"><b>{en?'Check':'请核对'}</b><div><p>{en?`You entered ${conflict.field}. Your notes mention ${conflict.text}. Which school is correct?`:`你填写了 ${conflict.field}，备注提到 ${conflict.text}。请确认学校。`}</p><div className={styles.conflictActions}><button onClick={()=>resolveConflict(conflict.text)}>{en?`Use ${conflict.text}`:`使用 ${conflict.text}`}</button><button onClick={()=>setConflictDismissed(true)}>{en?'Keep my field':'保留我的填写'}</button></div></div></div>:null}
               </section>
-              <section className={styles.card} aria-labelledby="profile-tests">{sectionHead('profile-tests',en?'Test scores':'考试成绩')}{renderRows(testFacts)}
+              <section className={styles.card} aria-labelledby="profile-tests">{sectionHead('profile-tests',en?'Test scores':'考试成绩')}{testFacts.length ? renderRows(testFacts) : addNotes(en?'Add a score to notes':'在备注中添加成绩')}
                 {savedForView?.background&&<details className={styles.notes}><summary>{en?'Grades and experience notes':'成绩与经历备注'}</summary><p>{savedForView.background}</p></details>}
               </section>
-              <section className={styles.card} aria-labelledby="profile-languages">{sectionHead('profile-languages',en?'Languages':'语言')}{renderRows(languageFacts)}</section>
+              <section className={styles.card} aria-labelledby="profile-languages">{sectionHead('profile-languages',en?'Languages':'语言')}{languageFacts.length ? renderRows(languageFacts) : addNotes(en?'Add language notes':'添加语言备注')}</section>
               <section className={styles.card} aria-labelledby="profile-goals">{sectionHead('profile-goals',en?'Goals':'目标')}{renderRows(goalFacts)}</section>
               <section className={styles.card} aria-labelledby="profile-budget">{sectionHead('profile-budget',en?'Budget':'预算')}{renderRows([{label:en?(savedFact?.budget?.period==='year'?'Annual budget':savedFact?.budget?.period==='month'?'Monthly budget':'Budget'):(savedFact?.budget?.period==='year'?'年度预算':savedFact?.budget?.period==='month'?'月度预算':'预算'),value:budgetAmount,sub:budgetPeriod,source:sourceYou}])}</section>
             </>:<section className={styles.card} aria-labelledby="profile-experience">
@@ -353,26 +361,32 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               </>}
               <button className={styles.addExperience} onClick={()=>setEditingProfile(true)}>{en?'Add experience':'添加经历'}</button>
             </section>}
-            <p className={styles.footerNote}>{en?'Facts entered once are read by every part of the workspace. Uploading a document does not overwrite confirmed facts.':'资料只需填写一次，整个工作区都会读取。上传文档不会覆盖已确认的资料。'}</p>
+            <p className={styles.footerNote}>{en?'Uploading documents won’t change your confirmed details.':'上传文档不会改动已确认的资料。'}</p>
           </div>
           <aside className={styles.aside} aria-label={en?'Profile completeness':'资料完整度'}>
             <section className={styles.docCard}>
-              <div className={styles.docHead}><h2 className={styles.cardTitle}>{en?'What Wren can see':'Wren 可以读取什么'}</h2><span className={styles.docCount}>v{profile.version}</span></div>
-              <div className={styles.progressHead}><span className={styles.progressValue}>{completeness}<small>%</small></span><p>{en?`${8-gaps.length} of 8 facts`:`已填写 ${8-gaps.length} / 8 项`}<br/>{docCount} {en?'documents':'份文档'}</p></div>
+              <div className={styles.docHead}><h2 className={styles.cardTitle}>{en?'Profile progress':'资料进度'}</h2><span className={styles.docCount}>v{profile.version}</span></div>
+              <div className={styles.progressHead}>
+                <span className={styles.progressValue}>{completeness}<small>%</small></span>
+                <p>{en?`${8-gaps.length} of 8 facts saved`:`已保存 ${8-gaps.length} / 8 项`}</p>
+              </div>
               <div className={styles.track}><i style={{width:`${completeness}%`}}/></div>
-              {factsView&&<ul className={styles.gapList}>{gaps.map(gap=><li key={gap}><button onClick={()=>setEditingProfile(true)}><i/>{gap}<span>{en?'Add':'添加'}</span></button></li>)}</ul>}
-              <p className={styles.progressNote}>{en?'Completeness counts saved facts. Uploaded evidence is checked separately.':'完整度仅统计已保存的信息。上传的佐证需另行核对。'}</p>
+              {factsView&&gaps.length>0&&<ul className={styles.gapList}>{gaps.map(gap=><li key={gap}>
+                <button onClick={()=>setEditingProfile(true)} aria-label={en?`Add ${gap}`:`添加${gap}`}>
+                  <span>{gap}</span><Plus size={14} aria-hidden="true"/>
+                </button>
+              </li>)}</ul>}
             </section>
             <section className={styles.docCard} aria-labelledby="profile-documents">
               <div className={styles.docHead}><h2 className={styles.cardTitle} id="profile-documents">{en?'Documents':'文档'}</h2><span className={styles.docCount}>{docCount}</span></div>
-              {docCount?<ul className={styles.files}>{profileDocs.slice(0,3).map(doc=><li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{doc.display_name||doc.filename}</span><a className={styles.openFile} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>)}</ul>:<p className={styles.docNote}>{en?'No documents yet. Add a transcript, test report or statement to support your record.':'尚无文档。添加成绩单、考试报告或个人陈述，为资料提供佐证。'}</p>}
+              {docCount?<ul className={styles.files}>{profileDocs.slice(0,3).map(doc=><li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{doc.display_name||doc.filename}</span><a className={styles.openFile} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>)}</ul>:<p className={styles.docNote}>{en?'Add a transcript, test report or statement.':'可添加成绩单、考试报告或个人陈述。'}</p>}
               <button type="button" className={styles.addDoc} disabled={!onDocuments} onClick={()=>onDocuments?.()}>{docCount?(en?'Manage documents':'管理文档'):(en?'Add document':'添加文档')}<Upload size={13} aria-hidden="true"/></button>
-              <p className={styles.docNote}>{en?'You choose which application sees each original.':'由你选择哪些申请可以使用原件。'}</p>
+              <p className={styles.docNote}>{en?'You choose which applications use each file.':'由你选择哪些申请可以使用原件。'}</p>
             </section>
             <section className={styles.companion}>
-              <div className={styles.companionWho}><img src="/workspace/art/scout.webp" alt=""/><b>{en?'Wren noticed':'Wren 提示'}</b></div>
-              <p>{gaps.length?(en?`You can add your ${gaps[0]} when you’re ready. Only saved facts count towards your profile.`:`你可以补充${gaps[0]}。只有已保存的信息才计入完整度。`):(en?'Your core facts are saved. Review the sources before using them in an application.':'核心资料已保存。在用于申请前，请核对信息来源。')}</p>
-              {onAsk?<button onClick={onAsk}>{en?'Ask about this record':'询问这份资料'}<ArrowRight size={13} aria-hidden="true"/></button>:null}
+              <div className={styles.companionWho}><img src="/workspace/art/scout.webp" alt=""/><b>{en?'Wren':'小渡'}</b></div>
+              <p>{gaps.length?(en?`You can add your ${gaps[0]} next.`:`先补充${gaps[0]}。`):(en?'Check your sources before applying.':'申请前请核对资料来源。')}</p>
+              {onAsk?<button onClick={onAsk}>{en?'Ask about your profile':'咨询个人资料'}<ArrowRight size={13} aria-hidden="true"/></button>:null}
             </section>
           </aside>
         </div>

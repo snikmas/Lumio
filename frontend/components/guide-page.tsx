@@ -12,7 +12,7 @@ import styles from './guide-page.module.css'
 const chapters = [
   {
     id:'direction', title:'Before you start', category:'Foundations',
-    description:'Gather the facts you know, separate your goals from your background, and keep evidence close.',
+    description:'Gather your school records and documents.',
     article:'Build your application on confirmed facts',
     sections:[
       {title:'Start with what you know', text:'In Profile, record your current or previous school, prior subject and education. Keep the subject you have studied separate from the subject you want to study next. You can leave undecided goals open rather than guess.'},
@@ -23,7 +23,7 @@ const chapters = [
   },
   {
     id:'programme', title:'Choosing programmes', category:'Shortlisting',
-    description:'Compare official entry requirements, course structure and deadlines before you build a shortlist.',
+    description:'Compare courses, entry requirements and deadlines.',
     article:'Read requirements without filling the gaps yourself',
     sections:[
       {title:'Compare like with like', text:'Use Explore to narrow the university directory by destination and degree. Compare the qualification, intake and subject—not just programme names. For a taught degree, inspect modules, project work and placement arrangements. For research, check supervision and funding conditions.'},
@@ -34,7 +34,7 @@ const chapters = [
   },
   {
     id:'writing', title:'Writing statements', category:'Writing',
-    description:'Answer the official question with specific evidence, keep your voice, and revise a saved draft.',
+    description:'Support your answer with specific examples.',
     article:'Write to the actual question',
     sections:[
       {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. Save the draft first, then add the official prompt and word limit in Writing. Check them against the portal before you export.'},
@@ -45,7 +45,7 @@ const chapters = [
   },
   {
     id:'funding', title:'Funding', category:'Funding',
-    description:'Check eligibility, coverage and separate award deadlines alongside your admission plan.',
+    description:'Check eligibility, costs and award deadlines.',
     article:'Plan funding as its own decision',
     sections:[
       {title:'Check what the award covers', text:'In Explore, open Scholarships and read the official award source. Separate tuition support from living costs, travel and other expenses. Check the award period, renewal conditions and currency; a headline amount does not establish total affordability.'},
@@ -56,7 +56,7 @@ const chapters = [
   },
   {
     id:'after', title:'After you apply', category:'Late stage',
-    description:'Keep acknowledgements, requests, decisions and your own next action with each application.',
+    description:'Track replies, requests and offer conditions.',
     article:'Keep every application’s next step visible',
     sections:[
       {title:'Record what actually happened', text:'Track each application separately. An applicant-reported submission is different from an institution-confirmed acknowledgement or decision. Keep the portal receipt, message or official record that supports the update.'},
@@ -89,17 +89,16 @@ function ChapterCover({id}:{id:ChapterId}) {
 function GuideRail({onAsk}:{onAsk:()=>void}) {
   return <aside className={styles.rail}>
     <section className={styles.instructions}>
-      <h2>How to use this</h2>
+      <h2>How to use this guide</h2>
       <ol>
-        <li><div><b>Read one chapter before the step</b>Each one matches a stage on your route.</div></li>
-        <li><div><b>Keep the official page open</b>Check the institution’s wording as you go.</div></li>
-        <li><div><b>Try the action at the end</b>Each chapter takes you to the relevant part of your workspace.</div></li>
+        <li>Choose your current stage.</li>
+        <li>Check the university’s website.</li>
+        <li>Try the action at the end.</li>
       </ol>
-      <p>Use the guide alongside your own application records.</p>
     </section>
     <section className={styles.wren}>
       <h2><img src="/workspace/art/scout.webp" alt=""/>Wren suggests</h2>
-      <blockquote>“Start with chapter one if your record is thin. Start with chapter two if you already know your subject.”</blockquote>
+      <blockquote>“Already know your subject? Start with chapter two.”</blockquote>
       <button onClick={onAsk}>Ask where to start <ArrowRight size={13} aria-hidden="true"/></button>
     </section>
   </aside>
@@ -189,12 +188,11 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
       </select>
     </>,breadcrumb)}
     {!chapter?<><StudioHeading
-      eyebrow="Guide · Five chapters"
       headingRef={headingRef}
       title={<>The application guide<span aria-hidden="true">.</span></>}
-      deck="Practical guidance for each stage of the journey. It describes what this workspace can and cannot do — and where you still have to check the institution's own page."
+      deck="Start with any chapter."
       metric={sectionCount}
-      detail={<>sections<br/>read in any order</>}
+      detail="sections"
     />
       <div className={styles.layout}>
         <div className={styles.list}>{chapters.map((item,index)=>
@@ -202,7 +200,6 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
             <span className={styles.num}>{numberOf(index)}</span>
             <ChapterCover id={item.id}/>
             <span>
-              <span className={styles.cat}>{item.category}</span>
               <span className={styles.title}>{item.title}</span>
               <span className={styles.description}>{item.description}</span>
             </span>
@@ -250,6 +247,6 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
           :<button onClick={()=>select(null,true)}>All chapters</button>}
       </nav>
     </>}
-    <p className={styles.foot}>Guidance only. Always confirm requirements, deadlines and fees on the institution’s own page.</p>
+    <p className={styles.foot}>Confirm requirements, deadlines and fees on the university’s website.</p>
   </div>
 }

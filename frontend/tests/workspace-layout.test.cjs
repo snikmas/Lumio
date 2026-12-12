@@ -30,3 +30,13 @@ test('unsupported stored Wren values use safe existing defaults',()=>{
 test('malformed storage remains an error for the owning hook to disclose, not a guessed preference',()=>{
   assert.throws(()=>restoreWorkspaceLayoutPreferences('{broken'),SyntaxError)
 })
+
+test('only a boolean navigation preference overrides the compact desktop default',()=>{
+  for(const raw of [null,'{"collapsed":false,"sidebar":236}','{"compactNavigation":"false"}','{"compactNavigation":0}']){
+    assert.equal(restoreWorkspaceLayoutPreferences(raw).compactNavigation,true)
+  }
+  for(const compactNavigation of [false,true]){
+    const preferences={assistant:440,motion:true,compactNavigation}
+    assert.deepEqual(restoreWorkspaceLayoutPreferences(JSON.stringify(preferences)),preferences)
+  }
+})

@@ -62,11 +62,17 @@ async function withReviewFixture(run, {fixture = workspaceFixture(), language = 
     page.setDefaultTimeout(8000)
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(`${origin}/${hash ? '#' + hash : ''}`, {waitUntil:'domcontentloaded'})
-    if (isolated) {
+    async function mountIsolatedWorkspace() {
+      if (!isolated) return
       await page.addStyleTag({content:isolated.css})
       await page.addScriptTag({content:isolated.script})
     }
-    await run(page, {fixture,requests,context,origin})
+    async function reload() {
+      await page.reload({waitUntil:'domcontentloaded'})
+      await mountIsolatedWorkspace()
+    }
+    await mountIsolatedWorkspace()
+    await run(page, {fixture,requests,context,origin,reload})
     assert.deepEqual(fixture.unexpected, [])
     assert.deepEqual(errors, [])
     if (!isolated) assertSamePreview(identity, await previewIdentity(origin), ready?.assetDigest)

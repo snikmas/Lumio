@@ -185,6 +185,7 @@ test('the five studio pages use the approved 810px layout and keep navigation re
     await checkHeading()
     for(const width of [981,1101,1280]){
       await page.setViewportSize({width,height:1000})
+      if(width===981)await button(page,'Expand sidebar').click()
       const targets=main.getByRole('list',{name:'Profile targets'})
       const labels=targets.getByRole('listitem').locator('span:first-child')
       await page.waitForFunction(()=>document.querySelector('main h1').getBoundingClientRect().x>=232)
@@ -214,4 +215,43 @@ test('the five studio pages use the approved 810px layout and keep navigation re
     await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
     return true
   }})
+})
+
+test('desktop navigation remembers its width across pages, reloads and the tablet drawer',options,async()=>{
+  await withReviewFixture(async(page,{reload})=>{
+    const sidebar=page.locator('#workspace-navigation')
+    async function checkSidebar(expectedWidth){
+      await button(page,expectedWidth===88?'Expand sidebar':'Collapse sidebar').waitFor()
+      assert.equal((await sidebar.boundingBox()).width,expectedWidth)
+      const links=sidebar.locator('.nav-item')
+      assert.equal(await links.count(),6)
+      assert.ok(await links.evaluateAll(nodes=>nodes.every(node=>{
+        const icon=node.querySelector('svg').getBoundingClientRect()
+        const label=node.querySelector('span').getBoundingClientRect()
+        return node.clientWidth>=node.scrollWidth && label.width>0 && label.height>0 &&
+          (node.clientWidth<88?label.top>=icon.bottom:label.left>=icon.right)
+      })))
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    await checkSidebar(88)
+    await button(page,'Expand sidebar').press('Enter')
+    await checkSidebar(236)
+    await button(sidebar,'Profile').click()
+    await page.getByRole('heading',{name:'Your record.',exact:true}).waitFor()
+    await reload()
+    await checkSidebar(236)
+    await page.setViewportSize({width:1024,height:900})
+    await page.waitForFunction(()=>document.querySelector('#workspace-navigation').offsetWidth===208)
+    await checkSidebar(208)
+    await button(page,'Collapse sidebar').click()
+    await checkSidebar(88)
+    await page.setViewportSize({width:810,height:900})
+    await sidebar.waitFor({state:'hidden'})
+    await page.locator('.mobile-menu').click()
+    await button(sidebar,'Home').click()
+    await page.setViewportSize({width:1440,height:900})
+    await checkSidebar(88)
+    await reload()
+    await checkSidebar(88)
+  },{width:1440})
 })

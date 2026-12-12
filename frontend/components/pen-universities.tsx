@@ -14,6 +14,7 @@ Check,ChevronDown,
 Search
 } from 'lucide-react'
 import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
+import {FundingPlanner} from './funding-planner'
 import sheet from './explore-shelf.module.css'
 
 import { Pager,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
@@ -45,7 +46,7 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
   const [currency, setCurrency] = useState('GBP')
   const [maxTuition, setMaxTuition] = useState<number | null>(null)
   const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
-  const [withinBudget, setWithinBudget] = useState(false)
+  const [tuitionFilter, setTuitionFilter] = useState(false)
   // Narrow screens collapse the filter column so results are not pushed off the first screen.
   const [panelOpen, setPanelOpen] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
@@ -56,6 +57,8 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
   const cards = useMemo(() => universityCards(matches, entries), [matches, entries])
   const annualFees = cards.flatMap(card => card.entries.flatMap(annualTuition))
   const currencies = Array.from(new Set(annualFees.map(fee => fee.currency))).sort()
+  const comparableBudget = budget?.period === 'year' && currencies.includes(budget.currency)
+  const withinBudget = tuitionFilter && comparableBudget
   const tuitionValues = annualFees.filter(fee => fee.currency === currency).map(fee => Number(fee.amount))
   const tuitionCeiling = tuitionValues.length ? Math.max(...tuitionValues) : null
   const tuitionFloor = tuitionValues.length ? Math.min(...tuitionValues) : null
@@ -118,7 +121,7 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
     if (view.degree || view.country || view.subject || view.language || view.query || view.intake || maxTuition !== null || closing) return
     if (intent.degree || intent.country) {
       update({...(intent.degree ? {degree: intent.degree} : {}),
-        ...(intent.country ? {country: intent.country} : {}),
+        ...(intent.country ? {country: intent.countries?.join(',') || intent.country} : {}),
         ...(intent.chineseTaught ? {language: 'chinese'} : {}), offset: 0, scrollY: 0})
     }
   }, [intent, loading, view.degree, view.country, view.subject, view.language, view.query, view.intake, maxTuition, closing, update])
@@ -128,7 +131,7 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
     try { sessionStorage.setItem('wren-explore-defaults-dismissed', '1') } catch {}
     setMaxTuition(null)
     setClosing(0)
-    setWithinBudget(false)
+    setTuitionFilter(false)
     update({subject: '', degree: '', country: '', language: '', query: '', intake: '', offset: 0, scrollY: 0})
   }
 
@@ -236,11 +239,11 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
                 </div>
               </div>
 
-              {budget ? <label className={sheet.option} data-checked={withinBudget}>
-                <input type="checkbox" checked={withinBudget} onChange={() => changeLocalFilter(() => setWithinBudget(value => !value))}/>
+              {comparableBudget ? <label className={sheet.option} data-checked={withinBudget}>
+                <input type="checkbox" checked={withinBudget} onChange={() => changeLocalFilter(() => setTuitionFilter(value => !value))}/>
                 <span className={sheet.box} aria-hidden="true">{withinBudget ? <Check size={7}/> : null}</span>
-                <span className={sheet.optLabel}>{copy('Within my budget', '在我的预算内')}</span>
-              </label> : null}
+                <span className={sheet.optLabel}>{copy('Tuition within my budget', '学费在我的预算内')}</span>
+              </label> : budget && <p className={sheet.help}>{copy('No comparable annual tuition. Check missing costs in Compare funding.', '没有可对比的年学费。请在比较资助中核实缺失费用。')}</p>}
             </div>
           </details>
 
@@ -277,6 +280,9 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
             </select>
           </label>
         </div>
+
+        <FundingPlanner cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
+          today={today} budget={budget} busy={Boolean(loading || updating || error)}/>
 
         {error && <div className={sheet.state} role="alert">
           <p>{copy('Could not load the search results.', '无法加载搜索结果。')}</p>

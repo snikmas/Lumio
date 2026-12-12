@@ -30,6 +30,76 @@ COUNTRIES = {
     "nz": ("New Zealand", "新西兰"),
 }
 
+# Alternative spellings for catalogue cities are search terms only. The university's
+# recorded location does not establish the campus where a particular course is taught.
+CITY_ALIASES = {
+    "Beijing": ("北京",),
+    "Changchun": ("长春",),
+    "Changsha": ("长沙",),
+    "Chengdu": ("成都",),
+    "Chongqing": ("重庆",),
+    "Dalian": ("大连",),
+    "Fuzhou": ("福州",),
+    "Guangzhou": ("广州",),
+    "Guiyang": ("贵阳",),
+    "Haikou": ("海口",),
+    "Hangzhou": ("杭州",),
+    "Harbin": ("哈尔滨",),
+    "Hefei": ("合肥",),
+    "Hohhot": ("呼和浩特",),
+    "Hong Kong": ("香港",),
+    "Hunchun": ("珲春",),
+    "Jinan": ("济南",),
+    "Kunming": ("昆明",),
+    "Lanzhou": ("兰州",),
+    "Lhasa": ("拉萨",),
+    "Nanchang": ("南昌",),
+    "Nanjing": ("南京",),
+    "Nanning": ("南宁",),
+    "Qingdao": ("青岛",),
+    "Shanghai": ("上海",),
+    "Shenyang": ("沈阳",),
+    "Shenzhen": ("深圳",),
+    "Shihezi": ("石河子",),
+    "Suzhou": ("苏州",),
+    "Taiyuan": ("太原",),
+    "Tianjin": ("天津",),
+    "Urumqi": ("乌鲁木齐", "Ürümqi"),
+    "Wuhan": ("武汉",),
+    "Wuxi": ("无锡",),
+    "Xiamen": ("厦门",),
+    "Xining": ("西宁",),
+    "Xi’an": ("西安", "Xi'an", "Xian"),
+    "Xuzhou": ("徐州",),
+    "Yangling": ("杨凌",),
+    "Yanji": ("延吉",),
+    "Ya’an": ("雅安", "Ya'an", "Yaan"),
+    "Yinchuan": ("银川",),
+    "Zhangzhou": ("漳州",),
+    "Zhengzhou": ("郑州",),
+    "Zhuhai": ("珠海",),
+}
+
+
+_CITY_NAMES = {
+    spelling.casefold(): city
+    for city, aliases in CITY_ALIASES.items()
+    for spelling in (city, *aliases)
+}
+
+
+def city_terms(city: str | None) -> tuple[str, ...]:
+    if not city:
+        return ()
+    # Only a whole city name, optionally marked as a campus, can supply aliases.
+    # A list of possible campuses cannot establish one teaching city.
+    label = city.casefold().removesuffix("校区").removesuffix(" campus").strip()
+    canonical = _CITY_NAMES.get(label)
+    if not canonical:
+        return (city,)
+    return tuple(dict.fromkeys((city, canonical, *CITY_ALIASES[canonical])))
+
+
 # Catalogue display labels and Profile's reviewed subject IDs/aliases.
 SUBJECTS = {
     "Computer Science": ("计算机科学", "computing", "CS"),

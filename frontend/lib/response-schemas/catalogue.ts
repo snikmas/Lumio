@@ -20,6 +20,8 @@ export const BenefitSchema = z.object({
 })
 
 export const SourcedDeadlineSchema = z.object({
+  event: z.enum(['application', 'funding_application', 'reference', 'document', 'decision']).optional(),
+  phase: z.enum(['opening', 'closing']).nullable().optional(),
   label: z.string(),
   source_text: z.string(),
   date: z.string().nullable(),
@@ -325,6 +327,8 @@ export const SavedUniversitySchema = z.object({
 export const UniversityRemovedSchema = z.object({university_id: z.string(), saved: z.literal(false)})
 
 export const ExploreProgrammeSchema = z.object({
+  campus_aliases: z.array(z.string()).optional(),
+  campus: z.string().nullable().optional(),
   name: z.string(),
   name_en: z.string().nullable().optional(),
   name_zh: z.string().nullable().optional(),
@@ -345,6 +349,8 @@ export const ExploreUniversitySchema = z.object({
   matching_programmes: z.array(ExploreProgrammeSchema),
   matching_programme_count: z.number(),
   matching_opportunity_ids: z.array(z.string()).optional(),
+  restricted_opportunity_ids: z.array(z.string()).optional(),
+  indexed_campus_aliases: z.record(z.string(), z.array(z.string())).optional(),
 })
 
 export const ExploreScholarshipSchema = z.object({

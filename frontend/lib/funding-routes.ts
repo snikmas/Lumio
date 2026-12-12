@@ -1,0 +1,214 @@
+import {z} from 'zod/v4'
+import type {Opportunity} from './catalogue'
+import {publicHttps, scholarshipCallState, type ScholarshipDetail} from './catalogue-content'
+import {annualTuition, applicationClose, type UniversityCard} from './explore-university-filters'
+import {awardLevel} from './profile-intent'
+import type {ResponseOf, ScholarshipDirectorySchema} from './response-schemas'
+import {budgetMaximum, costResult, costs, emptyEstimate, estimateSchema, fundingTiming, minorUnits,
+  type Estimate, type Limit} from './funding-costs'
+
+export type Directory = ResponseOf<typeof ScholarshipDirectorySchema>
+const calendarDate = z.iso.date()
+const sourceSchema = z.object({
+  title: z.string().min(1), url: z.string(), checked: z.string(), deadline: z.string(),
+  terms: z.array(z.string()), id: z.string(),
+})
+const awardSchema = sourceSchema.extend({linked: z.boolean()})
+export type Award = z.infer<typeof awardSchema>
+const routeSchema = sourceSchema.extend({
+  university: z.string(), universityId: z.string().min(1), country: z.string(),
+  aliases: z.array(z.string()), level: z.string(), campus: z.string(), intake: z.string(), location: z.string(),
+  tuition: z.array(z.object({amount: z.string(), currency: z.string()})),
+  supportedTuition: z.boolean(), hasDirectory: z.boolean(), linked: z.array(awardSchema),
+})
+export type Route = z.infer<typeof routeSchema>
+const leadSchema = z.object({
+  route: routeSchema, award: awardSchema.nullable(), estimate: estimateSchema,
+  intake: z.string().max(80), note: z.string().max(240),
+})
+export type Lead = z.infer<typeof leadSchema>
+export const savedLeads = z.array(leadSchema).max(12)
+export const storageKey = 'lumio.funding-leads.v1'
+
+function awardFor(entry: Opportunity, today: string): Award {
+  return {
+    title: entry.name, id: entry.opportunity_id, linked: true, url: entry.target.candidate_url,
+    checked: entry.catalogue.checked_at.slice(0, 10), deadline: applicationClose(entry, today) ?? '',
+    terms: [...(entry.scholarship?.benefits.map(item => item.description) ?? []),
+      ...entry.scholarship?.conditions ?? [], entry.catalogue.application_method, entry.catalogue.coverage_note].filter(Boolean),
+  }
+}
+
+export function routeChoices(cards: UniversityCard[], entries: Opportunity[], degrees: string[], today: string) {
+  const awards = entries.filter(entry => entry.kind === 'scholarship')
+  const result: Route[] = []
+  for (const {university, programmes, entries: indexed, match} of cards) {
+    const restricted = new Set(match.restricted_opportunity_ids)
+    const included = new Set(programmes.map(row => row.opportunity_id))
+    const additional = indexed.filter(entry => !included.has(entry.opportunity_id)).map(entry => ({
+      name: entry.name, opportunity_id: entry.opportunity_id, url: entry.target.candidate_url,
+      levels: entry.target.qualification ? [entry.target.qualification] : [], source_key: null,
+      source_url: null, campus_aliases: match.indexed_campus_aliases?.[entry.opportunity_id], applicant_scope: null, checked_on: null, admissions_note: null, campus: entry.target.campus,
+    }))
+    for (const row of [...programmes, ...additional]) {
+      if (row.applicant_scope || (row.opportunity_id && restricted.has(row.opportunity_id))) continue
+      const indexedRow = indexed.find(entry => entry.opportunity_id === row.opportunity_id)
+      const url = indexedRow?.target.candidate_url || row.url || row.source_url || university.programme_directory_url
+      if (!url || !publicHttps(url)) continue
+      const deadline = indexedRow && applicationClose(indexedRow, today)
+      if (deadline && deadline < today) continue
+      const campus = indexedRow?.target.campus || row.campus || ''
+      const linked = indexedRow ? awards.filter(award =>
+        indexedRow.catalogue.funding_ids.includes(award.opportunity_id) ||
+        award.catalogue.programme_ids.includes(indexedRow.opportunity_id)
+      ).map(award => awardFor(award, today)).filter(award => !award.deadline || award.deadline >= today) : []
+      const prices = indexedRow ? annualTuition(indexedRow) : []
+      const year = indexedRow?.target.intake?.match(/20\d{2}/)?.[0]
+      const supportedTuition = Boolean(year && year >= today.slice(0, 4) && indexedRow?.catalogue.costs.some(fee =>
+        fee.evidence_state === 'supported' && fee.fee_category === 'tuition'
+        && fee.academic_year?.startsWith(year) && ['year','academic_year'].includes(fee.period)
+        && /international|overseas|国际生/i.test(fee.student_category ?? '')
+        && fee.money.amount != null))
+      for (const level of row.levels.length ? row.levels : ['']) {
+        if (degrees.length && !degrees.includes(level)) continue
+        const intake = indexedRow?.target.intake || ''
+        const title = indexedRow?.name || row.name
+        const id = JSON.stringify([university.university_id, row.opportunity_id, title, level, campus, intake,
+          indexedRow ? null : row.source_key, url])
+        result.push({id, universityId: university.university_id, university: university.name,
+          country: university.country, supportedTuition, aliases: row.campus_aliases ?? [], location: university.city ?? '', campus, title, level, intake, url,
+          checked: indexedRow?.catalogue.checked_at.slice(0, 10) || row.checked_on || '',
+          deadline: deadline || '', linked, hasDirectory: Boolean(university.scholarship_directory_count),
+          tuition: prices.flatMap(price => price.amount === null ? [] : [{amount: price.amount, currency: price.currency}]),
+          terms: indexedRow ? [...indexedRow.catalogue.requirements.map(rule => rule.text), indexedRow.catalogue.application_method,
+            ...indexedRow.catalogue.costs.map(fee => fee.note)].filter(Boolean) : row.admissions_note ? [row.admissions_note] : []})
+      }
+    }
+  }
+  return [...new Map(result.map(item => [item.id, item])).values()]
+}
+
+export function directoryAwards(route: Route, directory: Directory, today: string, intake: string) {
+  const options = new Map<string, Award>()
+  const blocked = new Set<string>()
+  const identity = (item: {title: string; url: string}) =>
+    JSON.stringify([item.title.normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase(), item.url.replace(/\/+$/, '')])
+  const detailKey = (item: {title: string; url: string; source_url: string}) =>
+    JSON.stringify([item.title, item.url, item.source_url])
+  const details = new Map<string, ScholarshipDetail | null>()
+  for (const item of directory.details ?? []) {
+    const key = detailKey(item)
+    details.set(key, details.has(key) ? null : item)
+  }
+  const matches = new Map(route.linked.map(award => [identity(award), award]))
+  for (const row of directory.awards) {
+    const id = identity(row)
+    const detail = details.get(detailKey(row))
+    const facts = detail?.reviewed_facts
+    const reviewedDate = calendarDate.safeParse(facts?.application_deadline_iso)
+    const close = row.closes_on || (reviewedDate.success ? reviewedDate.data : null)
+    const excludedYear = row.not_expected_for_new_entrants_in?.match(/20\d{2}/)?.[0]
+    const level = awardLevel(row.title + ' ' + (row.title_en ?? ''))
+    if (row.applicant_scope || row.destination_is_external || detail?.destination_is_external || !publicHttps(row.url)
+      || scholarshipCallState(row.call_status ?? undefined, close, today) !== 'unverified'
+      || scholarshipCallState(detail?.call_status, null, today) !== 'unverified'
+      || (excludedYear && intake.includes(excludedYear))
+      || (level === 'bachelor' && ['master', 'phd'].includes(route.level))
+      || (level === 'postgraduate' && route.level === 'bachelor')) {
+      blocked.add(id)
+      continue
+    }
+    const linked = matches.get(id)
+    const terms = [...(linked?.terms ?? []), row.scope_note, detail?.scope_note,
+      ...[facts?.benefit, facts?.eligibility, facts?.application_route, facts?.selection_basis]
+        .filter((text): text is string => typeof text === 'string'),
+      row.not_expected_for_new_entrants_in ? 'Not expected for new entrants in ' + row.not_expected_for_new_entrants_in : '']
+      .filter((term): term is string => Boolean(term))
+    const key = linked?.id ?? JSON.stringify([row.title, row.url, row.source_url])
+    options.set(key, {id: key, title: row.title, url: row.url, linked: Boolean(linked),
+      checked: row.checked_on || detail?.checked_on || directory.checked_on || linked?.checked || '',
+      deadline: close || linked?.deadline || '', terms: Array.from(new Set(terms))})
+  }
+  for (const linked of route.linked) if (!options.has(linked.id)) options.set(linked.id, linked)
+  return Array.from(options.values()).filter(item => !blocked.has(identity(item)))
+}
+
+export function awardChanged(before: Award, current: Award) {
+  return JSON.stringify(awardSchema.parse(before)) !== JSON.stringify(awardSchema.parse(current))
+}
+
+export function startLead(route: Route, currency: string): Lead {
+  const quotes = new Map(route.tuition.map(quote => [quote.currency + quote.amount, quote]))
+  const price = quotes.size === 1 ? [...quotes.values()][0] : null
+  const estimate = emptyEstimate(price?.currency || currency)
+  if (route.supportedTuition && price && minorUnits(price.amount) !== null) estimate.lines.tuition.cost = price.amount
+  return {route, award: route.hasDirectory ? null : route.linked[0] ?? null, estimate, intake: route.intake, note: ''}
+}
+
+export function switchAward(lead: Lead, award: Award | null): Lead {
+  const clean = emptyEstimate(lead.estimate.currency)
+  for (const key of costs) clean.lines[key].cost = lead.estimate.lines[key].cost
+  return {...lead, award, estimate: {...clean, years: lead.estimate.years, later: lead.estimate.later,
+    deposit: lead.estimate.deposit}}
+}
+
+export function routeChanged(previous: Route, current: Route) {
+  return JSON.stringify(routeSchema.parse(previous)) !== JSON.stringify(routeSchema.parse(current))
+}
+
+export function leadKey(lead: Lead) {
+  return JSON.stringify([lead.route.id, lead.intake.trim(), lead.award?.id])
+}
+
+function citiesIn(input: string) {
+  return input.split(/[,，]/).map(city => city.trim().toLowerCase()).filter(Boolean)
+}
+
+export function cityFit(route: Route, cities: string) {
+  const wanted = citiesIn(cities)
+  if (!wanted.length) return 0
+  if ([route.campus, ...route.aliases].some(name => wanted.includes(name.trim().toLowerCase()))) return 0
+  if (wanted.includes(route.location.trim().toLowerCase())) return 1
+  return 2
+}
+
+export function suggestions(routes: Route[], limit: Limit, cities: string, firm: boolean, countries: string[]) {
+  const maximum = budgetMaximum(limit)
+  const candidates = routes.filter(route => !firm || cityFit(route, cities) === 0)
+  function priceRank(route: Route) {
+    if (maximum === null || limit.period === 'total' || !route.supportedTuition) return 1
+    const amounts = route.tuition.flatMap(price => {
+      const units = price.currency === limit.currency ? minorUnits(price.amount) : null
+      return units === null ? [] : [units]
+    })
+    if (!amounts.length || new Set(amounts).size > 1) return 1
+    return Math.min(...amounts) <= maximum ? 0 : 2
+  }
+  const rank = (route: Route) => route.linked.length ? 0 : route.hasDirectory ? 1 : 2
+  const preference = (route: Route) => countries.includes(route.country) ? countries.indexOf(route.country) : countries.length
+  const next = (route: Route) => [route.deadline, ...route.linked.map(item => item.deadline)].filter(Boolean).sort()[0] || '9999'
+  candidates.sort((a, b) => priceRank(a) - priceRank(b) || cityFit(a, cities) - cityFit(b, cities)
+    || rank(a) - rank(b) || preference(a) - preference(b) || next(a).localeCompare(next(b)))
+  const schools = new Map<string, Route>()
+  for (const item of candidates) if (!schools.has(item.universityId)) schools.set(item.universityId, item)
+  const preferred = Array.from(schools.values())
+  const distinct = preferred.filter((item, index) => preferred.findIndex(match => match.country === item.country) === index)
+  return (countries.length > 1 ? [...new Set([...distinct, ...preferred])] : preferred).slice(0, 3)
+}
+
+export function compareLeads(leads: Lead[], limit: Limit, today: string) {
+  const order = {now: 0, win: 1, unknown: 2, over: 3}
+  return leads.map((lead, index) => {
+    const result = costResult(lead.estimate, limit, Boolean(lead.award))
+    const timing = fundingTiming(lead.route.deadline, lead.award?.deadline ?? '', lead.estimate, today)
+    return {lead, index, result, timing}
+  }).sort((a, b) => Number(Boolean(a.timing.elapsed.length)) - Number(Boolean(b.timing.elapsed.length))
+    || order[a.result.group] - order[b.result.group]
+    || (a.result.group === 'unknown' ? 0 : (a.result.best ?? Number.MAX_SAFE_INTEGER) - (b.result.best ?? Number.MAX_SAFE_INTEGER))
+    || (a.timing.first?.date ?? '9999').localeCompare(b.timing.first?.date ?? '9999'))
+}
+
+export function coverageCounts(plans: Estimate[], key: 'travel' | 'insurance') {
+  const count = (mode: string) => plans.filter(plan => plan.lines[key].coverage === mode).length
+  return {excluded: count('excluded'), unknown: count('unknown'), reimbursed: count('repaid')}
+}

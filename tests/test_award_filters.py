@@ -60,9 +60,12 @@ def test_only_selected_award_sources_are_loaded(monkeypatch: MonkeyPatch) -> Non
 
         load = Mock(wraps=original)
         patch.setattr(catalogue_explore, "read_scholarship_details", load)
-        data = explore(service, tab="scholarships", country="China", query="Harbin")
+        data = explore(
+            service, tab="scholarships", country="China", query="Harbin Institute of Technology"
+        )
         assert data["total"] == 1
         assert load.call_count == 1
+        assert data["items"][0]["university_name"] == "Harbin Institute of Technology"
 
 
 def test_closing_window_excludes_historical_and_past_records() -> None:
@@ -98,3 +101,44 @@ def test_included_method_matches_maintained_declaration_and_admission_routes() -
     )["items"]
     for school in ("Manchester", "Nankai", "Copernicus"):
         assert any(school in row["title"] for row in rows)
+
+
+def test_city_search_keeps_title_hits_and_host_schools_distinct() -> None:
+    service = DiscoveryService(None)
+    page = explore(service, tab="scholarships", country="China", query="Shanghai", limit=100)
+    rows = page["items"]
+    assert len(rows) == page["total"]
+    assert explore(service, tab="scholarships", country="China", query="上海", limit=100) == page
+    assert any(row["university_name"] == "Fudan University" for row in rows)
+    assert any(
+        row["opportunity_id"] and row["university_name"] == "Shanghai Jiao Tong University"
+        for row in rows
+    )
+    assert any("Shanghai" in row["title"] and row["university_id"] is None for row in rows)
+    assert len({row["id"] for row in rows}) == len(rows)
+    expected = [row for row in rows if row["university_name"] == "Fudan University"]
+    for query in ["Shanghai Fudan", "复旦大学 Shanghai", "上海 复旦大学"]:
+        actual = explore(service, tab="scholarships", country="China", query=query)
+        assert actual["items"] == expected
+    assert explore(service, tab="scholarships", country="Canada", query="复旦大学")["total"] == 0
+
+
+def test_profile_level_includes_unknowns_but_explicit_level_is_strict(tmp_path: Path) -> None:
+    app = FastAPI()
+    runtime = SimpleNamespace(applications=SimpleNamespace(path=tmp_path / "workflow.sqlite3"))
+    app.include_router(create_discovery_router(runtime))
+    url = "/api/catalogue/explore"
+    params = {
+        "tab": "scholarships",
+        "award_level": "bachelor",
+        "country": "China",
+        "award_international": "true",
+        "limit": "100",
+    }
+    with TestClient(app) as api:
+        profile = api.get(url, params=params).json()["data"]
+        assert any(row["award_level"] is None for row in profile["items"])
+        strict = api.get(url, params={**params, "award_known_level": "true"}).json()["data"]
+        assert profile["total"] > strict["total"] > 0
+        assert all(row["award_level"] == "bachelor" for row in strict["items"])
+        assert api.get(url, params={**params, "award_known_level": "bad"}).status_code == 422

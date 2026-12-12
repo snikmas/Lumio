@@ -211,6 +211,8 @@ class ProgrammeView(TypedDict):
     name_en: str | None
     name_zh: str | None
     levels: list[str]
+    campus: NotRequired[str | None]
+    campus_aliases: NotRequired[list[str]]
     url: str | None
     source_key: str | None
     source_url: str
@@ -226,6 +228,8 @@ class ExploreUniversity(TypedDict):
     country: str | None
     programme_contributed_match: bool
     matching_opportunity_ids: NotRequired[list[str]]
+    restricted_opportunity_ids: NotRequired[list[str]]
+    indexed_campus_aliases: NotRequired[dict[str, list[str]]]
     matching_programme_offset: int
     matching_programmes: list[ProgrammeView]
     matching_programme_count: int

@@ -4,6 +4,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from pytest import MonkeyPatch
 
 from study_abroad.api.discovery import create_discovery_router
 from study_abroad.application import catalogue_explore
@@ -24,7 +25,12 @@ from study_abroad.infrastructure.sources.scholarship_directory import (
 
 def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
     profile = universities()[0].model_copy(
-        update={"name": "Northbridge", "name_zh": "北桥大学", "country": "Canada"}
+        update={
+            "name": "Northbridge",
+            "name_zh": "北桥大学",
+            "country": "Canada",
+            "city": "Kingston",
+        }
     )
     source = DirectorySource(
         key="courses",
@@ -44,6 +50,7 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
         DirectoryProgramme(
             name="Computer Science",
             level="bachelor",
+            campus="Southbank",
             applicant_scope="domestic_only",
             admissions_note="2026 listing; intake suspended in 2027.",
             **programme,
@@ -72,10 +79,22 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
     )["items"][0]
     assert match["university"]["name"] == "Northbridge"
     assert match["programme_contributed_match"] is True
-    for identity_only in ("Northbridge", "北桥大学", "Canada", "Canada Northbridge", ""):
+    for identity_only in (
+        "Kingston",
+        "Northbridge",
+        "北桥大学",
+        "Canada",
+        "Canada Northbridge",
+        "",
+    ):
         item = catalogue_explore.explore(search, query=identity_only, **params)["items"][0]
         assert item["programme_contributed_match"] is False
-    for query_only in ("Northbridge Computer Science", "Canada History"):
+    for query_only in (
+        "Southbank",
+        "Kingston Computer Science",
+        "Northbridge Computer Science",
+        "Canada History",
+    ):
         item = catalogue_explore.explore(search, query=query_only, **params)["items"][0]
         assert item["programme_contributed_match"] is True
         assert len(item["matching_programmes"]) == 1
@@ -87,6 +106,8 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
             "name_en": None,
             "name_zh": None,
             "levels": ["bachelor"],
+            "campus": "Southbank",
+            "campus_aliases": [],
             "url": "https://example.edu/science",
             "source_url": "https://example.edu/programmes",
             "source_key": "courses",
@@ -99,6 +120,108 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
     ]
     untagged = catalogue_explore.explore(search, degree="master", query="Heritage", **params)
     assert untagged["items"][0]["matching_programmes"][0]["name"] == "Mountain Heritage"
+    assert untagged["items"][0]["matching_programmes"][0]["campus"] is None
+
+
+def test_same_official_link_does_not_merge_distinct_campuses(monkeypatch: MonkeyPatch) -> None:
+    profile = universities()[0]
+    original = next(item for item in entries() if item.kind == "programme")
+    target = original.target.model_copy(update={"qualification": "master", "campus": "Shenzhen"})
+    opportunity = original.model_copy(
+        update={"university_id": profile.university_id, "target": target}
+    )
+    source = DirectorySource(
+        key="courses",
+        url=target.candidate_url,
+        label="Programmes",
+        checked_on=date(2026, 11, 27),
+        coverage="partial",
+        scope="Synthetic campus listings",
+    )
+    directory = ProgrammeDirectory(
+        sources=[source],
+        programmes=[
+            DirectoryProgramme(
+                name=opportunity.name,
+                level="master",
+                campus=campus,
+                url=target.candidate_url,
+                source_key=source.key,
+                unit=None,
+                languages=[],
+            )
+            for campus in ["Shenzhen", "Beijing"]
+        ],
+    )
+    monkeypatch.setattr(catalogue_explore, "read_programme_directory", lambda *a, **kw: directory)
+    service = DiscoveryService(None, catalogue=[opportunity], university_profiles=[profile])
+    result = catalogue_explore.explore(service, tab="universities")
+    rows = result["items"][0]["matching_programmes"]
+    assert [(row["campus"], row["opportunity_id"]) for row in rows] == [
+        ("Shenzhen", str(opportunity.opportunity_id)),
+        ("Beijing", None),
+    ]
+    assert rows[0]["campus_aliases"] == ["深圳"]
+    campus = catalogue_explore.explore(service, tab="universities", query="深圳")
+    assert campus["items"][0]["matching_programmes"] == rows[:1]
+
+
+def test_restrictions_apply_beyond_the_first_programme_preview(monkeypatch: MonkeyPatch) -> None:
+    profile = universities()[0]
+    original = next(item for item in entries() if item.kind == "programme")
+    target = original.target.model_copy(update={"qualification": "master", "campus": "深圳校区"})
+    source = DirectorySource(
+        key="courses",
+        url=target.candidate_url,
+        label="Programmes",
+        checked_on=date(2026, 11, 27),
+        coverage="partial",
+        scope="Synthetic campus listings",
+    )
+    courses = [
+        DirectoryProgramme(
+            name=f"Programme {index}",
+            level="master",
+            campus="深圳校区",
+            url=target.candidate_url,
+            source_key=source.key,
+            unit=None,
+            languages=[],
+            applicant_scope=scope,
+        )
+        for index, scope in enumerate(
+            [None] * 20 + ["domestic_only", "not_listed_for_international", None]
+        )
+    ]
+    programmes = [
+        original.model_copy(
+            update={
+                "university_id": profile.university_id,
+                "target": target,
+                "opportunity_id": uuid4(),
+                "name": course.name,
+            }
+        )
+        for course in courses[20:]
+    ]
+    directory = ProgrammeDirectory(sources=[source], programmes=courses)
+    monkeypatch.setattr(catalogue_explore, "read_programme_directory", lambda *a, **kw: directory)
+    service = DiscoveryService(None, catalogue=programmes, university_profiles=[profile])
+    ids = [str(programme.opportunity_id) for programme in programmes]
+    for offset in [0, 20]:
+        group = catalogue_explore.explore(
+            service, tab="universities", query="Shenzhen", programme_offset=offset
+        )["items"][0]
+        assert group["matching_programme_count"] == 23
+        assert group["matching_opportunity_ids"] == ids
+        assert group["restricted_opportunity_ids"] == ids[:2]
+        assert group["indexed_campus_aliases"][ids[2]] == ["Shenzhen", "深圳"]
+        row = group["matching_programmes"][0]
+        assert row["campus"] == "深圳校区"
+        assert row["campus_aliases"] == ["Shenzhen", "深圳"]
+        assert row["opportunity_id"] == (ids[0] if offset else None)
+    filtered = catalogue_explore.explore(service, tab="universities", query="Programme 22")
+    assert filtered["items"][0]["restricted_opportunity_ids"] == []
 
 
 def test_awards_keep_host_associations_and_independent_unknown_destination(monkeypatch):
@@ -154,12 +277,18 @@ def test_curated_joint_programme_without_synthetic_university():
     # Fixtures exercise independent programme identity without adding a fictitious institution.
     curated = next(item for item in entries() if item.kind == "programme")
     joint = curated.model_copy(
-        update={"university_id": None, "name": "Consortium Engineering", "opportunity_id": uuid4()}
+        update={
+            "university_id": None,
+            "name": "Consortium Engineering",
+            "opportunity_id": uuid4(),
+            "target": curated.target.model_copy(update={"campus": "Seaside"}),
+        }
     )
     search = DiscoveryService(None, catalogue=[joint], university_profiles=[])
     result = catalogue_explore.explore(search, tab="universities", query="Consortium")
     assert result["total"] == 1
     assert result["items"][0]["university"] is None
+    assert result["items"][0]["matching_programmes"][0]["campus"] == "Seaside"
     assert result["items"][0]["matching_programmes"][0]["opportunity_id"] == str(
         joint.opportunity_id
     )

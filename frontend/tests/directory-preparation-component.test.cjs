@@ -12,7 +12,17 @@ const otherTitle = 'Environmental Sensing'
 const source = {key:'programmes',url:listingURL,label:'Official courses',checked_on:'2026-12-12',coverage:'partial',scope:'General course directory; current intake and international eligibility are not established.',audience:'general'}
 const programme = name => ({name,level:'master',languages:['English'],unit:null,url:null,source_key:source.key,applicant_scope:'not_listed_for_international',admissions_note:'Current international entry requires verification.'})
 const university = {...F.institution,university_id:'directory-school',name:'Directory School',coverage_status:'institution_directory',evidence:[]}
-const matching = {...programme(title),levels:['master'],source_url:listingURL,source_scope:source.scope,checked_on:source.checked_on,opportunity_id:null}
+const sharedTitle = 'Astronomy and Astrophysics (PhD/MPhil)'
+const sharedURL = 'https://official-directory.example.invalid/programmes/astronomy'
+const programmes = [
+  programme(title), programme(otherTitle),
+  {...programme(sharedTitle),url:sharedURL},
+  {...programme(sharedTitle),url:sharedURL,level:'phd'},
+  {...programme(sharedTitle),url:sharedURL,additional_levels:['phd']},
+  {...programme(sharedTitle),url:sharedURL,campus:'South Campus'},
+]
+const matching = programmes.map(row=>({...row,levels:[row.level,...(row.additional_levels??[])],
+  source_url:listingURL,source_scope:source.scope,checked_on:source.checked_on,opportunity_id:null}))
 
 const bundle = browserBundle(`
   const React = require('react')
@@ -20,22 +30,22 @@ const bundle = browserBundle(`
   const {UniversityDetail} = require('../components/discovery-workspace.tsx')
   const {PreparationPanel} = require('../components/connected-workspace.tsx')
   const root = createRoot(document.getElementById('root'))
-  window.mount = (university, programme, preview) => {
+  window.mount = (university, matches, preview, entries) => {
     window.calls=[]
     const record=(operation,args)=>window.calls.push({operation,args})
-    const model={entries:[],schoolSaves:{isSaved:()=>false,busy:()=>false},comparison:{entries:[],unavailable:0},
+    const model={entries,schoolSaves:{isSaved:()=>false,busy:()=>false},comparison:{entries:[],unavailable:0},
       navigation:{openOpportunity:(...args)=>record('openOpportunity',args)}}
     const workspace={chat:{title:'Synthetic preparation conversation',route:'fixture',cloud_consent:false,workflows:[],workflow_summary:null,preparation:null},
       connection:{mode:'fixture'},research:{jobs:[]},canCreateChat:true,busy:false,uncertain:false,pendingTurn:false,chatControlBusy:false,
       enqueueResearch:(...args)=>record('enqueueResearch',args),newChat:()=>record('newChat',[]),action:(...args)=>record('action',args)}
     window.mountPreset=preset=>root.render(React.createElement(PreparationPanel,{workspace,preset,openApplication(){}}))
     root.render(React.createElement(UniversityDetail,{university,model,workspace,onPrepare:()=>record('openApplication',[]),
-      matching:preview?{listing:{university,matching_programmes:[programme],matching_programme_count:1,programme_contributed_match:true},
-        count:1,pageSize:1,offset:0,error:false,paginate(){},retry:async()=>{}}:undefined}))
+      matching:preview?{listing:{university,matching_programmes:matches,matching_programme_count:matches.length,programme_contributed_match:true},
+        count:matches.length,pageSize:matches.length,offset:0,error:false,paginate(){},retry:async()=>{}}:undefined}))
   }
 `, path.join(__dirname,'directory-preparation-entry.cjs'))
 
-async function scenario(preview, run) {
+async function scenario(preview, run, {entries=[],expectedCalls=[]}={}) {
   const browser = await chromium.launch({headless:true})
   const requests=[], errors=[]
   try {
@@ -48,7 +58,7 @@ async function scenario(preview, run) {
       const ok=data=>route.fulfill({json:{ok:true,data}})
       if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><body><div id="root"></div></body></html>'})
       if(url.pathname==='/api/bootstrap')return ok({csrf:'synthetic',mode:'fixture',route:'fixture'})
-      if(url.pathname.endsWith('/programme-directory'))return ok({sources:[source],programmes:[programme(title),programme(otherTitle)]})
+      if(url.pathname.endsWith('/programme-directory'))return ok({sources:[source],programmes})
       if(url.pathname.endsWith('/scholarship-directory'))return ok({checked_on:'2026-12-12',sources:[],awards:[],details:[]})
       if(url.pathname==='/api/catalogue/universities/directory-school')return ok({university_id:university.university_id,enrichment:null,enrichment_status:'not_indexed'})
       if(url.pathname==='/illustrations/world-land.svg')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg"/>'})
@@ -57,9 +67,9 @@ async function scenario(preview, run) {
     await page.goto('https://directory-preparation-test.example.invalid/')
     await page.addStyleTag({content:bundle.css})
     await page.addScriptTag({content:bundle.script})
-    await page.evaluate(({university,matching,preview})=>window.mount(university,matching,preview),{university,matching,preview})
+    await page.evaluate(({university,matching,preview,entries})=>window.mount(university,matching,preview,entries),{university,matching,preview,entries})
     await run(page)
-    assert.deepEqual(await page.evaluate(()=>window.calls),[],'opening, editing and cancelling must never dispatch research or create a conversation')
+    assert.deepEqual(await page.evaluate(()=>window.calls),expectedCalls,'only explicitly confirmed research may be dispatched')
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
     assert.deepEqual(requests.filter(request=>request.url.startsWith('https://official-directory.example.invalid/')),[],'review does not fetch the source')
     assert.deepEqual(errors,[])
@@ -124,6 +134,55 @@ for(const preview of [true,false])test(`directory ${preview?'matching preview':'
     assert.doesNotMatch(await form.innerText(),new RegExp(title))
   }
 }))
+
+const reviewedURL=sharedURL+'-mphil'
+for(const preview of [true,false])test(`directory ${preview?'matching preview':'full listing'} isolates identical programme links by qualification`,{timeout:30000},async()=>scenario(preview,async page=>{
+  const options=page.getByRole('button',{name:`Prepare from source: ${sharedTitle}`,exact:true})
+  await options.first().click()
+  const form=page.getByRole('region',{name:'Prepare a programme application',exact:true})
+  const url=form.getByRole('textbox',{name:'Official programme link',exact:true})
+  const intake=form.getByRole('textbox',{name:'Intake',exact:true})
+  const research=form.getByRole('button',{name:'Research programme requirements'})
+  const confirmation=form.getByRole('checkbox')
+  await url.fill(reviewedURL)
+  await intake.fill('September 2028')
+  await confirmation.check()
+  assert.equal(await research.isEnabled(),true)
+
+  for(const [index,degree] of [[1,'PhD'],[2,'Master’s / PhD'],[3,'Master’s · South Campus']]) {
+    await options.nth(index).click()
+    assert.equal(await confirmation.isChecked(),false,'confirmation belongs only to the selected qualification')
+    assert.equal(await research.isDisabled(),true)
+    assert.equal(await url.inputValue(),sharedURL)
+    assert.equal(await intake.inputValue(),'')
+    assert.ok((await form.innerText()).includes(`${sharedTitle} · ${degree}`))
+    await intake.fill('January 2029')
+    await confirmation.check()
+  }
+
+  await options.first().click()
+  assert.equal(await url.inputValue(),reviewedURL)
+  assert.equal(await intake.inputValue(),'September 2028')
+  assert.equal(await confirmation.isChecked(),false)
+  assert.equal(await research.isDisabled(),true)
+  assert.deepEqual(await page.evaluate(()=>window.calls),[])
+  await confirmation.check()
+  await research.click()
+},{expectedCalls:[
+  {operation:'enqueueResearch',args:[{source_url:reviewedURL,intake:'September 2028',allow_provisional:false},undefined]},
+]}))
+
+test('an indexed master’s route never replaces a PhD or combined listing with the same title and URL',{timeout:30000},async()=>scenario(false,async page=>{
+  await page.getByRole('button',{name:`Prepare from source: ${title}`,exact:true}).waitFor()
+  const indexed=page.getByRole('button',{name:sharedTitle,exact:true})
+  assert.equal(await indexed.count(),1)
+  assert.match(await indexed.locator('xpath=ancestor::li[1]').innerText(),/Master’s/)
+  const unindexed=page.getByRole('button',{name:`Prepare from source: ${sharedTitle}`,exact:true})
+  assert.equal(await unindexed.count(),3)
+  await unindexed.first().click()
+  const form=page.getByRole('region',{name:'Prepare a programme application',exact:true})
+  assert.ok((await form.innerText()).includes(`${sharedTitle} · PhD`))
+},{entries:[{...F.degree,university_id:university.university_id,name:sharedTitle,target:{...F.degree.target,campus:null,programme:sharedTitle,candidate_url:sharedURL}}]}))
 
 test('curated programme preset retains its immutable official source when a saved draft contains another URL',{timeout:30000},async()=>scenario(false,async page=>{
   await page.getByRole('button',{name:`Prepare from source: ${title}`,exact:true}).waitFor()

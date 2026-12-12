@@ -1,6 +1,7 @@
 """Shared Explore discovery through Wren's actual chat tools; no live model or research."""
 
 from datetime import date
+from pathlib import Path
 
 import pytest
 from test_catalogue_memory_tools import configure_catalogue, runtime, send
@@ -217,6 +218,7 @@ def test_award_discovery_uses_same_directory_filters_and_pagination(tmp_path):
         {"offset": -1},
         {"degrees": ["fake"]},
         {"award_days": 366},
+        {"award_known_level": "false"},
         {"limit": True},
         {"tab": "unknown"},
         {"university_id": "fake"},
@@ -267,3 +269,38 @@ def test_directory_ambiguity_requires_exact_target_and_unavailable_data_is_visib
     assert failure["error"]["code"] == "directory_unavailable"
     assert "private filesystem" not in str(failure)
     assert rt.applications.list() == []
+
+
+def test_directory_detail_requires_exact_campus_for_ambiguous_programmes(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    rt, shared, profile, directory = synthetic_directory(monkeypatch, tmp_path)
+    first = directory.programmes[0].model_copy(update={"campus": "北京校区"})
+    second = first.model_copy(update={"campus": "深圳校区", "applicant_scope": None})
+    directory.programmes[0] = first
+    directory.programmes.append(second)
+    chat = rt.create()["session_id"]
+    args = {
+        "university_id": str(profile.university_id),
+        "kind": "programme",
+        "name": first.name,
+        "url": str(first.url),
+        "level": first.level,
+    }
+    ambiguous = send(rt, chat, "Read this listing", "get_directory_detail", args)
+    assert ambiguous["error"]["code"] == "directory_choice_required"
+    assert "campus" in ambiguous["error"]["message"]
+    for selected in [first, second]:
+        detail = send(
+            rt,
+            chat,
+            "Read this campus",
+            "get_directory_detail",
+            {**args, "campus": selected.campus},
+        )
+        assert detail["ok"]
+        assert detail["data"]["record"] == selected.model_dump(mode="json")
+        assert detail["data"]["sources"] == [directory.sources[0].model_dump(mode="json")]
+    alias = send(rt, chat, "Read an alias", "get_directory_detail", {**args, "campus": "Shenzhen"})
+    assert alias["error"]["code"] == "opportunity_not_found"
+    assert rt.applications.list() == [] and shared.saved_catalogue() == []

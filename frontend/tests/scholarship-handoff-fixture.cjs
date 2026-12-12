@@ -68,7 +68,7 @@ async function openExplore(page, item, action = 'panel') {
     if (action === 'row') await open.click()
     else {
       await button(row, item.title).click()
-      await button(page.getByRole('complementary', {name: 'Selected award', exact: true}), 'Open application').click()
+      await button(page.getByRole('complementary', {name: 'Selected award', exact: true}), 'View award details').click()
     }
   } else await button(page, item.title).click()
 }

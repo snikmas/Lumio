@@ -1,0 +1,101 @@
+const test = require('node:test')
+const assert = require('node:assert/strict')
+const path = require('node:path')
+const {chromium} = require('playwright')
+const {browserBundle} = require('./component-loader.cjs')
+const F = require('./navigation-catalogue-fixture.cjs')
+
+const bundle = browserBundle(
+  "const React = require('react');const {createRoot} = require('react-dom/client');" +
+  "const {PenUniversities} = require('../components/pen-universities.tsx');" +
+  "const root = createRoot(document.getElementById('root'));" +
+  "window.mount = props => root.render(React.createElement(PenUniversities, {...props, update(){},onOpenUniversity(){}," +
+  "renderBookmark(){return null},onRetry(){},pagination:{offset:0,limit:24,go(){}}}))",
+  path.join(__dirname,'funding-entry.cjs'))
+
+const school = (name, campus) => ({
+  university: {...F.institution, university_id:name, name, city:campus, country:'China', scholarship_directory_count:2},
+  matching_programmes:[{name:'Science',levels:['bachelor'],campus, url:'https://school.example.invalid/science',
+    source_key:'school',checked_on:'2026-10-01',applicant_scope:null,opportunity_id:null}],
+  matching_programme_count:1,programme_contributed_match:true,
+})
+const awards=['University Award','Local Award'].map(title=>({title,url:'https://school.example.invalid/scholarships',
+  source_url:'https://school.example.invalid/sources',checked_on:'2026-12-01'}))
+
+test('China funding comparison survives missing tuition, changing the award and reloading a saved lead',
+  {timeout:60000},async()=>{
+    const browser=await chromium.launch({headless:true})
+    try {
+      const page=await browser.newPage({viewport:{width:1050,height:875}})
+      page.setDefaultTimeout(7500)
+      const errors=[], unexpected=[]
+      page.on('pageerror',e=>errors.push(e.message))
+      await page.route('**/*',route=>{
+        const request=route.request()
+        const url=new URL(request.url())
+        if(request.resourceType()==='document') return route.fulfill({contentType:'text/html',
+          body:'<!doctype html><html lang="en"><style>*{box-sizing:border-box}#root{container:workspace / inline-size}</style><body><div id="root"></div></body></html>'})
+        const ok=data=>route.fulfill({json:{ok:true,data}})
+        if(request.method()==='GET' && url.pathname==='/api/bootstrap') return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
+        if(request.method()==='GET' && url.pathname.endsWith('/scholarship-directory')) return ok({awards,checked_on:'2026-12-01',sources:[]})
+        unexpected.push(request.method()+' '+url.pathname)
+        return route.abort()
+      })
+      const props={matches:[school('College A','Shanghai'),school('College B','Shenzhen')],entries:[],total:2,
+        view:{degree:'bachelor',country:'China',subject:'',language:'',query:'',intake:'',limit:24}, countries:['China'],
+        intent:{country:'China',degree:'bachelor',budget:{amount:30000,currency:'CNY',period:'year'}},loading:false,error:false}
+      const mount=async()=>{
+        await page.goto('https://funding.example.invalid/')
+        await page.addStyleTag({content:bundle.css})
+        await page.addScriptTag({content:bundle.script})
+        await page.evaluate(props=>window.mount(props),props)
+        await page.locator('summary').filter({hasText:'Compare funding'}).click()
+      }
+      await mount()
+      assert.equal(await page.locator('article').count(),2)
+      await page.getByRole('button',{name:'Suggest up to 3 routes'}).click()
+      const status=name=>page.getByText(name,{exact:true})
+      await status('Cost still unclear').first().waitFor()
+      const input=name=>page.getByLabel(name,{exact:true})
+      assert.equal(await input('Maximum out of pocket').inputValue(),'30000')
+      const selectAward=async name=>{
+        await page.locator('select option').filter({hasText:name}).first().waitFor({state:'attached'})
+        await page.getByLabel('Scholarship to check').selectOption({label:name})
+      }
+      await page.getByLabel('Planned intake').fill('September 2027')
+      await selectAward('University Award')
+      const fill=async(name,value)=>input(name).fill(String(value))
+      for (const [name,value] of Object.entries({Tuition:45000,Housing:18000,Food:2000,Insurance:0,Travel:0,'Fees & other costs':0})) {
+        await fill(name,value)
+        if(value) await input(name+' coverage').selectOption(name==='Tuition'?'direct':'excluded')
+      }
+      await status('Only if I win').waitFor()
+      assert.equal(await status('CNY 65,000').count(),1)
+      assert.equal(await status('CNY 20,000').count(),1)
+      await page.getByText('Timing, cash upfront and renewal').click()
+      await fill('Deposit due','2027-03-01')
+      await fill('Award decision','2027-04-01')
+      await page.getByText(/Deposit due before the award decision/).waitFor()
+      await page.getByRole('button',{name:'Save lead on this device'}).click()
+      await status('Saved in this browser.').waitFor()
+      await selectAward('Local Award')
+      assert.equal(await input('Tuition coverage').inputValue(),'unknown')
+      assert.equal(await input('Award decision').inputValue(),'')
+      assert.equal(await status('Only if I win').count(),0)
+      await mount()
+      await page.getByText(/Saved leads on this device/).click()
+      await page.getByRole('button',{name:'Reopen'}).click()
+      await status('Only if I win').waitFor()
+      assert.equal(await input('Tuition').inputValue(),'45000')
+      assert.equal(await input('Tuition coverage').inputValue(),'direct')
+      assert.equal(await page.getByText(/current programme record differs/).count(),0)
+      await page.getByLabel(/Preferred cities/).fill('Shenzhen')
+      await page.getByLabel('Require a matching campus').check()
+      await status('Outside current results').waitFor()
+      assert.equal(await status('Only if I win').count(),0)
+      await page.setViewportSize({width:375,height:820})
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+      assert.deepEqual(errors,[])
+      assert.deepEqual(unexpected,[])
+    } finally {await browser.close()}
+  })

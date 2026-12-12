@@ -159,6 +159,7 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
             None, max_length=48, pattern=r"^(bachelor|postgraduate)(,(bachelor|postgraduate))*$"
         ),
         award_days: int | None = Query(None, ge=1, le=365),
+        award_known_level: bool = False,
         award_amount: bool = False,
         award_international: bool = False,
         award_ids: str | None = Query(
@@ -190,6 +191,7 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
                             if award_level
                             else frozenset(),
                             days=award_days,
+                            known_level=award_known_level,
                             stated_amount=award_amount,
                             international=award_international,
                             saved=frozenset(award_ids.split(",")) if award_ids else None,
@@ -200,6 +202,7 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
                                 award_method,
                                 award_level,
                                 award_days,
+                                award_known_level,
                                 award_amount,
                                 award_international,
                                 award_ids,

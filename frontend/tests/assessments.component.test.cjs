@@ -125,11 +125,32 @@ async function runPreview(page){
   await button(page,'Run assessment').click()
 }
 
+test('Review keeps its portrait panel and summary visible before any assessment without inventing results',async()=>{
+  await scenario(async(page,state)=>{
+    const readers=page.getByRole('tablist',{name:'Readers'})
+    await readers.waitFor()
+    assert.equal(await readers.getByRole('tab').count(),4)
+    assert.equal(await readers.getByText('Pending',{exact:true}).count(),4)
+    const summary=page.getByRole('complementary',{name:'Panel summary'})
+    await summary.getByRole('heading',{name:'Synthesis',exact:true}).waitFor()
+    await summary.getByText('No review actions recorded yet.',{exact:true}).waitFor()
+    await readers.getByRole('tab',{name:/Sceptical/}).click()
+    await page.getByRole('heading',{name:'Sceptical reader',exact:true}).waitFor()
+    await summary.getByRole('button',{name:'Balanced Pending',exact:true}).click()
+    await page.getByRole('heading',{name:'Balanced reader',exact:true}).waitFor()
+    await button(page,'Set up a review').click()
+    await button(page,'Preview assessment').waitFor()
+    assert.equal(state.requests.length,0)
+    assert.equal(state.dispatches,0)
+  })
+})
+
 test('Review preserves old source versions, runs only with exact consent, and reruns after a profile edit',async()=>{
   await scenario(async(page,state)=>{
     await page.getByRole('status').filter({hasText:'Profile v4 · succeeded'}).waitFor()
     await page.getByRole('alert').filter({hasText:'assessment is stale'}).waitFor()
-    await page.getByRole('heading',{name:'Balanced reader · profile v4',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Balanced reader',exact:true}).waitFor()
+    await page.getByRole('article').getByText('Profile v4',{exact:true}).waitFor()
     await page.getByText('Current profile v8 ·',{exact:false}).waitFor()
     await button(page,'Analysis').click()
     await page.getByText('Selected assessment reads profile v4 · succeeded',{exact:true}).waitFor()
@@ -274,7 +295,8 @@ test('Writing saves a versioned prompt and runs feedback and outline without rep
     await page.getByRole('tab',{name:'Review',exact:true}).click()
     await page.getByText('Add a concrete outcome',{exact:true}).waitFor()
     await page.getByRole('textbox',{name:'Draft content',exact:true}).fill('Synthetic text with a new outcome')
-    await page.getByRole('heading',{name:'Synthetic statement · v2',exact:true}).waitFor()
+    await page.getByTestId('writing-draft-meta').filter({hasText:'Version 2'}).waitFor()
+    assert.equal(await page.getByRole('textbox',{name:'Draft title',exact:true}).inputValue(),'Synthetic statement')
     await page.getByRole('alert').filter({hasText:'assessment is stale'}).waitFor()
     assert.equal(state.records.find(item=>item.kind==='writing_review').source_versions.draft,1)
     await button(page,'Preview new assessment').click()

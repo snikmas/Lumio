@@ -1,5 +1,5 @@
 import {Globe} from 'lucide-react'
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useId, useRef, useState} from 'react'
 import {t, type Language} from '../lib/language'
 
 const languages = [
@@ -7,13 +7,15 @@ const languages = [
   {id: 'zh-CN', label: '中文'},
 ] as const
 
-export default function WorkspaceLanguageMenu({language, onChange}: {
+export default function WorkspaceLanguageMenu({language, onChange, compact=false}: {
+  compact?: boolean
   language: Language
   onChange: (language: Language) => void
 }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef<HTMLButtonElement>(null)
   const menu = useRef<HTMLDivElement>(null)
+  const menuId = useId()
   const label = t('显示语言')
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function WorkspaceLanguageMenu({language, onChange}: {
     }
   }}>
     <button ref={trigger} type="button" className="language-switch" title={label} aria-label={label}
-      aria-haspopup="menu" aria-expanded={open} aria-controls={open ? 'workspace-language-options' : undefined}
+      aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined}
       onClick={() => {
         if (open) close()
         else setOpen(true)
@@ -45,9 +47,9 @@ export default function WorkspaceLanguageMenu({language, onChange}: {
           else setOpen(true)
         }
       }}>
-      <Globe size={18} aria-hidden="true"/>
+      {compact ? (language==='en'?'EN':'中文') : <Globe size={18} aria-hidden="true"/>}
     </button>
-    {open && <div ref={menu} id="workspace-language-options" className="workspace-language-options"
+    {open && <div ref={menu} id={menuId} className="workspace-language-options"
       role="menu" aria-label={label} onKeyDown={event => {
         const items = event.currentTarget.querySelectorAll<HTMLButtonElement>('button')
         switch (event.key) {

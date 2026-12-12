@@ -172,7 +172,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           <button type="button" className="outline-button" onClick={() => (onSelectApplication ?? w.selectApplication)(app.application_id)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}</button>
         </li>)}</ul> : <p>{t("没有进行中的申请。")}</p>}
   </section>
-  return <div className="page-content">
+  return <div className={`page-content ${styles.page}`}>
     <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
     <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
     <details className="manual-research" open={preparing} onToggle={event => {
@@ -195,6 +195,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       w.applicationId ? <p className="empty-state" role="status">{w.error ? t("暂时无法读取所选申请。请重新读取记录。") : t("正在读取已保存的申请…")}</p>
         : w.applications.length ? <p className="empty-state">{t("选择一份申请，查看它的要求与下一步。")}</p>
           : <div className="empty-state">
+            <h2>{currentLanguage()==='en'?'No applications yet':'还没有申请'}</h2>
             <p>{t("成功研究项目后，确认保存便会在这里看到申请。")}</p>
             <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
           </div>

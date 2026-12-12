@@ -17,8 +17,7 @@ import { Bookmark,ExternalLink } from 'lucide-react'
 import {
 benefitTerms,checkDate,countryLabel,degreeLabels,feeTerms,filterOpportunities,filters,
 fundingLabels,nextCatalogueDeadline,
-staleDate,
-unknown,
+staleDate,unknown,
 type Opportunity,
 type SavedItem
 } from '@/lib/catalogue'
@@ -34,6 +33,7 @@ import type { ProfileFields } from '@/lib/profile-editor'
 
 import { type Evidence } from '@/lib/workspace-api'
 
+
 import { PreparationPanel } from './connected-workspace'
 
 import { FundingPreparationPanel } from './funding-preparation-panel'
@@ -42,8 +42,9 @@ import { FundingPreparationPanel } from './funding-preparation-panel'
 
 
 
-
 import { ScholarshipListingContent } from './directory-award-detail'
+
+
 
 
 

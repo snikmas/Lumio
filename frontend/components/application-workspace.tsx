@@ -1,8 +1,10 @@
 'use client'
 
+import * as responses from '@/lib/response-schemas'
+
 import {t, type Language} from '../lib/language'
-import {useEffect,useRef,useState,type CSSProperties,type FocusEvent} from 'react'
-import {Bookmark,ClipboardCheck,BookOpen,Compass,FolderCheck,GraduationCap,House,Menu,PenLine,Settings2,UserRound,X} from 'lucide-react'
+import {useCallback,useEffect,useRef,useState,type CSSProperties,type FocusEvent} from 'react'
+import {Bell,ChevronRight,ClipboardCheck,BookOpen,GraduationCap,House,Menu,PenLine,Settings2,SlidersHorizontal,UserRound,X} from 'lucide-react'
 import {ChineseDisplayProvider} from '@/lib/chinese-display'
 import pen from './pen-workspace.module.css'
 import PenHome from './pen-home'
@@ -12,7 +14,6 @@ import PenHelp from './pen-help'
 import AgentChatPanel from './agent-chat-panel'
 import CompanionArt from './companion-art'
 import WorkspaceSearch from './workspace-search'
-import WorkspaceRoute from './workspace-route'
 import {useWorkspace,type CatalogueReference} from '@/lib/use-workspace'
 import {ASSISTANT_NAME,BRAND_NAME} from '@/lib/branding'
 import {setExploreFundingPreparation,setSavedOpportunity,openSavedSection,startUniversityBrowse,useCatalogueViewState,type SavedKind} from '@/lib/catalogue-view-state'
@@ -20,11 +21,13 @@ import {useDeadlineNotifications,type DeadlineNotification} from '@/lib/use-dead
 import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import {useHomeJourney} from '@/lib/home-journey'
 import {useWorkspaceNavigation,type ApplicationFocus,type ApplicationTab,type WorkspaceDestination,type WorkspacePage} from '@/lib/use-workspace-navigation'
-import {Applications,Plan} from './connected-workspace'
+import {Applications, Plan} from './connected-workspace'
 import {Discovery,Saved} from './discovery-workspace'
 import {Documents, type DocumentAttachmentRequest} from './documents-workspace'
 import GuidePage from './guide-page'
 import {Profile} from './profile-workspace'
+import {api} from '@/lib/workspace-api'
+import {intakeLabel,profileCompleteness,type ProfileFields} from '@/lib/profile-editor'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceSettings from './workspace-settings'
 import WorkspaceLanguageMenu from './workspace-language-menu'
@@ -32,12 +35,22 @@ import WritingWorkspace from './writing-workspace'
 import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notifications'
 import FundingTracker from './funding-tracker'
 
+// Rail mirrors pen's Icon Rail exactly: Home, Explore, Profile, Writing, Review, Guide.
+// No Route, no Plan, no Money entry — Saved and Scholarships are reached through the Explore tabs.
+const settingsSections:{value:string;label:string;icon:typeof House}[] = [
+  {value:'',label:'Settings',icon:Settings2},
+  {value:'agent',label:'Agent preferences',icon:SlidersHorizontal},
+  {value:'notifications',label:'Notifications',icon:Bell},
+  {value:'help',label:'Help & feedback',icon:BookOpen},
+]
+
 const destinations:{label:WorkspacePage;title:string;icon:typeof House}[]=[
-  {label:'首页',title:'Today',icon:House},{label:'申请',title:'Route',icon:Compass},
-  {label:'探索',title:'Explore',icon:GraduationCap},{label:'收藏',title:'Plan',icon:Bookmark},
-  {label:'写作',title:'Write',icon:PenLine},{label:'审阅',title:'Review',icon:ClipboardCheck},
-  {label:'探索',title:'Money',icon:FolderCheck},{label:'指南',title:'Guide',icon:BookOpen},
-  {label:'我的资料',title:'About you',icon:UserRound},
+  {label:'首页',title:'Home',icon:House},
+  {label:'探索',title:'Explore',icon:GraduationCap},
+  {label:'我的资料',title:'Profile',icon:UserRound},
+  {label:'写作',title:'Writing',icon:PenLine},
+  {label:'审阅',title:'Review',icon:ClipboardCheck},
+  {label:'指南',title:'Guide',icon:BookOpen},
 ]
 
 const campusScenes: Record<WorkspacePage, 'quadrangle' | 'riverwalk' | 'reading-room'> = {
@@ -66,6 +79,18 @@ export default function ApplicationWorkspace() {
   const journey=useHomeJourney(applicationRevisions)
   const [chosenHomeApplication,setChosenHomeApplication]=useState<string|null>(null)
   const [rememberedHomeApplications,setRememberedHomeApplications]=useState<(string|null)[]>([])
+  // Pen keeps a completeness ring at the foot of the rail; it reads the same figure as Home.
+  const [completeness,setCompleteness]=useState<number|null>(null)
+  const [intake,setIntake]=useState<string|null>(null)
+  const receiveProfileFacts=useCallback((fields:ProfileFields)=>{
+    setCompleteness(profileCompleteness(fields))
+    setIntake(fields.intake_choice?intakeLabel(fields.intake_choice):fields.intake_goal?.trim()||null)
+  },[])
+  useEffect(()=>{
+    let alive=true
+    void api('/profile', responses.ProfileDataSchema).then(value=>{if(alive)receiveProfileFacts(value.fields)}).catch(()=>{})
+    return()=>{alive=false}
+  },[w.connection?.mode,receiveProfileFacts])
   useEffect(()=>{
     try {
       setRememberedHomeApplications([
@@ -218,8 +243,8 @@ export default function ApplicationWorkspace() {
     setFocusRequest({target:'catalogue'})
     return true
   }
-  function openApplication(tab:ApplicationTab,applicationId?:string|null,applicationFocus?:ApplicationFocus) {
-    return changePage('申请',{applicationTab:tab,applicationId,applicationFocus},!applicationFocus)
+  function openApplication(applicationTab: ApplicationTab, applicationId?: string | null, applicationFocus?: ApplicationFocus) {
+    return changePage('申请',{applicationTab,applicationId,applicationFocus},!applicationFocus)
   }
   function openApplicationRecord(applicationId?:string) {
     return openApplication('records',applicationId)
@@ -295,55 +320,72 @@ export default function ApplicationWorkspace() {
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
     <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen} className={`sidebar ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label={t("关闭导航")}><X size={20}/></button>
-      <button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}><span className={pen.brandMark} aria-hidden="true">l</span></button>
-      <nav className="side-nav" aria-label={t("主导航")}>{destinations.map(({label,title,icon:Icon})=>{
-        const active=title==='Money'?page==='探索'&&exploreView.tab==='scholarships':label==='探索'?page==='探索'&&exploreView.tab!=='scholarships':page===label||(label==='我的资料'&&page==='文档')
-        const visible=language==='en'?title:title==='Money'?'资助':t(label)
-        return <button key={title} className={`nav-item ${active?'active':''}`} onClick={()=>{if(title==='Route')openApplication('plan');else if(label==='探索')openCatalogue(title==='Money'?'scholarships':'universities');else changePage(label)}} title={visible} aria-current={active?'page':undefined}><Icon aria-hidden="true" size={23}/><span>{visible}</span></button>
+      <button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}><span className={pen.brandWord}>{t(BRAND_NAME)}<span className={pen.brandDot} aria-hidden="true"/></span><small>{language==='en'?'Application studio':'申请工作台'}</small></button>
+      <nav className="side-nav" aria-label={t("主导航")}><p className={pen.navLabel}>{language==='en'?'Workspace':'工作台'}</p>{destinations.map(({label,title,icon:Icon})=>{
+        const active=label==='探索'?page==='探索':page===label||(label==='我的资料'&&page==='文档')
+        const visible=language==='en'?title:t(label)
+        return <button key={title} className={`nav-item ${active?'active':''}`} onClick={()=>label==='探索'?openCatalogue('universities'):changePage(label)} title={visible} aria-current={active?'page':undefined}><Icon aria-hidden="true" size={20}/><span>{visible}</span></button>
       })}<details ref={mobileMoreRef} className={pen.mobileMore} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary><Menu size={19}/><span>{language==='en'?'More':'更多'}</span></summary><div><button onClick={()=>changePage('写作')}>{language==='en'?'Writing':'写作'}</button><button onClick={()=>changePage('审阅')}>{language==='en'?'Review':'审阅'}</button><button onClick={()=>openCatalogue('scholarships')}>{language==='en'?'Funding':'资助'}</button><button onClick={()=>changePage('指南')}>{language==='en'?'Guide':'指南'}</button><button onClick={()=>changePage('我的资料')}>{language==='en'?'About you':'个人资料'}</button><button onClick={()=>changePage('文档')}>{language==='en'?'Documents':'文档'}</button><button onClick={()=>changePage('设置')}>{language==='en'?'Settings':'设置'}</button><WorkspaceLanguageMenu language={language} onChange={switchLanguage}/></div></details></nav>
       <div className="sidebar-bottom">
-        <details className="workspace-menu" ref={accountRef} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-label={t("打开工作台菜单")} title={t("工作台菜单")}><span className="user-avatar">{t(BRAND_NAME).slice(0,1)}</span></summary><div className="workspace-menu-content"><WorkspaceLanguageMenu language={language} onChange={switchLanguage}/><DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord} onOpenSaved={()=>changePage('收藏')} onOpenPlan={()=>openApplication('plan')}/><button onClick={()=>changePage('我的资料')}><UserRound size={18}/>{t("我的资料")}</button><button onClick={()=>changePage('设置')}><Settings2 size={18}/>Settings</button><button onClick={()=>{if(changePage('设置'))setFamilyView('agent')}}>Agent preferences</button><button onClick={()=>{if(changePage('设置'))setFamilyView('notifications')}}>Notifications</button><button onClick={()=>changePage('指南')}><BookOpen size={18}/>{t("指南与帮助")}</button></div></details>
+        {completeness!==null?<div className={pen.railFacts} role="img" aria-label={t("资料完整度 {0}%", completeness)}><span className="factsLine"><span>{language==='en'?'Profile knowledge':'资料完整度'}</span><b>{completeness}%</b></span><span className="factsBar"><i style={{width:`${completeness}%`}}/></span></div>:null}
+        <details className="workspace-menu" ref={accountRef} data-anchor="rail" onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-label={t("打开工作台菜单")} title={t("工作台菜单")} aria-haspopup="menu"><span className="user-avatar"><UserRound size={18} aria-hidden="true"/></span><span className={pen.accountText}><b>{language==='en'?'Your workspace':'你的工作台'}</b><small>{language==='en'?'Account & settings':'账户与设置'}</small></span><ChevronRight className={pen.accountChevron} size={14} aria-hidden="true"/></summary><div className="workspace-menu-content"><div className="workspace-menu-head"><b>{language==='en'?'Your workspace':'你的工作台'}</b><span>{language==='en'?'Make it work your way':'按你的方式使用'}</span></div><button onClick={()=>changePage('设置')}><Settings2 size={17}/>Settings</button><button onClick={()=>{if(changePage('设置'))setFamilyView('agent')}}><SlidersHorizontal size={17}/>Agent preferences</button><button onClick={()=>changePage('指南')}><BookOpen size={17}/>{t("指南与帮助")}</button></div></details>
       </div>
     </aside>
     <main data-page={page} ref={mainRef} tabIndex={-1} aria-label={t(page)} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={revealMainFocus} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
-      <header className={page==='首页'?'topbar home-topbar':'topbar'}>
-        <div className="crumb"><span>{t("工作台")}</span><span className="crumb-slash">/</span><strong>{t(page)}</strong></div>
+      <header className="topbar">
+        <span className={pen.intake}><b className={pen.crumbNow}>{t(page)}</b>{intake?<><span className={pen.crumbSep} aria-hidden="true">/</span><span>{intake}</span></>:null}</span>
         <div className="topbar-actions">
           <WorkspaceSearch onNavigate={next=>next==='申请'?openApplication('plan'):changePage(next)} onSearch={query=>{if(!changePage('探索'))return false;startUniversityBrowse();updateExplore({query,offset:0});return true}}/>
-          {w.connection?.mode==='fixture'&&<span className="sample-marker">{t("离线样例")}</span>}
-          <DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord} onOpenSaved={()=>changePage('收藏')} onOpenPlan={()=>openApplication('plan')}/>
-          <WorkspaceLanguageMenu language={language} onChange={switchLanguage}/>
-          <button ref={assistantLauncher} type="button" className="assistant-launcher" hidden={assistantOpen}
-            onClick={event=>showAssistant(null,event.currentTarget)} aria-controls="agent-chat-panel" aria-expanded={assistantOpen}>
-            <CompanionArt avatar={appearance.avatar} className="assistant-launcher-avatar"/><span>{t('问{0}', t(ASSISTANT_NAME))}</span>
-          </button>
+          <div className={pen.bell}><DeadlineNotificationsButton notifications={deadlines} onOpenRecord={openReminderRecord} onOpenSaved={()=>changePage('收藏')} onOpenPlan={()=>openApplication('plan')}/></div>
+          <button ref={assistantLauncher} className={pen.agentToggle} aria-label={language==='en'?'Open Wren':'打开 Wren'} aria-controls="agent-chat-panel" aria-expanded={assistantOpen} onClick={event=>showAssistant(null,event.currentTarget)}><CompanionArt avatar={appearance.avatar}/><span className={pen.agentName}>{t(ASSISTANT_NAME)}</span><ChevronRight aria-hidden size={15}/></button>
           <button ref={menuRef} className="mobile-menu" aria-controls="workspace-navigation"
             onClick={()=>setMobileOpen(!mobileOpen)} aria-label={t("切换侧栏")} aria-expanded={mobileOpen}><Menu size={21}/></button>
         </div>
       </header>
-      {['探索','收藏','申请'].includes(page)&&<nav className={pen.tabs} aria-label="Explore sections">{['Universities','Scholarships','Matches','Saved','Application plan'].map(label=><button key={label} aria-current={(label==='Saved'&&page==='收藏')||(label==='Application plan'&&page==='申请')||(page==='探索'&&(familyView==='matches'?label==='Matches':label===(exploreView.tab==='scholarships'?'Scholarships':'Universities')))?'page':undefined} onClick={()=>{if(label==='Saved')changePage('收藏');else if(label==='Application plan')openApplication('plan');else if(changePage('探索')){setFamilyView(label==='Matches'?'matches':'');if(label!=='Matches')updateExplore({tab:label==='Scholarships'?'scholarships':'universities',selected:null,selectedUniversityId:null,offset:0})}}}>{label}</button>)}</nav>}
+      {['探索','收藏','申请'].includes(page) && <nav className={pen.tabs} aria-label="Explore sections">
+        {['Universities','Scholarships','Matches','Saved'].map(label => <button key={label}
+          aria-current={(label==='Saved' && page==='收藏') || (page==='探索' && (familyView==='matches' ? label==='Matches' : !familyView && label===(exploreView.tab==='scholarships'?'Scholarships':'Universities'))) ? 'page' : undefined}
+          onClick={() => {
+            if (label==='Saved') changePage('收藏')
+            else if (changePage('探索')) {
+              setFamilyView(label==='Matches'?'matches':'')
+              if (label!=='Matches') updateExplore({tab:label==='Scholarships'?'scholarships':'universities',selected:null,selectedUniversityId:null,offset:0})
+            }
+          }}>{label}</button>)}
+        <button aria-current={page==='申请' && applicationTab==='records' ? 'page' : undefined}
+          onClick={() => openApplication('records')}>{language==='en'?'Applications':'我的申请'}</button>
+        <button aria-current={page==='申请' && applicationTab==='plan' ? 'page' : undefined}
+          onClick={() => openApplication('plan')}>{language==='en'?'Plan':'申请计划'}</button>
+      </nav>}
       {['我的资料','文档'].includes(page)&&<nav className={pen.tabs} aria-label="Profile sections">{['Facts','Experience','Documents'].map(label=><button key={label} aria-current={page==='文档'?label==='Documents'?'page':undefined:label===(familyView==='experience'?'Experience':'Facts')?'page':undefined} onClick={()=>{if(changePage(label==='Documents'?'文档':'我的资料')){setFamilyView(label==='Experience'?'experience':'');}}}>{label}</button>)}</nav>}
-      {page==='设置'&&<nav className={pen.tabs} aria-label="Settings sections">{[['','Settings'],['agent','Agent preferences'],['notifications','Notifications'],['help','Help & feedback']].map(([value,label])=><button key={label} aria-current={familyView===value?'page':undefined} onClick={()=>{if(changePage('设置'))setFamilyView(value)}}>{label}</button>)}</nav>}
-      {page==='探索'&&exploreView.tab==='scholarships'&&familyView!=='matches'&&<nav className={pen.tabs} aria-label="Scholarships sections"><button aria-current={familyView!=='tracker'?'page':undefined} onClick={()=>setFamilyView('')}>Find scholarships</button><button aria-current={familyView==='tracker'?'page':undefined} onClick={()=>setFamilyView('tracker')}>My tracker</button></nav>}
       {w.error&&<div className="connection-notice" role="alert"><p>{w.error}</p><button className="outline-button" onClick={()=>{w.clearError();void w.refresh()}}>{t("重新读取记录")}</button>{w.uncertain&&<><button className="outline-button" disabled={w.busy} onClick={()=>void w.retry()}>{t("重试同一请求")}</button><button className="outline-button" disabled={w.busy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button></>}<details><summary>{t("恢复选项")}</summary><button className="outline-button" onClick={()=>{w.selectChat(null);w.selectApplication(null)}} disabled={w.busy||w.uncertain}>{t("清除页面选择")}</button></details></div>}
-      {w.busy&&<div className="connection-notice" role="status">{t("正在处理请求，成功的工作会保存在本地。")}{w.canStopAssistant&&<button className="outline-button" disabled={w.chatControlBusy} onClick={()=>void w.stop()}>{t("停止助手回复")}</button>}</div>}
-      {page==='首页'?<PenHome workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onOpenApplication={openApplicationRecord} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')}/>:page==='探索'&&familyView==='matches'?<PenReview matches onWriting={()=>{setFamilyView('');startUniversityBrowse()}}/>:page==='探索'&&familyView==='tracker'?<FundingTracker workspace={w} onOpenSaved={id=>openSaved('scholarship',id)} onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={()=>openCatalogue('scholarships')} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
-       page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
-       page==='我的资料'?<Profile workspace={w} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} section={familyView==='experience'?'experience':'facts'}/>:
+
+      {page==='首页'?<PenHome workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={openAssistant} onOpenFunding={()=>openCatalogue('scholarships')}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={openAssistant}/>:page==='探索'&&familyView==='tracker'?<FundingTracker workspace={w} onOpenSaved={id=>openSaved('scholarship',id)} onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={()=>openCatalogue('scholarships')} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:page==='探索'&&familyView==='matches'?<PenReview matches onWriting={()=>{setFamilyView('');updateExplore({tab:'universities',selected:null,selectedUniversityId:null,offset:0});changePage('探索')}} onAsk={openAssistant}/>:page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onTracker={()=>setFamilyView('tracker')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
+       page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
+       page==='我的资料'?<Profile workspace={w} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
        page==='文档'?<Documents workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:
-       page==='申请'?<><div className="application-tabs" role="group" aria-label={t("申请视图")}><button aria-pressed={applicationTab==='records'} className={applicationTab==='records'?'selected':''} onClick={()=>openApplication('records')}>{t("申请记录")}</button><button aria-pressed={applicationTab==='plan'} className={applicationTab==='plan'?'selected':''} onClick={()=>openApplication('plan')}>{t("计划与下一步")}</button></div>{applicationTab==='records'?<Applications workspace={w} journey={journey} focus={navigation.applicationFocus} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:<>
-         {w.recordsLoaded&&!w.recordsReadError&&!w.applications.length&&<WorkspaceRoute onNavigate={changePage} onOpenApplication={openApplicationRecord}/>}
-         <Plan workspace={w} onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={openExplore}/>
-         {(!w.recordsLoaded||w.recordsReadError||w.applications.length>0)&&<WorkspaceRoute application={journey.applications.find(app=>app.application_id===w.applicationId)} onNavigate={changePage} onOpenApplication={openApplicationRecord}/>}
-       </>}</>:
-       page==='设置'?<><div hidden={familyView==='notifications'||familyView==='help'}><WorkspaceSettings language={language} onLanguageChange={switchLanguage} timezone={deadlines.inbox?.settings.timezone} section={familyView==='agent'?'agent':'general'} onOpenAssistant={openAssistant} onDirtyChange={navigation.onSettingsDirtyChange} appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset} layoutStorageUnavailable={layout.storageUnavailable}/></div>{familyView==='notifications'&&<PenNotifications notifications={deadlines} onOpen={openReminderRecord}/>} {familyView==='help'&&<PenHelp onGuide={()=>changePage('指南')} onSettings={()=>{if(changePage('设置'))setFamilyView('agent')}}/>}</>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
+       page==='申请' && applicationTab==='plan' ? <Plan workspace={w}
+         onJourneySaved={() => {journey.refresh(); void w.refresh()}}
+         onDeadlineConfirmed={refreshDeadlines} openApplication={openApplicationRecord} onExplore={openExplore}/> :
+       page==='申请'?<Applications workspace={w} journey={journey} focus={navigation.applicationFocus} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:
+       page==='设置'?<div className={pen.settingsShell}>
+         <nav className={pen.settingsNav} aria-label={language==='en'?'Settings sections':'设置分区'}>
+           <p className={pen.settingsNavLabel}>{language==='en'?'Settings':'设置'}</p>
+           {settingsSections.map(({value,label,icon:Icon})=><button type="button" key={label} aria-current={familyView===value?'page':undefined} onClick={()=>{if(changePage('设置'))setFamilyView(value)}}><Icon size={17} aria-hidden="true"/><span>{label}</span></button>)}
+           <div className={pen.settingsNavFoot}><button type="button" className={pen.settingsAgent} onClick={openAssistant} aria-label={language==='en'?'Open Wren from settings':'在设置中打开 Wren'}><CompanionArt avatar={appearance.avatar}/><span>{language==='en'?'Continue with Wren':'与 Wren 继续'}</span></button></div>
+         </nav>
+         <div className={pen.settingsBody}>
+           <div hidden={familyView==='notifications'||familyView==='help'}><WorkspaceSettings language={language} onLanguageChange={switchLanguage} timezone={deadlines.inbox?.settings.timezone} section={familyView==='agent'?'agent':'general'} onOpenAssistant={openAssistant} onDirtyChange={navigation.onSettingsDirtyChange} appearance={appearance} workspace={w} motion={layout.motion} onMotionChange={layout.setMotion} onResetLayout={layout.reset} layoutStorageUnavailable={layout.storageUnavailable}/></div>
+           {familyView==='notifications'&&<PenNotifications notifications={deadlines} onOpen={openReminderRecord}/>}
+           {familyView==='help'&&<PenHelp onGuide={()=>changePage('指南')} onSettings={()=>{if(changePage('设置'))setFamilyView('agent')}}/>}
+         </div>
+       </div>:<GuidePage workspace={w} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
-    <button hidden={assistantOpen} className={pen.scoutRail} aria-label={language==='en'?'Open Wren':`打开${t(ASSISTANT_NAME)}`} aria-controls="agent-chat-panel" aria-expanded={assistantOpen} onClick={event=>showAssistant(null,event.currentTarget)}><img src="/workspace/art/scout.webp" alt=""/><span>Wren</span></button>
-    <button ref={mobileAssistantLauncher} hidden={assistantOpen} className={pen.mobileLauncher} aria-label={t('问{0}',t(ASSISTANT_NAME))} aria-controls="agent-chat-panel" aria-expanded={assistantOpen} onClick={event=>showAssistant(null,event.currentTarget)}><CompanionArt avatar={appearance.avatar}/><span>{t('问{0}',t(ASSISTANT_NAME))}</span><span aria-hidden="true">›</span></button>
+    <button ref={mobileAssistantLauncher} hidden={assistantOpen} className={pen.mobileLauncher} aria-label={t('问{0}',t(ASSISTANT_NAME))} aria-controls="agent-chat-panel" aria-expanded={assistantOpen} onClick={event=>showAssistant(null,event.currentTarget)}><CompanionArt avatar={appearance.avatar}/><span>{t(ASSISTANT_NAME)}</span><span aria-hidden="true">›</span></button>
     <div className="assistant-host" inert={mobileNavOpen}>
       <AgentChatPanel avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={setAssistantOpen}
-        layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue}
+        layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue} onAttach={()=>{if(changePage('文档')&&modalOpen)setAssistantOpen(false)}}
         onOpenApplication={(applicationId,portalReview)=>{
           if(portalReview&&portalReview.application_id!==applicationId)return
           const opened=portalReview?openApplication('records',applicationId,{kind:'portal_review',reference:{...portalReview}}):openApplicationRecord(applicationId)

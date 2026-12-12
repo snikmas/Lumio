@@ -4,7 +4,7 @@ import {useEffect, useState} from 'react'
 
 const STORAGE = 'jingdong-workspace-layout-v2'
 type LayoutPreferences = {assistant:number;motion:boolean}
-const DEFAULTS:LayoutPreferences = {assistant:336,motion:false}
+const DEFAULTS:LayoutPreferences = {assistant:360,motion:false}
 const clamp = (value:number, minimum:number, maximum:number) => Math.max(minimum, Math.min(maximum, value))
 
 export type AssistantLayout = {
@@ -52,7 +52,7 @@ export function useWorkspaceLayout() {
     catch { setStorageUnavailable(true) }
   }, [preferences, viewport])
   const mobile = viewport <= 700
-  const sidebarWidth = mobile ? 0 : viewport <= 1140 ? 76 : 92
+  const sidebarWidth = mobile ? 0 : viewport <= 1140 ? 208 : 236
   const compact = viewport <= 1140
   const maxAssistant = Math.max(320, Math.min(620, compact ? viewport - 80 : viewport - sidebarWidth - 560))
   const assistantWidth = mobile ? viewport : clamp(preferences.assistant, 320, maxAssistant)

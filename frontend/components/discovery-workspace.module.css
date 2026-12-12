@@ -65,9 +65,9 @@
   min-block-size: 46px;
   align-content: center;
   padding-inline: 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
 }
 
 .savedFilterDetails > div {
@@ -93,8 +93,8 @@
   position:relative;isolation:isolate;overflow:visible;background:var(--sheet);color:var(--ink);
 }
 .campusVisual:global(.university-visual) {
-  position:relative;inset:auto;block-size:clamp(220px,30cqi,320px);inline-size:100%;z-index:0;
-  border-radius:9px;overflow:hidden;background:var(--muted);
+  position:relative;inset:auto;block-size:clamp(140px,18cqi,200px);inline-size:100%;z-index:0;
+  border-radius:0;overflow:hidden;background:var(--muted);
 }
 .campusVisual::after {display:none}
 
@@ -112,6 +112,27 @@
 .campusVisual:global(.university-visual-fallback) > img {
   opacity: 0.22;
   object-position: center;
+}
+
+/* A photo-less cover still needs a horizon: the map fades into the page. */
+.campusVisual:global(.university-visual-fallback)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 46%, #F2E9DAB8 100%);
+}
+
+.campusVisual:global(.university-visual-fallback) :global(.university-initials) {
+  inset: 22px auto auto 22px;
+  width: 62px;
+  height: 62px;
+  border-radius: 0;
+  background: #FFFCF6D9;
+  border-color: #FFFFFF;
+  color: #6B4A32;
+  font-size: 21px;
+  letter-spacing: .05em;
 }
 
 .campusVisual :global(.university-cover-country) {
@@ -149,7 +170,7 @@
   gap: 12px;
 }
 
-.row {background:var(--sheet);border:0;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.row {background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 0;box-shadow:none}
 
 .row h3 {
   font-size: 19px;
@@ -308,24 +329,95 @@
   padding-inline: 2px;
 }
 
-.campusHero {display:flex;flex-direction:column;align-items:stretch;min-block-size:0;border-radius:16px;padding:13px 13px 15px;box-shadow:0 2px 4px #6040200d,0 22px 44px -26px #60402080;transform:rotate(-.7deg);margin-bottom:28px}
-.campusHeroBody {position:relative;padding:16px 8px 4px;max-inline-size:none}
-.campusHeroBody h1 {font:500 clamp(27px,4cqi,38px)/1.12 var(--display-font);letter-spacing:-.02em;margin:8px 50px 8px 0;color:var(--ink)}
-.campusHeroBody>.schoolBookmark {position:absolute;right:6px;top:16px;border-radius:50%}
+/* The campus cover runs edge to edge; the identity sits on the paper beneath it.
+   No tilted white frame, no second card: the page reads as one sheet. */
+.campusHero {position:relative;display:block;padding:0;border-radius:0;overflow:hidden;box-shadow:none;margin-bottom:0}
+.campusHero > figure {--photo-height:clamp(140px,18cqi,200px)}
+.campusIdentity {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px 2px 0}
+.campusIdentityMain {min-inline-size:0}
+.campusIdentity h1 {font:500 clamp(30px,4.4cqi,44px)/1.06 var(--display-font);letter-spacing:-.024em;margin:6px 0 0;color:var(--ink);font-variation-settings:'SOFT' 90,'WONK' 1}
 
-@container workspace (min-width: 1000px) {
-  .campusHero {
-    min-block-size: 400px;
-  }
+.campusNote {
+  min-inline-size: 0;
+  max-inline-size: 74ch;
+}
+
+.campusNote > p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+
+.campusDesignation {
+  font: 600 11px/1.4 Inter, sans-serif;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink3, var(--ink2));
+}
+
+/* One segmented control replaces two competing outline buttons. */
+.campusSwitch {
+  display: inline-flex;
+  gap: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.campusSwitch button {
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--ink2);
+  font: 500 13px/1.2 Inter, sans-serif;
+  white-space: nowrap;
+}
+
+.campusSwitch button:hover {
+  color: var(--ink);
+}
+
+.campusSwitch button[aria-pressed="true"] {
+  background: none;
+  color: var(--brand);
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--brand);
+}
+
+.campusSources {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+/* The official-link entry stays available, but reads as a quiet text action. */
+.prepareLink {
+  min-block-size: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font: 13px/1.3 Inter, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #C6B3A2;
+}
+
+.prepareLink:hover {
+  color: var(--primary);
+  text-decoration-color: currentColor;
 }
 
 @container workspace (max-width: 450px) {
   .campusHero {
-    min-block-size: 340px;
+    border-radius: 14px;
   }
 
-  .campusHeroBody {
-    padding: 24px 20px;
+  .campusIdentity {
+    padding-block-start: 16px;
   }
 }
 
@@ -417,15 +509,15 @@
 .photoCard:global(.university-card){position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;min-height:0;background:var(--sheet);color:var(--ink);border:0;border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
 .cardPhoto{position:static;inset:auto;z-index:auto;width:calc(100% - 20px);height:132px;margin:10px 10px 0;border-radius:19px;object-fit:cover;background:var(--muted)}
 .cardIdentity{width:100%;padding:15px 18px 20px}
-.cardIdentity :global(.university-location){color:var(--ink2);font-size:11.5px}
+.cardIdentity :global(.university-location){color:var(--ink2);font-size:13px}
 .schoolCardOpen:global(.university-card-open){padding:0;min-height:44px;height:auto;font:500 21px/1.22 var(--display-font);letter-spacing:-.012em;color:inherit;text-align:left}
 .schoolCardOpen::after{content:'';position:absolute;inset:0;border-radius:26px}
 .schoolCardOpen:hover{text-decoration:underline;text-underline-offset:4px}
 .schoolCardOpen:focus-visible{outline:none}
 .schoolCardOpen:focus-visible::after{outline:2px solid var(--primary);outline-offset:-4px}
-.schoolMatch{display:grid;gap:4px;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;line-height:1.6;color:var(--ink2)}
-.schoolBookmark{display:grid;place-items:center;width:44px;height:44px;flex:none;background:var(--sheet);color:var(--primary);border:1px solid var(--line);border-radius:50%}
-.photoCard .schoolBookmark{position:absolute;z-index:1;top:18px;right:18px;background:#FFFDF7ed;border:0;box-shadow:var(--shadow)}
+.schoolMatch{display:grid;gap:4px;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;line-height:1.6;color:var(--ink2)}
+.schoolBookmark{display:grid;place-items:center;width:44px;height:44px;flex:none;background:transparent;color:var(--primary);border:1px solid var(--line);border-radius:0}
+.photoCard .schoolBookmark{position:absolute;z-index:1;top:18px;right:18px;background:#FFFDF7ed;border:1px solid var(--line);box-shadow:none}
 .schoolBookmark:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 
 .schoolBookmark[aria-disabled="true"] {
@@ -519,11 +611,59 @@
 }
 
 .exploreMatches {
-  margin-block: 1.25rem;
+  margin-block: 20px 24px;
 }
 
+.exploreMatches > h2 {
+  margin: 0 0 10px;
+  font: 500 19px/1.25 var(--display-font);
+  letter-spacing: -.014em;
+}
+
+/* Matched programmes read as a compact card grid, not a column of links. */
 .exploreMatches ul {
-  padding-inline-start: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(272px, 100%), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.exploreMatches ul > li {
+  min-inline-size: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--sheet);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.exploreMatches ul > li:hover {
+  border-color: #C6B3A2;
+}
+
+.exploreMatches ul > li a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.exploreMatches ul > li a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.exploreMatches ul > li a svg {
+  color: var(--ink2);
+  vertical-align: -2px;
+}
+
+.exploreMatches ul > li :global(.titleButton) {
+  font: 500 14px/1.4 Inter, sans-serif;
+  color: var(--ink);
 }
 
 .exploreControls :global(.search-box) {
@@ -570,8 +710,8 @@
 .exploreControls>.exploreToolbarRow{display:flex}
 .exploreControls :global(.search-box){max-width:none}
 .exploreToolbarRow{gap:10px}
-.exploreToolbarRow select,.exploreFilterDialog select{border-radius:999px;border-color:var(--line);font-size:12px}
-.explorePage :global(.university-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.exploreToolbarRow select,.exploreFilterDialog select{border-radius:999px;border-color:var(--line);font-size:13px}
+.explorePage :global(.university-grid){display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:16px}
 .explorePage h1[data-catalogue-title]{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font);letter-spacing:-.026em}
 .exploreListing{position:relative;padding:24px 22px 20px;border:0;border-radius:20px;background:var(--sheet);box-shadow:var(--shadow)}
 .exploreListing h2{font:500 23px/1.25 var(--display-font)}
@@ -583,9 +723,9 @@
 .exploreAwards .exploreListing:nth-child(4n+4){background:linear-gradient(165deg,#F7ECF1,#EFE0E7)}
 .exploreAwards .exploreListing::before{content:'';position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(#ffffffa8,transparent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
 .resultsSummary{margin:0 0 18px}
-.resultCount{font:italic 12.5px var(--display-font);color:var(--ink2)}
+.resultCount{font:italic 13px var(--display-font);color:var(--ink2)}
 .savedTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.savedTabs button{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:12px}
+.savedTabs button{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:13px}
 .savedTabs button[aria-current=page]{background:#3A2C1C;color:#FCEEDB}
 .savedPiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
 .savedPiles>section{min-width:0;background:linear-gradient(#EEF3E3,#E6EDD8);border-radius:26px;padding:13px}
@@ -618,7 +758,9 @@
 .scholarshipSheet>.courseDetail>*{margin-top:20px}
 .scholarshipSheet>.courseDetail>.detailActions{display:flex;flex-wrap:wrap}
 .scholarshipSheet>.courseDetail>.detailActions button{width:auto}
-.scholarshipSheet>button:first-child{margin-bottom:18px}
+.scholarshipSheet>button:first-child{margin-bottom:18px;min-height:30px;padding:0;border:0;background:none;color:#8C3D1C;font:12.5px/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.scholarshipSheet :global(p>a[target=_blank]){display:inline-flex;align-items:center;gap:5px}
+.scholarshipSheet :global(p>a[target=_blank] svg){width:12px;height:12px;flex:none}
 @container workspace (max-width:700px){.courseDetail:global(.opportunity-detail){grid-template-columns:1fr}.courseDetail>.detailActions{grid-column:1;grid-row:2}.courseDetail>header{grid-column:1}.explorePage :global(.university-grid),.exploreAwards,.savedList{grid-template-columns:1fr}}
 @media(max-width:700px){.explorePage :global(.university-grid),.exploreAwards,.savedList{grid-template-columns:1fr}.campusHero{transform:none;padding:10px}.courseDetail:global(.opportunity-detail){grid-template-columns:1fr}.courseDetail>.detailActions{grid-column:1;grid-row:2}.courseDetail>header{grid-column:1}}
 @container workspace (max-width:850px){.savedPiles{grid-template-columns:1fr}.savedPiles .savedList{grid-template-columns:repeat(2,minmax(0,1fr))}}

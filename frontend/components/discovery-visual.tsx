@@ -36,6 +36,8 @@ import { universityMedia } from '@/lib/university-media'
 
 
 
+
+
 import styles from './discovery-styles'
 
 export function UniversityVisual({university, eager = false}: {university: University; eager?: boolean}) {

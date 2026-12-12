@@ -344,6 +344,7 @@ export const ExploreUniversitySchema = z.object({
   programme_contributed_match: z.boolean(),
   matching_programmes: z.array(ExploreProgrammeSchema),
   matching_programme_count: z.number(),
+  matching_opportunity_ids: z.array(z.string()).optional(),
 })
 
 export const ExploreScholarshipSchema = z.object({
@@ -365,6 +366,8 @@ export const ExploreScholarshipSchema = z.object({
   applicant_scope: z.string().nullable(),
   not_expected_for_new_entrants_in: z.union([z.string(), z.number(), z.null()]),
   closes_on: z.string().nullable(),
+  application_process: z.enum(['automatic','included','application','unknown']).optional(),
+  award_level: z.enum(['bachelor','postgraduate']).nullable().optional(),
   opportunity_id: z.string().nullable(),
   checked_on: z.string().nullable(),
 })

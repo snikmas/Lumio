@@ -7,7 +7,7 @@ import type {WorkspacePage} from '@/lib/use-workspace-navigation'
 import styles from './pen-workspace.module.css'
 
 const places: {page:WorkspacePage; en:string; zh:string}[] = [
-  {page:'首页',en:'Today',zh:'今天'}, {page:'申请',en:'Your route',zh:'申请路线'},
+  {page:'首页',en:'Home',zh:'首页'}, {page:'申请',en:'Your route',zh:'申请路线'},
   {page:'探索',en:'Explore programmes and funding',zh:'探索项目与资助'},
   {page:'收藏',en:'Saved plan',zh:'收藏计划'}, {page:'我的资料',en:'About you',zh:'个人资料'},
   {page:'文档',en:'Documents',zh:'文档'}, {page:'写作',en:'Writing',zh:'写作'},

@@ -37,7 +37,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     return location === 'list' ? {scrollY: position.y} : {}
   }
 
-  function openUniversity(id: string, target: HTMLElement) {
+  function openUniversity(id: string, target?: HTMLElement) {
     setAwardSelection(null)
     linkedAwardOrigin.current = null
     restoredProgramme.current = null

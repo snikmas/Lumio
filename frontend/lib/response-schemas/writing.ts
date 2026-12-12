@@ -68,12 +68,20 @@ export const WritingProposalSchema = z.object({
   }),
 })
 
+export const WritingBriefSchema = z.object({
+  opportunity_id: z.string().nullable(), target_label: z.string(),
+  kind: z.enum(['programme', 'scholarship', 'custom']), prompt: z.string(),
+  word_limit: z.number().int().nullable(), source_url: z.string(),
+})
+
 export const WritingDraftSchema = z.object({
   text: z.string(),
   rich_text: WritingContentSchema.nullable().optional(),
   draft_id: z.string(),
   title: z.string(),
   version: z.number(),
+  brief: WritingBriefSchema.nullable().optional(),
+  brief_version: z.number().int().optional(),
   versions: z.array(z.object({
     version: z.number(),
     kind: z.string(),

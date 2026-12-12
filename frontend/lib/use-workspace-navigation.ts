@@ -177,7 +177,8 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   function canNavigate(next: Location) {
     const current = location.current
     const leavingEditor = current.page !== next.page || (current.page === '写作' && current.record !== next.record)
-    return !leavingEditor || !dirty || !editablePage(current.page) || window.confirm(discardPrompt[current.page])
+    if (!leavingEditor || !dirty || !editablePage(current.page)) return true
+    return window.confirm(discardPrompt[current.page])
   }
 
   const handlers = useRef({applyLocation, canNavigate})

@@ -295,7 +295,7 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
           <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
         </div>}
 
-        {!loading && visible.length > 0 && <p className={sheet.dateNote}>{copy('Deadlines vary by programme. Open a university to check its programme dates.', '截止日期因项目而异。打开大学查看各项目的具体日期。')}</p>}
+        {!loading && visible.length > 0 && <p className={sheet.dateNote}>{copy('Deadlines and annual tuition vary by programme. Only recorded amounts and dates are shown.', '各项目截止日期与年学费不同，仅显示已有记录的金额和日期。')}</p>}
         <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
           {visible.map(({match, university, entries: owned, programmes}) => {
             const name = copy(university.name, university.name_zh || label(university.name))
@@ -323,19 +323,19 @@ export function PenUniversities({matches,entries,view,update,countries,facets,on
                   <span className={sheet.place}>{placeLabel || copy('Location not recorded', '地点未记录')}</span>
                   {programmeCount > 0 ? <>
                     <span className={sheet.sep} aria-hidden="true">·</span>
-                    <span className={sheet.prog}>{programmeCount.toLocaleString()} {copy('programmes', '个项目')}</span>
+                    <span className={sheet.prog}>{programmeCount.toLocaleString()} {copy(programmeCount === 1 ? 'programme' : 'programmes', '个项目')}</span>
                   </> : null}
                 </p>
-                <div className={sheet.foot}>
+                {(due || tuition) && <div className={sheet.foot}>
                   {due && <span>
                     <i className={sheet.footK}>{copy('Next programme deadline', '最近项目截止日期')}</i>
                     <b className={sheet.footB}>{due}</b>
                   </span>}
-                  {tuition ? <span className={sheet.fee}>
+                  {tuition && <span className={sheet.fee}>
                     <i className={sheet.footK}>{copy('Recorded annual tuition', '已记录年费')}</i>
                     <b className={sheet.footB}>{money(tuition)}</b>
-                  </span> : <span>{copy('Annual tuition not recorded', '年费未记录')}</span>}
-                </div>
+                  </span>}
+                </div>}
               </div>
             </article>
           })}

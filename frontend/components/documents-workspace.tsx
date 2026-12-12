@@ -10,6 +10,7 @@ import {FileText, Search, Upload} from 'lucide-react'
 import {selectedAwardName} from '@/lib/application-label'
 import {api, ApiError, json, type Application} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
+import {LibraryIntro} from './library-intro'
 import styles from './documents-workspace.module.css'
 import {DocumentDownload} from './document-download'
 
@@ -185,14 +186,14 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
       </section>
     </aside>
     <div className={styles.libraryColumn}>
-    <div className="document-toolbar">
+    {(entries?.length || query) ? <div className="document-toolbar">
       <label className="search-box">
         <Search size={17} aria-hidden="true"/>
         <input type="search" aria-label={t("搜索文档")} value={query}
           onChange={event => {setQuery(event.target.value); setPage(0)}} placeholder={t("搜索文档名称…")}/>
       </label>
       {entries && <span>{matches.length} {t("项")}</span>}
-    </div>
+    </div> : null}
     {readError && <div className={`connection-notice ${styles.notice}`}>
       <p role="alert">{t("无法读取文档库。")}</p>
       <button className="outline-button" onClick={refreshLibrary}>{t("重新读取文档库")}</button>
@@ -208,13 +209,15 @@ export function Documents({workspace: w, openDraft, onStartWriting, attachmentRe
         : <FileRow key={entry.document_id} file={entry} attachmentTargetId={attachmentTargetId}
           show={action => setSelection({file: entry, action, applicationId: action === 'attach' ? attachmentTargetId || undefined : undefined})}/>)}
     </ul>
-    {entries && !shown.length && <div className="empty-state">
-      <h2>{search ? (currentLanguage() === 'en' ? 'No matching documents' : '没有匹配的文档') : (currentLanguage() === 'en' ? 'Your library is empty' : '文档库为空')}</h2>
-      <p>{search ? (currentLanguage() === 'en' ? 'Try a different name, or clear the search to see everything saved here.' : '换一个名称，或清除搜索以查看这里保存的全部内容。') : (currentLanguage() === 'en' ? 'Upload an original, or save a writing draft — files stay on this device and are only linked when you choose.' : '上传原件，或保存一份写作文稿——文件保存在本机，只在你选择时才建立关联。')}</p>
-      {!search && <div className={styles.emptyActions}>
-        {onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
-      </div>}
+    {entries && !shown.length && search && <div className="empty-state">
+      <h2>{currentLanguage() === 'en' ? 'No matching documents' : '没有匹配的文档'}</h2>
+      <p>{currentLanguage() === 'en' ? 'Try a different name, or clear the search to see everything saved here.' : '换一个名称，或清除搜索以查看这里保存的全部内容。'}</p>
     </div>}
+    {entries && !entries.length && !search && !readError && <LibraryIntro library="documents"
+      title={currentLanguage() === 'en' ? 'Your library is empty' : '文档库为空'}
+      description={currentLanguage() === 'en' ? 'Upload a transcript or save a draft in Writing. You choose which files to link to each application.' : '上传成绩单或保存写作文稿后，再选择要关联到每份申请的文件。'}>
+      {onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
+    </LibraryIntro>}
     {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label={t("文档库分页")}>
       <button className="outline-button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>{t("上一页")}</button>
       <span>{t("第")} {currentPage + 1} {t("页 / 共")} {pageCount} {t("页")}</span>

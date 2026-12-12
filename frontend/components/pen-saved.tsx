@@ -1,11 +1,12 @@
 'use client'
 
 import {useState} from 'react'
-import {ArrowRight,Check,Download,GripVertical,Star,X} from 'lucide-react'
+import {ArrowRight,Check,Download,GripVertical,X} from 'lucide-react'
 import {PublicName} from '@/lib/academic-names'
 import {nextCatalogueDeadline,type Opportunity,type SavedItem} from '@/lib/catalogue'
 import {currentLanguage} from '@/lib/language'
 import {daysUntil,lengthOf,money,shortDate,tuitionOf} from '@/lib/opportunity-facts'
+import {LibraryIntro} from './library-intro'
 import styles from './pen-saved.module.css'
 
 const en = () => currentLanguage() === 'en'
@@ -39,11 +40,11 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
   const byId = new Map(savedItems.map(item => [item.opportunity_id, item]))
   const total = counts.all + counts.schools
   const title = kind === 'scholarship' ? copy('Saved scholarships', '收藏的奖学金')
-    : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Saved courses', '收藏')
+    : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Your shortlist', '收藏')
   const picked = compare.entries.length
-  const sub = total === 0
-    ? copy('Nothing saved yet. Shortlist programmes in Explore to keep them here.', '还没有收藏。在探索中收藏项目后会显示在这里。')
-    : `${counts.all} ${copy(counts.all === 1 ? 'saved idea' : 'saved ideas', '个收藏')} · ${picked} ${copy('selected to compare', '项加入对比')} · ${copy('not yet your application plan', '还不是你的申请计划')}`
+  const sub = picked
+    ? copy(`${picked} selected for comparison`, `已选择 ${picked} 项进行对比`)
+    : copy('Compare saved options before starting an application.', '开始申请前，先对比收藏的选项。')
 
   function exportList() {
     const rows = [['Kind', 'Name', 'Institution', 'Deadline', 'Tuition', 'Length']]
@@ -64,13 +65,12 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
   return <section className={styles.page} aria-label={copy('Saved list', '收藏列表')}>
     <header className={styles.head}>
       <div className={styles.headText}>
-        <p className={styles.kicker}>{copy('Your shortlist', '你的收藏清单')} · {total} {copy(total === 1 ? 'entry' : 'entries', '条')}</p>
         <h1>{title}</h1>
-        <p>{sub}</p>
+        {total > 0 && <p>{sub}</p>}
       </div>
       <div className={styles.headActions}>
-        <button type="button" className={styles.ghost} onClick={exportList} disabled={total === 0}><Download size={13}/>{copy('Export list', '导出列表')}</button>
-        <button type="button" className={styles.primary} onClick={onPlan}>{copy('View applications', '查看申请')} <ArrowRight size={13}/></button>
+        {total > 0 && <button type="button" className={styles.ghost} onClick={exportList}><Download size={13}/>{copy('Export list', '导出列表')}</button>}
+        <button type="button" className={total ? styles.primary : styles.ghost} onClick={onPlan}>{copy('View applications', '查看申请')} <ArrowRight size={13}/></button>
       </div>
     </header>
 
@@ -85,12 +85,11 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
 
     {loading && <p className={styles.status} role="status">{copy('Reading your saved list…', '正在读取收藏…')}</p>}
 
-    {!loading && total === 0 && <div className={styles.empty}>
-      <Star size={26} aria-hidden="true"/>
-      <h2>{copy('Nothing saved yet', '还没有收藏')}</h2>
-      <p>{copy('Save a programme, a scholarship or a university in Explore and it lands here — with its sourced deadline and tuition.', '在探索中收藏项目、奖学金或大学后会出现在这里，并带上官网来源的截止日期与学费。')}</p>
-      <button type="button" className={styles.primary} onClick={onExplore}>{copy('Explore universities', '去探索大学')} <ArrowRight size={13}/></button>
-    </div>}
+    {!loading && total === 0 && <LibraryIntro library="saved"
+      title={copy('Save your first option', '收藏第一个选项')}
+      description={copy('Use the bookmark in Explore to keep universities, programmes and scholarships together here.', '在探索页点击收藏图标，即可在这里查看大学、项目和奖学金。')}>
+      <button type="button" className={styles.primary} onClick={onExplore}>{copy('Explore universities', '去探索大学')} <ArrowRight size={14}/></button>
+    </LibraryIntro>}
 
     {(kind !== 'scholarship' && courses.length > 0) && <div className={styles.block}>
       <div className={styles.blockHead}><h2>{copy('Courses', '项目')}</h2><span>{courses.length}</span></div>

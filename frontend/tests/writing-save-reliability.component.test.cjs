@@ -43,6 +43,9 @@ async function scenario(run,{failure=null,newDraft=false,hold=false}={}){
       assert.equal(url.origin,'https://writing-save-fixture.invalid')
       const ok=data=>route.fulfill({json:{ok:true,data}})
       if(p==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><div id="root"></div>'})
+      if(p==='/illustrations/workspace-reading-room.webp'&&request.method()==='GET'){
+        return route.fulfill({path:path.join(root,'public',p),contentType:'image/webp'})
+      }
       if(p==='/api/bootstrap')return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
       if(p==='/api/assessments')return ok({entries:[],total_count:0,next_offset:null})
       if(p==='/api/writing'&&request.method()==='GET')return ok({entries:newDraft?[]:[{draft_id:id,title:state.draft.title,version:state.draft.version}],total_count:newDraft?0:1,next_offset:null})
@@ -89,6 +92,9 @@ test('confirmed save permits Drafts navigation with the latest text persisted',a
 
 for(const inFlight of [true,false])test(`new-draft unmount ${inFlight?'joins an in-flight autosave':'flushes the autosave window'} without duplicate creation`,async()=>{
   await scenario(async(page,state,{entered,release})=>{
+    await page.getByRole('heading',{name:'Start your first draft'}).waitFor()
+    assert.equal(await page.getByRole('searchbox').count(),0)
+    assert.equal(await button(page,'New draft').count(),1)
     await button(page,'New draft').click()
     await page.getByRole('textbox',{name:'Draft title',exact:true}).fill('New synthetic draft')
     await page.getByRole('textbox',{name:'Draft content',exact:true}).fill('Keep this single saved draft')

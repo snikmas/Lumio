@@ -225,6 +225,7 @@ class ExploreUniversity(TypedDict):
     university: JsonObject | None
     country: str | None
     programme_contributed_match: bool
+    matching_opportunity_ids: NotRequired[list[str]]
     matching_programme_offset: int
     matching_programmes: list[ProgrammeView]
     matching_programme_count: int
@@ -247,6 +248,8 @@ class ExploreAward(TypedDict):
     applicant_scope: str | None
     not_expected_for_new_entrants_in: str | None
     closes_on: str | None
+    application_process: str
+    award_level: str | None
     opportunity_id: str | None
     checked_on: str | None
     details: JsonObject | None

@@ -5,6 +5,8 @@
 :where(.guide) :where(.row,.back,.next button){background:none;border:0;border-radius:0;color:inherit}
 .plate{display:block;overflow:hidden;background:var(--paper-2);border:1px solid var(--line2);border-radius:2px}
 .plate img{display:block;width:100%;height:100%;object-fit:cover}
+.sep{color:var(--line2)}
+.category{font-weight:550;color:var(--ink)}
 .chapterPicker{display:none}
 .instructions,.wren{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet)}
 .guide .instructions h2{margin-bottom:10px;font:500 12px/1.35 Inter,sans-serif;letter-spacing:.01em}
@@ -18,8 +20,12 @@
 .guide .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font:400 10.5px/1.4 Inter,sans-serif;color:var(--ink3)}
 .back,.next button{min-height:38px;padding:0;display:inline-flex;align-items:center;gap:6px}
 @media (max-width:640px){
-  .chapterPicker{display:grid;gap:6px;margin-bottom:20px;font-size:13px;color:var(--ink2)}
-  .chapterPicker select{width:100%;min-height:44px}
+  .category{display:none}
+  :global(.topbar) .chapterPicker{
+    display:block;min-width:0;max-width:160px;min-height:44px;padding:0;
+    text-overflow:ellipsis;border:0;background:transparent;
+    color:var(--ink);font:550 12.5px/1 Inter,sans-serif;
+  }
   .guide button,.contents li a{min-height:44px}
 }
 

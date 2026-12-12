@@ -151,14 +151,14 @@ export default function ApplicationWorkspace() {
     })
     return()=>cancelAnimationFrame(frame)
   },[focusRequest])
-  const [guideCategory,setGuideCategory]=useState<string|null>(null)
+  const [guideCrumb,setGuideCrumb]=useState<HTMLSpanElement|null>(null)
   const english=language==='en'
   const sections: Partial<Record<WorkspacePage,string>> = {
     '首页': english?'Today':'今天',
     '我的资料': familyView==='experience'?(english?'Experience':'经历'):(english?'Facts':'基本资料'),
     '写作': english?'Statement':'个人陈述',
     '审阅': english?'Panel':'评审人',
-    '指南': english?guideCategory??'All chapters':'章节',
+    '指南': english?'All chapters':'章节',
   }
   const section=sections[page]
   const drawerEnabled=layout.tablet&&Boolean(section)
@@ -360,7 +360,7 @@ export default function ApplicationWorkspace() {
       <header className="topbar">
         <span className={pen.intake}>
           <span className={section?undefined:pen.crumbNow}>{pageTitle}</span>
-          {(section||intake)&&<span className={pen.crumbDetail}>
+          {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:(section||intake)&&<span className={pen.crumbDetail}>
             <span className={pen.crumbSep} aria-hidden="true">/</span>
             <span className={section?pen.crumbNow:undefined}>{section||intake}</span>
           </span>}
@@ -424,7 +424,7 @@ export default function ApplicationWorkspace() {
            {familyView==='notifications'&&<PenNotifications notifications={deadlines} onOpen={openReminderRecord}/>}
            {familyView==='help'&&<PenHelp onGuide={()=>changePage('指南')} onSettings={()=>{if(changePage('设置'))setFamilyView('agent')}}/>}
          </div>
-       </div>:<GuidePage onCategoryChange={setGuideCategory} initialChapter={starterChapter} workspace={w} onAsk={openAssistant} onNavigate={changePage} onOpenApplication={openApplication}/>}
+       </div>:<GuidePage breadcrumb={guideCrumb} allChapters={section} initialChapter={starterChapter} workspace={w} onAsk={openAssistant} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
     <button ref={mobileAssistantLauncher} hidden={assistantOpen} className={pen.mobileLauncher} aria-label={t('问{0}',t(ASSISTANT_NAME))} aria-controls="agent-chat-panel" aria-expanded={assistantOpen} onClick={event=>showAssistant(null,event.currentTarget)}><CompanionArt avatar={appearance.avatar}/><span>{t(ASSISTANT_NAME)}</span><span aria-hidden="true">›</span></button>
     <div className="assistant-host" inert={mobileNavOpen}>

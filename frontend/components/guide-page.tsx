@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
+import {createPortal} from 'react-dom'
 import {ArrowLeft, ArrowRight} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
@@ -114,8 +115,9 @@ function readChapter() {
   }
 }
 
-export default function GuidePage({onCategoryChange,initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
-  onCategoryChange?:(category:string|null)=>void
+export default function GuidePage({breadcrumb,allChapters,initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
+  breadcrumb: HTMLSpanElement|null
+  allChapters?: string
   initialChapter?: ChapterId|null
   onAsk: () => void
   workspace: Workspace
@@ -171,20 +173,21 @@ export default function GuidePage({onCategoryChange,initialChapter,workspace, on
     }
   }
   const chapter=chapters.find(item=>item.id===selected)
-  useEffect(()=>{onCategoryChange?.(chapter?.category??null)},[chapter,onCategoryChange])
   const chapterIndex=chapters.findIndex(item=>item.id===selected)
   const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
   return <div className={`page-content ${styles.guide}`}>
     {storageBlocked&&<p role="status">Your browser cannot remember this chapter between visits.</p>}
-    <label className={styles.chapterPicker}>Chapter
-      <select value={selected??''} onChange={event=>{
+    {breadcrumb&&createPortal(<>
+      <span aria-hidden="true" className={styles.sep}>/</span>
+      <span className={styles.category}>{chapter?.category??allChapters}</span>
+      <select aria-label="Chapter" className={styles.chapterPicker} value={selected??''} onChange={event=>{
         const next=chapters.find(item=>item.id===event.target.value)
         select(next?.id??null)
       }}>
-        <option value="">All chapters</option>
+        <option value="">{allChapters}</option>
         {chapters.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
-    </label>
+    </>,breadcrumb)}
     {!chapter?<><StudioHeading
       eyebrow="Guide · Five chapters"
       headingRef={headingRef}

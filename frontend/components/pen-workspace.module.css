@@ -65,7 +65,7 @@
 .shell:global(.assistant-docked) :global(.main-area){margin-right:var(--assistant-width)}
 .shell :global(.topbar){position:sticky;top:0;z-index:12;height:64px;min-height:64px;max-width:none;margin:-26px -34px 0;padding:0 34px;gap:16px;flex-wrap:nowrap;border:0;border-bottom:1px solid transparent;background:var(--paper)}
 .intake{display:flex;align-items:center;gap:9px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:450 12.5px/1 Inter,sans-serif;color:var(--ink3)}
-.crumbDetail{display:inline-flex;align-items:center;gap:9px;min-width:0}
+.guideCrumb,.crumbDetail{display:inline-flex;align-items:center;gap:9px;min-width:0}
 .crumbDetail span:last-child{overflow:hidden;text-overflow:ellipsis}
 .shell :global(.topbar .language-switch){
   min-width:34px;min-height:30px;padding:0 8px;

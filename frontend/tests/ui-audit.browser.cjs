@@ -58,7 +58,12 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     await page.goto(origin+'/#guide')
     await page.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
     const chapter=page.getByRole('combobox',{name:'Chapter',exact:true})
-    if(width<=390)assert(await chapter.isVisible(),'Mobile chapter selector must be available')
+    if(width<=390){
+      assert(await chapter.isVisible(),'Mobile chapter selector must be available')
+      const picker=await chapter.boundingBox()
+      assert.ok(picker.y>=0&&picker.y+picker.height<=64,'Chapter navigation belongs in the mobile toolbar')
+      assert.ok(picker.width>=80,'Chapter selection remains usable')
+    }
     if(await chapter.isVisible()){
       await chapter.selectOption('programme')
       await page.getByRole('heading',{name:'Read requirements without filling the gaps yourself',exact:true}).waitFor()

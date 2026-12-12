@@ -1,10 +1,12 @@
 .guide.guide{max-width:1132px;overflow-wrap:anywhere}
-.guide :is(h1,h2,p,ol,blockquote){margin:0}
+.guide :where(h1,h2,p,ol,blockquote){margin:0}
 .guide ol{list-style:none;padding:0}
 .guide :is(h1,section,button){scroll-margin-top:90px}
 :where(.guide) :where(.row,.back,.next button){background:none;border:0;border-radius:0;color:inherit}
 .plate{display:block;overflow:hidden;background:var(--paper-2);border:1px solid var(--line2);border-radius:2px}
 .plate img{display:block;width:100%;height:100%;object-fit:cover}
+.sep{color:var(--line2)}
+.category{font-weight:550;color:var(--ink)}
 .chapterPicker{display:none}
 .instructions,.wren{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet)}
 .guide .instructions h2{margin-bottom:10px;font:500 12px/1.35 Inter,sans-serif;letter-spacing:.01em}
@@ -17,9 +19,13 @@
 .wren button:hover{border-color:var(--olive);color:var(--ink)}
 .guide .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font:400 10.5px/1.4 Inter,sans-serif;color:var(--ink3)}
 .back,.next button{min-height:38px;padding:0;display:inline-flex;align-items:center;gap:6px}
-@container workspace (max-width:700px){
-  .chapterPicker{display:grid;gap:6px;margin-bottom:20px;font-size:13px;color:var(--ink2)}
-  .chapterPicker select{width:100%;min-height:44px}
+@media (max-width:640px){
+  .category{display:none}
+  :global(.topbar) .chapterPicker{
+    display:block;min-width:0;max-width:160px;min-height:44px;padding:0;
+    text-overflow:ellipsis;border:0;background:transparent;
+    color:var(--ink);font:550 12.5px/1 Inter,sans-serif;
+  }
   .guide button,.contents li a{min-height:44px}
 }
 
@@ -32,7 +38,7 @@
 .row:hover{background:var(--surface2)}
 .row .num{font:450 30px/1 var(--display-font);color:var(--line2);letter-spacing:-.02em}
 .row .plate{width:132px;height:88px;padding:3px}
-.row .cat{display:block;font:600 9px/1 Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
+.row .cat{font:600 9px/1 Inter,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3)}
 .row .title{display:block;margin-top:5px;font:450 20px/1.2 var(--display-font);letter-spacing:-.015em}
 .row .description{display:block;margin-top:4px;font:400 11.5px/1.55 Inter,sans-serif;color:var(--ink2);max-width:54ch}
 .row .open{justify-self:end;display:inline-flex;align-items:center;gap:6px;font:550 10.5px/1 Inter,sans-serif;color:var(--olive-deep);white-space:nowrap}
@@ -81,20 +87,20 @@
 .contents li a:hover{color:var(--olive-deep)}
 
 
-@container workspace (max-width:960px){
+@media (max-width:1000px){
   .layout{gap:26px;grid-template-columns:minmax(0,1fr) 244px}
   .body{gap:26px;grid-template-columns:minmax(0,1fr) 220px}
   .row{grid-template-columns:38px 112px minmax(0,1fr) 84px;gap:16px}
   .row .plate{width:112px;height:76px}
 }
-@container workspace (max-width:790px){
+@media (max-width:860px){
   .layout,.body{grid-template-columns:1fr}
   .rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .contents{position:static;grid-row:1}
   .chapterHead{grid-template-columns:1fr}
   .chapterHead .plate{width:100%;height:150px}
 }
-@container workspace (max-width:560px){
+@media (max-width:640px){
   .row{grid-template-columns:minmax(0,1fr);gap:10px;padding:18px 0}
   .row .num{font-size:20px}
   .row .plate{width:100%;height:118px;order:-1}
@@ -103,3 +109,6 @@
   .chapterHead h1{font-size:28px}
   .next{flex-direction:column;align-items:flex-start;gap:8px}
 }
+:global(.assistant-docked) .layout,:global(.assistant-docked) .body{grid-template-columns:minmax(0,1fr)}
+:global(.assistant-docked) .rail,:global(.assistant-docked) .contents{position:static}
+:global(.assistant-docked) .contents{grid-row:1}

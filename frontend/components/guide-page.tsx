@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
+import {createPortal} from 'react-dom'
 import {ArrowLeft, ArrowRight} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
@@ -22,7 +23,7 @@ const chapters = [
   },
   {
     id:'programme', title:'Choosing programmes', category:'Shortlisting',
-    description:'Compare official entry requirements, course structure and deadlines before building your shortlist.',
+    description:'Compare official entry requirements, course structure and deadlines before you build a shortlist.',
     article:'Read requirements without filling the gaps yourself',
     sections:[
       {title:'Compare like with like', text:'Use Explore to narrow the university directory by destination and degree. Compare the qualification, intake and subject—not just programme names. For a taught degree, inspect modules, project work and placement arrangements. For research, check supervision and funding conditions.'},
@@ -114,7 +115,9 @@ function readChapter() {
   }
 }
 
-export default function GuidePage({initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
+export default function GuidePage({breadcrumb,allChapters,initialChapter,workspace, onNavigate, onOpenApplication, onAsk}: {
+  breadcrumb: HTMLSpanElement|null
+  allChapters?: string
   initialChapter?: ChapterId|null
   onAsk: () => void
   workspace: Workspace
@@ -174,20 +177,22 @@ export default function GuidePage({initialChapter,workspace, onNavigate, onOpenA
   const actionLabel=selected==='direction'?'Open profile':selected==='writing'?'Open writing workspace':selected==='after'?'Open application plan':selected==='funding'?'Explore scholarships':'Explore universities'
   return <div className={`page-content ${styles.guide}`}>
     {storageBlocked&&<p role="status">Your browser cannot remember this chapter between visits.</p>}
-    <label className={styles.chapterPicker}>Chapter
-      <select value={selected??''} onChange={event=>{
+    {breadcrumb&&createPortal(<>
+      <span aria-hidden="true" className={styles.sep}>/</span>
+      <span className={styles.category}>{chapter?.category??allChapters}</span>
+      <select aria-label="Chapter" className={styles.chapterPicker} value={selected??''} onChange={event=>{
         const next=chapters.find(item=>item.id===event.target.value)
         select(next?.id??null)
       }}>
-        <option value="">All chapters</option>
+        <option value="">{allChapters}</option>
         {chapters.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}
       </select>
-    </label>
+    </>,breadcrumb)}
     {!chapter?<><StudioHeading
       eyebrow="Guide · Five chapters"
       headingRef={headingRef}
       title={<>The application guide<span aria-hidden="true">.</span></>}
-      deck="Practical guidance for each stage of the journey. It describes what this workspace can and cannot do and where you still have to check the institution’s own page."
+      deck="Practical guidance for each stage of the journey. It describes what this workspace can and cannot do — and where you still have to check the institution's own page."
       metric={sectionCount}
       detail={<>sections<br/>read in any order</>}
     />

@@ -52,14 +52,14 @@ export function useWorkspaceLayout() {
     catch { setStorageUnavailable(true) }
   }, [preferences, viewport])
   const mobile = viewport <= 700
-  const sidebarWidth = mobile ? 0 : viewport <= 1140 ? 208 : 236
+  const sidebarWidth = mobile ? 0 : viewport <= 1100 ? 208 : 236
   const compact = viewport <= 1140
   const maxAssistant = Math.max(320, Math.min(620, compact ? viewport - 80 : viewport - sidebarWidth - 560))
   const assistantWidth = mobile ? viewport : clamp(preferences.assistant, 320, maxAssistant)
   const assistant:AssistantLayout={width:assistantWidth,compact,resizable:!mobile,maxWidth:maxAssistant,
     setWidth:(width:number)=>update({assistant:clamp(width,320,maxAssistant)})}
   return {
-    mobile,sidebarWidth,storageUnavailable,assistant,
+    tablet: viewport > 700 && viewport <= 900,sidebarWidth,storageUnavailable,assistant,
     motion:preferences.motion,setMotion:(motion:boolean)=>update({motion}),reset:()=>update({assistant:DEFAULTS.assistant}),
   }
 }

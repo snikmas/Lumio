@@ -29,9 +29,16 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     await page.getByRole('region',{name:'Current step checklist'}).waitFor()
     await page.waitForFunction(()=>performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/api/home/journey')&&entry.responseEnd>0))
     if(width<=768){
-      const checklist=await page.getByRole('region',{name:'Current step checklist'}).boundingBox()
+      const checklist=page.getByRole('region',{name:'Current step checklist'})
       const journey=await page.getByRole('region',{name:'Your route',exact:true}).boundingBox()
-      assert(checklist.y<journey.y,'Current checklist must precede the long route')
+      assert.ok((await checklist.boundingBox()).y>=journey.y+journey.height,'The approved route precedes the milestone rail')
+      const jump=button(page,/ checklist$/i)
+      assert.ok((await jump.boundingBox()).y<journey.y,'The checklist shortcut must precede the route')
+      await jump.press('Enter')
+      assert.ok(await checklist.evaluate(node=>{
+        const rect=node.getBoundingClientRect()
+        return document.activeElement===node&&rect.top<window.innerHeight&&rect.bottom>0
+      }),'Keyboard users can skip the entire route to the current checklist')
       await page.getByRole('button',{name:/Open Wren/}).filter({visible:true}).click()
       await page.locator('.assistant-panel-open').waitFor()
       await page.keyboard.press('Escape')
@@ -58,7 +65,12 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     await page.goto(origin+'/#guide')
     await page.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
     const chapter=page.getByRole('combobox',{name:'Chapter',exact:true})
-    if(width<=390)assert(await chapter.isVisible(),'Mobile chapter selector must be available')
+    if(width<=390){
+      assert(await chapter.isVisible(),'Mobile chapter selector must be available')
+      const picker=await chapter.boundingBox()
+      assert.ok(picker.y>=0&&picker.y+picker.height<=64,'Chapter navigation belongs in the mobile toolbar')
+      assert.ok(picker.width>=80,'Chapter selection remains usable')
+    }
     if(await chapter.isVisible()){
       await chapter.selectOption('programme')
       await page.getByRole('heading',{name:'Read requirements without filling the gaps yourself',exact:true}).waitFor()
@@ -132,6 +144,73 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
   },{width:1440,intercept:async(route,url)=>{
     if(route.request().method()!=='GET'||!['/api/writing','/api/assessments'].includes(url.pathname))return false
+    await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
+    return true
+  }})
+})
+
+test('the five studio pages use the approved 810px layout and keep navigation reachable',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    const main=page.getByRole('main')
+    const drawer=main.locator('button[aria-controls="workspace-navigation"]')
+    async function checkHeading(){
+      const heading=main.getByRole('heading',{level:1})
+      await heading.waitFor()
+      await page.evaluate(()=>document.fonts.ready)
+      assert.equal((await heading.boundingBox()).x,24)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    async function oneRow(items,count){
+      await items.first().waitFor()
+      assert.equal(await items.count(),count)
+      const boxes=await items.evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect()))
+      for(const [index,box] of boxes.entries()){
+        assert.equal(box.y,boxes[0].y)
+        assert.ok(box.width>100)
+        if(index)assert.ok(box.x>=boxes[index-1].right)
+      }
+    }
+    await main.getByRole('region',{name:'Your route',exact:true}).waitFor()
+    await checkHeading()
+    await drawer.click()
+    const dialog=page.getByRole('dialog')
+    await button(dialog,'Profile').waitFor()
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({state:'hidden'})
+    assert.ok(await drawer.evaluate(node=>node===document.activeElement))
+    await drawer.click()
+    await button(dialog,'Profile').click()
+    await dialog.waitFor({state:'hidden'})
+    await oneRow(main.getByRole('list',{name:'Profile targets'}).getByRole('listitem'),5)
+    await checkHeading()
+    for(const width of [981,1101,1280]){
+      await page.setViewportSize({width,height:1000})
+      const targets=main.getByRole('list',{name:'Profile targets'})
+      const labels=targets.getByRole('listitem').locator('span:first-child')
+      await page.waitForFunction(()=>document.querySelector('main h1').getBoundingClientRect().x>=232)
+      assert.equal(await labels.count(),5)
+      assert.ok(await labels.evaluateAll(nodes=>nodes.every(node=>
+        node.clientHeight<=Math.ceil(parseFloat(getComputedStyle(node).lineHeight))&&node.scrollWidth<=node.clientWidth
+      )),`Target labels must fit one line at ${width}px`)
+    }
+    await page.setViewportSize({width:810,height:1000})
+    await page.goto(origin+'/#writing')
+    const title=main.getByRole('textbox',{name:'Draft title'})
+    await title.waitFor()
+    await checkHeading()
+    const library=await main.getByRole('region',{name:'Drafts',exact:true}).boundingBox()
+    assert.ok((await title.boundingBox()).y>library.y+library.height)
+    await page.goto(origin+'/#review')
+    await oneRow(main.getByRole('tablist',{name:'Readers'}).getByRole('tab'),4)
+    await checkHeading()
+    await page.goto(origin+'/#guide')
+    await main.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
+    await checkHeading()
+    const last=await button(main,/After you apply/).boundingBox()
+    assert.ok((await main.getByRole('complementary').boundingBox()).y>=last.y+last.height)
+    assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+  },{width:810,intercept:async(route,url)=>{
+    if(!['/api/writing','/api/assessments'].includes(url.pathname))return false
     await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
     return true
   }})

@@ -4,8 +4,8 @@
   --home-body:Inter,'Noto Sans SC',system-ui,sans-serif;
   --home-display:var(--display-font,Fraunces),Georgia,'Noto Serif SC',serif;
   container-type:inline-size;container-name:home;
-  width:100%;max-width:1240px;margin:0;box-sizing:border-box;
-  padding:26px 0;color:var(--ink);
+  width:100%;max-width:1172px;margin:0;box-sizing:border-box;
+  padding:var(--studio-top,26px) 0 0;color:var(--ink);
 }
 .home *{box-sizing:border-box}
 .home h1,.home h2,.home h3,.home p,.home ul,.home ol,.home figure,.home blockquote{margin:0}
@@ -24,10 +24,10 @@
 
 /* Head */
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:6px 0 22px;border-bottom:0}
-.headCopy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
-.head h1{font:450 clamp(26px,3.1cqi,30px)/1.15 var(--home-display);letter-spacing:-.02em;font-variation-settings:'SOFT' 90,'WONK' 1}
-.head .eyebrow{margin-top:7px}
-.summary{margin-top:4px;font:400 13.5px/1.5 var(--home-body);color:var(--ink2)}
+.headCopy{display:grid;min-width:0;overflow-wrap:anywhere}
+.head h1{font:450 30px/1.15 var(--home-display);letter-spacing:-.02em;font-variation-settings:'SOFT' 90,'WONK' 1}
+.head .eyebrow{margin-top:7px;font:400 13.5px/1.5 var(--home-body);color:var(--ink2)}
+.summary{margin-top:7px;font:400 13.5px/1.5 var(--home-body);color:var(--ink2)}
 .summary button{display:inline-flex;align-items:center;gap:4px;font:inherit;color:var(--olive-deep)}
 .summary button:hover{text-decoration:underline;text-underline-offset:3px}
 .summary button[data-alert=true]{color:var(--clay);font-weight:550}
@@ -38,20 +38,20 @@
 .refresh:hover{text-decoration:underline;text-underline-offset:3px}
 
 /* Hero: one recommendation, one picture. */
-.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(39%,392px);min-height:246px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden}
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 392px;min-height:246px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden}
 .heroCopy{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:32px 34px 30px;max-width:600px;min-width:0;overflow-wrap:anywhere}
-.heroCopy h2{font:450 clamp(28px,3.6cqi,40px)/1.06 var(--home-display);letter-spacing:-.03em;text-wrap:balance;max-width:19ch}
+.heroCopy h2{font:450 40px/1.06 var(--home-display);letter-spacing:-.03em;max-width:15ch}
 .heroBody{font:400 14px/1.6 var(--home-body);color:var(--ink2);max-width:44ch}
 .heroActions{display:flex;align-items:center;gap:6px 20px;margin-top:6px;flex-wrap:wrap}
 .context{display:flex;align-items:center;gap:6px;color:var(--ink3);font:400 11.5px/1.4 var(--home-body)}
 .context img{width:18px;height:18px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%}
-.heroCopy .eyebrow{color:var(--olive-deep)}
+.heroCopy .eyebrow{font:400 14px/1.6 var(--home-body);color:var(--ink2)}
 .heroActions button{line-height:1.35}
 .heroActions svg{flex:none}
 .heroArt{position:relative;overflow:hidden;border-left:1px solid var(--line)}
 .plate{position:absolute;inset:0}
 .plate img{width:100%;height:100%;object-fit:cover;object-position:64% 50%}
-.student{position:absolute;left:8px;bottom:0;width:min(42%,146px);max-height:90%;object-fit:contain;object-position:bottom}
+.student{position:absolute;left:8px;bottom:0;width:146px;object-fit:contain;object-position:bottom}
 .caption{position:absolute;right:12px;top:12px;max-width:calc(100% - 24px);overflow-wrap:anywhere;padding:5px 7px;border:1px solid #E1D9C8CC;border-radius:2px;background:#FCFAF4E6;color:var(--ink2);font:500 10px/1.3 var(--home-body);letter-spacing:.13em;text-transform:uppercase}
 
 /* Route and rail */
@@ -165,23 +165,25 @@
 
 .fine{margin-top:26px;padding-top:12px;border-top:1px solid var(--line);font:400 12px/1.6 var(--home-body);color:var(--ink3);max-width:92ch}
 
-@container home (max-width:1050px){
+@media (max-width:1180px){
+  .hero{grid-template-columns:minmax(0,1fr) 340px}
+  .heroCopy h2{font-size:34px}
   .grid{gap:30px;grid-template-columns:minmax(0,1fr) 312px}
 }
-@container home (max-width:980px){
+@media (max-width:980px){
   .grid{grid-template-columns:1fr}
   .rail{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   .wren{grid-column:1/-1}
 }
-@container home (max-width:820px){
+@media (max-width:820px){
   .hero{grid-template-columns:1fr}
   .heroArt{height:196px;border-left:0;border-top:1px solid var(--line)}
   .student{left:auto;right:14px;bottom:0;width:auto;height:188px}
   .caption{left:12px;right:auto;top:auto;bottom:12px}
   .heroCopy{padding:26px 24px}
-  .heroCopy h2{font-size:clamp(25px,5cqi,31px)}
+  .heroCopy h2{font-size:31px;max-width:18ch}
 }
-@container home (max-width:700px){
+@media (max-width:700px){
   .head{flex-direction:column;align-items:flex-start;gap:10px}
   .journeyHead{flex-direction:column;align-items:stretch;gap:8px}
   .journeyMeta{justify-content:flex-start}
@@ -203,8 +205,17 @@
   .primary,.ghost,.primaryWide,.quiet,.ask,.summary button{min-height:44px;font-size:14px}
 }
 .cardSub,.kFine,.count,.note,.hint,.fine{font-size:12px}
-@container home (max-width:980px){.rail{grid-row:1}.phase{order:-1;grid-column:1/-1;padding:16px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet)}.journey{grid-row:2}}
-@container home (max-width:700px){.heroCopy{padding:20px}.heroArt{height:120px}.student{height:118px}.grid{gap:24px}.rail{grid-template-columns:1fr}.stop{padding:12px 0}}
+@media (min-width:981px) and (max-width:1180px){
+  .stop{grid-template-columns:minmax(0,1fr) 74px minmax(0,1fr)}
+  .art{width:min(150px,calc(100% - 28px))}
+  .frame{width:100%;height:auto;aspect-ratio:150/106}
+  .kicker{flex-wrap:wrap}
+}
+:global(.assistant-docked) .grid{grid-template-columns:minmax(0,1fr);gap:26px}
+:global(.assistant-docked) .rail{position:static;display:grid;grid-template-columns:1fr 1fr;align-items:start}
+:global(.assistant-docked) .wren{grid-column:1/-1}
+:global(.assistant-docked) .hero{grid-template-columns:minmax(0,1fr) 300px}
+:global(.assistant-docked) .heroCopy h2{font-size:32px}
 
 .attention{
   scroll-margin-top:88px;
@@ -254,7 +265,7 @@
 }
 .stop[data-state="untracked"] .node { color: var(--ink3); background: var(--paper); }
 
-.applications{margin-top:22px;overflow-wrap:anywhere}
+.applications{scroll-margin-top:88px;margin-top:22px;overflow-wrap:anywhere}
 .applicationHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .applicationHeading h2{font:450 20px/1.3 var(--home-display)}
 .home .applicationCounts{margin-top:5px;font:400 12px/1.5 var(--home-body);color:var(--ink3)}

@@ -4,7 +4,7 @@ import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useEffect, useRef, useState} from 'react'
-import {ChevronDown, Download, FileText, History, Plus, X} from 'lucide-react'
+import {Check, ChevronDown, Download, History, Plus, Search, X} from 'lucide-react'
 import {api, ApiError, json} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import {sameWriting, writingContent, type SavedWritingContent, type WritingSnapshot} from '@/lib/writing-content'
@@ -384,7 +384,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     <div className={styles.writingBody}>
     <section className={styles.library} aria-label={copy("Drafts", "文稿")}>
       <nav className={styles.libraryHeading} aria-label="Writing sections"><button disabled={blocked} onClick={async()=>{if(await canSwitch()){fresh();setLibrary(true)}}}>{copy("Drafts", "文稿")}</button></nav>
-      {showLibraryTools&&<label className={styles.librarySearch}>{copy("Search drafts", "搜索文稿")}<input data-paper-field type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={copy("Search drafts", "搜索文稿")}/></label>}
+      {showLibraryTools&&<label className={styles.librarySearch}><Search size={13} aria-hidden="true"/><span className={styles.titleLabel}>{copy("Search drafts", "搜索文稿")}</span><input data-paper-field type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={copy("Search drafts", "搜索文稿")}/></label>}
       <div className={styles.libraryList} aria-label="Draft library">
         {listLoading&&<p role="status">{copy("Loading your drafts…", "正在读取文稿…")}</p>}
         {emptyLibrary&&<div className={styles.emptyLibrary}><h2>{copy('Start your first draft', '开始第一份文稿')}</h2><p>{copy('Your saved statements will appear here.', '已保存的文稿将在这里显示。')}</p></div>}
@@ -414,7 +414,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           <p className={styles.state} role="status">{status}</p>
         </div>
         <div className={styles.actions}>
-          <button type="button" className="outline-button" disabled={loading} onClick={()=>setDrawer('drafts')}><FileText size={14} aria-hidden="true"/>{t("我的文稿")}</button>
           {draft && <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
             if (event.key !== 'Escape' || !event.currentTarget.open) return
             event.stopPropagation()
@@ -440,7 +439,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               </div>
             </div>
           </details>}
-<button type="button" className={styles.textButton} onClick={onAsk}>{copy("Read with", "与")} {t(ASSISTANT_NAME)}</button>
+<button type="button" className={styles.textButton} onClick={onAsk}><span aria-hidden="true">?</span>{copy("Read with", "与")} {t(ASSISTANT_NAME)}</button>
         </div>
       </div>
 
@@ -451,36 +450,39 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           </div>
           <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
           <div className={styles.documentFooter}>
-            <span>{words} {copy("words", "词")} · {paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</span>
-            <span className={characters > 20000 ? styles.limitExceeded : undefined}>{characters} {t("/ 20000 字符")}</span>
-            <div className={styles.actions}>
-              {!draft&&<><button type="button" className="primary-button" aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}>{t("保存原稿")}</button><button className="outline-button" disabled={blocked} onClick={async()=>{if(await canSwitch()){fresh();setLibrary(true)}}}>Cancel</button></>}
-              {dirty && !conflict && <button type="button" className={styles.textButton} disabled={blocked} onClick={() => draft ? resetEditor(draft) : fresh()}>{t("放弃未保存编辑")}</button>}
-              {draft&&<button type="button" className={styles.textButton} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}>{t("保存新修订")}</button>}
-              {draft&&<button type="button" className={styles.textButton} onClick={() => setDrawer('history')}><History size={16} aria-hidden="true" />{t("历史版本")}</button>}
-            </div>
-        <p id="writing-save-hint" className={styles.saveHint} role="status">{saveHint}</p>
+            <span><b>{words}</b> {copy('words', '词')}</span>
+            <span className={styles.wordMeter} aria-hidden="true"><i style={{width:`${wordLimit ? Math.min(100,words/wordLimit*100) : 0}%`}}/></span>
+            <span>{copy(`${Math.ceil(words/140)} min read`, `阅读约 ${Math.ceil(words/140)} 分钟`)}</span>
+            <span className={styles.footerSpacer}/>
+            <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
+            <details className={styles.moreActions}><summary>{copy('More', '更多')}</summary><div>
+              <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>
+              <button type="button" className={styles.textButton} disabled={loading} onClick={()=>setDrawer('drafts')}>{copy('My drafts','我的文稿')}</button>
+              {dirty&&!conflict&&<button type="button" className={styles.textButton} disabled={blocked} onClick={()=>draft?resetEditor(draft):fresh()}>{t('放弃未保存编辑')}</button>}
+              {draft&&<button type="button" className={styles.textButton} onClick={()=>setDrawer('history')}><History size={12} aria-hidden="true"/>{t('历史版本')}</button>}
+            </div></details>
+            <p id="writing-save-hint" className={styles.titleLabel} role="status">{saveHint}</p>
           </div>
         </div>
         <aside className={styles.margin} aria-label={copy('Checks and versions', '检查与版本')}>
           <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Local checks', '本地检查')}</h2><span>{copy('no score', '不评分')}</span></div>
-            <div className={styles.check}><span className={styles.checkMark}>{overLimit?'!':words?'✓':'–'}</span><div>
+            <div className={styles.check} data-state={overLimit?"warn":words?"ok":"empty"}><span className={styles.checkMark}>{overLimit?'!':words?'✓':'–'}</span><div>
               <b>{words} {copy(words===1?'word':'words', '词')}</b>
               <small className={overLimit?styles.limitExceeded:undefined}>{wordLimit==null?copy('No word limit set','尚未设置字数限制'):
                 overLimit?copy(`${words-wordLimit} over the limit`,`超出 ${words-wordLimit} 词`):
                 copy(`${wordLimit-words} words left`,`还可写 ${wordLimit-words} 词`)}</small></div></div>
-            <div className={styles.check}><span className={styles.checkMark}>{paragraphs?'✓':'–'}</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b><small>{copy('Based on your current text', '根据当前正文统计')}</small></div></div>
-            {words>0&&<div className={styles.check}>
+            <div className={styles.check} data-state={paragraphs?"ok":"empty"}><span className={styles.checkMark}>{paragraphs?'✓':'–'}</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b><small>{copy('Based on your current text', '根据当前正文统计')}</small></div></div>
+            {words>0&&<div className={styles.check} data-state={phrases.length?"warn":"ok"}>
               <span className={styles.checkMark}>{phrases.length?'!':'✓'}</span>
               <div><b>{phrases.length?copy('Phrases to revisit','可再斟酌的表达'):copy('No stock phrases found','未发现常见套话')}</b>
                 <small>{phrases.length?phrases.join(' · '):copy('Checked against a short English list','仅检查少量英文表达')}</small>
               </div>
             </div>}
-            <div className={styles.check}><span className={styles.checkMark}>{draft?.brief?'✓':'–'}</span><div><b>{draft?.brief ? copy('Brief saved', '已保存写作要求') : copy('No brief yet', '尚无写作要求')}</b><small>{copy('Re-read the official portal before exporting', '导出前重新阅读官方申请页面')}</small></div></div>
+            <div className={styles.check} data-state={draft?.brief?"ok":"warn"}><span className={styles.checkMark}>{draft?.brief?'✓':'–'}</span><div><b>{draft?.brief ? copy('Brief saved', '已保存写作要求') : copy('No brief yet', '尚无写作要求')}</b><small>{copy('Re-read the official portal before exporting', '导出前重新阅读官方申请页面')}</small></div></div>
             <p className={styles.railNote}>{copy('Check counts against the official portal before submitting.', '这些统计在本地进行，不代表录取评估。')}</p>
           </section>
           <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Versions', '版本')}</h2><span>{draft?.versions.length ?? 0}</span></div>
-            {draft?.versions.map(version=><button key={version.version} className={styles.versionRow} onClick={()=>{setDrawer('history');void loadVersion(version.version)}}><span>v{version.version}</span><div><b>{versionName(version.kind)}</b><small>{version.version===draft.version ? copy('Current saved version', '当前已保存版本') : copy('View saved version', '查看已保存版本')}</small></div></button>)}
+            {draft?.versions.map(version=><button key={version.version} data-current={version.version===draft.version||undefined} className={styles.versionRow} onClick={()=>{setDrawer('history');void loadVersion(version.version)}}><span>v{version.version}</span><div><b>{versionName(version.kind)}</b><small>{version.version===draft.version ? copy('Current saved version', '当前已保存版本') : copy('View saved version', '查看已保存版本')}</small></div></button>)}
             {!draft&&<p className={styles.railNote}>{copy('Save your first draft to keep a version here.', '保存第一份文稿后，可在这里查看版本。')}</p>}
             <p className={styles.railNote}>{copy('Saved versions export as they were. Unsaved text is not included.', '导出会使用已保存版本，不包含尚未保存的文字。')}</p>
           </section>

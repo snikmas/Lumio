@@ -412,3 +412,23 @@ test('Workspace search distinguishes campuses and opens the selected application
     assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
   },{fixture:workspaceFixture({applications:[firstApplication,other]})})
 })
+
+test('Saved keeps the primary action legible on the Ember accent',options,async()=>{
+  await withReviewFixture(async page=>{
+    const action=button(page.getByRole('main'),'Explore universities')
+    await action.waitFor()
+    const contrast=await action.evaluate(node=>{
+      function luminance(value) {
+        const [r,g,b]=value.match(/[\d.]+/g).slice(0,3).map(channel=>{
+          const c=Number(channel)/255
+          return c<=0.04045 ? c/12.92 : ((c+0.055)/1.055)**2.4
+        })
+        return 0.2126*r+0.7152*g+0.0722*b
+      }
+      const style=getComputedStyle(node)
+      const text=luminance(style.color), fill=luminance(style.backgroundColor)
+      return (Math.max(text,fill)+0.05)/(Math.min(text,fill)+0.05)
+    })
+    assert.ok(contrast>=4.5,'Saved action label must contrast with its background')
+  },{hash:'saved',width:1366})
+})

@@ -217,6 +217,36 @@ test('the five studio pages use the approved 810px layout and keep navigation re
   }})
 })
 
+for(const language of ['en','zh-CN'])test(`Mobile shortcuts keep one current primary destination in ${language}`,options,async()=>{
+  await withReviewFixture(async page=>{
+    const label=(en,zh)=>language==='en'?en:zh
+    const navigation=name=>page.getByRole('navigation',{name,exact:true})
+    const primary=navigation(label('Main navigation','主导航'))
+    const more=primary.locator('details')
+    const explore=navigation(label('Explore sections','探索分区'))
+    const profile=navigation(label('Profile sections','个人资料分区'))
+    async function checkShortcut(destination,sections,expectedPrimary){
+      await more.locator('summary').click()
+      await button(more,destination).click()
+      await button(sections,destination).waitFor()
+      const current='[aria-current="page"]:visible'
+      assert.deepEqual(await sections.locator(current).allTextContents(),[destination])
+      assert.deepEqual(await primary.locator(current).allTextContents(),[expectedPrimary])
+    }
+    await checkShortcut(label('Saved','收藏'),explore,label('More','更多'))
+    await checkShortcut(label('Scholarships','奖学金'),explore,label('Explore','探索'))
+    await checkShortcut(label('Documents','文档'),profile,label('Profile','我的资料'))
+    const profileButton=button(primary,label('Profile','我的资料'))
+    const trigger=more.locator('summary')
+    const profileBox=await profileButton.boundingBox()
+    const moreBox=await trigger.boundingBox()
+    assert.equal(moreBox.height,profileBox.height,'More should fill the same touch area as Profile')
+    const profileLabel=await profileButton.locator('span').boundingBox()
+    const moreLabel=await trigger.locator('span').boundingBox()
+    assert.ok(Math.abs(moreLabel.y-profileLabel.y)<=1,'More should align with the other labels')
+  },{width:390,language})
+})
+
 test('desktop navigation remembers its width across pages, reloads and the tablet drawer',options,async()=>{
   await withReviewFixture(async(page,{reload})=>{
     const sidebar=page.locator('#workspace-navigation')

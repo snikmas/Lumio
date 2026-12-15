@@ -46,7 +46,7 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     await page.goto(origin+'/#explore/universities')
     const search=page.getByRole('textbox',{name:'Search universities, programmes or cities',exact:true})
     await search.waitFor()
-    assert((await search.boundingBox()).height>=44)
+    assert((await search.boundingBox()).height>=40,'Compact search keeps a usable input height')
     for(const label of ['Universities','Scholarships','Matches','Saved']){
       const tab=button(page,label).filter({visible:true}).first()
       const rect=await tab.boundingBox()
@@ -96,9 +96,18 @@ test('approved workspace layouts keep controls and rails in the served desktop s
       assert.ok(b.x>=a.x+a.width,'The rail must sit beside the content')
       assert.ok(b.y<a.y+a.height && a.y<b.y+b.height,'Both columns should start in the same row')
     }
+    await page.locator('.workspace-shell.assistant-docked').waitFor()
+    await page.evaluate(()=>document.fonts.ready)
     const route=main.getByRole('region',{name:'Your route',exact:true})
     const knowledge=main.getByRole('region',{name:'Knowledge library',exact:true})
-    await rightOf(route,knowledge)
+    await route.waitFor()
+    await knowledge.waitFor()
+    assert.ok((await knowledge.boundingBox()).y>=((await route.boundingBox()).y+(await route.boundingBox()).height),'Knowledge follows the compact roadmap')
+    await rightOf(main.getByRole('region',{name:'Current step checklist'}),knowledge)
+    const panel=page.locator('#agent-chat-panel')
+    assert.equal(await panel.getAttribute('aria-hidden'),'false')
+    assert.equal(Math.round((await panel.boundingBox()).width),298)
+    await button(panel,'Minimize Wren').click()
     const dates=main.getByRole('region',{name:'Application attention and dates'})
     assert.ok((await dates.boundingBox()).y>(await route.boundingBox()).y)
 
@@ -157,7 +166,7 @@ test('the five studio pages use the approved 810px layout and keep navigation re
       const heading=main.getByRole('heading',{level:1})
       await heading.waitFor()
       await page.evaluate(()=>document.fonts.ready)
-      assert.equal((await heading.boundingBox()).x,24)
+      assert.equal((await heading.boundingBox()).x,20)
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
     async function oneRow(items,count){
@@ -185,10 +194,9 @@ test('the five studio pages use the approved 810px layout and keep navigation re
     await checkHeading()
     for(const width of [981,1101,1280]){
       await page.setViewportSize({width,height:1000})
-      if(width===981)await button(page,'Expand sidebar').click()
       const targets=main.getByRole('list',{name:'Profile targets'})
       const labels=targets.getByRole('listitem').locator('span:first-child')
-      await page.waitForFunction(()=>document.querySelector('main h1').getBoundingClientRect().x>=232)
+      await page.waitForFunction(()=>document.querySelector('main').getBoundingClientRect().x===178)
       assert.equal(await labels.count(),5)
       assert.ok(await labels.evaluateAll(nodes=>nodes.every(node=>
         node.clientHeight<=Math.ceil(parseFloat(getComputedStyle(node).lineHeight))&&node.scrollWidth<=node.clientWidth
@@ -199,8 +207,13 @@ test('the five studio pages use the approved 810px layout and keep navigation re
     const title=main.getByRole('textbox',{name:'Draft title'})
     await title.waitFor()
     await checkHeading()
-    const library=await main.getByRole('region',{name:'Drafts',exact:true}).boundingBox()
-    assert.ok((await title.boundingBox()).y>library.y+library.height)
+    const drafts=main.getByRole('region',{name:'Drafts',exact:true})
+    const library=await drafts.boundingBox()
+    assert.ok((await title.boundingBox()).x>=library.x+library.width,'The compact tablet workspace keeps its draft library beside the document')
+    await page.setViewportSize({width:700,height:1000})
+    const narrowLibrary=await drafts.boundingBox()
+    assert.ok((await title.boundingBox()).y>=narrowLibrary.y+narrowLibrary.height,'Narrow Writing stacks the library before the document')
+    await page.setViewportSize({width:810,height:1000})
     await page.goto(origin+'/#review')
     await oneRow(main.getByRole('tablist',{name:'Readers'}).getByRole('tab'),4)
     await checkHeading()
@@ -217,41 +230,47 @@ test('the five studio pages use the approved 810px layout and keep navigation re
   }})
 })
 
-for(const language of ['en','zh-CN'])test(`Mobile shortcuts keep one current primary destination in ${language}`,options,async()=>{
+for(const language of ['en','zh-CN'])test(`Mobile drawers keep one current primary destination in ${language}`,options,async()=>{
   await withReviewFixture(async page=>{
     const label=(en,zh)=>language==='en'?en:zh
     const navigation=name=>page.getByRole('navigation',{name,exact:true})
     const primary=navigation(label('Main navigation','主导航'))
-    const more=primary.locator('details')
     const explore=navigation(label('Explore sections','探索分区'))
     const profile=navigation(label('Profile sections','个人资料分区'))
-    async function checkShortcut(destination,sections,expectedPrimary){
-      await more.locator('summary').click()
-      await button(more,destination).click()
-      await button(sections,destination).waitFor()
-      const current='[aria-current="page"]:visible'
-      assert.deepEqual(await sections.locator(current).allTextContents(),[destination])
-      assert.deepEqual(await primary.locator(current).allTextContents(),[expectedPrimary])
+    const drawer=page.locator('#workspace-navigation')
+    async function openDrawer(){
+      await page.locator('.mobile-menu').click()
+      await drawer.waitFor()
     }
-    await checkShortcut(label('Saved','收藏'),explore,label('More','更多'))
-    await checkShortcut(label('Scholarships','奖学金'),explore,label('Explore','探索'))
-    await checkShortcut(label('Documents','文档'),profile,label('Profile','我的资料'))
-    const profileButton=button(primary,label('Profile','我的资料'))
-    const trigger=more.locator('summary')
-    const profileBox=await profileButton.boundingBox()
-    const moreBox=await trigger.boundingBox()
-    assert.equal(moreBox.height,profileBox.height,'More should fill the same touch area as Profile')
-    const profileLabel=await profileButton.locator('span').boundingBox()
-    const moreLabel=await trigger.locator('span').boundingBox()
-    assert.ok(Math.abs(moreLabel.y-profileLabel.y)<=1,'More should align with the other labels')
+    async function checkCurrent(destination,sections,expectedPrimary){
+      const current='[aria-current="page"]:visible'
+      await button(sections,destination).waitFor()
+      assert.deepEqual(await sections.locator(current).allTextContents(),[destination])
+      await openDrawer()
+      assert.deepEqual(await primary.locator(current).allTextContents(),[expectedPrimary])
+      const controls=primary.locator('.nav-item')
+      assert.equal(await controls.count(),8)
+      assert.ok(await controls.evaluateAll(nodes=>nodes.every(node=>node.getBoundingClientRect().height>=44)),'Drawer destinations provide touch-sized controls')
+      await page.keyboard.press('Escape')
+      await drawer.waitFor({state:'hidden'})
+    }
+    await openDrawer()
+    await primary.locator(`.nav-item[title="${label('Saved','收藏')}"]`).click()
+    await checkCurrent(label('Saved','收藏'),explore,label('Saved','收藏'))
+    await button(explore,label('Scholarships','奖学金')).click()
+    await checkCurrent(label('Scholarships','奖学金'),explore,label('Explore','探索'))
+    await openDrawer()
+    await button(primary,label('Profile','我的资料')).click()
+    await button(profile,label('Documents','文档')).click()
+    await checkCurrent(label('Documents','文档'),profile,label('Profile','我的资料'))
   },{width:390,language})
 })
 
-test('desktop navigation remembers its width across pages, reloads and the tablet drawer',options,async()=>{
+test('desktop navigation remembers both its width and visibility across pages, reloads and drawers',options,async()=>{
   await withReviewFixture(async(page,{reload})=>{
     const sidebar=page.locator('#workspace-navigation')
     async function checkSidebar(expectedWidth){
-      await button(page,expectedWidth===88?'Expand sidebar':'Collapse sidebar').waitFor()
+      await button(page,'Collapse sidebar').waitFor()
       assert.equal((await sidebar.boundingBox()).width,expectedWidth)
       const links=sidebar.locator('.nav-item')
       assert.equal(await links.count(),8)
@@ -260,31 +279,39 @@ test('desktop navigation remembers its width across pages, reloads and the table
       assert.ok(await links.evaluateAll(nodes=>nodes.every(node=>{
         const icon=node.querySelector('svg').getBoundingClientRect()
         const label=node.querySelector('span').getBoundingClientRect()
-        return node.clientWidth>=node.scrollWidth && label.width>0 && label.height>0 &&
-          (node.clientWidth<88?label.top>=icon.bottom:label.left>=icon.right)
+        return node.clientWidth>=node.scrollWidth&&label.width>0&&label.height>0&&label.left>=icon.right
       })))
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     }
-    await checkSidebar(88)
-    await button(page,'Expand sidebar').press('Enter')
-    await checkSidebar(236)
+    await checkSidebar(178)
+    const resize=page.getByRole('separator',{name:'Resize navigation',exact:true})
+    await resize.focus()
+    for(let step=0;step<5;step++)await resize.press('ArrowRight')
+    await checkSidebar(238)
     await button(sidebar,'Profile').click()
     await page.getByRole('heading',{name:'Your record.',exact:true}).waitFor()
     await reload()
-    await checkSidebar(236)
+    await checkSidebar(238)
     await page.setViewportSize({width:1024,height:900})
-    await page.waitForFunction(()=>document.querySelector('#workspace-navigation').offsetWidth===208)
-    await checkSidebar(208)
+    await checkSidebar(238)
     await button(page,'Collapse sidebar').click()
-    await checkSidebar(88)
+    await sidebar.waitFor({state:'hidden'})
+    await button(page,'Expand sidebar').waitFor()
+    assert.equal((await page.getByRole('main').boundingBox()).x,0)
     await page.setViewportSize({width:810,height:900})
     await sidebar.waitFor({state:'hidden'})
+    const assistant=page.locator('#agent-chat-panel')
+    await page.waitForFunction(()=>document.getElementById('agent-chat-panel').getAttribute('aria-modal')==='true')
+    assert.equal(await assistant.getAttribute('aria-modal'),'true')
+    await button(assistant,'Minimize Wren').click()
     await page.locator('.mobile-menu').click()
     await button(sidebar,'Home').click()
     await page.setViewportSize({width:1440,height:900})
-    await checkSidebar(88)
+    await sidebar.waitFor({state:'hidden'})
     await reload()
-    await checkSidebar(88)
+    await sidebar.waitFor({state:'hidden'})
+    await button(page,'Expand sidebar').click()
+    await checkSidebar(238)
   },{width:1440})
 })
 

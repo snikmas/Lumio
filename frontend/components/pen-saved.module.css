@@ -1,5 +1,5 @@
 /* Saved list. Same sheet as Explore: paper, rules, no panels. */
-.page{display:flex;flex-direction:column;gap:22px;--accent-text:#8C3D1C;--accent-soft:#EFE4D6;--alert-p:#A33A1B;container-type:inline-size;container-name:saved}
+.page{display:flex;flex-direction:column;gap:22px;--accent-text:var(--primary);--accent-soft:var(--muted);--alert-p:var(--danger);container-type:inline-size;container-name:saved}
 
 .head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:2px 0 20px;border-bottom:1px solid var(--line)}
 .headText{min-width:0}
@@ -8,9 +8,9 @@
 .headActions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-bottom:4px}
 .ghost,.primary{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:var(--r-s);font:12.5px/1 Inter,sans-serif;cursor:pointer}
 .ghost{border:1px solid var(--line);background:transparent;color:var(--ink)}
-.ghost:hover{background:#FFFCF680;border-color:var(--ink2)}
+.ghost:hover{background:#28262480;border-color:var(--ink2)}
 .ghost:disabled{opacity:.45;cursor:not-allowed}
-.primary{border:1px solid var(--brand);background:var(--brand);color:#FFFDF9;font-weight:600}
+.primary{border:1px solid var(--brand);background:var(--brand);color:var(--primary);font-weight:600}
 .primary:hover{background:var(--brand-deep)}
 
 .kinds{display:flex;align-items:center;gap:20px;margin-top:-8px;overflow-x:auto;scrollbar-width:thin}
@@ -30,24 +30,24 @@
 .rowHead,.row{display:grid;grid-template-columns:minmax(0,1fr) 112px 112px 84px 62px 0 28px;align-items:center;gap:14px;padding:0}
 .rowHead{min-height:28px;border-bottom:1px solid var(--line);font:500 9.5px/1 Inter,sans-serif;letter-spacing:.11em;color:var(--ink2);text-transform:uppercase}
 .row{min-height:56px;padding:12px 0;border-bottom:1px solid var(--line)}
-.row:hover{background:#FFFCF670}
+.row:hover{background:#28262470}
 .row:last-child{border-bottom:0}
 
 .nameCell{display:flex;align-items:flex-start;gap:9px;min-width:0}
-.grip{color:#CFC3AE;flex:none;margin-top:4px;opacity:0;transition:opacity .12s}
+.grip{color:var(--ink2);flex:none;margin-top:4px;opacity:0;transition:opacity .12s}
 .row:hover .grip,.nameCell:focus-within .grip{opacity:1}
 .nameBlock{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
 .nameLine{display:flex;min-width:0;align-items:baseline}
 .noteAdd{margin-left:10px;flex:none;padding:1px 6px;border:1px solid transparent;border-radius:5px;background:none;font:10px/1.4 Inter,sans-serif;color:var(--accent-text);cursor:pointer;opacity:0;transition:opacity .12s}
 .row:hover .noteAdd,.noteAdd:focus-visible{opacity:1}
-.noteAdd:hover{background:#EFE4D6}
+.noteAdd:hover{background:var(--muted)}
 .noteLine{align-self:flex-start;max-width:100%;margin-top:2px;padding:0;border:0;background:none;font:11px/1.45 Inter,sans-serif;color:var(--ink2);font-style:italic;cursor:pointer;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .noteLine:hover{color:var(--accent-text)}
 .noteEditor{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-width:420px}
 .noteEditor textarea{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:0;background:var(--sheet);font:12px/1.5 Inter,sans-serif;color:var(--ink);resize:vertical}
 .noteEditor>div{display:flex;gap:8px}
 .noteSave,.noteCancel{min-height:26px;padding:0 10px;border-radius:0;font:11px/1 Inter,sans-serif;cursor:pointer}
-.noteSave{border:1px solid var(--brand);background:var(--brand);color:#FFFDF9;font-weight:600}
+.noteSave{border:1px solid var(--brand);background:var(--brand);color:var(--primary);font-weight:600}
 .noteSave:disabled{opacity:.5;cursor:not-allowed}
 .noteCancel{border:1px solid var(--line);background:transparent;color:var(--ink2)}
 .name{display:block;max-width:100%;padding:0;border:0;background:none;text-align:left;font:600 15px/1.3 var(--display-font);color:var(--ink);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -62,13 +62,13 @@
 .compareCellBox{display:flex;align-items:center}
 .compareOnly{display:flex;align-items:center}
 .check{display:inline-flex;padding:0;border:0;background:none;cursor:pointer}
-.box{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:0;border:1.5px solid #C6B9A2;color:#FFFDF9;background:transparent}
+.box{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:0;border:1.5px solid var(--line2);color:var(--primary);background:transparent}
 .box[data-checked='true']{background:var(--brand);border-color:var(--brand)}
 
 .spacer{min-width:0}
-.remove{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:0;background:transparent;color:#B3A691;cursor:pointer;justify-self:end;opacity:0;transition:opacity .12s}
+.remove{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:0;border-radius:0;background:transparent;color:var(--ink2);cursor:pointer;justify-self:end;opacity:0;transition:opacity .12s}
 .row:hover .remove,.remove:focus-visible{opacity:1}
-.remove:hover{background:#F3E7D7;color:var(--alert-p)}
+.remove:hover{background:var(--olive-wash);color:var(--alert-p)}
 
 .schoolRow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
 .schoolRow:last-child{border-bottom:0}

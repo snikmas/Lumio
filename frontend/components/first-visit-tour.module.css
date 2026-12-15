@@ -1,0 +1,64 @@
+.tour {
+  display: grid;
+  grid-template-columns: 164px minmax(0,1fr);
+  gap: 16px;
+  margin-bottom: 14px;
+  padding: 12px;
+  background: #302d29;
+  border: 1px solid #655343;
+  border-radius: 16px;
+  color: #f2e8d9;
+  overflow: hidden;
+}
+.picture { min-height: 146px; overflow: hidden; border-radius: 9px; }
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 76% 50%;
+}
+.copy { min-width: 0; }
+.top,.actions,.actions>div { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.top { color: #efba79; font-size: 12px; }
+.tour .copy h2 { margin: 2px 0 6px; font: 500 21px/1.22 var(--display-font,Georgia,serif); letter-spacing: -.025em; }
+.tour .copy p { max-width: 65ch; color: #cfc3b4; font: 400 13px/1.65 var(--home-body,system-ui,sans-serif); }
+.actions { margin-top: 10px; }
+.tour button {
+  min-height: 36px;
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #efba79;
+  font-size: 12px;
+}
+.tour .close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  min-height: 30px;
+  padding: 0;
+  color: #baafa4;
+}
+.tour button:hover { background: #efba7914; }
+.tour button:focus-visible,.tour h2:focus-visible { outline: 2px solid #efba79; outline-offset: 3px; }
+.tour .next {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: #efba79;
+  color: #282624;
+  font-weight: 600;
+}
+.tour .next:hover { background: #f5cb94; }
+@container home (max-width:560px) {
+  .tour { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 14px; }
+  .picture { height: 72px; min-height: 0; }
+  .picture img { object-position: 50% 56%; }
+  .tour .copy h2 { font-size: 22px; }
+  .actions { gap: 4px; }
+  .actions>div { gap: 2px; }
+}
+@media(pointer:coarse) {
+  .tour button { min-height: 44px; }
+}

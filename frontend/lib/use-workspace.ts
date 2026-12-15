@@ -42,7 +42,8 @@ export function useWorkspace() {
   const [assistantError, setAssistantError] = useNotice()
   const [readError, setReadError] = useNotice()
   const [busy, setBusy] = useState(false)
-  const [uncertain, setUncertain] = useState(false)
+  const [recoveryOwner, setRecoveryOwner] = useState<'assistant'|'workspace'|null>(null)
+  const uncertain = recoveryOwner !== null
   const [assistantDrafts, setAssistantDrafts] = useState<Record<string, string>>({})
   const [draftChatDetails, setDraftChatDetails] = useState<Record<string, DraftChat>>({})
   const assistantDraft = assistantDrafts[chatId ?? ''] ?? ''
@@ -140,7 +141,7 @@ export function useWorkspace() {
             pending.current = null
             assistantRequest.current = null
             rememberAssistantReceipt(null)
-            setUncertain(false)
+            setRecoveryOwner(null)
             try {
               receiptResult(receipt)
               finishAssistantDraft(attempt)
@@ -214,18 +215,19 @@ export function useWorkspace() {
     setResearchFocus(current => current === request ? null : current)
   }, [])
 
-  async function execute(run: () => Promise<unknown>) {
+  async function execute(run: () => Promise<unknown>, owner: 'assistant'|'workspace' = 'workspace') {
     if (running.current || (pending.current && pending.current !== run)) return false
     const attempt = assistantRequest.current?.run === run ? assistantRequest.current : null
     const recovering = pending.current === run
     running.current = true; pending.current = run; setBusy(true); setError('')
     if (attempt) setAssistantError('')
     try {
-      await run(); pending.current = null; setUncertain(false)
+      await run(); pending.current = null; setRecoveryOwner(null)
       await refresh(); return true
     } catch (failure) {
       const unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed', 'malformed_response'].includes(failure.code) || (recovering && failure.code === 'recovery_storage_unavailable'))
-      setUncertain(unknown); if (!unknown) pending.current = null
+      setRecoveryOwner(unknown ? (attempt ? 'assistant' : owner) : null)
+      if (!unknown) pending.current = null
       if (attempt?.dispatch && !unknown) clearAssistantReference(attempt)
       if (attempt && !attempt.cancelled) setAssistantError(assistantFailureMessage(failure))
       if (!attempt) setError((failure as Error).message)
@@ -247,7 +249,7 @@ export function useWorkspace() {
       const saved = await api('/settings/ai', responses.AISettingsSchema, json({action_id,route,expected_version}, 'PUT'))
       setAiSettings(saved)
       setConnection(previous=>previous?{...previous,route:saved.route}:previous)
-    })
+    }, 'assistant')
   }
 
   async function openCreatedChat(target: string | undefined, checkCurrent: () => void, origin: string | null) {
@@ -292,14 +294,14 @@ export function useWorkspace() {
       } catch (failure) {
         if (current()) throw failure
       }
-    })
+    }, 'assistant')
     return ok&&adopted
   }
 
   async function recoverChatCreation() {
     const retained = creation.current
     if (!retained) return false
-    if (pending.current) return await execute(pending.current) && creation.current === null
+    if (pending.current) return await execute(pending.current, recoveryOwner ?? 'workspace') && creation.current === null
     return newChat(retained.applicationId ?? undefined)
   }
 
@@ -354,7 +356,7 @@ export function useWorkspace() {
       } catch (failure) {
         if (current()) throw failure
       }
-    })
+    }, 'assistant')
     if (ok && chooseFromHistory && current()) return 'history'
     if (ok && selected) return 'selected'
     return 'unavailable'
@@ -377,7 +379,7 @@ export function useWorkspace() {
       if ('result' in result && result.result && !result.result.ok && result.result.kind !== 'clarification') {
         throw new ApiError(result.result.error?.code || 'operation_failed', result.result.error?.message || "操作未完成。")
       }
-    })
+    }, 'assistant')
   }
 
   async function stop() {
@@ -554,7 +556,7 @@ export function useWorkspace() {
     if (!running.current) {
       if (pending.current === attempt.run) {
         pending.current = null
-        setUncertain(false)
+        setRecoveryOwner(null)
       }
       assistantRequest.current = null
     }
@@ -755,11 +757,10 @@ export function useWorkspace() {
     if (!id || !draft.trim() || listedIds.has(id)) return []
     return [draftChatDetails[id] ?? {session_id: id, title: t("新对话"), selected_application_id: null}]
   })
-  return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, busy,
+  return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, backgroundReadFailed: Boolean(readError && !error && !uncertain), busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
-    uncertain, pendingTurn, execute, refresh, selectChat, selectApplication, newChat, canCreateChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent, upload,
-    assistantDraft, assistantDrafts, assistantUnlistedDraftChats, setAssistantDraft,
-    assistantReference, setAssistantReference,
+    uncertain, assistantUncertain: recoveryOwner === 'assistant', pendingTurn, execute, refresh, selectChat, selectApplication, newChat, canCreateChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent, upload,
+    assistantDraft, assistantDrafts, assistantUnlistedDraftChats, setAssistantDraft, assistantReference, setAssistantReference,
     assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,
     sendAssistantMessage: (message: string, fromDraft = false) => {
       if (message.trim()) startAssistant({operation: 'message', language: currentLanguage(), message: message.trim(), draft: fromDraft ? message : undefined, reference: assistantReference})
@@ -778,7 +779,7 @@ export function useWorkspace() {
     declineAssistant: () => {if (approval.current) cancelAssistantRequest()},
     assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent,
     chatControlBusy: chatControlCount > 0,
-    retry: () => pending.current && execute(pending.current),
+    retry: () => pending.current && execute(pending.current, recoveryOwner ?? 'workspace'),
     acknowledge: () => {
       if (running.current) return
       cancelAssistantRequest()
@@ -787,7 +788,7 @@ export function useWorkspace() {
       setChatCreationPending(false)
       rememberChatCreation(null)
       pending.current = null
-      setUncertain(false)
+      setRecoveryOwner(null)
       setError('')
       setAssistantError('')
       setAssistantStatus('')

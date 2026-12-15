@@ -15,10 +15,10 @@ import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
 import type {WorkspacePage} from '@/lib/use-workspace-navigation'
-import type {AssistantAvatar} from '@/lib/assistant-avatars'
+import {DEFAULT_AVATAR, type AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
-import type {AssistantLayout} from './workspace-layout'
+import {ASSISTANT_DEFAULT_WIDTH, ASSISTANT_MIN_WIDTH, type AssistantLayout} from './workspace-layout'
 import styles from './agent-chat-panel.module.css'
 import presentation from './pen-workspace.module.css'
 
@@ -134,7 +134,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   const targetLabel = selectedLabel || workflowTarget
   const savedId = task?.result_application_id || w.chat?.preparation?.data?.application_id
   const chatFailure = w.chat?.error_code
-  const error = w.assistantError || w.error || t(assistantRecoveryMessage(chatFailure) || '')
+  const error = w.assistantError || ((!w.uncertain || w.assistantUncertain) && !w.backgroundReadFailed && w.error) || t(assistantRecoveryMessage(chatFailure) || '')
   const approvalOpen = Boolean(w.assistantApproval)
   const lastHuman = w.chat?.messages.findLastIndex(item => item.role === 'human') ?? -1
   const activeProposal = w.chat?.messages.findLastIndex((item, i) => i > lastHuman && Boolean(preferenceProposal(item))) ?? -1
@@ -188,9 +188,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   }, [open, compact])
   useEffect(() => {
     if (open && followMessages.current && transcript.current) {
-      transcript.current.scrollTop = transcript.current.scrollHeight
+      transcript.current.scrollTop = w.chat?.messages.length || error || w.assistantStatus || w.assistantUncertain ? transcript.current.scrollHeight : 0
     }
-  }, [open, viewKey, w.chat?.messages.length, w.busy, w.assistantStatus, error])
+  }, [open, viewKey, w.chat?.messages.length, w.busy, w.assistantStatus, w.assistantUncertain, error])
   useEffect(() => {
     if (open && approvalOpen && !w.busy) {
       if (modelMenu.current) modelMenu.current.open = false
@@ -215,7 +215,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   function resizeFromKeyboard(event: KeyboardEvent<HTMLDivElement>) {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
     event.preventDefault()
-    setWidth(event.key === 'Home' ? 320 : event.key === 'End' ? maxWidth : width + (event.key === 'ArrowLeft' ? 24 : -24))
+    setWidth(event.key === 'Home' ? ASSISTANT_MIN_WIDTH : event.key === 'End' ? maxWidth : width + (event.key === 'ArrowLeft' ? 24 : -24))
   }
 
   function panelKeyDown(event: KeyboardEvent<HTMLElement>) {
@@ -304,8 +304,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
       }}>
       {open && resizable && <div className="assistant-resize-handle" role="separator"
         aria-label={t("调整 {0} 对话宽度；方向键调整，Home 最窄，End 最宽", t(ASSISTANT_NAME))}
-        aria-orientation="vertical" aria-controls="agent-chat-panel" aria-valuemin={320} aria-valuemax={maxWidth} aria-valuenow={width} tabIndex={0}
-        onDoubleClick={() => setWidth(360)} onKeyDown={resizeFromKeyboard} onPointerDown={event => {
+        aria-orientation="vertical" aria-controls="agent-chat-panel" aria-valuemin={ASSISTANT_MIN_WIDTH} aria-valuemax={maxWidth} aria-valuenow={width} tabIndex={0}
+        onDoubleClick={() => setWidth(ASSISTANT_DEFAULT_WIDTH)} onKeyDown={resizeFromKeyboard} onPointerDown={event => {
           if (event.button !== 0) return
           event.currentTarget.setPointerCapture(event.pointerId)
           event.preventDefault()
@@ -371,8 +371,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           <details className={styles.models} ref={modelMenu} onToggle={event => {
             if (event.currentTarget.open && historyMenu.current) historyMenu.current.open = false
           }}>
-            <summary title={t("选择新对话的模型")}>
-              <span className={`${styles.modelDot} ${!offline && model ? styles.modelConnected : ''}`} aria-hidden/><span>{offline ? t("连接模型") : (model && t(model.model_label)) ?? t("模型")}</span><ChevronDown aria-hidden size={14}/>
+            <summary title={t("选择新对话的模型")} aria-label={offline?t("连接模型"):undefined}>
+              <span className={`${styles.modelDot} ${!offline && model ? styles.modelConnected : ''}`} aria-hidden/><span>{!offline && model ? t(model.model_label) : t("模型")}</span><ChevronDown aria-hidden size={14}/>
             </summary>
             <div className={styles.modelPopover} onKeyDown={modelMenuKeyDown} aria-busy={Boolean(savingRoute)}>
               <div className={styles.modelHeading}>{t("新建对话")}</div>
@@ -432,9 +432,11 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
         {!w.chat?.messages.length&&!w.busy&&<div className={presentation.wrenWelcome}>
-          <CompanionArt avatar={avatar} className="assistant-welcome-avatar"/>
-          <div className={styles.messageLabel}>{t(ASSISTANT_NAME)}</div>
-          <h2>{currentLanguage()==='en'?'A little room to think.':'留一点思考的空间。'}</h2>
+          <img className={styles.deskArt} src="/ember/wren.svg" alt="" width="260" height="154"/>
+          <div className={styles.greeting}>
+            {avatar!==DEFAULT_AVATAR&&<CompanionArt avatar={avatar} className="assistant-welcome-avatar"/>}
+            <h2>{currentLanguage()==='en'?'A little room to think.':'留一点思考的空间。'}</h2>
+          </div>
           <p>{currentLanguage()==='en'?'Ask about a programme, a requirement or your next step. Choose the application in this chat before using its records.':'你可以问项目、要求或下一步。在对话中选择申请后，再使用其记录。'}</p>
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
           <div className="assistant-suggestions" role="group" aria-label={currentLanguage()==='en'?'Starter questions':'可以这样开始'}>
@@ -506,16 +508,16 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         {w.busy && <div className="assistant-typing" role="status"><span className="loading-dot"/><span>{t("正在处理请求…")}</span></div>}
         {w.assistantStatus && <p className="connection-notice" role="status">{w.assistantStatus}</p>}
         {error && <div className="assistant-error" role="alert"><CircleHelp size={18}/><span>{error}</span></div>}
-        {w.uncertain && w.assistantDraft && <p className="section-description">{t("草稿保留在当前页面。刷新后需重新输入。")}</p>}
+        {w.assistantUncertain && w.assistantDraft && <p className="section-description">{t("草稿保留在当前页面。刷新后需重新输入。")}</p>}
         {chatFailure && !error && <p className="connection-notice">{t("未完成的工作已保留。请检查对话记录。")}</p>}
-        {w.chat?.turn_progress&&(w.pendingTurn||chatFailure||error||w.uncertain)&&<AssistantTurnProgress progress={w.chat.turn_progress} english={currentLanguage()==='en'} running={w.chat.status==='running'}/>}
+        {w.chat?.turn_progress&&(w.pendingTurn||chatFailure||error||w.assistantUncertain)&&<AssistantTurnProgress progress={w.chat.turn_progress} english={currentLanguage()==='en'} running={w.chat.status==='running'}/>}
         {w.chatCreationPending&&<div className="connection-notice"><p>{currentLanguage()==='en'?'A conversation was being opened. Recover that same conversation before starting another. Its application and draft are retained; model consent is separate.':'上次打开对话尚未完成。请恢复同一对话；申请与草稿已保留，模型授权仍需单独确认。'}</p><button className="outline-button" disabled={w.busy||w.chatControlBusy} onClick={()=>void w.recoverChatCreation()}>{currentLanguage()==='en'?'Recover conversation':'恢复对话'}</button><button className="outline-button" disabled={w.busy||w.chatControlBusy} onClick={w.acknowledge}>{currentLanguage()==='en'?'Leave this recovery':'结束此次恢复'}</button></div>}
-        {(w.uncertain||w.assistantReadbackRequired||w.chat?.actions.some(action=>action.state==='pending'))&&<p className="connection-notice">{currentLanguage()==='en'?'Your request is being checked. Read the retained results before repeating an action.':'正在核对请求。请先查看保留结果，再决定是否重复操作。'}</p>}
-        {(w.uncertain || w.pendingTurn || chatFailure || error || w.assistantReadbackRequired) && <div className="action-row assistant-recovery">
+        {(w.assistantUncertain||w.assistantReadbackRequired||w.chat?.actions.some(action=>action.state==='pending'))&&<p className="connection-notice">{currentLanguage()==='en'?'Your request is being checked. Read the retained results before repeating an action.':'正在核对请求。请先查看保留结果，再决定是否重复操作。'}</p>}
+        {(w.assistantUncertain || w.pendingTurn || chatFailure || error || w.assistantReadbackRequired) && <div className="action-row assistant-recovery">
           <button className="outline-button" onClick={() => void w.checkAssistantRecords()}>{t("检查保留记录")}</button>
           {!!w.chat?.pending.length && <button className="outline-button" disabled={w.busy || w.uncertain || w.chatControlBusy || approvalOpen || w.assistantReadbackRequired} onClick={w.continueAssistant}>{t("明确继续")}</button>}
-          {w.uncertain && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => void w.retry()}>{t("重试同一请求")}</button>}
-          {(w.uncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button>}
+          {w.assistantUncertain && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => void w.retry()}>{t("重试同一请求")}</button>}
+          {(w.assistantUncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button>}
           {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>{t("打开模型设置")}</button>}
           {onOpenCatalogue&&<button type="button" className="outline-button" onClick={()=>onOpenCatalogue()}>{currentLanguage()==='en'?'Browse catalogue directly':'直接浏览目录'}</button>}
         </div>}
@@ -545,7 +547,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         void submitMessage(w.assistantDraft, true)
       }}>
         <label className="sr-only" htmlFor="assistant-input">{t("给{0}发送消息", t(ASSISTANT_NAME))}</label>
-        <textarea id="assistant-input" ref={composer} value={w.assistantDraft} onChange={event => w.setAssistantDraft(event.target.value)}
+        <textarea data-paper-field id="assistant-input" ref={composer} value={w.assistantDraft} onChange={event => w.setAssistantDraft(event.target.value)}
           readOnly={approvalOpen || w.busy || w.uncertain} onKeyDown={event => {
             if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && event.keyCode !== 229) {
               event.preventDefault()

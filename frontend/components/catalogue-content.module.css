@@ -17,7 +17,7 @@
 .photo > img { display: block; inline-size: 100%; block-size: var(--photo-height); object-fit: cover; border-radius: 0; }
 .photo > p { box-sizing: border-box; block-size: var(--photo-height); margin: 0; padding: 16px; background: var(--muted); border-radius: 0; }
 .hero > figcaption, .photo > figcaption { position: absolute; inset: 8px; pointer-events: none; }
-.credit { position: absolute; inset-block-end: 0; inset-inline-end: 0; box-sizing: border-box; max-inline-size: 100%; border: 1px solid var(--border); border-radius: 0; background: #FFFCF6F2; color: var(--foreground); pointer-events: auto; }
+.credit { position: absolute; inset-block-end: 0; inset-inline-end: 0; box-sizing: border-box; max-inline-size: 100%; border: 1px solid var(--border); border-radius: 0; background: #282624f2; color: var(--foreground); pointer-events: auto; }
 .credit[open] { inline-size: 360px; }
 .credit summary { display: flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; margin-inline-start: auto; border-radius: 0; list-style: none; }
 .credit summary::-webkit-details-marker { display: none; }

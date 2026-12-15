@@ -4,6 +4,7 @@ import * as responses from '@/lib/response-schemas'
 
 import {ArrowRight,CalendarDays,Check,Files,Lock} from 'lucide-react'
 import CompanionArt from './companion-art'
+import {QuickTour,useQuickTour} from './first-visit-tour'
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {useAcademicLabel,useApplicationLabel} from '@/lib/academic-names'
 import {currentLanguage} from '@/lib/language'
@@ -34,13 +35,9 @@ type PhaseItem={label:string;hint?:string;state:'done'|'now'|'todo'|'locked'}
 
 const stopOrder:StopKey[]=['choose','profile','plan','write','funding','submit']
 
-const stopArt:Record<StopKey,{src:string;position:string;caption:[string,string]}>={
-  choose:{src:'/illustrations/campus-walk.webp',position:'12% 58%',caption:['Shortlist','候选清单']},
-  profile:{src:'/illustrations/workspace-reading-room.webp',position:'46% 60%',caption:['Profile','资料']},
-  plan:{src:'/illustrations/workspace-riverwalk.webp',position:'58% 55%',caption:['Plan','规划']},
-  write:{src:'/illustrations/workspace-reading-room.webp',position:'78% 40%',caption:['Writing','写作']},
-  funding:{src:'/illustrations/campus-autumn-background.webp',position:'50% 60%',caption:['Funding','资助']},
-  submit:{src:'/illustrations/campus-walk.webp',position:'96% 62%',caption:['Submit','提交']},
+const checklistLabels:Record<StopKey,[string,string]>={
+  choose:['Shortlist','候选清单'], profile:['Profile','资料'], plan:['Plan','规划'],
+  write:['Writing','写作'], funding:['Funding','资助'], submit:['Submission','提交'],
 }
 
 const stopTitle:Record<StopKey,[string,string]>={
@@ -78,7 +75,8 @@ function verifiedDeadlines(opportunity:Opportunity):DeadlineEvent[] {
   })
 }
 
-export default function PenHome({introduction,workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
+export default function PenHome({tourRequested,onTourOpened,introduction,workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
+  tourRequested?:boolean;onTourOpened?:()=>void
   introduction?:ReactNode
   workspace:Workspace;journey:HomeJourney;selectedApplicationId:string|null
   onNavigate:(page:WorkspacePage)=>boolean;onSelectApplication:(id:string)=>void
@@ -95,11 +93,7 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
   const [profileState,setProfileState]=useState<'loading'|'ready'|'error'>('loading')
   const [name,setName]=useState(defaultApplicantName)
   const [picked,setPicked]=useState<StopKey|null>(null)
-  const [path,setPath]=useState('')
   const phaseRef=useRef<HTMLElement|null>(null)
-  const pathRef=useRef<SVGSVGElement|null>(null)
-  const trackRef=useRef<HTMLDivElement|null>(null)
-  const nodesRef=useRef<(HTMLElement|null)[]>([])
 
   useEffect(()=>{setPicked(null)},[selectedApplicationId])
 
@@ -119,44 +113,6 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
     }).catch(()=>{if(alive)setProfileState('error')})
     return()=>{alive=false}
   },[workspace.connection?.mode])
-
-  // The road is drawn through the node centres, so it rewinds with the page.
-  useEffect(()=>{
-    const svg=pathRef.current
-    const track=trackRef.current
-    if(!svg||!track) return
-    const draw=()=>{
-      const box=track.getBoundingClientRect()
-      const nodes=nodesRef.current
-        .filter((node):node is HTMLElement=>Boolean(node))
-        .map(node=>{
-          const own=node.getBoundingClientRect()
-          return {x:own.left-box.left+own.width/2,y:own.top-box.top+own.height/2}
-        })
-      if(nodes.length<2) return
-      svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`)
-      const first=nodes[0]
-      let d=`M ${first.x} ${Math.max(2,first.y-34)} L ${first.x} ${first.y}`
-      for(let index=1;index<nodes.length;index++){
-        const previous=nodes[index-1],current=nodes[index]
-        const bow=(index%2?1:-1)*24
-        const height=current.y-previous.y
-        d+=` C ${previous.x+bow} ${previous.y+height*0.34}, ${current.x+bow} ${current.y-height*0.34}, ${current.x} ${current.y}`
-      }
-      setPath(d)
-    }
-    draw()
-    let cancelled=false
-    const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(draw)
-    if(observer) observer.observe(track)
-    else window.addEventListener('resize',draw)
-    void document.fonts?.ready.then(()=>{if(!cancelled)draw()}).catch(()=>{})
-    return()=>{
-      cancelled=true
-      observer?.disconnect()
-      window.removeEventListener('resize',draw)
-    }
-  },[])
 
   const selected=journey.applications.find(a=>a.application_id===selectedApplicationId)??null
   const activeApp=selected??journey.applications[0]??null
@@ -405,11 +361,18 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
     :phase.cta
 
   const welcome=profileState==='ready'&&!factsDone&&!picked&&!savedOptionCount&&!overviewSavedPending&&!overviewSavedFailed&&introduction
+  const tour=useQuickTour(Boolean(welcome),tourRequested,onTourOpened)
+  const tourButton=useRef<HTMLButtonElement>(null)
   return <div className={styles.home}>
     <header className={styles.head}>
       <div className={styles.headCopy}>
-        <h1>{greeting}{name?`${en?', ':'，'}${firstName(name)}`:''}{en?'.':'。'}</h1>
-        {!welcome&&<div className={styles.summary}>
+        <h1>{en?'My roadmap':'我的路线图'}</h1>
+        <p className={styles.greeting}>{greeting}{name?`${en?', ':'，'}${firstName(name)}`:''}{en?'.':'。'}</p>
+        <div className={styles.summary}>
+          <button className={styles.quiet} onClick={()=>{phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
+            {recommended&&recommended.application_id!==activeApp?.application_id?(en?'Selected roadmap checklist':'所选路线图清单'):(en?`${checklistLabels[displayKey][0]} checklist`:`${checklistLabels[displayKey][1]}清单`)}
+          </button>
+          {!welcome&&<>
           {journey.status==='ready'&&journey.applications.length>0&&<>
             <button onClick={()=>{
               applicationsRef.current?.scrollIntoView({block:'start'})
@@ -420,43 +383,25 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
             datesRef.current?.scrollIntoView({block:'center'})
             datesRef.current?.focus({preventScroll:true})
           }}>{dateSummary} <ArrowRight size={12} aria-hidden="true"/></button>
-        </div>}
+          </>}
+        </div>
       </div>
       <div className={styles.date}><span>{dateLine}</span>
+        <button ref={tourButton} className={styles.quiet} onClick={tour.replay}>{en?'Quick tour':'快速导览'}</button>
         {staleCount>0?<button className={styles.refresh} onClick={refreshResults}>{en?`Refresh ${staleCount} ${staleCount===1?'result':'results'}`:`刷新 ${staleCount} 条结果`}</button>:null}
       </div>
     </header>
 
+    {tour.visible&&<QuickTour key={tour.revision} english={en} onClose={()=>{tour.dismiss();tourButton.current?.focus()}}/>}
+
     {(journeyFailed||plans.error||savedFailed)&&<div role="alert" className={styles.card}><p>{journeyFailed?'Could not load your application progress.':'Part of your workspace could not be read.'} The next action or deadline list may be incomplete.</p><button className={styles.ghost} onClick={()=>{journey.refresh();void plans.load();void saved.load()}}>Try again</button></div>}
-    <section className={styles.hero} aria-labelledby={welcome?undefined:"home-hero-title"}>
-      <div className={styles.heroCopy}>
-        {welcome||<>
-        <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&recommended?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
-        <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&recommendedAction?recommendedAction.text:headline[displayKey]}</h2>
-        <p className={styles.heroBody}>{finishedOnly&&!picked?(en?'Your results are below. You can start another application.':'结果保留在下方。你可以开始新的申请。'):showingAction?`${recommendedAction.reason}${recommendedDate?` · ${recommendedDate.kind==='follow_up'?(en?'Follow-up':'跟进'):(en?'Application deadline':'申请截止')} ${longDate(recommendedDate.date)}`:''}`:heroBody[displayKey]}</p>
-        </>}
-        <div className={styles.heroActions}>
-          {!welcome&&<button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>}
-          <button className={styles.quiet} onClick={()=>{phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
-            {recommended&&recommended.application_id!==activeApp?.application_id?(en?'Selected roadmap checklist':'所选路线图清单'):(en?`${stopArt[displayKey].caption[0]} checklist`:`${stopArt[displayKey].caption[1]}清单`)}
-          </button>
-        </div>
-        {showingAction&&<p className={styles.context}>
-          <CompanionArt/>
-          {applicationLabel(recommended.target,recommended.application_kind,recommended.scholarship_name)}
-        </p>}
-      </div>
-      <div className={styles.heroArt}>
-        <div className={styles.plate}><img src="/illustrations/workspace-quadrangle.webp" alt={en?'Watercolour of a university quadrangle':'大学方庭的水彩画'}/></div>
-        <img className={styles.student} src="/workspace/art/elena-study.webp" alt=""/>
-        {intake&&<span className={styles.caption}>{intake}</span>}
-      </div>
-    </section>
+
 
     <div className={styles.grid}>
+      {welcome&&<div className={styles.starters}>{welcome}</div>}
       <section className={styles.journey} aria-label={en?'Your route':'申请路线'}>
         <div className={styles.journeyHead}>
-          <h2>{en?'Your roadmap':'申请路线图'}</h2>
+          <h2>{en?'One step at a time':'一步一步来'}</h2>
           <div className={styles.journeyMeta}>
             {journey.applications.length>1?<label className={styles.activeApp}>
               <select aria-label={en?'Active application':'当前申请'} aria-describedby="roadmap-target" value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
@@ -469,22 +414,13 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
         {activeApp&&journey.applications.length>1&&<p id="roadmap-target" className={styles.roadmapTarget}>
           {applicationLabel(activeApp.target,activeApp.application_kind,activeApp.scholarship_name)}
         </p>}
-        <div className={styles.path} ref={trackRef}>
-          <span className={styles.start} aria-hidden="true"><i/>{en?'START':'起点'}</span>
-          <svg ref={pathRef} className={styles.pathLine} aria-hidden="true">
-            <path d={path} fill="none" stroke="#B6BDA4" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="1.5 7"/>
-          </svg>
+        <div className={styles.path}>
           <ol className={styles.pathList} role="list">
             {stopOrder.map((key,index)=>{
               const state=stateOf(index)
               const current=key===displayKey
               const title=en?stopTitle[key][0]:stopTitle[key][1]
               return <li key={key} className={styles.stop} data-side={index%2===0?'right':'left'} data-state={state} aria-current={current?'step':undefined}>
-                <figure className={styles.art}>
-                  <span className={styles.frame}>
-                    <img src={stopArt[key].src} alt="" style={{objectPosition:stopArt[key].position}}/>
-                  </span>
-                </figure>
                 <div className={styles.copy}>
                   <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={()=>setPicked(picked===key?null:key)}>
                     <span className={styles.kicker}><b>0{index+1}</b>{stateLabel(state)}</span>
@@ -495,7 +431,7 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
                     {en?'Continue this step':'继续这一步'}<ArrowRight size={13} aria-hidden="true"/>
                   </button>}
                 </div>
-                <span className={styles.node} aria-hidden="true" ref={node=>{nodesRef.current[index]=node}}>
+                <span className={styles.node} aria-hidden="true">
                   {state==='done'?<Check size={14}/>:state==='blocked'?<Lock size={13}/>:state==='active'?<i/>:`0${index+1}`}
                 </span>
               </li>
@@ -503,6 +439,25 @@ export default function PenHome({introduction,workspace,journey,selectedApplicat
           </ol>
         </div>
       </section>
+
+      {!welcome&&<section className={styles.hero} aria-labelledby="home-hero-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&recommended?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
+          <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&recommendedAction?recommendedAction.text:headline[displayKey]}</h2>
+          <p className={styles.heroBody}>{finishedOnly&&!picked?(en?'Your results are below. You can start another application.':'结果保留在下方。你可以开始新的申请。'):showingAction?`${recommendedAction.reason}${recommendedDate?` · ${recommendedDate.kind==='follow_up'?(en?'Follow-up':'跟进'):(en?'Application deadline':'申请截止')} ${longDate(recommendedDate.date)}`:''}`:heroBody[displayKey]}</p>
+          <div className={styles.heroActions}>
+            <button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>
+          </div>
+          {showingAction&&<p className={styles.context}>
+            <CompanionArt/>
+            {applicationLabel(recommended.target,recommended.application_kind,recommended.scholarship_name)}
+          </p>}
+        </div>
+        <div className={styles.heroArt}>
+          <div className={styles.plate}><img src="/ember/window.webp" alt=""/></div>
+          {intake&&<span className={styles.caption}>{intake}</span>}
+        </div>
+      </section>}
 
       <aside className={styles.rail} aria-label={en?'Milestone detail':'里程碑详情'}>
         <section className={styles.card} aria-labelledby="home-knowledge-title">

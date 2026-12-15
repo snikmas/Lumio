@@ -1,42 +1,49 @@
 const assert=require('node:assert/strict')
 const {test}=require('node:test')
-const {restoreWorkspaceLayoutPreferences}=require('../components/workspace-layout.ts')
+const {restoreWorkspaceLayoutPreferences,workspaceLayoutGeometry}=require('../components/workspace-layout.ts')
 
-test('legacy sidebar values do not erase the retained Wren width or motion choice',()=>{
-  const restored=restoreWorkspaceLayoutPreferences(JSON.stringify({sidebar:300,collapsed:false,assistant:500,motion:true}))
-  assert.equal(restored.assistant,500)
-  assert.equal(restored.motion,true)
-  const differentRail=restoreWorkspaceLayoutPreferences(JSON.stringify({sidebar:-10000,collapsed:true,assistant:500,motion:true}))
-  assert.equal(differentRail.assistant,restored.assistant)
-  assert.equal(differentRail.motion,restored.motion)
+test('Ember defaults expand 178px navigation and dock a 298px assistant',()=>{
+  const preferences=restoreWorkspaceLayoutPreferences(null)
+  assert.deepEqual(preferences,{assistant:298,navigation:178,motion:false,compactNavigation:false,assistantOpen:true})
+  assert.deepEqual(workspaceLayoutGeometry(1366,preferences),{drawer:false,sidebarWidth:178,maxAssistant:620,assistantWidth:298})
 })
 
-test('legacy Wren preferences retain supported size limits without changing motion',()=>{
-  assert.equal(restoreWorkspaceLayoutPreferences('{"assistant":200,"motion":true}').assistant,320)
+test('both supported side widths and explicit dismissals are retained',()=>{
+  const preferences={assistant:500,navigation:246,motion:true,compactNavigation:true,assistantOpen:false}
+  assert.deepEqual(restoreWorkspaceLayoutPreferences(JSON.stringify(preferences)),preferences)
+  const geometry=workspaceLayoutGeometry(1366,preferences)
+  assert.equal(geometry.sidebarWidth,0)
+  assert.equal(geometry.assistantWidth,500)
+  const reopened=workspaceLayoutGeometry(1366,{...preferences,compactNavigation:false})
+  assert.equal(reopened.sidebarWidth,246)
+})
+
+test('stored widths clamp at accessible limits without changing motion',()=>{
+  assert.equal(restoreWorkspaceLayoutPreferences('{"assistant":200,"motion":true}').assistant,260)
   assert.equal(restoreWorkspaceLayoutPreferences('{"assistant":1200,"motion":true}').assistant,620)
+  assert.equal(restoreWorkspaceLayoutPreferences('{"navigation":10}').navigation,152)
+  assert.equal(restoreWorkspaceLayoutPreferences('{"navigation":1200}').navigation,300)
   assert.equal(restoreWorkspaceLayoutPreferences('{"assistant":1200,"motion":true}').motion,true)
-  assert.equal(restoreWorkspaceLayoutPreferences('{"assistant":540,"motion":false}').assistant,540)
-  assert.equal(restoreWorkspaceLayoutPreferences('{"assistant":540,"motion":false}').motion,false)
 })
 
-test('unsupported stored Wren values use safe existing defaults',()=>{
+test('unsupported saved values use safe Ember defaults',()=>{
   for(const raw of [null,'null','[]','true','42','"string"','{}','{"assistant":"500","motion":"true"}','{"assistant":1e999}']) {
     const restored=restoreWorkspaceLayoutPreferences(raw)
-    assert.equal(restored.assistant,360)
+    assert.equal(restored.assistant,298)
+    assert.equal(restored.navigation,178)
     assert.equal(restored.motion,false)
+    assert.equal(restored.compactNavigation,false)
+    assert.equal(restored.assistantOpen,true)
   }
 })
 
-test('malformed storage remains an error for the owning hook to disclose, not a guessed preference',()=>{
+test('malformed storage remains an observable error for the owning hook',()=>{
   assert.throws(()=>restoreWorkspaceLayoutPreferences('{broken'),SyntaxError)
 })
 
-test('only a boolean navigation preference overrides the compact desktop default',()=>{
-  for(const raw of [null,'{"collapsed":false,"sidebar":236}','{"compactNavigation":"false"}','{"compactNavigation":0}']){
-    assert.equal(restoreWorkspaceLayoutPreferences(raw).compactNavigation,true)
-  }
-  for(const compactNavigation of [false,true]){
-    const preferences={assistant:440,motion:true,compactNavigation}
-    assert.deepEqual(restoreWorkspaceLayoutPreferences(JSON.stringify(preferences)),preferences)
-  }
+test('drawer breakpoint keeps narrow content available and full mobile chat width',()=>{
+  const preferences=restoreWorkspaceLayoutPreferences('{"assistant":620,"navigation":300}')
+  assert.deepEqual(workspaceLayoutGeometry(961,preferences),{drawer:false,sidebarWidth:300,maxAssistant:260,assistantWidth:260})
+  assert.deepEqual(workspaceLayoutGeometry(960,preferences),{drawer:true,sidebarWidth:0,maxAssistant:620,assistantWidth:620})
+  assert.deepEqual(workspaceLayoutGeometry(390,preferences),{drawer:true,sidebarWidth:0,maxAssistant:350,assistantWidth:390})
 })

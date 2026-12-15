@@ -523,6 +523,7 @@ for (const language of ['en', 'zh-CN']) {
       await page.getByRole('checkbox',{name:/Tideline Institute.*September 2027/}).waitFor()
       await page.getByRole('checkbox',{name:/Second College.*January 2028/}).check()
       await button(page,en?'Preview assessment':'预览评估').waitFor()
+      await page.locator('.mobile-menu').click()
       await button(page,en?'Writing':'写作').click()
       await button(page,en?'Start with a prompt':'先添加写作要求').click()
       await page.getByRole('radio',{name:/Tideline Institute.*September 2027/}).waitFor()

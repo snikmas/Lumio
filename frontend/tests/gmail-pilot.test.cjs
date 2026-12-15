@@ -67,7 +67,7 @@ for(const width of [1440,390])test(`Gmail routed recovery, review, reconnect and
       return route.fulfill({status:response.status,body:response.body,headers:response.headers})
     }
     if(url.pathname.startsWith('/api/'))return fixture.handle(route)
-    if(url.pathname.startsWith('/workspace/')||url.pathname.startsWith('/avatars/')||url.pathname.startsWith('/illustrations/'))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'})
+    if(['/ember/window.webp','/ember/wren.svg'].includes(url.pathname)||url.pathname.startsWith('/workspace/')||url.pathname.startsWith('/avatars/')||url.pathname.startsWith('/illustrations/'))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>'})
     unexpected.push(url.pathname)
     return route.fulfill({status:404,body:'Synthetic unavailable asset'})
   })

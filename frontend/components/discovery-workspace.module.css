@@ -120,7 +120,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, transparent 46%, #F2E9DAB8 100%);
+  background: linear-gradient(180deg, transparent 46%, #282624b8 100%);
 }
 
 .campusVisual:global(.university-visual-fallback) :global(.university-initials) {
@@ -128,9 +128,9 @@
   width: 62px;
   height: 62px;
   border-radius: 0;
-  background: #FFFCF6D9;
-  border-color: #FFFFFF;
-  color: #6B4A32;
+  background: #282624d9;
+  border-color: var(--line2);
+  color: var(--primary);
   font-size: 21px;
   letter-spacing: .05em;
 }
@@ -403,7 +403,7 @@
   font: 13px/1.3 Inter, sans-serif;
   text-decoration: underline;
   text-underline-offset: 3px;
-  text-decoration-color: #C6B3A2;
+  text-decoration-color: var(--line2);
 }
 
 .prepareLink:hover {
@@ -517,7 +517,7 @@
 .schoolCardOpen:focus-visible::after{outline:2px solid var(--primary);outline-offset:-4px}
 .schoolMatch{display:grid;gap:4px;margin:12px 0 0;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;line-height:1.6;color:var(--ink2)}
 .schoolBookmark{display:grid;place-items:center;width:44px;height:44px;flex:none;background:transparent;color:var(--primary);border:1px solid var(--line);border-radius:0}
-.photoCard .schoolBookmark{position:absolute;z-index:1;top:18px;right:18px;background:#FFFDF7ed;border:1px solid var(--line);box-shadow:none}
+.photoCard .schoolBookmark{position:absolute;z-index:1;top:18px;right:18px;background:#282624ed;border:1px solid var(--line);box-shadow:none}
 .schoolBookmark:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 
 .schoolBookmark[aria-disabled="true"] {
@@ -663,7 +663,7 @@
 }
 
 .exploreMatches ul > li:hover {
-  border-color: #C6B3A2;
+  border-color: var(--line2);
 }
 
 .exploreMatches ul > li a {
@@ -739,20 +739,20 @@
 .exploreListing h2{font:500 23px/1.25 var(--display-font)}
 .exploreListing .titleButton{position:relative;z-index:1}
 .exploreAwards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.exploreAwards .exploreListing{background:linear-gradient(165deg,#FDF2D4,#F9E5BC);overflow:hidden}
-.exploreAwards .exploreListing:nth-child(4n+2){background:linear-gradient(165deg,#EAF2F6,#DCEAF0)}
-.exploreAwards .exploreListing:nth-child(4n+3){background:linear-gradient(165deg,#F0F4E6,#E4EDD6)}
-.exploreAwards .exploreListing:nth-child(4n+4){background:linear-gradient(165deg,#F7ECF1,#EFE0E7)}
-.exploreAwards .exploreListing::before{content:'';position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(#ffffffa8,transparent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.exploreAwards .exploreListing{background:linear-gradient(165deg,var(--olive-wash),var(--olive-wash));overflow:hidden}
+.exploreAwards .exploreListing:nth-child(4n+2){background:linear-gradient(165deg,#313c45,#313c45)}
+.exploreAwards .exploreListing:nth-child(4n+3){background:linear-gradient(165deg,#333b32,#333b32)}
+.exploreAwards .exploreListing:nth-child(4n+4){background:linear-gradient(165deg,#43333b,#43333b)}
+.exploreAwards .exploreListing::before{content:'';position:absolute;inset:0 0 auto;height:86px;background:linear-gradient(#282624a8,transparent);clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
 .resultsSummary{margin:0 0 18px}
 .resultCount{font:italic 13px var(--display-font);color:var(--ink2)}
 .savedTabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
 .savedTabs button{min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);font-size:13px}
-.savedTabs button[aria-current=page]{background:#3A2C1C;color:#FCEEDB}
+.savedTabs button[aria-current=page]{background:#3A2C1C;color:var(--primary)}
 .savedPiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0}
-.savedPiles>section{min-width:0;background:linear-gradient(#EEF3E3,#E6EDD8);border-radius:26px;padding:13px}
-.savedPiles>section:nth-child(2){background:linear-gradient(#FBF1D8,#F7E7C2)}
-.savedPiles>section:nth-child(3){background:linear-gradient(#FBE5D6,#F7D8C3)}
+.savedPiles>section{min-width:0;background:linear-gradient(#333b32,var(--muted));border-radius:26px;padding:13px}
+.savedPiles>section:nth-child(2){background:linear-gradient(var(--olive-wash),var(--muted))}
+.savedPiles>section:nth-child(3){background:linear-gradient(var(--clay-soft),var(--clay-soft))}
 .savedPiles>section>h2{display:flex;justify-content:space-between;gap:8px;font:500 20px var(--display-font);padding:5px 6px 14px;margin:0}
 .savedPiles>section>h2>span{font:italic 13px var(--display-font);color:var(--ink2)}
 .savedPiles>section>p{border:1px dashed var(--line);border-radius:15px;padding:18px;font:italic 13px/1.7 var(--display-font);color:var(--ink2)}
@@ -761,7 +761,7 @@
 .savedPiles .row.cardRow{padding:14px}
 .savedPiles .titleButton{font:500 20px/1.3 var(--display-font)}
 .savedPiles :global(.opportunity-actions){flex-wrap:wrap}
-.savedPiles .shortlistSummary{padding:12px;background:#F7EEDF}
+.savedPiles .shortlistSummary{padding:12px;background:var(--muted)}
 .savedCard .savedIdentity:has(>.savedPhoto){grid-template-columns:minmax(0,1fr)}
 .savedCard .savedPhoto{grid-row:1;margin-bottom:12px}
 .savedCard .savedPhoto>div{aspect-ratio:16/7;border-radius:12px}
@@ -769,7 +769,7 @@
 .courseDetail>header{grid-column:1/-1;padding:16px 0 24px}
 .courseDetail>section,.courseDetail>p,.courseDetail>div{grid-column:1}
 .courseDetail>section{padding:24px;border:0;border-radius:22px;background:var(--sheet);box-shadow:var(--shadow);margin:0}
-.courseDetail>.detailActions{grid-column:2;grid-row:2/5;align-self:start;display:grid;padding:22px;background:linear-gradient(#FFF8E6,#FBEBC9);border:0;border-radius:22px;box-shadow:var(--shadow)}
+.courseDetail>.detailActions{grid-column:2;grid-row:2/5;align-self:start;display:grid;padding:22px;background:linear-gradient(var(--olive-wash),var(--muted));border:0;border-radius:22px;box-shadow:var(--shadow)}
 .courseDetail .detailActions button{width:100%;justify-content:center}
 .courseDetail .recordPhoto{display:none}
 .courseDetail h2{font:500 25px var(--display-font)}
@@ -780,7 +780,7 @@
 .scholarshipSheet>.courseDetail>*{margin-top:20px}
 .scholarshipSheet>.courseDetail>.detailActions{display:flex;flex-wrap:wrap}
 .scholarshipSheet>.courseDetail>.detailActions button{width:auto}
-.scholarshipSheet>button:first-child{margin-bottom:18px;min-height:30px;padding:0;border:0;background:none;color:#8C3D1C;font:12.5px/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.scholarshipSheet>button:first-child{margin-bottom:18px;min-height:30px;padding:0;border:0;background:none;color:var(--primary);font:12.5px/1.4 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .scholarshipSheet :global(p>a[target=_blank]){display:inline-flex;align-items:center;gap:5px}
 .scholarshipSheet :global(p>a[target=_blank] svg){width:12px;height:12px;flex:none}
 @container workspace (max-width:700px){.courseDetail:global(.opportunity-detail){grid-template-columns:1fr}.courseDetail>.detailActions{grid-column:1;grid-row:2}.courseDetail>header{grid-column:1}.explorePage :global(.university-grid),.exploreAwards,.savedList{grid-template-columns:1fr}}

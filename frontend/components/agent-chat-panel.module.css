@@ -1,10 +1,10 @@
 .header.header {
-  height: 64px;
-  min-height: 64px;
-  padding: 0 18px;
+  height: 68px;
+  min-height: 68px;
+  padding: 0 14px;
   gap: 10px;
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: transparent;
 }
 
 .identity.identity { gap: 10px; }
@@ -20,14 +20,15 @@
   min-height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  border-radius: 8px;
   background: none;
   color: var(--ink2);
 }
 .collapse:hover { background: #4A342A0F; }
 
 .session.session {
-  padding: 10px 18px 12px;
+  padding: 9px 12px 4px;
+  background: transparent;
   position: relative;
   z-index: 2;
 }
@@ -63,19 +64,20 @@
   align-items: center;
   gap: 5px;
   min-height: 26px;
-  padding: 0 9px;
-  border: 1px solid #E4D2BA;
-  border-radius: 0;
+  padding: 0 6px;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
   background: transparent;
-  color: #2F2419;
-  font: 10.5px/1 Inter, sans-serif;
+  color: var(--ink);
+  font: 11.5px/1 Inter, sans-serif;
   white-space: nowrap;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.newChat { flex: none; }
 .newChat svg,
-.toolbar details > summary svg { flex: none; width: 12px; height: 12px; color: #6F5948; }
+.toolbar details > summary svg { flex: none; width: 12px; height: 12px; color: var(--ink2); }
 
 .toolbar details > summary {
   cursor: pointer;
@@ -89,7 +91,7 @@
 .newChat:hover,
 .toolbar details > summary:hover,
 .toolbar details[open] > summary {
-  background: #F0E2CE;
+  background: var(--muted);
 }
 
 .targetChoice {
@@ -140,40 +142,47 @@
   min-height: 44px;
 }
 
+.deskArt {
+  width: 100%;
+  height: clamp(76px, 15vh, 138px);
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.greeting :global(.assistant-welcome-avatar.companion-art) {
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+}
 .composer.composer {
   display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 16px;
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px;
+  padding: 9px;
+  border: 1px solid var(--line2);
+  border-radius: 14px;
   background: var(--surface);
-  box-shadow: none;
 }
 .composer.composer textarea,
 .composer.composer textarea:focus-visible {
-  flex: 1;
-  min-width: 0;
-  min-height: 44px;
-  height: 44px;
-  max-height: 140px;
-  padding: 0 12px;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  background: var(--surface);
+  min-height: 40px;
+  height: 40px;
+  padding: 2px;
+  background: transparent;
   color: var(--ink);
-  font: 14px/1.4 Inter, sans-serif;
+  font: 13px/1.4 Inter, sans-serif;
   resize: none;
 }
-.composer.composer textarea::placeholder { color: var(--ink2); }
-.composer.composer:focus-within { outline: none; }
-.composer.composer textarea:focus-visible { border-color: var(--brand); }
+.composer.composer:focus-within { outline: 1px solid var(--primary); }
 
 .composerActions {
-  flex: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -201,14 +210,14 @@
   align-items: center;
   gap: 7px;
   min-width: 0;
-  min-height: 36px;
+  min-height: 30px;
   height: auto;
-  padding: 9px 14px;
+  padding: 7px 14px;
   border: 0;
-  border-radius: 0;
+  border-radius: 8px;
   background: var(--brand);
-  color: #FFFFFF;
-  font: 500 14px/1 Inter, sans-serif;
+  color: var(--on-primary);
+  font: 500 13px/1 Inter, sans-serif;
 }
 .composerActions .send:hover:not(:disabled) { background: var(--brand-deep); }
 .composerActions .send:disabled { background: var(--brand); opacity: .7; }
@@ -241,7 +250,7 @@
   background: var(--card);
   color: var(--foreground);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 8px;
   box-shadow: 0 18px 40px -30px #60402088;
   font-size: 13px;
   overflow-wrap: anywhere;
@@ -256,7 +265,7 @@
 
 .modelPopover {
   inset-inline-end: 0;
-  width: min(250px, calc(100vw - 32px));
+  width: min(250px, calc(var(--assistant-width, 100vw) - 26px));
   padding: 6px;
   gap: 0;
 }
@@ -278,7 +287,7 @@
   min-height: 48px;
   padding: 7px 8px;
   border: 0;
-  border-radius: 0;
+  border-radius: 8px;
   background: transparent;
   color: var(--foreground);
   text-align: left;
@@ -292,9 +301,9 @@
 .modelProvider { font-size: 11px; color: var(--muted-foreground); }
 .modelName { font-size: 13px; line-height: 1.4; }
 .modelIndicators { display: flex; align-items: center; gap: 5px; flex: none; font-size: 10px; color: var(--primary); }
-.modelBadge { padding: 1px 4px; border: 1px solid #DCCDBA; border-radius: 4px; }
+.modelBadge { padding: 1px 4px; border: 1px solid var(--line2); border-radius: 4px; }
 .modelPopover .modelSettings {
-  min-height: 36px;
+  min-height: 30px;
   margin-top: 5px;
   padding: 7px 8px;
   border: 0;
@@ -335,7 +344,7 @@
 .historyList { display: grid; gap: 3px; }
 .historyPopover .historyRow {
   display: grid; width: 100%; gap: 5px; padding: 10px; min-height: 58px;
-  text-align: left; border: 0; border-radius: 0; background: transparent;
+  text-align: left; border: 0; border-radius: 8px; background: transparent;
   color: var(--foreground); cursor: pointer;
 }
 .historyRow:hover { background: var(--muted); }
@@ -343,7 +352,7 @@
 .historyTitle { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .historyMeta { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--muted-foreground); }
 .draftBadge { color: var(--primary); }
-.toolbar .models > summary { max-width: 180px; border-radius: 0; }
+.toolbar .models > summary { max-width: 180px; border-radius: 8px; }
 .models > summary > span:not(.modelDot) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .modelDot { width: 6px; height: 6px; flex: none; border-radius: 50%; background: #8c8378; }
 .modelConnected { background: #3b8b62; }

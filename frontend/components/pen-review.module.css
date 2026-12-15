@@ -217,7 +217,7 @@
   grid-template-columns:22px minmax(0,1fr);
   gap:10px;
   padding:9px 0;
-  border-top:1px solid #ece5d5;
+  border-top:1px solid var(--line2);
 }
 .section li:first-child {
   border-top:0;
@@ -460,7 +460,7 @@
 }
 .primary {
   background:var(--brand);
-  color:#fff;
+  color:var(--on-primary);
 }
 .controls {
   margin-top:28px;

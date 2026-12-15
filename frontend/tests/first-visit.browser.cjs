@@ -19,6 +19,7 @@ for (const width of [390, 1440]) {
       await button(page,'Show universities').click()
       await result
       await page.getByText('Evergreen College',{exact:true}).first().waitFor()
+      if(width<=960) await page.locator('.mobile-menu').click()
       await button(nav(page),'Home').click()
       await page.getByRole('region',{name:'Current step checklist'}).waitFor()
       assert.equal(await welcome(page).count(),0)
@@ -128,3 +129,36 @@ test('A returning applicant with confirmed profile facts resumes Home without fi
     return true
   }})
 })
+
+for(const width of [390,1366]) {
+  test('Explore keeps a failed background read out of the catalogue and supports recovery at '+width, options, async()=>{
+    let offline=true
+    await withReviewFixture(async(page,{requests})=>{
+      const status=button(page,'Records out of sync. Show recovery options')
+      const search=page.getByRole('textbox',{name:'Search universities, programmes or cities'})
+      await status.waitFor()
+      await page.getByText('Evergreen College',{exact:true}).first().waitFor()
+      assert.equal(await page.locator('main > .connection-notice[role=alert]').count(),0)
+      assert.equal(await button(page,'Reload records').count(),0)
+      const before=await search.boundingBox()
+      await status.press('Enter')
+      const reload=button(page,'Reload records')
+      await reload.waitFor()
+      assert.deepEqual(await search.boundingBox(),before)
+      await page.keyboard.press('Escape')
+      await reload.waitFor({state:'hidden'})
+      await status.click()
+      offline=false
+      const recovered=page.waitForResponse(response=>response.url().endsWith('/api/chats')&&response.ok())
+      await reload.click()
+      await recovered
+      await status.waitFor({state:'hidden'})
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+      assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+    },{width,hash:'explore/universities',intercept:async(route,url)=>{
+      if(!offline||url.pathname!=='/api/chats')return false
+      await route.abort('failed')
+      return true
+    }})
+  })
+}

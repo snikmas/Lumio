@@ -15,12 +15,12 @@
 }
 .companion-art-portrait {
   border-radius: 50%;
-  background: #f1e6dc;
+  background: var(--muted);
 }
 .assistant-avatar.companion-art { width: 40px; height: 40px; }
 .assistant-message-avatar.companion-art { width: 32px; height: 32px; }
 .assistant-typing > .assistant-typing-avatar { width: 28px; height: 28px; }
-.assistant-launcher-avatar { width: 36px; height: 36px; background: #f8ede3; }
+.assistant-launcher-avatar { width: 36px; height: 36px; background: var(--muted); }
 .assistant-fab:has(.assistant-launcher-avatar) { padding-left: 6px; gap: 8px; }
 .assistant-welcome-art { width: 126px; height: 150px; margin: 0 0 16px; }
 .journey-character { width: 100%; max-width: 168px; height: 180px; }

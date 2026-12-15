@@ -1,6 +1,7 @@
 .planner {
   container-type: inline-size;
-  margin-top: 15px;
+  margin-top: 10px;
+  border-radius: 9px;
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--inkA);
@@ -12,13 +13,14 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 3px 16px;
-  padding: 13px 16px;
+  padding: 6px 12px;
   cursor: pointer;
   color: var(--inkB);
   list-style: none;
 }
+.planner:not([open]) > summary span:nth-child(2) { display: none }
 .planner > summary::-webkit-details-marker { display: none }
-.planner > summary span:first-child { font: 500 20px/1.25 var(--display); color: var(--olive-deep) }
+.planner > summary span:first-child { font: 500 16px/1.25 var(--display); color: var(--olive-deep) }
 .planner > summary::after { margin-left: auto; content: '+'; color: var(--olive); font-size: 19px }
 .planner[open] > summary { background: var(--olive-wash) }
 .planner[open] > summary::after { content: '−' }

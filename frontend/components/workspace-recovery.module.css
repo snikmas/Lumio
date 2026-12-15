@@ -1,0 +1,24 @@
+.status {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  width: 30px;
+  height: 32px;
+  flex: none;
+  color: var(--primary);
+  border-radius: 7px;
+  background: transparent;
+  border: 0;
+}
+.status:hover, .status:focus-visible { background: var(--olive-wash); }
+.recovery:popover-open {
+  position: fixed;
+  inset: 60px max(16px, var(--assistant-width, 0px)) auto auto;
+  margin: 0 12px;
+  width: min(320px, 92vw);
+  background: var(--sheet);
+  box-shadow: 0 12px 50px #130e0b66;
+}
+@media (max-width: 960px) {
+  .recovery:popover-open { right: 0; }
+}

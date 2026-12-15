@@ -140,8 +140,8 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
             </select>
           </div>
           <div className="source-setting-row">
-            <div><h3>{en?'Appearance':'外观'}</h3><p>{en?'This version uses a light theme.':'当前版本使用浅色主题。'}</p></div>
-            <span>{en?'Light':'浅色'}</span>
+            <div><h3>{en?'Appearance':'外观'}</h3><p>{en?'A warm, dark workspace.':'当前使用暖色深色主题。'}</p></div>
+            <span>{en?'Ember':'暖夜'}</span>
           </div>
           <div className="source-setting-row">
             <div>

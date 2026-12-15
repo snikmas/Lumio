@@ -5,7 +5,7 @@ const {workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
 const {assertPreviewReady} = require('./review-preview.cjs')
 const origin=process.env.JINGDONG_NAVIGATION_QA_URL
 
-test('pen shell keeps the desktop columns, funding destination and mobile More navigation functional', {skip:!origin,timeout:60000}, async()=>{
+test('Ember keeps the desktop columns, funding destination and mobile drawer functional', {skip:!origin,timeout:60000}, async()=>{
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
   assertPreviewReady(origin)
   const browser=await chromium.launch({headless:true})
@@ -17,34 +17,46 @@ test('pen shell keeps the desktop columns, funding destination and mobile More n
     await context.route('**/*',route=>{
       const url=new URL(route.request().url())
       if(url.origin!==origin)return route.abort()
+      if(url.pathname==='/api/assessments'&&route.request().method()==='GET'){
+        return route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
+      }
       if(url.pathname.startsWith('/api/'))return fixture.handle(route)
       return route.continue()
     })
     const page=await context.newPage()
     page.on('pageerror',error=>errors.push(error.message))
     await page.goto(origin,{waitUntil:'networkidle'})
-    await page.getByRole('heading',{name:'Where your applications stand'}).waitFor({timeout:10000}).catch(async error=>{throw new Error(error.message+'\n'+(await page.locator('body').innerText()).slice(0,4000))})
+    await page.getByRole('heading',{name:'My roadmap'}).waitFor({timeout:10000})
+    await page.locator('.assistant-docked').waitFor()
     const rail=await page.locator('.sidebar').boundingBox()
     const main=await page.locator('.main-area').boundingBox()
-    assert.equal(rail.width,92)
-    assert.equal(main.x,92)
-    assert.equal(main.width,1450)
-    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Money',exact:true}).click()
+    const chat=await page.locator('#agent-chat-panel').boundingBox()
+    assert.equal(rail.width,178)
+    assert.equal(main.x,rail.width)
+    assert.equal(main.width,1600-rail.width-chat.width)
+    const navigation=page.getByRole('navigation',{name:'Main navigation'})
+    await navigation.getByRole('button',{name:'Explore',exact:true}).click()
+    await page.getByRole('navigation',{name:'Explore sections'}).getByRole('button',{name:'Scholarships',exact:true}).click()
     await page.getByRole('heading',{name:'Scholarships',exact:true}).waitFor()
     assert.equal(await page.getByRole('navigation',{name:'Explore sections'}).getByRole('button',{name:'Scholarships',exact:true}).getAttribute('aria-current'),'page')
-    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'About you',exact:true}).click()
+    await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Profile',exact:true}).click()
     await page.getByRole('button',{name:'Experience',exact:true}).click()
     await page.getByRole('heading',{name:'Experience',exact:true}).waitFor()
     assert.equal(new URL(page.url()).hash,'#profile/experience')
     await page.reload({waitUntil:'networkidle'})
     await page.getByRole('heading',{name:'Experience',exact:true}).waitFor()
-    for(const width of [768,855]){await page.setViewportSize({width,height:1024});assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'About you',exact:true}).isVisible(),true)}
-    await page.setViewportSize({width:390,height:844})
-    // The already-open dock becomes a modal at this breakpoint; close it first.
-    const collapse=page.getByRole('button',{name:/Minimize /})
-    if(await collapse.isVisible())await collapse.click()
-    await page.locator('summary').filter({hasText:'More'}).click()
-    await page.locator('details').filter({has:page.locator('summary').filter({hasText:'More'})}).getByRole('button',{name:'Review',exact:true}).click()
+    for(const width of [768,855,390]){
+      await page.setViewportSize({width,height:844})
+      if(width===768){
+        await page.locator('#agent-chat-panel[aria-modal=true]').waitFor()
+        await page.getByRole('button',{name:'Minimize Wren'}).click()
+      }
+      await page.locator('.mobile-menu').click()
+      await navigation.getByRole('button',{name:'Profile',exact:true}).waitFor()
+      if(width===390)await navigation.getByRole('button',{name:'Review',exact:true}).click()
+      else await page.keyboard.press('Escape')
+      await navigation.waitFor({state:'hidden'})
+    }
     await page.getByRole('heading',{name:'Profile review',exact:true}).waitFor()
     const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)
     assert.equal(overflow,false)

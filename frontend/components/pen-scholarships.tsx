@@ -81,9 +81,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   const relevant = profileEnabled && hasProfileIntent
   const [sortMode, setSortMode] = useState<'deadline' | 'amount' | 'name'>('deadline')
   const [activeId, setActiveId] = useState<string | null>(null)
-  // Narrow screens fold the rail away so the awards stay on the first screen.
+  // Filters stay folded until the applicant requests them.
   const [panelOpen, setPanelOpen] = useState(false)
-  const filterToggle = useRef<HTMLButtonElement>(null)
+  const selectedPanel = useRef<HTMLElement>(null)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const customDestination = useRef(false)
   const today = new Date().toISOString().slice(0, 10)
@@ -255,7 +255,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <button id={`pick-award-${item.id}`} className={styles.awardPick} aria-current={active ? 'true' : undefined}
           onClick={event => {
             setActiveId(id)
-            if (filterToggle.current?.getClientRects().length) onOpen(id, event.currentTarget, item)
+            if (!selectedPanel.current?.getClientRects().length) onOpen(id, event.currentTarget, item)
           }}><PublicName record={item}/></button>
         <p className={styles.provider}>{provider}</p>
         {item.destination_is_external && <p className={styles.provider}>{copy('External study destination', '校外就读目的地')}: {item.country ? countryLabel(item.country) : copy('Not verified', '尚未核实')}</p>}
@@ -313,7 +313,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     const statusText = callState === 'closed' ? copy('Closed call', '申请已截止')
       : callState === 'historical' ? copy('Historical listing', '往期资料')
       : copy('Round not verified', '轮次待核实')
-    return <aside className={styles.detail} aria-label={copy('Selected award', '已选奖学金')}>
+    return <aside ref={selectedPanel} className={styles.detail} aria-label={copy('Selected award', '已选奖学金')}>
       <div className={styles.detailHead}>
         <span className={styles.seal} aria-hidden="true">{crestOf(item.university_name ?? '')}</span>
         <span className={styles.detailLabel}>{copy('Selected award', '已选奖学金')}</span>
@@ -358,7 +358,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         {item.checked_on ? <p className={styles.detailFoot}>{copy(`Source checked ${rowDate(item.checked_on) ?? ''}`, `来源核对于 ${rowDate(item.checked_on) ?? ''}`)}</p> : null}
       </div>
     </aside>
-  })() : <aside className={styles.detail}>
+  })() : <aside ref={selectedPanel} className={styles.detail}>
     <span className={styles.detailLabel}>{copy('Selected award', '已选奖学金')}</span>
     <p className={styles.detailEmpty}>{copy('Select an award to see the dates and the conditions we can verify.', '选择一项奖学金，查看日期与可核实的条件。')}</p>
   </aside>
@@ -366,7 +366,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   return <div className={styles.page}>
     <section className={styles.pageHead}>
       <div className={styles.headText}>
-        <h1 className={styles.title}>{copy('Scholarships', '奖学金')}</h1>
+        <h1 className="sr-only">{copy('Scholarships', '奖学金')}</h1>
         <p className={styles.sub}>{focus && <>{focus} · </>}{summary}</p>
       </div>
       <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
@@ -378,7 +378,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <input data-paper-field maxLength={200} value={view.scholarshipQuery} onChange={event => update({scholarshipQuery: event.target.value, offset: 0, scrollY: 0})}
           type="search" placeholder={copy('Award, university or city', '奖学金、学校或城市')} aria-label={copy('Search scholarships', '搜索奖学金')}/>
       </label>
-      <button ref={filterToggle} className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
+      <button className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
         aria-controls="award-filters"
         aria-label={filterCount ? `${copy('Filters', '筛选')} (${filterCount})` : copy('Filters', '筛选')}
         onClick={() => setPanelOpen(open => !open)}>
@@ -387,7 +387,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     </div>
 
     <div className={styles.body}>
-      <aside id="award-filters" className={styles.filters} aria-label={copy('Filters', '筛选')} data-open={panelOpen}>
+      <aside id="award-filters" className={styles.filters} hidden={!panelOpen} aria-label={copy('Filters', '筛选')} data-open={panelOpen}>
         <div className={styles.filterHead}>
           <h2>{copy('Filters', '筛选')}</h2>
           <button className={styles.clearAll} onClick={clear} disabled={cleared}>

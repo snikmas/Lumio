@@ -54,9 +54,9 @@
 .lead .retained {
   padding: 10px 12px;
   border: 0;
-  border-left: 2px solid #C08A2E;
+  border-left: 2px solid var(--primary);
   border-radius: 0;
-  background: #FBEEE3;
+  background: var(--danger-soft);
 }
 
 .lead .source {

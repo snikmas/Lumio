@@ -31,7 +31,7 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(failed.has(p))return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable',message:'Synthetic failure'}}})
       const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':profile,'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
       if(data!==undefined)return route.fulfill({json:{ok:true,data}})
-      if(p.startsWith('/workspace/')||p.startsWith('/illustrations/'))return route.fulfill({status:204,body:''})
+      if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+p)
     })
     async function mount(){await page.goto('https://home.example.invalid/');await page.evaluate(()=>{window.opened=[]});await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
@@ -201,4 +201,17 @@ test('Home shortens system prompts and preserves the same wording in applicant t
   await inHome(async({page})=>{
     await page.getByRole('heading',{name:text,exact:true}).waitFor()
   },{applications:[second],plans:[plan(second,{next_action})]})
+})
+
+test('Home replays the quick tour with an existing application and preserves its action',async()=>{
+  const app=application({tasks:[{kind:'requirement',requirement_id:'essay-id',text:'Review the programme essay'}]})
+  await inHome(async({page})=>{
+    assert.equal(await page.getByRole('heading',{name:'Welcome to Lumio'}).count(),0)
+    await page.getByRole('button',{name:'Quick tour',exact:true}).click()
+    await page.getByRole('heading',{name:'Welcome to Lumio'}).waitFor()
+    await page.getByRole('button',{name:'Skip tour',exact:true}).click()
+    await page.getByRole('heading',{name:'Review the programme essay',exact:true}).waitFor()
+    await page.getByRole('button',{name:'Continue my application',exact:true}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'essay-id']])
+  },{applications:[app]})
 })

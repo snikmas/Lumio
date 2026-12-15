@@ -10,8 +10,8 @@ import { money } from '@/lib/opportunity-facts'
 import { annualTuition,filterUniversityCards,subjectChoices,universityCards,universityDeadline } from '@/lib/explore-university-filters'
 import { type ProfileIntent } from '@/lib/profile-intent'
 import {
-Check,ChevronDown,
-Search
+Check,ChevronDown,MapPin,
+Search,SlidersHorizontal
 } from 'lucide-react'
 import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
 import {FundingPlanner} from './funding-planner'
@@ -48,7 +48,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const [maxTuition, setMaxTuition] = useState<number | null>(null)
   const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
   const [tuitionFilter, setTuitionFilter] = useState(false)
-  // Narrow screens collapse the filter column so results are not pushed off the first screen.
+  // Keep the catalogue in view until filters are requested.
   const [panelOpen, setPanelOpen] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const dismissed = useRef(false)
@@ -157,23 +157,24 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   }, [updating, settledLabel])
   const countLabel = updating ? heldLabel : settledLabel
   return <div className={sheet.shelfPage}>
-    <h1 className={sheet.title}>{copy('Universities', '大学')}</h1>
-    <label className={sheet.search}>
-      <Search size={14} aria-hidden="true"/>
-      <input data-paper-field maxLength={200} value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
-        placeholder={copy('University, programme or city', '大学、项目或城市')}
-        aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
-    </label>
+    <h1 className="sr-only">{copy('Universities', '大学')}</h1>
+    <div className={sheet.searchTools}>
+      <label className={sheet.search}>
+        <Search size={14} aria-hidden="true"/>
+        <input data-paper-field maxLength={200} value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
+          placeholder={copy('University, programme or city', '大学、项目或城市')}
+          aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
+      </label>
+      <button type="button" className={sheet.drawer} aria-expanded={panelOpen} aria-controls="university-filters"
+        onClick={() => setPanelOpen(open => !open)}>
+        <SlidersHorizontal size={14} aria-hidden="true"/>
+        <span>{copy('Filters', '筛选')}</span>
+        {filterCount ? <span className={sheet.drawerCount}>{filterCount}</span> : null}
+      </button>
+    </div>
     <div className={sheet.layout}>
-      <aside id="university-filters" className={sheet.filters} data-open={panelOpen}
+      <aside id="university-filters" className={sheet.filters} hidden={!panelOpen}
         aria-label={copy('Filters', '筛选')}>
-        <button type="button" className={sheet.drawer} aria-expanded={panelOpen} aria-controls="university-filter-body"
-          onClick={() => setPanelOpen(open => !open)}>
-          <span className={sheet.drawerLbl}>{copy('Filters', '筛选')}</span>
-          {filterCount ? <span className={sheet.drawerCount}>{filterCount}</span> : null}
-          <ChevronDown size={12} aria-hidden="true"/>
-        </button>
-
         <div className={sheet.filterBody} id="university-filter-body">
           <div className={sheet.filterHead}>
             <span>{copy('Filters', '筛选')}</span>
@@ -302,7 +303,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
         </div>}
 
-        {!loading && visible.length > 0 && <p className={sheet.dateNote}>{copy('Deadlines and annual tuition vary by programme. Only recorded amounts and dates are shown.', '各项目截止日期与年学费不同，仅显示已有记录的金额和日期。')}</p>}
+        {!loading && visible.some(card => card.entries.some(entry=>annualTuition(entry).length) || universityDeadline(card,today)) && <p className={sheet.dateNote}>{copy('Deadlines and annual tuition vary by programme. Only recorded amounts and dates are shown.', '各项目截止日期与年学费不同，仅显示已有记录的金额和日期。')}</p>}
         <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
           {visible.map(({match, university, entries: owned, programmes}) => {
             const name = copy(university.name, university.name_zh || label(university.name))
@@ -320,30 +321,34 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
                 if (target.closest('button,a,[data-bookmark]')) return
                 onOpenUniversity(university.university_id, event.currentTarget.querySelector<HTMLButtonElement>('button[data-university-title]'))
               }}>
-              <ShelfPlate university={university} name={name}>
-                <span className={sheet.plateSave} data-bookmark>{renderBookmark(university, name)}</span>
-              </ShelfPlate>
+              <ShelfPlate university={university} name={name}/>
               <div className={sheet.body}>
                 <button type="button" data-university-title id={`university-${university.university_id}`} className={sheet.name}
                   onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget)}}>{name}</button>
-                <p className={sheet.subLine}>
+                <p className={sheet.subLine} data-count-in-column={(!due && !tuition) || undefined}>
+                  <MapPin size={12} aria-hidden="true"/>
                   <span className={sheet.place}>{placeLabel || copy('Location not recorded', '地点未记录')}</span>
                   {programmeCount > 0 ? <>
                     <span className={sheet.sep} aria-hidden="true">·</span>
                     <span className={sheet.prog}>{programmeCount.toLocaleString()} {copy(programmeCount === 1 ? 'programme' : 'programmes', '个项目')}</span>
                   </> : null}
                 </p>
-                {(due || tuition) && <div className={sheet.foot}>
-                  {due && <span>
-                    <i className={sheet.footK}>{copy('Next programme deadline', '最近项目截止日期')}</i>
-                    <b className={sheet.footB}>{due}</b>
-                  </span>}
-                  {tuition && <span className={sheet.fee}>
-                    <i className={sheet.footK}>{copy('Recorded annual tuition', '已记录年费')}</i>
-                    <b className={sheet.footB}>{money(tuition)}</b>
-                  </span>}
-                </div>}
               </div>
+              <div className={sheet.foot}>
+                {!due && !tuition && programmeCount > 0 && <span className={sheet.programmeTotal}>
+                  <b className={sheet.footB}>{programmeCount.toLocaleString()}</b>{' '}
+                  {copy(programmeCount === 1 ? 'programme' : 'programmes', '个项目')}
+                </span>}
+                {due && <span>
+                  <i className={sheet.footK}>{copy('Next programme deadline', '最近项目截止')}</i>
+                  <b className={sheet.footB}>{due}</b>
+                </span>}
+                {tuition && <span>
+                  <i className={sheet.footK}>{copy('Recorded annual tuition', '已记录年费')}</i>
+                  <b className={sheet.footB}>{money(tuition)}</b>
+                </span>}
+              </div>
+              <span className={sheet.plateSave} data-bookmark>{renderBookmark(university, name)}</span>
             </article>
           })}
         </div>

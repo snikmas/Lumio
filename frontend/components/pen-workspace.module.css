@@ -278,11 +278,17 @@
   .shell :global(.sidebar){display:block;inset:auto 0 0;width:100%;height:calc(var(--lumio-mobile-nav-height,64px) + env(safe-area-inset-bottom));max-height:none;padding:0 8px env(safe-area-inset-bottom);border:0;border-top:1px solid var(--line);border-radius:0;background:var(--paper-2);backdrop-filter:blur(14px);visibility:visible;transform:none;z-index:40}
   .shell :global(.brand),.shell :global(.sidebar-bottom),.shell :global(.mobile-menu),.shell :global(.mobile-nav-close){display:none}
   .shell :global(.side-nav){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--lumio-mobile-nav-height,64px);gap:0;padding:4px 0;overflow:visible}
-  .shell :global(.nav-item){display:flex;flex-direction:column;justify-content:center;gap:5px;width:auto;height:auto;min-height:54px;margin:0;padding:6px 1px;border-radius:var(--r-s);font-size:12px;text-align:center}
+  .shell :global(.nav-item),.shell .mobileMore>summary{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    width:auto;height:auto;min-height:54px;margin:0;padding:6px 1px;
+    border-radius:var(--r-s);font-size:12px;text-align:center;
+  }
   .shell :global(.nav-item svg){width:19px;height:19px}
   .shell :global(.nav-item:nth-of-type(n+5)){display:none}
   .mobileMore{display:block;position:relative}
-  .mobileMore summary{list-style:none;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;line-height:1.3}
+  .shell .mobileMore>summary{list-style:none;height:100%;color:var(--ink2);font:480 12px/1 Inter,sans-serif}
+  .mobileMore>summary>svg{stroke-width:1.6;opacity:.85}
+  .mobileMore>summary[aria-current]>svg{opacity:1}
   .mobileMore>div{position:absolute;right:0;bottom:calc(100% + 10px);min-width:210px;max-height:65dvh;overflow:auto;padding:8px;background:var(--sheet);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:0 20px 40px #33261a22}
   .mobileMore button{display:block;width:100%;text-align:left;border:0;border-radius:var(--r-s);background:none;min-height:44px;padding:10px 12px}
   .mobileMore button:hover{background:var(--paper-2)}

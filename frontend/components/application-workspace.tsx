@@ -347,7 +347,9 @@ export default function ApplicationWorkspace() {
           {counts&&label!=='Facts'&&<span className={pen.tabCount} aria-hidden="true">{counts[label]}</span>}
         </button>)}
   </nav>
-  const pageTitle=page==='我的资料'||page==='文档'?(english?'Profile':'个人资料'):
+  const navigationPage = page === '文档' ? '我的资料' : page
+  const moreActive = ['收藏', '申请', '审阅', '指南', '设置'].includes(navigationPage)
+  const pageTitle=navigationPage==='我的资料'?(english?'Profile':'个人资料'):
     page==='收藏'||page==='探索'?(english?'Explore':'探索'):page==='申请'?(english?'Applications':'我的申请'):t(page)
   function navigateSearch(next:SearchDestination){
     switch(next){
@@ -388,10 +390,10 @@ export default function ApplicationWorkspace() {
           :<span className={pen.brandWord}>{t(BRAND_NAME)}<span className={pen.brandDot} aria-hidden="true"/></span>}
       </button>
       <nav className="side-nav" aria-label={t("主导航")}>{destinations.map(({label,title,icon:Icon})=>{
-        const active=label==='探索'?page==='探索':page===label||(label==='我的资料'&&page==='文档')
+        const active = label === navigationPage
         const visible=language==='en'?title:t(label)
         return <button key={title} className={`nav-item ${active?'active':''}`} onClick={()=>navigateSearch(label)} title={visible} aria-label={label==='申请'?(english?'My applications':'查看我的申请'):label==='收藏'?(english?'Open saved':'打开收藏'):undefined} aria-current={active?'page':undefined}><Icon aria-hidden="true" size={20}/><span>{label==='申请'&&english&&layout.compactNavigation?'Apply':visible}</span></button>
-      })}<details ref={mobileMoreRef} className={pen.mobileMore} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-current={['收藏','申请','审阅','指南','设置','文档'].includes(page)?'page':undefined}><Menu size={19}/><span>{language==='en'?'More':'更多'}</span></summary><div>
+      })}<details ref={mobileMoreRef} className={pen.mobileMore} onKeyDown={event=>{if(event.key==='Escape'&&event.currentTarget.open){event.preventDefault();event.currentTarget.open=false;event.currentTarget.querySelector('summary')?.focus()}}}><summary aria-current={moreActive?'page':undefined}><Menu size={19}/><span>{language==='en'?'More':'更多'}</span></summary><div>
         <button onClick={()=>changePage('收藏')}>{english?'Saved':'收藏'}</button>
         <button onClick={()=>openApplication('records')}>{english?'Applications':'我的申请'}</button>
         <button onClick={()=>openApplication('plan')}>{english?'Plan':'申请计划'}</button>

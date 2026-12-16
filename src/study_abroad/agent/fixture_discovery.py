@@ -4,7 +4,7 @@ import re
 from typing import Literal
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from study_abroad.agent.directory_tools import DirectoryQuery, ExploreArguments
 from study_abroad.agent.message_content import message_text
@@ -157,11 +157,75 @@ def _read_reply(message: ToolMessage, request: DirectoryQuery, english: bool) ->
     return "\n".join(lines)
 
 
+class SavedProgramme(BaseModel):
+    university: str
+    title: str
+    level: str
+    campus: str
+
+
+class SavedAward(BaseModel):
+    title: str
+
+
+class SavedPair(BaseModel):
+    route: SavedProgramme
+    award: SavedAward | None
+    intake: str
+    next_check: str = Field(alias="nextCheck")
+
+
+class ComparisonEntry(BaseModel):
+    snapshot: SavedPair
+
+
+class ComparisonPage(BaseModel):
+    entries: list[ComparisonEntry]
+    total_count: int
+
+
+class ComparisonResult(BaseModel):
+    ok: bool
+    data: ComparisonPage | None = None
+
+
+def _comparison_reply(message: ToolMessage, english: bool) -> str:
+    result = ComparisonResult.model_validate_json(message_text(message))
+    if not result.ok or result.data is None:
+        return "Check Saved to retry the comparison." if english else "请前往收藏页重试。"
+    count = result.data.total_count
+    lines = [
+        f"[Offline demo] Saved funding comparisons · {count}"
+        if english
+        else f"[离线演示] 已保存的资助比较 · {count}"
+    ]
+    for item in result.data.entries:
+        pair = item.snapshot
+        route = pair.route
+        award = pair.award.title if pair.award else ("No award selected" if english else "未选奖项")
+        facts = (route.university, route.title, route.level, route.campus, pair.intake, award)
+        lines.append(" · ".join(filter(None, facts)))
+        lines.append(("Next check · " if english else "下一步核实 · ") + pair.next_check)
+    lines.append(
+        "Open Saved for all copies and verify dates with the original sources."
+        if english
+        else "请前往收藏查看全部副本，并根据原始来源核实日期。"
+    )
+    return "\n".join(lines)
+
+
 def fixture_discovery(
     messages: list[BaseMessage],
     english: bool,
 ) -> tuple[tuple[str, JsonObject] | None, str | None] | None:
     latest = messages[-1]
+    if isinstance(latest, ToolMessage) and latest.name == "list_saved_catalogue":
+        preceding = next((m for m in reversed(messages) if isinstance(m, AIMessage)), None)
+        if preceding and any(
+            call["id"] == latest.tool_call_id and call["args"].get("scope") == "funding_comparisons"
+            for call in preceding.tool_calls
+        ):
+            return None, _comparison_reply(latest, english)
     if isinstance(latest, ToolMessage) and latest.name == "explore_catalogue":
         retained_query = _last_query(messages)
         if retained_query is not None:
@@ -174,6 +238,14 @@ def fixture_discovery(
     if not isinstance(latest, HumanMessage):
         return None
     text = message_text(latest).strip().casefold()
+    if text.rstrip(".?!。？！") in {
+        "show my saved funding comparisons",
+        "show my funding comparisons",
+        "list saved funding comparisons",
+        "查看我的资助比较",
+        "查看已保存的资助比较",
+    }:
+        return ("list_saved_catalogue", {"scope": "funding_comparisons", "limit": 3}), None
     if text in BEGINNER_PROMPTS:
         return None, (
             "[Offline demo] I can show local directory records with a few fixed steps. "

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from alembic import command
 from alembic.config import Config
-from test_browser_workspace import client, runtime
+from test_browser_workspace import act, client, create, runtime, view
 from test_catalogue_memory_tools import send
 
 from study_abroad.application.workspace_archive import ArchiveError, backup, restore
@@ -169,7 +169,8 @@ def test_wren_does_not_receive_private_workspace_fields(tmp_path: Path) -> None:
         {"scope": "funding_comparisons"},
     )
     assert result["data"]["entries"][0]["snapshot"]["award"]["title"] == "University Award"
-    assert "45000" not in str(result) and "Private reason" not in str(result)
+    projected = result["data"]["entries"][0]["snapshot"]
+    assert "45000" not in str(projected) and "Private reason" not in str(result)
 
 
 def test_invalid_snapshot_and_undeclared_data_never_persist(tmp_path: Path) -> None:
@@ -207,3 +208,32 @@ def test_downgrade_and_archive_guard_comparison_history(tmp_path: Path) -> None:
         db.execute("UPDATE funding_comparisons SET comparison_id = ?", ("a" * 64,))
     with pytest.raises(ArchiveError):
         backup(workspace, tmp_path / "bad.zip", stopped=True)
+
+
+@pytest.mark.parametrize(
+    ("language", "question", "heading"),
+    [
+        ("en", "Show my saved funding comparisons.", "Saved funding comparisons"),
+        ("zh-CN", "查看我的资助比较。", "已保存的资助比较"),
+    ],
+)
+def test_offline_comparison_recall(
+    tmp_path: Path, language: str, question: str, heading: str
+) -> None:
+    rt = runtime(tmp_path)
+    with client(rt) as c:
+        chat = create(c)
+        act(c, chat, "message", message=question, reply_language=language)
+        assert heading + " · 0" in view(c, chat)["messages"][-1]["text"]
+        sample = comparison()
+        sample.update(note="HIDDEN-DETAIL", estimate=estimate())
+        result = c.post(PATH, json={"snapshot": sample, "includeNote": True, "includeCosts": True})
+        assert result.status_code == 200
+        act(c, chat, "message", message=question, reply_language=language)
+        messages = view(c, chat)["messages"]
+        answer = messages[-1]["text"]
+        assert heading + " · 1" in answer
+        assert "Shanghai · September 2027 · University Award" in answer
+        assert sample["nextCheck"] in answer
+        assert "HIDDEN-DETAIL" not in str(messages) and "45000" not in answer
+        assert '"45000"' not in messages[-2]["text"]

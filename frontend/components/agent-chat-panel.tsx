@@ -8,6 +8,7 @@ import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
 import ReviewHistory from './review-history'
 import AssistantReply from './assistant-reply'
+import LocalChangeReview from './local-change-review'
 import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
@@ -240,6 +241,16 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, copyMessage}
   const messageList = useMemo(() => (
     w.chat?.messages.map((item, i, messages) => {
+          if (item.role === 'ai' && item.local_change && item.local_change.proposal_message_id === item.id && i === messages.length - 1) {
+            const change = item.local_change.change
+            const document = 'document' in change ? change.document : null
+            const file = document && w.documents.find(doc => doc.document_id === document.document_id
+              && doc.version === document.document_version && 'metadata_version' in change && doc.metadata_version === change.metadata_version)
+            return <LocalChangeReview key={item.local_change.token} card={item.local_change}
+              blocked={blocked || Boolean(document && selectedId !== document.application_id)}
+              documentName={file?.display_name || file?.filename}
+              review={(operation, args) => messageHandlers.current.action(operation, args)}/>
+          }
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null
           if (proposal) {
             const args = {token: proposal.token, proposal_message_id: item.id}

@@ -301,7 +301,10 @@ def select(
             raise ChatError(
                 "application_unavailable", "The selected saved application could not be loaded."
             ) from None
-        update: ChatContext = {"selected_application_id": str(application.application_id)}
+        update: ChatContext = {
+            "selected_application_id": str(application.application_id),
+            "local_change": None,
+        }
         if self.preparation_tasks:
             selection = self.preparation_tasks.select_application(
                 identifier,
@@ -359,6 +362,7 @@ def _settle_stopped(
                     ),
                 ],
                 "model_steps": 0,
+                "local_change": None,
             },
             as_node="model",
         )

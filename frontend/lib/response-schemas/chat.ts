@@ -1,4 +1,5 @@
 import {z} from 'zod/v4'
+import {LocalChangeCardSchema} from './local-change'
 import {actionReceiptSchema} from './common'
 import {ChatSummarySchema} from './application'
 import {ConsentGrantSchema} from './application'
@@ -36,6 +37,7 @@ export const AnswerCitationSchema = z.object({
 })
 
 export const ChatMessageSchema = z.object({
+  local_change: LocalChangeCardSchema.optional(),
   id: z.string(),
   role: z.string(),
   text: z.string(),

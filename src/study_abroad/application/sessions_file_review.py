@@ -106,7 +106,11 @@ def send_file_review(
                 },
             )
             # Only the ordinary question and opaque references are checkpointed.
-            graph.update_state(config, {"messages": [human], "model_steps": 0}, as_node="model")
+            graph.update_state(
+                config,
+                {"messages": [human], "model_steps": 0, "local_change": None},
+                as_node="model",
+            )
             self._accept_reservation(identifier, [human])
             self.store.update(identifier, status="running", expected_consent_revision=revision)
             try:

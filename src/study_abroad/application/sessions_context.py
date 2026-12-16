@@ -358,6 +358,8 @@ def view(self: _module.ChatSessions, identifier: str) -> ChatView:
             messages_to_dict(messages)
         ),
     }
+    if not snapshot.next and (pending := retained_state(snapshot).get("local_change")):
+        result["local_change"] = pending
     if "active_workflow_id" in context:
         result["active_workflow_id"] = context["active_workflow_id"]
     if "workflow_binding_revision" in context:

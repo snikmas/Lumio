@@ -1,0 +1,16 @@
+.card.card {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink2);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.card strong, .card dt { color: var(--ink); }
+.card strong { font-size: 15px; }
+.card dl { display: grid; gap: 9px; margin: 12px 0; }
+.card dd { margin: 0; white-space: pre-wrap; }
+.card :global(.action-row) { display: flex; flex-wrap: wrap; gap: 8px; }
+.card button { white-space: normal; }

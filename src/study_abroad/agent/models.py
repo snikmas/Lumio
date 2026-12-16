@@ -26,6 +26,7 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.agent.contracts import JsonObject
 from study_abroad.agent.fixture_discovery import fixture_discovery
 from study_abroad.agent.message_content import message_text
+from study_abroad.application.preparation_contracts import normalize_intake
 from study_abroad.domain.academic_display import (
     ClarificationDisplay,
     SavedApplicationsDisplay,
@@ -244,7 +245,7 @@ class FixtureChatModel(BaseChatModel):
                 "durable_preparation": any(
                     isinstance(tool, BaseTool) and tool.name == "preparation_workflow"
                     for tool in tools
-                )
+                ),
             }
         )
 
@@ -290,6 +291,24 @@ class FixtureChatModel(BaseChatModel):
         verb, _, rest = text.partition(" ")
         verb = verb.casefold()
         identity = {key: summary.get(key) for key in ("workflow_id", "workflow_revision")}
+        version = messages[0].additional_kwargs.get("preference_version")
+        intake = re.fullmatch(
+            r"(?:(?:please\s+)?(?:remember|save|set|update|change)\s+(?:my\s+)?"
+            r"(?:preferred\s+)?intake(?:\s+goal)?\s+(?:from\s+\d{4}\s+to\s+|(?:to|is|for)\s+)?"
+            r"|(?:请)?(?:记住|保存|修改|设置)(?:我的)?入学时间(?:为|是)?)"
+            r"(.+?)[.!。！]?",
+            text,
+            re.IGNORECASE,
+        )
+        if intake and type(version) is int:
+            try:
+                goal = normalize_intake(intake.group(1))
+            except ValueError:
+                return None
+            return (
+                "update_preferences",
+                {"patch": {"intake_goal": goal}, "expected_version": version},
+            ), None
         if verb in {"documents", "document", "attach", "refresh-saved"}:
             tokens = rest.split()
             selected = messages[0].additional_kwargs.get("selected_application_id")

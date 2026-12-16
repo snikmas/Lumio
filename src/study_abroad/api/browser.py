@@ -49,6 +49,7 @@ from study_abroad.application.errors import (
 )
 from study_abroad.application.file_review import FileReview
 from study_abroad.application.home_journey import update_lifecycle
+from study_abroad.application.local_changes import LocalReview
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
@@ -129,6 +130,8 @@ class ChatAction(Input):
         "select",
         "preparation",
         "attach",
+        "confirm_local_change",
+        "dismiss_local_change",
         "confirm_preference",
         "dismiss_preference",
     ]
@@ -145,7 +148,9 @@ class ChatAction(Input):
 
     @field_validator("arguments")
     @classmethod
-    def validate_preference_arguments(cls, value: JsonObject, info: ValidationInfo) -> JsonObject:
+    def validate_review_arguments(cls, value: JsonObject, info: ValidationInfo) -> JsonObject:
+        if info.data.get("operation") in {"confirm_local_change", "dismiss_local_change"}:
+            return LocalReview.model_validate(value).model_dump(mode="json")
         if info.data.get("operation") in {"confirm_preference", "dismiss_preference"}:
             return PreferenceReview.model_validate(value).model_dump()
         return value
@@ -604,6 +609,10 @@ def create_browser_app(
             if body.preparation_operation is None:
                 raise ChatError("invalid_request", "Supply a preparation operation.")
             payload["operation"] = body.preparation_operation
+        if operation in {"confirm_local_change", "dismiss_local_change"} and (
+            not body.arguments or body.message or body.application_id or body.preparation_operation
+        ):
+            raise ChatError("invalid_request", "Supply only the exact local change proposal.")
         if operation in {"confirm_preference", "dismiss_preference"} and not body.arguments:
             raise ChatError("invalid_request", "Supply the exact preference proposal.")
         return response(

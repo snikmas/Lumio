@@ -98,6 +98,7 @@ class PortalReference(TypedDict):
 
 
 class BrowserMessageMetadata(TypedDict, total=False):
+    local_change_readback: str
     preference_review: PreferenceReview
     file_review: JsonObject
     review_receipt: JsonObject
@@ -120,6 +121,7 @@ class BrowserMessageData(TypedDict, total=False):
 
 
 class BrowserChatMessage(TypedDict):
+    local_change: NotRequired[JsonObject]
     file_review: NotRequired[JsonObject]
     review_history: NotRequired[Literal["content", "receipt"]]
     file_review_reply_retained: NotRequired[bool]

@@ -43,6 +43,7 @@ from study_abroad.application.errors import (
     WorkflowConflict,
 )
 from study_abroad.application.home_journey import application_journey
+from study_abroad.application.local_changes import LocalReview, review_card, review_local_change
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.application.workflow import deadline_source_needs_review
@@ -368,7 +369,7 @@ class BrowserWorkspace:
                             and meta.get("file_review_question_id") == messages[-1]["id"]
                         ):
                             messages[-1]["file_review_reply_retained"] = True
-                        display = chinese_readback(
+                        display = meta.get("local_change_readback") or chinese_readback(
                             item["text"],
                             view["messages"][index - 1] if index else {"type": "", "data": {}},
                             fixture=view.get("route") == "fixture",
@@ -405,6 +406,13 @@ class BrowserWorkspace:
                 )
                 if data.get("name") in PREFERENCE_OPERATIONS:
                     active_proposal = messages[-1]
+        if (
+            (pending := view.get("local_change"))
+            and messages
+            and messages[-1]["role"] == "ai"
+            and (message_id := messages[-1]["id"])
+        ):
+            messages[-1]["local_change"] = review_card(identifier, message_id, pending)
         active_proposal_id = active_proposal["id"] if active_proposal else None
         for item in messages:
             if item.get("name") in PREFERENCE_OPERATIONS:
@@ -484,6 +492,14 @@ class BrowserWorkspace:
                 expected_context=expected,
             )
             return {"result": saved_result}
+        elif operation in {"confirm_local_change", "dismiss_local_change"}:
+            return review_local_change(
+                self,
+                identifier,
+                LocalReview.model_validate(args),
+                confirmed=operation == "confirm_local_change",
+                expected_context=expected,
+            )
         elif operation in {"confirm_preference", "dismiss_preference"}:
             return self.chat.review_preference(
                 identifier,

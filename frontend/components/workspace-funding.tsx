@@ -10,17 +10,17 @@ import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
 export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: FundingChecks; invalid: boolean}) {
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState<Lead | null>(null)
   const [includeCosts, setCosts] = useState(false)
   const [includeNote, setNote] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [message, setMessage] = useState('')
+  const [saved, setSaved] = useState<Lead | null>(null)
   const [error, setError] = useState('')
   function close() {
     setCosts(false)
     setNote(false)
     setError('')
-    setExpanded(false)
+    setExpanded(null)
   }
   async function save() {
     const payload = workspaceSnapshot(lead, checks, includeNote && Boolean(lead.note), includeCosts)
@@ -32,7 +32,7 @@ export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: Fun
     setError('')
     try {
       await saveComparison(payload.data)
-      setMessage(copy('Comparison saved. Find it in Saved.', '比较已保存，可在收藏中查看。'))
+      setSaved(lead)
       close()
     } catch (err) {
       if (!(err instanceof ApiError)) throw err
@@ -44,7 +44,11 @@ export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: Fun
     }
   }
   return <div>
-    {!expanded ? <button type="button" onClick={() => {setMessage(''); setExpanded(true)}}>
+    {expanded !== lead ? <button type="button" disabled={busy} onClick={() => {
+      close()
+      setSaved(null)
+      setExpanded(lead)
+    }}>
       {copy('Save to workspace', '保存到工作区')}
     </button> : <div className={styles.coverage}>
       <p>{copy('Keep this programme, award, sources, open questions and next check in Saved. Wren can read these details. Your budget stays here.', '将此项目、奖项、来源、待核实问题和下一步保存到收藏。小渡可读取这些信息。预算不会保存。')}</p>
@@ -61,7 +65,7 @@ export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: Fun
         <button type="button" disabled={busy} onClick={close}>{copy('Cancel', '取消')}</button>
       </div>
     </div>}
-    {message && <p role="status">{message}</p>}
+    {saved === lead && <p role="status">{copy('Comparison saved. Find it in Saved.', '比较已保存，可在收藏中查看。')}</p>}
   </div>
 }
 

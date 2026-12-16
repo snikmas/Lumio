@@ -322,7 +322,9 @@ def build_catalogue_tools(
             return json_object(safe_failure(error))
 
     def list_saved_catalogue(
-        config: RunnableConfig, limit: int = 10, offset: int = 0,
+        config: RunnableConfig,
+        limit: int = 10,
+        offset: int = 0,
         scope: Literal["bookmarks", "funding_comparisons"] = "bookmarks",
     ) -> JsonObject:
         try:

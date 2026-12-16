@@ -11,11 +11,12 @@ from test_browser_workspace import act, client, create, runtime, view
 from test_catalogue_memory_tools import send
 
 from study_abroad.application.workspace_archive import ArchiveError, backup, restore
+from study_abroad.domain.json_data import JsonObject, json_object
 
 PATH = "/api/funding-comparisons"
 
 
-def comparison(campus: str = "Shanghai", award: str = "University Award"):
+def comparison(campus: str = "Shanghai", award: str = "University Award") -> JsonObject:
     url = "https://school.example.invalid/science"
     return {
         "route": {
@@ -56,7 +57,7 @@ def comparison(campus: str = "Shanghai", award: str = "University Award"):
     }
 
 
-def estimate():
+def estimate() -> JsonObject:
     return {
         "currency": "CNY",
         "years": "",
@@ -125,7 +126,7 @@ def test_explicit_save_reopens_on_another_client_in_restored_workspace_and_wren(
     for field in ("award", "intake", "openQuestions", "nextCheck"):
         assert lead[field] == comparison()[field]
     for field in ("title", "university", "url", "checked", "deadline", "campus", "level"):
-        assert lead["route"][field] == comparison()["route"][field]
+        assert lead["route"][field] == json_object(comparison()["route"])[field]
 
 
 @pytest.mark.parametrize(("note", "costs"), [(True, False), (False, True), (True, True)])
@@ -155,7 +156,10 @@ def test_wren_does_not_receive_private_workspace_fields(tmp_path: Path) -> None:
     rt = runtime(tmp_path)
     with client(rt) as browser:
         snapshot = {**comparison(), "estimate": estimate(), "note": "Private reason"}
-        snapshot["route"]["tuition"] = [{"currency": "CNY", "amount": "45000"}]
+        snapshot["route"] = {
+            **json_object(snapshot["route"]),
+            "tuition": [{"currency": "CNY", "amount": "45000"}],
+        }
         saved = browser.post(
             PATH, json={"snapshot": snapshot, "includeNote": True, "includeCosts": True}
         )
@@ -190,7 +194,7 @@ def test_invalid_snapshot_and_undeclared_data_never_persist(tmp_path: Path) -> N
             {"tuition": [{"currency": "CNY", "amount": "45000"}]},
         ]:
             snapshot = comparison()
-            snapshot["route"].update(patch)
+            snapshot["route"] = {**json_object(snapshot["route"]), **patch}
             assert browser.post(PATH, json={"snapshot": snapshot}).status_code == 422
         assert browser.get(PATH).json()["data"] == []
 

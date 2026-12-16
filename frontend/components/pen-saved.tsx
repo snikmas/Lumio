@@ -62,12 +62,12 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
         item.catalogue.checked_at.slice(0, 10), '', '', '', '', item.target.campus ?? '', item.target.qualification ?? ''])
     }
     for (const school of schools) rows.push(['university', school.name, school.name])
-    for (const {snapshot: {route, award, intake}} of workspaceLeads) {
-      rows.push(['workspace comparison', route.title, route.university, route.deadline, '', '', intake, route.url,
-        route.checked, award?.title ?? '', award?.deadline ?? '', award?.url ?? '', award?.checked ?? '', route.campus, route.level])
-    }
-    for (const {route, award, intake} of leads) {
-      rows.push(['browser lead', route.title, route.university, route.deadline, '', '', intake, route.url,
+    const comparisons = [
+      ...workspaceLeads.map(({snapshot}) => ({kind: 'workspace comparison', lead: snapshot})),
+      ...leads.map(lead => ({kind: 'browser lead', lead})),
+    ]
+    for (const {kind, lead: {route, award, intake}} of comparisons) {
+      rows.push([kind, route.title, route.university, route.deadline, '', '', intake, route.url,
         route.checked, award?.title ?? '', award?.deadline ?? '', award?.url ?? '', award?.checked ?? '', route.campus, route.level])
     }
     const quote = (value: string) => {

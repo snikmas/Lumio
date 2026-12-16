@@ -32,7 +32,7 @@ from study_abroad.application.gmail_records import (
     OAuthStart,
     OAuthTokens,
     PendingOAuth,
-    ProviderMessage,
+    ProviderInboxMessage,
 )
 from study_abroad.application.gmail_storage import (
     ADDRESS as ADDRESS,
@@ -323,5 +323,7 @@ class GmailPilot:
     def _poll_thread(self, key: str, row: MailThread, meta: MailConnection) -> None:
         return _inbox._poll_thread(self, key, row, meta)
 
-    def _evidence(self, identifier: str, row: MailThread, message: ProviderMessage) -> MailMessage:
+    def _evidence(
+        self, identifier: str, row: MailThread, message: ProviderInboxMessage
+    ) -> MailMessage:
         return _inbox._evidence(self, identifier, row, message)

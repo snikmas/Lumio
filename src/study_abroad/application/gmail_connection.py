@@ -103,7 +103,7 @@ def _dispatch(
                     self._thread_gate(address(meta["account"]), thread[1]["thread_id"]),
                 )
             )
-        with self.transaction(write=False) as (tx, service):
+        with self.transaction(write=final is not None) as (tx, service):
             if pending:
                 if (
                     tx.get("oauth_epoch") != pending["epoch"]

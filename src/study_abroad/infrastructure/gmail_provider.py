@@ -76,7 +76,12 @@ class GoogleGmail:
         try:
             deadline = time.monotonic() + 20
             with httpx.Client(
-                transport=self.transport, trust_env=False, timeout=5, follow_redirects=False
+                transport=self.transport
+                if self.transport is not None
+                else httpx.HTTPTransport(retries=0, trust_env=False),
+                trust_env=False,
+                timeout=5,
+                follow_redirects=False,
             ) as client:
                 headers = {"Authorization": f"Bearer {token}"} if token else {}
                 with client.stream(method, url, headers=headers, **kwargs) as response:

@@ -122,6 +122,7 @@ class MailAttempt(TypedDict):
     provider_message_id: NotRequired[str]
     thread_id: NotRequired[str]
     reconciled: NotRequired[bool]
+    error_code: NotRequired[str]
 
 
 class MailAssociation(TypedDict):
@@ -228,9 +229,16 @@ class ProviderMessage(TypedDict, total=False):
     payload: ProviderPart
 
 
-class ProviderThread(TypedDict, total=False):
+class ProviderInboxMessage(TypedDict):
     id: str
-    messages: list[ProviderMessage]
+    threadId: str
+    labelIds: list[str]
+    payload: ProviderPart
+
+
+class ProviderThread(TypedDict):
+    id: str
+    messages: list[ProviderInboxMessage]
     historyId: str
 
 

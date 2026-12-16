@@ -524,7 +524,11 @@ def test_durable_dedup_bounded_catchup_stale_cursor_and_adversarial_evidence(tmp
     restarted.poll()
     assert len(restarted.notifications()) == 24
     # Wrong provider association never persists evidence.
-    provider.messages["authorized"] = {"id": "different", "messages": [mail("wrong")]}
+    provider.messages["authorized"] = {
+        "id": "different",
+        "messages": [mail("wrong")],
+        "historyId": "synthetic-history",
+    }
     now[0] += 31
     restarted.poll()
     assert len(restarted.notifications()) == 24

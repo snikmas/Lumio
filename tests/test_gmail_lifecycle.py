@@ -4,21 +4,22 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
-from test_gmail_pilot import approved, body, connected, grant, review
+from test_gmail_pilot import approved, body, connected, grant, review, synthetic_http
 
 from study_abroad.api.gmail import gmail_lifespan
 from study_abroad.application.gmail import GmailPilot
 from study_abroad.infrastructure.gmail_provider import GmailError
 
 
-def test_pre_dispatch_crash_keeps_single_use_attempt_across_restart(tmp_path, monkeypatch):
+def test_transport_boundary_crash_keeps_single_use_attempt_across_restart(tmp_path, monkeypatch):
     _, app_id, pilot, provider, store, now = connected(tmp_path)
     row = approved(pilot, app_id)
 
-    def crash(_, **scope):
+    @synthetic_http
+    def crash(_provider, _token, _raw):
         raise SystemExit("synthetic interruption after durable claim")
 
-    monkeypatch.setattr(pilot, "token", crash)
+    monkeypatch.setattr(type(provider), "send", crash)
     with pytest.raises(SystemExit):
         pilot.send(app_id, row["draft_id"], review(row))
     restarted = GmailPilot(pilot.workspace, provider, store, clock=lambda: now[0])

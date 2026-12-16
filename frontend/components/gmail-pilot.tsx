@@ -302,6 +302,16 @@ export function GmailApplication({detail}:{detail:Detail}) {
     if(!selected)return
     await act(async()=>setSelected(await api(`${path}/drafts/${selected.draft_id}/${action}`, responses.GmailDraftSchema,json({digest:selected.digest,revision:selected.revision}))))
   }
+  async function sendApproved(draft: Draft) {
+    setSelected({...draft, approved_until: null})
+    const result = await api(`${path}/drafts/${draft.draft_id}/send`, responses.GmailAttemptSchema,
+      json({digest:draft.digest,revision:draft.revision}))
+    if (result.state === 'not_sent') {
+      setError(result.error_code === 'gmail_reconnect_required'
+        ? copy('Email not sent. Reconnect Gmail, then review the saved inquiry again.', '邮件未发送。请重新连接 Gmail，然后再次核对已保存的邮件。')
+        : copy('Email not sent. Check the connection and review the saved inquiry before approving again.', '邮件未发送。请检查连接，重新核对已保存的邮件，再次批准。'))
+    }
+  }
   async function openReview(row:Draft) {
     await act(async()=>{
       const attempted=view?.attempts.some(attempt=>attempt.draft_id===row.draft_id)
@@ -357,7 +367,7 @@ export function GmailApplication({detail}:{detail:Detail}) {
       <ul>{selected.attachments.map(file=><li key={file.document_id}>{file.filename} · {copy("version", "版本")} {file.version} · {file.size} {copy("bytes", "字节")}</li>)}</ul>
       {!attempt&&<div className={styles.actions}><button className="outline-button" disabled={busy} onClick={()=>{changeInquiry(editableInquiry(selected))}}>{copy("Edit this inquiry", "编辑这封咨询邮件")}</button><button className="outline-button" disabled={busy||!selected.approved_until} onClick={()=>void reviewAction('revoke')}>{copy("Revoke email approval", "撤销邮件发送批准")}</button></div>}
       {attempt?<><p role="status">{attempt.state==='sent'?copy("Sent — Google returned matching send evidence.", "已发送，Google 返回了匹配的发送记录。"):copy("Delivery not confirmed. Do not send this inquiry again.", "发送结果未确认。请勿重复发送。")}</p>{attempt.state==='outcome_unknown'&&<><p>{copy(`Reconnect with ${selected.account} if access expired, then check Sent mail. An absent result or timeout does not prove non-delivery.`, `如果授权过期，请重新连接 ${selected.account}，再核对已发邮件。未找到结果或检查超时均不能证明邮件未发送。`)}</p><button className="outline-button" disabled={busy} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/reconcile`, responses.GmailAttemptSchema,json({})))}>{copy("Check exact Sent mail", "核对已发邮件")}</button></>}</>
-        :<><button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>{copy("Approve this exact email", "批准发送这封邮件")}</button><button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>api(`${path}/drafts/${selected.draft_id}/send`, responses.GmailAttemptSchema,json({digest:selected.digest,revision:selected.revision})))}>{copy("Send approved email once", "发送一次已批准的邮件")}</button><p>{selected.approved_until?`${copy("Approved until", "批准有效期至")} ${when(selected.approved_until)}.`:copy("Review and approve before sending.", "请先核对并批准邮件。")} {copy("An edit, changed attachment or application change needs fresh approval.", "更改邮件、附件或申请后须重新批准。")}</p></>}
+        :<><button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>{copy("Approve this exact email", "批准发送这封邮件")}</button><button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>sendApproved(selected))}>{copy("Send approved email once", "发送一次已批准的邮件")}</button><p>{selected.approved_until?`${copy("Approved until", "批准有效期至")} ${when(selected.approved_until)}.`:copy("Review and approve before sending.", "请先核对并批准邮件。")} {copy("An edit, changed attachment or application change needs fresh approval.", "更改邮件、附件或申请后须重新批准。")}</p></>}
       <details><summary>{copy("Technical details", "技术详情")}</summary><p>Application {selected.application_id} · {copy("version", "版本")} {selected.application_version} · inquiry revision {selected.revision} · fingerprint {selected.digest}</p>{selected.attachments.map(file=><p key={file.document_id}>{file.filename}: SHA-256 {file.sha256}</p>)}{attempt&&<p>Send reference {attempt.provider_message_id??attempt.message_id}</p>}</details>
     </section>}
     <h3>{copy("Conversations & reply checks", "邮件会话与回复检查")}</h3>

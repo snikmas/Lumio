@@ -197,6 +197,15 @@ for(const width of [1440,390])test(`Gmail routed recovery, review, reconnect and
   assert((await review.innerText()).includes('synthetic.pdf · version 1'))
   await noOpaqueText(panel)
   await screenshot('review',review)
+  await page.route('**/gmail/drafts/*/send',route=>route.fulfill({json:{ok:true,data:{
+    draft_id:route.request().url().split('/').at(-2),state:'not_sent',message_id:'synthetic',
+    error_code:'gmail_approval_required',
+  }}}),{times:1})
+  await review.getByRole('button',{name:'Send approved email once'}).click()
+  await panel.getByRole('alert').filter({hasText:'Email not sent.'}).waitFor()
+  assert.equal(await review.getByRole('button',{name:'Send approved email once'}).isDisabled(),true)
+  assert.equal(await review.getByRole('button',{name:'Edit this inquiry'}).isVisible(),true)
+  await review.getByRole('button',{name:'Approve this exact email'}).click()
   await backend.request({control:'uncertain'})
   await review.getByRole('button',{name:'Send approved email once'}).click()
   await review.getByText(/Delivery not confirmed/).waitFor()

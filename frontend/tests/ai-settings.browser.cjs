@@ -76,7 +76,7 @@ test('settings leads with the saved model and history retains its original route
       await modelMenu.click()
       assert.match(await modelMenu.innerText(), /GPT-6 Luna/)
       await modelMenu.click()
-      await assistant.getByText('历史', {exact: true}).click()
+      await assistant.getByLabel('历史',{exact:true}).click()
       await assistant.locator(`[data-chat-id="${oldId}"]`).click()
       await modelMenu.click()
       await modelMenu.getByText('GPT-6.1 Sol', {exact: true}).waitFor()

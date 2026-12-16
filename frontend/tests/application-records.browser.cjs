@@ -216,7 +216,7 @@ test('a named scholarship is the only attachment and assistant write target', op
   await button(page, '问小渡').click()
   const assistant = page.locator('#agent-chat-panel')
   await button(assistant, '更换').click()
-  await select(assistant, '选择工作目标').selectOption({label: scholarshipLabel})
+  await button(assistant.getByRole('group', {name: '选择工作目标'}), scholarshipLabel).click()
   const selectedTarget = assistant.locator('.assistant-target').getByText(scholarshipLabel, {exact: true})
   await selectedTarget.waitFor()
   await assistant.getByRole('status').filter({hasText: '明确选择准备任务'}).waitFor()

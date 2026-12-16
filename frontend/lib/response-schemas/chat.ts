@@ -39,6 +39,11 @@ export const ChatMessageSchema = z.object({
   id: z.string(),
   role: z.string(),
   text: z.string(),
+  file_review: z.object({
+    documents: z.array(z.object({document_id: z.uuid(), version: z.int().positive()})).min(1).max(3),
+    route: z.string().min(1),
+    approved_once: z.literal(true),
+  }).optional(),
   created_at: z.string().optional(),
   display_text: z.string().optional(),
   name: z.string().optional(),

@@ -24,6 +24,7 @@ from study_abroad.application import sessions_context as _context
 from study_abroad.application import sessions_controls as _controls
 from study_abroad.application import sessions_turns as _turns
 from study_abroad.application.chat_reference import CatalogueReferenceView
+from study_abroad.application.file_review import FileReview
 from study_abroad.application.operation_result import OperationResult
 from study_abroad.application.preparation_views import PreparationControlResult
 from study_abroad.application.research_job_views import ResearchJobData
@@ -240,6 +241,7 @@ class ChatSessions:
         catalogue_reference: object = None,
         reply_language: str | None = None,
         message_id: str | None = None,
+        file_review: FileReview | JsonObject | None = None,
     ) -> ChatView:
         return _turns.send(
             self,
@@ -249,6 +251,7 @@ class ChatSessions:
             catalogue_reference=catalogue_reference,
             reply_language=reply_language,
             message_id=message_id,
+            file_review=file_review,
         )
 
     def continue_pending(self, identifier: str, *, expected_context: str | None = None) -> ChatView:

@@ -339,6 +339,8 @@ class BrowserWorkspace:
                         "text": content,
                         "id": data.get("id"),
                     }
+                    if entry["type"] == "human" and (review := meta.get("file_review")):
+                        item["file_review"] = review
                     if isinstance(meta.get("created_at"), str):
                         item["created_at"] = meta["created_at"]
                     if entry["type"] == "ai" and not data.get("tool_calls"):
@@ -429,6 +431,7 @@ class BrowserWorkspace:
                 expected_context=expected,
                 catalogue_reference=request.get("catalogue_reference"),
                 reply_language=request.get("reply_language"),
+                file_review=request.get("file_review"),
             )
         elif operation == "continue":
             self.chat.continue_pending(identifier, expected_context=expected)

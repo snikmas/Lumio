@@ -17,7 +17,7 @@ export function receiptResult<T>(receipt: ActionReceipt<T>) {
 export type AssistantMutation<T> = {id: string; perform: (checkCurrent: () => void) => Promise<T>}
 
 /** After an interrupted acknowledgement, check the durable receipt before deciding whether to replay. */
-export function assistantMutation<S extends z.ZodType>(path: string, schema: S, receiptPath: string, id: string, body: object, options: {method?: string; recoverReservation?: boolean; previouslyAttempted?: boolean} = {}): AssistantMutation<z.output<S>> {
+export function assistantMutation<S extends z.ZodType>(path: string, schema: S, receiptPath: string, id: string, body: object, options: {method?: string; recoverReservation?: boolean; previouslyAttempted?: boolean; receiptOnlyOnRetry?: boolean} = {}): AssistantMutation<z.output<S>> {
   const receiptSchema = actionReceiptSchema(schema)
   let attempted = Boolean(options.previouslyAttempted)
   let result: z.output<S> | undefined
@@ -35,6 +35,7 @@ export function assistantMutation<S extends z.ZodType>(path: string, schema: S, 
         } catch (failure) {
           if (failure instanceof ApiError && failure.code === 'malformed_response') throw new ApiError('outcome_unknown', failure.message)
           if (!(failure instanceof ApiError && failure.code === 'action_not_found')) throw failure
+          if (options.receiptOnlyOnRetry) throw failure
         }
       }
       checkCurrent()
@@ -79,6 +80,9 @@ export function assistantReceiptPath(marker: AssistantReceiptMarker) {
 }
 
 const recoveryMessages: Record<string, string> = {
+  file_review_unsupported: '无法读取完整文本。请尝试较短的文字版 PDF 或 DOCX，或粘贴需要审阅的内容。',
+  file_review_unavailable: '当前模型无法审阅文档。请移除文件，或选择支持的模型并新建对话。',
+  document_conflict: '文档版本已更改。请移除后重新选择。',
   subscription_quota_exceeded: '所选模型的额度已用完。额度恢复后，可在此对话中继续。',
   provider_insufficient_funds: '当前提供方的余额不足。恢复余额后，可在此对话中继续。',
   budget_exceeded: '所选模型的预算不足。恢复额度后，可在此对话中继续。',

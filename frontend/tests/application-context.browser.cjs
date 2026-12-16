@@ -11,6 +11,8 @@ const oldA = F.chatId
 const oldB = '2a5be909-18bc-4773-8c62-000000000391'
 const fresh = '2a5be909-18bc-4773-8c62-000000000392'
 const cloud = 'synthetic-cloud-only'
+const cv = {entry_type:'original',document_id:'2a5be909-18bc-4773-8c62-000000000397',
+  filename:'Synthetic CV.pdf',display_name:null,kind:'other',version:3,metadata_version:1,size:256}
 const revision = id => id === fresh ? 'new-context' : 'old-context'
 const waitOptions = {skip: !origin, timeout: 60000}
 
@@ -52,6 +54,7 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
       const ok=data=>route.fulfill({json:{ok:true,data}})
       const fail=(code,message)=>route.fulfill({status:409,json:{ok:false,error:{code,message}}})
       if(method==='GET') {
+        if(path==='/library')return ok({entries:[cv],total_count:1})
         if(path==='/bootstrap')return ok({csrf:'synthetic-context-only',route:cloud,mode:'live'})
         if(path==='/settings/ai')return ok({version:1,route:cloud,scope:'new_chats_only',choices:[{route:cloud,provider:'synthetic',provider_label:'Synthetic provider',model:'synthetic',model_label:'Synthetic model',reasoning:'high',selectable:true,availability:'available',reason:''}]})
         if(path==='/chats')return ok([...chats.values()].filter(row=>row.app).map(row=>chat(row)))
@@ -66,7 +69,7 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
         assert.equal(body.reservation,true)
         chats.set(fresh,{id:fresh,title:'New B conversation',app:null,consent:false})
         const data={session_id:fresh,route:cloud}
-        receipts.set(`/chats/actions/${body.action_id}`,{id:body.action_id,operation:'create',state:'completed',result:{ok:true,data}})
+        receipts.set(`/chats/actions/${body.action_id}`,{id:body.action_id,operation:'create',state:'done',result:{ok:true,data}})
         if(hold==='create'){signal();await gate}
         if(lost==='create')return route.abort('failed')
         return ok(data)
@@ -82,7 +85,7 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
           if(failBinding)return fail('context_conflict','Synthetic binding conflict')
           row.app=B
           const data={session_id:fresh}
-          receipts.set(`${path}/${body.action_id}`,{id:body.action_id,operation:'select',state:'completed',result:{ok:true,data}})
+          receipts.set(`${path}/${body.action_id}`,{id:body.action_id,operation:'select',state:'done',result:{ok:true,data}})
           if(lost==='select')return route.abort('failed')
           return ok(data)
         }
@@ -99,7 +102,7 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
           assert.equal(row.app,B)
           assert.equal(row.consent,true)
           assert.equal(body.expected_context,'new-context-approved')
-          return ok({})
+          return ok({session_id:row.id})
         }
       }
       return fixture.handle(route)
@@ -110,7 +113,7 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
     await page.goto(`${origin}/#applications/records/${B}`,{waitUntil:'domcontentloaded'})
     if(isolated){await page.addStyleTag({content:isolated.css});await page.addScriptTag({content:isolated.script})}
     await page.getByRole('heading',{name:/MSc Materials Design/}).waitFor()
-    await page.locator('.assistant-launcher').click()
+    if (!await page.locator('#assistant-input').isVisible()) await page.getByRole('button',{name:'Open Wren',exact:true}).click()
     const panel=page.locator('#agent-chat-panel')
     const choice=panel.getByRole('button',{name:/^New chat about .*MSc Materials Design.*September 2027.*Admission/})
     await choice.waitFor()
@@ -140,7 +143,7 @@ test('explicit new B chat never resumes prior B or inherits approved A draft and
   assert.equal(chats.get(oldA).app,A)
   assert.equal(chats.get(oldA).consent,true)
   assert.deepEqual(writes.map(write=>write.body.operation||'create'),['create','select'])
-  await panel.getByText('History',{exact:true}).click()
+  await panel.getByLabel('History',{exact:true}).click()
   await panel.locator(`[data-chat-id="${oldA}"]`).click()
   await panel.getByRole('complementary',{name:'Current conversation context'}).getByText(/MSc Tidal Engineering/).waitFor()
   assert.equal(await input(panel).inputValue(),'Draft owned by A')
@@ -177,13 +180,13 @@ test(`delayed ${hold} cannot revive after ${transition} with ${existing?'chat A'
   assert.equal(await choice.isDisabled(),true)
   if(transition==='close-reopen'){
     await panel.getByRole('button',{name:'Minimize Wren',exact:true}).click()
-    await page.locator('.assistant-launcher').click()
+    await page.getByRole('button',{name:'Open Wren',exact:true}).click()
     await choice.waitFor()
   }else{
-    await page.locator('.side-nav').getByRole('button',{name:'Today',exact:true}).click()
-    await page.getByRole('heading',{name:'Where your applications stand',exact:true}).waitFor()
+    await page.locator('.side-nav').getByRole('button',{name:'Home',exact:true}).click()
+    await page.getByRole('heading',{name:'Your applications',exact:true}).waitFor()
     if(transition==='leave-return'){
-      await page.locator('main').getByRole('button',{name:/MSc Materials Design/}).click()
+      await page.getByRole('region',{name:'Application overview'}).getByRole('button',{name:/MSc Materials Design/}).click()
       await page.waitForURL(`**/#applications/records/${B}`)
       await choice.waitFor()
     }
@@ -232,3 +235,36 @@ test('stale consent cannot send the bound draft',waitOptions,async()=>visit(asyn
   assert.equal(chats.get(fresh).consent,false)
   assert.equal(await input(panel).inputValue(),'Consent must match B')
 },{existing:false,failConsent:true}))
+
+test('header binds a new chat, separate file and cloud approvals cover only the exact message',waitOptions,async()=>visit(async ({panel,writes})=>{
+  const button = name => panel.getByRole('button',{name,exact:true})
+  await button('Add a file').click()
+  await button('Choose from my documents').click()
+  await panel.locator('button[data-document-id]').click()
+  await button('Remove Synthetic CV.pdf').waitFor()
+  assert.deepEqual(writes,[])
+  await button('Choose what to work on').click()
+  await panel.getByRole('group',{name:'Choose what to work on'}).getByRole('button',{name:/MSc Materials Design/}).click()
+  await panel.locator('.assistant-header').getByText(/MSc Materials Design/).waitFor()
+  await button('Remove Synthetic CV.pdf').waitFor()
+  await button('Send message').click()
+  await button('Go back').click()
+  assert.equal(writes.length,2)
+  await button('Send message').click()
+  await button('Allow once').click()
+  await button('Allow and send').waitFor()
+  assert.equal(writes.length,2)
+  await button('Allow and send').click()
+  await button('Remove Synthetic CV.pdf').waitFor({state:'detached'})
+  assert.deepEqual(writes.map(({body})=>body.operation||(body.granted?'consent':'create')),['create','select','consent','message'])
+  const {body}=writes.at(-1)
+  assert.equal(body.message,'Review the selected files.')
+  assert.deepEqual(body.file_review,{documents:[{document_id:cv.document_id,version:3}],route:cloud,approved_once:true})
+  assert.ok(!JSON.stringify(body).includes(cv.filename))
+  await input(panel).fill('Next ordinary question')
+  await button('Send message').click()
+  await input(panel).evaluate(el=>el.blur())
+  await panel.page().waitForFunction(()=>!document.querySelector('#assistant-input').value)
+  assert.equal(writes.length,5)
+  assert.equal(writes.at(-1).body.file_review,undefined)
+},{existing:false}))

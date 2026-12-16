@@ -1,6 +1,8 @@
 'use client'
 
 import { useWorkspacePolling } from './use-workspace-polling'
+import {reviewFields, useAssistantFiles} from './assistant-files'
+import {conversationHistory, type DraftChat} from './assistant-history'
 import {restoredSelection} from './workspace-selection'
 
 import { useCallback,useEffect,useRef,useState } from 'react'
@@ -16,8 +18,6 @@ export { researchJobMatchesChat } from './research-chat-context'
 export type { CatalogueReference } from './workspace-assistant-types'
 
 import { researchJobMatchesChat } from './research-chat-context'
-
-type DraftChat = Pick<ChatSummary, 'session_id' | 'title' | 'selected_application_id'>
 
 export function useWorkspace() {
   const [connection, setConnection] = useState<Connection | null>(null)
@@ -47,7 +47,8 @@ export function useWorkspace() {
   const [assistantDrafts, setAssistantDrafts] = useState<Record<string, string>>({})
   const [draftChatDetails, setDraftChatDetails] = useState<Record<string, DraftChat>>({})
   const assistantDraft = assistantDrafts[chatId ?? ''] ?? ''
-  const hasAssistantDraft = Boolean(assistantDraft.trim())
+  const files = useAssistantFiles(chatId)
+  const hasAssistantDraft = Boolean(assistantDraft.trim() || files.current.length)
   const [assistantReferences, setAssistantReferences] = useState<Record<string, CatalogueReference | null>>({})
   const [assistantApproval, setAssistantApproval] = useState<AssistantAttempt | null>(null)
   const [assistantReadback, setAssistantReadback] = useState<AssistantReceiptMarker | null>(null)
@@ -470,6 +471,7 @@ export function useWorkspace() {
 
   function moveAssistantDraft(from: string | null, to: string) {
     const key = from ?? ''
+    files.move(key, to)
     setAssistantReferences(previous => previous[key]
       ? {...previous, [to]: previous[key], [key]: null}
       : previous)
@@ -534,6 +536,9 @@ export function useWorkspace() {
 
   function finishAssistantDraft(attempt: AssistantAttempt) {
     if (attempt.cancelled || attempt.intent.operation === 'consent') return
+    if (attempt.intent.operation === 'message' && attempt.intent.review && attempt.chatId) {
+      files.finish(attempt.chatId, attempt.intent.review.files)
+    }
     clearAssistantReference(attempt)
     if (attempt.intent.draft === undefined) return
     const {draft} = attempt.intent
@@ -583,12 +588,14 @@ export function useWorkspace() {
       const path = `/chats/${target}/actions`
       const id = crypto.randomUUID()
       const reference = attempt.intent.operation === 'message' ? attempt.intent.reference : null
+      const review = reviewFields(attempt.intent, attempt.snapshot?.route)
       attempt.dispatch = assistantMutation(path, responses.SessionReceiptSchema, `${path}/${id}`, id, {
+        ...review,
         operation: attempt.intent.operation,
         expected_context: context,
         ...(attempt.intent.operation === 'message' ? {message: attempt.intent.message, ...(attempt.intent.language === 'en' ? {reply_language: 'en'} : {})} : {}),
         ...(reference ? {catalogue_reference: {opportunity_id: reference.opportunity_id, filters: reference.filters}} : {}),
-      })
+      }, {receiptOnlyOnRetry: Boolean(review.file_review)})
     }
     if (!attempt.chatId) throw new ApiError('context_conflict', '')
     rememberAssistantReceipt({stage: 'dispatch', id: attempt.dispatch.id, chatId: attempt.chatId})
@@ -639,7 +646,7 @@ export function useWorkspace() {
         }
         const snapshot = await api(`/chats/${reserved.session_id}`, responses.ChatSchema)
         assertCurrent(attempt)
-        if (snapshot.route !== reserved.route) throw new ApiError('context_conflict', '')
+        if (snapshot.route !== reserved.route || (intent.operation === 'message' && intent.review && intent.review.route !== snapshot.route)) throw new ApiError('context_conflict', '')
         attempt.snapshot = snapshot
         setChat(snapshot)
         if (snapshot.route !== 'fixture') {
@@ -725,16 +732,6 @@ export function useWorkspace() {
     // Revocation must remain available while a turn owns the action gate.
     return controlChat(target, 'revoke')
   }
-  async function upload(file: File, kind: string, onStored?: () => void) {
-    const actionId = crypto.randomUUID()
-    return execute(async () => {
-      await api('/documents', responses.DocumentSchema, {method:'POST', body:file, headers: {
-        'Content-Type':'application/octet-stream', 'X-Document-Name':encodeURIComponent(file.name),
-        'X-Document-Kind':kind, 'X-Action-ID':actionId,
-      }})
-      onStored?.()
-    })
-  }
   const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
   const canCreateChat=Boolean(connection&&!busy&&!uncertain&&!assistantApproval&&!chatControlCount&&!pendingTurn&&!assistantReadback&&!chatCreationPending&&(!chatId||chat?.session_id===chatId))
   const canStopAssistant = Boolean(
@@ -748,18 +745,18 @@ export function useWorkspace() {
   const assistantMayHaveConsent = Boolean(assistantConsentRecorded || assistantRequest.current?.granting ||
     (assistantReadback?.stage === 'approval' && assistantReadback.chatId === chatId))
   const visibleChat = chat && assistantConsentNeedsReview ? {...chat, cloud_consent: false} : chat
-  const recentIds = new Set(recentChats.map(item => item.session_id))
-  const olderChats = new Map(Object.values(scopedChats).flat().map(item => [item.session_id, item]))
-  const chats = [...recentChats, ...[...olderChats.values()].filter(item => !recentIds.has(item.session_id))]
+  const {chats, assistantUnlistedDraftChats, hasDraft} = conversationHistory(
+    recentChats, scopedChats, assistantDrafts, files.drafts, draftChatDetails)
   const assistantReference = assistantReferences[chatId ?? ''] ?? null
-  const listedIds = new Set(chats.map(item => item.session_id))
-  const assistantUnlistedDraftChats = Object.entries(assistantDrafts).flatMap(([id, draft]) => {
-    if (!id || !draft.trim() || listedIds.has(id)) return []
-    return [draftChatDetails[id] ?? {session_id: id, title: t("新对话"), selected_application_id: null}]
-  })
   return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, backgroundReadFailed: Boolean(readError && !error && !uncertain), busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
-    uncertain, assistantUncertain: recoveryOwner === 'assistant', pendingTurn, execute, refresh, selectChat, selectApplication, newChat, canCreateChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent, upload,
+    uncertain, assistantUncertain: recoveryOwner === 'assistant', pendingTurn, execute, refresh, selectChat, selectApplication, newChat, canCreateChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent,
+    assistantFiles: files.current, setAssistantFiles: files.set, hasDraft,
+    sendFileReview: (message: string, route: string) => {
+      if (!message.trim() || !files.current.length || assistantReference) return
+      startAssistant({operation: 'message', language: currentLanguage(), message: message.trim(), draft: assistantDraft,
+        reference: null, review: {files: files.current, route}})
+    },
     assistantDraft, assistantDrafts, assistantUnlistedDraftChats, setAssistantDraft, assistantReference, setAssistantReference,
     assistantApprovalReference: assistantApproval?.intent.operation === 'message' ? assistantApproval.intent.reference : null,
     sendAssistantMessage: (message: string, fromDraft = false) => {

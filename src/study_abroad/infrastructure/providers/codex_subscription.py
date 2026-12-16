@@ -12,6 +12,8 @@ import signal
 import subprocess
 import tempfile
 import time
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import BinaryIO
 from urllib.parse import urlsplit
@@ -295,6 +297,16 @@ class _TerminalErrors:
                 raise _provider_failure(message)
 
 
+@contextmanager
+def _capture(private: bool) -> Iterator[BinaryIO]:
+    if private:
+        with tempfile.TemporaryFile(dir="/dev/shm") as stream:
+            yield stream
+    else:
+        with tempfile.TemporaryFile() as stream:
+            yield stream
+
+
 class CodexSubscriptionClient:
     """Use an explicitly selected model/high through ChatGPT login, without fallback."""
 
@@ -340,8 +352,9 @@ class CodexSubscriptionClient:
         stdin: BinaryIO,
         timeout: float | None,
         output_path: Path | None = None,
+        private: bool = False,
     ) -> tuple[int, bytes]:
-        with tempfile.TemporaryFile() as diagnostic, tempfile.TemporaryFile() as events:
+        with _capture(private) as diagnostic, _capture(private) as events:
             event_limit = MAX_EVENT_BYTES if output_path is not None else MAX_DIAGNOSTIC_BYTES
             summary = SummaryObserver(self.route, "Provider reasoning summary")
             reader = JsonlSummaryReader(summary) if output_path is not None else None
@@ -475,8 +488,36 @@ class CodexSubscriptionClient:
                 "The selected subscription provider could not complete local I/O.",
             ) from None
 
+    def complete_private(
+        self, *, system_prompt: str, payload: JsonObject, schema: JsonObject
+    ) -> JsonObject:
+        """One tool-free, untraced host invocation; transport retries are provider-managed."""
+        self.last_usage = None
+        token = summary_observation.set(False)
+        try:
+            return self._complete(
+                system_prompt=system_prompt,
+                payload=payload,
+                schema=schema,
+                web_search=False,
+                private=True,
+            )
+        except OSError:
+            raise SubscriptionError(
+                "provider_failure",
+                "The selected subscription provider could not complete local I/O.",
+            ) from None
+        finally:
+            summary_observation.reset(token)
+
     def _complete(
-        self, *, system_prompt: str, payload: JsonObject, schema: JsonObject, web_search: bool
+        self,
+        *,
+        system_prompt: str,
+        payload: JsonObject,
+        schema: JsonObject,
+        web_search: bool,
+        private: bool = False,
     ) -> JsonObject:
         if (
             not isinstance(system_prompt, str)
@@ -513,7 +554,9 @@ class CodexSubscriptionClient:
                 "subscription_unavailable",
                 "Codex CLI is required for the selected ChatGPT subscription.",
             )
-        with tempfile.TemporaryDirectory(prefix="study-abroad-subscription-") as directory:
+        with tempfile.TemporaryDirectory(
+            prefix="study-abroad-subscription-", dir="/dev/shm" if private else None
+        ) as directory:
             cwd = Path(directory)
             with tempfile.TemporaryFile() as empty:
                 status, login = self._run(
@@ -570,12 +613,20 @@ class CodexSubscriptionClient:
                 'web_search="live"' if web_search else 'web_search="disabled"',
             ):
                 argv.extend(("-c", setting))
+            if private:
+                for setting in (
+                    'model_reasoning_summary="none"',
+                    'history.persistence="none"',
+                    "analytics.enabled=false",
+                    "feedback.enabled=false",
+                ):
+                    argv.extend(("-c", setting))
             if summary_observation.get():
                 argv.extend(("-c", 'model_reasoning_summary="concise"'))
             for feature in _DISABLED_FEATURES:
                 argv.extend(("--disable", feature))
             argv.append("-")
-            with tempfile.TemporaryFile() as input_file:
+            with _capture(private) as input_file:
                 input_file.write(prompt_bytes)
                 input_file.seek(0)
                 status, diagnostic = self._run(
@@ -584,6 +635,7 @@ class CodexSubscriptionClient:
                     stdin=input_file,
                     timeout=self.timeout_seconds,
                     output_path=output_path,
+                    **({"private": True} if private else {}),
                 )
             if status != 0:
                 raise _provider_failure(diagnostic)

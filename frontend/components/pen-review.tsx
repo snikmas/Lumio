@@ -77,6 +77,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   </section>
 
   const saved=review?.status==='succeeded' ? review.result : null
+  const independent=review?.review_mode==='independent_v1'
   const current=saved?.readers?.find(item=>item.perspective===readers[reader].key)
   const stale=review?.stale||Boolean(review&&profile&&review.source_versions.profile<profile.version)
   const profileVersion=profile?.version??'—'
@@ -123,17 +124,23 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
     </details>
     {readError&&!setupOpen&&<p role="alert">{en?'Your current profile could not be read. Open setup to check the saved inputs.':'暂时无法读取当前资料。请打开审阅设置，核对已保存的输入。'}</p>}
     {tab==='panel'&&<>
-      <div className={styles.selectorHeading}><b>{en?'AI perspectives':'AI 审阅视角'}</b></div>
+      <div className={styles.selectorHeading}><b>{independent
+        ? review.fixture ? (en?'Sample reviewers':'示例审阅者') : (en?'Independent AI reviewers':'独立 AI 审阅者')
+        : (en?'AI perspectives':'AI 审阅视角')}</b></div>
       <div className={styles.switcher} role="tablist" aria-label={en?'Review perspectives':'审阅视角'}>
         {readers.map((item,index)=>{
           const assessed=saved?.readers.some(entry=>entry.perspective===item.key)
+          const run=review?.reader_runs?.find(job=>job.perspective===item.key)
+          const badge=run?.status==='invalid'||run?.status==='failed' ? (en?' · Failed':' · 失败')
+            : run?.status==='sample' ? (en?' · Sample':' · 示例')
+            : assessed ? (en?' · Reviewed':' · 已审阅') : ''
           return <button key={item.key} role="tab" id={`reader-tab-${item.key}`}
             aria-selected={reader===index} aria-controls="review-reader-panel" tabIndex={reader===index?0:-1}
             onClick={()=>setReader(index)} onKeyDown={event=>moveReader(event,index)}>
             <span className={styles.frame}><img src={`/workspace/art/${item.art}.webp`} alt=""/></span>
             <span className={styles.tileText}>
               <b className={styles.tileName}>{en?item.role:item.zh}</b>
-              <small className={styles.tileQuestion}>{item.name}{assessed?(en?' · Reviewed':' · 已审阅'):''}</small>
+              <small className={styles.tileQuestion}>{item.name}{badge}</small>
             </span>
           </button>
         })}

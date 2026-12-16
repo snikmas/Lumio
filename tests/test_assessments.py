@@ -65,10 +65,13 @@ class Provider:
         payload = kwargs["payload"]
         result = {"summary": "Synthetic provider opinion."}
         if payload["kind"] == "profile_review":
-            result["readers"] = [
-                {"perspective": name, "takeaway": "Check evidence.", "impression": "Unassessed."}
-                for name in PERSPECTIVES
-            ]
+            [name] = kwargs["schema"]["properties"]["perspective"]["enum"]
+            result = {
+                "perspective": name,
+                "takeaway": "Check evidence.",
+                "impression": "Unassessed.",
+                "next_action": "Confirm the source.",
+            }
         elif payload["kind"] == "matches":
             result["matches"] = [
                 {
@@ -161,7 +164,9 @@ def test_duplicate_concurrent_preview_dispatches_once(setup):
         provider.release.set()
         assert first.result(timeout=5)["status"] == "succeeded"
     assert run(service, preview)["status"] == "succeeded"
-    assert len(provider.calls) == 1
+    assert len(provider.calls) == 4
+    assert {job["schema"]["properties"]["perspective"]["enum"][0]
+            for job in provider.calls} == set(PERSPECTIVES)
 
 
 @pytest.mark.parametrize(
@@ -171,7 +176,8 @@ def test_duplicate_concurrent_preview_dispatches_once(setup):
             **result,
             "evidence": [{"text": "Invented", "source_refs": ["profile.fabricated"]}],
         },
-        lambda result: {**result, "readers": result["readers"][:3]},
+        lambda result: {k: v for k, v in result.items() if k != "perspective"},
+        lambda result: {**result, "perspective": "balanced"},
     ],
 )
 def test_invalid_provider_reference_and_missing_reader_are_safe(setup, mutation):
@@ -200,7 +206,7 @@ def test_provider_failure_is_safe_and_not_retried(setup):
     result = run(service, preview)
     assert result["status"] == "failed" and result["result"] is None
     assert "secret" not in json.dumps(result) and "/private" not in json.dumps(result)
-    assert run(service, preview)["status"] == "failed" and len(provider.calls) == 1
+    assert run(service, preview)["status"] == "failed" and len(provider.calls) == 4
 
 
 def test_restart_retains_history_and_source_staleness(setup):
@@ -346,9 +352,9 @@ def test_provider_client_isolated_from_shared_runtime(setup):
     service.provider_factory = service._provider
     result = run(service, service.preview("profile_review"))
     assert result["status"] == "succeeded"
-    assert routes == ["selected:test:high"]
+    assert routes == ["selected:test:high"] * 4
     assert provider.calls == [] and provider.last_usage is None
-    assert result["usage"]["input_tokens"] == 19
+    assert result["usage"] == {"input_tokens": 76, "cached_input_tokens": 12}
 
 
 def test_selected_count_and_missing_sources_are_refused(setup):
@@ -503,7 +509,10 @@ def test_provider_schema_requires_every_nested_property():
             for value in node:
                 check(value)
 
+    from study_abroad.application.profile_review import AgentReport
+    from study_abroad.domain.structured_output import strict_schema
     check(AssessmentResult.provider_schema())
+    check(strict_schema(AgentReport.model_json_schema()))
 
 
 @pytest.mark.parametrize("inputs_change", [False, True])
@@ -547,11 +556,11 @@ print(json.dumps(service.run(sys.argv[2], sys.argv[3], True)))
             provider.release.set()
         result = pending.result(timeout=5)
     assert result["status"] == "succeeded"
-    assert result["result"]["summary"] == "Synthetic provider opinion."
+    assert len(result["result"]["readers"]) == 4
     assert result["stale"] is inputs_change
-    assert len(provider.calls) == 1
+    assert len(provider.calls) == 4
     assert run(service, preview)["status"] == "succeeded"
-    assert len(provider.calls) == 1
+    assert len(provider.calls) == 4
     with service._run_owner(preview["assessment_id"]) as acquired:
         assert acquired
 

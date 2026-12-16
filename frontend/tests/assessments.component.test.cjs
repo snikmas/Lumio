@@ -95,6 +95,13 @@ async function scenario(run,{matches=false,writing=false,history=[],historyFailu
         assert(body.action_id)
         if(body.kind.startsWith('writing_')){assert.equal(body.draft_id,draftId);assert(state.draft.brief?.prompt)}
         const preview=record(body.kind,{version:state.profileVersion,id:`assessment-${state.records.length+1}`,ids:body.opportunity_ids,draft:body.draft_id?state.draft:undefined})
+        if (body.kind === 'profile_review') {
+          preview.review_mode = 'independent_v1'
+          if (state.livePreview) {
+            preview.fixture = false
+            preview.route = 'synthetic:review:high'
+          }
+        }
         state.records.unshift(preview)
         return ok(preview)
       }
@@ -481,4 +488,20 @@ test('Matches keeps valid selections and requires a fresh preview when one sourc
     assert.equal(await consent(page).isChecked(),false)
     assert.equal(state.dispatches,0)
   },{matches:true, history:[previous]})
+})
+
+test('review consent identifies four isolated requests and distinguishes local samples',async()=>{
+  await scenario(async(page,state)=>{
+    state.livePreview = true
+    await button(page,'Preview assessment').click()
+    await page.getByText(/four separate AI requests/).waitFor()
+    await page.getByRole('checkbox',{name:/I consent to four independent reviews.*synthetic:review:high/}).waitFor()
+    assert.equal(await button(page,'Run assessment').isDisabled(),true)
+    assert.equal(state.dispatches,0)
+  })
+  await scenario(async(page)=>{
+    await button(page,'Preview assessment').click()
+    await page.getByText(/Four sample reviews run locally/).waitFor()
+    assert.equal(await page.getByText(/four separate AI requests/).count(),0)
+  })
 })

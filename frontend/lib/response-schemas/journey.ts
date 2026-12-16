@@ -40,6 +40,15 @@ export const HomeJourneyApplicationSchema = z.object({
     recorded_at: z.string().nullable(),
   }), z.null()]),
   document_request: z.object({text:z.string(),recorded_at:z.string()}).nullable().optional(),
+  interim_events: z.array(z.object({
+    event_id: z.uuid(),
+    kind: z.enum(['waitlist', 'interview', 'conditional_offer']),
+    note: z.string().nullable(),
+    recorded_at: z.string(),
+    follow_up_at: z.iso.date().nullable(),
+    followed_up_at: z.string().nullable(),
+  })).optional(),
+  general_follow_up_at: z.string().nullable().optional(),
   follow_up_at: z.string().nullable(),
   result: z.union([z.object({
     text: z.string(),

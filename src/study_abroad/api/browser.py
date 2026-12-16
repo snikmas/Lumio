@@ -70,11 +70,25 @@ class LifecycleUpdate(Input):
         "result",
         "award_phase",
         "document_request",
+        "waitlist",
+        "interview",
+        "conditional_offer",
+        "complete_event_follow_up",
     ]
     value: Annotated[str, Field(max_length=1000)] | bool | None
+    event_follow_up: str | None = None
 
     @model_validator(mode="after")
     def validate_value(self) -> Self:
+        if self.event_follow_up is not None:
+            if self.operation not in {"waitlist", "interview", "conditional_offer"}:
+                raise ValueError("Only an interim event can carry a follow-up.")
+            if date.fromisoformat(self.event_follow_up).isoformat() != self.event_follow_up:
+                raise ValueError("Follow-up requires a YYYY-MM-DD date.")
+        if self.operation == "complete_event_follow_up":
+            if not isinstance(self.value, str) or str(UUID(self.value)) != self.value:
+                raise ValueError("Select an event to complete.")
+            return self
         if self.operation == "applicant_reported":
             if type(self.value) is not bool:
                 raise ValueError("Applicant report requires a boolean.")
@@ -424,7 +438,10 @@ def create_browser_app(
         value: str | bool | date | None = body.value
         if body.operation == "follow_up" and isinstance(value, str):
             value = date.fromisoformat(value)
-        fingerprint = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
+        fields = body.model_dump_json(
+            exclude={"event_follow_up"} if body.event_follow_up is None else set()
+        )
+        fingerprint = hashlib.sha256(fields.encode()).hexdigest()
         with workspace.workflow() as service:
             row = update_lifecycle(
                 service,
@@ -434,6 +451,9 @@ def create_browser_app(
                 body.operation,
                 value,
                 fingerprint,
+                event_follow_up=date.fromisoformat(body.event_follow_up)
+                if body.event_follow_up
+                else None,
             )
         return JSONResponse(jsonable_encoder({"ok": True, "data": row}))
 

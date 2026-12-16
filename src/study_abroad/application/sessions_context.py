@@ -233,7 +233,14 @@ def _accept_reservation(
 ) -> bool:
     for message in messages:
         if isinstance(message, HumanMessage) and isinstance(message.content, str):
-            self.store.accept_reservation(identifier, message.content)
+            label = message.content
+            if message.additional_kwargs.get("file_review"):
+                label = (
+                    "File review"
+                    if message.additional_kwargs.get("reply_language") == "en"
+                    else "文件审阅"
+                )
+            self.store.accept_reservation(identifier, label)
             return True
     if work_title is not None:
         self.store.accept_reservation(identifier, work_title)

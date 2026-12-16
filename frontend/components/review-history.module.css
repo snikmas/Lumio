@@ -1,0 +1,35 @@
+.trigger {
+  display: block;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+
+.dialog {
+  margin: auto;
+  background: var(--card);
+  color: var(--ink);
+  width: min(32rem, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.dialog::backdrop { background: #18271f66; }
+.dialog h3 { font: 600 22px/1.2 var(--display-font); }
+.dialog p, .dialog h3, .dialog blockquote, .actions { margin: 0 0 14px; }
+.dialog blockquote { border-inline-start: 2px solid var(--brand); padding-inline-start: 12px; max-height: 7rem; overflow: auto; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.confirm { border-block-start: 1px solid var(--line); padding-block-start: 12px; }

@@ -6,6 +6,7 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEven
 import {ArrowRight, Check, ChevronsRight, CircleHelp, Copy, History, Settings2, Square, SquarePen} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
+import ReviewHistory from './review-history'
 import AssistantReply from './assistant-reply'
 import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
@@ -252,7 +253,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           if (item.role === 'tool') return null
           if (item.preference_reply === 'proposal' && i > 0 && preferenceProposal(messages[i - 1])) return null
           const localizedReply = item.preference_reply && item.preference_reply !== 'proposal' && preferenceReplies[item.preference_reply]
-          const display = localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
+          const display = item.review_history === 'receipt'
+            ? (language === 'en' ? 'Review content removed · Receipt kept' : '已移除审阅内容，保留授权回执')
+            : localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? t("确认保存偏好变更") : item.role === 'human' && item.text === 'cancel preference change' ? t("暂不保存偏好变更") : item.text
           )
           const messageKey = `${w.chatId}:${item.id || i}`
@@ -284,6 +287,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
                   {currentLanguage()==='en'?'Open saved portal review':'打开已保存的门户准备审阅'}
                 </button>}
               </>}
+              {item.role === 'human' && (item.file_review || item.review_history) && w.chatId && item.id &&
+                <ReviewHistory key={messageKey} chatId={w.chatId} questionId={item.id} refresh={w.refresh} busy={blocked}/>}
               <div className={styles.messageMeta}>
                 {sentTime && <time dateTime={item.created_at} title={chatDate(item.created_at)}>{sentTime}</time>}
                 <button type="button" className={styles.copyButton} aria-label={copyStatus?.id === messageKey && copyStatus.ok ? t("已复制") : t("复制消息")}
@@ -295,7 +300,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
             </div>
           </article>
         })
-  ), [w.chat?.messages, w.chatId, w.documents, avatar, activeProposal, blocked, targetBlocked, selectedId, copyStatus, language])
+  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, copyStatus, language])
 
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}

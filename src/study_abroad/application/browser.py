@@ -353,6 +353,10 @@ class BrowserWorkspace:
                     }
                     if entry["type"] == "human" and (review := meta.get("file_review")):
                         item["file_review"] = review
+                    if entry["type"] == "human" and meta.get("review_receipt"):
+                        item["review_history"] = "receipt"
+                    if entry["type"] == "human" and meta.get("review_content_only"):
+                        item["review_history"] = "content"
                     if isinstance(meta.get("created_at"), str):
                         item["created_at"] = meta["created_at"]
                     if entry["type"] == "ai" and not data.get("tool_calls"):

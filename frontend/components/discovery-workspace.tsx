@@ -73,6 +73,7 @@ import { BackButton,cdeAwardId,programmeRestriction,ReadStatus } from './discove
 import { Comparison,OpportunityList,OpportunityView } from './discovery-opportunities'
 
 import { UniversityVisual } from './discovery-visual'
+import {CatalogueCoverageNotice} from './catalogue-coverage-notice'
 
 export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTracker, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
   const model = useDiscovery('explore', workspace, onBookmarkChange)
@@ -139,6 +140,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
     <ReadStatus resource={context} label={t("大学目录")}/>
     {model.saved.error && <ReadStatus resource={model.saved} label={t("收藏")}/>}
     <MutationStatus model={model}/>
+    <CatalogueCoverageNotice coverage={page?.coverage} loading={results.loading} retry={() => void results.load()}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
     <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
       <div hidden={!listVisible} className={styles.catalogueLayout}>

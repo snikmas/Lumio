@@ -264,6 +264,18 @@ class ExploreAward(TypedDict):
 class ExploreFacets(TypedDict):
     degrees: list[str]
     subjects: list[str]
+    languages: list[str]
+
+
+class CatalogueSourceFailure(TypedDict):
+    university_id: str
+    university_name: str
+    directory: Literal["programmes", "scholarships"]
+
+
+class CatalogueCoverage(TypedDict):
+    complete: bool
+    unavailable_sources: list[CatalogueSourceFailure]
 
 
 class ExploreFilters(ExploreFacets):
@@ -276,6 +288,7 @@ class ExploreResult(TypedDict):
     offset: int
     limit: int
     facets: ExploreFilters
+    coverage: CatalogueCoverage
 
 
 type IdentityField = Literal["institution", "programme", "qualification"]

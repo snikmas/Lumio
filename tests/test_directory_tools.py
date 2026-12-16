@@ -61,6 +61,7 @@ def test_country_only_bachelor_chat_matches_explore_and_pages_programmes(monkeyp
         shared, tab="universities", country=profile.country, limit=5
     )
     assert broad["ok"] and broad["data"]["items"] == expected["items"]
+    assert broad["data"]["catalogue_coverage"] == expected["coverage"]
     first = send(
         rt,
         chat,
@@ -304,3 +305,12 @@ def test_directory_detail_requires_exact_campus_for_ambiguous_programmes(
     alias = send(rt, chat, "Read an alias", "get_directory_detail", {**args, "campus": "Shenzhen"})
     assert alias["error"]["code"] == "opportunity_not_found"
     assert rt.applications.list() == [] and shared.saved_catalogue() == []
+
+
+def test_wren_accepts_every_explore_language_together():
+    languages = [
+        "chinese", "dutch", "english", "finnish", "french", "german",
+        "italian", "japanese", "portuguese", "spanish", "swedish",
+    ]
+    query = directory_tools.DirectoryQuery(tab="universities", languages=languages)
+    assert query.languages == languages

@@ -165,8 +165,9 @@ def test_duplicate_concurrent_preview_dispatches_once(setup):
         assert first.result(timeout=5)["status"] == "succeeded"
     assert run(service, preview)["status"] == "succeeded"
     assert len(provider.calls) == 4
-    assert {job["schema"]["properties"]["perspective"]["enum"][0]
-            for job in provider.calls} == set(PERSPECTIVES)
+    assert {job["schema"]["properties"]["perspective"]["enum"][0] for job in provider.calls} == set(
+        PERSPECTIVES
+    )
 
 
 @pytest.mark.parametrize(
@@ -511,6 +512,7 @@ def test_provider_schema_requires_every_nested_property():
 
     from study_abroad.application.profile_review import AgentReport
     from study_abroad.domain.structured_output import strict_schema
+
     check(AssessmentResult.provider_schema())
     check(strict_schema(AgentReport.model_json_schema()))
 
@@ -546,9 +548,19 @@ service.provider_factory = forbidden
 print(json.dumps(service.run(sys.argv[2], sys.argv[3], True)))
 """
             other = subprocess.run(
-                [sys.executable, "-c", script, str(service.path.parent),
-                 preview["assessment_id"], preview["fingerprint"], now[0].isoformat()],
-                capture_output=True, text=True, timeout=5, check=True,
+                [
+                    sys.executable,
+                    "-c",
+                    script,
+                    str(service.path.parent),
+                    preview["assessment_id"],
+                    preview["fingerprint"],
+                    now[0].isoformat(),
+                ],
+                capture_output=True,
+                text=True,
+                timeout=5,
+                check=True,
             )
             assert json.loads(other.stdout)["status"] == "running"
             assert service.detail(preview["assessment_id"])["status"] == "running"
@@ -589,7 +601,10 @@ with service._run_owner(sys.argv[2]) as acquired:
 """
     child = subprocess.Popen(
         [sys.executable, "-c", script, str(service.path.parent), preview["assessment_id"]],
-        stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
     )
     try:
         ready, _, _ = select.select([child.stdout], [], [], 5)
@@ -630,3 +645,87 @@ def test_delayed_queue_claim_without_reader_expires_before_dispatch(setup):
         result = pending.result(timeout=5)
     assert result["status"] == "interrupted"
     assert provider.calls == []
+
+
+def test_stop_while_queued_persists_and_no_provider_is_called(setup):
+    from study_abroad.application.assessments import _PROVIDER_LOCK
+
+    service, _, _, provider, _ = setup
+    preview = service.preview("profile_review")
+    identifier = preview["assessment_id"]
+    claimed = threading.Event()
+    save = service.save
+
+    def observe(db, record):
+        save(db, record)
+        if record["status"] == "running":
+            claimed.set()
+
+    service.save = observe
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        with _PROVIDER_LOCK:
+            pending = pool.submit(run, service, preview)
+            assert claimed.wait(5)
+            with pytest.raises(ChatError, match="exact assessment"):
+                service.cancel(identifier, "0" * 64)
+            cancelled = service.cancel(identifier, preview["fingerprint"])
+            assert cancelled["status"] == "cancelled"
+            assert cancelled["dispatch_count"] == 0
+        assert pending.result(timeout=5)["status"] == "cancelled"
+    reopened = Assessments(service.workspace, service.settings, provider_factory=lambda _: provider)
+    assert reopened.detail(identifier)["status"] == "cancelled"
+    assert run(reopened, preview)["status"] == "cancelled"
+    assert not provider.calls
+
+
+def test_stop_before_delivery_prevents_late_request_and_needs_matching_preview(tmp_path):
+    with client(runtime(tmp_path)) as c:
+        preview = c.post(
+            "/api/assessments/preview", json={"action_id": str(uuid4()), "kind": "profile_review"}
+        ).json()["data"]
+        url = f"/api/assessments/{preview['assessment_id']}"
+        body = {"action_id": str(uuid4()), "expected_fingerprint": preview["fingerprint"]}
+        assert (
+            c.post(
+                url + "/cancel", json=body, headers={"Origin": "https://hostile.example"}
+            ).status_code
+            == 403
+        )
+        result = c.post(url + "/cancel", json=body).json()["data"]
+        assert result["status"] == "cancelled" and not result["dispatch_count"]
+        assert c.post(url + "/cancel", json=body).json()["data"] == result
+        late = c.post(url + "/run", json={**body, "action_id": str(uuid4()), "consent": True})
+        assert late.json()["data"] == result
+
+
+def test_withdraw_during_independent_reviews_blocks_only_unsent_calls(setup):
+    service, _, _, provider, _ = setup
+    preview = service.preview("profile_review")
+    provider.entered, provider.release = threading.Event(), threading.Event()
+    gate = threading.Lock()
+    first = True
+
+    def pause_after_first(route):
+        nonlocal first
+        with gate:
+            allowed = first
+            first = False
+        if not allowed:
+            assert provider.release.wait(10)
+        return provider
+
+    service.provider_factory = pause_after_first
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(run, service, preview)
+        try:
+            assert provider.entered.wait(5)
+            stopped = service.cancel(preview["assessment_id"], preview["fingerprint"])
+            assert stopped["dispatch_count"] == 1
+            assert stopped["status"] == "cancelled"
+        finally:
+            provider.release.set()
+        result = future.result(timeout=10)
+    assert result["status"] == "cancelled"
+    assert result["result"] is None
+    assert result["dispatch_count"] == len(provider.calls) == 1
+    assert result["usage"]["input_tokens"] == 19

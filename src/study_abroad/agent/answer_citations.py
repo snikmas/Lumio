@@ -4,9 +4,10 @@ from collections.abc import Iterator, Sequence
 from uuid import UUID
 
 from langchain_core.messages import BaseMessage, HumanMessage, ToolMessage
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, HttpUrl, ValidationError
 
 from study_abroad.agent.message_content import message_text
+from study_abroad.application.inspection_assessment import InspectionAssessment
 from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import SourceEvidence, SourceMode
 
@@ -45,11 +46,34 @@ class EvidenceEntry(BaseModel):
     record: CitationRecord
 
 
+class AnswerSource(BaseModel):
+    evidence_id: UUID
+    opportunity_id: str | None = None
+    title: str
+    url: HttpUrl
+    excerpt: str
+    checked_at: str
+    applicability: str
+    intake: str | None = None
+    provenance: str
+
+
 class EvidenceData(DraftContainer):
     record: CitationRecord | None = None
+    assessment: InspectionAssessment | None = None
+    answer_sources: list[AnswerSource] = Field(default_factory=list)
     entries: list[EvidenceEntry] = Field(default_factory=list)
     preview: DraftContainer | None = None
     application: DraftContainer | None = None
+
+
+class DirectoryAnswerData(BaseModel):
+    answer_sources: list[AnswerSource] = Field(default_factory=list)
+
+
+class DirectoryAnswerResult(BaseModel):
+    ok: bool
+    data: DirectoryAnswerData | None = None
 
 
 class EvidenceResult(BaseModel):
@@ -66,6 +90,12 @@ def answer_citations(messages: Sequence[BaseMessage]) -> list[JsonObject]:
             current.append(message)
     citations: dict[tuple[str | None, str], JsonObject] = {}
     for message in reversed(current):
+        if message.name in {"explore_catalogue", "get_directory_detail"}:
+            result = DirectoryAnswerResult.model_validate_json(message_text(message))
+            if result.ok and result.data:
+                for directory_source in result.data.answer_sources:
+                    citation = directory_source.model_dump(mode="json")
+                    citations[None, str(directory_source.evidence_id)] = citation
         for record in _evidence_records(message):
             target = record.target
             requirements = (
@@ -135,13 +165,30 @@ def _evidence_records(message: ToolMessage) -> Iterator[CitationRecord]:
         "preview_preparation",
         "preparation_workflow",
         "research_job",
+        "check_applicant_eligibility",
     }:
         return
     result = EvidenceResult.model_validate_json(message_text(message))
     if not result.ok or result.data is None:
         return
     data = result.data
-    if message.name == "get_catalogue_detail":
+    if message.name == "check_applicant_eligibility":
+        if data.assessment is not None:
+            identifiers = {
+                identifier
+                for check in data.assessment.eligibility_checks
+                for identifier in check.evidence_ids
+            }
+            yield CitationRecord(
+                name="Eligibility criteria",
+                requirements=[CitationRequirement(evidence_ids=[str(key) for key in identifiers])],
+                evidence=[
+                    source.model_dump(mode="json")
+                    for source in data.assessment.sources
+                    if source.evidence_id in identifiers
+                ],
+            )
+    elif message.name == "get_catalogue_detail":
         if data.record is not None:
             yield data.record
     elif message.name == "compare_catalogue":

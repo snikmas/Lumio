@@ -1,5 +1,8 @@
 """Local comparison over the active retained inspection; never fetch applicant data."""
 
+import hashlib
+import json
+
 from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import BaseTool
 
@@ -42,6 +45,34 @@ def build_eligibility_tool(tasks: PreparationTasks) -> BaseTool:
         provenance = PreparationProvenance.model_validate(data.get("provenance", {}))
         if provenance.assessment is None:
             return _failure("This preview has no typed eligibility criteria. Refresh its sources.")
+        reported = facts.model_dump(mode="json", exclude_none=True)
+        confirmation: JsonObject = {
+            "facts": reported,
+            "workflow_id": workflow["workflow_id"],
+            "workflow_revision": workflow["workflow_revision"],
+        }
+        token = hashlib.sha256(
+            json.dumps([chat_id, confirmation], sort_keys=True).encode()
+        ).hexdigest()[:20]
+        command = f"confirm eligibility facts {token}"
+        if (
+            not reported
+            or context.get("eligibility_fact_confirmation") != confirmation
+            or context.get("current_user_message", "").strip() != command
+        ):
+            return {
+                "ok": False,
+                "data": {"fact_confirmation": confirmation},
+                "error": {
+                    "code": "eligibility_facts_confirmation_required",
+                    "message": (
+                        "These are unconfirmed model-proposed facts, not statements from you: "
+                        + json.dumps(reported, ensure_ascii=False, sort_keys=True)
+                        + ". Correct any value or decline to share. To confirm these exact "
+                        "facts for this preview only, reply: " + command
+                    ),
+                },
+            }
         compared = compare_applicant_facts(provenance.assessment, facts)
         return {
             "ok": True,
@@ -50,7 +81,7 @@ def build_eligibility_tool(tasks: PreparationTasks) -> BaseTool:
                 "workflow_revision": workflow["workflow_revision"],
                 "assessment": compared.model_dump(mode="json"),
                 "saved": False,
-                "fact_source": "explicit_applicant_report",
+                "fact_source": "applicant_confirmed_comparison",
                 "comparison_location": "local",
             },
         }
@@ -61,7 +92,8 @@ def build_eligibility_tool(tasks: PreparationTasks) -> BaseTool:
             "Locally compare explicitly applicant-provided facts with typed, cited criteria from "
             "the active unsaved inspection preview. No research or profile access occurs. "
             "Ask for missing facts; never infer nationality/residency/age/qualifications/scores. "
-            "Use only facts explicitly supplied for this comparison, not remembered profile data. "
+            "Proposed facts require a separate exact confirmation before comparison. "
+            "Use only facts confirmed for this comparison, not remembered profile data. "
             "Country codes are uppercase ISO two-letter codes. Results distinguish matched, "
             "mismatched and unknown criteria; matches never establish admission or an award. "
             "Facts are not forwarded to source extraction or saved to the applicant profile."

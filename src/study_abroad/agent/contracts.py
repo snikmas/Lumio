@@ -32,6 +32,8 @@ class RuntimeContext(TypedDict, total=False):
     current_user_message: str
     fixture_preparation_command: str | None
     preference_proposal: PreferenceProposal | None
+    eligibility_fact_confirmation: JsonObject | None
+    direct_saved_preparation_control: bool
 
 
 _CONTEXT = TypeAdapter(RuntimeContext)

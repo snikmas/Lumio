@@ -105,9 +105,18 @@ async function scenario(run,{matches=false,writing=false,history=[],historyFailu
         state.records.unshift(preview)
         return ok(preview)
       }
-      const match=p.match(/^\/api\/assessments\/([^/]+)(\/run)?$/)
+      const match=p.match(/^\/api\/assessments\/([^/]+)(\/run|\/cancel)?$/)
       if(match){
         const saved=state.records.find(item=>item.assessment_id===match[1]);assert(saved)
+        if(match[2]==='/cancel'){
+          const body=request.postDataJSON()
+          assert.equal(body.expected_fingerprint,saved.fingerprint)
+          assert.equal(request.headers()['x-csrf-token'],'synthetic')
+          assert(body.action_id)
+          saved.status='cancelled'
+          saved.dispatch_count=0
+          return ok(saved)
+        }
         if(match[2]){
           const body=request.postDataJSON();state.requests.push({p,body})
           assert.equal(body.consent,true);assert.equal(body.expected_fingerprint,saved.fingerprint);assert(body.action_id)
@@ -504,4 +513,15 @@ test('review consent identifies four isolated requests and distinguishes local s
     await page.getByText(/Four sample reviews run locally/).waitFor()
     assert.equal(await page.getByText(/four separate AI requests/).count(),0)
   })
+})
+
+test('a queued assessment can be stopped after reopening without another run',async()=>{
+  await scenario(async(page,state)=>{
+    await button(page,'Stop unsent requests').click()
+    await page.getByText('Stopped before any provider request was sent.').waitFor()
+    assert.equal(state.dispatches,0)
+    assert.equal(await button(page,'Run assessment').count(),0)
+    await button(page,'Check saved assessment').click()
+    await page.getByText('Stopped before any provider request was sent.').waitFor()
+  },{setup:false,history:[record('profile_review',{status:'running'})]})
 })

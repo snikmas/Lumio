@@ -38,7 +38,7 @@ class Client:
             "takeaway": role + " takeaway",
             "impression": role + " impression",
             "next_action": "Check " + role,
-            "evidence": [{"text": role, "source_refs": ["profile.education"]}],
+            "evidence": [{"text": "Engineering", "source_refs": ["profile.education"]}],
         }
 
 

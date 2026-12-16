@@ -14,6 +14,8 @@ export function useAssessments(kind: AssessmentKind, draftId?: string) {
   const [selected, setSelected] = useState<Assessment | null>(null)
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
+  const [running, setRunning] = useState(false)
+  const [stopping, setStopping] = useState(false)
   const [error, setError] = useState('')
   const [historyError, setHistoryError] = useState('')
   const [uncertain, setUncertain] = useState(false)
@@ -67,9 +69,36 @@ export function useAssessments(kind: AssessmentKind, draftId?: string) {
     }
   }
 
+  async function stop() {
+    if (!selected || stopping) return
+    const request = ++read.current
+    setStopping(true)
+    setError('')
+    try {
+      const result = await api(`/assessments/${selected.assessment_id}/cancel`, responses.AssessmentSchema,
+        json({action_id: crypto.randomUUID(), expected_fingerprint: selected.fingerprint}))
+      if (!mounted.current || request !== read.current) return
+      remember(result)
+      setUncertain(false)
+      void history()
+    } catch (cause) {
+      if (!mounted.current || request !== read.current) return
+      setError(cause instanceof Error ? cause.message : 'Could not confirm cancellation.')
+      setUncertain(true)
+    } finally {
+      if (mounted.current && request === read.current) {
+        setStopping(false)
+        setBusy(false)
+        setRunning(false)
+        mutating.current = false
+      }
+    }
+  }
+
   async function mutate(path: string, body: object, isRun: boolean) {
     if (mutating.current || uncertain) return
     mutating.current = true
+    setRunning(isRun)
     const request = ++read.current
     setBusy(true)
     setError('')
@@ -87,12 +116,15 @@ export function useAssessments(kind: AssessmentKind, draftId?: string) {
         setUncertain(isRun && (!(cause instanceof ApiError) || ['outcome_unknown', 'connection_failed'].includes(cause.code)))
       }
     } finally {
-      mutating.current = false
-      if (mounted.current && request === read.current) setBusy(false)
+      if (mounted.current && request === read.current) {
+        mutating.current = false
+        setBusy(false)
+        setRunning(false)
+      }
     }
   }
 
-  return {listing, selected, loading, busy, error, historyError, uncertain, history, refresh,
+  return {listing, selected, loading, busy: busy || stopping, stop, running, stopping, error, historyError, uncertain, history, refresh,
     preview: (opportunityIds: string[]) => mutate('/assessments/preview', {kind, opportunity_ids: opportunityIds, draft_id: draftId ?? null}, false),
     run: () => selected?.status === 'preview' ? mutate(`/assessments/${selected.assessment_id}/run`, {expected_fingerprint: selected.fingerprint, consent: true}, true) : Promise.resolve(),
   }

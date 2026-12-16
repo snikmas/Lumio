@@ -17,6 +17,8 @@ for (const width of [1440,1280,1094,760,390,320]) {
       await page.keyboard.press('Tab')
       assert(await page.evaluate(()=>document.activeElement!==document.body&&document.activeElement.matches(':focus-visible')))
       if(width===1280){
+        const minimize=page.getByRole('button',{name:'Minimize Wren',exact:true})
+        if(await minimize.isVisible())await minimize.click()
         const launcher=page.getByRole('button',{name:/Ask Wren|Open Wren|Ask Scout|Ask Lumio|Open assistant|问小渡/i}).first()
         await launcher.click()
         await page.locator('.assistant-docked').waitFor()

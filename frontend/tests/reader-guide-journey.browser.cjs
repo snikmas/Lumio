@@ -59,7 +59,7 @@ test('Guide keyboard navigation crosses chapter boundaries at 200% equivalent wi
   }, {...zoomed, hash:'guide'})
 })
 
-const perspectives = ['balanced', 'sceptical', 'opportunity', 'fit_story']
+const perspectives = ['sceptical', 'balanced', 'opportunity', 'fit_story']
 const fields = {
   education:'Synthetic University', background:'Synthetic lab project', degree_goal:'master',
   subject_goal:'Engineering', destinations:['United Kingdom'], intake_goal:'2027', study_preferences:'', budget:null,
@@ -132,19 +132,19 @@ for (const viewport of [phone, zoomed]) {
     await withReviewFixture(async (page, {requests, reload}) => {
       const controls = page.getByRole('region', {name:'profile review assessment'})
       const history = controls.getByText('Assessment history', {exact:true})
-      const readers = page.getByRole('tablist', {name:'Readers'})
+      const readers = page.getByRole('tablist', {name:'Review perspectives'})
       const panel = page.getByRole('tabpanel')
       const stale = panel.getByText('Saved inputs have changed since this review.')
       const summary = page.getByRole('complementary', {name:'Panel summary'})
-      await button(page, 'Set up a review').press('Enter')
-      assert(await focused(page.locator('#review-assessment-controls')))
+      await page.locator('#review-assessment-controls > summary').press('Enter')
+      assert(await focused(page.locator('#review-assessment-controls > summary')))
       await history.press('Enter')
       await controls.getByRole('alert').filter({hasText:'history could not be read'}).waitFor()
       await button(controls, 'Reload history').press('Enter')
       await stale.waitFor()
       await summary.getByText('Synthetic summary v1').waitFor()
       await page.getByText(/Current profile v2 ·/).waitFor()
-      await readers.getByRole('tab', {name:/Balanced/}).focus()
+      await readers.getByRole('tab', {name:/Evidence/}).focus()
       for (const [key, index] of [['ArrowLeft',3], ['ArrowRight',0], ['ArrowRight',1], ['ArrowRight',2], ['End',3], ['Home',0]]) {
         await page.keyboard.press(key)
         const active = readers.getByRole('tab', {selected:true})
@@ -192,12 +192,13 @@ for (const viewport of [phone, zoomed]) {
       await summary.getByText('Synthetic summary v2').waitFor()
       assert.equal(await stale.count(), 0)
       await reload()
-      await panel.getByText('balanced feedback v2').waitFor()
+      await panel.getByText('sceptical feedback v2').waitFor()
       await panel.getByText(fields.background).waitFor()
+      await page.locator('#review-assessment-controls > summary').press('Enter')
       await history.press('Enter')
       await button(controls, /profile v1 · succeeded · stale/).press('Enter')
       await stale.waitFor()
-      await panel.getByText('balanced feedback v1').waitFor()
+      await panel.getByText('sceptical feedback v1').waitFor()
       await panel.getByText('Earlier research placement').waitFor()
       assert.equal(await panel.getByText(fields.background).count(), 0)
       await page.getByText(/Current profile v2 ·/).waitFor()

@@ -8,12 +8,10 @@
 .sep{color:var(--ink2)}
 .category{font-weight:550;color:var(--ink)}
 .chapterPicker{display:none}
-.instructions,.wren{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet)}
-.guide .instructions h2{margin-bottom:10px;font:600 14px/1.35 Inter,sans-serif;letter-spacing:.01em}
+.wren{padding:16px 18px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--sheet)}
 .wren{background:var(--paper-2);padding:15px 16px;display:flex;flex-direction:column;gap:9px}
 .guide .wren h2{display:flex;align-items:center;gap:8px;font:600 13px/1.3 Inter,sans-serif;color:var(--olive-deep)}
 .wren :global(.companion-art){width:26px;height:26px;border-radius:50%;overflow:hidden}
-.wren blockquote{font:400 14px/1.5 var(--display-font)}
 .wren button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border:1px solid var(--line2);border-radius:var(--r-s);background:var(--sheet);font:500 13px/1.3 Inter,sans-serif;color:var(--ink2);text-align:left}
 .wren button:hover{border-color:var(--olive);color:var(--ink)}
 .guide .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font:400 12px/1.4 Inter,sans-serif;color:var(--ink2)}
@@ -49,10 +47,6 @@
 .row:hover .open svg{transform:translateX(3px)}
 
 .rail{position:sticky;top:88px;display:flex;flex-direction:column;gap:14px}
-.rail .instructions ol{counter-reset:item;display:flex;flex-direction:column}
-.rail .instructions ol li{counter-increment:item;display:grid;grid-template-columns:16px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--line);font:400 13px/1.5 Inter,sans-serif;color:var(--ink2)}
-.rail .instructions ol li:first-child{border-top:0}
-.rail .instructions ol li::before{content:counter(item,decimal-leading-zero);font:500 11px/1.75 var(--display-font);color:var(--ink2)}
 
 
 /* Chapter */

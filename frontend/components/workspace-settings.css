@@ -202,8 +202,23 @@
 .settings-content[data-section=agent] .settings-section{width:100%;border:0;border-radius:0;padding:22px 0;box-shadow:none}
 .settings-content[data-section=agent] .settings-section+.settings-section{border-top:1px solid var(--line)}
 .settings-content[data-section=agent] .settings-layout{display:none}
-.settings-content[data-section=agent] .avatar-studio{min-height:100px;padding:0;background:none;display:flex;align-items:center;justify-content:space-between}
-.settings-content[data-section=agent] .avatar-studio::before{display:none}
+.settings-content[data-section=agent] .avatar-studio {
+  min-height: 136px;
+  padding: 16px;
+  justify-content: space-between;
+  gap: 12px;
+}
+.settings-content[data-section=agent] .avatar-studio::before {
+  background: linear-gradient(90deg, #282624fc, #282624e6 60%, #28262448 88%);
+}
+.settings-content[data-section=agent] .avatar-studio-copy {
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+.settings-content[data-section=agent] .avatar-studio-copy p {
+  margin-top: 6px;
+  font-size: 28px;
+}
 .settings-content[data-section=agent] .studio-character{position:static;width:76px;height:76px;border-radius:50%;object-fit:cover;transform:none}
 .settings-content[data-section=agent] .avatar-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .settings-content[data-section=agent] .avatar-choice-art{width:64px;height:64px;object-fit:cover;margin:14px auto 8px}

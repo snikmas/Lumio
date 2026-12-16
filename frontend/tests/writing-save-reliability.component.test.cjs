@@ -136,7 +136,7 @@ test('outer Home and Profile navigation asks before unmounting a conflicted writ
 test('empty writing desk keeps the approved paper and local margin without sample data',async()=>{
   await scenario(async page=>{
     await page.setViewportSize({width:1450,height:1000})
-    await page.getByRole('heading',{name:'Your statements.',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Statements',exact:true}).waitFor()
     await page.getByRole('heading',{name:'Start your first draft'}).waitFor()
     assert.equal(await button(page,'New draft').count(),1)
     await page.getByRole('textbox',{name:'Draft content',exact:true}).waitFor()
@@ -150,7 +150,7 @@ test('empty writing desk keeps the approved paper and local margin without sampl
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
     await page.evaluate(()=>{document.documentElement.lang='zh-CN'})
     await button(page,'New draft').click()
-    await page.getByRole('heading',{name:'你的申请文稿。',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'申请文稿',exact:true}).waitFor()
     await page.getByRole('textbox',{name:'文稿内容',exact:true}).waitFor()
   },{newDraft:true})
 })

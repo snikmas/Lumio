@@ -140,10 +140,6 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
             </select>
           </div>
           <div className="source-setting-row">
-            <div><h3>{en?'Appearance':'外观'}</h3><p>{en?'A warm, dark workspace.':'当前使用暖色深色主题。'}</p></div>
-            <span>{en?'Ember':'暖夜'}</span>
-          </div>
-          <div className="source-setting-row">
             <div>
               <h3>{en?'Reminder time zone':'提醒时区'}</h3>
               <p>{en?'Change this in reminder settings. Check each official deadline in the institution’s time zone.':'可在提醒设置中更改。请按院校使用的时区核对官方截止时间。'}</p>
@@ -245,7 +241,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
           <div className="avatar-studio-copy">
             <h2 id="settings-appearance">{en?'Your companion':'你的助手'}</h2>
             <p>{t(ASSISTANT_NAME)}</p>
-            <span>{t(avatar.label)}</span>
+            <span>{en?avatar.labelEn:avatar.label}</span>
           </div>
           <CompanionArt avatar={appearance.avatar} variant="welcome" className="studio-character"/>
         </div>
@@ -259,7 +255,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
           <div className="avatar-options">{ASSISTANT_AVATARS.map(option => <label className="avatar-option" key={option.id}>
             <input type="radio" name="assistant-avatar" value={option.id} checked={appearance.avatar === option.id} onChange={() => appearance.selectAvatar(option.id)}/>
             <CompanionArt avatar={option.id} className="avatar-choice-art"/>
-            <span className="avatar-option-label">{option.id===DEFAULT_AVATAR?t(ASSISTANT_NAME):t(option.label)}</span>
+            <span className="avatar-option-label">{option.id===DEFAULT_AVATAR?t(ASSISTANT_NAME):(en?option.labelEn:option.label)}</span>
             <span className="avatar-option-badges">{option.id === DEFAULT_AVATAR && <span className="avatar-default-badge">{t("默认")}</span>}{appearance.avatar === option.id && <span className="avatar-selected-badge">{t("已选择")}</span>}</span>
           </label>)}</div>
           <div className="avatar-preference-footer">

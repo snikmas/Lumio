@@ -40,16 +40,21 @@ const writingBundle = browserBundle(`
   const React=require('react'),{createRoot}=require('react-dom/client')
   const Writing=require('../components/writing-workspace.tsx').default
   const workspace={busy:false,uncertain:false,execute:async task=>{try{await task();return true}catch(error){window.lastWorkspaceError=error.message;return false}}}
-  createRoot(document.getElementById('root')).render(React.createElement(Writing,{workspace,draftId:'${draftId}',onAsk:()=>{}}))
+  function WritingScreen(){
+    const [focusMode,onFocusModeChange]=React.useState(false)
+    return React.createElement(Writing,{workspace,draftId:'${draftId}',onAsk:()=>{},focusMode,onFocusModeChange})
+  }
+  createRoot(document.getElementById('root')).render(React.createElement(WritingScreen))
 `,path.join(root,'tests/assessment-writing-entry.cjs'))
 
-async function scenario(run,{matches=false,writing=false,history=[],historyFailure=false,loseRun=false,failRun=false,width=1280}={}) {
+async function scenario(run,{matches=false,writing=false,history=[],historyFailure=false,loseRun=false,failRun=false,width=1280,setup=true,language='en'}={}) {
   const browser=await chromium.launch({headless:true})
   const state={profileVersion:8,records:structuredClone(history),requests:[],dispatches:0,historyFailure,loseRun,failRun,
     draft:{draft_id:draftId,title:'Synthetic statement',text:'Synthetic text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief:null,brief_version:0}}
   try {
     const page=await browser.newPage({timezoneId:'UTC',viewport:{width,height:1000},serviceWorkers:'block'})
     page.setDefaultTimeout(6000)
+    await page.addInitScript(value=>{if(location.origin==='https://assessment-fixture.invalid')localStorage.setItem('lumio-language',value)},language)
     const errors=[]
     page.on('pageerror',error=>errors.push(error.message))
     await page.route('**/*',async route=>{
@@ -111,9 +116,15 @@ async function scenario(run,{matches=false,writing=false,history=[],historyFailu
       assert.fail(`Unexpected request ${request.method()} ${p}`)
     })
     await page.goto(`https://assessment-fixture.invalid/${matches?'#matches':''}`)
+    await page.evaluate(value=>document.documentElement.lang=value,language)
     const bundle=writing?writingBundle:reviewBundle
     await page.addStyleTag({content:bundle.css})
     await page.addScriptTag({content:bundle.script})
+    if(setup&&!writing&&!matches){
+      const controls=page.locator('#review-assessment-controls')
+      await controls.waitFor()
+      if(!await controls.evaluate(element=>element.open))await controls.locator(':scope > summary').click()
+    }
     await run(page,state)
     assert.deepEqual(errors,[])
   } finally {await browser.close()}
@@ -126,31 +137,74 @@ async function runPreview(page){
   await button(page,'Run assessment').click()
 }
 
-test('Review keeps its portrait panel and summary visible before any assessment without inventing results',async()=>{
+test('Review puts real setup before a compact named selector without inventing results',async()=>{
   await scenario(async(page,state)=>{
-    const readers=page.getByRole('tablist',{name:'Readers'})
+    const readers=page.getByRole('tablist',{name:'Review perspectives'})
     await readers.waitFor()
     assert.equal(await readers.getByRole('tab').count(),4)
-    assert.equal(await readers.getByText('Pending',{exact:true}).count(),4)
+    assert.deepEqual(await readers.getByRole('tab').allTextContents(),['EvidenceLin','StrengthsEli','OpportunitiesNoor','Programme fitFinn'])
+    assert.equal(await readers.getByText('Pending',{exact:true}).count(),0)
     const summary=page.getByRole('complementary',{name:'Panel summary'})
-    await summary.getByRole('heading',{name:'Synthesis',exact:true}).waitFor()
-    await summary.getByText('No review actions recorded yet.',{exact:true}).waitFor()
-    await readers.getByRole('tab',{name:/Sceptical/}).click()
-    await page.getByRole('heading',{name:'Sceptical reader',exact:true}).waitFor()
-    await summary.getByRole('button',{name:'Balanced Pending',exact:true}).click()
-    await page.getByRole('heading',{name:'Balanced reader',exact:true}).waitFor()
-    await button(page,'Set up a review').click()
+    assert.equal(await summary.getByRole('heading',{name:'Synthesis',exact:true}).count(),0)
+    assert.equal(await summary.getByText('No review actions recorded yet.',{exact:true}).count(),0)
+    await page.getByText('Example guidance · no review result',{exact:true}).waitFor()
+    const setup=page.locator('#review-assessment-controls > summary')
+    assert((await setup.boundingBox()).y<(await readers.boundingBox()).y)
+    assert.equal(await button(page,'Preview assessment').isVisible(),false)
+    await readers.getByRole('tab',{name:/Strengths/}).click()
+    await page.getByRole('heading',{name:'What stands out?',exact:true}).waitFor()
+    await readers.getByRole('tab',{name:/Evidence/}).click()
+    await page.getByRole('heading',{name:'What needs proof?',exact:true}).waitFor()
+    assert.equal(await button(page,'Set up a review').count(),0)
+    await setup.click()
     await button(page,'Preview assessment').waitFor()
+    assert.equal(await setup.evaluate(node=>node===document.activeElement),true)
     assert.equal(state.requests.length,0)
     assert.equal(state.dispatches,0)
+  },{setup:false})
+})
+
+test('Review keeps selection and exact preview consent while switching views or closing setup',async()=>{
+  await scenario(async(page,state)=>{
+    await button(page,'Preview assessment').click()
+    await consent(page).check()
+    await page.getByRole('tab',{name:/Opportunities/}).click()
+    for(const tab of ['Analysis','History','Panel'])await button(page,tab).click()
+    assert.equal(await consent(page).isChecked(),true)
+    assert.equal(await page.getByRole('tab',{name:/Opportunities/}).getAttribute('aria-selected'),'true')
+    const setup=page.locator('#review-assessment-controls > summary')
+    await setup.click()
+    assert.equal(await consent(page).isVisible(),false)
+    await setup.click()
+    assert.equal(await consent(page).isChecked(),true)
+    assert.equal(state.dispatches,0)
+    assert.equal(state.requests.length,1)
   })
+})
+
+test('Chinese named perspectives preserve keyboard selection and clearly identify example guidance',async()=>{
+  await scenario(async(page,state)=>{
+    const readers=page.getByRole('tablist',{name:'审阅视角'})
+    await readers.waitFor()
+    assert.deepEqual(await readers.getByRole('tab').allTextContents(),['证据Lin','优势Eli','发展机会Noor','项目契合度Finn'])
+    const active=readers.getByRole('tab',{selected:true})
+    await active.focus()
+    await page.keyboard.press('ArrowRight')
+    assert.equal(await readers.getByRole('tab',{selected:true}).getAttribute('id'),'reader-tab-balanced')
+    await page.getByRole('heading',{name:'亮点在哪里？',exact:true}).waitFor()
+    await page.getByText('示例建议 · 尚无审阅结果',{exact:true}).waitFor()
+    await page.getByText('审阅仅供参考，无法预测录取结果。',{exact:true}).waitFor()
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+    assert.equal(state.requests.length,0)
+    assert.equal(state.dispatches,0)
+  },{setup:false,language:'zh-CN',width:390})
 })
 
 test('Review preserves old source versions, runs only with exact consent, and reruns after a profile edit',async()=>{
   await scenario(async(page,state)=>{
     await page.getByRole('status').filter({hasText:'Profile v4 · succeeded'}).waitFor()
     await page.getByRole('alert').filter({hasText:'assessment is stale'}).waitFor()
-    await page.getByRole('heading',{name:'Balanced reader',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'What needs proof?',exact:true}).waitFor()
     await page.getByRole('article').getByText('Profile v4',{exact:true}).waitFor()
     await page.getByText('Current profile v8 ·',{exact:false}).waitFor()
     await button(page,'Analysis').click()
@@ -223,7 +277,7 @@ test('a running record cannot be dispatched again and interrupted recovery remai
     await page.getByRole('alert').filter({hasText:'Synthetic run was interrupted'}).waitFor()
     assert.equal(state.dispatches,0)
     assert.equal(await button(page,'Preview new assessment').isEnabled(),true)
-  },{history:[record('profile_review',{status:'running'})]})
+  },{setup:false,history:[record('profile_review',{status:'running'})]})
 })
 
 test('history pagination keeps earlier reviews available with their original profile versions',async()=>{
@@ -375,7 +429,6 @@ for (const width of [390, 1440]) {
 
 test('Successful profile review focuses the actual result and preserves the input disclosure',async()=>{
   await scenario(async (page,state)=>{
-    await button(page,'Set up a review').click()
     await button(page,'Preview assessment').click()
     const preview=page.getByRole('region',{name:'Assessment inputs'})
     await preview.getByText(/Confirmed profile/).click()

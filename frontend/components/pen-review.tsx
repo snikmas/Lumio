@@ -15,24 +15,28 @@ import {StudioHeading} from './studio-heading'
 
 const readers = [
   {
-    key:'balanced',name:'Balanced',zh:'综合视角',art:'balanced',
-    question:'What stands out?',questionZh:'亮点在哪里？',
-    tip:'Include your role and the outcome of each project.',tipZh:'写清你在每个项目中的角色和成果。',
-  },
-  {
-    key:'sceptical',name:'Sceptical',zh:'审慎视角',art:'sceptical',
+    key:'sceptical',name:'Lin',role:'Evidence',zh:'证据',art:'lin',
     question:'What needs proof?',questionZh:'哪些说法需要证据？',
-    tip:'Check your grades and dates against your documents.',tipZh:'核对文档中的成绩和日期。',
+    tip:'For each claim about your grades or experience, check the date and find a document or example that supports it.',
+    tipZh:'核对成绩或经历的日期，并为每项说法找到支持它的文档或实例。',
   },
   {
-    key:'opportunity',name:'Opportunity',zh:'机会视角',art:'opportunity',
-    question:'What comes next?',questionZh:'下一步有哪些可能？',
-    tip:'Mention a skill you want to develop further.',tipZh:'写下一项你想继续提升的技能。',
+    key:'balanced',name:'Eli',role:'Strengths',zh:'优势',art:'eli',
+    question:'What stands out?',questionZh:'亮点在哪里？',
+    tip:'Choose a project where you made a decision. Describe your part and what changed because of it.',
+    tipZh:'选择一个你参与决策的项目，说明你的角色，以及这个决定带来的变化。',
   },
   {
-    key:'fit_story',name:'Fit and story',zh:'契合与叙事',art:'fit',
+    key:'opportunity',name:'Noor',role:'Opportunities',zh:'发展机会',art:'noor',
+    question:'What could you build on?',questionZh:'你可以在哪些方面继续成长？',
+    tip:'Name one skill you want to develop and an opportunity in the programme that would help you practise it.',
+    tipZh:'写下一项你想提升的技能，以及该项目中帮助你练习这项技能的机会。',
+  },
+  {
+    key:'fit_story',name:'Finn',role:'Programme fit',zh:'项目契合度',art:'finn',
     question:'Why this programme?',questionZh:'为什么选择这个项目？',
-    tip:'Connect a past experience to your study goals.',tipZh:'说明过去的经历如何影响你的学习目标。',
+    tip:'Connect a specific course or research group to something you have already tried and want to explore further.',
+    tipZh:'将具体课程或研究团队与你已有的尝试及未来想深入探索的方向联系起来。',
   },
 ] as const
 
@@ -42,6 +46,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   const en=currentLanguage()==='en'
   const [tab,setTab]=useState<'analysis'|'panel'|'history'>('panel')
   const [reader,setReader]=useState(0)
+  const [setupOpen,setSetupOpen]=useState(false)
   const [profile,setProfile]=useState<ProfileData|null>(null)
   const [review,setReview]=useState<Assessment|null>(null)
   const [readError,setReadError]=useState(false)
@@ -50,6 +55,10 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
     void api('/profile', responses.ProfileDataSchema).then(value=>{if(alive)setProfile(value)}).catch(()=>{if(alive)setReadError(true)})
     return()=>{alive=false}
   },[])
+
+  useEffect(()=>{
+    if(review&&review.status!=='succeeded')setSetupOpen(true)
+  },[review])
 
   const results = useRef<HTMLDivElement>(null)
   const showReview = useCallback(() => {
@@ -92,28 +101,39 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   return <section className={`page-content ${styles.wrap}`}>
     <nav className={styles.subnav} aria-label={en?'Review sections':'审阅栏目'}>
       {([['analysis','Analysis','分析',<Activity size={14} key="a"/>],['panel','Panel','多角度审阅',<UsersRound size={14} key="p"/>],['history','History','历史',<History size={14} key="h"/>]] as const).map(([value,label,zh,icon])=>
-        <button key={value} aria-current={tab===value?'page':undefined} onClick={()=>setTab(value)}>{icon}<span>{en?label:zh}</span></button>)}
+        <button key={value} aria-current={tab===value?'page':undefined} onClick={()=>{setTab(value);if(value==='history')setSetupOpen(true)}}>{icon}<span>{en?label:zh}</span></button>)}
     </nav>
+    <StudioHeading
+      title={tab==='history'?(en?'Review history':'审阅历史'):(en?'Profile review':'资料审阅')}
+      deck={en?'Preview your profile and approve what you share before each review.':'每次审阅前，请先预览资料并确认授权。'}
+      metric={profile?`v${review?.source_versions.profile??profile.version}`:'—'}
+      detail={en?'profile version':'资料版本'}
+    />
+    <details className={styles.controls} id="review-assessment-controls" open={setupOpen}
+      onToggle={event=>setSetupOpen(event.currentTarget.open)}>
+      <summary className={styles.setupSummary}>
+        <span>{en?`${recorded} facts · ${documents} documents`:`${recorded} 项事实 · ${documents} 份文档`}</span>
+        <b>{tab==='history'?(en?'Review setup and history':'审阅设置与历史'):(en?'Set up review':'准备审阅')} <ArrowRight size={15}/></b>
+      </summary>
+      <div className={styles.setupBody}>
+        <p className={styles.recordMeta}>{en?`Current profile v${profileVersion} · ${recorded} recorded facts · ${documents} documents`:`当前资料 v${profileVersion} · 已记录 ${recorded} 项事实 · ${documents} 份文档`}</p>
+        {readError&&<p role="alert">{en?'Your current profile could not be read. Assessment versions below refer to their saved inputs.':'暂时无法读取当前资料。下方评估版本对应其已保存的输入。'}</p>}
+        <AssessmentPanel key="profile_review" kind="profile_review" historyFirst={tab==='history'} profileVersion={profile?.version} showResult={false} onSelected={setReview} onShowReview={showReview}/>
+      </div>
+    </details>
+    {readError&&!setupOpen&&<p role="alert">{en?'Your current profile could not be read. Open setup to check the saved inputs.':'暂时无法读取当前资料。请打开审阅设置，核对已保存的输入。'}</p>}
     {tab==='panel'&&<>
-      <StudioHeading
-        title={en?'Profile review':'资料审阅'}
-        deck={en?'Compare four perspectives on your profile.':'从四个角度审阅你的资料。'}
-        metric={profile?`v${review?.source_versions.profile??profile.version}`:'—'}
-        detail={en?'profile version':'资料版本'}
-      />
-      <div className={styles.switcher} role="tablist" aria-label={en?'Readers':'读者'}>
+      <div className={styles.selectorHeading}><b>{en?'AI perspectives':'AI 审阅视角'}</b></div>
+      <div className={styles.switcher} role="tablist" aria-label={en?'Review perspectives':'审阅视角'}>
         {readers.map((item,index)=>{
           const assessed=saved?.readers.some(entry=>entry.perspective===item.key)
           return <button key={item.key} role="tab" id={`reader-tab-${item.key}`}
             aria-selected={reader===index} aria-controls="review-reader-panel" tabIndex={reader===index?0:-1}
             onClick={()=>setReader(index)} onKeyDown={event=>moveReader(event,index)}>
-            <span className={styles.frame}><img src={`/workspace/art/reader-${item.art}.webp`} alt=""/></span>
+            <span className={styles.frame}><img src={`/workspace/art/${item.art}.webp`} alt=""/></span>
             <span className={styles.tileText}>
-              <b className={styles.tileName}>{en?item.name:item.zh}</b>
-              <small className={styles.tileQuestion}>{en?item.question:item.questionZh}</small>
-              <span className={styles.tileVerdict} data-state={assessed?'assessed':'empty'}>
-                <i/>{assessed?(en?'Assessed':'已评估'):(en?'Pending':'待评估')}
-              </span>
+              <b className={styles.tileName}>{en?item.role:item.zh}</b>
+              <small className={styles.tileQuestion}>{item.name}{assessed?(en?' · Reviewed':' · 已审阅'):''}</small>
             </span>
           </button>
         })}
@@ -123,15 +143,14 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
           className={styles.readerMain} tabIndex={0}>
           <article id="review-reader-article">
             <div className={styles.readerHead}>
-              <img src={`/workspace/art/reader-${readers[reader].art}.webp`} alt=""/>
               <div className={styles.nameBlock}>
-                <h2>{en?`${readers[reader].name} reader`:`${readers[reader].zh}读者`}</h2>
+                <p className={styles.byline}>{readers[reader].name} · {en?readers[reader].role:readers[reader].zh} · {en?'AI perspective':'AI 审阅视角'}</p>
+                <h2>{en?readers[reader].question:readers[reader].questionZh}</h2>
                 {review&&<div className={styles.readerMeta}>
                   <span>{en?`Profile v${review.source_versions.profile}`:`资料 v${review.source_versions.profile}`}</span>
                   {review.created_at&&<><i/><span>{new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long',year:'numeric'}).format(new Date(review.created_at))}</span></>}
                 </div>}
               </div>
-              <span className={styles.stamp}>{en?'Current record':'当前记录'}<b>{en?`${recorded} facts · ${documents} documents`:`${recorded} 项事实 · ${documents} 份文档`}</b></span>
             </div>
             {saved&&stale&&<p className={styles.stale}>
               {en?'Saved inputs have changed since this review.':'审阅后，已保存的资料有更新。'}
@@ -156,40 +175,28 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
                   :<p className={styles.muted}>{en?'None recorded.':'尚未记录疑问。'}</p>}
               </section>
             </>:<section className={styles.section}>
-              <span className={styles.k}>{en?'Before review':'审阅前'}</span>
+              <span className={styles.k}>{saved?(en?'No saved result for this perspective':'此视角暂无已保存结果'):(en?'Example guidance · no review result':'示例建议 · 尚无审阅结果')}</span>
               <p>{en?readers[reader].tip:readers[reader].tipZh}</p>
             </section>}
-            <div className={styles.readerEnd}>
-              <span>{en?'Preview your profile and give consent before each run.':'每次审阅前，请先预览资料并确认授权。'}</span>
+            {saved && <div className={styles.readerEnd}>
               <button type="button" onClick={()=>{
+                setSetupOpen(true)
                 const controls=document.getElementById('review-assessment-controls')
                 controls?.scrollIntoView({block:'start'})
-                controls?.focus({preventScroll:true})
-              }}>{saved?(en?'Run the panel again':'再次运行审阅'):(en?'Set up a review':'准备审阅')}<ArrowRight size={13}/></button>
-            </div>
+                controls?.querySelector('summary')?.focus({preventScroll:true})
+              }}>{en?'Run the panel again':'再次运行审阅'}<ArrowRight size={13}/></button>
+            </div>}
           </article>
         </div>
         <aside className={styles.compareStrip} aria-label={en?'Panel summary':'审阅概览'}>
-          <section className={styles.railCard}>
-            <div className={styles.railHead}><h3>{en?'All four readers':'四位读者'}</h3><span>{saved?.readers?.length??0} {en?'read':'已阅读'}</span></div>
-            {readers.map((item,index)=>{
-              const found=saved?.readers?.find(entry=>entry.perspective===item.key)
-              return <button type="button" key={item.key} className={styles.verdictRow} onClick={()=>{setReader(index);showReview()}} aria-pressed={reader===index}>
-                <img src={`/workspace/art/reader-${item.art}.webp`} alt=""/>
-                <b>{en?item.name:item.zh}</b>
-                <span data-state={found?'assessed':'empty'}><i/>{found?(en?'Read':'已阅读'):(en?'Pending':'待评估')}</span>
-              </button>
-            })}
-          </section>
-          <section className={styles.railCard}>
+          {saved?.summary&&<section className={styles.railCard}>
             <div className={styles.railHead}><h3>{en?'Synthesis':'综合结论'}</h3></div>
-            {saved?.summary?<blockquote>{saved.summary}</blockquote>
-              :<p className={styles.note}>{en?'See where readers agree and disagree after a review.':'审阅后可查看各位读者的共识与分歧。'}</p>}
-          </section>
-          <section className={styles.railCard}>
-            <div className={styles.railHead}><h3>{en?'Next steps':'下一步'}</h3><span>{saved?.actions?.length??0}</span></div>
-            {saved?.actions?.length?<ul className={styles.nextActions}>{saved.actions.map((action,index)=><li key={index}><i/>{action}</li>)}</ul>:<p className={styles.note}>{en?'No review actions recorded yet.':'尚无已记录的审阅行动。'}</p>}
-          </section>
+            <blockquote>{saved.summary}</blockquote>
+          </section>}
+          {Boolean(saved?.actions?.length)&&<section className={styles.railCard}>
+            <div className={styles.railHead}><h3>{en?'Next steps':'下一步'}</h3></div>
+            <ul className={styles.nextActions}>{saved?.actions.map((action,index)=><li key={index}><i/>{action}</li>)}</ul>
+          </section>}
           <section className={styles.wren}>
             <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
             <blockquote>{en?'Check each opinion against the evidence.':'对照证据查看每位读者的判断。'}</blockquote>
@@ -203,8 +210,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
     </>}
 
     {tab==='analysis'&&<>
-      <header className={styles.head}><h1>{en?'Profile review':'资料审阅'}</h1>
-        <p>{review?(en?`Selected assessment reads profile v${review.source_versions.profile} · ${review.status}`:`所选评估读取资料 v${review.source_versions.profile} · ${assessmentStatus(review.status)}`):(en?'No saved assessment selected':'尚未选择已保存的评估')}</p>
+      <header className={styles.head}><p>{review?(en?`Selected assessment reads profile v${review.source_versions.profile} · ${review.status}`:`所选评估读取资料 v${review.source_versions.profile} · ${assessmentStatus(review.status)}`):(en?'No saved assessment selected':'尚未选择已保存的评估')}</p>
         </header>
       <section className={styles.synthesis}>
         <h2>{saved?.summary?(en?'Synthesis':'综合结论'):(en?'No synthesis yet':'尚无综合结论')}</h2>
@@ -226,23 +232,15 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
     </>}
 
     {tab==='history'&&<>
-      <header className={styles.head}><h1>{en?'Review history':'审阅历史'}</h1></header>
       <section className={styles.synthesis}>
         {review?<div className={styles.historyRow}>
           <b>{en?'Profile':'个人资料'} v{review.source_versions.profile} · {assessmentStatus(review.status)}{stale ? (en?' · stale':' · 已过期') : ''}</b>
           <p>{review.created_at?new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long',year:'numeric'}).format(new Date(review.created_at)):(en?'Undated review':'未记录日期')}</p>
           <span>{saved?.readers?.length??0} {en?'readers':'位读者'}</span>
         </div>:<><h2>{en?'Select a saved review':'选择已保存的审阅'}</h2>
-          <p>{en?'Choose an entry from Assessment history below.':'请从下方的评估历史中选择一项。'}</p></>}
+          <p>{en?'Choose an entry from Assessment history in the setup above.':'请从上方审阅设置中的评估历史选择一项。'}</p></>}
         <button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>
       </section>
     </>}
-    <div className={styles.controls} id="review-assessment-controls" tabIndex={-1}>
-      <p className={styles.recordMeta}>{en?`Current profile v${profileVersion} · ${recorded} recorded facts · ${documents} documents`:`当前资料 v${profileVersion} · 已记录 ${recorded} 项事实 · ${documents} 份文档`}</p>
-      {readError&&<p role="alert">{en?'Your current profile could not be read. Assessment versions below refer to their saved inputs.':'暂时无法读取当前资料。下方评估版本对应其已保存的输入。'}</p>}
-      {tab==='panel'&&<button className={styles.ghost} onClick={onWriting}>{en?'Open writing workspace':'打开写作工作区'}</button>}
-      <AssessmentPanel key="profile_review" kind="profile_review" historyFirst={tab==='history'} profileVersion={profile?.version} showResult={false} onSelected={setReview} onShowReview={showReview}/>
-    </div>
-
   </section>
 }

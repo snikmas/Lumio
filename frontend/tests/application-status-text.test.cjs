@@ -28,3 +28,18 @@ test('known preparation phases and stages are localized without inventing unknow
   assert.equal(preparationStateText('custom provider stage'), 'custom provider stage')
   assert.equal(preparationStateText('toString'), 'toString')
 })
+
+test('saved and new HIT records distinguish applying, holding and accepting awards in both languages', () => {
+  const legacy = 'No separate ban on accepting other awards is evidenced. Applying simultaneously and receiving multiple scholarships are distinct restrictions; accepting requires review before any overlapping benefits.'
+  const current = 'HIT prohibits simultaneous scholarship applications and receiving multiple scholarships. Duplicate applications cancel admission. Check with HIT before accepting another offer.'
+  assert.match(applicationStatusText(legacy), /同时申请.*同时享受.*接受.*确认/)
+  assert.equal(applicationStatusText(legacy), applicationStatusText(current))
+  global.document.documentElement.lang = 'en'
+  try {
+    assert.equal(applicationStatusText(legacy), current)
+    assert.equal(applicationStatusText(current), current)
+    assert.equal(applicationStatusText('Source says ' + legacy), 'Source says ' + legacy)
+  } finally {
+    global.document.documentElement.lang = 'zh-CN'
+  }
+})

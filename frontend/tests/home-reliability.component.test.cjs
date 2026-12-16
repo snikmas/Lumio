@@ -7,16 +7,16 @@ const F=require('./navigation-catalogue-fixture.cjs')
 const bundle=browserBundle(`
   const React=require('react'),{createRoot}=require('react-dom/client')
   const Home=require('../components/pen-home.tsx').default,{useHomeJourney}=require('../lib/home-journey.ts')
-  function App(){const journey=useHomeJourney(),[selected,setSelected]=React.useState(null)
-    return React.createElement(Home,{workspace:{connection:{mode:'fixture'},chat:null},journey,selectedApplicationId:selected,
+  function App(){const journey=useHomeJourney(),[selected,setSelected]=React.useState(null),[tourRequested,requestTour]=React.useState(false)
+    return React.createElement(React.Fragment,{},React.createElement('nav',{'aria-label':'Sidebar'},React.createElement('button',{onClick:()=>requestTour(true)},'Quick tour')),React.createElement(Home,{tourRequested,onTourOpened:()=>requestTour(false),introduction:window.introductionFixture?React.createElement('p',{},'First visit starters'):undefined,workspace:{connection:{mode:'fixture'},chat:null},journey,selectedApplicationId:selected,
       onSelectApplication:setSelected,onOpenAction:(...args)=>{window.opened.push(args);return true},
-      onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:()=>true,onOpenFunding:()=>true,onAsk:()=>{}})}
+      onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:()=>true,onOpenFunding:()=>true,onAsk:()=>{}}))}
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(__dirname,'home-reliability-entry.cjs'))
 const profile={version:1,documents:[],fields:{education:'',background:'',degree_goal:null,subject_goal:'',destinations:[],intake_goal:'',study_preferences:'',budget:null}}
 function application(overrides={}){return {...F.journeyRecord(structuredClone(F.firstApplication)),...overrides}}
 function plan(app,overrides={}){return {application_id:app.application_id,version:app.version,target:app.target,deadline:null,deadline_needs_review:false,deadline_source_needs_review:false,deadline_source:null,next_action:{description:'Check the plan source requirements',reason:'The official source needs review',blocker:null},blocker_count:0,...overrides}}
-async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[]}={}){
+async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],introduction=false}={}){
   const browser=await chromium.launch({headless:true}),errors=[],gates=new Map(),failed=new Set(fail)
   for(const endpoint of hold){let release;const promise=new Promise(resolve=>{release=resolve});gates.set(endpoint,{promise,release})}
   try{
@@ -34,7 +34,7 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+p)
     })
-    async function mount(){await page.goto('https://home.example.invalid/');await page.evaluate(()=>{window.opened=[]});await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
+    async function mount(){await page.goto('https://home.example.invalid/');await page.evaluate(value=>{window.opened=[];window.introductionFixture=value},introduction);await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
     await mount();await run({page,failed,gates,mount});assert.deepEqual(errors,[])
   }finally{for(const gate of gates.values())gate.release();await browser.close()}
 }
@@ -43,10 +43,9 @@ const states={not_submitted:'Not submitted',simulated_success:'Simulation only',
 for(const [state,label] of Object.entries(states))test(`Home honestly presents ${state}`,{timeout:20000},async()=>{
   const app=application({stage:'waiting',tasks:[],submission:{state,provenance:state==='institution_acknowledged'?'institution_receipt_entered_by_applicant':state==='applicant_reported'||state==='outcome_unknown'?'applicant_report':'fixture',receipt:state==='institution_acknowledged'?'Entered receipt':null,recorded_at:F.checkedAt}})
   await inHome(async({page})=>{
-    await page.getByRole('region',{name:'Application attention and dates'}).getByText(new RegExp(label)).waitFor()
+    await page.getByRole('region',{name:'Application overview'}).getByText(new RegExp(label)).waitFor()
     const row=submitRow(page);assert.equal(await row.getAttribute('data-state'),state==='institution_acknowledged'?'done':'active')
     assert(!(await page.locator('body').innerText()).includes('1 of 1 application submitted'))
-    await row.getByRole('button',{name:'Continue this step',exact:true}).waitFor()
     await row.getByRole('button',{name:/Submit and track/}).click();const checklist=page.getByRole('region',{name:'Current step checklist'})
     await checklist.getByRole('listitem').filter({hasText:label}).waitFor()
     if(state==='outcome_unknown')await checklist.getByText(/Check the official application record before retrying/).waitFor()
@@ -60,7 +59,7 @@ test('fixture receipt and missing submission never count as a real receipt acros
     assert.equal(await submitRow(page).getAttribute('data-state'),'active');await submitRow(page).getByRole('button',{name:/Submit and track/}).click()
     await page.getByText(/0 institution receipts entered by applicant/).waitFor();if(!reload)await mount()
   }},{applications:[app]})
-  await inHome(async({page})=>{await page.getByRole('region',{name:'Application attention and dates'}).getByText(/Not submitted/).waitFor()},{applications:[application({stage:'submit',submission:null})]})
+  await inHome(async({page})=>{await page.getByRole('region',{name:'Application overview'}).getByText(/Not submitted/).waitFor()},{applications:[application({stage:'submit',submission:null})]})
 })
 test('selected task wins over document gaps and opens its exact requirement; mixed applications remain independent',{timeout:20000},async()=>{
   const first=application({stage:'waiting',tasks:[],submission:{state:'institution_acknowledged',provenance:'institution_receipt_entered_by_applicant',receipt:'Manual receipt',recorded_at:F.checkedAt}})
@@ -68,13 +67,13 @@ test('selected task wins over document gaps and opens its exact requirement; mix
   await inHome(async({page})=>{
     const select=page.getByRole('combobox',{name:'Active application',exact:true});await select.selectOption('second')
     await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor();await page.getByRole('button',{name:'Continue my application',exact:true}).click()
-    assert.deepEqual(await page.evaluate(()=>window.opened),[['second','transcript-id']]);assert.match(await page.locator('blockquote').innerText(),/Provide the transcript/)
+    assert.deepEqual(await page.evaluate(()=>window.opened),[['second','transcript-id']])
     assert.notEqual(await submitRow(page).getAttribute('data-state'),'done');await select.selectOption(first.application_id);assert.equal(await submitRow(page).getAttribute('data-state'),'done');await submitRow(page).getByRole('button',{name:/Submit and track/}).click();await select.selectOption('second');await page.getByRole('heading',{name:'Provide the transcript',exact:true}).waitFor()
   },{applications:[first,second],width:390})
 })
 test('submission-review tasks and overdue follow-ups remain visible and actionable',{timeout:20000},async()=>{
   const app=application({stage:'submit',tasks:[{kind:'submission_review',requirement_id:null,text:'Review this package before submitting'}]})
-  await inHome(async({page})=>{await page.getByRole('heading',{name:'Review this package before submitting',exact:true}).waitFor();assert.match(await page.locator('blockquote').innerText(),/Review this package/)},{applications:[app]})
+  await inHome(async({page})=>{await page.getByRole('heading',{name:'Review this package before submitting',exact:true}).waitFor()},{applications:[app]})
   app.stage='waiting';app.tasks=[];app.follow_up_at='2026-12-10'
   await inHome(async({page})=>{await page.getByRole('heading',{name:'Follow up with the institution',exact:true}).waitFor();await page.getByRole('region',{name:'Application attention and dates'}).getByText(/Personal follow-up.*Overdue/).waitFor();await page.getByRole('button',{name:'Continue my application',exact:true}).click();assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,undefined]])},{applications:[app]})
 })
@@ -120,7 +119,7 @@ test('one application shows its action once above the roadmap and opens the exac
     await page.getByRole('heading',{name:'Supply your transcript',exact:true}).waitFor()
     assert.equal(await overview.getByText(/Supply your transcript/).count(),0)
     assert.equal(await page.getByRole('combobox',{name:'Active application'}).count(),0)
-    await overview.getByRole('button').click()
+    await page.getByRole('button',{name:'Continue my application',exact:true}).click()
     assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'transcript']])
   },{applications:[app],width:320})
 })
@@ -210,8 +209,40 @@ test('Home replays the quick tour with an existing application and preserves its
     await page.getByRole('button',{name:'Quick tour',exact:true}).click()
     await page.getByRole('heading',{name:'Welcome to Lumio'}).waitFor()
     await page.getByRole('button',{name:'Skip tour',exact:true}).click()
+    assert.ok(await page.getByRole('navigation',{name:'Sidebar'}).getByRole('button',{name:'Quick tour',exact:true}).evaluate(element=>element===document.activeElement))
     await page.getByRole('heading',{name:'Review the programme essay',exact:true}).waitFor()
     await page.getByRole('button',{name:'Continue my application',exact:true}).click()
     assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'essay-id']])
   },{applications:[app]})
+})
+
+test('returning Home presents one next action before optional roadmap detail at phone width',async()=>{
+  const app=application({tasks:[{kind:'requirement',requirement_id:'transcript',text:'Supply your transcript'}]})
+  await inHome(async({page})=>{
+    const action=page.getByRole('heading',{name:'Supply your transcript',exact:true})
+    await action.waitFor()
+    const route=page.getByRole('region',{name:'Your route'})
+    assert.ok(await action.evaluate((element)=>Boolean(element.compareDocumentPosition(document.querySelector('[aria-label="Your route"]'))&Node.DOCUMENT_POSITION_FOLLOWING)))
+    assert.equal(await page.getByText('Supply your transcript',{exact:true}).count(),1)
+    assert.equal(await page.getByText('One step at a time',{exact:true}).count(),0)
+    assert.equal(await page.getByText('Good evening',{exact:false}).count(),0)
+    assert.equal(await page.getByRole('button',{name:'Quick tour',exact:true}).count(),1,'Only sidebar replay remains')
+    const checklist=page.getByRole('region',{name:'Current step checklist'})
+    assert.equal(await checklist.locator('details').evaluate(element=>element.open),false)
+    await route.getByRole('button',{name:/Build profile/}).click()
+    assert.equal(await checklist.locator('details').evaluate(element=>element.open),true)
+    await checklist.locator('summary').click()
+    assert.equal(await checklist.locator('details').evaluate(element=>element.open),false)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  },{applications:[app],width:320})
+})
+
+
+test('an empty profile never makes an existing application a first visit',async()=>{
+  const app=application({tasks:[{kind:'requirement',requirement_id:'essay',text:'Prepare the named essay'}]})
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'Prepare the named essay',exact:true}).waitFor()
+    assert.equal(await page.getByText('First visit starters',{exact:true}).count(),0)
+    assert.equal(await page.getByRole('heading',{name:'Welcome to Lumio',exact:true}).count(),0)
+  },{applications:[app],introduction:true})
 })

@@ -32,7 +32,10 @@ module.exports.browserBundle = (entry, filename, {sourceRoot = root, overrides =
     if (modules.has(file)) return
     modules.set(file, '')
     let code
-    if (file.endsWith('.css')) {
+    if (file.endsWith('.css') && !file.endsWith('.module.css')) {
+      styles.push(fs.readFileSync(file, 'utf8'))
+      code = 'module.exports = {}'
+    } else if (file.endsWith('.module.css')) {
       const prefix = 'fixture_' + createHash('sha256').update(path.relative(sourceRoot, file)).digest('hex').slice(0, 8)
       const css = postcss([localCss(), scopeCss({generateScopedName: name => `${prefix}_${name}`})])
         .process(fs.readFileSync(file, 'utf8'), {from: file}).sync().root

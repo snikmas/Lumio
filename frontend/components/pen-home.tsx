@@ -2,7 +2,7 @@
 
 import * as responses from '@/lib/response-schemas'
 
-import {ArrowRight,CalendarDays,Check,Files,Lock} from 'lucide-react'
+import {ArrowRight,CalendarDays,Check,Lock} from 'lucide-react'
 import CompanionArt from './companion-art'
 import {QuickTour,useQuickTour} from './first-visit-tour'
 import {useEffect,useRef,useState,type ReactNode} from 'react'
@@ -20,7 +20,6 @@ import {api} from '@/lib/workspace-api'
 import {profileFactValues, profileCompleteness, type ProfileData} from '@/lib/profile-editor'
 import {profileIntent} from '@/lib/profile-intent'
 import {money} from '@/lib/opportunity-facts'
-import {applicantName,defaultApplicantName,firstName} from '@/lib/applicant-name'
 import styles from './pen-home.module.css'
 
 const readPlans=()=>api('/plan',responses.PlanItemListSchema)
@@ -91,15 +90,17 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const [today,setToday]=useState<Date|null>(null)
   const [profile,setProfile]=useState<ProfileData|null>(null)
   const [profileState,setProfileState]=useState<'loading'|'ready'|'error'>('loading')
-  const [name,setName]=useState(defaultApplicantName)
   const [picked,setPicked]=useState<StopKey|null>(null)
+  const [checklistOpen,setChecklistOpen]=useState(false)
   const phaseRef=useRef<HTMLElement|null>(null)
+  const homeHeading=useRef<HTMLHeadingElement>(null)
+  const tourReturnTo=useRef<HTMLElement|null>(null)
+  useEffect(()=>{if(tourRequested&&document.activeElement instanceof HTMLElement)tourReturnTo.current=document.activeElement},[tourRequested])
 
   useEffect(()=>{setPicked(null)},[selectedApplicationId])
 
   useEffect(()=>{
     setToday(new Date())
-    setName(applicantName())
     const timer=window.setInterval(()=>setToday(new Date()),60000)
     return()=>window.clearInterval(timer)
   },[])
@@ -158,7 +159,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const noDates=journey.status==='ready'&&!planPending&&!plans.error&&!savedPending&&!savedFailed
     &&personalDates.length===0&&!nextEvent
   const activePlan=(plans.data??[]).find(item=>item.application_id===activeApp?.application_id)
-  const nextAction=activeApp?homeNextAction(activeApp,activePlan,day):null
   const recommended=homeRecommendation(journey.applications,plans.data??[],day)
   const recommendedAction=recommended?homeNextAction(recommended,(plans.data??[]).find(item=>item.application_id===recommended.application_id),day):null
   const recommendedDate=personalDates.find(event=>event.applicationId===recommended?.application_id&&event.confirmed&&(recommended?.stage!=='waiting'||event.kind==='follow_up'))
@@ -167,9 +167,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const overviewSavedPending=savedPending||(universities.loading&&universities.data===null)
   const overviewSavedFailed=savedFailed||Boolean(universities.error)
   const staleCount=savedRows.filter(row=>row.stale).length
-
-  const hour=today?.getHours()??9
-  const greeting=hour<12?(en?'Good morning':'早上好'):hour<18?(en?'Good afternoon':'下午好'):(en?'Good evening':'晚上好')
 
   // Facts come from the profile's own field list; evidence is counted separately.
   const fields=profile?.fields??null
@@ -196,7 +193,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const submissionViews=journey.applications.map(a=>homeSubmission(a.submission))
   const receiptCount=submissionViews.filter(view=>view.receipt).length
   const reportCount=submissionViews.filter(view=>view.reported).length
-  const undatedCount=savedRows.filter(row=>!row.deadlines.length).length
   const budgetText=intent?.budget?`${money({amount:String(intent.budget.amount),currency:intent.budget.currency})} ${en?'a year':'每年'}`:null
 
   const activeIndex=activeApp?drawnIndex[activeApp.stage]:savedProgrammeCount>0?(profileOpen?1:2):0
@@ -327,21 +323,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const displayIndex=stopOrder.indexOf(displayKey)
   const phase=phaseFor(displayKey)
 
-  const documentInsight=readNote??(evidence===0&&savedRows.length
-    ?(en?`${savedRows.length} saved ${savedRows.length===1?'option has':'options have'} no supporting document linked. Eligibility checks stay limited until one is.`
-      :`已收藏的 ${savedRows.length} 个选项都没有关联佐证文档，在补上之前资格核对仍然有限。`)
-    :null)
-  const undatedInsight=!documentInsight&&undatedCount>0
-    ?(en?`The deadline list excludes ${undatedCount} saved ${undatedCount===1?'record':'records'} without verified dates.`
-      :`已收藏的 ${savedRows.length} 个记录中有 ${undatedCount} 个没有已核对的截止日期，因此不会出现在截止列表里。`)
-    :null
-  const insight=(journeyFailed||journeyPending?readNote:null)
-    ??(nextAction?`${nextAction.text.replace(/[.]$/, '')}. ${nextAction.reason}`:null)
-    ??(overdueDates.length?`${overdueDates.length} overdue application dates or follow-ups need checking.`:null)
-    ??(nextPersonal?`${nextPersonal.kind==='follow_up'?'Follow-up':'Application deadline'}: ${nextPersonal.name} · ${longDate(nextPersonal.date)}.`:null)
-    ??documentInsight??undatedInsight
-    ??(en?'No pending tasks. Check Plan for details.':'已读取的记录中没有待办事项，请在规划页核对申请详情。')
-
   const dateLine=today?new Intl.DateTimeFormat(en?'en-GB':'zh-CN',{weekday:'long',day:'numeric',month:'long'}).format(today):''
   const applicationsRef=useRef<HTMLElement>(null)
   const datesRef=useRef<HTMLElement>(null)
@@ -360,16 +341,14 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
     ?{label:en?'Continue my application':'继续申请',run:()=>onOpenAction(recommended.application_id,recommendedAction?.requirementId)}
     :phase.cta
 
-  const welcome=profileState==='ready'&&!factsDone&&!picked&&!savedOptionCount&&!overviewSavedPending&&!overviewSavedFailed&&introduction
+  const welcome=journey.status==='ready'&&!journey.applications.length&&profileState==='ready'&&!factsDone&&!picked&&!savedOptionCount&&!overviewSavedPending&&!overviewSavedFailed&&introduction
   const tour=useQuickTour(Boolean(welcome),tourRequested,onTourOpened)
-  const tourButton=useRef<HTMLButtonElement>(null)
   return <div className={styles.home}>
     <header className={styles.head}>
       <div className={styles.headCopy}>
-        <h1>{en?'My roadmap':'我的路线图'}</h1>
-        <p className={styles.greeting}>{greeting}{name?`${en?', ':'，'}${firstName(name)}`:''}{en?'.':'。'}</p>
+        <h1 ref={homeHeading} tabIndex={-1}>{en?'My roadmap':'我的路线图'}</h1>
         <div className={styles.summary}>
-          <button className={styles.quiet} onClick={()=>{phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
+          <button className={styles.quiet} onClick={()=>{setChecklistOpen(true);phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
             {recommended&&recommended.application_id!==activeApp?.application_id?(en?'Selected roadmap checklist':'所选路线图清单'):(en?`${checklistLabels[displayKey][0]} checklist`:`${checklistLabels[displayKey][1]}清单`)}
           </button>
           {!welcome&&<>
@@ -387,21 +366,40 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         </div>
       </div>
       <div className={styles.date}><span>{dateLine}</span>
-        <button ref={tourButton} className={styles.quiet} onClick={tour.replay}>{en?'Quick tour':'快速导览'}</button>
         {staleCount>0?<button className={styles.refresh} onClick={refreshResults}>{en?`Refresh ${staleCount} ${staleCount===1?'result':'results'}`:`刷新 ${staleCount} 条结果`}</button>:null}
       </div>
     </header>
 
-    {tour.visible&&<QuickTour key={tour.revision} english={en} onClose={()=>{tour.dismiss();tourButton.current?.focus()}}/>}
+    {tour.visible&&<QuickTour key={tour.revision} english={en} onClose={()=>{tour.dismiss();(tourReturnTo.current?.getClientRects().length?tourReturnTo.current:homeHeading.current)?.focus()}}/>}
 
     {(journeyFailed||plans.error||savedFailed)&&<div role="alert" className={styles.card}><p>{journeyFailed?'Could not load your application progress.':'Part of your workspace could not be read.'} The next action or deadline list may be incomplete.</p><button className={styles.ghost} onClick={()=>{journey.refresh();void plans.load();void saved.load()}}>Try again</button></div>}
 
 
     <div className={styles.grid}>
       {welcome&&<div className={styles.starters}>{welcome}</div>}
+      {!welcome&&<section className={styles.hero} aria-labelledby="home-hero-title">
+        <div className={styles.heroCopy}>
+          <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&recommended?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
+          <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&recommendedAction?recommendedAction.text:headline[displayKey]}</h2>
+          <p className={styles.heroBody}>{finishedOnly&&!picked?(en?'Your results are below. You can start another application.':'结果保留在下方。你可以开始新的申请。'):showingAction?`${recommendedAction.reason}${recommendedDate?` · ${recommendedDate.kind==='follow_up'?(en?'Follow-up':'跟进'):(en?'Application deadline':'申请截止')} ${longDate(recommendedDate.date)}`:''}`:heroBody[displayKey]}</p>
+          <div className={styles.heroActions}>
+            <button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>
+          </div>
+          {showingAction&&<p className={styles.context}>
+            <CompanionArt/>
+            {applicationLabel(recommended.target,recommended.application_kind,recommended.scholarship_name)}
+          </p>}
+        </div>
+        <div className={styles.heroArt}>
+          <div className={styles.plate}><img src="/ember/window.webp" alt=""/></div>
+          {intake&&<span className={styles.caption}>{intake}</span>}
+        </div>
+      </section>}
+
+
       <section className={styles.journey} aria-label={en?'Your route':'申请路线'}>
         <div className={styles.journeyHead}>
-          <h2>{en?'One step at a time':'一步一步来'}</h2>
+          <h2>{en?'Application progress':'申请进度'}</h2>
           <div className={styles.journeyMeta}>
             {journey.applications.length>1?<label className={styles.activeApp}>
               <select aria-label={en?'Active application':'当前申请'} aria-describedby="roadmap-target" value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
@@ -422,14 +420,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               const title=en?stopTitle[key][0]:stopTitle[key][1]
               return <li key={key} className={styles.stop} data-side={index%2===0?'right':'left'} data-state={state} aria-current={current?'step':undefined}>
                 <div className={styles.copy}>
-                  <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={()=>setPicked(picked===key?null:key)}>
+                  <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={()=>{setPicked(picked===key?null:key);setChecklistOpen(true)}}>
                     <span className={styles.kicker}><b>0{index+1}</b>{stateLabel(state)}</span>
                     <span className={styles.stopTitle}>{title}</span>
                     <span className={styles.status}><span className={styles.pip} aria-hidden="true"/>{stopStatus[key]}</span>
                   </button>
-                  {current&&<button className={styles.quiet} onClick={()=>phase.cta.run()}>
-                    {en?'Continue this step':'继续这一步'}<ArrowRight size={13} aria-hidden="true"/>
-                  </button>}
                 </div>
                 <span className={styles.node} aria-hidden="true">
                   {state==='done'?<Check size={14}/>:state==='blocked'?<Lock size={13}/>:state==='active'?<i/>:`0${index+1}`}
@@ -439,25 +434,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
           </ol>
         </div>
       </section>
-
-      {!welcome&&<section className={styles.hero} aria-labelledby="home-hero-title">
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&recommended?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
-          <h2 id="home-hero-title">{!picked&&journeyFailed?'Your next step is unknown until progress can be read.':!picked&&journeyPending?'Reading your application progress…':!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&recommendedAction?recommendedAction.text:headline[displayKey]}</h2>
-          <p className={styles.heroBody}>{finishedOnly&&!picked?(en?'Your results are below. You can start another application.':'结果保留在下方。你可以开始新的申请。'):showingAction?`${recommendedAction.reason}${recommendedDate?` · ${recommendedDate.kind==='follow_up'?(en?'Follow-up':'跟进'):(en?'Application deadline':'申请截止')} ${longDate(recommendedDate.date)}`:''}`:heroBody[displayKey]}</p>
-          <div className={styles.heroActions}>
-            <button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>
-          </div>
-          {showingAction&&<p className={styles.context}>
-            <CompanionArt/>
-            {applicationLabel(recommended.target,recommended.application_kind,recommended.scholarship_name)}
-          </p>}
-        </div>
-        <div className={styles.heroArt}>
-          <div className={styles.plate}><img src="/ember/window.webp" alt=""/></div>
-          {intake&&<span className={styles.caption}>{intake}</span>}
-        </div>
-      </section>}
 
       <aside className={styles.rail} aria-label={en?'Milestone detail':'里程碑详情'}>
         <section className={styles.card} aria-labelledby="home-knowledge-title">
@@ -487,13 +463,14 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         </section>
 
         <section ref={phaseRef} tabIndex={-1} className={styles.phase} aria-live="polite" aria-label={en?'Current step checklist':'当前步骤清单'}>
-          <div className={styles.phaseTop}>
+          <details open={checklistOpen} onToggle={event=>setChecklistOpen(event.currentTarget.open)}>
+          <summary className={styles.phaseTop}>
             <div>
               <p className={styles.eyebrow}>{en?'Phase':'阶段'} 0{displayIndex+1}</p>
               <h2 className={styles.phaseTitle}>{en?stopTitle[displayKey][0]:stopTitle[displayKey][1]}</h2>
             </div>
             <span className={styles.count}>{phase.count}</span>
-          </div>
+          </summary>
           <div className={styles.track} role="img" aria-label={`${phase.bar}%`}><i style={{width:`${phase.bar}%`}}/></div>
           <ul className={styles.phaseList} role="list">
             {phase.items.map(item=><li key={item.label} data-state={item.state}>
@@ -504,12 +481,12 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
             </li>)}
           </ul>
           <p className={styles.note}>{phase.note}</p>
-          <button className={styles.primaryWide} onClick={()=>phase.cta.run()}>{picked?phase.cta.label:(en?'Continue task':'继续任务')}</button>
+          <button className={styles.primaryWide} onClick={()=>phase.cta.run()}>{phase.cta.label}</button>
+          </details>
         </section>
 
         <section className={styles.wren}>
-          <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren noticed':'Wren 注意到'}</b></div>
-          <blockquote>{insight}</blockquote>
+          <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
           <button className={styles.ask} onClick={onAsk}>{en?'Ask about this step':'问问这一步'}<ArrowRight size={14} aria-hidden="true"/></button>
         </section>
       </aside>
@@ -526,27 +503,14 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         return <li key={app.application_id} data-selected={app.application_id===activeApp?.application_id}>
           <p className={styles.applicationState}>{app.application_kind==='scholarship'?(en?'Funding':'资助'):(en?'Admission':'入学')}{' · '}{homeApplicationState(app,en)}</p>
           <button className={styles.applicationName} onClick={()=>onOpenAction(app.application_id,action.requirementId)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}<ArrowRight size={14} aria-hidden="true"/></button>
-          <p>{action.text}</p>
+          <p>{homeSubmission(app.submission).label}</p>
+          {(!showingAction||app.application_id!==recommended.application_id)&&<p>{action.text}</p>}
           {journey.applications.length>1&&<button className={styles.quiet} aria-pressed={app.application_id===activeApp?.application_id} onClick={()=>onSelectApplication(app.application_id)}>{en?'Show roadmap':'查看路线图'}</button>}
         </li>
       })}</ul>
     </section>}
 
     <section ref={datesRef} tabIndex={-1} className={styles.attention} aria-label="Application attention and dates">
-      {journey.status==='ready'&&journey.applications.length>0&&<div>
-        <h2><Files size={18} aria-hidden="true"/>{en?'Applications':'申请'}</h2>
-        <ul className={styles.attentionList}>{journey.applications.map(app=>{
-          const action=homeNextAction(app,(plans.data??[]).find(item=>item.application_id===app.application_id),day)
-          const isFeatured=showingAction&&app.application_id===recommended.application_id
-          return <li key={app.application_id}>
-            <button onClick={()=>onOpenAction(app.application_id,action.requirementId)}>
-              {applicationLabel(app.target,app.application_kind,app.scholarship_name)}
-              <ArrowRight size={16} aria-hidden="true"/>
-            </button>
-            <p>{homeSubmission(app.submission).label}{!isFeatured&&` · ${action.text}`}</p>
-          </li>
-        })}</ul>
-      </div>}
       <div>
         <h2><CalendarDays size={18} aria-hidden="true"/>{en?'Deadlines and follow-ups':'截止日期与跟进'}</h2>
         {noDates?<p>{en?'No personal deadlines or follow-ups recorded.':'暂无个人截止日期或跟进记录。'}</p>
@@ -564,7 +528,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
 
     {(nextEvent||factsDone||scholarshipCount||staleCount)?<p className={styles.fine}>
       {nextEvent&&(en?`Next catalogue date: ${label(nextEvent.row.name)} · ${longDate(nextEvent.date)}. `:`最近目录日期：${label(nextEvent.row.name)} · ${longDate(nextEvent.date)}。`)}
-      {factsDone>0&&(en?'Profile facts are unconfirmed until you review them. ':'资料在你核对前都视为未确认。')}
       {scholarshipCount>0&&(en?'Saved awards do not confirm eligibility or funding. ':'收藏奖项不代表符合资格或已获得资助。')}
       {staleCount?(en?`${staleCount} saved ${staleCount===1?'record is':'records are'} stale.`:`${staleCount} 条收藏已过期。`):''}
     </p>:null}

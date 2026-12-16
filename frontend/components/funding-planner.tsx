@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useMemo, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
 import {degreeLabels, type Opportunity} from '@/lib/catalogue'
@@ -24,6 +24,9 @@ type Props = {
   today: string
   budget: ProfileIntent['budget']
   busy: boolean
+  title?: string
+  introduction?: ReactNode
+  onExpanded?: (expanded: boolean) => void
 }
 
 function initialBudget(budget: Props['budget'], countries: string[]): Limit {
@@ -189,7 +192,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       <label className={styles.check}><input type="checkbox" checked={firm} onChange={event => change({firm: event.target.checked})}/>
         {copy('Require a matching campus', '仅限校区名称匹配')}</label>
     </div>
-    <p>{copy('Use the university filters for destination, subject and degree. The menus list the first 20 matches per university plus indexed programmes. Add other matches from the university page. Campus limits require an exact recorded campus name.', '请通过大学筛选设置目的地、专业与学位。下拉菜单列出各校前 20 条匹配及已索引项目。可从大学页面添加其他匹配项目。校区限制需与已记录校区名称完全一致。')}</p>
+    <details><summary>{copy('Comparison scope and campus matching', '比较范围与校区匹配')}</summary><p>{copy('Destination and degree follow the filters on this page. Menus show the first 20 matches per university plus indexed programmes. Add other matches from the university page. A required campus must match its recorded name.', '目的地与学位使用本页筛选。菜单显示各校前 20 条匹配及已索引项目，其他项目可从大学页面添加。必选校区须与已记录名称匹配。')}</p></details>
     {!busy && !available.length && !live.some(Boolean) && <p className={styles.warning}>{copy('No listings available to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
     {leads.length < 3 && <>
       <div className={styles.actions}>
@@ -197,7 +200,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
           onClick={() => add(picks.map(makeLead))}>{copy('Suggest up to 3 routes', '推荐最多三个选项')}</button>}
         {!leads.length && <span>{copy('We prioritize tuition evidence, city, funding links and upcoming dates.', '优先考虑学费信息、城市、资助关联和临近日期。')}</span>}
       </div>
-      <div className={styles.fields}>
+      <details><summary>{copy('Choose a route yourself', '自行选择方案')}</summary><div className={styles.fields}>
         <label>{copy('University to compare', '选择大学')}
           <select value={chosenSchool.length ? school : ''} disabled={busy} onChange={event => change({school: event.target.value, programme: ''})}>
             <option value="">{copy('Choose university', '选择大学')}</option>
@@ -211,7 +214,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
             </option>)}
           </select></label>
         <button type="button" disabled={!candidate || busy} onClick={() => candidate && add([makeLead(candidate)])}>{copy('Add to comparison', '加入比较')}</button>
-      </div>
+      </div></details>
     </>}
     {leads.length === 3 && <p>{copy('Three options selected. Remove one to add or reopen another.', '已选三个选项。请先移除一个，再添加或重新打开其他线索。')}</p>}
     {saved.length > 0 && <details ref={savedPanel}><summary>{copy('Saved leads on this device', '此设备上的线索')} · {saved.length}</summary>
@@ -259,11 +262,12 @@ export function FundingPlanner(props: Props) {
   const {expanded, setExpanded, target} = session
   const visible = expanded || Boolean(target)
   useEffect(() => {if (target) setExpanded(true)}, [target, setExpanded])
+  useEffect(() => {props.onExpanded?.(visible)}, [visible, props.onExpanded])
   return <details className={styles.planner} open={visible} onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary>
-      <span>{copy('Compare funding', '比较资助')}</span>
+      <span>{props.title || copy('Compare funding', '比较资助')}</span>
       <span>{copy('Check what you would pay with and without a scholarship', '比较获得与未获得奖学金的自付费用')}</span>
     </summary>
-    {visible && <ComparisonPanel {...props} session={session}/>}
+    {visible && <>{props.introduction}<ComparisonPanel {...props} session={session}/></>}
   </details>
 }

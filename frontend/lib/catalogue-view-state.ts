@@ -106,7 +106,7 @@ function viewFromHash(name: CatalogueView, base: CatalogueViewState): CatalogueV
       if (parts[i] === 'opportunity') next.selected = decodeURIComponent(parts[i+1])
     }
   } catch { return base }
-  return next
+  return {...next, preparing: window.history?.state?.cataloguePreparing === next.selected ? next.selected : null}
 }
 
 type ViewStorage = Pick<Storage, 'getItem' | 'setItem'>
@@ -159,16 +159,34 @@ export function createCatalogueViewStore(
     }
   }
 
-  function update(patch: Partial<CatalogueViewState>) {
-    snapshot = {...getSnapshot(), ...patch}
+  function update(patch: Partial<CatalogueViewState>, navigation: 'replace' | 'open' | 'back' = 'replace') {
+    const current = getSnapshot()
+    const next = {...current, ...patch}
+    if (typeof window !== 'undefined' && window.location?.hash.slice(1).split('/')[0] === name
+      && ['tab', ...selectionKeys].some(key => key in patch)) {
+      const {history, location} = window
+      const path = location.pathname + location.search
+      const hash = catalogueHash(name, next)
+      const parent = catalogueHash(name, current)
+      if (navigation === 'back' && history.state?.catalogueParent === hash) {
+        history.back()
+        return
+      }
+      if (navigation === 'open' && hash !== parent) {
+        // A bare #saved or #explore entry must restore the list, not the last cached detail.
+        if (location.hash !== parent) history.replaceState(history.state, '', path + parent)
+        const lumioIndex = (history.state?.lumioIndex ?? 0) + 1
+        history.pushState({...history.state, lumioIndex, catalogueParent: parent, cataloguePreparing: next.preparing}, '', path + hash)
+      } else if (location.hash !== hash || next.preparing !== current.preparing) {
+        const catalogueParent = location.hash === hash ? history.state?.catalogueParent : null
+        history.replaceState({...history.state, catalogueParent, cataloguePreparing: next.preparing}, '', path + hash)
+      }
+    }
+    snapshot = next
     try {
       getStorage().setItem(key, JSON.stringify(snapshot))
     } catch {
       // Keep the view usable when session storage is unavailable.
-    }
-    if (typeof window !== 'undefined' && window.location?.hash.slice(1).split('/')[0] === name
-      && ['tab', ...selectionKeys].some(key => key in patch)) {
-      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search + catalogueHash(name, snapshot))
     }
     listeners.forEach(listener => listener())
   }

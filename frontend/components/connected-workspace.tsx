@@ -226,6 +226,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const deadlineButton = useRef<HTMLButtonElement>(null)
   const [preparing, setPreparing] = useState(false)
   const [startedPreparation, setStartedPreparation] = useState(false)
+  const [creationOpen, setCreationOpen] = useState(false)
+  useEffect(() => {setCreationOpen(false)}, [w.applicationId])
   const [deadlineApplicationId, setDeadlineApplicationId] = useState<string | null>(null)
   useEffect(() => {setDeadlineApplicationId(null)}, [w.applicationId])
   const destination = useRef<HTMLElement>(null)
@@ -280,27 +282,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
             </div>
       )}
     </div>
-    <section className={styles.entryStarts} aria-label={currentLanguage()==='en'?'Start an application':'开始申请'}>
-      <h2>{currentLanguage()==='en'?'Start an application':'开始申请'}</h2>
-      <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
-      <details className="manual-research" open={preparing} onToggle={event => {
-        setPreparing(event.currentTarget.open)
-        if (event.currentTarget.open) setStartedPreparation(true)
-      }}>
-        <summary>{t("已有官方项目链接？手动准备")}</summary>
-        {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication} onOpenAssistant={openAssistant}/>}
-        {preparing && <ResearchJobsPanel workspace={w} openApplication={openPreparedApplication}/>}
-      </details>
-    </section>
-    {focus?.kind === 'requirement' && application && !requirementAvailable && <p ref={node => {destination.current = node}} tabIndex={-1}>{t("目前无法查看此事项。")}</p>}
-    {focus?.kind === 'acknowledgement' && <section ref={destination} tabIndex={-1} aria-label={t("机构确认收件")}>
-      <h2 className="section-title">{t("机构确认收件")}</h2>
-      {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
-        : acknowledgement ? <><p>{acknowledgement.receipt}</p>{acknowledgement.recorded_at && <time dateTime={acknowledgement.recorded_at}>{new Date(acknowledgement.recorded_at).toLocaleString()}</time>}</>
-          : <p>{t("目前无法查看此事项。")}</p>}
-    </section>}
-    {application && target && detail && <>
-      <section className={styles.recordOverview} aria-label={t("已保存申请")}>
+    {application && target && detail && <section className={styles.recordOverview} aria-label={t("已保存申请")}>
         <div>
           <p className="status-badge">{applicationKindLabel(application.draft.application_kind, label(selectedAwardName(application.draft)))}</p>
           <h2>{programmeTitle(target)}</h2><OriginalAcademicNames values={[target.institution, target.programme]}/>
@@ -317,7 +299,27 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           </div>
           {deadlineApplicationId === application.application_id && <ApplicationDeadlineForm key={application.application_id} applicationId={application.application_id} close={closeDeadline} confirmed={() => {closeDeadline(); void w.refresh()}}/>}
         </div>
-      </section>
+      </section>}
+    <details className={styles.entryStarts} open={!detail || creationOpen} onToggle={event => setCreationOpen(event.currentTarget.open)} aria-label={currentLanguage()==='en'?'Start an application':'开始申请'}>
+      <summary><h2>{currentLanguage()==='en'?'Start an application':'开始申请'}</h2></summary>
+      <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
+      <details className="manual-research" open={preparing} onToggle={event => {
+        setPreparing(event.currentTarget.open)
+        if (event.currentTarget.open) setStartedPreparation(true)
+      }}>
+        <summary>{t("已有官方项目链接？手动准备")}</summary>
+        {startedPreparation && <PreparationPanel workspace={w} openApplication={openPreparedApplication} onOpenAssistant={openAssistant}/>}
+        {preparing && <ResearchJobsPanel workspace={w} openApplication={openPreparedApplication}/>}
+      </details>
+    </details>
+    {focus?.kind === 'requirement' && application && !requirementAvailable && <p ref={node => {destination.current = node}} tabIndex={-1}>{t("目前无法查看此事项。")}</p>}
+    {focus?.kind === 'acknowledgement' && <section ref={destination} tabIndex={-1} aria-label={t("机构确认收件")}>
+      <h2 className="section-title">{t("机构确认收件")}</h2>
+      {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
+        : acknowledgement ? <><p>{acknowledgement.receipt}</p>{acknowledgement.recorded_at && <time dateTime={acknowledgement.recorded_at}>{new Date(acknowledgement.recorded_at).toLocaleString()}</time>}</>
+          : <p>{t("目前无法查看此事项。")}</p>}
+    </section>}
+    {application && target && detail && <>
       <div className="application-stats">
         <div className="stat"><strong>{application.draft.requirements.length}</strong><span>{t("已收集要求")}</span></div>
         <div className="stat"><strong>{detail.documents.length}</strong><span>{t("已关联文档")}</span></div>

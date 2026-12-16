@@ -252,6 +252,10 @@ function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: 
         {Object.values(filters).some(Boolean) && <button className={styles.clearFilters} onClick={() => {setFilters(emptyFilters); setLimit(pageSize)}}>{t('重置项目筛选')}</button>}
       </div>
     </div>
+    {catalog.rows.length > directory.programmes.length && <p className={styles.note}>{contentText(
+      `${catalog.rows.length} programmes: ${directory.programmes.length} from the official directory and ${catalog.rows.length - directory.programmes.length} additional indexed ${catalog.rows.length - directory.programmes.length === 1 ? 'programme' : 'programmes'}.`,
+      `共 ${catalog.rows.length} 个项目：官方目录收录 ${directory.programmes.length} 个，另有 ${catalog.rows.length - directory.programmes.length} 个已索引项目。`
+    )}</p>}
     <div className={styles.programmeGrid}>
       {[...groups].map(([unit, rows]) => <div className={styles.group} key={unit ?? unspecified}>
         {unit && rows.length > 1 && !/^(majors? and degrees?|专业与学位)$/i.test(unit) && <h3>{unit}</h3>}

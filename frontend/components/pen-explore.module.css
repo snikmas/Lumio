@@ -598,3 +598,6 @@
   .awardActions button,.perPageOptions button,.pagerStep,.pagerPage { min-height: 40px; }
   .pagerPage { height: 40px; min-width: 30px; }
 }
+
+.filters { max-height: min(48dvh, 430px); overflow: auto; overscroll-behavior: contain; }
+.filterHead { position: sticky; top: -14px; z-index: 2; background: var(--surface); padding-block: 8px; }

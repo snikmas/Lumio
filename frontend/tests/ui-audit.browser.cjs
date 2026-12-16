@@ -47,7 +47,9 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     const search=page.getByRole('textbox',{name:'Search universities, programmes or cities',exact:true})
     await search.waitFor()
     assert((await search.boundingBox()).height>=40,'Compact search keeps a usable input height')
-    for(const label of ['Universities','Scholarships','Matches','Saved']){
+    const explore=page.getByRole('navigation',{name:'Explore sections'})
+    assert.deepEqual(await explore.getByRole('button').allTextContents(),['Universities','Scholarships','Matches'])
+    for(const label of ['Universities','Scholarships','Matches']){
       const tab=button(page,label).filter({visible:true}).first()
       const rect=await tab.boundingBox()
       assert(rect.x>=0&&rect.x+rect.width<=width+1,label+' must remain visible')
@@ -112,7 +114,7 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     assert.ok((await dates.boundingBox()).y>(await route.boundingBox()).y)
 
     await page.goto(origin+'/#profile')
-    await heading('Your record.').waitFor()
+    await heading('Your profile').waitFor()
     await rightOf(main.getByRole('list',{name:'Profile targets'}),main.getByRole('complementary',{name:'Profile completeness'}))
     await button(main,'Edit Education').click()
     await heading('Edit profile facts').waitFor()
@@ -125,17 +127,35 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     await page.goto(origin+'/#writing')
     const paper=main.getByRole('textbox',{name:'Draft content'})
     await rightOf(main.getByRole('region',{name:'Drafts',exact:true}),main.getByRole('textbox',{name:'Draft title'}))
-    await rightOf(paper,main.getByRole('complementary',{name:'Checks and versions'}))
+    await rightOf(paper,main.getByRole('region',{name:'Checks and versions'}))
 
+    const sidebar=page.locator('#workspace-navigation')
+    await button(page,'Open Wren').click()
+    await button(main,'Focus mode').click()
+    await sidebar.waitFor({state:'hidden'})
+    assert.equal(await panel.getAttribute('aria-hidden'),'true')
+    assert.equal(await main.getByRole('region',{name:'Checks and versions'}).count(),0)
+    await button(page,'Open Wren').click()
+    await button(panel,'Minimize Wren').click()
+    await button(main,'Show tools').click()
+    await sidebar.waitFor()
+    await page.locator('.workspace-shell.assistant-docked').waitFor()
+    await button(panel,'Minimize Wren').click()
     await page.goto(origin+'/#review')
-    const readers=main.getByRole('tablist',{name:'Readers'}).getByRole('tab')
+    const readers=main.getByRole('tablist',{name:'Review perspectives'}).getByRole('tab')
     await readers.first().waitFor()
     assert.equal(await readers.count(),4)
     for(const reader of await readers.all()){
-      assert.ok((await reader.locator('img').boundingBox()).width>155)
+      const portrait=reader.locator('img')
+      const {width,height}=await portrait.boundingBox()
+      assert.ok(width>=32&&width<=36&&height===width,'Reader portraits leave the review in view')
     }
     await readers.nth(2).click()
-    await heading('Opportunity reader').waitFor()
+    await heading('What could you build on?').waitFor()
+    assert.equal(await readers.nth(2).getAttribute('aria-selected'),'true')
+    assert.equal(await main.getByRole('tablist',{name:'Review perspectives'}).count(),1)
+    const setup=main.locator('#review-assessment-controls > summary')
+    assert.ok((await setup.boundingBox()).y<(await readers.first().boundingBox()).y)
     await rightOf(main.getByRole('article'),main.getByRole('complementary',{name:'Panel summary'}))
 
     await page.goto(origin+'/#guide')
@@ -215,7 +235,14 @@ test('the five studio pages use the approved 810px layout and keep navigation re
     assert.ok((await title.boundingBox()).y>=narrowLibrary.y+narrowLibrary.height,'Narrow Writing stacks the library before the document')
     await page.setViewportSize({width:810,height:1000})
     await page.goto(origin+'/#review')
-    await oneRow(main.getByRole('tablist',{name:'Readers'}).getByRole('tab'),4)
+    const perspectives=main.getByRole('tablist',{name:'Review perspectives'}).getByRole('tab')
+    await perspectives.first().waitFor()
+    const boxes=await perspectives.evaluateAll(items=>items.map(item=>item.getBoundingClientRect()))
+    assert.equal(boxes.length,4)
+    assert.equal(boxes[0].y,boxes[1].y)
+    assert.equal(boxes[2].y,boxes[3].y)
+    assert.ok(boxes[2].y>=boxes[0].bottom&&boxes[0].right<=boxes[1].left)
+    assert.ok(boxes.every(box=>box.height>=44&&box.width>100))
     await checkHeading()
     await page.goto(origin+'/#guide')
     await main.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
@@ -255,8 +282,18 @@ for(const language of ['en','zh-CN'])test(`Mobile drawers keep one current prima
       await drawer.waitFor({state:'hidden'})
     }
     await openDrawer()
+    const languageButton=drawer.locator('.language-switch')
+    await languageButton.click()
+    assert.equal(await drawer.getByRole('menuitemradio').count(),2)
+    await page.keyboard.press('Escape')
+    assert.ok(await drawer.isVisible())
+    assert.ok(await button(drawer,label('Settings','设置')).isVisible())
     await primary.locator(`.nav-item[title="${label('Saved','收藏')}"]`).click()
-    await checkCurrent(label('Saved','收藏'),explore,label('Saved','收藏'))
+    await page.waitForURL(url=>url.hash.startsWith('#saved'))
+    assert.equal(await explore.count(),0)
+    await openDrawer()
+    assert.deepEqual(await primary.locator('[aria-current="page"]:visible').allTextContents(),[label('Saved','收藏')])
+    await button(primary,label('Explore','探索')).click()
     await button(explore,label('Scholarships','奖学金')).click()
     await checkCurrent(label('Scholarships','奖学金'),explore,label('Explore','探索'))
     await openDrawer()
@@ -289,7 +326,7 @@ test('desktop navigation remembers both its width and visibility across pages, r
     for(let step=0;step<5;step++)await resize.press('ArrowRight')
     await checkSidebar(238)
     await button(sidebar,'Profile').click()
-    await page.getByRole('heading',{name:'Your record.',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Your profile',exact:true}).waitFor()
     await reload()
     await checkSidebar(238)
     await page.setViewportSize({width:1024,height:900})
@@ -371,17 +408,16 @@ test('Tablet navigation opens from Explore and Settings and links directly to ap
   },{width:810})
 })
 
-test('Selected portrait appears in the header and in a contextual Wren greeting',options,async()=>{
+test('Selected portrait moves between launcher and Wren header beside one contextual starter',options,async()=>{
   await withReviewFixture(async(page,{requests,reload})=>{
     await page.evaluate(()=>localStorage.setItem('jingdong-assistant-avatar-v1','boy-02'))
     await reload()
     const portrait='.companion-art-full-portrait:has(img[src="/avatars/boy-02.webp"])'
-    await button(page,'Open Wren').locator(portrait).waitFor()
-    await button(page,'Open Wren').click()
-    const greeting=page.locator('.assistant-welcome-avatar'+portrait)
-    await greeting.waitFor()
-    if(process.env.JINGDONG_QA_ISOLATED_COMPONENTS!=='1'){
-      for(const image of [greeting,button(page,'Open Wren').locator(portrait)]){
+    const launcher=button(page,'Open Wren')
+    const header=page.locator('.assistant-header').locator(portrait)
+    async function checkPortrait(image){
+      await image.waitFor()
+      if(process.env.JINGDONG_QA_ISOLATED_COMPONENTS!=='1'){
         assert.ok(await image.evaluate(async node=>{
           const img=node.querySelector('img')
           await img.decode()
@@ -390,9 +426,18 @@ test('Selected portrait appears in the header and in a contextual Wren greeting'
         }))
       }
     }
+    await checkPortrait(header)
+    assert.equal(await launcher.count(),0)
+    await button(page,'Minimize Wren').click()
+    await checkPortrait(launcher.locator(portrait))
+    await launcher.click()
+    await checkPortrait(header)
+    assert.equal(await page.locator('.assistant-suggestions button').count(),1)
     await button(page,'How do I check funding eligibility?').waitFor()
+    await button(page,'Model settings').click()
+    await page.waitForFunction(()=>document.activeElement?.id==='settings-models')
     assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
-  },{hash:'explore/scholarships'})
+  },{hash:'explore/scholarships',width:1440})
 })
 
 test('Workspace search distinguishes campuses and opens the selected application',options,async()=>{
@@ -431,4 +476,110 @@ test('Saved keeps the primary action legible on the Ember accent',options,async(
     })
     assert.ok(contrast>=4.5,'Saved action label must contrast with its background')
   },{hash:'saved',width:1366})
+})
+
+for(const width of [1440,810])test(`Leaving Writing focus through Wren reveals Settings at ${width}px`,options,async()=>{
+  await withReviewFixture(async page=>{
+    const shell=page.locator('.workspace-shell')
+    await page.locator('.workspace-shell.assistant-docked').waitFor()
+    await button(page,'Focus mode').click()
+    assert.equal(await shell.getAttribute('data-navigation-collapsed'),'true')
+    await page.setViewportSize({width,height:900})
+    await button(page,'Open Wren').click()
+    await button(page,'Model settings').click()
+    await page.locator('#settings-models').waitFor()
+    assert.equal(await page.locator('#agent-chat-panel').getAttribute('aria-hidden'),'true')
+    assert.equal(await page.getByRole('main').count(),1)
+    await page.waitForFunction(()=>document.activeElement?.id==='settings-models')
+  },{width:1440,hash:'writing',intercept:async(route,url)=>{
+    if(url.pathname!=='/api/writing'||route.request().method()!=='GET')return false
+    await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
+    return true
+  }})
+})
+
+test('Browser and in-app navigation share the university, programme and results history',options,async()=>{
+  const {institution,degree}=require('./navigation-catalogue-fixture.cjs')
+  await withReviewFixture(async(page,{requests})=>{
+    const main=page.getByRole('main')
+    const university=button(main,institution.name)
+    const programme=button(main,degree.name)
+    const hash=()=>new URL(page.url()).hash
+    const search=main.getByRole('textbox',{name:'Search universities, programmes or cities'})
+    await search.fill('Tidal')
+    await university.click()
+    await programme.click()
+    await button(main,'Back to university').waitFor()
+    const course=hash()
+    assert.ok(course.endsWith('/opportunity/'+degree.opportunity_id))
+    await page.goBack()
+    await programme.waitFor()
+    assert.ok(hash().endsWith('/university/'+institution.university_id))
+    await page.goForward()
+    await button(main,'Back to university').click()
+    await programme.waitFor()
+    await button(main,'Back to universities').click()
+    await university.waitFor()
+    assert.equal(await search.inputValue(),'Tidal')
+    assert.equal(hash(),'#explore/universities')
+    await page.goForward()
+    await programme.waitFor()
+    await page.goForward()
+    await button(main,'Back to university').waitFor()
+    assert.equal(hash(),course)
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{hash:'explore/universities'})
+})
+
+test('Returning from a linked award preserves preparation and consumes one history entry',options,async()=>{
+  const {institution,degree}=require('./navigation-catalogue-fixture.cjs')
+  await withReviewFixture(async(page,{requests})=>{
+    const main=page.getByRole('main')
+    await main.getByRole('textbox',{name:'Search universities, programmes or cities'}).fill('Tidal')
+    await button(main,institution.name).click()
+    await button(main,degree.name).click()
+    await button(main,'Start preparing this programme').click()
+    const form=main.locator('.preparation-panel:visible')
+    await form.waitFor()
+    await main.locator('.funding-link').filter({hasText:'Harbour Tuition Discount'}).click()
+    await button(page.getByRole('dialog',{name:'Scholarship details'}),'Close scholarship details').click()
+    await form.waitFor()
+    await page.goBack()
+    await button(main,degree.name).waitFor()
+    assert.ok(new URL(page.url()).hash.endsWith('/university/'+institution.university_id))
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{hash:'explore/universities'})
+})
+
+test('The companion name stays on a shaded background and clear of the portrait',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    const banner=page.locator('.avatar-studio')
+    await banner.scrollIntoViewIfNeeded()
+    if(process.env.JINGDONG_QA_ISOLATED_COMPONENTS!=='1'){
+      await banner.locator('img').evaluateAll(images=>Promise.all(images.map(image=>image.decode())))
+    }
+    await page.evaluate(()=>document.fonts.ready)
+    for(const width of [320,390,1366]){
+      await page.setViewportSize({width,height:840})
+      const layout=await banner.evaluate(element=>{
+        const shade=getComputedStyle(element,'::before')
+        const text=element.querySelector('.avatar-studio-copy').getBoundingClientRect()
+        const portrait=element.querySelector('.studio-character').getBoundingClientRect()
+        return {shaded:shade.display!=='none'&&shade.backgroundImage.includes('gradient'),
+          separate:text.right<portrait.left, fits:document.documentElement.scrollWidth<=innerWidth}
+      })
+      assert.deepEqual(layout,{shaded:true,separate:true,fits:true},`Companion banner at ${width}px`)
+    }
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{hash:'settings/agent',width:320})
+})
+
+test('Deadline reminders name and open the application plan',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    await button(page,'Deadline reminders').click()
+    await button(page,'Verify dates in application plan').click()
+    await page.waitForURL(url=>url.hash.startsWith('#applications/plan'))
+    await page.getByRole('heading',{name:'Application plan',exact:true}).waitFor()
+    assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
+  },{hash:'explore/universities'})
 })

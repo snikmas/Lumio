@@ -490,7 +490,6 @@ export function UniversityDetail({university, model, matching, active = true, wo
       <OpportunityList items={awards} model={model} campus/>
     </div>
   </>
-  const showMatchesFirst = Boolean(matching?.count)
   return <>
     <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>} directoryGaps={university.gaps}>{({hero, overview, directoryGaps}) =>
     <section className={`university-profile ${styles.universityProfile}`}>
@@ -510,6 +509,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
           void workspace.refresh()
           onPrepare(id)
         }}/>}
+      {university.coverage_status === 'institution_directory' && <button type="button" className={styles.prepareLink} aria-expanded={preparing && !directorySource} onClick={event=>{prepareButton.current=event.currentTarget;setDirectorySource(null);setPreparing(true)}}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
       {active&&preparing&&<div ref={prepareContainer}>
         <PreparationPanel key={directorySource ? directoryDraftKey(university.university_id, directorySource) : university.university_id}
           directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant}
@@ -524,7 +524,9 @@ export function UniversityDetail({university, model, matching, active = true, wo
             onClick={() => setSection('scholarships')}>{copy('Scholarships', '奖学金')}</button>
         </div>
       </div>
-      {showMatchesFirst && catalogue}
+      {catalogue}
+      <details className={styles.universityAbout}>
+        <summary>{copy('About the university, photos and sources', '学校概况、照片与来源')}</summary>
       <div className={styles.campusSummary}>
         <div className={styles.campusNote}>
           {university.coverage_status === 'institution_directory' && <>
@@ -537,8 +539,6 @@ export function UniversityDetail({university, model, matching, active = true, wo
             {university.evidence?.length ? <details className={styles.campusSources}><summary>{copy('Institution sources', '院校来源')}</summary>
               {university.evidence.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}
             </details> : null}
-            {/* Only a directory-only institution needs the paste-a-link route. */}
-            {university.coverage_status === 'institution_directory' && <button type="button" className={styles.prepareLink} aria-expanded={preparing && !directorySource} onClick={event=>{prepareButton.current=event.currentTarget;setDirectorySource(null);setPreparing(true)}}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
           </div>
           {links.length > 0 && <div className={styles.campusResourceLinks}>
             {links.map(({url, label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={13}/></a>)}
@@ -546,7 +546,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
         </div>
       </div>
       {overview}
-      {!showMatchesFirst && catalogue}
+      </details>
     </section>
     }</UniversityContent>
     {active && <Comparison model={model}/>}

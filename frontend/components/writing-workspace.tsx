@@ -27,7 +27,9 @@ const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
 const drawerTitles: Record<Exclude<Drawer, 'prompt'>, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
 const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : t("手动修订")
 
-export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk}: {
+export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk, focusMode, onFocusModeChange}: {
+  focusMode: boolean
+  onFocusModeChange: (active: boolean) => void
   workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null; onDraftChange?: (id: string | null, replace?: boolean) => void; onAsk: () => void
 }) {
   const [listing, setListing] = useState<Listing>({entries: [], total_count: 0, next_offset: null})
@@ -48,7 +50,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const focusAfterCreate = useRef(false)
   const promptAlert = useRef<HTMLParagraphElement>(null)
   const [briefEdit, setBriefEdit] = useState<BriefEdit | null>(null)
-  const [focusMode, setFocusMode] = useState(false)
   const [promptEdited, setPromptEdited] = useState(false)
   const [promptTitle, setPromptTitle] = useState('')
   const [library,setLibrary]=useState(!draftId)
@@ -430,8 +431,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   return <div className={`page-content ${styles.workspace}`} data-view={draft?'editor':library&&!dirty?'library':'new'}>
     <StudioHeading
-      title={copy('Your statements.', '你的申请文稿。')}
-      deck={copy('Preview what Wren will read before sharing.', '分享前可预览小渡将读取的内容。')}
+      title={copy('Statements', '申请文稿')}
       metric={words}
       detail={copy(words===1?'word':'words', '词')}
     />
@@ -500,7 +500,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               </div>
             </div>
           </details>}
-          <button type="button" className={styles.textButton} aria-pressed={focusMode} onClick={() => setFocusMode(!focusMode)}>
+          <button type="button" className={styles.textButton} aria-pressed={focusMode} onClick={() => onFocusModeChange(!focusMode)}>
             {focusMode ? copy('Show tools','显示工具') : copy('Focus mode','专注写作')}
           </button>
           <button type="button" className={styles.textButton} onClick={onAsk}>{copy('Ask Wren about writing', '向小渡咨询写作')}</button>
@@ -538,7 +538,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             <p id="writing-save-hint" className={styles.titleLabel} role="status">{saveHint}</p>
           </div>
         </div>
-        <aside className={styles.margin} aria-label={copy('Checks and versions', '检查与版本')}>
+        <section className={styles.margin} aria-label={copy('Checks and versions', '检查与版本')}>
           <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Local checks', '本地检查')}</h2></div>
             <div className={styles.check} data-state={overLimit?"warn":words?"ok":"empty"}><span className={styles.checkMark}>{overLimit?'!':words?'✓':'–'}</span><div>
               <b>{words} {copy(words===1?'word':'words', '词')}</b>
@@ -584,6 +584,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               </p>}
               {mode==='Prompt'&&<WritingBriefEditor edit={briefEdit} onEdit={setBriefEdit} key={`${draft.draft_id}:${draft.brief_version ?? 0}`} brief={draft.brief ?? null} version={draft.brief_version ?? 0} disabled={blocked || dirty || Boolean(conflict)}
                 onSave={brief => mutation(`/writing/${draft.draft_id}/brief`, {expected_brief_version: draft.brief_version ?? 0, brief}, 'brief', 'PUT')}/>}
+              {(mode==='Outline'||mode==='Review')&&<p className={styles.muted}>{copy('Preview the text before you approve sharing it with AI.', '授权 AI 使用文稿前，请先预览将分享的内容。')}</p>}
               {mode==='Outline'&&<AssessmentPanel key={`outline:${draft.draft_id}`} kind="writing_outline" draftId={draft.draft_id} draftVersion={draft.version} briefVersion={draft.brief_version ?? 0} disabled={blocked || dirty || Boolean(conflict) || Boolean(briefEdit) || !draft.brief?.prompt.trim()}/>}
               {mode==='Ask'&&<div className={styles.toolBody}><h3>{copy('Discuss your draft with Wren','与小渡讨论文稿')}</h3><p>{copy('Your draft stays private until you choose what to share. Open the conversation and paste the passage you want to discuss.', '文稿不会自动分享。打开对话后，请自行粘贴想讨论的段落。')}</p><button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button></div>}
               {mode==='Review'&&<div className={styles.toolBody}>
@@ -609,7 +610,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               </div>}
             </section>
           </>}
-        </details></aside>
+        </details></section>
       </div>
     </section>
     </div>

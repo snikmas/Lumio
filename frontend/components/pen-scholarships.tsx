@@ -16,6 +16,7 @@ ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X
 import { useEffect,useMemo,useRef,useState } from 'react'
 import styles from './pen-explore.module.css'
 import { AwardDestination } from './scholarship-content'
+import {ScholarshipFundingDiscovery} from './scholarship-funding-discovery'
 
 import { Chip,ChoiceGroup,ShelfLongChoice,PageSize,Pager,copy,crestOf,en,listOf,longDate,rowDate,withValue } from './pen-explore-controls'
 
@@ -372,6 +373,8 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
       <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
     </section>
 
+    <ScholarshipFundingDiscovery countries={countryValues} entries={entries} intent={intent}/>
+
     <div className={styles.searchTools}>
       <label className={styles.searchField}>
         <Search size={14} aria-hidden="true"/>
@@ -390,6 +393,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
       <aside id="award-filters" className={styles.filters} hidden={!panelOpen} aria-label={copy('Filters', '筛选')} data-open={panelOpen}>
         <div className={styles.filterHead}>
           <h2>{copy('Filters', '筛选')}</h2>
+          <button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('scholarship-results')?.focus()}}>{copy(`Show ${total.toLocaleString()} results`, `显示 ${total.toLocaleString()} 个结果`)}</button>
           <button className={styles.clearAll} onClick={clear} disabled={cleared}>
             {cleared ? copy('Clear all', '清除') : `${copy('Clear', '清除')} ${filterCount}`}
           </button>
@@ -408,7 +412,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <ChoiceGroup legend={copy('Level', '层次')} values={levelValues} options={levelOptions}
           selected={levelValues.length} onToggle={value => setLevelValues(withValue(value, levelValues))}/>
         <p className={styles.help}>{levelValues.length
-          ? copy('Matches use recorded degree scope or title clues. Check individual eligibility.', '按已记录的适用学位或名称提示筛选，请另行核实个人资格。')
+          ? levelValues.includes('postgraduate')
+            ? copy('Postgraduate includes master’s and PhD awards. Check the degree in each call.', '研究生奖项包括硕士和博士，请确认各项申请要求。')
+            : copy('Matches use recorded degree scope or title clues. Check individual eligibility.', '按已记录的适用学位或名称提示筛选，请另行核实个人资格。')
           : copy('Unclear levels stay visible until you select a level.', '未选择层次时，层次待核实的奖学金也会显示。')}</p>
 
         <ShelfLongChoice legend={copy('Destination', '目的国家')} values={countryValues} folded={6}
@@ -468,7 +474,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         </button> : null}
       </aside>
 
-      <div className={styles.results}>
+      <div className={styles.results} id="scholarship-results" tabIndex={-1}>
         <div className={styles.resultsHead}>
           <b className={styles.count}>{loading && !items.length ? copy('Reading awards…', '读取中…')
             : error ? copy('Awards unavailable', '奖学金暂不可用')

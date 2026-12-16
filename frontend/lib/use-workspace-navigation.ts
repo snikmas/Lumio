@@ -217,8 +217,9 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   function writeHistory(next: Location, replace: boolean) {
     const url = locationUrl(next)
     if (window.location.pathname + window.location.search + window.location.hash === url) return
-    if (!replace) index.current++
-    const state = {...window.history.state, lumioIndex: index.current}
+    // Opening catalogue details also advances the shared browser history.
+    index.current = (window.history.state?.lumioIndex ?? index.current) + (replace ? 0 : 1)
+    const state = {...window.history.state, lumioIndex: index.current, catalogueParent: null, cataloguePreparing: null}
     if (replace) window.history.replaceState(state, '', url)
     else window.history.pushState(state, '', url)
   }

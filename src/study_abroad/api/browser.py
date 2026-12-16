@@ -35,6 +35,7 @@ from study_abroad.api.gmail import (
 )
 from study_abroad.api.manual_source_review import create_manual_source_review_router
 from study_abroad.api.portal_pilot import create_portal_pilot_router
+from study_abroad.api.portal_sandbox import create_portal_sandbox_router
 from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
@@ -232,6 +233,9 @@ def create_browser_app(
     app.include_router(create_research_jobs_router(settings, workspace, response))
     app.include_router(create_manual_source_review_router(settings, workspace, response))
     app.include_router(create_portal_pilot_router(workspace, response))
+    app.include_router(
+        create_portal_sandbox_router(response, enabled=runtime.policy.get("mode") == "fixture")
+    )
 
     def chat_workspace(identifier: str) -> BrowserWorkspace:
         return BrowserWorkspace(settings.for_chat(identifier))

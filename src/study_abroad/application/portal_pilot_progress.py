@@ -57,6 +57,15 @@ def _guard_preparation(
     state: PreparationRecord,
     history: list[PortalHandoff],
 ) -> None:
+    if any(
+        h.execution
+        and h.execution.state
+        in {"preparing", "preparation_unknown", "dispatching", "outcome_unknown", "received"}
+        for h in history
+    ):
+        raise WorkflowConflict(
+            "Reconcile or preserve the portal execution before preparing any retry."
+        )
     if (
         state.lifecycle.applicant_reported_at
         or state.lifecycle.institution_receipt
@@ -86,6 +95,8 @@ def _progress(
     handoff = tx.maybe("portal_handoff", command.handoff_id, PortalHandoff)
     if not handoff or handoff.application_id != app.application_id or handoff.actor != self.actor:
         raise WorkflowConflict("Progress must identify this exact application's handoff operation.")
+    if handoff.execution and handoff.execution.state not in {"review", "revoked"}:
+        raise WorkflowConflict("Use the saved execution controls for this automated operation.")
     if command.expected_handoff_version != handoff.version:
         raise WorkflowConflict("This handoff changed; reload it before recording another outcome.")
     package = tx.get("portal_package", handoff.package_id, PortalPackage)

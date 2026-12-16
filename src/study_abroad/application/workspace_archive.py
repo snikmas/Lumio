@@ -285,6 +285,13 @@ def _snapshot_database(source: Path, destination: Path) -> None:
     try:
         with closing(_connect(source)) as db, closing(sqlite3.connect(destination)) as target:
             db.backup(target, pages=256, progress=progress, sleep=0.1)
+            if source.parent.name == "chats" and source.name in {
+                "checkpoints.sqlite3",
+                "sessions.sqlite3",
+            }:
+                # Older chat stores can already have stale text in unused space.
+                # Rebuild only the offline copy so no free pages reach the archive.
+                target.execute("VACUUM")
     except sqlite3.Error:
         raise ArchiveError(
             "Workspace database snapshot failed; stop all clients and workers."

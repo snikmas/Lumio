@@ -108,12 +108,14 @@ def test_stale_preview_and_legacy_question_title(tmp_path):
         new = c.get(path).json()["data"]
         assert c.post(path + "/remove", json=_removal(new, "content")).status_code == 200
         assert view(c, chat)["title"] == "File review"
+        assert QUESTION.encode() not in rt.store.database.read_bytes()
         assert c.get(next_path).json()["data"]["question"] == "Review a second time"
         assert c.get(path.rsplit("/", 1)[0] + "/" + str(uuid4())).status_code == 404
 
 
 def test_legacy_review_and_linked_original_survive_archive_without_removed_content(tmp_path, draft):
     from uuid import UUID
+    from zipfile import ZipFile
 
     from langchain_core.messages import AIMessage
 
@@ -131,7 +133,7 @@ def test_legacy_review_and_linked_original_survive_archive_without_removed_conte
     browser.profile.attach(UUID(ref["document_id"]), 1, 1)
     with client(rt) as c:
         chat = create(c)
-        path, _ = _add(c, rt, chat, ref)
+        path, original_answer = _add(c, rt, chat, ref)
         reply = view(c, chat)["messages"][-1]
         legacy = AIMessage(
             id=reply["id"],
@@ -149,6 +151,11 @@ def test_legacy_review_and_linked_original_survive_archive_without_removed_conte
     archive = tmp_path / "archive.zip"
     target = tmp_path / "restored"
     backup(source, archive, stopped=True)
+    with ZipFile(archive) as bundle:
+        archived = bundle.read("chats/checkpoints.sqlite3")
+    for raw in (rt.store.checkpoints.read_bytes(), archived):
+        for removed in (QUESTION, original_answer, legacy.content, ref["document_id"]):
+            assert removed.encode() not in raw
     restore(archive, target)
     reopened = runtime(target)
     data = _history(reopened, chat)

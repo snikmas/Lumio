@@ -73,6 +73,8 @@ def rewrite_review(
     db = saver.conn
     if remove_content and automatic_title:
         db.execute("ATTACH DATABASE ? AS history_sessions", (str(sessions),))
+    # SQLite backups copy unused space on database pages, including old cell data.
+    db.execute("PRAGMA secure_delete=ON")
     with db:
         db.execute("BEGIN IMMEDIATE")
         if remove_content and automatic_title:

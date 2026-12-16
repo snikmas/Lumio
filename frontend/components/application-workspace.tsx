@@ -477,7 +477,7 @@ export default function ApplicationWorkspace() {
        page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
        page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
-       page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange}/>:
+       page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange} leaveIntent={navigation.writingLeaveIntent}/>:
        page==='申请' && applicationTab==='plan' ? <Plan workspace={w}
          onJourneySaved={() => {journey.refresh(); void w.refresh()}}
          onDeadlineConfirmed={refreshDeadlines} openApplication={openApplicationRecord} onExplore={openExplore}/> :

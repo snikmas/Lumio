@@ -6,6 +6,7 @@ import type {PortalReviewReference} from './workspace-api'
 
 export type WorkspacePage = '首页' | '探索' | '收藏' | '申请' | '我的资料' | '文档' | '写作' | '指南' | '设置' | '审阅'
 export type ApplicationTab = 'records' | 'plan'
+export type WritingLeaveIntent = {discardUnsent: boolean}
 export type OpenApplication = (tab: ApplicationTab, applicationId?: string) => void
 
 export type ApplicationFocus = {kind: 'ongoing'} | {kind: 'acknowledgement'} | {kind: 'requirement'; id: string} | {kind:'portal_review'; reference:PortalReviewReference}
@@ -85,6 +86,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   const [applicationFocus, setApplicationFocus] = useState<ApplicationFocus>()
   const [writingDraftId, setWritingDraftId] = useState<string | null>(null)
   const [writingEntry, setWritingEntry] = useState(0)
+  const writingLeaveIntent = useRef<WritingLeaveIntent>({discardUnsent: false})
   const location = useRef<Location>(home)
   const index = useRef(0)
   const [drafts, setDrafts] = useState(emptyDrafts)
@@ -168,6 +170,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
       if (initial || next.record !== applicationId) selectApplication(next.record)
     }
     if (next.page === '写作') {
+      if (previous.page !== '写作' || previous.record !== next.record) writingLeaveIntent.current = {discardUnsent: false}
       setWritingDraftId(next.record)
       if (previous.page === '写作' && previous.record !== next.record) setWritingEntry(value => value + 1)
     }
@@ -178,7 +181,9 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     const current = location.current
     const leavingEditor = current.page !== next.page || (current.page === '写作' && current.record !== next.record)
     if (!leavingEditor || !dirty || !editablePage(current.page)) return true
-    return window.confirm(discardPrompt[current.page])
+    const accepted = window.confirm(discardPrompt[current.page])
+    if (accepted && current.page === '写作') writingLeaveIntent.current.discardUnsent = true
+    return accepted
   }
 
   const handlers = useRef({applyLocation, canNavigate})
@@ -258,5 +263,5 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     location.current = next
   }
 
-  return {page, applicationTab, applicationFocus, writingDraftId, writingEntry, rememberWritingDraft, navigate, rememberEditorControl, rememberEditorSelection, restoreEditorFocus, onProfileDirtyChange, onWritingDirtyChange, onSettingsDirtyChange}
+  return {page, applicationTab, applicationFocus, writingDraftId, writingEntry, writingLeaveIntent: writingLeaveIntent.current, rememberWritingDraft, navigate, rememberEditorControl, rememberEditorSelection, restoreEditorFocus, onProfileDirtyChange, onWritingDirtyChange, onSettingsDirtyChange}
 }

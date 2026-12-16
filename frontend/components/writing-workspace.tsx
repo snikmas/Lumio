@@ -7,6 +7,7 @@ import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import {Check, ChevronDown, Download, History, Plus, Search, X} from 'lucide-react'
 import {api, ApiError, json} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
+import type {WritingLeaveIntent} from '@/lib/use-workspace-navigation'
 import {sameWriting, writingContent, type SavedWritingContent, type WritingSnapshot} from '@/lib/writing-content'
 import {writingCounts} from '@/lib/writing-counts'
 import {downloadWriting, printWriting, type WritingFormat} from '@/lib/writing-export'
@@ -28,7 +29,8 @@ const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
 const drawerTitles: Record<Exclude<Drawer, 'prompt'>, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
 const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : t("手动修订")
 
-export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk, focusMode, onFocusModeChange}: {
+export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk, focusMode, onFocusModeChange, leaveIntent}: {
+  leaveIntent?: WritingLeaveIntent
   focusMode: boolean
   onFocusModeChange: (active: boolean) => void
   workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null; onDraftChange?: (id: string | null, replace?: boolean) => void; onAsk: () => void
@@ -96,7 +98,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   dirtyCallback.current = onDirtyChange
   useEffect(() => {dirtyCallback.current?.(dirty || promptEdited || Boolean(briefEdit))}, [dirty, promptEdited, briefEdit])
   useEffect(() => () => dirtyCallback.current?.(false), [])
-  useEffect(() => {setSaveFailed(false)}, [editor, title])
 
   function editorChanged(value: WritingSnapshot) {
     latestEditor.current = value
@@ -128,14 +129,14 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   useEffect(() => {
     mounted.current = true
     return () => {
-      // Leaving the page must not drop a paragraph that is still inside the
-      // autosave window, so flush the latest text without touching the UI.
+      // Preserve unexpected exits, while an explicit discard leaves unsent edits behind.
+      // Already dispatched saves retain their original completion and recovery path.
       const latest = leaveSnapshot.current
       mounted.current = false
       generation.current++
       listingGeneration.current++
       historyGeneration.current++
-      if (!latest.dirty) return
+      if (!latest.dirty || leaveIntent?.discardUnsent) return
       // Join an existing save before flushing newer text. A new draft must never
       // be created twice while its first creation response is still pending.
       const pending = pendingSave.current
@@ -188,6 +189,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setLoading(true)
     setReadError('')
     setExportError('')
+    setSaveFailed(false)
     setNotice('')
     try {
       const result = await api(`/writing/${id}`, responses.WritingDraftSchema)
@@ -255,6 +257,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setNotice('')
     setReadError('')
     setExportError('')
+    setSaveFailed(false)
     setDrawer(null)
   }
 
@@ -272,6 +275,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         confirmedDraft.current = result
         if (!current()) return
         setFailedSave(null)
+        setSaveFailed(false)
         setDraft(result)
         if (operation === 'brief') setBriefEdit(null)
         setLibrary(false)
@@ -300,6 +304,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       } catch (error) {
         if (current()) {
           setFailedSave(creatingFromPrompt ? 'prompt' : 'editor')
+          if (!creatingFromPrompt && (operation === 'save' || operation === 'autosave')) setSaveFailed(true)
           if (!creatingFromPrompt && error instanceof ApiError && error.code === 'writing_conflict') setConflict('stale')
         }
         throw error
@@ -323,8 +328,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     const request = saved
       ? mutation(`/writing/${saved.draft_id}`, {...body, title: currentTitle.trim(), expected_version: saved.version}, operation, 'PUT')
       : mutation('/writing', {...body, title: currentTitle.trim() || firstLine.slice(0, 60) || 'Untitled draft'}, operation)
-    const tracked = request.then(ok => {if (mounted.current) setSaveFailed(!ok); return ok})
-      .finally(() => {if (pendingSave.current === tracked) pendingSave.current = null})
+    const tracked = request.finally(() => {if (pendingSave.current === tracked) pendingSave.current = null})
     pendingSave.current = tracked
     return tracked
   }
@@ -335,13 +339,13 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   // Drafts save themselves: no dialog, no save button press.
   useEffect(() => {
-    if ((!draft && !editor.text.trim()) || !dirty || conflict || mutating || composing || loading || saveFailed || !mounted.current) return
+    if ((!draft && !editor.text.trim()) || !dirty || conflict || mutating || composing || loading || saveFailed || w.busy || w.uncertain || !mounted.current) return
     if (autosaveTimer.current) window.clearTimeout(autosaveTimer.current)
     autosaveTimer.current = window.setTimeout(() => { void autosave() }, 1100)
     return () => {
       if (autosaveTimer.current) window.clearTimeout(autosaveTimer.current)
     }
-  }, [editor, title, dirty, conflict, mutating, composing, loading, draft, saveFailed])
+  }, [editor, title, dirty, conflict, mutating, composing, loading, draft, saveFailed, w.busy, w.uncertain])
 
   async function propose() {
     if (draft) await mutation(`/writing/${draft.draft_id}/proposals`, {expected_version: draft.version}, 'propose')
@@ -404,13 +408,14 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   }
   const proposal = draft?.proposal
   const saveDisabled = blocked || !dirty || (!editor.text.trim() && !draft?.brief) || characters > 20000 || !title.trim() || Boolean(conflict)
-  const status = loading ? t("正在读取文稿…") : mutating ? t("正在自动保存…") : !draft && !editor.text.trim() ? t("尚未保存") : dirty ? t("编辑将自动保存") : draft ? (savedAt ? t("已自动保存 {0}", savedAt) : t("已保存在本地")) : t("尚未保存")
+  const status = loading ? t("正在读取文稿…") : mutating ? t("正在自动保存…") : saveFailed ? copy('Save unconfirmed · retry manually', '保存未确认 · 请手动重试') : !draft && !editor.text.trim() ? t("尚未保存") : dirty ? t("编辑将自动保存") : draft ? (savedAt ? t("已自动保存 {0}", savedAt) : t("已保存在本地")) : t("尚未保存")
   const saveHint = loading ? t("文稿读取完成后可继续编辑。")
     : mutating ? t("正在保存当前版本，请稍候。")
     : composing ? t("完成当前文字输入后即可保存。")
     : w.uncertain ? t("请先在页面上方检查记录并处理待确认的请求。")
     : w.busy ? t("当前请求处理完成后即可保存。")
     : conflict ? t("请先对照并处理下方保存冲突。")
+    : saveFailed ? copy('Check the save error, then choose Save to retry.', '请先查看保存错误，再点击保存以重试。')
     : characters > 20000 ? t("正文超出 20000 字符，请至少减少 {0} 个字符。", characters - 20000)
     : !title.trim() && !editor.text.trim() ? t("填写文稿标题并输入正文后，即可保存原稿。")
     : !title.trim() ? t("请填写文稿标题后保存。")

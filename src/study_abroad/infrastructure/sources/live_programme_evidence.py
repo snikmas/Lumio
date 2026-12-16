@@ -55,10 +55,28 @@ def condition_excerpt(citation: CitationReference, pages: list[RetrievedPage]) -
     if right < 0:
         right = len(text)
     continuation = re.compile(
-        r"^(?:or\b|alternatively\b|unless\b|except\b|however\b|waiver\b|exempt\b"
-        r"|ielts\b|toefl\b|或者|或|除外|豁免|但|否则)",
+        r"\b(?:or|alternatively|unless|except|however|waiver|exempt|ielts|toefl"
+        r"|bachelor|master|phd|secondary|applicants?|age|minimum|maximum)\b"
+        r"|或者|或|除外|豁免|但|否则",
         re.IGNORECASE,
     )
+    # A selected second branch has to carry the preceding tests and their header too.
+    while left > 0:
+        previous_end = left - 1
+        previous_start = text.rfind("\n", 0, previous_end) + 1
+        previous = text[previous_start:previous_end].strip()
+        if not (
+            continuation.search(previous)
+            or previous.endswith((":", "："))
+            or re.search(
+                r"\b(?:either|one of|any of|following tests|alternative)\b"
+                r"|以下.*(?:之一|任一|择一)|任选|二选一",
+                previous,
+                re.IGNORECASE,
+            )
+        ):
+            break
+        left = previous_start
     while right < len(text):
         following_end = text.find("\n", right + 1)
         if following_end < 0:

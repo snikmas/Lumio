@@ -68,9 +68,9 @@ class Provider:
             [name] = kwargs["schema"]["properties"]["perspective"]["enum"]
             result = {
                 "perspective": name,
-                "takeaway": "Check evidence.",
-                "impression": "Unassessed.",
-                "next_action": "Confirm the source.",
+                "takeaway": "Review the cited evidence before drawing conclusions.",
+                "impression": "No additional verified observation is available.",
+                "next_action": kwargs["schema"]["properties"]["next_action"]["enum"][0],
             }
         elif payload["kind"] == "matches":
             result["matches"] = [

@@ -35,9 +35,9 @@ class Client:
         self.on_call(role, payload, system_prompt)
         return {
             "perspective": role,
-            "takeaway": role + " takeaway",
-            "impression": role + " impression",
-            "next_action": "Check " + role,
+            "takeaway": "Engineering",
+            "impression": "Review the cited evidence before drawing conclusions.",
+            "next_action": next(agent.example for agent in AGENTS if agent.perspective == role),
             "evidence": [{"text": "Engineering", "source_refs": ["profile.education"]}],
         }
 
@@ -83,9 +83,9 @@ def test_four_concurrent_clients_receive_independent_snapshots(tmp_path):
         assert all(
             other.assignment not in reports[agent.perspective] for other in AGENTS if other != agent
         )
-    assert [row["takeaway"] for row in result["result"]["readers"]] == [
-        agent.perspective + " takeaway" for agent in AGENTS
-    ]
+    assert [row["takeaway"] for row in result["result"]["readers"]] == ["Engineering"] * 4
+    assert result["result"]["actions"] == [f"{agent.name} · {agent.example}" for agent in AGENTS]
+    assert len(set(result["result"]["actions"])) == 4
 
 
 def test_failed_reader_is_identified_and_not_redispatched(tmp_path):

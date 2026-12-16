@@ -68,6 +68,10 @@ def validate_database(path: Path, name: str) -> None:
                 )
     if name == "applications.sqlite3":
         _applications(path)
+    else:
+        from study_abroad.application.workspace_store_validation import validate_store
+
+        validate_store(path, name)
 
 
 def _applications(path: Path) -> None:

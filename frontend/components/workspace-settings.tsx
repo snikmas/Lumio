@@ -150,7 +150,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         <section>
           <h2>{en?'Privacy & data':'隐私与数据'}</h2>
           <p>{en?'Download individual files from Documents and saved drafts from Writing. Full workspace export is unavailable.':'可在材料库下载单个文件，在写作页导出已保存的草稿。暂不支持导出整个工作区。'}</p>
-          <p>{en?'This workspace has no hosted account to delete.':'本工作区没有可注销的托管账户。'}</p>
+          <p>{en?'Uploaded originals, drafts, conversations and consent records remain in this local workspace. Stopping a review or removing a chat selection does not erase them. Full local removal is unavailable here; backups and providers may retain copies already made. This workspace has no hosted account to delete.':'上传原件、草稿、对话和授权记录保留在本机工作区。停止审阅或移除对话中的文件选择不会删除这些记录。此处暂不支持完整删除本地数据；备份和服务商可能保留已生成的副本。本工作区没有可注销的托管账户。'}</p>
         </section>
       </div>
     </>}

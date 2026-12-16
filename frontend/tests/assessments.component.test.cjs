@@ -352,7 +352,7 @@ test('Writing saves a versioned prompt and runs feedback and outline without rep
     await page.getByRole('tab',{name:'Prompt',exact:true}).click()
     await page.getByRole('textbox',{name:'Target label (required)'}).fill('Synthetic target')
     await page.getByRole('textbox',{name:'Exact official prompt'}).fill('Explain your project and intended contribution.')
-    await page.getByRole('spinbutton',{name:'Word limit (optional)'}).fill('500')
+    await page.getByRole('spinbutton',{name:'Length limit (optional)'}).fill('500')
     await button(page,'Save writing brief').click()
     await page.getByRole('heading',{name:'Official prompt · brief v1'}).waitFor()
     await page.getByRole('tab',{name:'Review',exact:true}).click()
@@ -397,7 +397,7 @@ for (const width of [390, 1440]) {
   test(`Saved prompt edits survive tool changes, guard AI and require confirmation to discard at ${width}px`,async()=>{
     await scenario(async(page,state)=>{
       const prompt = page.getByRole('textbox',{name:'Exact official prompt'})
-      const limit = page.getByRole('spinbutton',{name:'Word limit (optional)'})
+      const limit = page.getByRole('spinbutton',{name:'Length limit (optional)'})
       const tools = page.getByRole('tablist',{name:'Writing tools'})
       const mode = name => tools.getByRole('tab',{name,exact:true})
       await mode('Prompt').click()

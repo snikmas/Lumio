@@ -2,7 +2,7 @@
 
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
-import {useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
+import {useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
 import {ArrowRight, Check, ChevronsRight, CircleHelp, Copy, History, Settings2, Square, SquarePen} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
@@ -38,6 +38,7 @@ type Props = {
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
   onOpenCatalogue?: () => boolean
+  onOpenRecovery?: () => boolean
 }
 
 const suggestions: Partial<Record<WorkspacePage, [string, string]>> = {
@@ -58,7 +59,7 @@ function starterQuestion(page?: WorkspacePage, funding?: boolean) {
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({page,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue}: Props) {
+export default function AgentChatPanel({page,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -233,6 +234,69 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
     w.declineAssistant()
   }
 
+  const language = currentLanguage()
+  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, copyMessage})
+  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, copyMessage}
+  const messageList = useMemo(() => (
+    w.chat?.messages.map((item, i, messages) => {
+          const proposal = item.role === 'tool' ? preferenceProposal(item) : null
+          if (proposal) {
+            const args = {token: proposal.token, proposal_message_id: item.id}
+            return <PreferenceReceipt key={item.id || i} proposal={proposal}
+              active={i === activeProposal && (!item.preference_review_status || item.preference_review_status === 'pending')}
+              status={item.preference_review_status}
+              blocked={blocked || !item.id}
+              onConfirm={() => messageHandlers.current.action('confirm_preference', {arguments: args})}
+              onDismiss={() => messageHandlers.current.action('dismiss_preference', {arguments: args})}/>
+          }
+          if (item.role === 'tool') return null
+          if (item.preference_reply === 'proposal' && i > 0 && preferenceProposal(messages[i - 1])) return null
+          const localizedReply = item.preference_reply && item.preference_reply !== 'proposal' && preferenceReplies[item.preference_reply]
+          const display = localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
+            ? t("确认保存偏好变更") : item.role === 'human' && item.text === 'cancel preference change' ? t("暂不保存偏好变更") : item.text
+          )
+          const messageKey = `${w.chatId}:${item.id || i}`
+          const sentTime = messageTime(item.created_at)
+          const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
+          return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
+            <div className="assistant-message-body">
+              {item.role === 'ai' && <div className={styles.messageLabel}><CompanionArt avatar={avatar} className="assistant-message-avatar"/>{t(ASSISTANT_NAME)}</div>}
+              {item.role === 'human' && item.file_review && <div className={styles.fileReceipt}>
+                {item.file_review.documents.map(({document_id, version}, index) => {
+                  const file = w.documents.find(doc => doc.document_id === document_id && doc.version === version)
+                  const label = file?.display_name || file?.filename || (currentLanguage() === 'en' ? `Document ${index + 1}` : `文档 ${index + 1}`)
+                  return <span key={document_id}>{label} · v{version}</span>
+                })}
+                <small>{messages.slice(i + 1).find(message => message.role === 'ai' || message.role === 'human')?.role === 'ai'
+                  ? (currentLanguage() === 'en' ? 'Review reply retained in this chat.' : '审阅回复已保存在本对话中。')
+                  : item.file_review.route === 'fixture' ? (currentLanguage() === 'en' ? 'Local sample review; no provider disclosure.' : '本地示例审阅，没有向服务商披露文字。')
+                  : (currentLanguage() === 'en' ? 'Review delivery is unconfirmed. Text may have reached the provider; stopping cannot recall it.' : '审阅发送结果尚未确认。文字可能已到达服务商，停止无法收回。')}</small>
+              </div>}
+              {item.role === 'ai'
+                ? <AssistantReply text={display} original={currentLanguage() !== 'en' && item.display_text ? item.text : undefined} citations={item.citations}/>
+                : <p>{display}</p>}
+              {item.role === 'ai' && <>
+                <AnswerCitations citations={item.citations}/>
+                {answerJobId && <button type="button" className="outline-button" onClick={() => messageHandlers.current.onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
+                {item.portal_review && <button type="button" className="outline-button"
+                  disabled={targetBlocked || selectedId!==item.portal_review.application_id}
+                  onClick={()=>messageHandlers.current.onOpenApplication(item.portal_review!.application_id,item.portal_review)}>
+                  {currentLanguage()==='en'?'Open saved portal review':'打开已保存的门户准备审阅'}
+                </button>}
+              </>}
+              <div className={styles.messageMeta}>
+                {sentTime && <time dateTime={item.created_at} title={chatDate(item.created_at)}>{sentTime}</time>}
+                <button type="button" className={styles.copyButton} aria-label={copyStatus?.id === messageKey && copyStatus.ok ? t("已复制") : t("复制消息")}
+                  title={t("复制消息")} onClick={() => void messageHandlers.current.copyMessage(messageKey, display)}>
+                  {copyStatus?.id === messageKey && copyStatus.ok ? <Check aria-hidden size={14}/> : <Copy aria-hidden size={14}/>}
+                </button>
+                {copyStatus?.id === messageKey && <span role="status">{copyStatus.ok ? t("已复制") : t("无法复制，请选中文字后复制。")}</span>}
+              </div>
+            </div>
+          </article>
+        })
+  ), [w.chat?.messages, w.chatId, w.documents, avatar, activeProposal, blocked, targetBlocked, selectedId, copyStatus, language])
+
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}
     <aside id="agent-chat-panel" className={`assistant-panel ${open ? 'assistant-panel-open' : ''} ${resizing ? 'assistant-panel-resizing' : ''}`}
@@ -312,7 +376,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           <button type="button" disabled={approvalOpen || w.busy || w.uncertain} onClick={() => w.setAssistantReference(null)}>{t("移除参考")}</button>
         </div>}
 
-      <section className={`assistant-messages ${styles.messages}`} ref={transcript} aria-live="polite" aria-label={t("聊天记录")} onScroll={event => {
+      <section className={`assistant-messages ${styles.messages}`} ref={transcript} tabIndex={0} aria-live="polite" aria-label={t("聊天记录")} onScroll={event => {
         const el = event.currentTarget
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
@@ -339,59 +403,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
         </div>}
         {needsWorkflowChoice && <p className="connection-notice" role="status">{currentLanguage()==='en'?'Choose a preparation task under Wren’s name to continue.':'请在小渡名称下方选择准备任务以继续。'}</p>}
-        {w.chat?.messages.map((item, i, messages) => {
-          const proposal = item.role === 'tool' ? preferenceProposal(item) : null
-          if (proposal) {
-            const args = {token: proposal.token, proposal_message_id: item.id}
-            return <PreferenceReceipt key={item.id || i} proposal={proposal}
-              active={i === activeProposal && (!item.preference_review_status || item.preference_review_status === 'pending')}
-              status={item.preference_review_status}
-              blocked={blocked || !item.id}
-              onConfirm={() => w.action('confirm_preference', {arguments: args})}
-              onDismiss={() => w.action('dismiss_preference', {arguments: args})}/>
-          }
-          if (item.role === 'tool') return null
-          if (item.preference_reply === 'proposal' && i > 0 && preferenceProposal(messages[i - 1])) return null
-          const localizedReply = item.preference_reply && item.preference_reply !== 'proposal' && preferenceReplies[item.preference_reply]
-          const display = localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
-            ? t("确认保存偏好变更") : item.role === 'human' && item.text === 'cancel preference change' ? t("暂不保存偏好变更") : item.text
-          )
-          const messageKey = `${w.chatId}:${item.id || i}`
-          const sentTime = messageTime(item.created_at)
-          const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
-          return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
-            <div className="assistant-message-body">
-              {item.role === 'ai' && <div className={styles.messageLabel}><CompanionArt avatar={avatar} className="assistant-message-avatar"/>{t(ASSISTANT_NAME)}</div>}
-              {item.role === 'human' && item.file_review && <div className={styles.fileReceipt}>
-                {item.file_review.documents.map(({document_id, version}, index) => {
-                  const file = w.documents.find(doc => doc.document_id === document_id && doc.version === version)
-                  const label = file?.display_name || file?.filename || (currentLanguage() === 'en' ? `Document ${index + 1}` : `文档 ${index + 1}`)
-                  return <span key={document_id}>{label} · v{version}</span>
-                })}
-              </div>}
-              {item.role === 'ai'
-                ? <AssistantReply text={display} original={currentLanguage() !== 'en' && item.display_text ? item.text : undefined} citations={item.citations}/>
-                : <p>{display}</p>}
-              {item.role === 'ai' && <>
-                <AnswerCitations citations={item.citations}/>
-                {answerJobId && <button type="button" className="outline-button" onClick={() => onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
-                {item.portal_review && <button type="button" className="outline-button"
-                  disabled={targetBlocked || selectedId!==item.portal_review.application_id}
-                  onClick={()=>onOpenApplication(item.portal_review!.application_id,item.portal_review)}>
-                  {currentLanguage()==='en'?'Open saved portal review':'打开已保存的门户准备审阅'}
-                </button>}
-              </>}
-              <div className={styles.messageMeta}>
-                {sentTime && <time dateTime={item.created_at} title={chatDate(item.created_at)}>{sentTime}</time>}
-                <button type="button" className={styles.copyButton} aria-label={copyStatus?.id === messageKey && copyStatus.ok ? t("已复制") : t("复制消息")}
-                  title={t("复制消息")} onClick={() => void copyMessage(messageKey, display)}>
-                  {copyStatus?.id === messageKey && copyStatus.ok ? <Check aria-hidden size={14}/> : <Copy aria-hidden size={14}/>}
-                </button>
-                {copyStatus?.id === messageKey && <span role="status">{copyStatus.ok ? t("已复制") : t("无法复制，请选中文字后复制。")}</span>}
-              </div>
-            </div>
-          </article>
-        })}
+        {messageList}
         {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">{t("预览尚未保存。")}{matchingJob ? t("请检查要求，再确认保存申请。") : t("请在探索页面检查要求后，确认保存申请。")}</p>}
         {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? t("查看这项研究预览") : t("查看这项研究")}</button></div>}
         {savedId && <div className="assistant-outcome"><strong>{t("已保存申请")}</strong><button className="outline-button" onClick={() => onOpenApplication(savedId)}>{t("查看已保存的申请")}</button></div>}
@@ -412,13 +424,13 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         {w.assistantUncertain && w.assistantDraft && <p className="section-description">{t("草稿保留在当前页面。刷新后需重新输入。")}</p>}
         {chatFailure && !error && <p className="connection-notice">{t("未完成的工作已保留。请检查对话记录。")}</p>}
         {w.chat?.turn_progress&&(w.pendingTurn||chatFailure||error||w.assistantUncertain)&&<AssistantTurnProgress progress={w.chat.turn_progress} english={currentLanguage()==='en'} running={w.chat.status==='running'}/>}
-        {w.chatCreationPending&&<div className="connection-notice"><p>{currentLanguage()==='en'?'A conversation was being opened. Recover that same conversation before starting another. Its application and draft are retained; model consent is separate.':'上次打开对话尚未完成。请恢复同一对话；申请与草稿已保留，模型授权仍需单独确认。'}</p><button className="outline-button" disabled={w.busy||w.chatControlBusy} onClick={()=>void w.recoverChatCreation()}>{currentLanguage()==='en'?'Recover conversation':'恢复对话'}</button><button className="outline-button" disabled={w.busy||w.chatControlBusy} onClick={w.acknowledge}>{currentLanguage()==='en'?'Leave this recovery':'结束此次恢复'}</button></div>}
+        {w.chatCreationPending&&<div className="connection-notice">{w.chatCreationBlocked&&onOpenRecovery&&<button type="button" className="outline-button" onClick={()=>onOpenRecovery()}>{currentLanguage()==='en'?'Open workspace recovery':'打开工作区恢复选项'}</button>}{w.chatCreationBlocked&&<p role="status">{currentLanguage()==='en'?`Another operation needs recovery first: ${w.recoveryOperation?.label ?? 'workspace change'}. Use its recovery controls in Documents. These conversation buttons cannot retry or dismiss it.`:`请先恢复另一项操作：${w.recoveryOperation?.label ?? '工作区变更'}。请使用文档页中对应的恢复按钮；此处的对话按钮不能重试或结束该操作。`}</p>}<p>{currentLanguage()==='en'?'A conversation was being opened. Recover that same conversation before starting another. Its application and draft are retained; model consent is separate.':'上次打开对话尚未完成。请恢复同一对话；申请与草稿已保留，模型授权仍需单独确认。'}</p><button className="outline-button" disabled={w.busy||w.chatControlBusy||w.chatCreationBlocked} onClick={()=>void w.recoverChatCreation()}>{currentLanguage()==='en'?'Recover conversation':'恢复对话'}</button><button className="outline-button" disabled={w.busy||w.chatControlBusy||w.chatCreationBlocked} onClick={w.acknowledgeChatCreation}>{currentLanguage()==='en'?'Leave this recovery':'结束此次恢复'}</button></div>}
         {(w.assistantUncertain||w.assistantReadbackRequired||w.chat?.actions.some(action=>action.state==='pending'))&&<p className="connection-notice">{currentLanguage()==='en'?'Your request is being checked. Read the retained results before repeating an action.':'正在核对请求。请先查看保留结果，再决定是否重复操作。'}</p>}
         {(w.assistantUncertain || w.pendingTurn || chatFailure || error || w.assistantReadbackRequired) && <div className="action-row assistant-recovery">
           <button className="outline-button" onClick={() => void w.checkAssistantRecords()}>{t("检查保留记录")}</button>
           {!!w.chat?.pending.length && <button className="outline-button" disabled={w.busy || w.uncertain || w.chatControlBusy || approvalOpen || w.assistantReadbackRequired} onClick={w.continueAssistant}>{w.chat.error_code === 'context_limit' ? t("不读取过大结果并继续") : t("明确继续")}</button>}
-          {w.assistantUncertain && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => void w.retry()}>{t("重试同一请求")}</button>}
-          {(w.assistantUncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={w.acknowledge}>{t("已检查记录，结束重试")}</button>}
+          {w.assistantUncertain && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => {if(w.recoveryOperation?.owner === 'assistant')void w.retryOperation(w.recoveryOperation.id, 'assistant')}}>{t("重试同一请求")}</button>}
+          {(w.assistantUncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => {if(w.recoveryOperation?.owner === 'assistant')w.acknowledgeOperation(w.recoveryOperation.id, 'assistant'); else if(!w.recoveryOperation)w.acknowledge()}}>{t("已检查记录，结束重试")}</button>}
           {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>{t("打开模型设置")}</button>}
           {onOpenCatalogue&&<button type="button" className="outline-button" onClick={()=>onOpenCatalogue()}>{currentLanguage()==='en'?'Browse catalogue directly':'直接浏览目录'}</button>}
         </div>}

@@ -266,11 +266,14 @@ function UploadForm({workspace: w, input, onStored, onCancel}: {
       if (input.current) input.current.value = ''
       onStored({...document, entry_type: 'original', display_name: document.display_name || null,
         metadata_version: document.metadata_version || 1})
-    })
+    }, 'workspace', actionId, currentLanguage() === 'en' ? `Local document upload: ${file.name}` : `本地文档上传：${file.name}`)
   }
 
   return <form id="document-upload" className={`preparation-form ${styles.upload}`}
     onSubmit={event => {event.preventDefault(); submit()}}>
+    <p className={`section-description ${styles.uploadNote}`}>{currentLanguage() === 'en'
+      ? 'Uploading keeps an original in local Documents, even if you decline or stop a later review. Backups may retain copies. Model review requires separate permission; removing a chat selection does not delete the original.'
+      : '上传会将原件保存在本机文档库，即使你拒绝或停止后续审阅，原件仍会保留；备份也可能保留副本。模型审阅需要单独授权，移除对话中的选择不会删除原件。'}</p>
     <label>{t("选择文档")} <small>{t("PDF / DOCX / JPEG / PNG，最多 20 MiB")}</small>
       <span className={styles.fileChooser}>
         <span>{t("选择文件")}</span><span className={styles.chosenName}>{file?.name || t("尚未选择文件")}</span>

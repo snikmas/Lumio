@@ -265,3 +265,5 @@
 @media (max-width: 420px) {
   .messages.messages { padding-inline: 14px; }
 }
+
+.messages:focus-visible { outline: 2px solid var(--brand); outline-offset: -3px; }

@@ -102,7 +102,7 @@ const original = 'I studied mathematics.'
 const revision = 'I studied mathematics and modelled river flows.'
 const brief = {
   kind: 'custom', opportunity_id: null, target_label: 'Synthetic MSc',
-  prompt: 'Describe one project.\nWhat did you learn?', word_limit: 120,
+  prompt: 'Describe one project.\nWhat did you learn?', word_limit: 120, limit_unit: 'characters',
   source_url: 'https://example.invalid/synthetic-prompt',
 }
 
@@ -171,7 +171,8 @@ for (const width of [1440, 390]) {
       await openPrompt(page)
       await textbox(page, 'Target label (required)').fill(brief.target_label)
       await textbox(page, 'Exact official prompt').fill(brief.prompt)
-      await page.getByRole('spinbutton', {name: 'Word limit (optional)'}).fill(String(brief.word_limit))
+      await page.getByRole('spinbutton', {name: 'Length limit (optional)'}).fill(String(brief.word_limit))
+      await page.getByRole('combobox', {name: 'Institution counting unit'}).selectOption(brief.limit_unit)
       await textbox(page, 'Official source URL (optional)').fill(brief.source_url)
       await fits(page)
       await page.keyboard.press('Tab')
@@ -203,7 +204,8 @@ for (const width of [1440, 390]) {
       assert.equal(await textbox(page, 'Target label (required)').inputValue(), brief.target_label)
       assert.equal(await textbox(page, 'Exact official prompt').inputValue(), brief.prompt)
       assert.equal(await textbox(page, 'Official source URL (optional)').inputValue(), brief.source_url)
-      assert.equal(await page.getByRole('spinbutton', {name: 'Word limit (optional)'}).inputValue(), String(brief.word_limit))
+      assert.equal(await page.getByRole('spinbutton', {name: 'Length limit (optional)'}).inputValue(), String(brief.word_limit))
+      assert.equal(await page.getByRole('combobox', {name: 'Institution counting unit'}).inputValue(), brief.limit_unit)
       await fits(page)
       await button(page, /^v1/).press('Enter')
       const history = page.getByTestId('writing-history')
@@ -233,10 +235,11 @@ for (const width of [1440, 320]) {
       assert.ok(await create.isDisabled())
       await textbox(panel, 'Target label (required)').fill(brief.target_label)
       await textbox(panel, 'Exact official prompt').fill(prompt)
-      const limit = panel.getByRole('spinbutton', {name: 'Word limit (optional)'})
+      const limit = panel.getByRole('spinbutton', {name: 'Length limit (optional)'})
       await limit.fill('0')
       assert.ok(await create.isDisabled())
       await limit.fill(String(brief.word_limit))
+      await panel.getByRole('combobox', {name: 'Institution counting unit'}).selectOption(brief.limit_unit)
       await textbox(panel, 'Official source URL (optional)').fill(brief.source_url)
       assert.ok(await panel.evaluate(node => node.scrollWidth <= node.clientWidth + 1))
       assert.ok(await create.isEnabled())
@@ -430,7 +433,7 @@ test('A saved scholarship stays distinct from a programme or custom target after
     assert.equal(writes.length, 1)
     assert.deepEqual(writes[0].payload.brief, {
       kind: 'scholarship', opportunity_id: award.opportunity_id, target_label: award.name,
-      prompt: brief.prompt, word_limit: null, source_url: '',
+      prompt: brief.prompt, word_limit: null, limit_unit: null, source_url: '',
     })
     await reload()
     await openPrompt(page)

@@ -13,6 +13,7 @@ export type BriefEdit = {
   selected: WritingTarget | null
   prompt: string
   limit: string
+  unit: 'words' | 'characters' | 'unknown'
   source: string
 }
 
@@ -30,6 +31,7 @@ function initialEdit(brief: WritingBrief | null, version: number): BriefEdit {
       ? {opportunity_id: brief.opportunity_id, name: brief.target_label, kind: brief.kind} : null,
     prompt: brief?.prompt ?? '',
     limit: brief?.word_limit?.toString() ?? '',
+    unit: brief?.limit_unit ?? 'unknown',
     source: brief?.source_url ?? '',
   }
 }
@@ -54,7 +56,7 @@ export function WritingBriefEditor(props: BriefProps) {
   const [error, setError] = useState('')
   const original = props.newDraft ? newEdit : initialEdit(props.brief, props.version)
   const current = props.newDraft ? newEdit : props.edit ?? original
-  const {target, selected, prompt, limit, source} = current
+  const {target, selected, prompt, limit, unit, source} = current
   const stale = !props.newDraft && current.baseVersion !== props.version
   const validLimit = !limit || (/^\d+$/.test(limit) && Number(limit) >= 1 && Number(limit) <= 20000)
   const validUrl = validSource(source.trim())
@@ -70,7 +72,7 @@ export function WritingBriefEditor(props: BriefProps) {
       const changed = next.baseVersion !== original.baseVersion
         || next.selected?.opportunity_id !== original.selected?.opportunity_id
         || (!next.selected && next.target !== original.target)
-        || next.prompt !== original.prompt || next.limit !== original.limit || next.source !== original.source
+        || next.prompt !== original.prompt || next.limit !== original.limit || next.unit !== original.unit || next.source !== original.source
       props.onEdit(changed ? next : null)
     }
   }
@@ -84,7 +86,7 @@ export function WritingBriefEditor(props: BriefProps) {
         opportunity_id: selected?.opportunity_id ?? null,
         target_label: selected ? Array.from(selected.name).slice(0, 200).join('') : target.trim(),
         kind: selected?.kind ?? 'custom',
-        prompt, word_limit: limit ? Number(limit) : null, source_url: source.trim(),
+        prompt, word_limit: limit ? Number(limit) : null, limit_unit: unit === 'unknown' ? null : unit, source_url: source.trim(),
       })
       if (!ok && !newDraft) setError(en ? 'Check the workspace error before retrying. Your brief is still here.' : '保存失败，请查看工作区提示后重试。已保留你的修改。')
     } finally {setSaving(false)}
@@ -105,12 +107,19 @@ export function WritingBriefEditor(props: BriefProps) {
         <input required maxLength={200} value={target} onChange={event => update({target: event.target.value})}/></label>}
       <label className={styles.field}>{en ? 'Exact official prompt' : '官方题目原文'}
         <textarea required rows={6} maxLength={8000} value={prompt} onChange={event => update({prompt: event.target.value})}/></label>
-      <label className={styles.field}>{en ? 'Word limit (optional)' : '字数上限（选填）'}
+      <label className={styles.field}>{en ? 'Length limit (optional)' : '字数上限（选填）'}
         <input type="number" min={1} max={20000} step={1} value={limit} onChange={event => update({limit: event.target.value})}/></label>
+      <label className={styles.field}>{en ? 'Institution counting unit' : '院校字数计量单位'}
+        <select value={unit} onChange={event => {
+          const value = event.target.value
+          if (value === 'words' || value === 'characters' || value === 'unknown') update({unit: value})
+        }}><option value="unknown">{en ? 'Not specified / verify' : '未明确 / 待核实'}</option>
+          <option value="words">{en ? 'Words (estimate)' : '词（估算）'}</option>
+          <option value="characters">{en ? 'Characters including spaces' : '字符（含空格）'}</option></select></label>
       <label className={styles.field}>{en ? 'Official source URL (optional)' : '官方来源链接（选填）'}
         <input type="url" aria-invalid={!validUrl} maxLength={2000} value={source} onChange={event => update({source: event.target.value})}/></label>
       {!validUrl && <p role="alert">{en ? 'Use an HTTP or HTTPS link without sign-in details.' : '请输入不含登录信息的 HTTP 或 HTTPS 链接。'}</p>}
-      {!validLimit && <p role="alert">{en ? 'Enter a whole-number word limit from 1 to 20000.' : '字数上限须为 1 至 20000 之间的整数。'}</p>}
+      {!validLimit && <p role="alert">{en ? 'Enter a whole-number length limit from 1 to 20000.' : '字数上限须为 1 至 20000 之间的整数。'}</p>}
       <button type="button" className={newDraft ? 'primary-button' : 'outline-button'} disabled={!ready} onClick={() => void save()}>
         {newDraft ? (en ? 'Save prompt and create draft' : '保存题目并创建文稿') : (en ? 'Save writing brief' : '保存写作要求')}
       </button>

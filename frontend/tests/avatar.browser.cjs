@@ -10,6 +10,11 @@ before(async () => {browser = await chromium.launch({headless: true})})
 after(async () => {await browser?.close()})
 async function run(fn, {emptyApplicant = false, ...options} = {}) {
   const context = await browser.newContext({viewport: {width: 1440, height: 1000}, ...options})
+  await context.addInitScript(()=>{
+    if(location.protocol==='about:')return
+    try {localStorage.setItem('lumio-language','zh-CN')}
+    catch(error) {if(!(error instanceof DOMException&&error.name==='SecurityError'))throw error}
+  })
   const page = await context.newPage()
   page.setDefaultTimeout(15000)
   const errors = []
@@ -23,18 +28,26 @@ async function run(fn, {emptyApplicant = false, ...options} = {}) {
       }
     }
     await page.goto(origin)
-    await page.getByText('离线样例', {exact: true}).waitFor()
+    await page.getByRole('main').waitFor()
+    await page.waitForFunction(()=>document.documentElement.lang==='zh-CN')
+    await page.locator('button[aria-controls="agent-chat-panel"]').waitFor({state:'attached'})
     await fn(page, context)
     assert.deepEqual(errors, [])
   } finally {await context.close()}
 }
 async function settings(page) {
-  const mobileMenu = page.getByRole('button', {name: '切换侧栏'})
-  if (await mobileMenu.isVisible()) await mobileMenu.click()
-  await page.locator('.workspace-menu > summary').click()
-  await page.getByRole('button', {name: '设置', exact: true}).click()
-  await page.getByRole('group', {name: '助手形象'}).waitFor()
+  await page.waitForFunction(()=>{
+    try {return document.documentElement.lang===(localStorage.getItem('lumio-language')==='zh-CN'?'zh-CN':'en')}
+    catch(error) {if(error instanceof DOMException&&error.name==='SecurityError')return document.documentElement.lang==='en';throw error}
+  })
+  const en=await page.evaluate(()=>document.documentElement.lang!=='zh-CN')
+  const mobileMenu=page.getByRole('button',{name:en?'Toggle sidebar':'切换侧栏'})
+  if(await mobileMenu.isVisible()&&await mobileMenu.getAttribute('aria-expanded')==='false')await mobileMenu.click()
+  await page.getByRole('button',{name:en?'Settings':'设置',exact:true}).click()
+  await page.getByRole('button',{name:en?'Agent preferences':'助手偏好',exact:true}).click()
+  await page.getByRole('group',{name:en?'Assistant avatar':'助手形象'}).waitFor()
 }
+
 const choice = (page, name) => page.getByRole('radio', {name: new RegExp(name)})
 async function imageSource(page, selector, source) {
   await page.waitForFunction(({selector, source}) => {
@@ -55,47 +68,48 @@ async function api(page, path, method = 'GET', body) {
 test('知渡 and 小渡 defaults, keyboard selection, current identity surfaces, persistence and restore', {timeout: 60000}, async () => run(async (page, context) => {
   assert.equal(await page.title(), '知渡 · 留学申请工作台')
   await page.getByRole('button', {name: '知渡首页', exact: true}).waitFor()
-  const launcher = page.getByRole('button', {name: '问小渡', exact: true})
-  await launcher.getByText('问小渡', {exact: true}).waitFor({state: 'visible'})
-  assert.equal(await launcher.innerText(), '问小渡')
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
+  const launcher = page.getByRole('button', {name: '打开小渡', exact: true})
+  assert.match(await launcher.innerText(), /小渡/)
+  assert.equal(await launcher.getAttribute('aria-expanded'),'false')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
   await settings(page)
-  assert.deepEqual(await page.locator('input[name="assistant-avatar"]').evaluateAll(options => options.map(option => option.value)), ['girl-02', 'girl-01', 'boy-01', 'boy-02'])
+  assert.deepEqual(await page.locator('input[name="assistant-avatar"]').evaluateAll(options => options.map(option => option.value)), ['girl-02', 'girl-01', 'boy-01', 'boy-02', 'lin', 'eli', 'noor', 'finn'])
   await imageSource(page, '.avatar-option:has(input[value="girl-01"]) img', '/avatars/girl-01-v2.webp')
   await imageSource(page, '.avatar-option:has(input[value="boy-02"]) img', '/avatars/boy-02.webp')
-  assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
-  await choice(page, '红发相机女孩').focus()
-  await choice(page, '红发相机女孩').press('ArrowRight')
+  assert.equal(await choice(page, '小渡').isChecked(), true)
+  await choice(page, '小渡').focus()
+  await choice(page, '小渡').press('ArrowRight')
   assert.equal(await choice(page, '眼镜书本女孩').isChecked(), true)
   await imageSource(page, '.studio-character img', '/avatars/girl-01-v2.webp')
   assert.equal(await page.locator('.avatar-option:has(input:checked)').evaluate(el => getComputedStyle(el).outlineStyle), 'solid')
   assert.equal(await page.locator('.avatar-default-badge').textContent(), '默认')
   assert.equal(await page.locator('.avatar-option:has(input:checked) .avatar-default-badge').count(), 0)
-  await page.getByRole('button', {name: '问小渡'}).click()
+  await page.getByRole('button', {name: '打开小渡'}).click()
   await imageSource(page, '.assistant-avatar img', '/avatars/girl-01-v2.webp')
+  assert.equal(await launcher.isVisible(),false,'The top launcher stays hidden while Wren is open')
   await page.getByRole('button', {name: '收起 小渡 助手'}).click()
   await page.reload()
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-01-v2.webp')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/avatars/girl-01-v2.webp')
   // A separate page starts a new page session with the same local preference.
   const another = await context.newPage()
   await another.goto(origin)
-  await imageSource(another, '.assistant-launcher-avatar img', '/avatars/girl-01-v2.webp')
+  await imageSource(another, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/avatars/girl-01-v2.webp')
   await another.close()
   await settings(page)
   await choice(page, '金发书本男孩').check()
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/boy-01.png')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/avatars/boy-01.png')
   await page.getByRole('button', {name: '知渡首页', exact: true}).click()
   await settings(page)
   await choice(page, '速写本男孩').check()
   await page.getByRole('button', {name: '知渡首页', exact: true}).click()
   await settings(page)
   await page.getByRole('button', {name: '恢复默认形象'}).click()
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
-  assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
+  assert.equal(await choice(page, '小渡').isChecked(), true)
   await page.reload()
   await page.getByRole('main', {name: '设置', exact: true}).waitFor()
   await page.getByRole('button', {name: '知渡首页', exact: true}).click()
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
 }, {emptyApplicant: true}))
 
 test('avatar changes preserve chat, target, draft, consent, provider, profile and documents without API writes', {timeout: 60000}, async () => run(async page => {
@@ -107,11 +121,11 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
   await page.evaluate(id => sessionStorage.setItem('jingdong-chat-id', id), chat.session_id)
   await page.reload()
   await settings(page)
-  await page.getByRole('button', {name: '问小渡'}).click()
+  await page.getByRole('button', {name: '打开小渡'}).click()
   await page.locator('.assistant-message-agent').first().waitFor()
-  await page.locator('.assistant-target').getByText(/曼彻斯特大学/).waitFor()
+  await page.getByRole('complementary',{name:'当前对话上下文'}).getByText(/曼彻斯特大学/).waitFor()
   await page.locator('#assistant-input').fill('Unsent draft stays with this chat')
-  const target = await page.locator('.assistant-target').innerText()
+  const target = await page.getByRole('complementary',{name:'当前对话上下文'}).innerText()
   const snapshot = async () => ({chat: await api(page, `/chats/${chat.session_id}`), profile: await api(page, '/profile'), docs: await api(page, '/documents'), chats: await api(page, '/chats')})
   const before = await snapshot()
   const writes = []
@@ -120,16 +134,17 @@ test('avatar changes preserve chat, target, draft, consent, provider, profile an
     ['眼镜书本女孩', '/avatars/girl-01-v2.webp'],
     ['金发书本男孩', '/avatars/boy-01.png'],
     ['速写本男孩', '/avatars/boy-02.webp'],
+    ...['lin','eli','noor','finn'].map(id=>[id[0].toUpperCase()+id.slice(1)+' 肖像', '/workspace/art/'+id+'.webp']),
   ]) {
     await choice(page, label).check()
-    await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img, .assistant-launcher-avatar img', source)
+    await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img, button[aria-controls="agent-chat-panel"] .companion-art img', source)
     assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id')), chat.session_id)
     assert.equal(await page.locator('#assistant-input').inputValue(), 'Unsent draft stays with this chat')
-    assert.equal(await page.locator('.assistant-target').innerText(), target)
+    assert.equal(await page.getByRole('complementary',{name:'当前对话上下文'}).innerText(), target)
     assert.equal(await page.locator('.assistant-identity strong').first().textContent(), '小渡')
   }
   await page.getByRole('button', {name: '恢复默认形象'}).click()
-  await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img', '/avatars/girl-02-portrait.png')
+  await imageSource(page, '.assistant-avatar img, .assistant-message-avatar img', '/workspace/art/scout.webp')
   assert.deepEqual(await snapshot(), before)
   assert.deepEqual(writes, [], 'appearance cannot create chats, change consent/targets or dispatch a model')
 }))
@@ -138,18 +153,18 @@ test('invalid preferences and removed storage safely restore the default across 
   for (const invalid of ['unknown-avatar', '{broken-json', 'null', 'toString']) {
     await page.evaluate(({storageKey, invalid}) => localStorage.setItem(storageKey, invalid), {storageKey, invalid})
     await page.reload()
-    await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
+    await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
   }
   const another = await context.newPage()
   await another.goto(origin)
   await settings(page)
   await choice(page, '金发书本男孩').check()
-  await imageSource(another, '.assistant-launcher-avatar img', '/avatars/boy-01.png')
+  await imageSource(another, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/avatars/boy-01.png')
   await another.evaluate(key => localStorage.removeItem(key), storageKey)
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
   await choice(page, '眼镜书本女孩').check()
   await another.evaluate(() => localStorage.clear())
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
   await another.close()
 }))
 
@@ -157,21 +172,21 @@ test('unavailable browser storage keeps selection usable and reports non-persist
   await page.addInitScript(() => Object.defineProperty(window, 'localStorage', {get() {throw new DOMException('Storage blocked for test', 'SecurityError')}}))
   await page.reload()
   await settings(page)
-  await page.getByText('浏览器无法保存外观偏好；当前选择仅在本页有效。').waitFor()
-  await choice(page, '金发书本男孩').check()
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/boy-01.png')
+  await page.getByText(require('../lib/messages.en.json')['浏览器无法保存外观偏好；当前选择仅在本页有效。']).waitFor()
+  await choice(page, 'Blond boy with book').check()
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/avatars/boy-01.png')
   await page.reload()
-  await imageSource(page, '.assistant-launcher-avatar img', '/avatars/girl-02-portrait.png')
+  await imageSource(page, 'button[aria-controls="agent-chat-panel"] .companion-art img', '/workspace/art/scout.webp')
 }))
 
 test('avatar controls remain usable at mobile width with reduced motion', {timeout: 45000}, async () => run(async page => {
   await settings(page)
   await choice(page, '金发书本男孩').check()
-  await page.getByRole('button', {name: '问小渡'}).click()
+  await page.getByRole('button', {name: '打开小渡'}).click()
   await page.getByRole('dialog', {name: '小渡', exact: true}).waitFor()
   await imageSource(page, '.assistant-avatar img', '/avatars/boy-01.png')
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true)
   await page.locator('#assistant-input').press('Escape')
   await page.getByRole('button', {name: '恢复默认形象'}).click()
-  assert.equal(await choice(page, '红发相机女孩').isChecked(), true)
+  assert.equal(await choice(page, '小渡').isChecked(), true)
 }, {viewport: {width: 320, height: 740}, reducedMotion: 'reduce'}))

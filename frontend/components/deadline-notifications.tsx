@@ -114,7 +114,7 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
               <p>{t("目前没有截止提醒。你可以在收藏中开启日期提醒，或在申请计划中核对截止日期。")}</p>
               <div className={styles.actions}>
                 {onOpenSaved && <button type="button" className="outline-button" onClick={() => openDestination(onOpenSaved)}>{t("去收藏开启提醒")}</button>}
-                {onOpenPlan && <button type="button" className="outline-button" onClick={() => openDestination(onOpenPlan)}>{t("去首页核对日期")}</button>}
+                {onOpenPlan && <button type="button" className="outline-button" onClick={() => openDestination(onOpenPlan)}>{t("去申请计划核对日期")}</button>}
               </div>
             </div>
               : <ul className={styles.list} aria-label={t("提醒列表")}>

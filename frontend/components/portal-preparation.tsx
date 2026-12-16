@@ -1,5 +1,6 @@
 'use client'
 
+import PreparationNotice from './preparation-notice'
 import * as responses from '@/lib/response-schemas'
 import {saveRecoveryMarker, recoveryStorageMessage} from '../lib/recovery-storage'
 import {useEffect, useRef, useState} from 'react'
@@ -105,7 +106,7 @@ function ExactPackage({value,route}:{value:Package;route:Route}) {
     <h4>{copy("Selected originals", "已选原件")}</h4>
     {value.documents.length?<ul>{value.documents.map(doc=><li key={`${doc.slot}:${doc.document_id}`}><strong>{portalLabel(doc.slot, route.documents.find(rule=>rule.slot===doc.slot)?.label ?? 'Document')}</strong>: {doc.filename} · {copy("version", "版本")} {doc.version}</li>)}</ul>:<p>{copy("No originals selected. This package is incomplete.", "尚未选择原件。材料包不完整。")}</p>}
     <small>These are the reviewed versions. Use Documents to inspect current files; a current download is not a historical copy of this package.</small>
-    <h4>{copy("Still needs your attention", "仍需留意的事项")}</h4><ul className={styles.warnings}>{value.warnings.map((warning,index)=><li key={index}>{warning}</li>)}</ul>
+    <h4>{copy("Still needs your attention", "仍需留意的事项")}</h4><ul className={styles.warnings}>{value.warnings.map((warning,index)=><li key={index}><PreparationNotice text={warning}/></li>)}</ul>
     <Sources sources={value.sources}/>
     <details><summary>{copy("Review audit details", "查看审阅详情")}</summary><dl><dt>{copy("Application reference", "申请编号")}</dt><dd>{value.application_id}</dd><dt>{copy("Package reference", "材料包编号")}</dt><dd>{value.package_id}</dd><dt>{copy("Integrity fingerprint", "完整性指纹")}</dt><dd><code>{value.digest}</code></dd></dl>
       <ul>{value.documents.map(doc=><li key={`${doc.slot}:${doc.document_id}`}>{doc.filename} · {copy("version", "版本")} {doc.version}<code>{doc.sha256}</code></li>)}</ul>
@@ -361,7 +362,7 @@ function PreparationEditor({application,documents,onUpdated,reviewReference,draf
     </section>}
     {view.scope.application_kind==='scholarship'&&<details><summary>Scholarship stage and funding conditions</summary>
       <label>Current scholarship stage<select aria-label="Current scholarship stage" value={phase} onChange={event=>setPhase(event.target.value)}>{Object.entries(phaseLabels).map(([value,label])=><option value={value} key={value}>{label}</option>)}</select></label>
-      <button type="button" className="outline-button" disabled={blocked||!view.available} onClick={()=>void act({action:'award_phase',phase,confirmed_facts:true})}>Record scholarship stage</button><ul>{view.warnings.map((warning,index)=><li key={index}>{warning}</li>)}</ul>
+      <button type="button" className="outline-button" disabled={blocked||!view.available} onClick={()=>void act({action:'award_phase',phase,confirmed_facts:true})}>Record scholarship stage</button><ul>{view.warnings.map((warning,index)=><li key={index}><PreparationNotice text={warning}/></li>)}</ul>
     </details>}
     <Sources sources={view.route.sources}/>
     {view.available&&view.scope.application_kind==='admission'&&<details><summary>{copy("Prepare the linked scholarship separately", "单独准备关联的奖学金申请")}</summary><NamedStart linkedAdmissionId={application.application_id} linkedLanguage={view.record.instruction_language} onCreated={()=>{onUpdated();setError('Scholarship preparation saved. Select its separate application record to continue.')}}/></details>}

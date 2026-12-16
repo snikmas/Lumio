@@ -3,7 +3,7 @@
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
 import {useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {ArrowRight, Check, ChevronDown, ChevronsRight, CircleHelp, Copy, Paperclip, Plus, Square} from 'lucide-react'
+import {ArrowRight, Check, ChevronDown, ChevronsRight, CircleHelp, Copy, Paperclip, Plus, Settings2, Square} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
 import AssistantReply from './assistant-reply'
@@ -15,7 +15,7 @@ import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
 import type {WorkspacePage} from '@/lib/use-workspace-navigation'
-import {DEFAULT_AVATAR, type AssistantAvatar} from '@/lib/assistant-avatars'
+import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
 import {ASSISTANT_DEFAULT_WIDTH, ASSISTANT_MIN_WIDTH, type AssistantLayout} from './workspace-layout'
@@ -40,37 +40,20 @@ type Props = {
   onAttach?: () => void
 }
 
-const suggestions:Partial<Record<WorkspacePage, [string,string][]>>={
-  '写作': [
-    ['How can I structure a personal statement?', '如何组织个人陈述？'],
-    ['Help me turn an experience into a specific example', '帮我把一段经历写成具体的例子'],
-    ['What should I check before sharing a draft?', '分享草稿前需要核对什么？'],
-  ],
-  '我的资料': [
-    ['Which profile facts matter for matching?', '哪些个人资料对项目匹配很重要？'],
-    ['How should I explain my grading scale?', '如何说明我的评分制度？'],
-    ['Which experiences should I include?', '我应该填写哪些经历？'],
-  ],
-  '文档': [
-    ['How can I organise evidence for several applications?', '怎样为多份申请整理证明材料？'],
-    ['What should I check on my transcript?', '需要核对成绩单的哪些内容？'],
-  ],
-  '审阅': [
-    ['How should I prioritise feedback?', '如何确定修改意见的优先级？'],
-    ['How can I check whether a claim needs evidence?', '怎么判断哪些内容需要证明材料？'],
-  ],
+const suggestions: Partial<Record<WorkspacePage, [string, string]>> = {
+  '写作': ['How can I structure a personal statement?', '如何组织个人陈述？'],
+  '我的资料': ['Which profile facts matter for matching?', '哪些个人资料对项目匹配很重要？'],
+  '文档': ['What should I check on my transcript?', '需要核对成绩单的哪些内容？'],
+  '审阅': ['How should I prioritise feedback?', '如何确定修改意见的优先级？'],
+  '探索': ['How do I compare two programmes?', '怎么对比两个项目？'],
+  '收藏': ['Compare the courses I saved', '对比我收藏的项目'],
+  '申请': ['Which deadline is closest?', '最近的截止日期是哪个？'],
 }
-function starterQuestions(page?:WorkspacePage,funding?:boolean){
-  const choices=funding?[
-    ['What can a scholarship leave uncovered?', '奖学金可能不包含哪些费用？'],
-    ['How do I check funding eligibility?', '怎么核实奖学金申请资格？'],
-    ['Help me compare two awards', '帮我比较两个奖学金项目'],
-  ]:(page&&suggestions[page])??[
-    ['What should I do next?', '我下一步该做什么？'],
-    ['Compare the courses I saved', '对比我收藏的项目'],
-    ['Which deadline is closest?', '最近的截止日期是哪个？'],
-  ]
-  return choices.map(pair=>pair[currentLanguage()==='en'?0:1])
+
+function starterQuestion(page?: WorkspacePage, funding?: boolean) {
+  const pair = funding ? ['How do I check funding eligibility?', '怎么核实奖学金申请资格？']
+    : (page && suggestions[page]) ?? ['What should I do next?', '我下一步该做什么？']
+  return pair[currentLanguage() === 'en' ? 0 : 1]
 }
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
@@ -82,14 +65,12 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   const [resizing, setResizing] = useState(false)
   const [changingTarget, setChangingTarget] = useState(false)
   const historyMenu = useRef<HTMLDetailsElement>(null)
-  const [savingRoute, setSavingRoute] = useState<string | null>(null)
   const [copyStatus, setCopyStatus] = useState<{id: string; ok: boolean} | null>(null)
   const panel = useRef<HTMLElement>(null)
   const composer = useRef<HTMLTextAreaElement>(null)
   const declineButton = useRef<HTMLButtonElement>(null)
   const form = useRef<HTMLFormElement>(null)
   const transcript = useRef<HTMLDivElement>(null)
-  const modelMenu = useRef<HTMLDetailsElement>(null)
   const followMessages = useRef(true)
   const selectedId = w.chat?.selected_application_id
   const selected = w.applications.find(app => app.application_id === selectedId)
@@ -117,7 +98,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   const route = w.chatId ? recordedRoute : w.aiSettings?.route ?? w.connection?.route
   const model = modelChoice(w.aiSettings, route)
   const offline = route === 'fixture'
-  const choices = w.aiSettings?.choices ?? []
+  const prompt = starterQuestion(page, funding)
   const chatSwitchBlocked = w.busy || w.uncertain || w.chatControlBusy || w.assistantReadbackRequired || Boolean(w.assistantApproval)
   const targetBlocked = chatSwitchBlocked || w.pendingTurn
   const blocked = !w.connection || Boolean(w.chatId && !w.chat) || w.busy || w.uncertain || w.pendingTurn ||
@@ -157,9 +138,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   useEffect(() => {
     if (!open) return
     function dismissMenus(event: PointerEvent) {
-      for (const menu of [historyMenu.current, modelMenu.current]) {
-        if (menu?.open && !menu.contains(event.target as Node)) menu.open = false
-      }
+      const menu = historyMenu.current
+      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false
     }
     document.addEventListener('pointerdown', dismissMenus)
     return () => document.removeEventListener('pointerdown', dismissMenus)
@@ -173,7 +153,6 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
     const frame = open ? requestAnimationFrame(() => panel.current?.focus()) : null
     if (!open) {
       setResizing(false)
-      if (modelMenu.current) modelMenu.current.open = false
       if (historyMenu.current) historyMenu.current.open = false
       setChangingTarget(false)
     }
@@ -193,7 +172,6 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   }, [open, viewKey, w.chat?.messages.length, w.busy, w.assistantStatus, w.assistantUncertain, error])
   useEffect(() => {
     if (open && approvalOpen && !w.busy) {
-      if (modelMenu.current) modelMenu.current.open = false
       if (historyMenu.current) historyMenu.current.open = false
       declineButton.current?.focus()
     }
@@ -222,9 +200,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
     if (event.defaultPrevented) return
     if (event.key === 'Escape') {
       event.preventDefault()
-      const menu = [modelMenu.current, historyMenu.current].find(item => item?.open)
+      const menu = historyMenu.current
       if (approvalOpen) decline()
-      else if (menu) {
+      else if (menu?.open) {
         menu.open = false
         menu.querySelector('summary')?.focus()
       } else closePanel()
@@ -245,33 +223,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
 
   async function submitMessage(text: string, fromDraft = false) {
     if (blocked || !text.trim()) return
-    if (modelMenu.current) modelMenu.current.open = false
     if (historyMenu.current) historyMenu.current.open = false
     followMessages.current = true
     w.sendAssistantMessage(text, fromDraft)
-  }
-
-  async function saveDefaultModel(nextRoute: string) {
-    const settings = w.aiSettings
-    if (!settings || savingRoute || chatSwitchBlocked || approvalOpen || nextRoute === settings.route ||
-      !choices.some(choice => choice.route === nextRoute && choice.selectable)) return
-    setSavingRoute(nextRoute)
-    try {
-      await w.saveAiSettings(nextRoute, settings.version)
-    } finally {
-      setSavingRoute(null)
-    }
-  }
-
-  function modelMenuKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
-    const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')]
-    if (!items.length) return
-    event.preventDefault()
-    const index = items.indexOf(document.activeElement as HTMLButtonElement)
-    const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 :
-      (index + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
-    items[next].focus()
   }
 
   async function changeTarget(value: string) {
@@ -291,7 +245,6 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
       return
     }
     w.declineAssistant()
-    if (modelMenu.current) modelMenu.current.open = false
   }
 
   return <>
@@ -322,7 +275,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           <CompanionArt avatar={avatar} className="assistant-avatar"/>
           <div className={styles.identityCopy}>
             <strong>{t(ASSISTANT_NAME)}</strong>
-            <small>{currentLanguage()==='en'?'Application assistant':'申请助手'}</small>
+            <small>{!offline && model ? t(model.model_label) : currentLanguage()==='en'?'Application assistant':'申请助手'}</small>
           </div>
         </div>
         <button className={`assistant-icon-button ${styles.collapse}`} onClick={closePanel}
@@ -334,12 +287,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           <button type="button" className={styles.newChat} disabled={targetBlocked||!w.canCreateChat}
             onClick={() => {
               if (historyMenu.current) historyMenu.current.open = false
-              if (modelMenu.current) modelMenu.current.open = false
                       void w.newChat()
             }} aria-label={t("开始新对话")}><Plus aria-hidden size={16}/>{t("新对话")}</button>
-          <details ref={historyMenu} onToggle={event => {
-            if (event.currentTarget.open && modelMenu.current) modelMenu.current.open = false
-          }}>
+          <details ref={historyMenu}>
             <summary>{t("历史")}<ChevronDown aria-hidden size={14}/></summary>
             <div className={styles.historyPopover} aria-label={t("对话历史")}>
               <div className={styles.historyHeading}>{t("最近对话")}</div>
@@ -368,36 +318,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
                 }}>{t("未发送的草稿")}</button>}
             </div>
           </details>
-          <details className={styles.models} ref={modelMenu} onToggle={event => {
-            if (event.currentTarget.open && historyMenu.current) historyMenu.current.open = false
-          }}>
-            <summary title={t("选择新对话的模型")} aria-label={offline?t("连接模型"):undefined}>
-              <span className={`${styles.modelDot} ${!offline && model ? styles.modelConnected : ''}`} aria-hidden/><span>{!offline && model ? t(model.model_label) : t("模型")}</span><ChevronDown aria-hidden size={14}/>
-            </summary>
-            <div className={styles.modelPopover} onKeyDown={modelMenuKeyDown} aria-busy={Boolean(savingRoute)}>
-              <div className={styles.modelHeading}>{t("新建对话")}</div>
-              <div className={styles.modelChoices} role="group" aria-label={t("新对话默认模型")}>
-                {choices.filter(choice => choice.selectable || choice.route === route || choice.route === w.aiSettings?.route).map(choice =>
-                  <button type="button" key={choice.route} className={styles.modelRow} data-model-route={choice.route}
-                    aria-pressed={choice.route === w.aiSettings?.route}
-                    disabled={!choice.selectable || chatSwitchBlocked || approvalOpen || Boolean(savingRoute)}
-                    title={!choice.selectable ? t(choice.reason) : undefined}
-                    onClick={() => void saveDefaultModel(choice.route)}>
-                    <span className={styles.modelCopy}>
-                      <span className={styles.modelProvider}>{t(choice.provider_label)}</span>
-                      <span className={styles.modelName}>{t(choice.model_label)}</span>
-                    </span>
-                    <span className={styles.modelIndicators}>
-                      {savingRoute === choice.route ? <span role="status">{t("保存中…")}</span> : <>
-                        {choice.route === w.aiSettings?.route && <span className={styles.modelBadge}>{t("默认")}</span>}
-                        {choice.route === route && <Check size={14} aria-label={t("当前")}/>}
-                      </>}
-                    </span>
-                  </button>)}
-              </div>
-              {onOpenSettings && <button type="button" className={styles.modelSettings} onClick={openSettings}>{t("模型设置")}</button>}
-            </div>
-          </details>
+          {onOpenSettings && <button type="button" className={styles.modelSettings} onClick={openSettings}
+            title={t("模型设置")} aria-label={t("模型设置")}><Settings2 size={17} aria-hidden/></button>}
         </div>
         {(targetLabel || w.chat) && <div className={`assistant-target ${styles.target}`}>
           {targetLabel && <span><strong className={selected ? 'assistant-selected-application' : undefined} title={targetLabel}>
@@ -433,17 +355,12 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
       }}>
         {!w.chat?.messages.length&&!w.busy&&<div className={presentation.wrenWelcome}>
           <img className={styles.deskArt} src="/ember/wren.svg" alt="" width="260" height="154"/>
-          <div className={styles.greeting}>
-            {avatar!==DEFAULT_AVATAR&&<CompanionArt avatar={avatar} className="assistant-welcome-avatar"/>}
-            <h2>{currentLanguage()==='en'?'A little room to think.':'留一点思考的空间。'}</h2>
-          </div>
-          <p>{currentLanguage()==='en'?'Ask about a programme, a requirement or your next step. Choose the application in this chat before using its records.':'你可以问项目、要求或下一步。在对话中选择申请后，再使用其记录。'}</p>
+          {!targetLabel && !viewed && w.applications.length > 0 && <p>{currentLanguage()==='en'?'Choose an application in chat to use its records.':'请先在对话中选择申请，再使用其记录。'}</p>}
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
           <div className="assistant-suggestions" role="group" aria-label={currentLanguage()==='en'?'Starter questions':'可以这样开始'}>
-            {starterQuestions(page,funding).map(prompt =>
-              <button type="button" key={prompt} disabled={blocked || w.busy} onClick={() => void submitMessage(prompt)}>
-                <span>{prompt}</span><ArrowRight size={13} aria-hidden/>
-              </button>)}
+            <button type="button" disabled={blocked || w.busy} onClick={() => void submitMessage(prompt)}>
+              <span>{prompt}</span><ArrowRight size={13} aria-hidden/>
+            </button>
           </div>
         </div>}
         {needsWorkflowChoice && <p className="connection-notice" role="status">{t("请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。")}</p>}
@@ -497,13 +414,17 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">{t("预览尚未保存。")}{matchingJob ? t("请检查要求，再确认保存申请。") : t("请在探索页面检查要求后，确认保存申请。")}</p>}
         {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? t("查看这项研究预览") : t("查看这项研究")}</button></div>}
         {savedId && <div className="assistant-outcome"><strong>{t("已保存申请")}</strong><button className="outline-button" onClick={() => onOpenApplication(savedId)}>{t("查看已保存的申请")}</button></div>}
-        {viewed&&viewedLabel&&<section className="connection-notice" aria-label={currentLanguage()==='en'?'Viewed application — new conversation choice':'正在查看的申请 — 新对话选择'}>
-          <p>{currentLanguage()==='en'?'Starting a new conversation leaves the current chat, its draft and approval unchanged.':'新建对话不会更改当前对话、草稿或授权。'}</p>
-          <button type="button" className="outline-button" disabled={targetBlocked||!w.canCreateChat} onClick={()=>{
+        {viewed&&viewedLabel&&<section className={styles.contextChat} aria-label={currentLanguage()==='en'?'Viewed application — new conversation choice':'正在查看的申请 — 新对话选择'}>
+          {w.chat && <p>{currentLanguage()==='en'?'Your current chat, draft and approval stay unchanged.':'当前对话、草稿和授权不会更改。'}</p>}
+          <button type="button" aria-label={currentLanguage()==='en'?`New chat about ${viewedLabel}`:`新建关于${viewedLabel}的对话`}
+            disabled={targetBlocked||!w.canCreateChat} onClick={()=>{
             const id=viewed.application_id
             const generation=viewGeneration.current
             void w.newChat(id,()=>viewGeneration.current===generation)
-          }}>{currentLanguage()==='en'?`New chat about ${viewedLabel}`:`新建关于${viewedLabel}的对话`}</button>
+          }}>
+            <strong>{currentLanguage()==='en'?'New chat about this application':'就此申请新建对话'} <ArrowRight size={13} aria-hidden/></strong>
+            <span>{viewedLabel}</span>
+          </button>
         </section>}
         {w.busy && <div className="assistant-typing" role="status"><span className="loading-dot"/><span>{t("正在处理请求…")}</span></div>}
         {w.assistantStatus && <p className="connection-notice" role="status">{w.assistantStatus}</p>}

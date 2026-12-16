@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 import pytest
 
 from study_abroad.application.errors import WorkflowConflict
+from study_abroad.application.hit_portal_route import WARNINGS
 from study_abroad.application.portal_pilot import PortalPilot, StartPreparation
 from study_abroad.application.runtime import open_workflow
 
@@ -59,3 +60,11 @@ def test_two_new_browser_actions_share_one_record_and_keep_receipts(tmp_path):
         assert records[0] == records[1]
         assert len(workflow.list_applications()) == 1
         assert all(pilot.start(start) == records[0] for start in starts)
+
+
+def test_hit_notices_separate_scholarship_restrictions_from_offer_advice() -> None:
+    notice = next(item for item in WARNINGS if "simultaneous scholarship" in item)
+    assert "prohibits simultaneous scholarship applications" in notice
+    assert "receiving multiple scholarships" in notice
+    assert "Duplicate applications cancel admission" in notice
+    assert "Check with HIT before accepting another offer" in notice

@@ -34,17 +34,8 @@ function ChapterCover({id}:{id:ChapterId}) {
 function GuideRail({onAsk}:{onAsk:()=>void}) {
   const en = currentLanguage() === 'en'
   return <aside className={styles.rail}>
-    <section className={styles.instructions}>
-      <h2>{en?'How to use this guide':'如何使用指南'}</h2>
-      <ol>
-        <li>{en?'Choose your current stage.':'选择你当前的申请阶段。'}</li>
-        <li>{en?'Check the university’s website.':'到大学官网核实信息。'}</li>
-        <li>{en?'Try the action at the end.':'按章节末尾的提示继续。'}</li>
-      </ol>
-    </section>
     <section className={styles.wren}>
-      <h2><CompanionArt/>{en?'Wren suggests':'小渡的建议'}</h2>
-      <blockquote>{en?'“Already know your subject? Start with chapter two.”':'“已经确定专业方向？可以先读第二章。”'}</blockquote>
+      <h2><CompanionArt/>{en?'Need help choosing?':'需要帮助选择章节？'}</h2>
       <button onClick={onAsk}>{en?'Ask where to start':'询问从哪里开始'} <ArrowRight size={13} aria-hidden="true"/></button>
     </section>
   </aside>
@@ -150,7 +141,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
     {!chapter?<><StudioHeading
       headingRef={headingRef}
       title={en ? <>The application guide<span aria-hidden="true">.</span></> : '留学申请指南'}
-      deck={en ? 'Start with any chapter.' : '从你需要的章节开始。'}
+      deck={null}
       metric={sectionCount}
       detail={en ? 'sections' : '节'}
     />

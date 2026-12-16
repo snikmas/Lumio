@@ -26,7 +26,6 @@ export function ScholarshipListingContent({item}: {item: ExploreScholarship}) {
     {item.closes_on && <p>{contentText('Recorded closing date', '记录的截止日期')} · {item.closes_on}</p>}
     {item.not_expected_for_new_entrants_in && <p>{contentText('Not expected for new entrants in', '预计不面向该批次新生')} {item.not_expected_for_new_entrants_in}</p>}
     <ScholarshipContent detail={detail} context={item} closesOn={item.closes_on} detailsStatus={item.details_status}/>
-    <p>{contentText('Check the official listing for eligibility and current availability.', '请查看官方目录，确认资格与当前开放情况。')}</p>
     {sources.map((url, index) => <p key={url}><a href={url} target="_blank" rel="noreferrer">{index === 0 ? contentText('Official scholarship source', '官方奖学金来源') : contentText('Listing source', '条目来源')} <ExternalLink aria-hidden size={15}/></a></p>)}
   </>
 }

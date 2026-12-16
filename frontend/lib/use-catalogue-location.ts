@@ -41,7 +41,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     setAwardSelection(null)
     linkedAwardOrigin.current = null
     restoredProgramme.current = null
-    update({...rememberPosition(target), selectedUniversityId: id, programmeOffset: 0, selected: null, preparing: null})
+    update({...rememberPosition(target), selectedUniversityId: id, programmeOffset: 0, selected: null, preparing: null}, 'open')
   }
 
   function openOpportunity(id: string, target?: HTMLElement, prepare = false, award?: ExploreScholarship) {
@@ -50,7 +50,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     linkedAwardOrigin.current = null
     restoredProgramme.current = null
     shouldFocus.current = true
-    update({...rememberPosition(target), selected: id, preparing: prepare ? id : null})
+    update({...rememberPosition(target), selected: id, preparing: prepare ? id : null}, 'open')
   }
 
   function openLinkedAward(id: string, target: HTMLElement) {
@@ -64,7 +64,7 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     }
     restoredProgramme.current = null
     shouldFocus.current = true
-    update({selected: id, preparing: null})
+    update({selected: id, preparing: null}, 'open')
   }
 
   function back() {
@@ -76,16 +76,16 @@ export function useCatalogueLocation(name: 'explore' | 'saved') {
     if (origin?.award === view.selected) {
       pendingReturn.current = origin.position
       restoredProgramme.current = origin.programme
-      update({selected: origin.programme, preparing: origin.preparing})
+      update({selected: origin.programme, preparing: origin.preparing}, 'back')
       return
     }
     if (location === 'opportunity') {
       const position = view.selectedUniversityId ? university.current : list.current
       if (!position.returnId && view.selected) position.returnId = `title-${view.selected}`
-      update({selected: null, preparing: null})
+      update({selected: null, preparing: null}, 'back')
     } else {
       if (!list.current.returnId && view.selectedUniversityId) list.current.returnId = `university-${view.selectedUniversityId}`
-      update({selectedUniversityId: null})
+      update({selectedUniversityId: null}, 'back')
     }
   }
 

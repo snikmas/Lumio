@@ -14,7 +14,7 @@ const bundle = browserBundle(`
     window.refreshCount = window.refreshCount || 0
     const workspace = {chats: [], connection: {route:'fixture'}, refresh: () => {window.refreshCount++}}
     return React.createElement(Settings, {appearance:{avatar,selectAvatar},workspace,motion:false,
-      onMotionChange:()=>{},onResetLayout:()=>{},language:window.testLanguage})
+      onMotionChange:()=>{},onResetLayout:()=>{},language:window.testLanguage,section:'agent'})
   }
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `, path.join(__dirname, 'settings-artwork-entry.cjs'), {sourceRoot, overrides:{
@@ -22,7 +22,7 @@ const bundle = browserBundle(`
 }})
 const selectedSource = '/workspace/art/scout.webp'
 const images = [selectedSource, '/avatars/girl-01-v2.webp', '/avatars/boy-01.png', '/avatars/boy-02.webp',
-  '/illustrations/campus-autumn-background.webp']
+  '/illustrations/campus-autumn-background.webp', ...['lin','eli','noor','finn'].map(name=>'/workspace/art/'+name+'.webp')]
 
 for (const [language, width] of [['en',1440], ['en',320], ['zh-CN',390]]) {
   test(`Settings artwork retries partial failures and preserves focus and selection (${language}, ${width}px)`, async () => {
@@ -50,7 +50,7 @@ for (const [language, width] of [['en',1440], ['en',320], ['zh-CN',390]]) {
       const appearance = page.locator('.settings-appearance')
       const retry = page.getByRole('button',{name:language==='en'?'Retry images':'重试图片',exact:true})
       await retry.waitFor()
-      await page.waitForFunction(()=>document.querySelectorAll('.settings-appearance img[data-load-failed]').length===6)
+      await page.waitForFunction(()=>document.querySelectorAll('.settings-appearance img[data-load-failed]').length===10)
       assert.equal(await appearance.locator('input:checked').inputValue(),'girl-02')
 
       unavailable.delete(selectedSource)
@@ -61,7 +61,7 @@ for (const [language, width] of [['en',1440], ['en',320], ['zh-CN',390]]) {
       })
       assert.equal(await page.evaluate(()=>window.refreshCount),1)
       assert.equal(await retry.isVisible(),true,'Keep retry available while other images are broken')
-      assert.equal(await appearance.locator('img[data-load-failed]').count(),4)
+      assert.equal(await appearance.locator('img[data-load-failed]').count(),8)
 
       unavailable.clear()
       await retry.focus()

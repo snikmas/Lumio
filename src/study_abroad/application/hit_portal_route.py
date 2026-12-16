@@ -239,24 +239,22 @@ HUMAN_STEPS = [
 ]
 WARNINGS = [
     (
-        "No automatic eligibility or readiness conclusion. Check nationality, age, "
-        "qualification, health, language, document validity and individual award "
-        "applicability with official sources."
+        "Check nationality, age, qualifications, health, language and document validity "
+        "against the official criteria. Eligibility is unconfirmed."
     ),
     (
-        "Scholarship window: 1 November 2026 through 20 April 2027. Exact closing time/time zone "
-        "is not published in the cited guide. The separate self-financed master's "
+        "Scholarship window: 1 November 2026 through 20 April 2027. Exact closing time/time "
+        "zone is not published in the cited guide. The separate self-financed master's "
         "application closes on 31 May 2027. Do not use it for scholarship funding."
     ),
     (
-        "No separate ban on accepting other awards is evidenced. Applying simultaneously "
-        "and receiving multiple scholarships are distinct restrictions; accepting requires "
-        "review before any overlapping benefits."
+        "HIT prohibits simultaneous scholarship applications and receiving multiple "
+        "scholarships. Duplicate applications cancel admission. Check with HIT before "
+        "accepting another offer."
     ),
     (
-        "Authenticated fields, upload constraints, selectors, receipt contract and an "
-        "authorized sandbox are unverified. Nothing is uploaded or submitted by this "
-        "preparation route."
+        "Portal fields and upload limits are unverified. This preparation step uploads and "
+        "submits nothing."
     ),
 ]
 

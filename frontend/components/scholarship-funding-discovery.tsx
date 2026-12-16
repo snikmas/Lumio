@@ -1,0 +1,44 @@
+'use client'
+
+import {useCallback, useState} from 'react'
+import {readUniversityResults} from '@/lib/read-university-results'
+import {useCatalogueRead} from '@/lib/use-catalogue'
+import {universityCards} from '@/lib/explore-university-filters'
+import type {Opportunity} from '@/lib/catalogue'
+import type {ProfileIntent} from '@/lib/profile-intent'
+import {FundingPlanner} from './funding-planner'
+import {copy} from './pen-explore-controls'
+import styles from './funding-planner.module.css'
+
+export function ScholarshipFundingDiscovery({countries, entries, intent}: {
+  countries: string[]; entries: Opportunity[]; intent: ProfileIntent | null
+}) {
+  const [degree, setDegree] = useState(intent?.degree || '')
+  const [expanded, setExpanded] = useState(false)
+  const params = new URLSearchParams({tab: 'universities', limit: '100', offset: '0'})
+  if (countries.length) params.set('country', countries.join(','))
+  if (degree) params.set('degree', degree)
+  const query = params.toString()
+  const read = useCallback(async () => expanded ? {query, page: await readUniversityResults(query)} : null, [query, expanded])
+  const results = useCatalogueRead(read)
+  const page = results.data?.query === query ? results.data.page : null
+  const cards = universityCards(page?.items.filter(item => 'university' in item) ?? [], entries)
+  return <section className={styles.fundingDiscovery} aria-label={copy('Find an affordable route', '寻找负担得起的方案')}>
+    <FundingPlanner searchParams={query} cards={cards} entries={entries} countries={countries}
+      degrees={degree ? [degree] : []} today={new Date().toISOString().slice(0, 10)}
+      title={copy('Find an affordable route', '寻找负担得起的方案')} onExpanded={setExpanded}
+      introduction={<div className={styles.discoveryHeading}>
+        <p>{copy('Your degree filters the programmes in this comparison. The award list has separate filters.', '学位筛选仅用于当前项目比较。下方奖学金列表可单独筛选。')}</p>
+        <label>{copy('Degree for funding comparison', '资助比较的学位')}
+          <select aria-label={copy('Degree for funding comparison', '资助比较的学位')} value={degree} onChange={event => setDegree(event.target.value)}>
+            <option value="">{copy('All degrees', '全部学位')}</option>
+            <option value="bachelor">{copy('Bachelor’s', '本科')}</option>
+            <option value="master">{copy('Master’s', '硕士')}</option>
+            <option value="phd">{copy('PhD', '博士')}</option>
+          </select>
+        </label>
+        {results.error && <p role="alert">{copy('Could not load programmes for comparison.', '无法读取可比较的项目。')} <button type="button" onClick={() => void results.load()}>{copy('Retry', '重试')}</button></p>}
+      </div>}
+      budget={intent?.budget ?? null} busy={results.loading || !page || Boolean(results.error)}/>
+  </section>
+}

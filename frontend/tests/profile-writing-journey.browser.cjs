@@ -48,7 +48,8 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
     await withReviewFixture(async (page, {requests, reload}) => {
       await button(page, 'Edit Education').press('Enter')
       await heading(page, 'Edit profile facts').waitFor()
-      assert.ok(await heading(page, 'Edit profile facts').evaluate(node => node === document.activeElement))
+      assert.ok(await page.locator('[data-profile-field="profile-education"] textarea')
+        .evaluate(node => node === document.activeElement))
       await textbox(page, 'Study preferences and personal goals').fill(goals)
       await fits(page)
       await button(page, 'Confirm and save profile').press('Enter')
@@ -491,7 +492,7 @@ test('Profile scores and languages open the shared note directly and keep the sa
   }}
   await withReviewFixture(async (page, {requests}) => {
     const notes = textbox(page, 'Experience and grades')
-    await button(page,'Add a score to notes').click()
+    await button(page,'Add a test score').click()
     await notes.waitFor()
     assert.ok(await notes.evaluate(el => el === document.activeElement))
     assert.equal(await textbox(page, 'Education').count(),0)

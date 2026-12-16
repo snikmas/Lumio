@@ -179,6 +179,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           <div className={sheet.filterHead}>
             <span>{copy('Filters', '筛选')}</span>
             <button className={sheet.clearAll} onClick={clear} disabled={cleared}>{copy('Clear all', '清除全部')}</button>
+            <button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('university-results')?.focus()}}>{copy(`Show ${shownTotal} results`, `显示 ${shownTotal} 个结果`)}</button>
           </div>
 
           <ShelfLongChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} folded={6}
@@ -260,7 +261,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
         </div>
       </aside>
 
-      <div className={sheet.main}>
+      <div className={sheet.main} id="university-results" tabIndex={-1}>
         <div className={sheet.tools}>
           <span className={sheet.count} role="status" aria-live="polite">{countLabel}</span>
           <label className={sheet.order}>
@@ -313,7 +314,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
             const due = deadline ? rowDate(deadline) : null
             const placeLabel = [university.city, countryLabel(university.country)].filter(Boolean).join(', ')
             const programmeCount = match.programme_contributed_match ? match.matching_programme_count
-              : Math.max(university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
+              : Math.max(match.matching_programme_count, university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
             return <article className={sheet.card} key={university.university_id}
               data-clickable
               onClick={event => {

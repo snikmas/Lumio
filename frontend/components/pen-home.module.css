@@ -86,7 +86,6 @@
 }
 .headCopy { display: grid; min-width: 0; overflow-wrap: anywhere; }
 .head h1 { font: 500 28px/1.2 var(--home-display); letter-spacing: -.025em; }
-.home .greeting { margin-top: 7px; color: var(--ink2); font: 400 13px/1.5 var(--home-body); }
 .summary {
   display: flex;
   align-items: center;
@@ -162,13 +161,18 @@
   text-align: center;
 }
 .stopSelect:hover .stopTitle { color: var(--olive); }
-.kicker { display: block; order: 2; font: 400 10px/1.45 var(--home-body); color: var(--ink3); }
+.kicker { display: block; order: 2; font: 400 11px/1.45 var(--home-body); color: var(--ink2); }
 .kicker b { display: none; }
+.stop[data-state=upcoming] .kicker {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .stopTitle { display: block; font: 500 12px/1.5 var(--home-body); color: var(--ink); }
-.status { display: block; font: 400 10px/1.45 var(--home-body); color: var(--ink3); overflow-wrap: anywhere; }
+.status { display: block; font: 400 11px/1.45 var(--home-body); color: var(--ink2); overflow-wrap: anywhere; }
 .pip { display: none; }
-.copy>.quiet { font-size: 10px; line-height: 1.4; justify-content: center; }
-.copy>.quiet svg { display: none; }
 .stop[aria-current=step] .stopTitle { color: var(--olive); }
 .node {
   position: absolute;
@@ -317,7 +321,8 @@
   scroll-margin-top: 24px;
 }
 .phase:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
-.phaseTop { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.phaseTop { cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.phase details[open] .phaseTop { margin-bottom: 10px; }
 .phaseTop .eyebrow { margin-bottom: 5px; }
 .phaseTitle { font: 500 20px/1.25 var(--home-display); }
 .count { font: 400 11px/1.5 var(--home-body); color: var(--ink3); white-space: nowrap; }
@@ -364,7 +369,6 @@
 .wrenWho { display: flex; align-items: center; gap: 7px; }
 .wrenWho :global(.companion-art) { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; }
 .wrenWho b { color: var(--olive); font: 500 12px/1.4 var(--home-body); }
-.wren blockquote { flex: 1; min-width: min(100%,230px); color: var(--ink2); font: 400 12px/1.6 var(--home-body); }
 .ask {
   display: inline-flex;
   align-items: center;
@@ -460,7 +464,6 @@
   .head { gap: 10px; }
   .head h1 { font-size: 25px; }
   .date { font-size: 10px; }
-  .head .greeting { font-size: 12px; }
   .hero:has([data-welcome]) { grid-template-columns: minmax(0,1fr); }
   .hero:has([data-welcome]) .heroArt { padding: 0 17px 14px; }
   .plate { display: none; }

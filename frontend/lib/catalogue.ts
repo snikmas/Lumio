@@ -319,7 +319,7 @@ export function feeTerms(fee: Fee) {
 
 export function benefitTerms(benefit: Benefit) {
   const value = benefit.money ? formatMoney(benefit.money) : benefit.tuition_percent != null ? t("学费 {0}%", benefit.tuition_percent) : ''
-  return [value || t("金额或比例{0}", t(unknown)), periodLabels[benefit.period ?? ''] || benefit.period || t("期限{0}", t(unknown))].join(' · ')
+  return [value || (currentLanguage() === "en" ? "Amount unverified" : t("金额或比例{0}", t(unknown))), periodLabels[benefit.period ?? ''] || benefit.period || t("期限{0}", t(unknown))].join(' · ')
 }
 
 export function checkDate(value?: string) {

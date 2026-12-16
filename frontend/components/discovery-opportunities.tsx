@@ -1,7 +1,5 @@
 'use client'
 
-
-
 import { currentLanguage,localizedLabels,t } from '../lib/language'
 
 import { catalogueText,intakeLabel } from '../lib/catalogue-display'
@@ -22,32 +20,18 @@ type Opportunity,
 type SavedItem
 } from '@/lib/catalogue'
 
-
-
-
-
 import { universityMedia } from '@/lib/university-media'
-
 
 import type { ProfileFields } from '@/lib/profile-editor'
 
 import { type Evidence } from '@/lib/workspace-api'
 
-
 import { PreparationPanel } from './connected-workspace'
 
 import { FundingPreparationPanel } from './funding-preparation-panel'
 
-
-
-
-
+import { SourceText } from './scholarship-content'
 import { ScholarshipListingContent } from './directory-award-detail'
-
-
-
-
-
 
 import { indexedScholarshipContext } from '@/lib/catalogue-content'
 
@@ -158,12 +142,20 @@ export function SourceLink({item}: {item: Opportunity}) {
   return <a href={item.target.candidate_url} target="_blank" rel="noreferrer">{item.mode === 'fixture' ? t("查看样例项目链接") : t("查看官方页面")} <ExternalLink aria-hidden size={14}/></a>
 }
 
+export function additionalFundingNote(item: Opportunity) {
+  const note = item.catalogue.funding_note
+  const award = item.scholarship
+  if (!note || !award) return note
+  const displayed = [...(award.benefits ?? []).map(benefit => benefit.description), award.note].filter(Boolean)
+  return displayed.includes(note) || displayed.join(' ') === note ? null : note
+}
+
 export function AwardTerms({item, compact = false}: {item: Opportunity; compact?: boolean}) {
   const award = item.scholarship
   if (!award) return <p>{fundingLabels[item.catalogue.funding_state] || t(unknown)}</p>
   return <>
-    {!!award.benefits?.length && <ul className={styles.awardList}>{award.benefits.map((benefit, index) => <li key={index}>{catalogueText(benefit.description)} · {benefitTerms(benefit)}</li>)}</ul>}
-    {!!award.conditions?.length && <ul className={styles.awardList}>{award.conditions.map((condition, index) => <li key={index}>{compact ? <CollapsibleText text={catalogueText(condition)}/> : catalogueText(condition)}</li>)}</ul>}
+    {!!award.benefits?.length && <ul className={styles.awardList}>{award.benefits.map((benefit, index) => <li key={index}><SourceText value={catalogueText(benefit.description)}/> · {benefitTerms(benefit)}</li>)}</ul>}
+    {!!award.conditions?.length && <ul className={styles.awardList}>{award.conditions.map((condition, index) => <li key={index}>{compact ? <CollapsibleText text={catalogueText(condition)}/> : <SourceText value={catalogueText(condition)}/>}</li>)}</ul>}
   </>
 }
 
@@ -235,6 +227,7 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
   const preparing = model.navigation.view.preparing === item.opportunity_id
   const awards = linkedAwards(item, model.entries)
   const catalogue: SourcedCatalogue = item.catalogue
+  const fundingNote = additionalFundingNote(item)
   const fundingSources = selectedEvidence(item, catalogue.funding_evidence_ids)
   const applicationSources = selectedEvidence(item, catalogue.application_evidence_ids)
   const otherSources = (item.evidence ?? []).filter(source =>
@@ -293,10 +286,11 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
         <BookmarkButton item={item} model={model} detailed/>
         <CompareButton item={item} model={model}/>
         {programmePreparation && onAsk && <button type="button" className="outline-button" onClick={askAboutProgramme}>{t("打开助手")}</button>}
-        {canPrepare && <button className="primary-button" disabled={model.actionsBlocked} onClick={prepare}>{t("开始准备这个项目")}</button>}
+        {programmePreparation && <button className="primary-button" disabled={model.actionsBlocked || !canPrepare} aria-describedby={!canPrepare ? 'programme-preparation-limit' : undefined} onClick={prepare}>{t("开始准备这个项目")}</button>}
       </div>
+      {programmePreparation && !capability?.available && (model.context.error ? <ReadStatus resource={model.context} label={t("准备选项")}/> : <p id="programme-preparation-limit" className="connection-notice">{model.context.loading ? t("正在读取准备选项…") : workspace.connection?.mode === 'fixture' ? (currentLanguage() === 'en' ? 'Programme preparation is available for sample programmes in this demo. The current catalogue programme can still be saved and compared.' : '演示模式仅支持样例项目的申请准备；你仍可收藏和比较当前目录项目。') : t(catalogueText(capability?.reason)) || t("此项目暂不可自动准备。")}</p>)}
       <p className={styles.sourceLine}><SourceLink item={item}/><span>{t("核对日期")} {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? t(" · 请重新核对") : ''}</span></p>
-      <p>{catalogueText(item.catalogue.coverage_note)}</p>
+      {item.kind === 'programme' ? <p>{catalogueText(item.catalogue.coverage_note)}</p> : <details><summary>{currentLanguage() === 'en' ? 'Listing scope' : '条目范围'}</summary><p>{catalogueText(item.catalogue.coverage_note)}</p></details>}
       {saved?.stale && <div className="connection-notice">
         <p>{saved.status === 'unavailable' ? t("当前目录无此条目，已保留收藏时的记录。") : t("请复核当前来源与收藏时的记录。")}</p>
         <details><summary>{t("查看收藏时的项目摘要")}</summary><p><PublicName record={saved.snapshot}/> · {intakeLabel(saved.snapshot.target.intake, t(unknown))}</p><p>{catalogueText(saved.snapshot.catalogue.coverage_note)}</p></details>
@@ -314,14 +308,14 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
       <section>
         <h2>{item.kind === 'scholarship' ? t("资助金额与资格条件") : t("资助与申请")}</h2>
         <p>{fundingLabels[item.catalogue.funding_state] || t(unknown)}</p>
-        {item.kind === 'scholarship' && <><AwardTerms item={item}/>{item.scholarship?.note && <p>{catalogueText(item.scholarship.note)}</p>}</>}
+        {item.kind === 'scholarship' && <><AwardTerms item={item}/>{item.scholarship?.note && <p><SourceText value={catalogueText(item.scholarship.note)}/></p>}</>}
         {scholarshipContext && <ScholarshipListingContent item={scholarshipContext}/>}
         {awards.map(award => <button className="funding-link" key={award.opportunity_id} id={`funding-${item.opportunity_id}-${award.opportunity_id}`} onClick={event => model.navigation.openLinkedAward(award.opportunity_id, event.currentTarget)}><PublicName record={award}/> · {fundingLabels[award.catalogue.funding_state] || t(unknown)}</button>)}
-        {catalogue.funding_note && <p>{catalogueText(catalogue.funding_note)}</p>}
+        {fundingNote && <p><SourceText value={catalogueText(fundingNote)}/></p>}
         {fundingSources.map(source => <EvidenceDisclosure key={source.evidence_id} source={source} label={source.mode === 'fixture' ? t("资助样例来源") : t("官方资助参考")} prominent/>)}
         {catalogue.application_method && <>
           <h3>{t("申请方式")}</h3>
-          <p>{catalogueText(catalogue.application_method)}</p>
+          <p><SourceText value={catalogueText(catalogue.application_method)}/></p>
           {applicationSources.map(source => <EvidenceDisclosure key={source.evidence_id} source={source} label={source.mode === 'fixture' ? t("申请样例来源") : t("官方申请参考")} prominent/>)}
         </>}
         <Deadlines item={item}/>
@@ -329,20 +323,33 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
       </section>
       {isCdeFunding &&
         <FundingPreparationPanel key={`funding-${item.opportunity_id}`} opportunityId={item.opportunity_id} workspace={workspace} openDetails={preparing}/>}
-      {(!!item.unknowns?.length || otherSources.length > 0) && <section>
-        <h2>{t("来源与待核实信息")}</h2>
+      {(!!item.unknowns?.length || otherSources.length > 0) && <details>
+        <summary>{t("来源与待核实信息")}</summary>
         {!!item.unknowns?.length && <ul>{item.unknowns.map((value, index) => <li key={index}>{catalogueText(value)}</li>)}</ul>}
         {otherSources.map(source => <EvidenceDisclosure key={source.evidence_id} source={source}/>)}
-      </section>}
+      </details>}
       {saved && <NoteEditor key={`note-${saved.opportunity_id}`} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
     </article>
     <Comparison model={model}/>
     {programmePreparation && <>
-      {!capability?.available && (model.context.error ? <ReadStatus resource={model.context} label={t("准备选项")}/> : <p className="connection-notice">{model.context.loading ? t("正在读取准备选项…") : t(catalogueText(capability?.reason)) || t("此项目暂不可自动准备。")}</p>)}
       {preparing && capability?.available && <div ref={preparation} tabIndex={-1}>
         <PreparationPanel key={item.opportunity_id} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant} preset={{source_url: item.target.candidate_url, intake: capability.intake || '', intake_note: capability.intake_note, opportunity_id: item.opportunity_id}}/>
       </div>}
     </>}
+  </>
+}
+
+export function DeadlineScope({scope}: {scope?: string | null}) {
+  if (!scope) return null
+  const scopeNote = 'UCAS is outside this 985/211 institution set.'
+  const internalNote = scope.endsWith(scopeNote)
+  const visible = internalNote ? scope.slice(0, -scopeNote.length).trim() : scope
+  return <>
+    {visible && <p><SourceText value={catalogueText(visible)}/></p>}
+    {internalNote && <details>
+      <summary>{currentLanguage() === 'en' ? 'Catalogue coverage' : '目录覆盖范围'}</summary>
+      <p>{currentLanguage() === 'en' ? scopeNote : '本目录所列 985/211 院校不包括中国科学院大学。'}</p>
+    </details>}
   </>
 }
 
@@ -351,11 +358,11 @@ export function Deadlines({item}: {item: Opportunity}) {
   if (!item.catalogue.deadlines?.length) return <p>{t("截止日期")} {catalogueText(item.catalogue.deadline) || t(unknown)}</p>
   return <div className="sourced-deadlines">
     <h3>{t("日期与适用范围")}</h3>
-    {next && <p className={styles.nextDate}>{t("下一记录日期 ·")} {next.date} · {catalogueText(next.label)}{next.date! < new Date().toISOString().slice(0, 10) && t(" · 已过记录日期，需复核")}</p>}
+    {next && (item.catalogue.deadlines.length > 1 || (next.date && next.date < new Date().toISOString().slice(0, 10))) && <p className={styles.nextDate}>{t("下一记录日期 ·")} {next.date} · {catalogueText(next.label)}{next.date! < new Date().toISOString().slice(0, 10) && t(" · 已过记录日期，需复核")}</p>}
     {item.catalogue.deadlines.map((deadline, index) => <article key={index}>
       <h4>{catalogueText(deadline.label)}</h4>
       <p><strong>{deadline.date || t("完整日期待核实")}</strong>{deadline.time ? ` · ${deadline.time}` : t(" · 具体时间未提供")}{deadline.timezone ? ` · ${deadline.timezone}` : t(" · 时区未提供")}</p>
-      <p>{catalogueText(deadline.applicable_scope)}</p>
+      <DeadlineScope scope={deadline.applicable_scope}/>
       <details><summary>{t("查看日期原文与来源")}</summary><p>{deadline.source_text}</p>
         {selectedEvidence(item, deadline.evidence_ids).map(evidence => <a key={evidence.evidence_id} href={evidence.url} target="_blank" rel="noreferrer">{evidence.mode === 'fixture' ? t("样例日期来源") : t("官方日期来源")}</a>)}
       </details>

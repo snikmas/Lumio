@@ -98,7 +98,7 @@
   padding-top: 10px;
   border-top: 1px solid #4b443e;
 }
-.workspace-shell[data-ember][data-studio] .ember-quick-tour {
+.workspace-shell[data-ember][data-studio] :is(.ember-quick-tour,.ember-settings) {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -110,7 +110,7 @@
   font-size: 12px;
   border-radius: 7px;
 }
-.workspace-shell[data-ember][data-studio] .ember-quick-tour:hover { background: #ffffff09; color: #efba79; }
+.workspace-shell[data-ember][data-studio] :is(.ember-quick-tour,.ember-settings):is(:hover,[aria-current]) { background: #ffffff09; color: #efba79; }
 .workspace-shell[data-ember][data-studio] .main-area {
   margin-left: var(--sidebar-width);
   margin-right: 0;
@@ -135,7 +135,6 @@
 .workspace-shell[data-ember][data-studio] .ember-crumb { font-size: 13px; }
 .workspace-shell[data-ember][data-studio] .ember-crumb>span:first-child { font: 460 25px/1.2 var(--display-font); letter-spacing: -.025em; color: #f2e8d9; }
 .workspace-shell[data-ember][data-studio] .topbar-actions { gap: 8px; min-width: 0; flex-wrap: nowrap; }
-.workspace-shell[data-ember][data-studio] .ember-mobile-launcher { display: none; }
 .workspace-shell[data-ember][data-studio] .navigation-resize-handle {
   position: fixed;
   left: calc(var(--sidebar-width) - 5px);
@@ -190,6 +189,9 @@
   .workspace-shell[data-ember][data-studio] .sidebar .brand { display: flex; }
   .workspace-shell[data-ember][data-studio] .sidebar .sidebar-bottom { display: flex; }
   .workspace-shell[data-ember][data-studio] .nav-item { min-height: 44px; }
+  .workspace-shell[data-ember][data-studio] :is(.ember-quick-tour,.ember-settings,.language-switch) { min-height: 44px; }
+  .workspace-shell[data-ember][data-studio] .language-switch { min-width: 44px; }
+  .workspace-shell[data-ember][data-studio] .ember-scenery { min-height: 0; max-height: 110px; }
   .workspace-shell[data-ember][data-studio] .ember-nav-collapse { display: none; }
   .workspace-shell[data-ember][data-studio] .ember-brand-row { padding-right: 34px; }
   .workspace-shell[data-ember][data-studio] .mobile-nav-backdrop {

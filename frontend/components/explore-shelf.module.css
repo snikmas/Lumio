@@ -436,3 +436,7 @@
   .option { min-height: 40px; }
   .chip,.clearAll,.fold summary { min-height: 40px; }
 }
+
+.filters { max-height: min(48dvh, 430px); overflow: auto; overscroll-behavior: contain; }
+.filterHead { position: sticky; top: -14px; z-index: 2; background: var(--surface); padding-block: 8px; }
+.fold[open] > .options { max-height: 180px; overflow: auto; overscroll-behavior: contain; }

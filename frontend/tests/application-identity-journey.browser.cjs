@@ -201,6 +201,7 @@ for (const width of [1440, 720, 390]) {
       await button(nav(page), 'Home').press('Enter')
       await readable(roadmap.locator('p').filter({hasText: awardLabel}))
       await readable(recommendation.getByText(admissionLabel, {exact: true}))
+      if (await button(page, 'Minimize Wren').isVisible()) await button(page, 'Minimize Wren').press('Enter')
       await button(page, 'Open Wren').press('Enter')
       const conversation = page.getByRole('complementary', {name: 'Current conversation context'})
       await conversation.getByText(waitingLabel, {exact: true}).waitFor()

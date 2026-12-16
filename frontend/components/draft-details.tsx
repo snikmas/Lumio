@@ -1,7 +1,7 @@
 'use client'
 
 import { AcademicName,useAcademicLabel } from '@/lib/academic-names'
-import { applicationStatusText } from '@/lib/application-status-text'
+import PreparationNotice from './preparation-notice'
 import { ChineseText } from '@/lib/chinese-display'
 import type { Draft } from '@/lib/workspace-api'
 import { FileText } from 'lucide-react'
@@ -74,7 +74,7 @@ function DraftCostsAndFunding({draft}: {draft: Draft}) {
             : benefit.tuition_percent != null ? t("学费减免 {0}%", benefit.tuition_percent) : t("金额待核实")} · {benefit.period ? costPeriods[benefit.period] : t("期限{0}", t("待核实"))}
         </li>)}</ul>}
         {!!award.conditions?.length && <><p>{t("适用条件")}</p><ul>{award.conditions.map((condition, i) => <li key={i}><ChineseText value={condition}/></li>)}</ul></>}
-        {award.application_method && <p>{t("申请方式：")}<ChineseText value={award.application_method}/></p>}
+        {award.application_method && <p>{t("申请方式：")} <ChineseText value={award.application_method}/></p>}
         <p><ChineseText value={award.note}/></p>
         <DraftSources draft={draft} ids={award.evidence_ids ?? []}/>
       </div></div>)}
@@ -106,7 +106,7 @@ export function DraftDetails({draft, savedRecord = false}: {draft: Draft; savedR
         : draft.evidence.some(item => item.mode === 'manual') ? t("自动抓取候选与手动补充来源") : t("自动抓取的候选来源")
   return <section><h2 className="section-title">{savedRecord ? t("申请要求与来源") : programmeTitle(draft.target)}</h2>
     <p className="section-description">{!savedRecord && `${intakeLabel(draft.target.intake)} · `}{sourceMode} {t("· 要求可能不完整，尚未确认申请资格")}</p>
-    {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}>{applicationStatusText(gap)}</p>)}</div>}
+    {draft.source_gaps.length > 0 && <div className="connection-notice">{draft.source_gaps.map((gap, i) => <p key={i}><PreparationNotice text={gap}/></p>)}</div>}
     <DraftRequirementList draft={draft} needsReview={false}/>
     <DraftRequirementList draft={draft} needsReview/>
     {draft.requirements.length === 0 && <p className="empty-state">{t("尚无已保存的要求条目。")}</p>}

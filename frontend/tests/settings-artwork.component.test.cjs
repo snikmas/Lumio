@@ -38,6 +38,10 @@ for (const [language, width] of [['en',1440], ['en',320], ['zh-CN',390]]) {
         const url = new URL(route.request().url())
         assert.equal(url.origin,'https://artwork.example.invalid','No external requests are allowed')
         if(url.pathname==='/') return route.fulfill({contentType:'text/html',body:'<!doctype html><div id="root"></div>'})
+        if(url.pathname==='/workspace/fonts/fraunces-normal.woff2'){
+          assert.equal(route.request().resourceType(),'font')
+          return route.fulfill({path:path.join(sourceRoot,'public',url.pathname)})
+        }
         requests.push(url.pathname)
         assert.ok(images.includes(url.pathname),`Unexpected request: ${url.pathname}`)
         if(unavailable.has(url.pathname)) return route.abort('connectionrefused')

@@ -8,9 +8,9 @@ import {useProgrammePage} from '@/lib/use-programme-page'
 import {universityCards, type UniversityCard} from '@/lib/explore-university-filters'
 import type {ProfileIntent} from '@/lib/profile-intent'
 import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
-import {cityFit, leadKey, routeChanged, routeChoices, startLead, suggestions, switchAward,
+import {cityFit, leadKey, refreshLead, routeChanged, routeChoices, startLead, suggestions, switchAward,
   type Lead, type Route} from '@/lib/funding-routes'
-import {Amount, FundingEditor, useLeadAwards} from './funding-editor'
+import {Amount, FundingEditor, SourceHistory, SourceReview, useLeadAwards} from './funding-editor'
 import {FundingSummary, leadTitle} from './funding-summary'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
@@ -175,6 +175,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     useLeadAwards(leads[2], live[2], today),
   ]
   const snapshot = live[active]
+  const sourceChanges = Boolean(current && ((snapshot && routeChanged(current.route, snapshot)) || directories[active].changed))
   const exclusions = leads.map((lead, index) => {
     const route = live[index]
     const directory = directories[index]
@@ -184,6 +185,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     if (!route) return copy('Outside current results', '不在当前搜索结果中')
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
     if (lead.award && (directory.error || directory.loading || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
+    if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
     return ''
   })
   return <div className={styles.panel}>
@@ -270,6 +272,18 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
         <h3 ref={editor} tabIndex={-1}>{current.route.university} · {current.route.title}</h3>
         {snapshot && routeChanged(current.route, snapshot) && <p className={styles.warning}>
           {copy('The current programme record differs. Check tuition, conditions and dates before using the saved estimate.', '当前项目记录已有变化，请核实费用、条件和日期。')}</p>}
+        {snapshot && routeChanged(current.route, snapshot) && <SourceReview before={current.route} current={snapshot}
+          accept={() => update(refreshLead(current, snapshot, current.award))}/>}
+        {!snapshot && !busy && !pages[active].loading && <p className={styles.warning}>
+          {copy('No current programme matched this saved identity. A changed title, campus, intake or source URL may be a different route. Keep this lead and compare the current listing separately; no source is replaced automatically.', '当前没有匹配此线索身份的项目。名称、校区、批次或来源链接变化可能代表另一方案。请保留此线索并单独比较当前信息，不会自动替换来源。')}
+        </p>}
+        {current.estimateNeedsReview && <p className={styles.warning}>
+          {copy('Your estimates were preserved. Review costs, coverage and timing against the refreshed sources.', '个人估算已保留。请根据更新来源核实费用、资助范围与时间。')}{' '}
+          <button type="button" onClick={() => update({...current, estimateNeedsReview: false})}>
+            {copy('I checked my estimates and timing', '已核实估算与时间')}
+          </button>
+        </p>}
+        <SourceHistory lead={current}/>
         {!current.route.intake && <label>{copy('Planned intake, unverified', '计划入学批次，未核实')}
           <input maxLength={80} placeholder={copy('e.g. September 2027', '如 2027 年 9 月')} value={current.intake}
             onChange={event => update({...switchAward(current, null), intake: event.target.value})}/></label>}
@@ -278,7 +292,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
           <input maxLength={240} value={current.note} onChange={event => update({...current, note: event.target.value})}/></label>
         <p>{copy('Saving keeps this option, sources, estimates and note in this browser. Anyone using it can see them. Your budget stays out of the saved lead. No application starts.', '仅在此浏览器保存选项、来源、估算和备注。使用此浏览器的人都可查看。不会保存预算或启动申请。')}</p>
         <button type="button" className={styles.primary} disabled={!writable || Boolean(result.invalid.length)}
-          onClick={() => persist(current, false)}>{saved.some(item => leadKey(item) === leadKey(current))
+          onClick={() => persist(current, false)}>{sourceChanges ? copy('Save edits with previous sources', '保留此前来源并保存编辑') : saved.some(item => leadKey(item) === leadKey(current))
             ? copy('Update saved lead', '更新线索') : copy('Save lead on this device', '在此设备保存线索')}</button>
       </div>
     </>}

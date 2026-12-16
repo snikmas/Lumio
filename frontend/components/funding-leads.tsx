@@ -1,7 +1,9 @@
 'use client'
 
 import {useEffect, useState} from 'react'
-import {leadKey, savedLeads, storageKey, type Lead} from '@/lib/funding-routes'
+import {deviceLeadChecks, leadKey, savedLeads, storageKey, type Lead} from '@/lib/funding-routes'
+import {SourceLink} from './funding-editor'
+import {leadTitle, timingName, timingStatus} from './funding-summary'
 import {copy} from './pen-explore-controls'
 import {useFundingDraft} from './funding-draft'
 import styles from './funding-planner.module.css'
@@ -44,6 +46,7 @@ export function useLeads() {
     if (!valid.success) return setMessage(copy('Check currency, dates and amounts before saving.', '请先核实币种、日期和金额。'))
     try {
       localStorage.setItem(storageKey, JSON.stringify(valid.data))
+      window.dispatchEvent(new Event('storage'))
       setSaved(valid.data)
       setMessage(remove ? copy('Lead removed.', '已移除线索。') : copy('Saved in this browser.', '已保存在此浏览器。'))
     } catch (error) {
@@ -52,6 +55,26 @@ export function useLeads() {
     }
   }
   return {saved, loaded, writable, message, persist}
+}
+
+export function DeviceLeadChecks({saved, today, onReview, className}: {
+  saved: Lead[]; today: string; onReview: () => void; className?: string
+}) {
+  const checks = deviceLeadChecks(saved, today)
+  if (!checks.length) return null
+  return <section className={className} aria-label={copy('Unconfirmed funding lead dates', '未确认的资助线索日期')}>
+    <h2>{copy('Check your saved funding leads', '核实已保存的资助线索')}</h2>
+    <p>{copy('Browser leads only. These dates are unconfirmed and are separate from application deadlines. Time zones and current requirements need checking.', '仅为浏览器中的线索。日期未确认，与申请截止日期分开。请核实时区与当前要求。')}</p>
+    {checks.map(({lead, kind, date}) => <article key={leadKey(lead)}>
+      <h3>{lead.route.university} · {leadTitle(lead)}</h3>
+      {lead.award && <p>{lead.award.title}</p>}
+      <p><strong>{timingStatus(date, today)}</strong> · {timingName(kind)} · {date} · {copy('Unconfirmed', '未确认')}</p>
+      <SourceLink name={copy('Programme source', '项目来源')} {...lead.route}/>{' · '}
+      {lead.award && <SourceLink name={copy('Award source', '奖项来源')} {...lead.award}/>}
+      <p>{copy('Check this first to avoid closing off the option. Review this lead in Saved before starting preparation.', '请先核实此项，以免错过机会。开始准备前，请在收藏中查看此线索。')}</p>
+    </article>)}
+    <button type="button" onClick={onReview}>{copy('Review saved funding leads', '查看已保存的资助线索')}</button>
+  </section>
 }
 
 export function DeviceLeads({saved, onCompare}: {saved: Lead[]; onCompare: () => void}) {

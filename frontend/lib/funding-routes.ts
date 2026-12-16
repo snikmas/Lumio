@@ -22,10 +22,14 @@ const routeSchema = sourceSchema.extend({
   supportedTuition: z.boolean(), hasDirectory: z.boolean(), linked: z.array(awardSchema),
 })
 export type Route = z.infer<typeof routeSchema>
-const leadSchema = z.object({
-  programmeOffset: z.number().int().min(0).max(1_000_000).optional(),
+const leadSnapshotSchema = z.object({
   route: routeSchema, award: awardSchema.nullable(), estimate: estimateSchema,
   intake: z.string().max(80), note: z.string().max(240),
+})
+const leadSchema = leadSnapshotSchema.extend({
+  programmeOffset: z.number().int().min(0).max(1_000_000).optional(),
+  sourceHistory: z.array(leadSnapshotSchema).optional(),
+  estimateNeedsReview: z.boolean().optional(),
 })
 export type Lead = z.infer<typeof leadSchema>
 export const savedLeads = z.array(leadSchema).max(12)
@@ -156,12 +160,35 @@ export function startLead(route: Route, currency: string): Lead {
 export function switchAward(lead: Lead, award: Award | null): Lead {
   const clean = emptyEstimate(lead.estimate.currency)
   for (const key of costs) clean.lines[key].cost = lead.estimate.lines[key].cost
-  return {...lead, award, estimate: {...clean, years: lead.estimate.years, later: lead.estimate.later,
+  const sourceHistory = lead.award && (!award || awardChanged(lead.award, award))
+    ? [...lead.sourceHistory ?? [], leadSnapshotSchema.parse(lead)] : lead.sourceHistory
+  return {...lead, award, sourceHistory, estimate: {...clean, years: lead.estimate.years, later: lead.estimate.later,
     deposit: lead.estimate.deposit}}
 }
 
 export function routeChanged(previous: Route, current: Route) {
   return JSON.stringify(routeSchema.parse(previous)) !== JSON.stringify(routeSchema.parse(current))
+}
+
+export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead {
+  if (route.id !== lead.route.id || award?.id !== lead.award?.id) return lead
+  if (!routeChanged(lead.route, route) && (!lead.award || !award || !awardChanged(lead.award, award))) return lead
+  return {...lead, route, award, estimateNeedsReview: true,
+    sourceHistory: [...lead.sourceHistory ?? [], leadSnapshotSchema.parse(lead)]}
+}
+
+export function leadTiming(lead: Lead, today: string) {
+  const admission = calendarDate.safeParse(lead.route.deadline)
+  const funding = calendarDate.safeParse(lead.award?.deadline)
+  const timing = fundingTiming(admission.success ? admission.data : '', funding.success ? funding.data : '', lead.estimate, today)
+  return {...timing, check: timing.elapsed[0] ?? timing.first}
+}
+
+export function deviceLeadChecks(leads: Lead[], today: string) {
+  return leads.flatMap(lead => {
+    const {check} = leadTiming(lead, today)
+    return check ? [{lead, ...check, overdue: check.date < today, dueToday: check.date === today}] : []
+  }).sort((a, b) => a.date.localeCompare(b.date))
 }
 
 export function leadKey(lead: Lead) {
@@ -208,7 +235,7 @@ export function compareLeads(leads: Lead[], limit: Limit, today: string) {
   const order = {now: 0, win: 1, unknown: 2, over: 3}
   return leads.map((lead, index) => {
     const result = costResult(lead.estimate, limit, Boolean(lead.award))
-    const timing = fundingTiming(lead.route.deadline, lead.award?.deadline ?? '', lead.estimate, today)
+    const timing = leadTiming(lead, today)
     return {lead, index, result, timing}
   }).sort((a, b) => Number(Boolean(a.timing.elapsed.length)) - Number(Boolean(b.timing.elapsed.length))
     || order[a.result.group] - order[b.result.group]

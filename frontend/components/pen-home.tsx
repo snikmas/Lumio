@@ -19,7 +19,7 @@ import type {Workspace} from '@/lib/use-workspace'
 import {api} from '@/lib/workspace-api'
 import {profileFactValues, profileCompleteness, type ProfileData} from '@/lib/profile-editor'
 import {formatValue} from './profile-field-display'
-import {useLeads} from './funding-leads'
+import {DeviceLeadChecks,useLeads} from './funding-leads'
 import styles from './pen-home.module.css'
 
 const readPlans=()=>api('/plan',responses.PlanItemListSchema)
@@ -526,6 +526,8 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         </li>
       })}</ul>
     </section>}
+
+    <DeviceLeadChecks className={styles.attention} saved={leads.saved} today={day} onReview={()=>onOpenSaved('all')}/>
 
     <section ref={datesRef} tabIndex={-1} className={styles.attention} aria-label="Application attention and dates">
       <div>

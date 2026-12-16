@@ -7,6 +7,17 @@ import {expenseName, SourceLink} from './funding-editor'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
+export function timingName(kind: string) {
+  const names: Record<string, string> = {prerequisite: copy('Test or nomination', '考试或提名'), deposit: copy('Deposit', '押金'),
+    admission: copy('Admission', '入学申请'), funding: copy('Funding', '奖学金申请')}
+  return names[kind] ?? kind
+}
+
+export function timingStatus(date: string, today: string) {
+  return date < today ? copy('Overdue · recheck', '已过期 · 请核实')
+    : date === today ? copy('Due today', '今日到期') : copy('Upcoming', '即将到期')
+}
+
 function groupLabel(group: BudgetGroup) {
   return {
     now: copy('Within budget now', '目前预算内'), win: copy('Only if I win', '仅获奖后可负担'),
@@ -75,11 +86,14 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           <p>{dates.admission} · {route.deadline || unknown}<br/>{dates.funding} · {award?.deadline || unknown}</p>
           {conflict && <p className={styles.warning}>{copy('Date passed. Check the next intake.', '日期已过，请核实下一批次。')} {timing.elapsed.map(item => dates[item.kind]).join(', ')}</p>}
           {timing.first && <p><strong>{copy('First due', '最早到期')}</strong> · {dates[timing.first.kind]} {timing.first.date}</p>}
+          {timing.check && <p className={styles.warning}>{copy('Unconfirmed date', '日期未确认')} · {timingStatus(timing.check.date, today)} · {copy('Time zone unverified', '时区未核实')}</p>}
           {timing.beforeDecision && <p className={styles.warning}>{copy('Deposit due before the award decision. Check refund terms.', '押金早于获奖结果，请核实退款条款。')}</p>}
           {timing.beforePayment && <p className={styles.warning}>{copy('Deposit due before funding arrives.', '押金须在资助到账前支付。')}</p>}
           {upfront !== null && <p>{copy('Upfront', '预付')} · {price(upfront)}</p>}
           {result.reimbursed > 0 && <p>{copy('Pay first, claim later', '先支付后报销')} · {price(result.reimbursed)}</p>}
-          <p><strong>{copy('Next', '下一步')}</strong> · {pending ? copy('Verify ', '核实') + expenseName(pending)
+          <p><strong>{copy('Next', '下一步')}</strong> · {timing.check
+            ? copy('Check ', '核实') + timingName(timing.check.kind) + ' · ' + timing.check.date
+            : pending ? copy('Verify ', '核实') + expenseName(pending)
             : limit.period === 'total' && result.fullBefore === null ? copy('Check later years', '核实后续学年')
             : copy('Confirm requirements and timing', '确认要求与时间')}</p>
           <div className={styles.sources}>

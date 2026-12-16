@@ -2,7 +2,7 @@
 
 import * as responses from '@/lib/response-schemas'
 import {useId, useState} from 'react'
-import {api, json} from '../lib/workspace-api'
+import {api, ApiError, json} from '../lib/workspace-api'
 import type {HomeJourneyApplication} from '../lib/home-journey'
 import {t,currentLanguage} from '../lib/language'
 import styles from './deadline-notifications.module.css'
@@ -72,10 +72,11 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     setMessage('')
     try {
       const data = await api(path, responses.ApplicationJourneyDetailSchema)
-      if (data.journey.application_id !== applicationId) throw new Error()
+      if (data.journey.application_id !== applicationId) throw new ApiError('application_conflict', 'Application changed')
       setRow(data.journey)
-      choose(operation, data.journey)
-    } catch {
+      choose('applicant_reported', data.journey)
+    } catch (error) {
+      if (!(error instanceof ApiError)) throw error
       setRow(null)
       setMessage('暂时无法读取申请进展。')
     } finally {setBusy(false)}
@@ -88,23 +89,29 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
   const cannotAddEvent = !submitted || !!row?.result || !!row?.closed
   const unchanged = row && (addingEvent ? cannotAddEvent : value === recordedValue(row, operation))
 
+  const editing = row && (addingEvent ? Boolean(eventDate || value) : value !== recordedValue(row, operation))
+
   async function save(completedEventId?: string) {
     if (!row || busy || (!completedEventId && (needsFinalConfirmation || unchanged))) return
     setBusy(true)
     setMessage('')
     try {
+      const update = completedEventId
+        ? {operation: 'complete_event_follow_up', value: completedEventId}
+        : {
+            operation, value: typeof value === 'string' ? value.trim() || null : value,
+            ...(addingEvent && eventDate ? {event_follow_up: eventDate} : {}),
+          }
       await api(path + '/lifecycle', responses.HomeJourneyApplicationSchema, json({
-        ...completedEventId ? {operation: 'complete_event_follow_up', value: completedEventId} : {
-          operation, value: typeof value === 'string' ? value.trim() || null : value,
-          ...(addingEvent && eventDate ? {event_follow_up: eventDate} : {}),
-        },
+        ...update,
         expected_version: row.version, action_id: crypto.randomUUID(),
       }, 'PUT'))
       setRow(null)
       setOpen(false)
       setMessage('已保存申请进展。')
       onSaved()
-    } catch {
+    } catch (error) {
+      if (!(error instanceof ApiError)) throw error
       setRow(null)
       setMessage('请重新读取申请，核对保存状态后再试。')
     } finally {setBusy(false)}
@@ -129,7 +136,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
               {en ? 'Follow-up' : '跟进'} · {item.follow_up_at}
               {item.followed_up_at ? (en ? ' · Done' : ' · 已完成') : !row.closed && !row.result &&
                 <button type="button" className="outline-button"
-                  onClick={() => void save(item.event_id)}>{en ? 'Mark followed up' : '标为已跟进'}</button>}
+                  disabled={!!editing} onClick={() => void save(item.event_id)}>{en ? 'Mark followed up' : '标为已跟进'}</button>}
             </div>}
           </li>)}
         </ol>

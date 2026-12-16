@@ -25,18 +25,22 @@ const previewSchema = z.object({
 type Preview = z.infer<typeof previewSchema>
 type Part = 'content' | 'receipt'
 
-function receiptDetails(receipt: NonNullable<Preview['receipt']>, en: boolean) {
+function receiptDetails(receipt: NonNullable<Preview['receipt']>, en: boolean, forExport = false) {
   const status = receipt.destination === 'fixture'
     ? (en ? 'Offline demo · No provider' : '本地体验 · 未发送至服务商')
     : receipt.reply_recorded
       ? (en ? 'Reply recorded' : '已记录回复')
       : (en ? 'Delivery unconfirmed' : '尚未确认送达')
-  return [receipt.approved_at, receipt.destination, receipt.versions.map(v => 'v' + v).join(', '), status].join(' · ')
+  const date = forExport ? receipt.approved_at : new Date(receipt.approved_at).toLocaleString(en ? 'en-GB' : 'zh-CN',
+    {dateStyle: 'medium', timeStyle: 'short'})
+  const versions = receipt.versions.map(v => 'v' + v).join(', ')
+  const destination = receipt.destination === 'fixture' ? [] : [receipt.destination]
+  return [date, ...destination, versions, status].join(' · ')
 }
 
 function download(preview: Preview, en: boolean) {
   const lines = [en ? 'Wren · File review' : '小渡 · 文件审阅']
-  if (preview.receipt) lines.push(receiptDetails(preview.receipt, en))
+  if (preview.receipt) lines.push(receiptDetails(preview.receipt, en, true))
   if (preview.question) lines.push(en ? 'Question' : '问题', preview.question)
   if (preview.reply) lines.push(en ? 'Reply' : '回复', preview.reply)
   const url = URL.createObjectURL(new Blob([lines.join('\n\n')], {type: 'text/plain;charset=utf-8'}))
@@ -107,7 +111,7 @@ export default function ReviewHistory({chatId, questionId, refresh, busy}: {
       {working && <p role="status">{en ? 'Checking this review…' : '正在核对该记录…'}</p>}
       {error && <p role="alert">{en ? 'Could not confirm the current record. Close and reopen to check before trying again.' : '无法确认当前记录，请关闭并重新打开核对后再试。'}</p>}
       {preview && info && <>
-        {preview.receipt && <p>{receiptDetails(preview.receipt, en)}</p>}
+        {preview.receipt && <p className={styles.summary}>{receiptDetails(preview.receipt, en)}</p>}
         {preview.question && <blockquote>{preview.question}</blockquote>}
         {info.originals > 0 && <p>{en
           ? `Saved files · ${info.originals}. Linked applications · ${info.applications}. Profile link · ${info.profile ? 'Yes' : 'No'}.`
@@ -126,11 +130,11 @@ export default function ReviewHistory({chatId, questionId, refresh, busy}: {
           </button>}
         </div> : <section className={styles.confirm} aria-live="polite">
           {part === 'content' ? <>
-            <p>{en ? 'Permanently remove this question and its reply?' : '确定永久移除此问题及回复吗？'}</p>
+            <p className={styles.warning}>{en ? 'Permanently remove this question and its reply?' : '确定永久移除此问题及回复吗？'}</p>
             {preview.receipt && <p>{en ? 'Keep only the approval date, destination, file versions and reply status.' : '仅保留授权时间、目的地、文件版本和回复状态。'}</p>}
             {info.automatic_title && <p>{en ? 'The automatic chat title will also be replaced.' : '自动生成的对话标题也会被替换。'}</p>}
           </> : <>
-            <p>{en ? 'Permanently remove this approval receipt and its file references?' : '确定永久移除本次授权回执及文件引用吗？'}</p>
+            <p className={styles.warning}>{en ? 'Permanently remove this approval receipt and its file references?' : '确定永久移除本次授权回执及文件引用吗？'}</p>
             {preview.question && <p>{en ? 'The question and any reply will stay in the chat.' : '问题和已有回复会保留在对话中。'}</p>}
           </>}
           <div className={styles.actions}>

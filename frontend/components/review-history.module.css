@@ -33,3 +33,21 @@
 .dialog blockquote { border-inline-start: 2px solid var(--brand); padding-inline-start: 12px; max-height: 7rem; overflow: auto; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .confirm { border-block-start: 1px solid var(--line); padding-block-start: 12px; }
+
+.dialog[open] p {
+  padding: 0;
+  background: none;
+  border: none;
+  margin-block: 0 14px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+.dialog[open] .summary {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.dialog[open] .warning {
+  font-weight: 600;
+}

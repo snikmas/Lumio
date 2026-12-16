@@ -16,6 +16,7 @@ def rewrite_review(
     question_id: str,
     *,
     remove_content: bool,
+    legacy_reply_id: str | None,
     receipt: JsonObject | None,
     automatic_title: str | None,
 ) -> None:
@@ -48,7 +49,14 @@ def rewrite_review(
         if (
             isinstance(message, AIMessage)
             and message.additional_kwargs.get("file_review_once")
-            and message.additional_kwargs.get("file_review_question_id") == question_id
+            and (
+                message.additional_kwargs.get("file_review_question_id") == question_id
+                or (
+                    legacy_reply_id
+                    and message.id == legacy_reply_id
+                    and not message.additional_kwargs.get("file_review_question_id")
+                )
+            )
         ):
             if remove_content:
                 return None
@@ -92,7 +100,9 @@ def rewrite_review(
         changed = False
         for query, update, snapshot in queries:
             for key, codec, raw in db.execute(query, (identifier,)):
-                if question_id.encode() not in raw:
+                if question_id.encode() not in raw and not (
+                    legacy_reply_id and legacy_reply_id.encode() in raw
+                ):
                     continue
                 payload = saver.serde.loads_typed((codec, raw))
                 if snapshot:

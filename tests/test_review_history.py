@@ -110,3 +110,50 @@ def test_stale_preview_and_legacy_question_title(tmp_path):
         assert view(c, chat)["title"] == "File review"
         assert c.get(next_path).json()["data"]["question"] == "Review a second time"
         assert c.get(path.rsplit("/", 1)[0] + "/" + str(uuid4())).status_code == 404
+
+
+def test_legacy_review_and_linked_original_survive_archive_without_removed_content(tmp_path, draft):
+    from uuid import UUID
+
+    from langchain_core.messages import AIMessage
+
+    from study_abroad.application.browser import BrowserWorkspace
+    from study_abroad.application.workspace_archive import backup, restore
+
+    source = tmp_path / "source"
+    rt = runtime(source)
+    ref = upload(rt)
+    browser = BrowserWorkspace(rt)
+    app = rt.applications.save(draft)
+    with browser.workflow() as service:
+        service.attach_document(app, ref["document_id"], expected_version=1)
+    browser.profile.save({"education": "Synthetic BSc"}, 0)
+    browser.profile.attach(UUID(ref["document_id"]), 1, 1)
+    with client(rt) as c:
+        chat = create(c)
+        path, _ = _add(c, rt, chat, ref)
+        reply = view(c, chat)["messages"][-1]
+        legacy = AIMessage(
+            id=reply["id"],
+            content="synthetic legacy answer",
+            additional_kwargs={"file_review_once": True},
+        )
+        with rt._graph(chat) as (graph, config):
+            graph.update_state(config, {"messages": [legacy]}, as_node="model")
+        preview = c.get(path).json()["data"]
+        assert preview["reply"] == legacy.content
+        assert preview["receipt"]["reply_recorded"] is False
+        assert preview["dependencies"]["applications"] == 1
+        assert preview["dependencies"]["profile"]
+        assert c.post(path + "/remove", json=_removal(preview, "content")).status_code == 200
+    archive = tmp_path / "archive.zip"
+    target = tmp_path / "restored"
+    backup(source, archive, stopped=True)
+    restore(archive, target)
+    reopened = runtime(target)
+    data = _history(reopened, chat)
+    assert QUESTION.encode() not in data and legacy.content.encode() not in data
+    with client(reopened) as c:
+        assert c.get(path).json()["data"]["receipt"] == preview["receipt"]
+        doc = c.get("/api/documents").json()["data"][0]
+        assert doc["profile_associated"] and doc["application_ids"] == [str(app)]

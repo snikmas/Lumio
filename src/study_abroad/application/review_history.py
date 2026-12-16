@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from hashlib import sha256
 from typing import Literal
 from uuid import UUID
@@ -24,6 +25,7 @@ class Receipt(BaseModel):
 
 
 class Reference(BaseModel):
+    use_once: bool = Field(default=False, strict=True)
     document_id: UUID
     version: PositiveInt
 
@@ -47,6 +49,7 @@ class ReviewPreview(BaseModel):
     reply: str | None
     receipt: Receipt | None
     dependencies: Dependencies
+    legacy_reply_id: str | None = Field(default=None, exclude=True)
     revision: str = ""
 
 
@@ -80,6 +83,20 @@ def _preview(
         ),
         None,
     )
+    # Older file answers have a dedicated review marker but no question ID.
+    # Include only the adjacent marked reply, without claiming a delivery receipt.
+    legacy_id = None
+    if not answer:
+        following = messages.index(question) + 1
+        adjacent = messages[following] if following < len(messages) else None
+        if (
+            isinstance(adjacent, AIMessage)
+            and adjacent.id
+            and adjacent.additional_kwargs.get("file_review_once")
+            and not adjacent.additional_kwargs.get("file_review_question_id")
+        ):
+            answer = adjacent
+            legacy_id = adjacent.id
     dependencies = Dependencies()
     receipt = None
     text: str | None = question.content
@@ -89,12 +106,12 @@ def _preview(
             approved_at=TypeAdapter(AwareDatetime).validate_python(meta.get("created_at")),
             destination=approval.route,
             versions=[ref.version for ref in approval.documents],
-            reply_recorded=answer is not None,
+            reply_recorded=answer is not None and legacy_id is None,
         )
-        ids = {str(ref.document_id) for ref in approval.documents}
+        ids = {str(ref.document_id) for ref in approval.documents if not ref.use_once}
         docs = [
             doc
-            for doc in workspace.document_list(include_exports=True)
+            for doc in (workspace.document_list(include_exports=True) if ids else [])
             if doc["document_id"] in ids
         ]
         dependencies.originals = len(docs)
@@ -110,6 +127,7 @@ def _preview(
         dependencies.automatic_title = title == " ".join(plain.split())[:80].rstrip()
     return ReviewPreview(
         question_id=question_id,
+        legacy_reply_id=legacy_id,
         question=text,
         reply=answer.content if answer and isinstance(answer.content, str) else None,
         receipt=receipt,
@@ -139,7 +157,7 @@ def review_history(
                 snapshot.config["configurable"].get("checkpoint_id"),
                 preview.model_dump_json(),
             ]
-            preview.revision = sha256(str(fingerprint).encode()).hexdigest()
+            preview.revision = sha256(json.dumps(fingerprint).encode()).hexdigest()
         if removal is None:
             return preview
         if (
@@ -156,6 +174,7 @@ def review_history(
                 identifier,
                 question_id,
                 remove_content=removal.part == "content",
+                legacy_reply_id=preview.legacy_reply_id,
                 receipt=preview.receipt.model_dump(mode="json") if preview.receipt else None,
                 automatic_title=info["title"] if preview.dependencies.automatic_title else None,
             )

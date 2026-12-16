@@ -4,10 +4,13 @@ import {useState} from 'react'
 import {ArrowRight,Check,Download,GripVertical,X} from 'lucide-react'
 import {PublicName} from '@/lib/academic-names'
 import {nextCatalogueDeadline,type Opportunity,type SavedItem} from '@/lib/catalogue'
+import {readComparisons} from '@/lib/funding-comparisons'
+import {useCatalogueRead} from '@/lib/use-catalogue'
 import {currentLanguage} from '@/lib/language'
 import {daysUntil,lengthOf,money,shortDate,tuitionOf} from '@/lib/opportunity-facts'
 import {DeviceLeads, useLeads} from './funding-leads'
 import {LibraryIntro} from './library-intro'
+import {WorkspaceComparisons} from './workspace-funding'
 import styles from './pen-saved.module.css'
 
 const en = () => currentLanguage() === 'en'
@@ -40,7 +43,9 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
 }) {
   const byId = new Map(savedItems.map(item => [item.opportunity_id, item]))
   const {saved: leads, loaded, message} = useLeads()
-  const total = counts.all + counts.schools + leads.length
+  const comparisons = useCatalogueRead(readComparisons)
+  const workspaceLeads = comparisons.data ?? []
+  const total = counts.all + counts.schools + leads.length + workspaceLeads.length
   const title = kind === 'scholarship' ? copy('Saved scholarships', '收藏的奖学金')
     : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Your shortlist', '收藏')
   const picked = compare.entries.length
@@ -57,8 +62,12 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
         item.catalogue.checked_at.slice(0, 10), '', '', '', '', item.target.campus ?? '', item.target.qualification ?? ''])
     }
     for (const school of schools) rows.push(['university', school.name, school.name])
-    for (const {route, award, intake} of leads) {
-      rows.push(['browser lead', route.title, route.university, route.deadline, '', '', intake, route.url,
+    const comparisons = [
+      ...workspaceLeads.map(({snapshot}) => ({kind: 'workspace comparison', lead: snapshot})),
+      ...leads.map(lead => ({kind: 'browser lead', lead})),
+    ]
+    for (const {kind, lead: {route, award, intake}} of comparisons) {
+      rows.push([kind, route.title, route.university, route.deadline, '', '', intake, route.url,
         route.checked, award?.title ?? '', award?.deadline ?? '', award?.url ?? '', award?.checked ?? '', route.campus, route.level])
     }
     const quote = (value: string) => {
@@ -80,8 +89,8 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
       <div className={styles.headText}>
         <h1>{title}</h1>
         {total > 0 && <p>{sub}</p>}
-        {leads.length > 0 && <p>{copy('Export includes browser leads and sources. Private estimates and notes stay here.',
-          '导出包含浏览器中的线索和来源。个人估算与备注保留在本地。')}</p>}
+        {(leads.length > 0 || workspaceLeads.length > 0) && <p>{copy('Export includes leads and sources. Private estimates and notes stay here.',
+          '导出包含线索和来源。个人估算与备注保留在本地。')}</p>}
       </div>
       <div className={styles.headActions}>
         {total > 0 && <button type="button" className={styles.ghost} onClick={exportList}><Download size={13}/>{copy('Export list', '导出列表')}</button>}
@@ -101,12 +110,15 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
     {loading && <p className={styles.status} role="status">{copy('Reading your saved list…', '正在读取收藏…')}</p>}
 
     {message && <p role="status">{message}</p>}
+    {comparisons.error && <p role="alert">{copy('Could not read workspace comparisons.', '无法读取工作区比较。')}{' '}
+      <button type="button" className={styles.ghost} onClick={() => void comparisons.load()}>{copy('Retry', '重试')}</button></p>}
+    {kind === 'all' && <WorkspaceComparisons items={workspaceLeads} onCompare={onExplore}/>}
     {kind === 'all' && <DeviceLeads saved={leads} onCompare={onExplore}/>}
     {!loading && (total > 0) && kind !== 'all' && !counts[kind] && <div className={styles.status}>
       <p>{kind === 'programme' ? copy('No courses saved yet.', '尚未收藏项目。') : copy('No scholarships saved yet.', '尚未收藏奖学金。')}</p>
       <button type="button" className={styles.ghost} onClick={() => onKind('all')}>{copy('View all saved options', '查看全部收藏')}</button>
     </div>}
-    {!loading && loaded && total === 0 && !leads.length && <LibraryIntro library="saved"
+    {!loading && comparisons.data && loaded && total === 0 && !leads.length && <LibraryIntro library="saved"
       title={copy('Save your first option', '收藏第一个选项')}
       description={copy('Use the bookmark in Explore to keep universities, programmes and scholarships together here.', '在探索页点击收藏图标，即可在这里查看大学、项目和奖学金。')}>
       <button type="button" className={styles.primary} onClick={onExplore}>{copy('Explore universities', '去探索大学')} <ArrowRight size={14}/></button>

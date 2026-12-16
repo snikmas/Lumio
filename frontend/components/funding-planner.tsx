@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
+import {reopenComparison} from '@/lib/funding-comparisons'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
 import {degreeLabels, type Opportunity} from '@/lib/catalogue'
@@ -145,6 +146,13 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       savedPanel.current.open = true
       savedPanel.current.querySelector('summary')?.focus({preventScroll: true})
       savedPanel.current.scrollIntoView({block: 'center'})
+    } else if ('comparison' in target) {
+      if (leads.length < 3) {
+        // Reopen exactly this saved copy without changing any open draft.
+        const restored = reopenComparison(target.comparison, limit.currency)
+        change({active: leads.length, leads: [...leads, restored]})
+        setFocusEditor(true)
+      }
     } else {
       const existing = leads.findIndex(lead => lead.route.id === target.route.id)
       if (existing >= 0) {

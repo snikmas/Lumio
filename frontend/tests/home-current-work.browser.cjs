@@ -115,6 +115,14 @@ test('a newly due follow-up appears on open Home without an application revision
     await page.getByRole('combobox',{name:'Record type',exact:true}).selectOption('follow_up')
     assert.equal(await page.getByLabel('Follow-up date',{exact:true}).inputValue(),north.journey.follow_up_at)
     assert.equal(await button(page,'Save progress').isDisabled(),true)
+    for (const event of ['waitlist','interview','conditional_offer']) {
+      await page.getByRole('combobox',{name:'Record type',exact:true}).selectOption(event)
+      assert.ok(await button(page,'Save progress').isEnabled())
+      assert.equal(await page.getByLabel('Follow-up date (optional)').inputValue(),'')
+      await page.getByLabel('Follow-up date (optional)').fill('2027-02-03')
+      await page.getByLabel('Note (optional)').fill('Check official instructions')
+      assert.equal(await page.getByRole('checkbox',{name:/This decision is final/}).count(),0)
+    }
     await page.getByRole('combobox',{name:'Record type',exact:true}).selectOption('result')
     const update=page.getByRole('form',{name:'Record application progress'})
     await update.getByRole('textbox').fill('On waitlist')

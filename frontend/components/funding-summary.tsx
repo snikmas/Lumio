@@ -2,9 +2,10 @@
 
 import {countryLabel, degreeLabels} from '@/lib/catalogue'
 import {minorUnits, moneyText, type BudgetGroup, type Limit} from '@/lib/funding-costs'
-import {compareLeads, coverageCounts, type Lead} from '@/lib/funding-routes'
+import {compareLeads, coverageCounts, leadKey, type Lead} from '@/lib/funding-routes'
 import {expenseName, SourceLink} from './funding-editor'
 import {copy} from './pen-explore-controls'
+import {SaveComparison} from './workspace-funding'
 import styles from './funding-planner.module.css'
 
 export function timingName(kind: string) {
@@ -60,6 +61,24 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const upfront = minorUnits(estimate.upfront)
         const pending = result.missing[0] ?? result.unclear[0]
         const conflict = timing.elapsed.length > 0
+        const next = timing.check
+          ? copy('Check ', '核实') + timingName(timing.check.kind) + ' · ' + timing.check.date
+          : pending ? copy('Verify ', '核实') + expenseName(pending)
+          : limit.period === 'total' && result.fullBefore === null ? copy('Check later years', '核实后续学年')
+          : copy('Confirm requirements and timing', '确认要求与时间')
+        const nextCheck = timing.check && ['deposit', 'prerequisite'].includes(timing.check.kind)
+          ? copy('Check your planned date for ', '核实个人计划日期 · ') + timingName(timing.check.kind) : next
+        const openQuestions = [
+          exclusions[index],
+          !route.level && copy('Which degree level is offered?', '提供哪个学位层次？'),
+          !route.campus && copy('Which campus offers this programme?', '哪个校区开设此项目？'),
+          !route.intake && copy('Is the planned intake available?', '计划入学批次是否开放？'),
+          award ? copy('Does the award cover this programme, campus and intake?', '此奖项是否适用于该项目、校区和入学批次？')
+            : copy('Which awards are available for this programme?', '此项目有哪些可申请的奖项？'),
+          copy('What are the current deadlines and time zones?', '当前截止时间和时区是什么？'),
+          ...result.missing.map(key => copy('What is the cost for ', '待核实费用 · ') + expenseName(key) + '?'),
+          ...result.unclear.map(key => copy('What coverage applies to ', '待核实资助范围 · ') + expenseName(key) + '?'),
+        ].filter((value): value is string => Boolean(value))
         return <section key={index} className={styles.option} data-active={active === index}>
           <div className={styles.status} data-group={conflict || exclusions[index] ? 'over' : result.group}>
             {exclusions[index] || (conflict ? copy('Recheck dates', '请核实日期') : groupLabel(result.group))}
@@ -91,15 +110,12 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           {timing.beforePayment && <p className={styles.warning}>{copy('Deposit due before funding arrives.', '押金须在资助到账前支付。')}</p>}
           {upfront !== null && <p>{copy('Upfront', '预付')} · {price(upfront)}</p>}
           {result.reimbursed > 0 && <p>{copy('Pay first, claim later', '先支付后报销')} · {price(result.reimbursed)}</p>}
-          <p><strong>{copy('Next', '下一步')}</strong> · {timing.check
-            ? copy('Check ', '核实') + timingName(timing.check.kind) + ' · ' + timing.check.date
-            : pending ? copy('Verify ', '核实') + expenseName(pending)
-            : limit.period === 'total' && result.fullBefore === null ? copy('Check later years', '核实后续学年')
-            : copy('Confirm requirements and timing', '确认要求与时间')}</p>
+          <p><strong>{copy('Next', '下一步')}</strong> · {next}</p>
           <div className={styles.sources}>
             <SourceLink name={copy('Programme', '项目')} {...route}/>
             {award && <SourceLink name={copy('Award', '奖项')} {...award}/>}
           </div>
+          <SaveComparison key={leadKey(lead)} lead={lead} checks={{openQuestions, nextCheck}} invalid={Boolean(result.invalid.length)}/>
           <div className={styles.actions}>
             <button type="button" className={styles.primary} aria-pressed={index === active} onClick={() => select(index)}>{copy('Edit costs', '编辑费用')}</button>
             <button type="button" onClick={() => remove(index)}>{copy('Remove', '移除')}</button>

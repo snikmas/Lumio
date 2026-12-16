@@ -164,10 +164,39 @@ test('file-only send confirms and dispatches the exact default question', async 
   })
 })
 
+test('new files default to one use and cancellation drops only the temporary file', async () => {
+  await scenario(async (page,writes) => {
+    await pick(page)
+    await page.locator('#assistant-input').fill('Keep my draft')
+    for (const cancel of ['Go back', 'Escape', 'minimize']) {
+      await page.getByRole('button',{name:'Add a file',exact:true}).click()
+      assert(await page.getByRole('radio',{name:'Use once',exact:true}).isChecked())
+      await page.locator('input[type=file]').setInputFiles({name:'Temporary file.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF synthetic')})
+      const remove=page.getByRole('button',{name:'Remove Temporary file.pdf'})
+      await remove.waitFor()
+      await page.getByRole('button',{name:'Send message',exact:true}).click()
+      const dialog=page.getByRole('dialog')
+      assert.match(await dialog.innerText(),/Temporary file.pdf · v1 · Use once/)
+      if (cancel==='Escape') await page.keyboard.press('Escape')
+      else if (cancel==='minimize') await page.evaluate(()=>window.changeOpen(false))
+      else await dialog.getByRole('button',{name:cancel}).click()
+      await dialog.waitFor({state:'detached'})
+      if (cancel==='minimize') await page.evaluate(()=>window.changeOpen(true))
+      await remove.waitFor({state:'detached'})
+      await page.getByRole('button',{name:'Remove Synthetic CV.pdf'}).waitFor()
+      assert.equal(await page.locator('#assistant-input').inputValue(),'Keep my draft')
+      assert.equal(await page.evaluate(()=>sessionStorage.getItem('lumio-wren-upload')),null)
+      assert.deepEqual(await page.evaluate(()=>window.sends),[])
+      assert.equal(writes.length,0)
+    }
+  })
+})
+
 test('upload stays local, recovers with one stable action id and retains draft', async () => {
   await scenario(async (page,writes) => {
     await page.locator('#assistant-input').fill('Preserve this draft')
     await page.getByRole('button',{name:'Add a file',exact:true}).click()
+    await page.getByRole('radio',{name:'Keep in Documents',exact:true}).check()
     await page.getByRole('button',{name:'Upload a file',exact:true}).click()
     await page.locator('input[type=file]').setInputFiles({name:'Synthetic upload.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF synthetic only')})
     await page.getByRole('button',{name:'Recover this upload'}).waitFor()
@@ -187,7 +216,13 @@ test('upload stays local, recovers with one stable action id and retains draft',
 
 test('image upload is local only; unsupported library formats and fourth choices are disabled', async () => {
   await scenario(async (page,writes) => {
-    await page.locator('input[type=file]').setInputFiles({name:'Synthetic image.png',mimeType:'image/png',buffer:Buffer.from('synthetic image')})
+    const image={name:'Synthetic image.png',mimeType:'image/png',buffer:Buffer.from('synthetic image')}
+    await page.getByRole('button',{name:'Add a file',exact:true}).click()
+    await page.locator('input[type=file]').setInputFiles(image)
+    await page.getByText('Choose up to 3 nonempty text PDFs',{exact:false}).waitFor()
+    assert.equal(writes.length,0)
+    await page.getByRole('radio',{name:'Keep in Documents',exact:true}).check()
+    await page.locator('input[type=file]').setInputFiles(image)
     await page.getByText('Saved in Documents.',{exact:false}).waitFor()
     assert.equal(writes.length,1)
     assert.equal(await page.getByRole('button',{name:'Remove Synthetic image.png'}).count(),0)

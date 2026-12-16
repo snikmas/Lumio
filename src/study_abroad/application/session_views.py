@@ -48,6 +48,7 @@ class TurnProgress(TypedDict):
 
 
 class ChatView(TypedDict):
+    local_change: NotRequired[JsonObject]
     context_revision: str
     cloud_consent: bool
     consent_revision: int
@@ -81,6 +82,7 @@ class BrowserSessionSummary(SessionSummary):
 
 
 class StateProjection(TypedDict, total=False):
+    local_change: JsonObject | None
     messages: list[AnyMessage]
     selected_application_id: str | None
     model_steps: int

@@ -6,7 +6,9 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEven
 import {ArrowRight, Check, ChevronsRight, CircleHelp, Copy, History, Settings2, Square, SquarePen} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
+import ReviewHistory from './review-history'
 import AssistantReply from './assistant-reply'
+import LocalChangeReview from './local-change-review'
 import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {assistantRecoveryMessage} from '@/lib/assistant-actions'
@@ -239,6 +241,16 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
   messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, copyMessage}
   const messageList = useMemo(() => (
     w.chat?.messages.map((item, i, messages) => {
+          if (item.role === 'ai' && item.local_change && item.local_change.proposal_message_id === item.id && i === messages.length - 1) {
+            const change = item.local_change.change
+            const document = 'document' in change ? change.document : null
+            const file = document && w.documents.find(doc => doc.document_id === document.document_id
+              && doc.version === document.document_version && 'metadata_version' in change && doc.metadata_version === change.metadata_version)
+            return <LocalChangeReview key={item.local_change.token} card={item.local_change}
+              blocked={blocked || Boolean(document && selectedId !== document.application_id)}
+              documentName={file?.display_name || file?.filename}
+              review={(operation, args) => messageHandlers.current.action(operation, args)}/>
+          }
           const proposal = item.role === 'tool' ? preferenceProposal(item) : null
           if (proposal) {
             const args = {token: proposal.token, proposal_message_id: item.id}
@@ -252,7 +264,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
           if (item.role === 'tool') return null
           if (item.preference_reply === 'proposal' && i > 0 && preferenceProposal(messages[i - 1])) return null
           const localizedReply = item.preference_reply && item.preference_reply !== 'proposal' && preferenceReplies[item.preference_reply]
-          const display = localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
+          const display = item.review_history === 'receipt'
+            ? (language === 'en' ? 'Review content removed · Receipt kept' : '已移除审阅内容，保留授权回执')
+            : localizedReply || (currentLanguage() !== 'en' && item.display_text) || (item.role === 'human' && /^confirm preference [a-f0-9]{20}$/.test(item.text)
             ? t("确认保存偏好变更") : item.role === 'human' && item.text === 'cancel preference change' ? t("暂不保存偏好变更") : item.text
           )
           const messageKey = `${w.chatId}:${item.id || i}`
@@ -262,7 +276,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
             <div className="assistant-message-body">
               {item.role === 'ai' && <div className={styles.messageLabel}><CompanionArt avatar={avatar} className="assistant-message-avatar"/>{t(ASSISTANT_NAME)}</div>}
               {item.role === 'human' && item.file_review && <div className={styles.fileReceipt}>
-                {item.file_review.documents.map(({document_id, version}, index) => {
+                {item.file_review.documents.map(({document_id, version, use_once}, index) => {
+                  if (use_once) return <span key={document_id}>{currentLanguage() === 'en' ? `File ${index + 1} · Used once` : `文件 ${index + 1} · 仅使用一次`}</span>
                   const file = w.documents.find(doc => doc.document_id === document_id && doc.version === version)
                   const label = file?.display_name || file?.filename || (currentLanguage() === 'en' ? `Document ${index + 1}` : `文档 ${index + 1}`)
                   return <span key={document_id}>{label} · v{version}</span>
@@ -284,6 +299,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
                   {currentLanguage()==='en'?'Open saved portal review':'打开已保存的门户准备审阅'}
                 </button>}
               </>}
+              {item.role === 'human' && (item.file_review || item.review_history) && w.chatId && item.id &&
+                <ReviewHistory key={messageKey} chatId={w.chatId} questionId={item.id} refresh={w.refresh} busy={blocked}/>}
               <div className={styles.messageMeta}>
                 {sentTime && <time dateTime={item.created_at} title={chatDate(item.created_at)}>{sentTime}</time>}
                 <button type="button" className={styles.copyButton} aria-label={copyStatus?.id === messageKey && copyStatus.ok ? t("已复制") : t("复制消息")}
@@ -295,7 +312,7 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
             </div>
           </article>
         })
-  ), [w.chat?.messages, w.chatId, w.documents, avatar, activeProposal, blocked, targetBlocked, selectedId, copyStatus, language])
+  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, copyStatus, language])
 
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}

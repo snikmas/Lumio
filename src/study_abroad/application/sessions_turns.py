@@ -212,6 +212,7 @@ def _run(
                             HumanMessage(content=message, additional_kwargs=metadata, id=message_id)
                         ],
                         "model_steps": 0,
+                        "local_change": None,
                         "context_recovery": False,
                     }
                     if message is not None

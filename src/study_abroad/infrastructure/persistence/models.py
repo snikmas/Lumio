@@ -139,6 +139,14 @@ class SavedPreparationActionRow(Base):
     payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
+class FundingComparisonRow(Base):
+    __tablename__ = "funding_comparisons"
+
+    comparison_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    saved_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    snapshot: Mapped[JsonObject] = mapped_column(JSON)
+
+
 class WorkflowRecordRow(Base):
     __tablename__ = "workflow_records"
     __table_args__ = (

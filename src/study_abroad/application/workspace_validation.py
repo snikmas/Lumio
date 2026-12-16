@@ -12,6 +12,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 
 from study_abroad.application.errors import ApplicationStorageError, WorkflowConflict
+from study_abroad.application.funding_comparisons import read_comparisons
 from study_abroad.domain.json_data import json_object
 from study_abroad.domain.workflow import PreparationRecord
 from study_abroad.infrastructure.persistence.applications import SQLiteApplicationRepository
@@ -89,6 +90,7 @@ def _applications(path: Path) -> None:
             applications = SQLiteApplicationRepository(engine).list()
             owners = {application.application_id for application in applications}
             with SQLiteWorkflowRepository(engine).transaction(write=False) as tx:
+                read_comparisons(tx.session)
                 for row in tx.session.scalars(select(WorkflowRecordRow)):
                     payload = json_object(row.payload)
                     if row.application_id is not None and row.application_id not in owners:

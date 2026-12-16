@@ -56,6 +56,7 @@ class ChatError(RuntimeError):
 
 
 class ChatState(MessagesState):
+    local_change: NotRequired[JsonObject | None]
     selected_application_id: NotRequired[str | None]
     model_steps: NotRequired[int]
     context_recovery: NotRequired[bool]
@@ -66,6 +67,7 @@ class ChatState(MessagesState):
 
 
 class ChatContext(TypedDict, total=False):
+    local_change: JsonObject | None
     active_workflow_id: str | None
     workflow_binding_revision: int
     workflow_summary: WorkflowSummary | None
@@ -269,6 +271,7 @@ def build_chat_graph(
                         ),
                         additional_kwargs={
                             "reply_language": "en" if english else "zh-CN",
+                            "preference_version": current_preferences.get("version"),
                             "selected_application_id": state.get("selected_application_id"),
                             "workflow_selection_required": state.get(
                                 "workflow_selection_required", False
@@ -546,6 +549,13 @@ def build_chat_graph(
                 assert isinstance(response, ToolMessage)
                 trace.result(json.loads(message_text(response)))
         update: ChatUpdate = {"messages": [response]}
+        if (
+            response.name in {"catalogue_bookmark", "attach_application_document"}
+            and response.artifact
+        ):
+            # Retain local-only review data outside the conversation sent to a provider.
+            update["local_change"] = json_object(response.artifact)
+            update["messages"] = [response.model_copy(update={"artifact": None})]
         # Only committed/loaded authoritative records establish selection.
         selects_application = call["name"] in {"save_application", "get_application"} or (
             call["name"] == "research_job" and call["args"].get("action") == "save"
@@ -657,7 +667,8 @@ def build_chat_graph(
                     if data.get("dispatched_work_may_finish"):
                         text += " A dispatched request may finish; further publication is fenced."
             elif state["messages"][-1].name == "catalogue_bookmark":
-                text = "Saved catalogue action completed."
+                text = "A change to Saved was proposed for review."
+                meta["local_change_readback"] = "已提出收藏变更，需由你核对确认。"
             else:
                 text = data["message"]
         return {"messages": [AIMessage(content=text, additional_kwargs=meta)]}

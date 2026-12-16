@@ -127,7 +127,6 @@ def create_chat_runtime(
             status_reader=applications.status,
             review_reader=applications.review_findings,
         ),
-        *build_saved_preparation_tools(applications.saved_preparation),
         *build_portal_tools(applications.portal_review),
         *build_gmail_draft_tools(applications.prepare_inquiry_draft),
     ]
@@ -155,6 +154,7 @@ def create_chat_runtime(
     ).resolve(discovery)
     runtime.tools.extend(
         [
+            *build_saved_preparation_tools(applications.saved_preparation, browser),
             *build_catalogue_tools(browser, discovery),
             *build_preference_tools(browser),
         ]

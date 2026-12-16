@@ -50,6 +50,7 @@ def chinese_readback(text: str, previous: SerializedMessage, *, fixture: bool) -
                     )
                 explanations = {
                     "application_not_found": "找不到这份申请。请重新选择已保存的申请。",
+                    "saved_change_confirmation_required": "请先核对本次变更，申请尚未更改。",
                     "document_not_found": "找不到这份文档。请核对文档及其所属申请。",
                     "document_unavailable": "文档原件暂不可用。请恢复或重新登记原件。",
                     "context_conflict": "所选申请已变化。请重新选择申请并读取最新版本。",

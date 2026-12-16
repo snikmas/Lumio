@@ -48,6 +48,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   const [reload, setReload] = useState(0)
   const [notice, setNotice] = useState('')
   const [permission, setPermission] = useState<Permission | null>(null)
+  const [keep, setKeep] = useState(false)
   const dock = useRef<HTMLDivElement>(null)
   const plus = useRef<HTMLButtonElement>(null)
   const uploadInput = useRef<HTMLInputElement>(null)
@@ -59,6 +60,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   const model = modelChoice(w.aiSettings, route)
   const local = route === 'fixture'
   const files = w.assistantFiles
+  const hasTemporary = files.some(file => file.temporary)
   const uploadRecovery = useWrenUpload(w, saved => {
     if (/\.(pdf|docx)$/i.test(saved.filename) && files.length < 3) {
       w.setAssistantFiles([...files.filter(file => file.document_id !== saved.document_id), {
@@ -82,10 +84,15 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     plus.current?.focus()
   }
 
+  function cancelPermission() {
+    setPermission(null)
+    if (hasTemporary) w.setAssistantFiles(files.filter(file => !file.temporary))
+  }
+
   useEffect(() => {
     if (open) return
     setMenu(null)
-    setPermission(null)
+    cancelPermission()
   }, [open])
 
   useLayoutEffect(() => {
@@ -186,7 +193,20 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     composer.current?.focus()
   }
 
-  function upload(file: File) {
+  function upload(file: File, save: boolean) {
+    setKeep(false)
+    if (!save) {
+      if (locked || files.length >= 3 || !/\.(pdf|docx)$/i.test(file.name) || !file.size || file.size > MAX_BYTES) {
+        setNotice(copy('Choose up to 3 nonempty text PDFs or DOCX, each up to 20 MiB.',
+          '请选择最多 3 个非空的文字 PDF 或 DOCX，每个文件不超过 20 MiB。'))
+        return
+      }
+      w.setAssistantFiles([...files, {document_id: crypto.randomUUID(), version: 1, name: file.name, temporary: file}])
+      setNotice('')
+      setMenu(null)
+      composer.current?.focus()
+      return
+    }
     if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || !file.size || file.size > MAX_BYTES) {
       setNotice(copy('Choose a nonempty PDF, DOCX, JPEG or PNG up to 20 MiB.',
         '请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。'))
@@ -222,14 +242,21 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     {menu && <section ref={picker} id="assistant-file-menu" className={styles.popover}
       aria-label={menu === 'docs' ? copy('My documents', '我的文档') : copy('Add a file', '添加文件')}>
       {menu === 'main' ? <>
-        <button type="button" className={styles.row} disabled={locked} onClick={() => uploadInput.current?.click()}>
+        <button type="button" className={styles.row} disabled={locked || (!keep && files.length >= 3)} onClick={() => uploadInput.current?.click()}>
           <Upload size={18} aria-hidden/><span>{copy('Upload a file', '上传文件')}</span>
         </button>
         <button type="button" className={styles.row} disabled={locked} onClick={() => setMenu('docs')}>
           <FolderOpen size={18} aria-hidden/><span>{copy('Choose from my documents', '从我的文档选择')}</span><ChevronRight size={15} aria-hidden/>
         </button>
-        <p className={styles.note}>{copy('Originals remain in your local Documents library even if you decline or stop a review. Backups may keep copies. Wren needs separate permission to read them.',
-          '即使拒绝或停止审阅，原件仍保留在本机文档库，备份中也可能保留副本。小渡读取文件需要单独授权。')}</p>
+        <fieldset className={styles.retention}>
+          <legend>{copy('For a new upload', '新上传的文件')}</legend>
+          <label><input type="radio" name="wren-retention" checked={!keep} onChange={() => setKeep(false)}/>{copy('Use once', '仅使用一次')}</label>
+          <label><input type="radio" name="wren-retention" checked={keep} onChange={() => setKeep(true)}/>{copy('Keep in Documents', '保留在文档库')}</label>
+        </fieldset>
+        <p className={styles.note}>{keep ? copy('Saves a local original immediately, even if you decline review. Backups may keep copies. Wren needs separate permission.',
+          '立即保存原件到本机，即使拒绝审阅也会保留。备份可能包含副本。小渡读取文件需要单独授权。') : copy(
+          'Text PDF or DOCX, up to 20 MiB each. Stays in this tab until you approve. No copy goes into Documents. Keep in Documents saves a local original immediately.',
+          '仅限文字 PDF 或 DOCX，每个不超过 20 MiB。授权前文件仅留在当前标签页，不会存入文档库。选择“保留在文档库”会立即保存本机原件。')}</p>
       </> : <>
         <div className={styles.menuHeader}>
           <button type="button" className={styles.circle} onClick={() => setMenu('main')} aria-label={copy('Back', '返回')}><ChevronLeft size={17} aria-hidden/></button>
@@ -262,6 +289,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
         {files.map(file => <span className={styles.chip} key={`${file.document_id}:${file.version}`}
           data-document-id={file.document_id} data-document-version={file.version}>
           <FileText size={18} aria-hidden/><span title={`${file.name} · v${file.version}`}>{file.name}</span>
+          {file.temporary && <small>{copy('Use once', '仅使用一次')}</small>}
           <button type="button" disabled={locked || Boolean(permission)} onClick={() => w.setAssistantFiles(files.filter(item =>
             item.document_id !== file.document_id || item.version !== file.version))}
           aria-label={copy(`Remove ${file.name}`, `移除 ${file.name}`)}><X size={14} aria-hidden/></button>
@@ -279,12 +307,12 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       <div className={styles.actions}>
         <button type="button" className={`${styles.circle} ${styles.plus}`} ref={plus} disabled={locked || Boolean(permission)}
           aria-label={copy('Add a file', '添加文件')} aria-expanded={Boolean(menu)} aria-controls="assistant-file-menu"
-          onClick={() => {setNotice(''); setMenu(menu ? null : 'main')}}><Plus size={21} aria-hidden/></button>
-        <input className={styles.fileInput} ref={uploadInput} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={locked}
+          onClick={() => {setKeep(false); setNotice(''); setMenu(menu ? null : 'main')}}><Plus size={21} aria-hidden/></button>
+        <input className={styles.fileInput} ref={uploadInput} type="file" accept={keep ? '.pdf,.docx,.jpg,.jpeg,.png' : '.pdf,.docx'} disabled={locked}
           tabIndex={-1} aria-label={copy('Upload a file', '上传文件')} onChange={event => {
             const file = event.target.files?.[0]
             event.target.value = ''
-            if (file) upload(file)
+            if (file) upload(file, keep)
           }}/>
         <button type="submit" className={`assistant-send ${styles.circle} ${styles.send}`}
           disabled={locked || Boolean(permission) || (files.length ? !canReview : !w.assistantDraft.trim())}
@@ -300,14 +328,16 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
         : <label>{copy('Reselect the same file to recover the same action', '重新选择同一文件以恢复同一操作')}<input type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={w.busy || uploading || w.uncertain} onChange={event=>{
           const file=event.target.files?.[0]
           event.target.value=''
-          if(file)upload(file)
+          if(file)upload(file, true)
         }}/></label>}
       <button type="button" className={styles.textButton} disabled={w.busy || uploading || (w.uncertain && !uploadRecovery.retryAvailable)} onClick={uploadRecovery.leave}>{copy('Keep saved files and end this recovery', '保留已保存文件并结束此次恢复')}</button>
       <p>{copy('Recovery uses the same action ID and file bytes to avoid another document. Your original stays local, including after a declined review.', '恢复会使用相同操作编号和文件内容，避免新增文档。即使拒绝审阅，原件也仍保留在本机。')}</p>
     </section>}
     {uploading && <p className={styles.status} role="status">{copy('Saving in your local Documents library…', '正在保存到本机文档库…')}</p>}
     {notice && <p className={styles.status} role="status">{notice}</p>}
-    {files.length > 0 && <p className={styles.status}>{copy('Removing a selection keeps the original in local Documents. Review delivery, if attempted, is shown in the conversation.', '移除选择不会删除本机文档库中的原件。如已尝试审阅，请查看对话中的发送状态。')}</p>}
+    {files.length > 0 && <p className={styles.status}>{hasTemporary ? copy(
+      'Use once files are released after review, cancellation or interruption. Saved originals stay in Documents.',
+      '一次性文件在审阅结束、取消或中断后释放。已保存的原件仍留在文档库中。') : copy('Removing a selection keeps the original in local Documents. Review delivery, if attempted, is shown in the conversation.', '移除选择不会删除本机文档库中的原件。如已尝试审阅，请查看对话中的发送状态。')}</p>}
     {files.length > 0 && hasReference && <p className={styles.status} role="status">{copy(
       'Remove the catalogue reference above before reviewing files. File review uses only your question and selected file text.',
       '审阅文件前请先移除上方的目录参考。文件审阅仅使用你的问题和已选文件的文字。')}</p>}
@@ -315,11 +345,11 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       'Read the exact provider and model before granting file permission. Your files remain selected.',
       '请先读取确切的服务商和模型，再授权文件处理。已保留所选文件。')}</p>}
     {permission && <dialog ref={dialog} className={styles.permission} aria-labelledby="assistant-file-permission-title"
-      onCancel={event => {event.preventDefault(); setPermission(null)}} onKeyDown={event => event.stopPropagation()}>
+      onCancel={event => {event.preventDefault(); cancelPermission()}} onKeyDown={event => event.stopPropagation()}>
       <h3 ref={permissionHeading} tabIndex={-1} id="assistant-file-permission-title">{copy('Let Wren read these files?', '允许小渡读取这些文件？')}</h3>
       <p>{copy('Only for this message. Your application documents stay unchanged.', '仅用于本条消息。申请中的文档保持不变。')}</p>
       <ul className={styles.receipt}>{permission.files.map(file => <li key={`${file.document_id}:${file.version}`}>
-        <FileText size={16} aria-hidden/><span>{file.name} · v{file.version}</span>
+        <FileText size={16} aria-hidden/><span>{file.name} · v{file.version}{file.temporary && copy(' · Use once', ' · 仅使用一次')}</span>
       </li>)}</ul>
       <dl className={styles.details}>
         <dt>{copy('Provider', '服务商')}</dt><dd>{permission.provider}</dd>
@@ -333,12 +363,14 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       <p>{permission.local ? copy('One local review. No cloud request is made.', '仅进行一次本地示例审阅，不会发起云端请求。') : copy(
         'One review. Lumio won’t retry. The provider may retry the connection during that request.',
         '仅审阅一次。Lumio 不会重试，服务商可能在该次请求中重试连接。')}</p>
-      <p>{copy('Your question and reply stay in this chat. Originals and consent records stay locally; backups may retain copies. Closing or stopping does not delete them or recall text already sent. This grants no access for later messages.',
-        '问题和回复保存在本对话中。原件和授权记录保留在本机，备份也可能保留副本。关闭或停止不会删除记录，也无法收回已经发送的文字。此授权不适用于后续消息。')}</p>
+      {hasTemporary && <p>{copy('Going back drops one-use files. After approval, temporary copies are released when the request ends. If interrupted, check the receipt before attaching again.',
+        '返回会移除一次性文件。授权后，请求结束时会释放临时副本。若中断，请在重新添加文件前核对回执。')}</p>}
+      <p>{copy('Your question and reply stay in this chat. Saved originals and consent records stay local. Backups may retain copies. Closing or stopping cannot recall text already sent. This grants no access for later messages.',
+        '问题和回复保存在本对话中。已保存的原件和授权记录保留在本机，备份也可能保留副本。关闭或停止无法收回已经发送的文字。此授权不适用于后续消息。')}</p>
       <p>{copy('This review uses only your current question and the selected file text. Earlier messages and the selected application are not included.',
         '此次审阅仅使用当前问题和所选文件的文字，不包含历史消息或已选申请的信息。')}</p>
       <div className={styles.confirmActions}>
-        <button type="button" className={styles.textButton} onClick={() => setPermission(null)}>{copy('Go back', '返回')}</button>
+        <button type="button" className={styles.textButton} onClick={cancelPermission}>{copy('Go back', '返回')}</button>
         <button type="button" className={styles.allow} disabled={locked || !permissionCurrent} onClick={() => {
           if (locked || !permissionCurrent) return
           setPermission(null)

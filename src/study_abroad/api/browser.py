@@ -37,6 +37,8 @@ from study_abroad.api.manual_source_review import create_manual_source_review_ro
 from study_abroad.api.portal_pilot import create_portal_pilot_router
 from study_abroad.api.portal_sandbox import create_portal_sandbox_router
 from study_abroad.api.research_jobs import create_research_jobs_router
+from study_abroad.api.review_history import create_review_history_router
+from study_abroad.api.temporary_review import create_temporary_review_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
@@ -48,6 +50,7 @@ from study_abroad.application.errors import (
 )
 from study_abroad.application.file_review import FileReview
 from study_abroad.application.home_journey import update_lifecycle
+from study_abroad.application.local_changes import LocalReview
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.profile import ProfileFields
@@ -70,11 +73,25 @@ class LifecycleUpdate(Input):
         "result",
         "award_phase",
         "document_request",
+        "waitlist",
+        "interview",
+        "conditional_offer",
+        "complete_event_follow_up",
     ]
     value: Annotated[str, Field(max_length=1000)] | bool | None
+    event_follow_up: str | None = None
 
     @model_validator(mode="after")
     def validate_value(self) -> Self:
+        if self.event_follow_up is not None:
+            if self.operation not in {"waitlist", "interview", "conditional_offer"}:
+                raise ValueError("Only an interim event can carry a follow-up.")
+            if date.fromisoformat(self.event_follow_up).isoformat() != self.event_follow_up:
+                raise ValueError("Follow-up requires a YYYY-MM-DD date.")
+        if self.operation == "complete_event_follow_up":
+            if not isinstance(self.value, str) or str(UUID(self.value)) != self.value:
+                raise ValueError("Select an event to complete.")
+            return self
         if self.operation == "applicant_reported":
             if type(self.value) is not bool:
                 raise ValueError("Applicant report requires a boolean.")
@@ -114,6 +131,8 @@ class ChatAction(Input):
         "select",
         "preparation",
         "attach",
+        "confirm_local_change",
+        "dismiss_local_change",
         "confirm_preference",
         "dismiss_preference",
     ]
@@ -130,7 +149,9 @@ class ChatAction(Input):
 
     @field_validator("arguments")
     @classmethod
-    def validate_preference_arguments(cls, value: JsonObject, info: ValidationInfo) -> JsonObject:
+    def validate_review_arguments(cls, value: JsonObject, info: ValidationInfo) -> JsonObject:
+        if info.data.get("operation") in {"confirm_local_change", "dismiss_local_change"}:
+            return LocalReview.model_validate(value).model_dump(mode="json")
         if info.data.get("operation") in {"confirm_preference", "dismiss_preference"}:
             return PreferenceReview.model_validate(value).model_dump()
         return value
@@ -230,6 +251,8 @@ def create_browser_app(
     app.include_router(create_writing_router(workspace, response))
     settings = runtime_settings or RuntimeSettings(runtime)
     app.state.runtime_settings = settings
+    app.include_router(create_review_history_router(settings))
+    app.include_router(create_temporary_review_router(workspace, settings, response))
     app.include_router(create_assessments_router(workspace, settings, response))
     app.include_router(create_settings_router(settings, workspace, response))
     app.include_router(create_research_jobs_router(settings, workspace, response))
@@ -302,8 +325,16 @@ def create_browser_app(
                     request.headers.get("x-csrf-token", ""), csrf
                 ):
                     return deny("A same-origin action and CSRF proof are required.")
-        if request.method in {"POST", "PUT", "PATCH"} and request.url.path != "/api/documents":
-            path = request.url.path
+        path = request.url.path
+        streamed_upload = request.method == "POST" and (
+            path == "/api/documents"
+            or (
+                path.startswith("/api/chats/")
+                and path.count("/") == 4
+                and path.endswith("/file-review")
+            )
+        )
+        if request.method in {"POST", "PUT", "PATCH"} and not streamed_upload:
             parent, _, last = path.rpartition("/")
             writing_create = request.method == "POST" and path == "/api/writing"
             writing_revise = request.method == "PUT" and parent == "/api/writing"
@@ -424,7 +455,10 @@ def create_browser_app(
         value: str | bool | date | None = body.value
         if body.operation == "follow_up" and isinstance(value, str):
             value = date.fromisoformat(value)
-        fingerprint = hashlib.sha256(body.model_dump_json().encode()).hexdigest()
+        fields = body.model_dump_json(
+            exclude={"event_follow_up"} if body.event_follow_up is None else set()
+        )
+        fingerprint = hashlib.sha256(fields.encode()).hexdigest()
         with workspace.workflow() as service:
             row = update_lifecycle(
                 service,
@@ -434,6 +468,9 @@ def create_browser_app(
                 body.operation,
                 value,
                 fingerprint,
+                event_follow_up=date.fromisoformat(body.event_follow_up)
+                if body.event_follow_up
+                else None,
             )
         return JSONResponse(jsonable_encoder({"ok": True, "data": row}))
 
@@ -582,6 +619,10 @@ def create_browser_app(
             if body.preparation_operation is None:
                 raise ChatError("invalid_request", "Supply a preparation operation.")
             payload["operation"] = body.preparation_operation
+        if operation in {"confirm_local_change", "dismiss_local_change"} and (
+            not body.arguments or body.message or body.application_id or body.preparation_operation
+        ):
+            raise ChatError("invalid_request", "Supply only the exact local change proposal.")
         if operation in {"confirm_preference", "dismiss_preference"} and not body.arguments:
             raise ChatError("invalid_request", "Supply the exact preference proposal.")
         return response(

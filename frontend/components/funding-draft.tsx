@@ -1,6 +1,7 @@
 'use client'
 
 import {createContext, useContext, useState, type ReactNode} from 'react'
+import type {SavedComparison} from '@/lib/funding-comparisons'
 import type {Limit} from '@/lib/funding-costs'
 import type {Lead, Route} from '@/lib/funding-routes'
 
@@ -16,7 +17,7 @@ type Draft = {
 
 function useDraftState() {
   const [draft, setDraft] = useState<Draft | null>(null)
-  const [target, setTarget] = useState<'saved' | {route: Route; programmeOffset: number} | null>(null)
+  const [target, setTarget] = useState<'saved' | {comparison: SavedComparison} | {route: Route; programmeOffset: number} | null>(null)
   const [expanded, setExpanded] = useState(false)
   return {draft, setDraft, target, setTarget, expanded, setExpanded}
 }

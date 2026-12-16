@@ -251,7 +251,20 @@ def test_catalogue_shared_ids_notes_revisions_and_confirmation_receipt_replay(tm
         "catalogue_bookmark",
         {"opportunity_id": identifier, "expected_revision": 0, "action": "save"},
     )
-    revision = saved["data"]["revision"]
+    def confirm_pending():
+        current = browser.chat_view(chat)
+        card = current["messages"][-1]["local_change"]
+        assert card["change"]["opportunity_id"] == identifier
+        assert browser.chat_action(chat, "confirm_local_change", {
+            "action_id": str(uuid4()),
+            "expected_context": current["context_revision"],
+            "arguments": {k: card[k] for k in ("token", "proposal_message_id")},
+        }) == {"session_id": chat}
+
+    assert saved["ok"] and saved["data"]["requires_review"]
+    assert discovery.saved() == []
+    confirm_pending()
+    revision = discovery.saved()[0]["revision"]
     noted = send(
         rt,
         chat,
@@ -264,7 +277,9 @@ def test_catalogue_shared_ids_notes_revisions_and_confirmation_receipt_replay(tm
             "note": "Synthetic note",
         },
     )
-    assert noted["ok"]
+    assert noted["ok"] and noted["data"]["requires_review"]
+    assert discovery.saved()[0]["note"] == ""
+    confirm_pending()
     assert discovery.saved()[0]["note"] == "Synthetic note"
     conflict = send(
         rt,

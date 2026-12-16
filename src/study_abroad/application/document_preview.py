@@ -512,7 +512,10 @@ def _page_count(directory: Path, filename: str) -> int:
     info = directory / "info"
     with info.open("wb") as output:
         _run_local(directory, "/usr/bin/pdfinfo", filename, stdout=output)
-    metadata = _read_output(info, 128 * 1024)
+    return _pdf_page_count(_read_output(info, 128 * 1024))
+
+
+def _pdf_page_count(metadata: bytes) -> int:
     count = re.search(rb"^Pages:[ \t]+([0-9]{1,3})\r?$", metadata, re.MULTILINE)
     encrypted = re.search(rb"^Encrypted:[ \t]+yes\b", metadata, re.MULTILINE)
     if count is None or encrypted:

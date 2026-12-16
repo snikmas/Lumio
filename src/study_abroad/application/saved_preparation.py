@@ -298,8 +298,8 @@ class SavedPreparationAccess:
             result = failure("invalid_arguments")
         return result.model_dump(mode="json")
 
-    def _document(
-        self,
+    @staticmethod
+    def document_metadata(
         tx: WorkflowTransaction,
         app: Application,
         document_id: UUID,
@@ -368,7 +368,7 @@ class SavedPreparationAccess:
                 app = tx.application(request.application_id)
                 if isinstance(request, DocumentMetadataRequest):
                     return SavedPreparationResult(
-                        ok=True, data=self._document(tx, app, request.document_id)
+                        ok=True, data=self.document_metadata(tx, app, request.document_id)
                     )
                 if not isinstance(request, ApplicationDocumentsRequest):
                     raise TypeError("A document listing request is required.")
@@ -380,7 +380,9 @@ class SavedPreparationAccess:
                     data=ApplicationDocuments(
                         application_id=app.application_id,
                         application_version=app.version,
-                        documents=[self._document(tx, app, identifier) for identifier in selected],
+                        documents=[
+                            self.document_metadata(tx, app, identifier) for identifier in selected
+                        ],
                         total_count=len(ids),
                         limit=request.limit,
                         offset=request.offset,
@@ -420,7 +422,7 @@ class SavedPreparationAccess:
             )
             self._context(tx, app, operation, **context)
             if isinstance(request, AttachDocumentRequest):
-                self._document(tx, app, request.document_id)
+                self.document_metadata(tx, app, request.document_id)
                 try:
                     workflow._attach_document(
                         tx,

@@ -178,7 +178,20 @@ class RecordedLifecycleText(DomainModel):
 AwardPhase = Literal["unknown", "inactive", "applying", "accepting", "holding"]
 
 
+InterimKind = Literal["waitlist", "interview", "conditional_offer"]
+
+
+class InterimEvent(DomainModel):
+    event_id: UUID
+    kind: InterimKind
+    note: NonEmptyText | None = None
+    recorded_at: AwareDatetime
+    follow_up_at: date | None = None
+    followed_up_at: AwareDatetime | None = None
+
+
 class ApplicationLifecycle(DomainModel):
+    interim_events: list[InterimEvent] = Field(default_factory=list)
     applicant_reported_at: AwareDatetime | None = None
     submission_unknown_at: AwareDatetime | None = None
     award_phase: AwardPhase = "unknown"
@@ -204,6 +217,8 @@ class JourneySubmission(DomainModel):
 
 
 class ApplicationJourneyStatus(DomainModel):
+    interim_events: list[InterimEvent] = Field(default_factory=list)
+    general_follow_up_at: date | None = None
     stage: Literal["choose", "prepare", "submit", "waiting", "result"]
     closed: bool
     applicant_reported: bool

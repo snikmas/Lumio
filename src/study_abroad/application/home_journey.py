@@ -15,6 +15,8 @@ from study_abroad.domain.portal_pilot import PortalPreparation
 from study_abroad.domain.workflow import (
     ApplicationJourneyStatus,
     AwardPhase,
+    InterimEvent,
+    InterimKind,
     JourneySubmission,
     PreparationRecord,
     RecordedLifecycleText,
@@ -96,12 +98,21 @@ def journey_status(
     else:
         stage = "submit" if ready_for_review else "prepare"
 
+    dates = [
+        event.follow_up_at
+        for event in lifecycle.interim_events
+        if event.follow_up_at and not event.followed_up_at
+    ]
+    if lifecycle.follow_up_at:
+        dates.append(lifecycle.follow_up_at)
     return ApplicationJourneyStatus(
         stage=stage,
         closed=state.archived or stage == "result",
         applicant_reported=lifecycle.applicant_reported_at is not None,
         submission=submission,
-        follow_up_at=lifecycle.follow_up_at,
+        interim_events=lifecycle.interim_events,
+        general_follow_up_at=lifecycle.follow_up_at,
+        follow_up_at=min(dates, default=None),
         result=lifecycle.result,
         document_request=lifecycle.document_request,
         award_phase=lifecycle.award_phase,
@@ -174,8 +185,8 @@ def application_journey(
     stage = progress.stage
     if stage != "prepare" or state.paused or service._sources_stale(app.draft):
         tasks = []
-    if stage == "waiting" and lifecycle.follow_up_at:
-        if lifecycle.follow_up_at <= service.clock().astimezone().date():
+    if stage == "waiting" and progress.follow_up_at:
+        if progress.follow_up_at <= service.clock().astimezone().date():
             tasks = [
                 {
                     "kind": "follow_up",
@@ -241,6 +252,8 @@ def update_lifecycle(
     operation: str,
     value: str | bool | date | None,
     fingerprint: str,
+    *,
+    event_follow_up: date | None = None,
 ) -> JsonObject:
     key = f"application-lifecycle:{action_id}"
     with service.records.transaction() as tx:
@@ -296,6 +309,30 @@ def update_lifecycle(
                 raise ChatError("application_conflict", "Select a valid scholarship phase.")
             lifecycle.award_phase = value
             lifecycle.award_phase_recorded_at = now
+        elif operation in {"interview", "waitlist", "conditional_offer"}:
+            if lifecycle.result or not (
+                lifecycle.applicant_reported_at or lifecycle.institution_receipt
+            ):
+                raise ChatError(
+                    "application_conflict", "Record submission on an open application first."
+                )
+            lifecycle.interim_events.append(
+                InterimEvent(
+                    event_id=UUID(action_id),
+                    kind=TypeAdapter(InterimKind).validate_python(operation),
+                    note=TypeAdapter(str | None).validate_python(value),
+                    recorded_at=now,
+                    follow_up_at=event_follow_up,
+                )
+            )
+        elif operation == "complete_event_follow_up":
+            event = next(
+                (event for event in lifecycle.interim_events if str(event.event_id) == value),
+                None,
+            )
+            if lifecycle.result or not event or not event.follow_up_at or event.followed_up_at:
+                raise ChatError("application_conflict", "No open follow-up for this event.")
+            event.followed_up_at = now
         elif operation == "document_request":
             text = TypeAdapter(str | None).validate_python(value)
             if text and (

@@ -412,8 +412,9 @@ def test_browser_timeout_progress_survives_reload_without_dispatch_or_permission
         assert c.get("/api/applications").json()["data"] == []
 
 
+@pytest.mark.parametrize("interrupt_at", ["proposal", "confirmed_write"])
 def test_progress_readback_and_stop_do_not_replay_an_unconfirmed_committed_bookmark(
-    tmp_path, monkeypatch
+    tmp_path, monkeypatch, interrupt_at
 ):
     rt = live(tmp_path)
     shared = DiscoveryService(BrowserWorkspace(rt))
@@ -423,45 +424,64 @@ def test_progress_readback_and_stop_do_not_replay_an_unconfirmed_committed_bookm
         "action": "save", "note": PRIVATE_PROGRESS_CANARY,
     }))
     original = BrowserActions.perform
-    tool_receipts = []
+
+    def interrupted_proposal(*args, **kwargs):
+        raise RuntimeError(PRIVATE_PROGRESS_CANARY)
 
     def interrupt_before_receipt(self, action_id, scope, operation, payload, execute, **kwargs):
-        if operation not in {"message", "save"}:
+        interrupted_operation = "message" if interrupt_at == "proposal" else "confirm_local_change"
+        if operation != interrupted_operation:
             return original(self, action_id, scope, operation, payload, execute, **kwargs)
-        if operation == "save":
-            tool_receipts.append((action_id, scope))
 
         def committed_then_interrupted():
-            execute()
+            assert execute()["ok"] == (interrupt_at == "confirmed_write")
             raise RuntimeError(PRIVATE_PROGRESS_CANARY)
 
         return original(
             self, action_id, scope, operation, payload, committed_then_interrupted, **kwargs
         )
 
-    with client(rt) as c:
+    with client(rt) as c, monkeypatch.context() as patch:
         chat = create(c)
         consent = grant_consent(c, chat)
         action = send_body(consent["context_revision"])
         action["message"] = "Save this programme with the synthetic note"
-        monkeypatch.setattr(BrowserActions, "perform", interrupt_before_receipt)
+        if interrupt_at == "proposal":
+            patch.setattr(
+                "study_abroad.agent.catalogue_tools.bookmark_change", interrupted_proposal
+            )
+        else:
+            assert c.post(f"/api/chats/{chat}/actions", json=action).json()["ok"]
+            assert shared.saved() == []
+            card = view(c, chat)["messages"][-1]["local_change"]
+            action = payload(c, chat, "confirm_local_change", arguments={
+                key: card[key] for key in ("token", "proposal_message_id")
+            })
+        patch.setattr(BrowserActions, "perform", interrupt_before_receipt)
         with pytest.raises(RuntimeError, match="private-progress-canary"):
             c.post(f"/api/chats/{chat}/actions", json=action)
-    monkeypatch.setattr(BrowserActions, "perform", original)
     saved = shared.saved()
-    assert len(saved) == 1 and saved[0]["note"] == PRIVATE_PROGRESS_CANARY
-    revision = saved[0]["revision"]
-    tool_action, tool_scope = tool_receipts[0]
-    assert BrowserActions(tmp_path).lookup(tool_action, tool_scope)["state"] == "pending"
+    if interrupt_at == "proposal":
+        assert saved == []
+    else:
+        assert len(saved) == 1 and saved[0]["note"] == PRIVATE_PROGRESS_CANARY
+    assert BrowserActions(tmp_path).lookup(action["action_id"], chat)["state"] == "pending"
 
     reopened = live(tmp_path)
     reopened.model = ProgressModel(timeout_at="immediate")
     with client(reopened) as c:
         retained = view(c, chat)
         progress = retained["turn_progress"]
-        assert progress["pending_stage"] == "tool"
-        assert progress["successful_tool_results"] == progress["failed_tool_results"] == 0
-        assert progress["last_tool"] is None and not progress["final_answer_retained"]
+        if interrupt_at == "proposal":
+            assert progress["pending_stage"] == "tool"
+            assert progress["successful_tool_results"] == progress["failed_tool_results"] == 0
+            assert progress["last_tool"] is None and not progress["final_answer_retained"]
+        else:
+            assert progress["pending_stage"] == "none"
+            assert progress["successful_tool_results"] == 1 and not progress["failed_tool_results"]
+            assert progress["last_tool"] == {"name": "catalogue_bookmark", "outcome": "success"}
+            assert progress["final_answer_retained"]
+            assert not any(item.get("local_change") for item in retained["messages"])
         assert PRIVATE_PROGRESS_CANARY not in json.dumps(progress)
         path = f"/api/chats/{chat}"
         receipt = c.get(f"{path}/actions/{action['action_id']}").json()["data"]
@@ -471,12 +491,17 @@ def test_progress_readback_and_stop_do_not_replay_an_unconfirmed_committed_bookm
         stopped = view(c, chat)
         assert stopped["cloud_consent"] is True
         assert stopped["consent_revision"] == consent["consent_revision"]
-        assert stopped["turn_progress"]["last_tool"]["outcome"] == "cancelled"
-        assert stopped["turn_progress"]["successful_tool_results"] == 0
+        if interrupt_at == "proposal":
+            assert stopped["turn_progress"]["last_tool"]["outcome"] == "cancelled"
+            assert stopped["turn_progress"]["successful_tool_results"] == 0
+        else:
+            assert stopped["turn_progress"] == progress
         assert c.post(f"{path}/actions", json=action).json()["error"]["code"] == "outcome_unknown"
         assert reopened.model.calls == []
         assert c.get("/api/applications").json()["data"] == []
     current = DiscoveryService(BrowserWorkspace(reopened)).saved()
-    assert len(current) == 1 and current[0]["revision"] == revision
-    assert current[0]["note"] == PRIVATE_PROGRESS_CANARY
-    assert BrowserActions(tmp_path).lookup(tool_action, tool_scope)["state"] == "pending"
+    assert current == saved
+    if interrupt_at == "confirmed_write":
+        assert len(current) == 1 and current[0]["revision"] == saved[0]["revision"]
+        assert current[0]["note"] == PRIVATE_PROGRESS_CANARY
+        assert BrowserActions(tmp_path).lookup(action["action_id"], chat)["state"] == "pending"

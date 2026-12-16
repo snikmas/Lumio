@@ -1,4 +1,5 @@
 import {z} from 'zod/v4'
+import {LocalChangeCardSchema} from './local-change'
 import {actionReceiptSchema} from './common'
 import {ChatSummarySchema} from './application'
 import {ConsentGrantSchema} from './application'
@@ -36,12 +37,14 @@ export const AnswerCitationSchema = z.object({
 })
 
 export const ChatMessageSchema = z.object({
+  local_change: LocalChangeCardSchema.optional(),
   id: z.string(),
   role: z.string(),
   text: z.string(),
+  review_history: z.enum(['content', 'receipt']).optional(),
   file_review_reply_retained: z.boolean().optional(),
   file_review: z.object({
-    documents: z.array(z.object({document_id: z.uuid(), version: z.int().positive()})).min(1).max(3),
+    documents: z.array(z.object({document_id: z.uuid(), version: z.int().positive(), use_once: z.literal(true).optional()})).min(1).max(3),
     route: z.string().min(1),
     approved_once: z.literal(true),
   }).optional(),

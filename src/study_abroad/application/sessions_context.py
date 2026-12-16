@@ -233,7 +233,14 @@ def _accept_reservation(
 ) -> bool:
     for message in messages:
         if isinstance(message, HumanMessage) and isinstance(message.content, str):
-            self.store.accept_reservation(identifier, message.content)
+            label = message.content
+            if message.additional_kwargs.get("file_review"):
+                label = (
+                    "File review"
+                    if message.additional_kwargs.get("reply_language") == "en"
+                    else "文件审阅"
+                )
+            self.store.accept_reservation(identifier, label)
             return True
     if work_title is not None:
         self.store.accept_reservation(identifier, work_title)
@@ -351,6 +358,8 @@ def view(self: _module.ChatSessions, identifier: str) -> ChatView:
             messages_to_dict(messages)
         ),
     }
+    if not snapshot.next and (pending := retained_state(snapshot).get("local_change")):
+        result["local_change"] = pending
     if "active_workflow_id" in context:
         result["active_workflow_id"] = context["active_workflow_id"]
     if "workflow_binding_revision" in context:

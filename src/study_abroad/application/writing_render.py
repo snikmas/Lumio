@@ -87,6 +87,7 @@ class LocalRenderError(Exception):
 def _run_local(
     directory: Path,
     *command: str,
+    stdin: BinaryIO | None = None,
     stdout: BinaryIO | None = None,
     timeout: int = 10,
     office_tree: Path | None = None,
@@ -131,7 +132,7 @@ def _run_local(
             ],
             cwd=directory,
             env=env,
-            stdin=subprocess.DEVNULL,
+            stdin=subprocess.DEVNULL if stdin is None else stdin,
             stdout=subprocess.DEVNULL if stdout is None else stdout,
             stderr=subprocess.DEVNULL,
             start_new_session=True,

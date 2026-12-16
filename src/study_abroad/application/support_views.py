@@ -101,6 +101,7 @@ class BrowserMessageMetadata(TypedDict, total=False):
     preference_review: PreferenceReview
     file_review: JsonObject
     file_review_once: bool
+    file_review_question_id: str
     created_at: str
     citations: JsonValue
     portal_review_result: bool
@@ -118,6 +119,7 @@ class BrowserMessageData(TypedDict, total=False):
 
 class BrowserChatMessage(TypedDict):
     file_review: NotRequired[JsonObject]
+    file_review_reply_retained: NotRequired[bool]
     role: str
     text: str
     id: str | None

@@ -224,7 +224,6 @@ export function useWorkspace() {
     const attempt = assistantRequest.current?.run === run ? assistantRequest.current : null
     const recovering = pending.current === run
     if (!recovering) pendingOperation.current = {id: operationId ?? crypto.randomUUID(), owner: attempt ? 'assistant' : owner, label}
-    if (owner === 'assistant' && !attempt) creationRun.current = run
     running.current = true; pending.current = run; setBusy(true); setError('')
     if (attempt) setAssistantError('')
     try {
@@ -255,7 +254,7 @@ export function useWorkspace() {
       const saved = await api('/settings/ai', responses.AISettingsSchema, json({action_id,route,expected_version}, 'PUT'))
       setAiSettings(saved)
       setConnection(previous=>previous?{...previous,route:saved.route}:previous)
-    }, 'assistant')
+    }, 'workspace', action_id, currentLanguage() === 'en' ? 'Default model change' : '更改默认模型')
   }
 
   async function openCreatedChat(target: string | undefined, checkCurrent: () => void, origin: string | null) {
@@ -264,6 +263,7 @@ export function useWorkspace() {
       throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
     }
     const request = retained ?? {id: crypto.randomUUID(), origin, applicationId: target ?? null, draft: assistantDrafts[origin ?? ''] ?? '', title: t("新对话")}
+    creationRun.current = pending.current
     creation.current = request
     setChatCreationPending(true)
     rememberChatCreation(request)
@@ -734,9 +734,11 @@ export function useWorkspace() {
   }
   function acknowledge() {
     if (running.current) return
-    cancelAssistantRequest()
-    clearRestoredAssistantReceipt()
     if (!pending.current || recoveryOwner === 'assistant') {
+      cancelAssistantRequest()
+      clearRestoredAssistantReceipt()
+    }
+    if (!pending.current || pending.current === creationRun.current) {
       creation.current = null
       setChatCreationPending(false)
       rememberChatCreation(null)
@@ -747,11 +749,10 @@ export function useWorkspace() {
     setAssistantError('')
     setAssistantStatus('')
   }
-  const pendingTurn = !!chat?.pending?.length || !!chat?.actions.some(a => a.state === 'pending')
-  const canCreateChat=Boolean(connection&&!busy&&!uncertain&&!assistantApproval&&!chatControlCount&&!pendingTurn&&!assistantReadback&&!chatCreationPending&&(!chatId||chat?.session_id===chatId))
-  const {canStopAssistant, assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent, visibleChat} = assistantControlState({
+  const {pendingTurn, canCreateChat, canStopAssistant, assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent, visibleChat} = assistantControlState({
     chat, chatId, request: assistantRequest.current, readback: assistantReadback, denied: temporarilyDenied.current,
-    running: running.current, chatCreationPending, busy,
+    running: running.current, chatCreationPending, busy, creating: !!pending.current && pending.current === creationRun.current,
+    creationAllowed: Boolean(connection && !uncertain && !assistantApproval && !chatControlCount),
   })
   const {chats, assistantUnlistedDraftChats, hasDraft} = conversationHistory(
     recentChats, scopedChats, assistantDrafts, files.drafts, draftChatDetails)

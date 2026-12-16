@@ -13,11 +13,16 @@ type State = {
   running: boolean
   chatCreationPending: boolean
   busy: boolean
+  creationAllowed: boolean
+  creating: boolean
 }
 
-export function assistantControlState({chat, chatId, request, readback, denied, running, chatCreationPending, busy}: State) {
+export function assistantControlState({chat, chatId, request, readback, denied, running, chatCreationPending, busy, creationAllowed, creating}: State) {
+  const pendingTurn = Boolean(chat?.pending.length || chat?.actions.some(action => action.state === 'pending'))
+  const canCreateChat = creationAllowed && !busy && !pendingTurn && !readback && !chatCreationPending &&
+    (!chatId || chat?.session_id === chatId)
   const canStopAssistant = Boolean(
-    (chatCreationPending && busy) || (request && running && !request.cancelled) ||
+    (creating && busy) || (request && running && !request.cancelled) ||
     chat?.pending.length || chat?.actions.some(action => action.state === 'pending' &&
       action.operation && ['message', 'continue'].includes(action.operation)) ||
     (readback?.stage === 'dispatch' && readback.chatId === chatId),
@@ -27,7 +32,7 @@ export function assistantControlState({chat, chatId, request, readback, denied, 
   const assistantMayHaveConsent = Boolean(assistantConsentRecorded || request?.granting ||
     (readback?.stage === 'approval' && readback.chatId === chatId))
   const visibleChat = chat && assistantConsentNeedsReview ? {...chat, cloud_consent: false} : chat
-  return {canStopAssistant, assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent, visibleChat}
+  return {pendingTurn, canCreateChat, canStopAssistant, assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent, visibleChat}
 }
 
 export function assistantFailureMessage(failure: unknown) {

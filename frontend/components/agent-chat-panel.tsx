@@ -267,9 +267,9 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
                   const label = file?.display_name || file?.filename || (currentLanguage() === 'en' ? `Document ${index + 1}` : `文档 ${index + 1}`)
                   return <span key={document_id}>{label} · v{version}</span>
                 })}
-                <small>{messages.slice(i + 1).find(message => message.role === 'ai' || message.role === 'human')?.role === 'ai'
-                  ? (currentLanguage() === 'en' ? 'Review reply retained in this chat.' : '审阅回复已保存在本对话中。')
-                  : item.file_review.route === 'fixture' ? (currentLanguage() === 'en' ? 'Local sample review; no provider disclosure.' : '本地示例审阅，没有向服务商披露文字。')
+                <small>{item.file_review.route === 'fixture'
+                  ? (currentLanguage() === 'en' ? 'Local sample review. No file text was sent to a provider.' : '本地示例审阅，没有向服务商披露文字。')
+                  : item.file_review_reply_retained ? (currentLanguage() === 'en' ? 'Review reply retained in this chat.' : '审阅回复已保存在本对话中。')
                   : (currentLanguage() === 'en' ? 'Review delivery is unconfirmed. Text may have reached the provider; stopping cannot recall it.' : '审阅发送结果尚未确认。文字可能已到达服务商，停止无法收回。')}</small>
               </div>}
               {item.role === 'ai'

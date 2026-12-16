@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
+from uuid import uuid4
 
 from langchain_core.messages import AIMessage, HumanMessage
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -93,7 +94,7 @@ def send_file_review(
             references = [reference.model_dump(mode="json") for reference in review.documents]
             human = HumanMessage(
                 content=message,
-                id=message_id,
+                id=message_id or str(uuid4()),
                 additional_kwargs={
                     "created_at": datetime.now(UTC).isoformat(),
                     "reply_language": reply_language or "zh-CN",
@@ -131,6 +132,7 @@ def send_file_review(
                                 additional_kwargs={
                                     "created_at": datetime.now(UTC).isoformat(),
                                     "file_review_once": True,
+                                    "file_review_question_id": human.id,
                                 },
                             )
                         ]

@@ -356,6 +356,14 @@ class BrowserWorkspace:
                     if isinstance(meta.get("created_at"), str):
                         item["created_at"] = meta["created_at"]
                     if entry["type"] == "ai" and not data.get("tool_calls"):
+                        if (
+                            meta.get("file_review_once")
+                            and messages
+                            and messages[-1].get("file_review")
+                            and messages[-1]["id"]
+                            and meta.get("file_review_question_id") == messages[-1]["id"]
+                        ):
+                            messages[-1]["file_review_reply_retained"] = True
                         display = chinese_readback(
                             item["text"],
                             view["messages"][index - 1] if index else {"type": "", "data": {}},

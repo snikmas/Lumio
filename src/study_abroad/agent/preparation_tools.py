@@ -169,9 +169,10 @@ def build_preparation_tools(
                 "Return an unsaved "
                 "sourced draft. Fixture mode never fetches the web. Live mode can reuse "
                 "fresh evidence; use refresh=true for preparation/review rechecks."
-                " Initial admission requirements only; fees, funding and applicant "
-                "eligibility are not assessed. This is not funding research, and empty "
-                "fee/scholarship fields do not show those details are absent from sources."
+                " Live source review returns separate scoped fee, potential funding and "
+                "eligibility-criteria assessments in provenance.assessment. Applicant fulfilment "
+                "is unknown; this is not a complete funding search. Empty fee/scholarship "
+                "fields do not show those details are absent from sources."
             ),
             args_schema=InspectProgrammeArguments,
             func=inspect_programme,

@@ -16,6 +16,7 @@ from pydantic import (
     model_validator,
 )
 
+from study_abroad.application.inspection_assessment import InspectionAssessment
 from study_abroad.domain.models import ApplicationDraft, NonEmptyText, SourceMode
 
 
@@ -159,12 +160,12 @@ class InspectProgrammeRequest(ContractModel):
 class InspectionCoverage(ContractModel):
     """Capabilities of this inspection, separate from facts present on its pages."""
 
-    scope: Literal["initial_admission_requirements", "draft_validation_only"] = (
+    scope: Literal["initial_admission_requirements", "source_review", "draft_validation_only"] = (
         "initial_admission_requirements"
     )
-    fees: Literal["not_assessed"] = "not_assessed"
-    funding: Literal["not_assessed"] = "not_assessed"
-    applicant_eligibility: Literal["not_assessed"] = "not_assessed"
+    fees: Literal["not_assessed", "partial", "unknown"] = "not_assessed"
+    funding: Literal["not_assessed", "potential", "unknown"] = "not_assessed"
+    applicant_eligibility: Literal["not_assessed", "criteria_review_only"] = "not_assessed"
     empty_fields_are_absence_evidence: Literal[False] = False
 
 
@@ -177,6 +178,7 @@ class PreparationProvenance(ContractModel):
     requirements_exhaustive: Literal[False] = False
     validation_limit: NonEmptyText = "Provenance and structure checks do not prove semantic truth."
     coverage: InspectionCoverage | None = None
+    assessment: InspectionAssessment | None = None
 
     @model_validator(mode="after")
     def live_inspection_coverage(self) -> Self:

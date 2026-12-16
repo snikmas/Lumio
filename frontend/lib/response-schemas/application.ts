@@ -188,6 +188,38 @@ export const WorkflowSchema = z.object({
   }).optional(),
 })
 
+export const EligibilityCriterionSchema = z.discriminatedUnion('kind', [
+  z.object({kind: z.literal('categorical'), field: z.enum(['nationality', 'residency_country', 'prior_qualification']), accepted_values: z.array(z.string())}),
+  z.object({kind: z.literal('numeric'), field: z.enum(['age', 'ielts_overall', 'toefl_total']), minimum: z.string().nullable(), maximum: z.string().nullable()}),
+])
+
+export const InspectionAssessmentSchema = z.object({
+  fees: z.array(DraftFeeSchema), potential_funding: z.array(ScholarshipSchema),
+  eligibility_checks: z.array(z.object({
+    requirement_id: z.string(), criterion: z.string(), applicable_scope: z.string(),
+    status: z.enum(['matched', 'mismatched', 'unknown']), evidence_state: z.string(),
+    evidence_ids: z.array(z.string()), reason: z.string(),
+    comparison: EligibilityCriterionSchema.nullable().optional(),
+  })),
+  sources: z.array(EvidenceSchema),
+  fee_status: z.enum(['partial', 'unknown']), funding_status: z.enum(['potential', 'unknown']),
+  applicant_eligibility: z.enum(['unknown', 'reported_facts_match', 'reported_fact_mismatch', 'partially_compared']),
+  unknowns: z.array(z.string()), next_actions: z.array(z.string()), limit: z.string(),
+})
+
+export const PreparationProvenanceSchema = z.object({
+  mode: z.enum(['live', 'fixture', 'manual']),
+  checked_at: z.string().nullable().optional(), warnings: z.array(z.string()).optional(),
+  coverage: z.object({
+    scope: z.enum(['initial_admission_requirements', 'source_review', 'draft_validation_only']),
+    fees: z.enum(['not_assessed', 'partial', 'unknown']),
+    funding: z.enum(['not_assessed', 'potential', 'unknown']),
+    applicant_eligibility: z.enum(['not_assessed', 'criteria_review_only']),
+    empty_fields_are_absence_evidence: z.literal(false),
+  }).nullable().optional(),
+  assessment: InspectionAssessmentSchema.nullable().optional(),
+})
+
 export const PreparationSchema = z.object({
   ok: z.boolean(),
   kind: z.string().optional(),
@@ -197,6 +229,7 @@ export const PreparationSchema = z.object({
   }).nullable().optional(),
   data: z.object({
     draft: DraftSchema.optional(),
+    provenance: PreparationProvenanceSchema.optional(),
     application: ApplicationSchema.optional(),
     application_id: z.string().nullable().optional(),
     application_version: z.number().optional(),
@@ -208,6 +241,7 @@ export const PreparationSchema = z.object({
     saved: z.boolean().optional(),
     historical_preview: z.object({
       draft: DraftSchema,
+      provenance: PreparationProvenanceSchema.optional(),
     }).optional(),
     workflow: WorkflowSchema.optional(),
   }).nullable().optional(),
@@ -318,6 +352,7 @@ export const ResearchJobSchema = z.object({
   }), z.null()]).optional(),
   preview: z.object({
     draft: DraftSchema,
+    provenance: PreparationProvenanceSchema.optional(),
   }).optional(),
   result_application_id: z.string().nullable().optional(),
   application_id: z.string().optional(),

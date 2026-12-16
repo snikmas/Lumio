@@ -11,20 +11,27 @@ from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, ValidationError, model_validator
 
+from study_abroad.application.eligibility_criteria import EligibilityCriterion
 from study_abroad.application.programme_inspection import (
     ResearchFailure,
     ResearchResult,
     RetrievedPage,
 )
+from study_abroad.application.source_grounding import grounded_benefit, grounded_fee
 from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import (
     ActionOwner,
     ApplicationDraft,
     EvidenceState,
+    FeeEstimate,
+    Money,
     NextAction,
     PreparationState,
     ProgrammeTarget,
+    Qualification,
     Requirement,
+    ScholarshipBenefit,
+    ScholarshipOpportunity,
     SourceEvidence,
     SourceMode,
 )
@@ -90,9 +97,31 @@ class ExtractedTarget(ExtractedModel):
 
 
 class ExtractedRequirement(Citation):
+    comparison: EligibilityCriterion | None = None
     text: str = Field(min_length=1, max_length=2000)
     applicable_scope: str = Field(min_length=1, max_length=1000)
     evidence_state: Literal["supported", "uncertain", "conflicting"]
+
+
+class ExtractedFee(Citation):
+    description: str = Field(min_length=1, max_length=2000)
+    money: Money
+    period: Literal["academic_year", "semester", "subject", "once"]
+    academic_year: str | None
+    student_category: str = Field(min_length=1, max_length=1000)
+    applicable_scope: str = Field(min_length=1, max_length=1000)
+    note: str = Field(min_length=1, max_length=2000)
+
+
+class ExtractedFunding(Citation):
+    name: str = Field(min_length=1, max_length=500)
+    qualification: Literal["bachelor", "master", "phd"] | None
+    benefits: list[ScholarshipBenefit] = Field(min_length=1, max_length=8)
+    conditions: list[str] = Field(min_length=1, max_length=12)
+    application_method: str = Field(min_length=1, max_length=2000)
+    application_url: HttpUrl | None
+    applicable_scope: str = Field(min_length=1, max_length=1000)
+    note: str = Field(min_length=1, max_length=2000)
 
 
 class ProgrammeExtraction(ExtractedModel):
@@ -100,6 +129,8 @@ class ProgrammeExtraction(ExtractedModel):
     identity_evidence: list[IdentityCitation] = Field(max_length=30)
     requirements: list[ExtractedRequirement] = Field(max_length=12)
     gaps: list[str] = Field(max_length=20)
+    fees: list[ExtractedFee] = Field(default_factory=list, max_length=8)
+    funding: list[ExtractedFunding] = Field(default_factory=list, max_length=8)
 
     @classmethod
     def response_schema(cls) -> JsonObject:
@@ -169,15 +200,34 @@ University-wide requirements may apply only to a specific student category or
 qualification; preserve that limitation in applicable_scope and mark uncertain
 when applicability is unclear. Preserve original deadline text/time zones within
 requirement text. Mark conflicting evidence explicitly, and list unresolved gaps.
+Extract scoped fees and potential funding when terms are present in the supplied
+pages. Cite every fee and award with the same exact source-line rules. Preserve
+original currency, amount, period, cohort, student category and every condition;
+never convert currencies, calculate total costs, deduct awards or imply receipt.
+Use null amounts for unknown fees; do not guess zero. A named award without
+published terms is a gap, not an invented award record. Funding records must
+preserve benefits, eligibility conditions, application method and URL if sourced.
+Include separate deadlines, competitive selection and exclusions in conditions.
+If an amount or applicability is uncertain, preserve that in note and scope.
+Include academic, nationality, residency and age criteria in requirements only
+when explicitly sourced; never infer them from the applicant's interface language.
+Empty fee/funding lists mean no terms extracted, never that a source lacks them.
 This is an initial, incomplete public checklist, not applicant eligibility or
 submission readiness. No personal information is supplied or should be invented.
+An eligibility requirement may include comparison only for an explicit, unconditional
+and directly comparable rule: categorical nationality/residency_country (ISO country
+codes) or prior_qualification (secondary/bachelor/master/phd/other), or inclusive numeric
+bounds for age, ielts_overall or toefl_total. Preserve the full source criterion in text.
+Use comparison=null for indicative profiles, equivalence, exemptions, alternative routes,
+conditional rules, unclear applicability or any rule not expressible without loss.
+Never infer a cutoff, exclude higher qualifications or turn an example into a binding rule.
 """
 
 
 class LiveProgrammeResearch:
     """Small first live slice: selected page + related pages + cited requirements.
 
-    Fees and scholarship discovery remain explicitly unassessed. Search only
+    Fees and award terms remain partial and applicant eligibility unknown. Search only
     locates candidate URLs; independently fetched text supports returned claims.
     """
 
@@ -202,7 +252,7 @@ class LiveProgrammeResearch:
         return hashlib.sha256(
             json.dumps(
                 [
-                    "requirements-stages-v8-strict-references",
+                    "source-review-v9-grounded-terms",
                     EXTRACTION_PROMPT,
                     ProgrammeExtraction.response_schema(),
                     self.max_pages,
@@ -235,7 +285,8 @@ class LiveProgrammeResearch:
         from study_abroad.infrastructure.providers.errors import ProviderError
 
         warnings = [
-            "Initial requirements only; fees, funding and applicant eligibility are unassessed.",
+            "Partial source review; total costs, award receipt and personal eligibility "
+            "remain unknown.",
             "Configured source hosts constrain retrieval; they do not certify source authority.",
         ]
         try:
@@ -251,7 +302,18 @@ class LiveProgrammeResearch:
             for url, label in initial.links
             if any(
                 term in f"{url} {label}".casefold()
-                for term in ("admission", "requirement", "entry", "apply", "eligib", "language")
+                for term in (
+                    "admission",
+                    "requirement",
+                    "entry",
+                    "apply",
+                    "eligib",
+                    "language",
+                    "fee",
+                    "tuition",
+                    "funding",
+                    "scholarship",
+                )
             )
         ]
         # Navigation often lists undergraduate application links before the
@@ -481,7 +543,16 @@ class LiveProgrammeResearch:
                 )
             )
         result = ResearchResult(
-            draft=draft, pages=pages, warnings=manifest.warnings + extraction.gaps
+            draft=draft,
+            pages=pages,
+            warnings=manifest.warnings + extraction.gaps,
+            eligibility_rules={
+                requirement.requirement_id: item.comparison
+                for item, requirement in zip(
+                    extraction.requirements, draft.requirements, strict=True
+                )
+                if item.comparison is not None
+            },
         )
 
         return ExtractedCandidate(extraction=extraction, result=result)
@@ -569,6 +640,49 @@ class LiveProgrammeResearch:
                     ),
                 )
             )
+        fees = []
+        for fee in extraction.fees:
+            applicable_scope = f"{scope}; {fee.applicable_scope}"
+            source = cite(fee, applicable_scope)
+            proposed_fee = FeeEstimate(
+                description=fee.description,
+                money=fee.money,
+                period=fee.period,
+                academic_year=fee.academic_year,
+                student_category=fee.student_category,
+                applicable_scope=applicable_scope,
+                note=fee.note,
+                evidence_ids=[source.evidence_id],
+                evidence_state=EvidenceState.UNCERTAIN,
+            )
+            checked_fee = grounded_fee(proposed_fee, source.excerpt)
+            if checked_fee is None:
+                omitted.append(
+                    "Fee value or period remains unknown; verify the cited fee schedule."
+                )
+            else:
+                fees.append(checked_fee)
+        scholarships = []
+        for award in extraction.funding:
+            applicable_scope = f"{scope}; {award.applicable_scope}"
+            source = cite(award, applicable_scope)
+            scholarships.append(
+                ScholarshipOpportunity(
+                    name=award.name,
+                    qualification=(
+                        Qualification(award.qualification) if award.qualification else None
+                    ),
+                    benefits=[grounded_benefit(b, source.excerpt) for b in award.benefits],
+                    conditions=award.conditions,
+                    application_method=award.application_method,
+                    application_url=award.application_url,
+                    applicable_scope=applicable_scope,
+                    note=award.note,
+                    consideration_state="needs_review",
+                    evidence_ids=[source.evidence_id],
+                    evidence_state=EvidenceState.UNCERTAIN,
+                )
+            )
         if not evidence:
             # Record that a page was read without inventing any requirement/identity.
             page = pages[0]
@@ -593,6 +707,8 @@ class LiveProgrammeResearch:
             target=target,
             source_gaps=omitted,
             requirements=requirements,
+            fees=fees,
+            scholarships=scholarships,
             evidence=evidence,
             requirements_complete=False,
             preparation_state=PreparationState(state),

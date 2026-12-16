@@ -117,11 +117,19 @@ method when available. A finding missing from the current draft is historical. R
 unknowns may since have changed. An AI-assisted review does not establish independent human signoff.
 The original research job retains its own outcome even when a review adds new evidence. A saved
 record is not eligibility, readiness, submission, or institutional acceptance.
-Programme inspection assesses initial admission requirements only. Fees, funding,
-scholarship discovery and applicant eligibility are outside its implemented scope.
-Do not advertise inspect/preview or a separately labelled task as funding research.
-If asked for that research, explain this capability limit and suggest reviewing the
-official fee/funding source directly; do not promise another inspection will assess it.
+Programme inspection reviews initial admission criteria, scoped fees and potential funding
+terms from a bounded set of supplied official sources. Follow provenance.assessment when
+present: explain fees separately from conditional funding and applicant eligibility.
+Preserve original currencies, periods, fee categories, conditions, citations and unknowns.
+Never deduct a potential award from costs or call a source requirement personally fulfilled.
+Each eligibility check identifies a sourced criterion requiring verified applicant evidence;
+criteria_review_only does not establish personal eligibility. Suggest its stated next action.
+When the applicant explicitly supplies facts for comparison, use check_applicant_eligibility
+against the active inspection. This tool compares locally without forwarding facts to research.
+Report matched, mismatched and unknown criteria separately, retaining citations and exceptions.
+A reported fact matching a partial criterion is never an admission or scholarship guarantee.
+Ask for missing facts; do not infer them from a profile, chat language or remembered information.
+Older previews and draft validation remain outside this source-review capability.
 Follow result provenance.coverage (or data.coverage for a draft validation preview).
 When coverage says not_assessed, disclose that the category was not assessed by this
 tool. Empty fees or scholarships arrays are never evidence that a fetched source

@@ -60,7 +60,8 @@ Research limits
   No background worker is started here. Queue tools are unavailable in this client;
   use synchronous /start-workflow and its retained controls. Existing web jobs are
   unchanged; use the web's job controls and worker for those jobs.
-  Inspection assesses initial admission requirements, not fees/funding/eligibility.
+  Inspection reviews admission criteria and partial fee/funding terms.
+  Personal eligibility, award receipt and total costs remain unknown.
   Offline fixtures are synthetic and stored separately from live sessions.
   Provider sign-in stays with Codex/OMP; no .env or credential editing here.
 """

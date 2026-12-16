@@ -92,6 +92,7 @@ const recoveryMessages: Record<string, string> = {
   route_unavailable: '当前模型不可用。请打开模型设置，检查连接或选择可用的新对话默认模型。',
   route_unconfigured: '当前模型不可用。请用原有模型配置启动本地服务。',
   session_mode_mismatch: '此对话需要原有模型与来源配置。请检查设置或用已配置的模型开始新对话。',
+  context_limit: '本轮对话过长。继续时，小渡将不读取过大的工具结果，并会要求缩小查询范围。完整对话记录仍会保存。你也可以停止本轮，再发送更具体的请求。',
   context_conflict: '对话、工作目标或授权已变化。请核对当前对话后重新发送。',
   cloud_consent_required: '请重新核对此对话的云端授权后发送。',
   cloud_consent_revoked: '对话授权已撤销。再次发送前需重新确认授权。',

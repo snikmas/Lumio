@@ -25,6 +25,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Checkpointer
 
 from study_abroad.agent.answer_citations import answer_citations
+from study_abroad.agent.chat_context import ContextOverflow, project_context
 from study_abroad.agent.chat_prompts import CHINESE_REPLY_INSTRUCTIONS as CHINESE_REPLY_INSTRUCTIONS
 from study_abroad.agent.chat_prompts import SYSTEM_PROMPT as SYSTEM_PROMPT
 from study_abroad.agent.contracts import JsonObject
@@ -57,6 +58,7 @@ class ChatError(RuntimeError):
 class ChatState(MessagesState):
     selected_application_id: NotRequired[str | None]
     model_steps: NotRequired[int]
+    context_recovery: NotRequired[bool]
     active_workflow_id: NotRequired[str | None]
     workflow_binding_revision: NotRequired[int]
     workflow_summary: NotRequired[WorkflowSummary | None]
@@ -166,9 +168,6 @@ def build_chat_graph(
             raise ChatError(
                 "turn_limit", "Turn reached its step limit; stop it before a new request."
             )
-        size = sum(len(message.model_dump_json().encode()) for message in messages)
-        if len(messages) > 200 or size > 400_000:
-            raise ChatError("context_limit", "Chat context is too large; start a new chat.")
         current_preferences = preference_context() if preference_context else {}
         # Retain original history in checkpoints, but do not re-export obsolete retrieved
         # preference values as current facts. New reads consult the shared profile.
@@ -227,6 +226,16 @@ def build_chat_graph(
                     data["data"].pop("current", None)
                 message = message.model_copy(update={"content": json.dumps(data)})
             model_messages.append(message)
+        try:
+            projection = project_context(
+                model_messages, recover_tool_results=state.get("context_recovery", False)
+            )
+        except ContextOverflow:
+            raise ChatError(
+                "context_limit",
+                "This turn is too large. Continue to omit oversized tool outputs from Wren's "
+                "view, or stop the turn and send a narrower request. Full history stays saved.",
+            ) from None
         if stop_requested():
             return {"messages": [AIMessage(content="Stopped before the next model call.")]}
         current_human = current_human_message(messages)
@@ -248,6 +257,7 @@ def build_chat_graph(
                     SystemMessage(
                         content=SYSTEM_PROMPT
                         + language_instructions
+                        + projection.notice
                         + (
                             "\nCurrent reusable preference state: "
                             + json.dumps(current_preferences)
@@ -266,7 +276,7 @@ def build_chat_graph(
                             **context,
                         },
                     ),
-                    *model_messages,
+                    *projection.messages,
                 ]
             )
         if stop_requested():
@@ -315,7 +325,7 @@ def build_chat_graph(
         if not reply.tool_calls:
             # Store host provenance on the answer. Model metadata and URLs written in
             # its prose have no authority to add or replace a source.
-            meta = {**reply.additional_kwargs, "citations": answer_citations(messages)}
+            meta = {**reply.additional_kwargs, "citations": answer_citations(projection.messages)}
             if isinstance(messages[-1], ToolMessage) and messages[-1].name == "research_job":
                 outcome = json.loads(message_text(messages[-1]))
                 if outcome.get("ok") and (job_id := outcome["data"].get("job_id")):

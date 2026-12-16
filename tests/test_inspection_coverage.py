@@ -1,4 +1,4 @@
-"""Unassessed funding is a capability boundary, not negative source evidence."""
+"""Partial source review never turns missing records into negative source evidence."""
 
 import json
 from dataclasses import replace
@@ -48,30 +48,32 @@ def award_runtime(path):
     return rt
 
 
-def assert_unassessed(coverage):
-    assert coverage["scope"] == "initial_admission_requirements"
-    assert coverage["fees"] == coverage["funding"] == "not_assessed"
-    assert coverage["applicant_eligibility"] == "not_assessed"
+def assert_coverage(coverage, *, legacy=False):
+    assert coverage["scope"] == ("initial_admission_requirements" if legacy else "source_review")
+    assert coverage["fees"] == coverage["funding"] == ("not_assessed" if legacy else "unknown")
+    assert coverage["applicant_eligibility"] == (
+        "not_assessed" if legacy else "criteria_review_only"
+    )
     assert coverage["empty_fields_are_absence_evidence"] is False
 
 
-def test_named_awards_survive_retrieval_while_admission_fields_remain_unassessed(tmp_path):
+def test_named_awards_without_terms_remain_unknown(tmp_path):
     service = inspection(tmp_path / "cache")
     backend = service.backend
     policy = backend.policy_identity()
     first = service.inspect(URL, REQUEST["intake"])
-    # The extractor really received the named awards; its admission-only schema
-    # has no fee/funding records. Empty output cannot establish source absence.
+    # The extractor received named awards but no published terms. An empty
+    # structured result cannot establish source absence or award availability.
     lines = backend.client.calls[0]["payload"]["pages"][0]["lines"]
     assert all(name in "\n".join(lines.values()) for name in AWARDS.splitlines())
     assert first.draft.fees == first.draft.scholarships == []
-    assert_unassessed(first.provenance["coverage"])
+    assert_coverage(first.provenance["coverage"])
     cached = {p.name: p.read_bytes() for p in (tmp_path / "cache").glob("*.json")}
     reopened = inspection(tmp_path / "cache")
     second = reopened.inspect(URL, REQUEST["intake"])
     assert second.provenance["reused"]
     assert second.draft == first.draft
-    assert_unassessed(second.provenance["coverage"])
+    assert_coverage(second.provenance["coverage"])
     assert reopened.backend.fetcher.calls == reopened.backend.client.calls == []
     assert cached == {p.name: p.read_bytes() for p in (tmp_path / "cache").glob("*.json")}
     assert policy == reopened.backend.policy_identity()
@@ -84,7 +86,7 @@ def test_named_awards_survive_retrieval_while_admission_fields_remain_unassessed
         )
     }
     result = tools["inspect_programme"].invoke(REQUEST)
-    assert_unassessed(result["data"]["provenance"]["coverage"])
+    assert_coverage(result["data"]["provenance"]["coverage"])
     preview = tools["preview_preparation"].invoke({"draft": result["data"]["draft"]})
     assert preview["data"]["draft"] == result["data"]["draft"]
     assert preview["data"]["coverage"]["scope"] == "draft_validation_only"
@@ -107,7 +109,7 @@ def test_real_chat_serialization_delivers_scope_and_empty_field_semantics(tmp_pa
                     },
                 }
             return {
-                "message": "Fees and funding were not assessed by this inspection.",
+                "message": "Fee and funding terms remain unknown after this partial source review.",
                 "tool_call": None,
             }
 
@@ -119,11 +121,14 @@ def test_real_chat_serialization_delivers_scope_and_empty_field_semantics(tmp_pa
     result = rt.send(chat, "Please research funding from the supplied official page.")
     assert len(client.calls) == 2
     final = client.calls[-1]
-    assert "outside its implemented scope" in final["system_prompt"]
+    assert "applicant eligibility" in final["system_prompt"]
     assert "Empty fees or scholarships arrays are never evidence" in final["system_prompt"]
-    assert "Do not advertise inspect/preview" in final["system_prompt"]
+    assert "Never deduct a potential award" in final["system_prompt"]
     tool_result = json.loads(final["payload"]["messages"][-1]["content"])
-    assert_unassessed(tool_result["data"]["provenance"]["coverage"])
+    assert_coverage(tool_result["data"]["provenance"]["coverage"])
+    assessment = tool_result["data"]["provenance"]["assessment"]
+    assert assessment["applicant_eligibility"] == "unknown"
+    assert assessment["eligibility_checks"][0]["evidence_ids"]
     assert tool_result["data"]["draft"]["fees"] == []
     assert tool_result["data"]["draft"]["scholarships"] == []
     descriptions = {
@@ -133,10 +138,10 @@ def test_real_chat_serialization_delivers_scope_and_empty_field_semantics(tmp_pa
         assert "funding" in descriptions[name]
         assert any(
             phrase in descriptions[name]
-            for phrase in ("not assessed", "unassessed", "does not assess")
+            for phrase in ("not assessed", "unassessed", "does not assess", "unknown", "incomplete")
         )
     assert result["messages"][-1]["data"]["content"].startswith(
-        "Fees and funding were not assessed"
+        "Fee and funding terms remain unknown"
     )
     assert rt.applications.list() == []
     assert before == rt.preparation_tasks.inspection_service.backend.policy_identity()
@@ -189,7 +194,7 @@ def test_legacy_retained_coverage_is_read_only_and_preserves_save_replay(tmp_pat
     backend.client.complete = forbidden
     shown = rt.preparation_control(chat, "show")
     preview = shown["data"]["historical_preview"] if historical else shown["data"]
-    assert_unassessed(preview["provenance"]["coverage"])
+    assert_coverage(preview["provenance"]["coverage"], legacy=True)
     assert preview["draft"] == original_draft
     assert shown["data"]["workflow"]["artifact_ref"] == workflow["artifact_ref"]
     assert retained_payloads(rt) == stored

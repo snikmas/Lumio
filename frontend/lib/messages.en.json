@@ -73,6 +73,8 @@
   "草稿保留在当前页面。刷新后需重新输入。": "Your draft will stay on this page until you refresh.",
   "未完成的工作已保留。请检查对话记录。": "Unfinished work was retained. Check the conversation history.",
   "检查保留记录": "Check retained records",
+  "本轮对话过长。继续时，小渡将不读取过大的工具结果，并会要求缩小查询范围。完整对话记录仍会保存。你也可以停止本轮，再发送更具体的请求。": "This turn is too large. Continuing lets Wren skip oversized tool results and ask for a narrower read. Full conversation history stays saved. You can also stop this turn and send a more specific request.",
+  "不读取过大结果并继续": "Continue without oversized results",
   "明确继续": "Resume work",
   "重试同一请求": "Retry the same request",
   "已检查记录，结束重试": "Finish retry after checking records",

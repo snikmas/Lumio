@@ -7,6 +7,7 @@ from pydantic import AwareDatetime, Field
 
 from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import DomainModel
+from study_abroad.domain.portal_execution import PortalExecution
 from study_abroad.domain.workflow import ConfirmedFact
 
 FactKey = Literal[
@@ -124,6 +125,7 @@ class PortalHandoff(DomainModel):
     progress: dict[HumanStep, HumanProgress] = Field(default_factory=dict)
     reconciliations: dict[HumanStep, StepReconciliation] = Field(default_factory=dict)
     institution_confirmed: Literal[False] = False
+    execution: PortalExecution | None = None
 
 
 class PortalAction(DomainModel):

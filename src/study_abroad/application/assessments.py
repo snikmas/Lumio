@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, overload
 
@@ -35,10 +35,12 @@ from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
 from study_abroad.agent.chat import ChatError
+from study_abroad.application.assessment_usage import usage_counters
 from study_abroad.application.discovery import DiscoveryService
 from study_abroad.application.errors import ApplicationStorageError, RecordNotFound
+from study_abroad.application.profile_review import AGENTS, review_profile
 from study_abroad.application.writing import Writing
-from study_abroad.domain.assessments import PERSPECTIVES, AssessmentResult
+from study_abroad.domain.assessments import AssessmentResult
 from study_abroad.infrastructure.private_files import (
     private_directory,
     private_file,
@@ -52,8 +54,7 @@ Preserve unknowns and source scope. No admission probabilities, guarantees, inve
 or automatic confirmation of facts. Assessments are opinions, not institutional decisions.
 Reference only keys from allowed_source_refs. Supported requirements need references.
 For matches return exactly one match per selected opportunity with requirements (unknown if
-requirements are absent). For profile_review return all four distinct reader perspectives:
-balanced, sceptical, opportunity, fit_story. Keep disagreements visible. For writing_review
+requirements are absent). For writing_review
 return qualitative rubric feedback; suggestions must quote the supplied current text exactly.
 For writing_outline return headings with points grounded in the confirmed facts and saved brief.
 Do not include other assessment-kind sections. Never imply source references prove eligibility.
@@ -104,50 +105,17 @@ def minimize(value: JsonValue) -> JsonValue:
     return value
 
 
-def usage_counters(value: object) -> dict[str, int | dict[str, int]] | None:
-    """Only preserve numeric provider-reported counters, never raw diagnostics."""
-    allowed = {
-        "input_tokens",
-        "output_tokens",
-        "total_tokens",
-        "cached_input_tokens",
-        "cache_read_input_tokens",
-        "cache_creation_input_tokens",
-        "prompt_tokens",
-        "completion_tokens",
-        "reasoning_tokens",
-        "cache_hit_tokens",
-        "prompt_cache_hit_tokens",
-        "prompt_cache_miss_tokens",
-    }
-    if not isinstance(value, dict):
-        return None
-    counters_input: Mapping[object, object] = value
-    result: dict[str, int | dict[str, int]] = {
-        key: item
-        for key, item in counters_input.items()
-        if isinstance(key, str) and key in allowed and type(item) is int and item >= 0
-    }
-    for key in (
-        "input_tokens_details",
-        "prompt_tokens_details",
-        "output_tokens_details",
-        "completion_tokens_details",
-    ):
-        detail = counters_input.get(key)
-        if isinstance(detail, dict):
-            detail_input: Mapping[object, object] = detail
-            counters = {
-                name: count
-                for name, count in detail_input.items()
-                if isinstance(name, str)
-                and name in {"cached_tokens", "reasoning_tokens"}
-                and type(count) is int
-                and count >= 0
+def fingerprint(route: str, inputs: AssessmentInputs, *, independent: bool) -> str:
+    if independent:
+        return digest(
+            {
+                "route": route,
+                "inputs": inputs,
+                "review_mode": "independent_v1",
+                "readers": [agent.perspective for agent in AGENTS],
             }
-            if counters:
-                result[key] = counters
-    return result or None
+        )
+    return digest({"route": route, "inputs": inputs})
 
 
 class Assessments:
@@ -323,7 +291,7 @@ class Assessments:
             "kind": kind,
             "status": "preview",
             "route": route,
-            "fingerprint": digest({"route": route, "inputs": inputs}),
+            "fingerprint": fingerprint(route, inputs, independent=kind == "profile_review"),
             "inputs": inputs,
             "source_versions": {
                 "profile": inputs["profile_version"],
@@ -339,6 +307,8 @@ class Assessments:
             "usage": None,
             "fixture": route == "fixture",
         }
+        if kind == "profile_review":
+            record["review_mode"] = "independent_v1"
         with self.database() as db:
             db.execute(
                 "INSERT INTO assessments VALUES(?,?,?,?,?,?)",
@@ -374,7 +344,10 @@ class Assessments:
                 [item["id"] for item in record["inputs"]["opportunities"]],
                 record["inputs"]["draft_id"],
             )
-            return digest({"route": record["route"], "inputs": inputs}) != record["fingerprint"]
+            panel = record.get("review_mode") == "independent_v1"
+            if record["kind"] == "profile_review" and record["status"] == "preview" and not panel:
+                return True
+            return fingerprint(record["route"], inputs, independent=panel) != record["fingerprint"]
         except (ChatError, ApplicationStorageError, RecordNotFound, ValueError, KeyError):
             return True
 
@@ -522,41 +495,17 @@ class Assessments:
     def _complete_run(self, record: AssessmentRecord) -> AssessmentRecord:
         identifier = record["assessment_id"]
         try:
-            if record["fixture"]:
-                raw = self.fixture_result(record)
-            else:
-                if self.is_stale(record):
-                    raise ChatError(
-                        "assessment_stale",
-                        "Saved inputs changed while waiting. Create a new preview.",
-                    )
-                provider = self.provider_factory(record["route"])
-                try:
-                    raw = provider.complete(
-                        system_prompt=SYSTEM_PROMPT,
-                        payload=json_object(record["inputs"]["data"]),
-                        schema=AssessmentResult.provider_schema(),
-                    )
-                finally:
-                    record["usage"] = usage_counters(getattr(provider, "last_usage", None))
-            try:
-                result = AssessmentResult.model_validate(raw).validate_scope(
-                    record["kind"], json_object(record["inputs"]["data"])
-                )
-                writing = record["inputs"]["data"]["writing"]
-                if (
-                    record["kind"] == "writing_review"
-                    and writing is not None
-                    and any(item.before not in writing["text"] for item in result.suggestions)
-                ):
-                    raise ValueError("Suggestion does not quote the draft")
-            except (ValueError, TypeError, KeyError):
+            if self.is_stale(record):
                 raise ChatError(
-                    "assessment_invalid_output",
-                    "The provider returned an invalid assessment. No result was accepted.",
-                ) from None
+                    "assessment_stale",
+                    "Saved inputs changed while waiting. Create a new preview.",
+                )
+            if record["kind"] == "profile_review":
+                result = review_profile(record, self.provider_factory)
+            else:
+                result = self._single_assessment(record)
             record.update({"status": "succeeded", "result": result.model_dump(mode="json")})
-        except Exception as error:
+        except (RuntimeError, OSError) as error:
             code = (
                 error.code
                 if isinstance(error, ChatError)
@@ -590,6 +539,37 @@ class Assessments:
                 self.save(db, record)
         return self.detail(identifier)
 
+    def _single_assessment(self, record: AssessmentRecord) -> AssessmentResult:
+        if record["fixture"]:
+            raw = self.fixture_result(record)
+        else:
+            provider = self.provider_factory(record["route"])
+            try:
+                raw = provider.complete(
+                    system_prompt=SYSTEM_PROMPT,
+                    payload=json_object(record["inputs"]["data"]),
+                    schema=AssessmentResult.provider_schema(),
+                )
+            finally:
+                record["usage"] = usage_counters(getattr(provider, "last_usage", None))
+        try:
+            result = AssessmentResult.model_validate(raw).validate_scope(
+                record["kind"], json_object(record["inputs"]["data"])
+            )
+            writing = record["inputs"]["data"]["writing"]
+            if (
+                record["kind"] == "writing_review"
+                and writing is not None
+                and any(item.before not in writing["text"] for item in result.suggestions)
+            ):
+                raise ValueError("Suggestion does not quote the draft")
+        except (ValueError, TypeError, KeyError):
+            raise ChatError(
+                "assessment_invalid_output",
+                "The provider returned an invalid assessment. No result was accepted.",
+            ) from None
+        return result
+
     @staticmethod
     def fixture_result(record: AssessmentRecord) -> JsonObject:
         result: JsonObject = {
@@ -599,16 +579,7 @@ class Assessments:
             )
         }
         kind = record["kind"]
-        if kind == "profile_review":
-            result["readers"] = [
-                {
-                    "perspective": perspective,
-                    "takeaway": "Synthetic fixture perspective.",
-                    "impression": "Unknown; this fixture does not evaluate an applicant.",
-                }
-                for perspective in PERSPECTIVES
-            ]
-        elif kind == "matches":
+        if kind == "matches":
             result["matches"] = [
                 {
                     "opportunity_id": item["id"],

@@ -135,7 +135,7 @@ def _run(
                 message is None
                 and not info["stop_requested"]
                 and not info["turn_stop_requested"]
-                and info["error_code"] in {"turn_limit", "context_limit"}
+                and info["error_code"] == "turn_limit"
             ):
                 raise ChatError(info["error_code"], "Stop this turn before a new request or chat.")
             if (
@@ -187,8 +187,11 @@ def _run(
                             HumanMessage(content=message, additional_kwargs=metadata, id=message_id)
                         ],
                         "model_steps": 0,
+                        "context_recovery": False,
                     }
                     if message is not None
+                    else {"messages": [], "context_recovery": True}
+                    if info["error_code"] == "context_limit"
                     else None,
                     config,
                     durability="sync",

@@ -36,6 +36,7 @@ from study_abroad.application.catalogue_matching import (
 )
 from study_abroad.application.programme_filters import filter_values, programme_languages
 from study_abroad.application.support_views import (
+    CatalogueSourceFailure,
     ExploreAward,
     ExploreFacets,
     ExploreResult,
@@ -240,6 +241,7 @@ def _university_groups(
     service: DiscoveryService,
     country: str,
     selected_id: UUID | None,
+    failures: list[CatalogueSourceFailure],
 ) -> Iterator[tuple[JsonObject | None, str | None, list[ProgrammeRow], int | None]]:
     award_counts = scholarship_directory_counts(service.university_profiles.values())
     summaries = {row["university_id"]: json_object(row) for row in service.universities()}
@@ -253,7 +255,19 @@ def _university_groups(
             continue
         if not country_matches(country, profile.country):
             continue
-        directory = read_programme_directory(profile, copy=False)
+        try:
+            directory = read_programme_directory(profile, copy=False)
+            directory_count: int | None = len(directory.programmes)
+        except (OSError, ValueError):
+            failures.append(
+                {
+                    "university_id": str(university_id),
+                    "university_name": profile.name,
+                    "directory": "programmes",
+                }
+            )
+            directory = ProgrammeDirectory(sources=[], programmes=[])
+            directory_count = None
         rows = list(_programme_rows(_SnapshotKey(directory)))
         # An explicitly restricted directory route must retain that restriction even
         # if an indexed opportunity uses the same official link and degree.
@@ -288,7 +302,7 @@ def _university_groups(
             "award_count": 0,
         }
         summary["scholarship_directory_count"] = award_counts.get(university_id)
-        yield summary, profile.country, rows, len(directory.programmes)
+        yield summary, profile.country, rows, directory_count
     for remaining_id, items in curated.items():
         if selected_id and remaining_id != selected_id:
             continue
@@ -321,6 +335,7 @@ def _university_results(
     subject: str | None,
     university_id: UUID | None,
     programme_offset: int,
+    failures: list[CatalogueSourceFailure],
     language: str | None = None,
 ) -> tuple[list[ExploreUniversity], ExploreFacets]:
     degree_filters = set(filter_values(degree))
@@ -328,10 +343,11 @@ def _university_results(
     language_filters = set(filter_values(language))
     degrees: set[str] = set()
     subjects: set[str] = set()
+    languages: set[str] = set()
     results: list[tuple[str, ExploreUniversity]] = []
     translations = academic_names()
     for university, destination, rows, directory_count in _university_groups(
-        service, country, university_id
+        service, country, university_id, failures
     ):
         identity = (
             (
@@ -345,12 +361,15 @@ def _university_results(
         )
         aliases = UNIVERSITY_ALIASES.get(identity[0] or "", ()) if identity else ()
         institution_terms = (
-            *identity, *aliases, *COUNTRIES.get(country_key(destination), (destination,))
+            *identity,
+            *aliases,
+            *COUNTRIES.get(country_key(destination), (destination,)),
         )
         institution_match = _programme_matches(query, *institution_terms)
         matches: list[ProgrammeView] = []
         for row, row_subject, extra, recorded_languages in rows:
             degrees.update(row["levels"])
+            languages.update(programme_languages(recorded_languages))
             if row_subject:
                 subjects.add(row_subject)
             if degree_filters and not degree_filters.intersection(row["levels"]):
@@ -432,6 +451,7 @@ def _university_results(
     return [result for _, result in results], {
         "degrees": [degree for degree in DEGREES if degree in degrees],
         "subjects": sorted(subjects, key=search_key),
+        "languages": sorted(languages),
     }
 
 
@@ -597,6 +617,7 @@ def _scholarship_results(
     query: Sequence[str],
     country: str,
     filters: AwardFilters | None,
+    failures: list[CatalogueSourceFailure],
 ) -> list[tuple[AwardKey, _AwardMatch]]:
     today = service.clock().date()
     awards: dict[AwardKey, _AwardMatch] = {}
@@ -611,7 +632,17 @@ def _scholarship_results(
     }
     translations = academic_names()
     for profile in service.university_profiles.values():
-        directory = read_scholarship_directory(profile)
+        try:
+            directory = read_scholarship_directory(profile)
+        except (OSError, ValueError):
+            failures.append(
+                {
+                    "university_id": str(profile.university_id),
+                    "university_name": profile.name,
+                    "directory": "scholarships",
+                }
+            )
+            continue
         if directory is None:
             continue
         rows = _scholarship_rows(
@@ -727,6 +758,7 @@ def explore(
     award_filters: AwardFilters | None = None,
 ) -> ExploreResult:
     destination = country or ""
+    failures: list[CatalogueSourceFailure] = []
     if tab == "universities":
         universities, facets = _university_results(
             service,
@@ -736,21 +768,23 @@ def explore(
             subject,
             university_id,
             programme_offset,
+            failures,
             language,
         )
         page: list[ExploreUniversity] | list[ExploreAward] = universities[offset : offset + limit]
         total = len(universities)
     else:
         awards = _scholarship_results(
-            service, search_key(query).split(), destination, award_filters
+            service, search_key(query).split(), destination, award_filters, failures
         )
         page = [row.result(key, award_filters) for key, row in awards[offset : offset + limit]]
         total = len(awards)
-        facets = {"degrees": [], "subjects": []}
+        facets = {"degrees": [], "subjects": [], "languages": []}
     return {
         "items": page,
         "total": total,
         "offset": offset,
         "limit": limit,
         "facets": {**facets, "countries": _country_options(service)},
+        "coverage": {"complete": not failures, "unavailable_sources": failures},
     }

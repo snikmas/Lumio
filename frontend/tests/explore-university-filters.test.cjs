@@ -66,13 +66,15 @@ test('university transport collects all server pages and preserves every program
     const params=new URL(url,'http://fixture.invalid').searchParams
     requests.push(params)
     const offset=Number(params.get('offset'))
-    return Response.json({ok:true,data:{items:[group(`u${offset}`,`University ${offset}`)],total:201,offset,limit:100,facets:{degrees:[],subjects:[]}}})
+    return Response.json({ok:true,data:{items:[group(`u${offset}`,`University ${offset}`)],total:201,offset,limit:100,facets:{degrees:[],subjects:[],languages:['english','german']},coverage:{complete:offset===0,unavailable_sources:offset===0?[]:[{university_id:'failed',university_name:'Synthetic University',directory:'programmes'}]}}})
   }
   delete require.cache[require.resolve('../lib/workspace-api.ts')]
   delete require.cache[require.resolve('../lib/read-university-results.ts')]
   const {readUniversityResults}=require('../lib/read-university-results.ts')
   const results=await readUniversityResults('tab=universities&offset=24&limit=24&country=China,Canada&degree=master,phd&subject=CS&language=english')
   assert.equal(results.items.length,3)
+  assert.deepEqual(results.facets.languages,['english','german'])
+  assert.deepEqual(results.coverage,{complete:false,unavailable_sources:[{university_id:'failed',university_name:'Synthetic University',directory:'programmes'}]})
   assert.deepEqual(requests.map(params=>params.get('offset')),['0','100','200'])
   for(const params of requests) {
     assert.equal(params.get('country'),'China,Canada')

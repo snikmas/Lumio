@@ -26,6 +26,7 @@ import ApplicationJourneyUpdate from './application-journey-update'
 import styles from './application-records.module.css'
 import { DocumentDownload } from './document-download'
 import { DraftDetails,useProgrammeTitle } from './draft-details'
+import {InspectionSummary} from './inspection-summary'
 import { FundingPreparationList } from './funding-preparation-panel'
 import { PortalPreparationLauncher,PortalPreparationPanel } from './portal-preparation'
 import { ProfileSnapshot } from './profile-workspace'
@@ -197,7 +198,7 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
     {current && !jobOwnsCurrent && <div className="preparation-result"><p className="section-description">{t("之前的准备进度 ·")} {preparationStateText(current.phase)}{current.progress?.current_stage && ` · ${preparationStateText(current.progress.current_stage)}`}</p>
       {w.chat?.preparation?.error && <p className="connection-notice">{applicationStatusText(w.chat.preparation.error.message)}</p>}
       {current.pending_clarification && <form className="preparation-form" onSubmit={e => {e.preventDefault(); void control('answer', current, {question_revision:current.pending_clarification!.question_revision, answer})}}><label>{chinese(current.pending_clarification.clarification.question)}<input value={answer} onChange={e => setAnswer(e.target.value)} required/></label><button className="primary-button" disabled={taskBlocked}>{t("确认回答")}</button></form>}
-      {preview?.draft && <><p className="status-badge">{savedApplicationId ? t("已保存申请") : t("研究预览 · 待确认保存")}</p><DraftDetails draft={preview.draft}/></>}
+      {preview?.draft && <><p className="status-badge">{savedApplicationId ? t("已保存申请") : t("研究预览 · 待确认保存")}</p><DraftDetails draft={preview.draft}/><InspectionSummary provenance={preview.provenance} openAssistant={onOpenAssistant}/></>}
       {preview?.historical_preview && <p className="connection-notice">{t("之前的结果已保留。当前操作未成功，不能将旧结果视为本次研究结果。")}</p>}
       <div className="action-row">{['save','retry','continue','refresh'].filter(action => current.progress?.allowed_actions.includes(action)).map(action => <button key={action} className={action === 'save' ? 'primary-button' : 'outline-button'} disabled={taskBlocked} onClick={() => void control(action,current)}>{{save:t("确认保存申请"),retry:t("重新研究"),continue:t("继续准备"),refresh:t("重新核对来源")}[action]}</button>)}
       {savedApplicationId && <button className="outline-button" onClick={() => openApplication(savedApplicationId)}>{t("查看已保存的申请")}</button>}</div>

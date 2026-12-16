@@ -165,7 +165,10 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
           ? 'Your selection has changed. Preview it again before giving consent.' : '所选项目有变动，请重新预览后再授权。'}</p>}
         <label className={styles.consent}>
           <input type="checkbox" checked={consent} disabled={!canConsent} onChange={event => setConsent(event.target.checked)}/>
-          {en ? `I consent to ${record.fixture ? 'using this exact synthetic preview' : 'sharing this exact preview with ' + record.route} for this assessment.`
+          {record.review_mode === 'independent_v1' && !record.fixture
+            ? en ? `I consent to four independent reviews of this exact preview using ${record.route}.`
+              : `我同意使用 ${record.route} 对以上确切预览内容进行四次独立审阅。`
+            : en ? `I consent to ${record.fixture ? 'using this exact synthetic preview' : 'sharing this exact preview with ' + record.route} for this assessment.`
             : record.fixture ? '我同意本次演示评估使用以上预览内容。' : `我同意仅为本次评估向 ${record.route} 分享以上预览的确切内容。`}
         </label>
         <button type="button" className="primary-button" disabled={!canConsent || !consent}

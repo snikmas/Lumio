@@ -43,7 +43,7 @@ class DirectoryQuery(Arguments):
     country: str | None = Field(default=None, max_length=2048)
     degrees: list[DegreeLevel] = Field(default_factory=list, max_length=4)
     languages: list[Annotated[str, Field(max_length=40, pattern=r"^[a-z]+$")]] = Field(
-        default_factory=list, max_length=10
+        default_factory=list, max_length=11
     )
     subjects: list[Annotated[str, Field(min_length=1, max_length=100)]] = Field(
         default_factory=list, max_length=10
@@ -139,6 +139,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                         if request.offset + request.limit < result["total"]
                         else None,
                         "programme_page_size": catalogue_explore.PROGRAMME_PREVIEW_LIMIT,
+                        "catalogue_coverage": result["coverage"],
                         "coverage": COVERAGE,
                     },
                 }

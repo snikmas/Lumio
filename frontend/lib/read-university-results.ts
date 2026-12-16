@@ -14,5 +14,9 @@ export async function readUniversityResults(params: string): Promise<ExploreResp
     remaining.push(api(`/catalogue/explore?${page}`, responses.ExploreResponseSchema))
   }
   const pages = await Promise.all(remaining)
-  return {...first, items: [...first.items, ...pages.flatMap(page => page.items)], offset: 0}
+  const sources = new Map([first, ...pages].flatMap(page => page.coverage?.unavailable_sources ?? [])
+    .map(source => [`${source.university_id}-${source.directory}`, source]))
+  const coverage = {complete: [first, ...pages].every(page => page.coverage?.complete !== false),
+    unavailable_sources: [...sources.values()]}
+  return {...first, coverage, items: [...first.items, ...pages.flatMap(page => page.items)], offset: 0}
 }

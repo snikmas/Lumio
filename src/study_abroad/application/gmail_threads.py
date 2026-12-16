@@ -190,6 +190,9 @@ def correct_association(
                     ],
                 }
             )
+            current_key = "thread:" + meta["generation"] + ":" + body["thread_id"]
+            current_thread = tx.record(current_key, MailThread)
+            was_active = bool(current_thread and current_thread["active"])
             tx.put("correction:" + change_id, change)
             for thread_key, row in tx.records("thread:", MailThread):
                 if row.get("account") == meta["account"] and row["thread_id"] == body["thread_id"]:
@@ -226,7 +229,6 @@ def correct_association(
                     "revision": association["revision"] + 1,
                 },
             )
-            current_key = "thread:" + meta["generation"] + ":" + body["thread_id"]
             tx.put(
                 current_key,
                 {
@@ -234,7 +236,7 @@ def correct_association(
                     "application_id": app_id,
                     "account": address(meta["account"]),
                     "generation": meta["generation"],
-                    "active": True,
+                    "active": was_active,
                     "access_revision": str(uuid4()),
                     "last_attempt": 0,
                     "poll_order": 0,
@@ -305,14 +307,26 @@ def application_view(self: _module.GmailPilot, app_id: str) -> JsonObject:
         tx.tx.application(UUID(app_id))
         meta = self._connection_view(tx)
         associations = []
+        messages = [row for _, row in tx.records("message:", MailMessage)]
         for _, row in tx.records("association:", MailAssociation):
             if row["account"] == meta.get("account"):
                 app = tx.tx.application(UUID(row["application_id"]))
+                latest = max(
+                    (
+                        message
+                        for message in messages
+                        if message["account"] == row["account"]
+                        and message["thread_id"] == row["thread_id"]
+                    ),
+                    key=lambda message: message["received_check"],
+                    default=None,
+                )
                 associations.append(
                     {
                         **row,
                         "application_label": self._label(tx, row["application_id"]),
                         "application_version": app.version,
+                        "last_message_subject": latest["subject"] if latest else None,
                     }
                 )
         return json_object(

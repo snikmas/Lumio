@@ -44,12 +44,14 @@ def factory(path, config):
     return tasks
 jobs.tasks_factory = factory
 cli.ResearchJobs = lambda _: jobs
+cli.ResearchConfiguration.capture = lambda *args, **kwargs: jobs.configuration
 cli.run_research_jobs(argparse.Namespace(command='research-worker', workspace=workspace,
-    once=False, poll_seconds=.1, supervised_ready_fd=int(sys.argv[2])))
+    once=False, poll_seconds=.1, provider='deepseek', source_host=['example.edu'],
+    supervised_ready_fd=int(sys.argv[2])))
 """
 
 
-def worker(workspace, *, in_flight=False):
+def worker(workspace, *, in_flight=False, fixtures=None):
     read_fd, write_fd = os.pipe()
     env = os.environ.copy()
     env["PYTHONPATH"] = os.pathsep.join((str(ROOT / "src"), str(ROOT / "tests")))
@@ -69,6 +71,8 @@ def worker(workspace, *, in_flight=False):
             str(write_fd),
         ]
     )
+    if fixtures is not None:
+        argv += ["--fixtures", str(fixtures)]
     try:
         child = subprocess.Popen(
             argv,
@@ -148,7 +152,7 @@ def test_supervised_poll_reports_states_and_keeps_details_in_explicit_show(tmp_p
         action_id="unsupported-fixture",
         request={**request, "source_url": request["source_url"] + request_marker},
     )["data"]
-    child, fd = worker(workspace)
+    child, fd = worker(workspace, fixtures=fixtures)
     try:
         ready(fd, child)
         deadline = time.monotonic() + 10

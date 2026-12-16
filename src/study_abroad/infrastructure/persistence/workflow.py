@@ -30,6 +30,7 @@ from study_abroad.infrastructure.persistence.models import (
     SavedPreparationActionRow,
     WorkflowRecordRow,
 )
+from study_abroad.infrastructure.persistence.record_identity import validate_record_identity
 
 Record = TypeVar("Record", bound=BaseModel)
 
@@ -114,15 +115,27 @@ class WorkflowTransaction:
         self.session.flush()
         return app
 
+    @staticmethod
+    def _validated_record(row: WorkflowRecordRow, model: type[Record]) -> Record:
+        value = model.model_validate(row.payload)
+        WorkflowTransaction._validate_identity(row.kind, row.record_id, value, row.application_id)
+        return value
+
+    @staticmethod
+    def _validate_identity(
+        kind: str, record_id: UUID, value: BaseModel, application_id: UUID | None
+    ) -> None:
+        validate_record_identity(kind, record_id, model_json(value), application_id)
+
     def get(self, kind: str, record_id: UUID, model: type[Record]) -> Record:
         row = self.session.get(WorkflowRecordRow, (kind, record_id))
         if row is None:
             raise RecordNotFound(f"{kind} record {record_id} was not found.")
-        return model.model_validate(row.payload)
+        return self._validated_record(row, model)
 
     def maybe(self, kind: str, record_id: UUID, model: type[Record]) -> Record | None:
         row = self.session.get(WorkflowRecordRow, (kind, record_id))
-        return model.model_validate(row.payload) if row else None
+        return self._validated_record(row, model) if row else None
 
     def list(
         self, kind: str, model: type[Record], application_id: UUID | None = None
@@ -130,7 +143,12 @@ class WorkflowTransaction:
         query = select(WorkflowRecordRow).where(WorkflowRecordRow.kind == kind)
         if application_id is not None:
             query = query.where(WorkflowRecordRow.application_id == application_id)
-        return [model.model_validate(row.payload) for row in self.session.scalars(query)]
+        return [self._validated_record(row, model) for row in self.session.scalars(query)]
+
+    def preparations(self) -> dict[UUID, PreparationRecord]:
+        return {
+            record.application_id: record for record in self.list("preparation", PreparationRecord)
+        }
 
     def _mail_archive(self, record_id: UUID) -> None:
         if (
@@ -150,6 +168,9 @@ class WorkflowTransaction:
     def put(
         self, kind: str, record_id: UUID, value: BaseModel, application_id: UUID | None = None
     ) -> None:
+        if kind in {"preparation", "portal_preparation"} and application_id != record_id:
+            raise WorkflowConflict("Preparation writes require their application owner.")
+        self._validate_identity(kind, record_id, value, application_id)
         if kind == "preparation" and isinstance(value, PreparationRecord) and value.archived:
             self._mail_archive(record_id)
         payload = model_json(type(value).model_validate(value.model_dump()))

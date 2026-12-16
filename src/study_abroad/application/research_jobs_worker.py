@@ -94,7 +94,13 @@ def _recover(self: _module.ResearchJobs) -> None:
             except PreparationWorkflowError:
                 self._quarantine(tx, row)
                 continue
-            workflow = tx.load(job.chat_id, job.workflow_id)
+            try:
+                workflow = tx.load(job.chat_id, job.workflow_id)
+            except (PreparationWorkflowError, ValidationError):
+                job.state, job.error_code = "failed", "workflow_corrupt"
+                job.owner_token, job.finished_at = None, now()
+                self._put(tx, job)
+                continue
             if workflow.phase in {
                 "preview_ready",
                 "completed",
@@ -123,24 +129,40 @@ def _claim_next(
     """Recover and claim before any provider work; failed transactions roll back."""
     self._recover()
     with self.repository.transaction() as tx:
-        row = tx.session.scalar(
+        rows = tx.session.scalars(
             select(ResearchJobRow)
             .where(ResearchJobRow.state == "queued")
             .order_by(ResearchJobRow.payload["created_at"].as_string(), ResearchJobRow.job_id)
-            .limit(1)
-        )
-        if row is None:
-            return None
-        try:
-            job = self._load(tx, row.job_id)
-        except PreparationWorkflowError:
-            self._quarantine(tx, row)
-            return failure(
-                "job_corrupt", "Invalid queued job was stopped; inspect its stored state."
-            )
-        job.state, job.owner_token, job.started_at = "running", self._new_id(), now()
-        self._put(tx, job)
-    return job
+        ).all()
+        for row in rows:
+            try:
+                job = self._load(tx, row.job_id)
+            except PreparationWorkflowError:
+                self._quarantine(tx, row)
+                return failure(
+                    "job_corrupt", "Invalid queued job was stopped; inspect its stored state."
+                )
+            try:
+                self._effective_configuration(job)
+            except PreparationWorkflowError as error:
+                if error.code != "worker_mode_held":
+                    raise
+                if job.error_code != error.code:
+                    job.error_code = error.code
+                    self._put(tx, job)
+                continue
+            try:
+                tx.load(job.chat_id, job.workflow_id)
+            except (PreparationWorkflowError, ValidationError):
+                job.state, job.error_code = "failed", "workflow_corrupt"
+                job.owner_token, job.finished_at = None, now()
+                self._put(tx, job)
+                continue
+            job.state, job.owner_token, job.started_at = "running", self._new_id(), now()
+            job.error_code = None
+            self._put(tx, job)
+            return job
+    return None
 
 
 def _poll_storage_operation[T](

@@ -192,12 +192,19 @@ def test_explicit_correction_preserves_messages_read_states_and_isolates_old_app
             pilot.correct_association(new_app, correction(pilot, old_app, new_app, **patch))
     assert pilot.application_view(new_app)["messages"] == []
     corrected = pilot.correct_association(new_app, correction(pilot, old_app, new_app))
-    assert corrected["threads"][0]["monitoring"] == "monitoring"
+    assert corrected["threads"][0]["monitoring"] == "stopped"
+    assert corrected["associations"][0]["last_message_subject"] == "Unverified document request"
     assert corrected["messages"][0]["id"] == evidence["id"]
     assert corrected["messages"][0]["read"] is True
     assert corrected["corrections"][0]["old_label"] != corrected["corrections"][0]["new_label"]
     assert pilot.application_view(old_app)["messages"] == []
     assert pilot.application_view(old_app)["corrections"]
+    before_reads = list(provider.calls)
+    pilot.poll()
+    assert provider.calls == before_reads
+    assert pilot.application_view(new_app)["threads"][0]["monitoring"] == "stopped"
+    pilot.authorize_thread(new_app, "authorized", 1, True)
+    assert pilot.application_view(new_app)["threads"][0]["monitoring"] == "monitoring"
     pilot.poll()
     assert pilot.notifications() == [] and len(pilot.application_view(new_app)["messages"]) == 1
     with pytest.raises(GmailError):

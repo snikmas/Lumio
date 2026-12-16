@@ -67,6 +67,9 @@ jobs:
         working-directory: frontend
       - run: pnpm typecheck && pnpm build && node --test --test-concurrency=2 tests/*.test.cjs
         working-directory: frontend
+      - name: Verify runtime proxy against isolated synthetic services
+        run: node --test tests/runtime-proxy.integration.cjs
+        working-directory: frontend
       - name: Verify served navigation and a fresh synthetic application
         run: |
           .venv/bin/python scripts/lumio.py run --workspace "$RUNNER_TEMP/fixture" --provider fixture --fixtures-dir tests/fixtures/programmes &

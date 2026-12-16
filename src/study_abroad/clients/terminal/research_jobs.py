@@ -9,13 +9,20 @@ import signal
 import threading
 from pathlib import Path
 from types import FrameType
+from typing import Literal
+
+from pydantic import TypeAdapter
 
 from study_abroad.application.operation_result import OperationResult
 from study_abroad.application.preparation_recovery import rule_for
 from study_abroad.application.preparation_views import PreparationControlResult
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.research_job_views import ResearchJobData
-from study_abroad.application.research_jobs import ResearchConfiguration, ResearchJobs
+from study_abroad.application.research_jobs import (
+    SHIPPED_FIXTURES,
+    ResearchConfiguration,
+    ResearchJobs,
+)
 
 
 def add_research_job_commands(
@@ -54,6 +61,14 @@ def add_research_job_commands(
     worker.add_argument(
         "--fixtures", type=Path, help="Matching shipped fixture directory for a relocated workspace"
     )
+    worker.add_argument(
+        "--provider",
+        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        default="fixture",
+        help="Execution mode (default: offline fixture); live jobs remain held until selected.",
+    )
+    worker.add_argument("--source-host", action="append")
+    worker.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
     worker.add_argument("--supervised-ready-fd", type=int, help=argparse.SUPPRESS)
 
 
@@ -99,6 +114,19 @@ def run_research_jobs(args: argparse.Namespace) -> None:
     else:
         jobs = ResearchJobs(args.workspace, fixtures_dir=fixtures)
     if args.command == "research-worker":
+        active_provider = TypeAdapter(
+            Literal["fixture", "codex-subscription", "codex-subscription-sol", "deepseek"]
+        ).validate_python(getattr(args, "provider", None) or "fixture")
+        active_fixtures = fixtures
+        if active_provider == "fixture" and active_fixtures is None:
+            active_fixtures = Path(__file__).resolve().parents[4].joinpath(*SHIPPED_FIXTURES)
+        jobs.worker_configuration = ResearchConfiguration.capture(
+            args.workspace,
+            provider=active_provider,
+            fixtures=active_fixtures,
+            source_hosts=getattr(args, "source_host", None),
+            search_provider=getattr(args, "search_provider", "none"),
+        )
         if not 0.1 <= args.poll_seconds <= 60:
             raise ValueError("Worker poll interval must be between 0.1 and 60 seconds.")
         if args.once:

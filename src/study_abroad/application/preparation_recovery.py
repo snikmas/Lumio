@@ -31,6 +31,19 @@ def rule_for(code: str | None) -> RecoveryRule:
             "before retrying this job.",
             retry=True,
         )
+    if code == "worker_mode_held":
+        return RecoveryRule(
+            "permission",
+            "Research is held because its saved provider or source policy "
+            "differs from this launch.",
+            "Deliberately launch with the saved mode and source policy to resume this queued job.",
+        )
+    if code in {"workflow_corrupt", "job_corrupt"}:
+        return RecoveryRule(
+            "storage",
+            "Stored task identity or revision failed validation; no work was dispatched.",
+            "Inspect the retained records before attempting local repair.",
+        )
     if code == "research_job_busy":
         return RecoveryRule(
             "pending",

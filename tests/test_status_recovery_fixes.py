@@ -76,7 +76,8 @@ def test_equal_timestamps_use_persisted_attempt_order_not_identifiers(ready):
         for original, replacement in ((first, HIGH_ID), (second, LOW_ID)):
             stored = tx.get("submission", original.submission_id, Submission)
             stored.submission_id = replacement
-            tx.put("submission", original.submission_id, stored, application_id)
+            tx.remove_record("submission", original.submission_id)
+            tx.put("submission", replacement, stored, application_id)
 
     status = service.get_submission_status(application_id)
     assert [item.attempt for item in status.submissions] == [1, 2]

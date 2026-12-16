@@ -188,7 +188,8 @@ def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children
     worker = spawned[0][0]
     assert worker[3] == "research-worker"
     assert worker[worker.index("--workspace") + 1] == str(args.workspace)
-    assert "--provider" not in worker and "--source-host" not in worker
+    assert worker[worker.index("--provider") + 1] == args.provider
+    assert worker[worker.index("--source-host") + 1] == args.source_host[0]
     assert spawned[0][1]["pass_fds"] == (int(worker[-1]),)
     assert len(spawned) == {"worker": 1, "backend": 2}.get(failure, 3)
     if len(spawned) > 1:

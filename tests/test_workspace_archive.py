@@ -22,8 +22,10 @@ from study_abroad.application.workspace_archive import (
 
 def workspace(path):
     path.mkdir()
+    from study_abroad.infrastructure.persistence.database import initialize_database
+
+    initialize_database(path / "applications.sqlite3")
     with sqlite3.connect(path / "applications.sqlite3") as db:
-        db.execute("CREATE TABLE workflow_records(kind TEXT, payload TEXT)")
         db.execute("CREATE TABLE synthetic_versions(version INTEGER, body TEXT)")
         db.execute("INSERT INTO synthetic_versions VALUES (3, 'synthetic retained state')")
     return path
@@ -138,17 +140,21 @@ def test_archive_covers_settings_writing_checkpoints_and_excludes_unregistered_d
     tmp_path, monkeypatch
 ):
     source = workspace(tmp_path / "source")
-    for name in (
-        "ai-settings.sqlite3",
-        "writing.sqlite3",
-        "chats/sessions.sqlite3",
-        "chats/checkpoints.sqlite3",
-    ):
-        target = source / name
-        target.parent.mkdir(exist_ok=True)
-        with sqlite3.connect(target) as db:
-            db.execute("CREATE TABLE synthetic_state(version INTEGER)")
-            db.execute("INSERT INTO synthetic_state VALUES(2)")
+    from langgraph.checkpoint.sqlite import SqliteSaver
+    from test_chat_sessions import FIXTURES
+
+    from study_abroad.application.ai_settings import RuntimeSettings
+    from study_abroad.application.chat_runtime import create_chat_runtime
+    from study_abroad.application.writing import Writing
+
+    runtime = create_chat_runtime(workspace=source, provider="fixture", fixtures=FIXTURES)
+    runtime.create("Synthetic archive chat")
+    with RuntimeSettings(runtime)._database():
+        pass
+    with Writing(source).database():
+        pass
+    with SqliteSaver.from_conn_string(str(source / "chats/checkpoints.sqlite3")) as saver:
+        saver.setup()
     (source / ".env").write_text("synthetic file that must not be opened")
     (source / "auth.json").write_text("synthetic excluded authentication placeholder")
     (source / "inbox").mkdir()
@@ -227,9 +233,18 @@ def test_registered_original_checksum_and_version_survive_real_app_restore(tmp_p
 
 def test_missing_registered_original_refuses_backup(tmp_path):
     source = workspace(tmp_path / "source")
-    record = {"relative_path": f"originals/{uuid4()}.pdf", "sha256": "0" * 64, "size": 12}
+    identifier = uuid4()
+    record = {
+        "document_id": str(identifier),
+        "relative_path": f"originals/{uuid4()}.pdf",
+        "sha256": "0" * 64,
+        "size": 12,
+    }
     with sqlite3.connect(source / "applications.sqlite3") as db:
-        db.execute("INSERT INTO workflow_records VALUES ('document', ?)", (json.dumps(record),))
+        db.execute(
+            "INSERT INTO workflow_records(kind, record_id, payload) VALUES ('document', ?, ?)",
+            (identifier.hex, json.dumps(record)),
+        )
     with pytest.raises(ArchiveError, match="registered original"):
         backup(source, tmp_path / "backup.zip", stopped=True)
     assert not (tmp_path / "backup.zip").exists()
@@ -238,7 +253,11 @@ def test_missing_registered_original_refuses_backup(tmp_path):
 def test_invalid_stored_document_metadata_has_a_safe_error(tmp_path):
     source = workspace(tmp_path / "source")
     with sqlite3.connect(source / "applications.sqlite3") as db:
-        db.execute("INSERT INTO workflow_records VALUES ('document', 'broken JSON')")
+        db.execute(
+            "INSERT INTO workflow_records(kind, record_id, payload) "
+            "VALUES ('document', ?, 'broken JSON')",
+            (uuid4().hex,),
+        )
     with pytest.raises(ArchiveError, match="metadata cannot be validated"):
         backup(source, tmp_path / "backup.zip", stopped=True)
     assert not (tmp_path / "backup.zip").exists()

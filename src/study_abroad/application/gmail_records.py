@@ -131,6 +131,7 @@ class MailAssociation(TypedDict):
     revision: int
     application_label: NotRequired[str]
     application_version: NotRequired[int]
+    last_message_subject: NotRequired[str | None]
 
 
 class MailThread(TypedDict):

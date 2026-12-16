@@ -1,4 +1,4 @@
-"""Offline workspace archives, with no dependency on installed application libraries.
+"""Offline workspace archives with validated local storage contracts.
 
 All application clients and workers must be stopped before backup. The launcher
 and this module share a lock, but legacy/manual processes do not all use it.
@@ -80,6 +80,7 @@ DATABASES = frozenset(
         "assessments.sqlite3",
         "chats/sessions.sqlite3",
         "chats/checkpoints.sqlite3",
+        "chats/terminal-activity.sqlite3",
     }
 )
 ORIGINAL = re.compile(r"originals/[a-fA-F0-9-]{36}\.(?:pdf|docx|jpg|jpeg|png)\Z")
@@ -246,19 +247,32 @@ def _digest(path: Path) -> FileDigest:
     return {"size": size, "sha256": digest.hexdigest()}
 
 
-def _connect(path: Path) -> sqlite3.Connection:
-    return sqlite3.connect(path.as_uri() + "?mode=ro", uri=True, timeout=2)
+def _connect(path: Path, *, immutable: bool = False) -> sqlite3.Connection:
+    options = "?mode=ro&immutable=1" if immutable else "?mode=ro"
+    return sqlite3.connect(path.as_uri() + options, uri=True, timeout=2)
 
 
 def _check_database(path: Path) -> None:
     try:
-        with closing(_connect(path)) as db:
+        with closing(_connect(path, immutable=True)) as db:
             if db.execute("PRAGMA quick_check").fetchall() != [("ok",)]:
                 raise ArchiveError("Workspace database integrity check failed.")
             if db.execute("PRAGMA foreign_key_check").fetchone() is not None:
                 raise ArchiveError("Workspace database has broken version or record references.")
     except sqlite3.Error:
         raise ArchiveError("Workspace database cannot be read as SQLite.") from None
+
+
+def _validate_database(path: Path, name: str) -> None:
+    from study_abroad.application.workspace_validation import validate_database
+
+    try:
+        validate_database(path, name)
+    except (ValueError, sqlite3.Error):
+        raise ArchiveError(
+            f"Workspace database {name} has an unsupported schema or invalid saved records; "
+            "repair the original workspace before recovery."
+        ) from None
 
 
 def _snapshot_database(source: Path, destination: Path) -> None:
@@ -310,7 +324,7 @@ def _document_records(
     records: list[tuple[str, JsonValue, bool]] = []
     database = directory / "applications.sqlite3"
     if database.exists():
-        with closing(_connect(database)) as db:
+        with closing(_connect(database, immutable=True)) as db:
             if db.execute(
                 "SELECT 1 FROM sqlite_master WHERE type='table' AND name='workflow_records'"
             ).fetchone():
@@ -374,6 +388,7 @@ def _documents(
     except (sqlite3.Error, json.JSONDecodeError, UnicodeDecodeError):
         raise ArchiveError("Stored document metadata cannot be validated.") from None
     exports: dict[str, tuple[str, int]] = {}
+    originals: set[str] = set()
     for identifier, record, recovery in records:
         if not isinstance(record, dict):
             raise ArchiveError("Invalid stored document metadata.")
@@ -401,6 +416,7 @@ def _documents(
             raise ArchiveError("A document reference has an unsafe original path.")
         else:
             kind = "original"
+            originals.add(name)
         entry = manifest.get(name)
         size = record.get("size")
         if (
@@ -412,11 +428,20 @@ def _documents(
             or entry["size"] != size
         ):
             raise ArchiveError(f"A registered {kind} is missing or its checksum does not match.")
+    orphan_originals = {
+        name for name, entry in manifest.items() if entry["kind"] == "original"
+    } - originals
+    if orphan_originals:
+        raise ArchiveError(
+            "Unreferenced originals need recovery before backup or restore: "
+            + ", ".join(sorted(orphan_originals))
+            + ". Original files were preserved."
+        )
     if exports:
         if "writing.sqlite3" not in manifest:
             raise ArchiveError("A generated export is missing its writing database.")
         try:
-            with closing(_connect(directory / "writing.sqlite3")) as db:
+            with closing(_connect(directory / "writing.sqlite3", immutable=True)) as db:
                 for link in set(exports.values()):
                     if not db.execute(
                         "SELECT 1 FROM revisions JOIN drafts ON drafts.id=revisions.draft_id "
@@ -460,6 +485,9 @@ def backup(workspace: Path | str, archive: Path | str, *, stopped: bool = False)
                 # A crash can publish bytes immediately before rolling back the
                 # workflow row. Only committed exports belong in the archive.
                 del manifest[name]
+            for name, entry in manifest.items():
+                if entry["kind"] == "sqlite":
+                    _validate_database(snapshot / name, name)
             if not manifest:
                 raise ArchiveError("Workspace has no committed state to back up.")
             metadata = {
@@ -595,6 +623,9 @@ def restore(archive: Path | str, destination: Path | str) -> ArchiveReceipt:
                 if entry["kind"] == "sqlite":
                     _check_database(target)
             _documents(staging, files)
+            for name, entry in files.items():
+                if entry["kind"] == "sqlite":
+                    _validate_database(staging / name, name)
             _publish_restore(staging, destination)
     except (
         zipfile.BadZipFile,

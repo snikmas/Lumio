@@ -84,6 +84,7 @@ export const GmailEvidenceSchema = z.object({
 })
 
 export const GmailAssociationSchema = z.object({
+  last_message_subject: z.string().nullable().optional(),
   thread_id: z.string(),
   application_id: z.string(),
   application_label: z.string(),

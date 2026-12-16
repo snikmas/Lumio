@@ -84,9 +84,11 @@ class ResearchJobs:
         *,
         fixtures_dir: Path | str | None = None,
         tasks_factory: Callable[[Path, ResearchConfiguration], PreparationTasks] = compose_tasks,
+        worker_configuration: ResearchConfiguration | None = None,
     ) -> None:
         self.workspace = Path(workspace).resolve()
         self.configuration = configuration
+        self.worker_configuration = worker_configuration
         self.fixtures_dir = Path(fixtures_dir).resolve() if fixtures_dir else None
         self.tasks_factory = tasks_factory
         self.shutdown_requested = False

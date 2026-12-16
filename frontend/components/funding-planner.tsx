@@ -17,6 +17,7 @@ import styles from './funding-planner.module.css'
 
 type Props = {
   searchParams: string
+  subjectFiltered?: boolean
   cards: UniversityCard[]
   entries: Opportunity[]
   countries: string[]
@@ -82,7 +83,7 @@ function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entr
   return {...page, route, uncheckedPages}
 }
 
-function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session}: Props & {
+function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered}: Props & {
   session: ReturnType<typeof useFundingDraft>
 }) {
   const {draft, setDraft, target, setTarget} = session
@@ -102,7 +103,17 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const schools = Array.from(new Map(available.map(item => [item.universityId, item.university])))
   const chosenSchool = available.filter(item => item.universityId === school)
   const candidate = chosenSchool.find(item => item.id === programme)
-  const picks = suggestions(available, limit, cities, firm, countries)
+  const [level, setLevel] = useState('')
+  const [field, setField] = useState('')
+  const levels = Array.from(new Set(available.map(route => route.level).filter(Boolean)))
+  const selectedLevel = degrees.length === 1 ? degrees[0] : level
+  const subject = field.trim().normalize('NFKC').toLowerCase()
+  const scoped = available.filter(route => route.level === selectedLevel &&
+    (subjectFiltered || (subject && route.title.normalize('NFKC').toLowerCase().includes(subject))))
+  const supported = scoped.filter(route => route.linked.length || route.supportedTuition)
+  const picks = supported.length
+    ? suggestions(supported, limit, cities, firm, countries)
+    : scoped.slice(0, 3)
   const current = leads[active]
   const result = current && costResult(current.estimate, limit, Boolean(current.award))
   const update = (lead: Lead) => change({leads: leads.map((item, index) => index === active ? lead : item)})
@@ -195,11 +206,29 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     <details><summary>{copy('Comparison scope and campus matching', '比较范围与校区匹配')}</summary><p>{copy('Destination and degree follow the filters on this page. Menus show the first 20 matches per university plus indexed programmes. Add other matches from the university page. A required campus must match its recorded name.', '目的地与学位使用本页筛选。菜单显示各校前 20 条匹配及已索引项目，其他项目可从大学页面添加。必选校区须与已记录名称匹配。')}</p></details>
     {!busy && !available.length && !live.some(Boolean) && <p className={styles.warning}>{copy('No listings available to compare here. Check campus names or change a preference to see other leads.', '暂无可比较的项目。请核对校区名称或调整偏好。')}</p>}
     {leads.length < 3 && <>
-      <div className={styles.actions}>
-        {!leads.length && <button className={styles.primary} type="button" disabled={busy || !picks.length}
-          onClick={() => add(picks.map(makeLead))}>{copy('Suggest up to 3 routes', '推荐最多三个选项')}</button>}
-        {!leads.length && <span>{copy('We prioritize tuition evidence, city, funding links and upcoming dates.', '优先考虑学费信息、城市、资助关联和临近日期。')}</span>}
-      </div>
+      {!leads.length && <>
+        <div className={styles.fields}>
+          {degrees.length !== 1 && <label>{copy('Degree to compare', '对比学位')}
+            <select value={level} onChange={event=>setLevel(event.target.value)}>
+              <option value="">{copy('Choose a degree', '选择学位')}</option>
+              {levels.map(value=><option key={value} value={value}>{degreeLabels[value] || value}</option>)}
+            </select>
+          </label>}
+          {!subjectFiltered && <label>{copy('Subject or programme name', '专业或项目名称')}
+            <input value={field} maxLength={120} onChange={event=>setField(event.target.value)}/>
+          </label>}
+        </div>
+        {selectedLevel && (subjectFiltered || subject) && !busy && <div className={styles.actions}>
+          {picks.length ? <>
+            <button className={styles.primary} type="button" onClick={() => add(picks.map(makeLead))}>
+              {supported.length ? copy('Compare matching routes', '对比匹配方案') : copy('Compare research leads', '对比待核实线索')}
+            </button>
+            <span>{supported.length
+              ? copy('These programmes have a tuition source or a linked award. Verify all costs and eligibility.', '这些项目有学费来源或关联奖项。请核实全部费用和资格。')
+              : copy('No verified tuition or linked award here. These are the first matching listings in catalogue order. Check official tuition first.', '缺少已核实的学费或关联奖项。以下按目录顺序列出匹配线索，请先核实官方学费。')}</span>
+          </> : <p role="status">{copy('No matching programme in the loaded listings. Search by subject in Explore or choose a route below.', '已加载的列表中暂无匹配项目。可在探索页搜索专业，或在下方自行选择。')}</p>}
+        </div>}
+      </>}
       <details><summary>{copy('Choose a route yourself', '自行选择方案')}</summary><div className={styles.fields}>
         <label>{copy('University to compare', '选择大学')}
           <select value={chosenSchool.length ? school : ''} disabled={busy} onChange={event => change({school: event.target.value, programme: ''})}>

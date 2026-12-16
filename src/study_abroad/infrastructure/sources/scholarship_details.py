@@ -15,6 +15,8 @@ from study_abroad.infrastructure.sources.catalogue_data import identity
 from study_abroad.infrastructure.sources.programme_directory import check_official_urls
 from study_abroad.infrastructure.sources.scholarship_directory import (
     DIRECTORY_HOSTS,
+    ListedScholarship,
+    ScholarshipDirectory,
     read_scholarship_directory,
 )
 
@@ -152,3 +154,36 @@ def validated_details(
             exact_hosts=DIRECTORY_HOSTS.get(row.university_id, frozenset()),
         )
     return rows
+
+
+def scholarship_closing(
+    listing: ListedScholarship | None,
+    detail: ScholarshipDetail | None,
+    indexed: date | None = None,
+) -> date | None:
+    """Only an unambiguous calendar date can be used for this specific listing."""
+    dates = {value for value in (listing.closes_on if listing else None, indexed) if value}
+    if detail:
+        for key in ("application_deadline_iso", "closes_on"):
+            raw = detail.reviewed_facts.get(key)
+            if not isinstance(raw, str) or len(raw) != 10:
+                continue
+            try:
+                parsed = date.fromisoformat(raw)
+            except ValueError:
+                continue
+            if parsed.isoformat() == raw:
+                dates.add(parsed)
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
+def dated_directory(
+    directory: ScholarshipDirectory, details: list[ScholarshipDetail]
+) -> ScholarshipDirectory:
+    by_key = {(d.title, d.url, d.source_url): d for d in details}
+    awards = []
+    for row in directory.awards:
+        detail = by_key.get((row.title, row.url, row.source_url))
+        closing = scholarship_closing(row, detail)
+        awards.append(row.model_copy(update={"closes_on": closing}))
+    return directory.model_copy(update={"awards": awards})

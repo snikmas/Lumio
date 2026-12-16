@@ -40,7 +40,7 @@ export const ProfileFieldsSchema = z.object({
   budget: z.union([z.object({
     amount: z.string(),
     currency: z.string(),
-    period: z.string(),
+    period: z.enum(['year', 'month', 'total']),
   }), z.null()]),
 })
 

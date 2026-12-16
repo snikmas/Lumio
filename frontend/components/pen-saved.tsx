@@ -40,7 +40,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
 }) {
   const byId = new Map(savedItems.map(item => [item.opportunity_id, item]))
   const {saved: leads, loaded, message} = useLeads()
-  const total = counts.all + counts.schools
+  const total = counts.all + counts.schools + leads.length
   const title = kind === 'scholarship' ? copy('Saved scholarships', '收藏的奖学金')
     : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Your shortlist', '收藏')
   const picked = compare.entries.length
@@ -49,12 +49,23 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
     : copy('Compare saved options before starting an application.', '开始申请前，先对比收藏的选项。')
 
   function exportList() {
-    const rows = [['Kind', 'Name', 'Institution', 'Deadline', 'Tuition', 'Length']]
+    const rows = [['Kind', 'Name', 'Institution', 'Deadline', 'Tuition', 'Length', 'Intake', 'Source', 'Source checked', 'Award', 'Award deadline', 'Award source', 'Award checked', 'Campus', 'Degree']]
     for (const item of [...courses, ...awards]) {
       const deadline = nextCatalogueDeadline(item)
-      rows.push([item.kind, item.name, item.target.institution ?? '', deadline?.date ?? '', money(tuitionOf(item)), lengthOf(item) ?? ''])
+      rows.push([item.kind, item.name, item.target.institution ?? '', deadline?.date ?? '',
+        money(tuitionOf(item)), lengthOf(item) ?? '', item.target.intake ?? '', item.target.candidate_url,
+        item.catalogue.checked_at.slice(0, 10), '', '', '', '', item.target.campus ?? '', item.target.qualification ?? ''])
     }
-    const csv = rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n')
+    for (const school of schools) rows.push(['university', school.name, school.name])
+    for (const {route, award, intake} of leads) {
+      rows.push(['browser lead', route.title, route.university, route.deadline, '', '', intake, route.url,
+        route.checked, award?.title ?? '', award?.deadline ?? '', award?.url ?? '', award?.checked ?? '', route.campus, route.level])
+    }
+    const quote = (value: string) => {
+      const text = /^\s*[=+@-]/.test(value) ? "'" + value : value
+      return `"${text.replace(/"/g, '""')}"`
+    }
+    const csv = rows.map(row => rows[0].map((_, index) => quote(row[index] ?? '')).join(',')).join('\r\n')
     const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}))
     const link = document.createElement('a')
     link.href = url
@@ -69,6 +80,8 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
       <div className={styles.headText}>
         <h1>{title}</h1>
         {total > 0 && <p>{sub}</p>}
+        {leads.length > 0 && <p>{copy('Export includes browser leads and sources. Private estimates and notes stay here.',
+          '导出包含浏览器中的线索和来源。个人估算与备注保留在本地。')}</p>}
       </div>
       <div className={styles.headActions}>
         {total > 0 && <button type="button" className={styles.ghost} onClick={exportList}><Download size={13}/>{copy('Export list', '导出列表')}</button>}
@@ -77,7 +90,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
     </header>
 
     <nav className={styles.kinds} aria-label={copy('Saved type', '收藏类型')}>
-      {([['all', copy('All saved', '全部'), total + leads.length],
+      {([['all', copy('All saved', '全部'), total],
         ['programme', copy('Courses', '项目'), counts.programme],
         ['scholarship', copy('Scholarships', '奖学金'), counts.scholarship]] as const).map(([value, label, count]) =>
         <button key={value} type="button" aria-pressed={kind === value} className={styles.kind} onClick={() => onKind(value)}>
@@ -89,7 +102,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
 
     {message && <p role="status">{message}</p>}
     {kind === 'all' && <DeviceLeads saved={leads} onCompare={onExplore}/>}
-    {!loading && (total + leads.length > 0) && kind !== 'all' && !counts[kind] && <div className={styles.status}>
+    {!loading && (total > 0) && kind !== 'all' && !counts[kind] && <div className={styles.status}>
       <p>{kind === 'programme' ? copy('No courses saved yet.', '尚未收藏项目。') : copy('No scholarships saved yet.', '尚未收藏奖学金。')}</p>
       <button type="button" className={styles.ghost} onClick={() => onKind('all')}>{copy('View all saved options', '查看全部收藏')}</button>
     </div>}

@@ -46,7 +46,7 @@ from study_abroad.application.home_journey import application_journey
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.application.workflow import deadline_source_needs_review
-from study_abroad.domain.workflow import Document
+from study_abroad.domain.workflow import Document, PreparationRecord, Submission
 from study_abroad.infrastructure.browser_actions import BrowserActions
 from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
 from study_abroad.infrastructure.private_files import private_directory
@@ -162,8 +162,20 @@ class BrowserWorkspace:
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
             integrity: DocumentIntegrity = {}
+            states = tx.preparations()
+            attempts: dict[UUID, list[Submission]] = {}
+            for attempt in tx.list("submission", Submission):
+                attempts.setdefault(attempt.application_id, []).append(attempt)
             return [
-                application_journey(service, tx, app, integrity=integrity)
+                application_journey(
+                    service,
+                    tx,
+                    app,
+                    states.get(app.application_id)
+                    or PreparationRecord(application_id=app.application_id),
+                    integrity=integrity,
+                    submissions=attempts.get(app.application_id, []),
+                )
                 for app in tx.applications()
             ]
 

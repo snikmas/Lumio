@@ -61,11 +61,11 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           <dl>
             <dt>{copy('Year 1 without award', '首年无资助')}</dt>
             <dd>{result.knownBefore ? (result.complete ? '' : lower) + price(result.before) : unknown}</dd>
-            <dt>{copy('Year 1 if I win', '首年获奖后')}</dt>
-            <dd>{!award ? '—' : result.knownAfter && (result.funded || result.after > 0)
-              ? (result.funded ? '' : lower) + price(result.after) : unknown}</dd>
+            {award && <><dt>{copy('Year 1 if I win', '首年获奖后')}</dt>
+            <dd>{result.knownAfter && (result.funded || result.after > 0)
+              ? (result.funded ? '' : lower) + price(result.after) : unknown}</dd></>}
           </dl>
-          {limit.period === 'total' && <p>{copy('Degree totals', '全学程总额')} · {result.fullBefore === null ? unknown : price(result.fullBefore)} / {result.fullAfter === null ? unknown : price(result.fullAfter)}</p>}
+          {limit.period === 'total' && <p>{copy('Degree totals', '全学程总额')} · {result.fullBefore === null ? unknown : price(result.fullBefore)}{award && <> / {result.fullAfter === null ? unknown : price(result.fullAfter)}</>}</p>}
           {!hasMatch && closest?.index === index && <strong>{copy('Smallest confirmed gap in this comparison', '对比中已算出的最小差额')}</strong>}
           {result.unfundedGap !== null && result.unfundedGap > 0 && award && <p>{copy('Without award, short by ', '未获奖时差额 ')}{price(result.unfundedGap)}</p>}
           {result.gap !== null && result.gap > 0 && <p className={styles.warning}>{copy('Still needed ', '仍需 ')}{price(result.gap)}</p>}
@@ -87,7 +87,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
             {award && <SourceLink name={copy('Award', '奖项')} {...award}/>}
           </div>
           <div className={styles.actions}>
-            <button type="button" aria-pressed={index === active} onClick={() => select(index)}>{copy('Edit costs', '编辑费用')}</button>
+            <button type="button" className={styles.primary} aria-pressed={index === active} onClick={() => select(index)}>{copy('Edit costs', '编辑费用')}</button>
             <button type="button" onClick={() => remove(index)}>{copy('Remove', '移除')}</button>
           </div>
         </section>

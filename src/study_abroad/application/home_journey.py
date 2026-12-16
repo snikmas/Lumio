@@ -40,10 +40,18 @@ def journey_status(
     *,
     unresolved_target: bool,
     ready_for_review: bool,
+    submissions: list[Submission] | None = None,
 ) -> ApplicationJourneyStatus:
     lifecycle = state.lifecycle
     submission = None
-    if lifecycle.institution_receipt:
+    if lifecycle.submission_unknown_at:
+        submission = JourneySubmission(
+            state="outcome_unknown",
+            provenance="applicant_report",
+            receipt=lifecycle.institution_receipt.text if lifecycle.institution_receipt else None,
+            recorded_at=lifecycle.submission_unknown_at,
+        )
+    elif lifecycle.institution_receipt:
         submission = JourneySubmission(
             state="institution_acknowledged",
             provenance="institution_receipt_entered_by_applicant",
@@ -56,15 +64,11 @@ def journey_status(
             provenance="applicant_report",
             recorded_at=lifecycle.applicant_reported_at,
         )
-    elif lifecycle.submission_unknown_at:
-        submission = JourneySubmission(
-            state="outcome_unknown",
-            provenance="applicant_report",
-            recorded_at=lifecycle.submission_unknown_at,
-        )
     else:
         fixture = max(
-            tx.list("submission", Submission, app.application_id),
+            submissions
+            if submissions is not None
+            else tx.list("submission", Submission, app.application_id),
             key=lambda attempt: attempt.attempt,
             default=None,
         )
@@ -77,7 +81,9 @@ def journey_status(
             )
 
     stage: Literal["choose", "prepare", "submit", "waiting", "result"]
-    if lifecycle.result:
+    if lifecycle.submission_unknown_at:
+        stage = "waiting"
+    elif lifecycle.result:
         stage = "result"
     elif (
         lifecycle.institution_receipt
@@ -92,7 +98,7 @@ def journey_status(
 
     return ApplicationJourneyStatus(
         stage=stage,
-        closed=state.archived or lifecycle.result is not None,
+        closed=state.archived or stage == "result",
         applicant_reported=lifecycle.applicant_reported_at is not None,
         submission=submission,
         follow_up_at=lifecycle.follow_up_at,
@@ -110,6 +116,7 @@ def application_journey(
     state: PreparationRecord | None = None,
     *,
     integrity: DocumentIntegrity | None = None,
+    submissions: list[Submission] | None = None,
 ) -> JsonObject:
     integrity = integrity if integrity is not None else {}
     state = state if state is not None else tx.preparation(app.application_id)
@@ -157,7 +164,12 @@ def application_journey(
         ).ready_for_review
     )
     progress = journey_status(
-        tx, app, state, unresolved_target=unresolved_target, ready_for_review=ready_for_review
+        tx,
+        app,
+        state,
+        unresolved_target=unresolved_target,
+        ready_for_review=ready_for_review,
+        submissions=submissions,
     )
     stage = progress.stage
     if stage != "prepare" or state.paused or service._sources_stale(app.draft):
@@ -181,7 +193,7 @@ def application_journey(
                 "text": "Review the application before submitting",
             }
         ]
-    if lifecycle.submission_unknown_at and not lifecycle.applicant_reported_at:
+    if lifecycle.submission_unknown_at:
         tasks = [
             {
                 "kind": "submission_review",
@@ -189,7 +201,7 @@ def application_journey(
                 "text": "Reconcile the uncertain portal submission before retrying",
             }
         ]
-    if stage == "waiting" and lifecycle.document_request:
+    if stage == "waiting" and lifecycle.document_request and not lifecycle.submission_unknown_at:
         tasks.insert(
             0,
             {

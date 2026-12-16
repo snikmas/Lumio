@@ -28,6 +28,7 @@ from study_abroad.infrastructure.sources.programme_directory import (
     read_programme_directory,
 )
 from study_abroad.infrastructure.sources.scholarship_details import (
+    dated_directory,
     public_scholarship_detail,
     read_scholarship_details,
 )
@@ -336,7 +337,7 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
             details = []
             details_status = "unavailable"
         data = (
-            directory.model_dump(mode="json")
+            dated_directory(directory, details).model_dump(mode="json")
             if directory
             else {
                 "sources": [],

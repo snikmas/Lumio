@@ -267,12 +267,12 @@ def get_submission_status(
         if state == "dispatching":
             state = "outcome_unknown"
         lifecycle = tx.preparation(app.application_id).lifecycle
-        if lifecycle.institution_receipt:
+        if lifecycle.submission_unknown_at:
+            state = "outcome_unknown"
+        elif lifecycle.institution_receipt:
             state = "institution_acknowledged"
         elif lifecycle.applicant_reported_at:
             state = "applicant_reported"
-        elif lifecycle.submission_unknown_at:
-            state = "outcome_unknown"
         return SubmissionStatus(
             application_id=app.application_id, submissions=submissions, state=state
         )

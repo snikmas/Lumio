@@ -243,7 +243,8 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
   return <>{link}<OriginalPublicName record={programme}/>
     <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
     {scope && <p><strong>{scope}</strong></p>}
-    {!indexed && source && onPrepareSource && <button type="button" className="outline-button"
+    {programme.intake && <span>{programme.intake}</span>}
+    {!indexed && !programme.preparation_route && source && onPrepareSource && <button type="button" className="outline-button"
       aria-label={copy(`Prepare from source: ${programme.name}`, `从来源开始准备：${programme.name}`)}
       onClick={event => onPrepareSource({title: programme.name, url: source,
         levels: programme.levels, campus: programme.campus, source_key: programme.source_key, opportunity_id: id,

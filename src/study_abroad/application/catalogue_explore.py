@@ -34,6 +34,7 @@ from study_abroad.application.catalogue_matching import (
     subject_key,
     subject_matches,
 )
+from study_abroad.application.prepared_programme import prepared_programme
 from study_abroad.application.programme_filters import filter_values, programme_languages
 from study_abroad.application.support_views import (
     CatalogueSourceFailure,
@@ -53,6 +54,7 @@ from study_abroad.infrastructure.sources.programme_directory import (
 from study_abroad.infrastructure.sources.scholarship_details import (
     ScholarshipDetail,
     public_scholarship_detail,
+    scholarship_closing,
 )
 from study_abroad.infrastructure.sources.scholarship_details import (
     validated_details as read_scholarship_details,
@@ -269,6 +271,8 @@ def _university_groups(
             directory = ProgrammeDirectory(sources=[], programmes=[])
             directory_count = None
         rows = list(_programme_rows(_SnapshotKey(directory)))
+        if route := prepared_programme(university_id):
+            rows.insert(0, (route, "Computer Science", (route["intake"],), ("Chinese", "English")))
         # An explicitly restricted directory route must retain that restriction even
         # if an indexed opportunity uses the same official link and degree.
         directory_indices = {
@@ -481,15 +485,7 @@ class _AwardMatch(NamedTuple):
 
     @property
     def closing(self) -> date | None:
-        if self.listing and self.listing.closes_on:
-            return self.listing.closes_on
-        raw = self.detail.reviewed_facts.get("application_deadline_iso") if self.detail else None
-        if isinstance(raw, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", raw):
-            try:
-                return date.fromisoformat(raw)
-            except ValueError:
-                return self.deadline
-        return self.deadline
+        return scholarship_closing(self.listing, self.detail, self.deadline)
 
     @property
     def levels(self) -> frozenset[str]:

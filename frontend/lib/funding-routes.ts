@@ -48,7 +48,7 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
     const included = new Set(programmes.map(row => row.opportunity_id))
     const additional = indexed.filter(entry => !included.has(entry.opportunity_id)).map(entry => ({
       name: entry.name, opportunity_id: entry.opportunity_id, url: entry.target.candidate_url,
-      levels: entry.target.qualification ? [entry.target.qualification] : [], source_key: null,
+      intake: entry.target.intake, levels: entry.target.qualification ? [entry.target.qualification] : [], source_key: null,
       source_url: null, campus_aliases: match.indexed_campus_aliases?.[entry.opportunity_id], applicant_scope: null, checked_on: null, admissions_note: null, campus: entry.target.campus,
     }))
     for (const row of [...programmes, ...additional]) {
@@ -72,7 +72,7 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
         && fee.money.amount != null))
       for (const level of row.levels.length ? row.levels : ['']) {
         if (degrees.length && !degrees.includes(level)) continue
-        const intake = indexedRow?.target.intake || ''
+        const intake = indexedRow?.target.intake || row.intake || ''
         const title = indexedRow?.name || row.name
         const id = JSON.stringify([university.university_id, row.opportunity_id, title, level, campus, intake,
           indexedRow ? null : row.source_key, url])
@@ -106,8 +106,16 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
     const id = identity(row)
     const detail = details.get(detailKey(row))
     const facts = detail?.reviewed_facts
-    const reviewedDate = calendarDate.safeParse(facts?.application_deadline_iso)
-    const close = row.closes_on || (reviewedDate.success ? reviewedDate.data : null)
+    const linked = matches.get(id)
+    const dates = new Set([row.closes_on, facts?.application_deadline_iso, facts?.closes_on, linked?.deadline].flatMap(value => {
+      const parsed = calendarDate.safeParse(value)
+      return parsed.success ? [parsed.data] : []
+    }))
+    if (dates.size > 1) {
+      blocked.add(id)
+      continue
+    }
+    const close = Array.from(dates)[0]
     const excludedYear = row.not_expected_for_new_entrants_in?.match(/20\d{2}/)?.[0]
     const level = awardLevel(row.title + ' ' + (row.title_en ?? ''))
     if (row.applicant_scope || row.destination_is_external || detail?.destination_is_external || !publicHttps(row.url)
@@ -119,7 +127,6 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
       blocked.add(id)
       continue
     }
-    const linked = matches.get(id)
     const terms = [...(linked?.terms ?? []), row.scope_note, detail?.scope_note,
       ...[facts?.benefit, facts?.eligibility, facts?.application_route, facts?.selection_basis]
         .filter((text): text is string => typeof text === 'string'),

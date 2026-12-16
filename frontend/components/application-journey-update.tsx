@@ -19,7 +19,7 @@ type Operation = keyof typeof operations
 function recordedValue(row: HomeJourneyApplication, operation: Operation) {
   switch (operation) {
     case 'applicant_reported': return row.applicant_reported
-    case 'institution_acknowledged': return row.submission?.state === 'institution_acknowledged' ? row.submission.receipt ?? '' : ''
+    case 'institution_acknowledged': return row.submission?.provenance==='fixture'?'':row.submission?.receipt ?? ''
     case 'document_request': return row.document_request?.text ?? ''
     case 'follow_up': return row.follow_up_at ?? ''
     case 'result': return row.result?.text ?? ''
@@ -91,6 +91,12 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     <h3 id={heading}>{t('记录申请进展')}</h3>
     {busy && !row && <p role="status">{en ? 'Loading progress…' : '正在读取申请进展…'}</p>}
     {row && <fieldset disabled={busy}>
+      {row.submission?.state==='outcome_unknown'&&<p role="status">{en
+        ? 'The submission outcome is unknown. Check the original handoff before retrying. A manual update does not resolve that attempt.'
+        : '提交结果待核实。重试前请核对原交接记录。手动更新无法确认该次提交结果。'}</p>}
+      {operation==='result'&&<p>{en
+        ? 'Enter a final decision only. It closes this application after any uncertain submission is resolved. For an interview or a request for documents, record a follow-up or document request.'
+        : '仅填写最终决定。核实待确认的提交后，申请将关闭。面试或补件请记录跟进日期或补充材料请求。'}</p>}
       <label htmlFor={typeId}>{t('记录类型')}</label><select id={typeId} value={operation} onChange={event => choose(event.target.value as Operation, row)}>
         {Object.entries(operations).map(([key, label]) => <option key={key} value={key} disabled={((key === 'follow_up'&&!row.follow_up_at)||(key === 'document_request'&&!row.document_request))&&!row.applicant_reported&&row.submission?.state!=='institution_acknowledged'}>{key==='document_request'?(en?'Document request':label):t(label)}</option>)}
       </select>

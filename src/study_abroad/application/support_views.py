@@ -211,6 +211,8 @@ type PortalReviewResult = OperationResult[PortalReviewData]
 
 
 class ProgrammeView(TypedDict):
+    intake: NotRequired[str]
+    preparation_route: NotRequired[str]
     name: str
     name_en: str | None
     name_zh: str | None
@@ -440,7 +442,8 @@ class AssessmentRecord(TypedDict):
     reader_runs: NotRequired[list[ReaderRun]]
     assessment_id: str
     kind: Literal["matches", "profile_review", "writing_review", "writing_outline"]
-    status: str
+    status: Literal["preview", "running", "cancelled", "succeeded", "failed", "interrupted"]
+    dispatch_count: NotRequired[int]
     route: str
     fingerprint: str
     inputs: AssessmentInputs

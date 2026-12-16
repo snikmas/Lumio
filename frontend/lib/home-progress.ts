@@ -71,7 +71,7 @@ export function homeDates(applications: HomeJourneyApplication[], plans: HomePla
     const dates: HomeDate[] = []
     const deadline=plan?.deadline?calendarDay(plan.deadline):null
     const followUp=app.follow_up_at?calendarDay(app.follow_up_at):null
-    if (plan && deadline) dates.push({applicationId:app.application_id,name,date:deadline,kind:'application',
+    if (plan && deadline && app.stage!=='waiting') dates.push({applicationId:app.application_id,name,date:deadline,kind:'application',
       confirmed:plan.version===app.version&&!plan.deadline_needs_review&&!plan.deadline_source_needs_review,timezone:plan.deadline_timezone ?? null,recordedAt:plan.deadline,passed:plan.deadline_passed??false})
     if (followUp) dates.push({applicationId:app.application_id,name,date:followUp,kind:'follow_up',confirmed:true,timezone:null,recordedAt:null,passed:false})
     return dates

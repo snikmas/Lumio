@@ -201,3 +201,24 @@ test('a narrower query preserves the indexed identity, restrictions and bilingua
   const restricted={title:'  Harbour  Tuition Discount ',url:F.award.target.candidate_url,applicant_scope:'domestic_only'}
   assert.deepEqual(directoryAwards(broad,{awards:[restricted]},today,'2027'),[])
 })
+
+test('a known intake survives a year filter without lending it to another route',()=>{
+  const programme={name:'Computer Science and Technology',levels:['master'],intake:'2027',url:'https://test.invalid/computing',source_key:'verified'}
+  const cards=universityCards([{...match,matching_programmes:[programme,{...programme,name:'Other',intake:undefined}]}],[])
+  const filters={today,closing:0,maxTuition:null,intake:['2027'],sort:'az'}
+  const selected=filterUniversityCards(cards,filters)
+  assert.deepEqual(selected[0].programmes,[programme])
+  assert.equal(routeChoices(selected,[],['master'],today)[0].intake,'2027')
+  assert.equal(filterUniversityCards(cards,{...filters,intake:['2028']}).length,0)
+  assert.equal(filterUniversityCards(cards,{...filters,maxTuition:5000}).length,0)
+})
+
+test('a reviewed closes_on is date-only, exact to an award and conservative on conflicts',()=>{
+  const award={title:'University Award',url:'https://test.invalid/award',source_url:'https://test.invalid/awards'}
+  const details=[{...award,reviewed_facts:{closes_on:'2027-04-20'}}]
+  const check=(date,row=award)=>directoryAwards({...route,linked:[]},{awards:[row],details},date,'2027')
+  for (const date of ['2027-04-19','2027-04-20'])assert.equal(check(date)[0].deadline,'2027-04-20')
+  assert.equal(check('2027-04-21').length,0)
+  assert.equal(check(today,{...award,closes_on:'2027-05-31'}).length,0)
+  assert.equal(check(today,{...award,url:'https://test.invalid/other'})[0].deadline,'')
+})

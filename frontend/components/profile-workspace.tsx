@@ -562,7 +562,10 @@ function BudgetFields({budget, onChange}: {
     <label>{t("币种")}<select value={budget.currency} onChange={event => onChange({...budget, currency: event.target.value})}>
       {[...new Set([...currencies, budget.currency])].map(currency => <option key={currency}>{currency}</option>)}
     </select></label>
-    <label>{t("预算周期")}<select value={budget.period} onChange={event => onChange({...budget, period: event.target.value})}>
+    <label>{t("预算周期")}<select value={budget.period} onChange={event => {
+      const period = event.target.value
+      if (period === 'month' || period === 'year' || period === 'total') onChange({...budget, period})
+    }}>
       {Object.entries(budgetPeriods).map(([period, label]) => <option key={period} value={period}>{label}</option>)}
     </select></label>
   </div>

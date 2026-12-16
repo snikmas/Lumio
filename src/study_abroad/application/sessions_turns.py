@@ -11,9 +11,11 @@ from uuid import UUID
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 from langgraph.errors import GraphRecursionError
 from langgraph.graph.state import CompiledStateGraph
+from pydantic import ValidationError
 
 from study_abroad.agent.chat import ChatError, ChatState
 from study_abroad.application.diagnostics import report_unexpected
+from study_abroad.application.file_review import FileReview
 from study_abroad.application.session_views import (
     ChatView,
     retained_state,
@@ -39,6 +41,7 @@ def send(
     catalogue_reference: object = None,
     reply_language: str | None = None,
     message_id: str | None = None,
+    file_review: FileReview | JsonObject | None = None,
 ) -> ChatView:
     if message_id is not None:
         try:
@@ -49,6 +52,28 @@ def send(
             raise ChatError("invalid_message_id", "A message ID must be a UUID.") from None
     if not isinstance(message, str) or not 1 <= len(message.strip()) <= 20_000:
         raise ChatError("invalid_message", "A message must contain 1 to 20000 characters.")
+    if file_review is not None:
+        from study_abroad.application.sessions_file_review import send_file_review
+
+        if catalogue_reference is not None:
+            raise ChatError(
+                "invalid_request", "File questions cannot also carry catalogue context."
+            )
+        try:
+            review = FileReview.model_validate(file_review)
+        except ValidationError:
+            raise ChatError(
+                "invalid_request", "Approve 1 to 3 exact file versions for this question."
+            ) from None
+        return send_file_review(
+            self,
+            identifier,
+            message,
+            review,
+            expected_context=expected_context,
+            reply_language=reply_language,
+            message_id=message_id,
+        )
     with (
         self.tracing.turn(identifier, inputs={"messages": [{"role": "user", "content": message}]})
         if self.tracing

@@ -325,6 +325,13 @@ def build_chat_graph(
         return result
 
     def call_model(state: ChatState, config: RunnableConfig) -> ChatUpdate:
+        # File questions and answers remain visible locally. One-question consent
+        # never authorizes resending either side or its file references later.
+        state = {**state, "messages": [
+            message for message in state["messages"]
+            if not (message.additional_kwargs.get("file_review_once")
+                    or message.additional_kwargs.get("file_review"))
+        ]}
         with trace_step("agent.decision") as trace:
             if trace.capture_content:
                 trace.input({"messages": convert_to_openai_messages(state["messages"])})

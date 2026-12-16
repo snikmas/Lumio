@@ -5,9 +5,11 @@ import type * as responses from './response-schemas'
 import type { Chat } from './workspace-api'
 
 export type CatalogueReference = {opportunity_id: string; label: string; filters: Partial<CatalogueFilters>}
+export type AssistantFile = {document_id: string; version: number; name: string}
+export type FileReview = {files: readonly AssistantFile[]; route: string}
 
 export type AssistantIntent =
-  | {operation: 'message'; language: Language; message: string; draft?: string; reference: CatalogueReference | null}
+  | {operation: 'message'; language: Language; message: string; draft?: string; reference: CatalogueReference | null; review?: FileReview}
   | {operation: 'continue'; draft?: string}
   | {operation: 'consent'}
 

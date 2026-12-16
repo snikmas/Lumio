@@ -45,6 +45,7 @@ from study_abroad.application.errors import (
     ApplicationStorageError,
     RecordNotFound,
 )
+from study_abroad.application.file_review import FileReview
 from study_abroad.application.home_journey import update_lifecycle
 from study_abroad.application.sessions import ChatSessions
 from study_abroad.domain.academic_display import academic_names
@@ -118,6 +119,7 @@ class ChatAction(Input):
     message: str | None = Field(default=None, min_length=1, max_length=20000)
     reply_language: Literal["en", "zh-CN"] | None = None
     catalogue_reference: CatalogueReference | None = None
+    file_review: FileReview | None = None
     application_id: UUID | None = None
     preparation_operation: (
         Literal["start", "activate", "answer", "retry", "save", "revise", "continue", "refresh"]
@@ -564,6 +566,10 @@ def create_browser_app(
             payload.pop("catalogue_reference")
         elif operation != "message":
             raise ChatError("invalid_catalogue_reference", "Only messages carry catalogue context.")
+        if body.file_review is None:
+            payload.pop("file_review")
+        elif operation != "message":
+            raise ChatError("invalid_request", "Only messages carry one-question file approval.")
         if operation == "message" and body.message is None:
             raise ChatError("invalid_message", "Supply a message.")
         if operation == "select" and body.application_id is None:

@@ -99,6 +99,8 @@ class PortalReference(TypedDict):
 
 class BrowserMessageMetadata(TypedDict, total=False):
     preference_review: PreferenceReview
+    file_review: JsonObject
+    file_review_once: bool
     created_at: str
     citations: JsonValue
     portal_review_result: bool
@@ -115,6 +117,7 @@ class BrowserMessageData(TypedDict, total=False):
 
 
 class BrowserChatMessage(TypedDict):
+    file_review: NotRequired[JsonObject]
     role: str
     text: str
     id: str | None
@@ -156,6 +159,7 @@ class BrowserChatAction(TypedDict):
     arguments: NotRequired[JsonObject]
     message: NotRequired[str | None]
     catalogue_reference: NotRequired[JsonObject | None]
+    file_review: NotRequired[JsonObject | None]
     reply_language: NotRequired[Literal["zh-CN", "en"] | None]
     application_id: NotRequired[str | None]
     operation: NotRequired[str | None]

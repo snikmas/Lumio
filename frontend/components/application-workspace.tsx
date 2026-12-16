@@ -495,7 +495,7 @@ export default function ApplicationWorkspace() {
         if(!open&&!assistantOpener.current)assistantOpener.current=assistantLauncher.current
         setAssistantOpen(open)
       }}
-        layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue} onAttach={()=>{if(changePage('文档')&&modalOpen)dismissAssistantForNavigation()}}
+        layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue}
         onOpenApplication={(applicationId,portalReview)=>{
           if(portalReview&&portalReview.application_id!==applicationId)return
           const opened=portalReview?openApplication('records',applicationId,{kind:'portal_review',reference:{...portalReview}}):openApplicationRecord(applicationId)

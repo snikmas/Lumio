@@ -427,6 +427,14 @@ test('Selected portrait moves between launcher and Wren header beside one contex
       }
     }
     await checkPortrait(header)
+    await checkPortrait(page.locator('.assistant-messages').locator(portrait))
+    assert.equal(await page.locator('#agent-chat-panel img[src*="/ember/wren.svg"]').count(),0)
+    await button(page,'Add a file').click()
+    await button(page,'Upload a file').waitFor()
+    await button(page,'Choose from my documents').click()
+    await page.getByText('No saved files yet. Upload a file to begin.').waitFor()
+    await page.keyboard.press('Escape')
+    await page.locator('#assistant-input').waitFor()
     assert.equal(await launcher.count(),0)
     await button(page,'Minimize Wren').click()
     await checkPortrait(launcher.locator(portrait))

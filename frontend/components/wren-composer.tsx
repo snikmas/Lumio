@@ -4,6 +4,7 @@ import {useEffect, useLayoutEffect, useRef, useState, type RefObject} from 'reac
 import {ArrowUp, Check, ChevronLeft, ChevronRight, FileText, FolderOpen, Plus, Upload, X} from 'lucide-react'
 import {currentLanguage} from '@/lib/language'
 import {api, ApiError, modelChoice} from '@/lib/workspace-api'
+import {useWrenUpload} from '@/lib/use-wren-upload'
 import * as responses from '@/lib/response-schemas'
 import type {Workspace} from '@/lib/use-workspace'
 import type {AssistantFile as FileChoice} from '@/lib/workspace-assistant-types'
@@ -46,21 +47,30 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   const [libraryFailed, setLibraryFailed] = useState(false)
   const [reload, setReload] = useState(0)
   const [notice, setNotice] = useState('')
-  const [uploading, setUploading] = useState(false)
   const [permission, setPermission] = useState<Permission | null>(null)
   const dock = useRef<HTMLDivElement>(null)
   const plus = useRef<HTMLButtonElement>(null)
   const uploadInput = useRef<HTMLInputElement>(null)
   const dialog = useRef<HTMLDialogElement>(null)
-  const cancel = useRef<HTMLButtonElement>(null)
-  const uploadLock = useRef(false)
-  const chatIdentity = useRef(w.chatId)
-  chatIdentity.current = w.chatId
+  const permissionHeading = useRef<HTMLHeadingElement>(null)
+  const picker = useRef<HTMLElement>(null)
+  const permissionTrigger = useRef<HTMLElement | null>(null)
   const route = w.chat?.route ?? w.aiSettings?.route ?? w.connection?.route
   const model = modelChoice(w.aiSettings, route)
   const local = route === 'fixture'
   const files = w.assistantFiles
-  const locked = !open || blocked || approvalOpen || uploading
+  const uploadRecovery = useWrenUpload(w, saved => {
+    if (/\.(pdf|docx)$/i.test(saved.filename) && files.length < 3) {
+      w.setAssistantFiles([...files.filter(file => file.document_id !== saved.document_id), {
+        document_id: saved.document_id, version: saved.version, name: saved.display_name || saved.filename,
+      }])
+      setNotice(copy('Saved locally and selected for this message. Text PDFs and DOCX only. Scans cannot be read.',
+        '已保存在本机并选入本条消息。仅支持文字 PDF 和 DOCX，无法读取扫描件。'))
+    } else setNotice(copy('Saved in Documents. Choose up to 3 text PDFs or DOCX for review. Images and scans are unsupported.',
+      '已保存到文档库。每条消息可选择最多 3 个文字 PDF 或 DOCX；暂不支持图片和扫描件。'))
+  }, setNotice)
+  const uploading = uploadRecovery.uploading
+  const locked = !open || blocked || approvalOpen || uploading || Boolean(uploadRecovery.pending)
   const contextKey = JSON.stringify([w.chatId, w.chat?.context_revision, route, w.assistantDraft,
     files, w.assistantReference, model?.provider, model?.model])
   const permissionCurrent = permission?.key === contextKey
@@ -80,6 +90,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
 
   useLayoutEffect(() => {
     if (!menu) return
+    picker.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
     function position() {
       const element = dock.current
       if (!element) return
@@ -136,11 +147,13 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     }
     position()
     element.showModal()
-    cancel.current?.focus()
+    permissionHeading.current?.focus({preventScroll: true})
+    element.scrollTop = 0
     window.addEventListener('resize', position)
     return () => {
       window.removeEventListener('resize', position)
       element.close()
+      permissionTrigger.current?.focus({preventScroll: true})
     }
   }, [permission])
 
@@ -174,40 +187,14 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   }
 
   function upload(file: File) {
-    if (locked || uploadLock.current) return
     if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || !file.size || file.size > MAX_BYTES) {
       setNotice(copy('Choose a nonempty PDF, DOCX, JPEG or PNG up to 20 MiB.',
         '请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。'))
       return
     }
-    uploadLock.current = true
-    setUploading(true)
     setMenu(null)
     setNotice('')
-    const actionId = crypto.randomUUID()
-    const owner = w.chatId
-    void w.execute(async () => {
-      const saved = await api('/documents', responses.DocumentSchema, {
-        method: 'POST', body: file, headers: {
-          'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
-          'X-Document-Kind': 'other', 'X-Action-ID': actionId,
-        },
-      })
-      if (chatIdentity.current !== owner) return
-      if (/\.(pdf|docx)$/i.test(saved.filename) && files.length < 3) {
-        w.setAssistantFiles([...files, {document_id: saved.document_id, version: saved.version,
-          name: saved.display_name || saved.filename}])
-        setNotice(copy('Saved locally and selected for this message. Text PDFs and DOCX only. Scans cannot be read.',
-          '已保存在本机并选入本条消息。仅支持文字 PDF 和 DOCX，无法读取扫描件。'))
-      } else {
-        setNotice(copy('Saved in Documents. Choose up to 3 text PDFs or DOCX for review. Images and scans are unsupported.',
-          '已保存到文档库。每条消息可选择最多 3 个文字 PDF 或 DOCX；暂不支持图片和扫描件。'))
-      }
-    }).then(() => {
-      uploadLock.current = false
-      setUploading(false)
-      plus.current?.focus()
-    })
+    void uploadRecovery.upload(file)
   }
 
   function submit() {
@@ -218,6 +205,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     }
     if (!canReview || !route) return
     setMenu(null)
+    permissionTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : composer.current
     setPermission({key: contextKey, files: files.map(file => ({...file})),
       text: w.assistantDraft.trim() ? w.assistantDraft : copy('Review the selected files.', '审阅所选文件。'),
       route, provider: local ? copy('Local sample', '本地示例') : model?.provider ?? '',
@@ -231,7 +219,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       closeMenu()
     }
   }}>
-    {menu && <section id="assistant-file-menu" className={styles.popover}
+    {menu && <section ref={picker} id="assistant-file-menu" className={styles.popover}
       aria-label={menu === 'docs' ? copy('My documents', '我的文档') : copy('Add a file', '添加文件')}>
       {menu === 'main' ? <>
         <button type="button" className={styles.row} disabled={locked} onClick={() => uploadInput.current?.click()}>
@@ -240,8 +228,8 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
         <button type="button" className={styles.row} disabled={locked} onClick={() => setMenu('docs')}>
           <FolderOpen size={18} aria-hidden/><span>{copy('Choose from my documents', '从我的文档选择')}</span><ChevronRight size={15} aria-hidden/>
         </button>
-        <p className={styles.note}>{copy('Uploads stay in your local Documents library. Wren needs separate permission to read them.',
-          '上传的文件保存在本机文档库。小渡读取文件需要单独授权。')}</p>
+        <p className={styles.note}>{copy('Originals remain in your local Documents library even if you decline or stop a review. Backups may keep copies. Wren needs separate permission to read them.',
+          '即使拒绝或停止审阅，原件仍保留在本机文档库，备份中也可能保留副本。小渡读取文件需要单独授权。')}</p>
       </> : <>
         <div className={styles.menuHeader}>
           <button type="button" className={styles.circle} onClick={() => setMenu('main')} aria-label={copy('Back', '返回')}><ChevronLeft size={17} aria-hidden/></button>
@@ -303,8 +291,23 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
           aria-label={copy('Send message', '发送消息')}><ArrowUp size={20} aria-hidden/></button>
       </div>
     </form>
+    {uploadRecovery.pending && <section className={styles.status} aria-label={copy('Upload recovery', '上传恢复')}>
+      <p role="status">{copy('Local upload awaiting confirmation; no file review was requested.', '本地上传尚待确认；尚未请求文件审阅。')} {uploadRecovery.pending.name}</p>
+      <p>{copy('Action ID', '操作编号')}: {uploadRecovery.pending.id}</p>
+      {w.error && <p role="alert">{w.error}</p>}
+      <button type="button" className={styles.textButton} disabled={w.busy || uploading} onClick={()=>void w.refresh()}>{copy('Check saved documents', '检查已保存文档')}</button>
+      {uploadRecovery.retryAvailable ? <button type="button" className={styles.textButton} disabled={w.busy || uploading} onClick={()=>void uploadRecovery.retry()}>{copy('Recover this upload', '恢复本次上传')}</button>
+        : <label>{copy('Reselect the same file to recover the same action', '重新选择同一文件以恢复同一操作')}<input type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={w.busy || uploading || w.uncertain} onChange={event=>{
+          const file=event.target.files?.[0]
+          event.target.value=''
+          if(file)upload(file)
+        }}/></label>}
+      <button type="button" className={styles.textButton} disabled={w.busy || uploading || (w.uncertain && !uploadRecovery.retryAvailable)} onClick={uploadRecovery.leave}>{copy('Keep saved files and end this recovery', '保留已保存文件并结束此次恢复')}</button>
+      <p>{copy('Recovery uses the same action ID and file bytes to avoid another document. Your original stays local, including after a declined review.', '恢复会使用相同操作编号和文件内容，避免新增文档。即使拒绝审阅，原件也仍保留在本机。')}</p>
+    </section>}
     {uploading && <p className={styles.status} role="status">{copy('Saving in your local Documents library…', '正在保存到本机文档库…')}</p>}
     {notice && <p className={styles.status} role="status">{notice}</p>}
+    {files.length > 0 && <p className={styles.status}>{copy('Removing a selection keeps the original in local Documents. Review delivery, if attempted, is shown in the conversation.', '移除选择不会删除本机文档库中的原件。如已尝试审阅，请查看对话中的发送状态。')}</p>}
     {files.length > 0 && hasReference && <p className={styles.status} role="status">{copy(
       'Remove the catalogue reference above before reviewing files. File review uses only your question and selected file text.',
       '审阅文件前请先移除上方的目录参考。文件审阅仅使用你的问题和已选文件的文字。')}</p>}
@@ -313,7 +316,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       '请先读取确切的服务商和模型，再授权文件处理。已保留所选文件。')}</p>}
     {permission && <dialog ref={dialog} className={styles.permission} aria-labelledby="assistant-file-permission-title"
       onCancel={event => {event.preventDefault(); setPermission(null)}} onKeyDown={event => event.stopPropagation()}>
-      <h3 id="assistant-file-permission-title">{copy('Let Wren read these files?', '允许小渡读取这些文件？')}</h3>
+      <h3 ref={permissionHeading} tabIndex={-1} id="assistant-file-permission-title">{copy('Let Wren read these files?', '允许小渡读取这些文件？')}</h3>
       <p>{copy('Only for this message. Your application documents stay unchanged.', '仅用于本条消息。申请中的文档保持不变。')}</p>
       <ul className={styles.receipt}>{permission.files.map(file => <li key={`${file.document_id}:${file.version}`}>
         <FileText size={16} aria-hidden/><span>{file.name} · v{file.version}</span>
@@ -321,7 +324,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       <dl className={styles.details}>
         <dt>{copy('Provider', '服务商')}</dt><dd>{permission.provider}</dd>
         <dt>{copy('Model', '模型')}</dt><dd>{permission.model}</dd>
-        <dt>{copy('Purpose', '用途')}</dt><dd>{permission.text.trim() || copy('Review the selected files.', '审阅所选文件。')}</dd>
+        <dt>{copy('Purpose', '用途')}</dt><dd>{permission.text.length <= 180 ? permission.text : <details className={styles.question}><summary>{copy('Review selected files · show full question', '审阅所选文件 · 查看完整问题')}</summary><p tabIndex={0}>{permission.text.trim() || copy('Review the selected files.', '审阅所选文件。')}</p></details>}</dd>
       </dl>
       <p>{permission.local ? copy('This is a local sample. No file text is sent to a cloud provider.',
         '这是本地示例，不会向云端服务商发送文件文字。') : copy(
@@ -330,12 +333,12 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       <p>{permission.local ? copy('One local review. No cloud request is made.', '仅进行一次本地示例审阅，不会发起云端请求。') : copy(
         'One review. Lumio won’t retry. The provider may retry the connection during that request.',
         '仅审阅一次。Lumio 不会重试，服务商可能在该次请求中重试连接。')}</p>
-      <p>{copy('Your question and reply stay in this chat. This grants no access for later messages.',
-        '问题和回复保存在本对话中。此授权不适用于后续消息。')}</p>
+      <p>{copy('Your question and reply stay in this chat. Originals and consent records stay locally; backups may retain copies. Closing or stopping does not delete them or recall text already sent. This grants no access for later messages.',
+        '问题和回复保存在本对话中。原件和授权记录保留在本机，备份也可能保留副本。关闭或停止不会删除记录，也无法收回已经发送的文字。此授权不适用于后续消息。')}</p>
       <p>{copy('This review uses only your current question and the selected file text. Earlier messages and the selected application are not included.',
         '此次审阅仅使用当前问题和所选文件的文字，不包含历史消息或已选申请的信息。')}</p>
       <div className={styles.confirmActions}>
-        <button type="button" className={styles.textButton} ref={cancel} onClick={() => setPermission(null)}>{copy('Go back', '返回')}</button>
+        <button type="button" className={styles.textButton} onClick={() => setPermission(null)}>{copy('Go back', '返回')}</button>
         <button type="button" className={styles.allow} disabled={locked || !permissionCurrent} onClick={() => {
           if (locked || !permissionCurrent) return
           setPermission(null)

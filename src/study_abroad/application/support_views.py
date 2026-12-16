@@ -101,6 +101,7 @@ class BrowserMessageMetadata(TypedDict, total=False):
     preference_review: PreferenceReview
     file_review: JsonObject
     file_review_once: bool
+    file_review_question_id: str
     created_at: str
     citations: JsonValue
     portal_review_result: bool
@@ -118,6 +119,7 @@ class BrowserMessageData(TypedDict, total=False):
 
 class BrowserChatMessage(TypedDict):
     file_review: NotRequired[JsonObject]
+    file_review_reply_retained: NotRequired[bool]
     role: str
     text: str
     id: str | None
@@ -211,6 +213,8 @@ type PortalReviewResult = OperationResult[PortalReviewData]
 
 
 class ProgrammeView(TypedDict):
+    intake: NotRequired[str]
+    preparation_route: NotRequired[str]
     name: str
     name_en: str | None
     name_zh: str | None
@@ -440,7 +444,8 @@ class AssessmentRecord(TypedDict):
     reader_runs: NotRequired[list[ReaderRun]]
     assessment_id: str
     kind: Literal["matches", "profile_review", "writing_review", "writing_outline"]
-    status: str
+    status: Literal["preview", "running", "cancelled", "succeeded", "failed", "interrupted"]
+    dispatch_count: NotRequired[int]
     route: str
     fingerprint: str
     inputs: AssessmentInputs

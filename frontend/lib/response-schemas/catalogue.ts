@@ -327,6 +327,8 @@ export const SavedUniversitySchema = z.object({
 export const UniversityRemovedSchema = z.object({university_id: z.string(), saved: z.literal(false)})
 
 export const ExploreProgrammeSchema = z.object({
+  intake: z.string().optional(),
+  preparation_route: z.string().optional(),
   campus_aliases: z.array(z.string()).optional(),
   campus: z.string().nullable().optional(),
   name: z.string(),

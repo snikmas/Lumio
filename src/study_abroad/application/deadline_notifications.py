@@ -254,11 +254,19 @@ class DeadlineNotifications:
         state = tx.maybe("preparation", app.application_id, PreparationRecord)
         if state is None or state.archived or state.deadline is None or state.deadline_needs_review:
             return
+        lifecycle = state.lifecycle
+        if (
+            lifecycle.result
+            or lifecycle.applicant_reported_at
+            or lifecycle.institution_receipt
+            or lifecycle.submission_unknown_at
+        ):
+            return
         source = next(
             (e for e in app.draft.evidence if e.evidence_id == state.deadline_evidence_id), None
         )
         if source is None or any(
-            attempt.state == "simulated_success"
+            attempt.state in {"simulated_success", "dispatching", "outcome_unknown"}
             for attempt in tx.list("submission", Submission, app.application_id)
         ):
             return

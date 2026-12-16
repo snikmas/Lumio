@@ -157,10 +157,18 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
       {stale && <p role="alert">{en ? 'Saved inputs have changed. This assessment is stale. Inspect a new preview and consent again. Earlier results remain in history.'
         : '已保存的资料有更新。请重新预览并授权，旧结果保留在历史记录中。'}</p>}
       {record.error && <p role="alert">{record.error.message} ({record.error.code})</p>}
+      {(flow.running || pending) && <button type="button" className="outline-button" disabled={flow.stopping}
+        onClick={() => {focusRun.current = false; setConsent(false); void flow.stop()}}>
+        {flow.stopping ? (en ? 'Stopping…' : '正在停止…') : (en ? 'Stop unsent requests' : '停止尚未发出的请求')}
+      </button>}
+      {record.status === 'cancelled' && <p role="status">{record.dispatch_count===0
+        ? (en ? 'Stopped before any provider request was sent.' : '已在向服务商发送任何请求前停止。')
+        : (en ? `Stopped unsent requests. ${record.dispatch_count ?? 'Some'} may already have reached the provider and cannot be recalled.`
+          : `已停止尚未发出的请求。${record.dispatch_count ?? '部分'} 个请求可能已到达服务商，无法撤回。`)}</p>}
       {record.status === 'running' && <p role="status">{en ? 'The assessment is still running. Check its saved record for the outcome before starting another assessment.'
         : '正在评估，请查看已保存的评估以确认结果，完成前无法再次运行。'}</p>}
       <AssessmentPreview key={record.assessment_id} record={record}/>
-      {record.status === 'preview' && <>
+      {record.status === 'preview' && !flow.running && <>
         {selectionChanged && <p role="status">{en
           ? 'Your selection has changed. Preview it again before giving consent.' : '所选项目有变动，请重新预览后再授权。'}</p>}
         <label className={styles.consent}>

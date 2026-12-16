@@ -46,7 +46,7 @@ from study_abroad.application.home_journey import application_journey
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.application.workflow import deadline_source_needs_review
-from study_abroad.domain.workflow import Document
+from study_abroad.domain.workflow import Document, PreparationRecord, Submission
 from study_abroad.infrastructure.browser_actions import BrowserActions
 from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
 from study_abroad.infrastructure.private_files import private_directory
@@ -162,8 +162,20 @@ class BrowserWorkspace:
             return []
         with self.workflow() as service, service.records.transaction(write=False) as tx:
             integrity: DocumentIntegrity = {}
+            states = tx.preparations()
+            attempts: dict[UUID, list[Submission]] = {}
+            for attempt in tx.list("submission", Submission):
+                attempts.setdefault(attempt.application_id, []).append(attempt)
             return [
-                application_journey(service, tx, app, integrity=integrity)
+                application_journey(
+                    service,
+                    tx,
+                    app,
+                    states.get(app.application_id)
+                    or PreparationRecord(application_id=app.application_id),
+                    integrity=integrity,
+                    submissions=attempts.get(app.application_id, []),
+                )
                 for app in tx.applications()
             ]
 
@@ -344,6 +356,14 @@ class BrowserWorkspace:
                     if isinstance(meta.get("created_at"), str):
                         item["created_at"] = meta["created_at"]
                     if entry["type"] == "ai" and not data.get("tool_calls"):
+                        if (
+                            meta.get("file_review_once")
+                            and messages
+                            and messages[-1].get("file_review")
+                            and messages[-1]["id"]
+                            and meta.get("file_review_question_id") == messages[-1]["id"]
+                        ):
+                            messages[-1]["file_review_reply_retained"] = True
                         display = chinese_readback(
                             item["text"],
                             view["messages"][index - 1] if index else {"type": "", "data": {}},

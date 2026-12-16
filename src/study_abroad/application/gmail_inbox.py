@@ -6,14 +6,14 @@ import base64
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-from pydantic import TypeAdapter
+from pydantic import TypeAdapter, ValidationError
 
 from study_abroad.application.gmail_records import (
     MailAttachment,
     MailConnection,
     MailMessage,
     MailThread,
-    ProviderMessage,
+    ProviderInboxMessage,
     ProviderPart,
     ProviderThread,
 )
@@ -21,6 +21,7 @@ from study_abroad.application.gmail_storage import (
     PROVIDER_ID,
     digest,
 )
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.gmail_access import GmailAccessBusy
 from study_abroad.infrastructure.gmail_provider import GmailError
 
@@ -85,13 +86,12 @@ def _poll_thread(self: _module.GmailPilot, key: str, row: MailThread, meta: Mail
             tx.put(key, current)
         if self.provider is None:
             raise GmailError("gmail_reconnect_required")
-        result = TypeAdapter(ProviderThread).validate_python(
-            self.provider.thread(
-                token,
-                row["thread_id"],
-                dispatch=self._permission(meta, app_id=row["application_id"], thread=(key, row)),
-            )
+        payload = self.provider.thread(
+            token,
+            row["thread_id"],
+            dispatch=self._permission(meta, app_id=row["application_id"], thread=(key, row)),
         )
+        result = _thread_response(payload)
         if result.get("id") != row["thread_id"]:
             raise GmailError("gmail_wrong_thread")
         with self.transaction() as (tx, _):
@@ -99,15 +99,16 @@ def _poll_thread(self: _module.GmailPilot, key: str, row: MailThread, meta: Mail
             self._application(tx, row["application_id"])
             current = self._current_thread(tx, key, row, meta)
             count = 0
-            for message in result.get("messages", []):
+            for message in result["messages"]:
                 if message.get("threadId") != row["thread_id"] or not PROVIDER_ID.fullmatch(
                     message.get("id", "")
                 ):
                     raise GmailError("gmail_wrong_thread")
                 identifier = digest([meta["account"], row["thread_id"], message["id"]])
-                if tx.record("message:" + identifier, MailMessage) or "SENT" in message.get(
-                    "labelIds", []
-                ):
+                if tx.record("message:" + identifier, MailMessage) or {
+                    "SENT",
+                    "DRAFT",
+                }.intersection(message["labelIds"]):
                     continue
                 if count == 20:
                     break
@@ -116,8 +117,8 @@ def _poll_thread(self: _module.GmailPilot, key: str, row: MailThread, meta: Mail
                 tx.put("message:" + identifier, {**evidence, "account": meta["account"]})
             else:
                 current["last_successful_check"] = self.clock()
-                current["cursor"] = result.get("historyId")
-            current["error"] = None
+                current["cursor"] = result["historyId"]
+                current["error"] = None
             tx.put(key, current)
     except (GmailError, GmailAccessBusy) as error:
         if error.code == "gmail_reconnect_required":
@@ -128,8 +129,18 @@ def _poll_thread(self: _module.GmailPilot, key: str, row: MailThread, meta: Mail
                 tx.put(key, {**stored, "error": error.code, "last_failure": self.clock()})
 
 
+def _thread_response(payload: JsonObject) -> ProviderThread:
+    try:
+        response = TypeAdapter(ProviderThread).validate_python(payload)
+    except ValidationError:
+        raise GmailError("gmail_invalid_response") from None
+    if not response["historyId"] or not PROVIDER_ID.fullmatch(response["id"]):
+        raise GmailError("gmail_invalid_response")
+    return response
+
+
 def _evidence(
-    self: _module.GmailPilot, identifier: str, row: MailThread, message: ProviderMessage
+    self: _module.GmailPilot, identifier: str, row: MailThread, message: ProviderInboxMessage
 ) -> MailMessage:
     payload = message.get("payload", {})
     headers = payload.get("headers", [])

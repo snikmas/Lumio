@@ -135,6 +135,17 @@ uv run --locked study-abroad research-job enqueue \
   --input-file REQUEST_JSON
 ```
 
+Standalone workers default to offline fixture mode. A saved live job remains queued
+with `worker_mode_held` until you deliberately select its saved route and hosts:
+
+```sh
+uv run --locked study-abroad research-worker --workspace data \
+  --provider codex-subscription-sol --source-host APPROVED_SOURCE_HOST
+```
+
+Include the matching `--search-provider` when the saved job uses one. Custom
+fixtures require `--fixtures PATH`; the default uses the shipped fixture set.
+
 The worker uses the captured provider, model, search route, host restrictions, and existing call limits. It never substitutes another route. No live calls are needed to list, show, cancel, or retry job status. Enqueue and retry also make no live calls.
 
 Switching the active workflow or creating a new chat leaves authorized jobs attached to their original workflows. Synchronous mutations of an owned workflow return `research_job_busy`. The original chat's explicit stop or consent revocation cancels its active jobs. Later consent restoration does not silently resume them. Changed application versions, paused applications, stale sources, and changed research policy block new dispatch.

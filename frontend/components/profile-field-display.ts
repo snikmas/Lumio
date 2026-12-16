@@ -33,7 +33,7 @@ export function formatValue(value: unknown): string {
   if (Array.isArray(value)) return value.join('、') || t("未填写")
   if (typeof value === 'object') {
     const budget = value as NonNullable<ProfileFields['budget']>
-    return `${budget.amount} ${budget.currency} ${budgetPeriods[budget.period as keyof typeof budgetPeriods]}`
+    return `${budget.amount} ${budget.currency} ${budgetPeriods[budget.period]}`
   }
   const label = String(value)
   return degreeNames[label as keyof typeof degreeNames] ?? label

@@ -306,7 +306,9 @@ class Writing:
     def record_brief(
         db: sqlite3.Connection, identifier: UUID | str, brief: WritingBrief, version: int, now: str
     ) -> None:
-        encoded = brief.model_dump_json()
+        encoded = brief.model_dump_json(
+            exclude={"limit_unit"} if brief.limit_unit is None else set()
+        )
         db.execute(
             "INSERT INTO writing_briefs (draft_id,version,brief,created_at) VALUES(?,?,?,?)",
             (str(identifier), version, encoded, now),
@@ -358,16 +360,26 @@ class Writing:
         text: str,
         expected: int,
         rich_text: RichText | JsonObject | None = None,
+        *,
+        title: str | None = None,
     ) -> WritingView:
-        text, rich_text = self.document(text, rich_text)
+        text, rich_text = self.document(text, rich_text, allow_empty=True)
+        if title is not None and not 1 <= len(title.strip()) <= 120:
+            raise ChatError("invalid_writing", "Choose a title of at most 120 characters.")
         with self.database(write=True) as db:
             draft = self.current(db, identifier, expected)
             saved = self.revision(db, identifier, draft["version"])
-            if text == saved["text"] and (
-                rich_text is None or rich_text == RichText.model_validate(saved["rich_text"])
+            if not text.strip() and not draft["brief"]:
+                raise ChatError("invalid_writing", "A blank draft needs a saved writing brief.")
+            if (
+                (title is None or title.strip() == draft["title"])
+                and text == saved["text"]
+                and (rich_text is None or rich_text == RichText.model_validate(saved["rich_text"]))
             ):
                 raise ChatError("writing_no_changes", "The editor matches the saved draft.")
             self.add_revision(db, identifier, draft["version"] + 1, text, rich_text, "manual")
+            if title is not None:
+                db.execute("UPDATE drafts SET title=? WHERE id=?", (title.strip(), str(identifier)))
             return self.view(db, identifier)
 
     @staticmethod

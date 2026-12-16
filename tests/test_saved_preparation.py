@@ -66,6 +66,7 @@ def invoke(access, operation, values, action_id="synthetic-action", **context):
         config={
             "configurable": {
                 "preparation_action_id": action_id,
+                "direct_saved_preparation_control": True,
                 **context,
             }
         },
@@ -368,7 +369,10 @@ def test_scripted_chat_safe_metadata_and_authoritative_mutation_reply(tmp_path):
     client = Client()
     runtime.model = SubscriptionChatModel(client=client)
     view = runtime.send(chat, f"Attach registered document {document.document_id} at version 1.")
-    assert "Association only" in view["messages"][-1]["data"]["content"]
+    assert "saved_change_confirmation_required" in view["messages"][-1]["data"]["content"]
+    assert runtime.applications.get(UUID(app_id)).version == 1
+    committed = runtime.saved_preparation_control(chat, ATTACH, arguments(app_id, document))
+    assert committed["ok"] and committed["data"]["application_version"] == 2
     assert len(client.calls) == 1
     runtime.model = fresh_runtime(tmp_path).model
     for command in ("documents", f"document {document.document_id}"):
@@ -394,9 +398,7 @@ def test_saved_refresh_cannot_bypass_active_failed_task(tmp_path):
     assert runtime.applications.get(UUID(app_id)).version == 1
 
 
-def test_attachment_committed_before_chat_checkpoint_replays_in_fresh_process(
-    tmp_path, monkeypatch
-):
+def test_explicit_attachment_response_loss_replays_in_fresh_process(tmp_path, monkeypatch):
     runtime, chat, app_id = saved_chat(tmp_path)
     with open_workflow(tmp_path, FIXTURES) as service:
         inbox = tmp_path / "inbox"
@@ -411,28 +413,42 @@ def test_attachment_committed_before_chat_checkpoint_replays_in_fresh_process(
         assert result["ok"]
         raise KeyboardInterrupt
 
-    # Tools hold the bound method; rebuild only their closure to simulate the
-    # real business-commit -> missing ToolMessage/checkpoint crash window.
+    # Explicit controls can lose a response after commit; replay the exact action ID.
     runtime.tools = [t for t in runtime.tools if t.name not in {ATTACH, LIST, META, REFRESH}]
     runtime.tools.extend(build_saved_preparation_tools(after_commit))
     with pytest.raises(KeyboardInterrupt):
-        runtime.send(chat, f"attach {document.document_id} 1")
+        runtime.saved_preparation_control(
+            chat, ATTACH, arguments(app_id, document), action_id="response-lost"
+        )
     assert runtime.applications.get(UUID(app_id)).version == 2
     pending = fresh_runtime(tmp_path).view(chat)
-    assert pending["pending"] == ["tools"]
+    assert pending["pending"] == []
     script = """
 import json, sys
 from pathlib import Path
 from study_abroad.application.chat_runtime import create_chat_runtime
 r = create_chat_runtime(workspace=Path(sys.argv[1]), provider='fixture', fixtures=Path(sys.argv[2]))
-view = r.continue_pending(sys.argv[3])
+view = r.view(sys.argv[3])
+receipt = r.saved_preparation_control(sys.argv[3], 'attach_application_document',
+          {'application_id':sys.argv[4], 'document_id':sys.argv[5],
+           'expected_application_version':1}, action_id='response-lost')
+from study_abroad.application.saved_preparation import render_result
 docs = r.saved_preparation_control(sys.argv[3], 'list_application_documents',
                                    {'application_id':sys.argv[4]})
 print(json.dumps({'pending':view['pending'],
-                  'reply':view['messages'][-1]['data']['content'], 'docs':docs}))
+                  'reply':render_result('attach_application_document', receipt), 'docs':docs}))
 """
     process = subprocess.run(
-        [sys.executable, "-c", script, str(tmp_path), str(FIXTURES), chat, app_id],
+        [
+            sys.executable,
+            "-c",
+            script,
+            str(tmp_path),
+            str(FIXTURES),
+            chat,
+            app_id,
+            str(document.document_id),
+        ],
         capture_output=True,
         text=True,
         timeout=40,

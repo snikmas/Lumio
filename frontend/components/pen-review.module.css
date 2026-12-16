@@ -523,3 +523,6 @@
     position: static;
   }
 }
+
+.wren label {display:grid;gap:8px;min-width:0;font-size:12px}
+.wren select {width:100%;min-width:0;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--surface)}

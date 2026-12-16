@@ -2,12 +2,20 @@
 
 import argparse
 from pathlib import Path
+from types import FrameType
 
 import uvicorn
 
 from study_abroad.api.browser import create_browser_app
 from study_abroad.application.chat_runtime import create_chat_runtime
+from study_abroad.infrastructure.providers.execution import request_shutdown, reset_shutdown
 from study_abroad.infrastructure.tracing import LangSmithTracing
+
+
+class LocalServer(uvicorn.Server):
+    def handle_exit(self, sig: int, frame: FrameType | None) -> None:
+        request_shutdown()
+        super().handle_exit(sig, frame)
 
 
 def main() -> None:
@@ -49,7 +57,8 @@ def main() -> None:
     print(f"Local API: http://127.0.0.1:{args.port}; selected route: {runtime.route}", flush=True)
     if tracing is not None:
         print(f"LangSmith project: {tracing.project} (chat metadata only)", flush=True)
-    uvicorn.run(app, host="127.0.0.1", port=args.port, access_log=False)
+    reset_shutdown()
+    LocalServer(uvicorn.Config(app, host="127.0.0.1", port=args.port, access_log=False)).run()
 
 
 if __name__ == "__main__":

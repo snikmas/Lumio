@@ -9,7 +9,7 @@ from email.parser import BytesParser
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-from pydantic import TypeAdapter
+from pydantic import TypeAdapter, ValidationError
 
 from study_abroad.application.gmail_records import (
     DraftReview,
@@ -20,13 +20,22 @@ from study_abroad.application.gmail_records import (
 )
 from study_abroad.application.gmail_storage import (
     PROVIDER_ID,
+    MailTx,
     digest,
 )
+from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.gmail_access import GmailAccessBusy
 from study_abroad.infrastructure.gmail_provider import GmailError
 
 if TYPE_CHECKING:
     from study_abroad.application import gmail as _module
+    from study_abroad.application.workflow import WorkflowService
+
+
+class _AlreadyClaimed(Exception):
+    def __init__(self, attempt: MailAttempt) -> None:
+        self.attempt = attempt
+        super().__init__("This draft already has a durable transport claim.")
 
 
 def send(
@@ -48,21 +57,38 @@ def send(
             "draft_id": identifier,
             "application_id": app_id,
             "digest": row["digest"],
-            "state": "outcome_unknown",
+            "state": "not_sent",
             "message_id": row["message_id"],
             "signature": self._signature(raw),
             "account": row["account"],
             "generation": row["generation"],
             "at": self.clock(),
         }
-        tx.put("attempt:" + identifier, attempt)  # durable single-use reservation before network
-        row["approved_until"] = None
-        tx.put("draft:" + identifier, row)
+
+    def claim(tx: MailTx, service: WorkflowService) -> None:
+        nonlocal attempt
+        previous = tx.record("attempt:" + identifier, MailAttempt)
+        if previous:
+            if previous["application_id"] != app_id or previous["digest"] != expected["digest"]:
+                raise GmailError("gmail_stale_approval")
+            raise _AlreadyClaimed(previous)
+        current = tx.record("draft:" + identifier, MailDraft)
+        self._review(tx, service, app_id, current, expected)
+        if (
+            current is None
+            or not current["approved_until"]
+            or current["approved_until"] <= self.clock()
+        ):
+            raise GmailError("gmail_approval_required")
+        attempt = {**attempt, "state": "outcome_unknown", "at": self.clock()}
+        tx.put("attempt:" + identifier, attempt)
+        tx.put("draft:" + identifier, {**current, "approved_until": None})
+
     try:
         token = self.token(meta, app_id=app_id, version=row["application_version"])
         if self.provider is None:
             raise GmailError("gmail_reconnect_required")
-        result = TypeAdapter(ProviderMessage).validate_python(
+        result = _send_result(
             self.provider.send(
                 token,
                 raw,
@@ -70,7 +96,7 @@ def send(
                     meta,
                     app_id=app_id,
                     version=row["application_version"],
-                    final=lambda tx, service: self._review(tx, service, app_id, row, expected),
+                    final=claim,
                 ),
             )
         )
@@ -91,10 +117,28 @@ def send(
                 and not tx.tx.preparation(UUID(app_id)).archived
             ):
                 self._authorize_sent(tx, app_id, result["threadId"], meta)
+    except _AlreadyClaimed as existing:
+        return existing.attempt
     except (GmailError, GmailAccessBusy) as error:
-        if error.code == "gmail_reconnect_required":
+        code = error.code
+        if code == "gmail_reconnect_required":
             self._stop(meta)
+        if attempt["state"] == "not_sent":
+            with self.transaction(write=False) as (tx, _):
+                previous = tx.record("attempt:" + identifier, MailAttempt)
+            if previous:
+                if previous["application_id"] != app_id or previous["digest"] != expected["digest"]:
+                    raise GmailError("gmail_stale_approval") from None
+                return previous
+            attempt = {**attempt, "error_code": code}
     return attempt
+
+
+def _send_result(payload: JsonObject) -> ProviderMessage:
+    try:
+        return TypeAdapter(ProviderMessage).validate_python(payload)
+    except ValidationError:
+        raise GmailError("gmail_invalid_response") from None
 
 
 def _signature(raw: bytes) -> str:

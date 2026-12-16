@@ -236,10 +236,11 @@ def test_older_unknown_cannot_overwrite_newer_reported_submission(service):
             state="outcome_unknown",
         ),
     )
-    assert (
-        service.workflow.get_application_status(app).journey.submission.state
-        == "applicant_reported"
-    )
+    status = service.workflow.get_application_status(app)
+    assert status.journey.applicant_reported
+    assert status.journey.submission.state == "outcome_unknown"
+    assert "reconcile" in status.next_action.description
+    assert service.workflow.get_submission_status(app).state == "outcome_unknown"
     reconcile(service, app, first["handoff_id"], "submission", "not_sent")
     assert service.workflow.get_submission_status(app).state == "applicant_reported"
     assert not service.workflow.get_submission_status(app).verified_live_submission

@@ -9,16 +9,22 @@ from pydantic import Field
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.contracts import JsonObject
+from study_abroad.agent.directory_citations import explore_citations, listing_citation
 from study_abroad.agent.preference_tools import Arguments, trusted_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import catalogue_explore
 from study_abroad.application.award_filters import AwardFilters, Process
 from study_abroad.application.browser import safe_failure
 from study_abroad.application.discovery import DiscoveryService
+from study_abroad.application.prepared_programme import prepared_programme
 from study_abroad.domain.json_data import json_object
 from study_abroad.infrastructure.sources.programme_directory import (
     DegreeLevel,
     read_programme_directory,
+)
+from study_abroad.infrastructure.sources.scholarship_details import (
+    dated_directory,
+    read_scholarship_details,
 )
 from study_abroad.infrastructure.sources.scholarship_directory import read_scholarship_directory
 
@@ -140,6 +146,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                         else None,
                         "programme_page_size": catalogue_explore.PROGRAMME_PREVIEW_LIMIT,
                         "catalogue_coverage": result["coverage"],
+                        "answer_sources": explore_citations(json_object(result)),
                         "coverage": COVERAGE,
                     },
                 }
@@ -174,6 +181,17 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
             sources: list[JsonObject] = []
             checked_on: str | None = None
             if kind == "programme":
+                route = prepared_programme(university_id)
+                if (
+                    route
+                    and route["name"] == name
+                    and level in (None, "master")
+                    and url in (None, route["url"])
+                    and campus is None
+                ):
+                    records.append(json_object(route))
+                    sources.append({"url": route["source_url"], "scope": route["source_scope"]})
+                    checked_on = route["checked_on"]
                 directory = read_programme_directory(profile)
                 for row in directory.programmes:
                     if (
@@ -193,6 +211,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                     raise ChatError("invalid_request", "Campus applies only to programme listings.")
                 awards = read_scholarship_directory(profile)
                 if awards is not None:
+                    awards = dated_directory(awards, read_scholarship_details(profile))
                     checked_on = awards.checked_on.isoformat()
                     for award in awards.awards:
                         if award.title == name and (url is None or str(award.url) == url):
@@ -219,6 +238,23 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                         "kind": kind,
                         "record": records[0],
                         "sources": sources,
+                        "answer_sources": [
+                            listing_citation(
+                                title=name,
+                                url=str(source["url"]),
+                                checked_on=(
+                                    str(source["checked_on"])
+                                    if source.get("checked_on")
+                                    else checked_on
+                                ),
+                                scope=str(
+                                    source.get("scope")
+                                    or source.get("note")
+                                    or "Applicability not established."
+                                ),
+                            )
+                            for source in sources
+                        ],
                         "checked_on": checked_on,
                         "coverage": COVERAGE,
                     },

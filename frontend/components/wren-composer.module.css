@@ -50,3 +50,7 @@
 .allow { background: var(--brand); color: var(--on-primary); }
 @media (max-width: 460px) { .dock { margin: 0 10px 10px; } .popover { left: 3px; width: calc(100% - 6px); } }
 @media (pointer: coarse) { .circle, .actions .send { min-width: 44px; width: 44px; height: 44px; } .chip button { min-width: 44px; min-height: 44px; } .composer.composer textarea { font-size: 16px; } }
+
+.question { max-width: 100%; }
+.question summary { cursor: pointer; }
+.question p { max-height: 7rem; overflow: auto; white-space: pre-wrap; margin-top: 8px; }

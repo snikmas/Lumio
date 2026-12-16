@@ -20,9 +20,9 @@ function applications() {
   return [north,east]
 }
 
-for (const width of [320,1600]) test(`Today resumes the selected application's exact requirement across reload at ${width}px`,options,async () => {
+for (const width of [320,1600]) test(`Home resumes the selected application's exact requirement across reload at ${width}px`,options,async () => {
   const [north,east] = applications()
-  await withReviewFixture(async (page,{requests}) => {
+  await withReviewFixture(async (page,{requests,reload}) => {
     const select = page.getByRole('combobox',{name:'Active application',exact:true})
     await select.selectOption(east.application.application_id)
     const task = page.getByRole('heading',{name:'Transcript',exact:true})
@@ -30,32 +30,35 @@ for (const width of [320,1600]) test(`Today resumes the selected application's e
     const route = page.getByRole('region',{name:'Your route',exact:true})
     assert.ok((await task.boundingBox()).y < (await route.boundingBox()).y)
     assert.match(await select.locator('option:checked').innerText(),/Eastport.*MSc Computing.*September 2028.*Admission/)
-    await page.reload({waitUntil:'networkidle'})
-    assert.equal(await select.inputValue(),east.application.application_id)
+    await reload()
     await task.waitFor()
+    assert.equal(await select.inputValue(),east.application.application_id)
     await button(page,'Continue my application').click()
     assert.equal(new URL(page.url()).hash,`#applications/records/${east.application.application_id}/requirement/${east.journey.tasks[0].requirement_id}`)
     await page.waitForFunction(id => document.activeElement?.getAttribute('data-requirement-id') === id,east.journey.tasks[0].requirement_id)
-    await button(nav(page),'Today').click()
+    if(width<=960)await page.locator('.mobile-menu').click()
+    await button(nav(page),'Home').click()
     assert.equal(await select.inputValue(),east.application.application_id)
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
   },{fixture:F.workspaceFixture({applications:[north,east]}),width})
 })
 
-test('Today application rows reopen independent records without claiming a different stage',options,async () => {
+test('Home application rows reopen independent records without claiming a different stage',options,async () => {
   const records = applications()
   await withReviewFixture(async (page,{requests}) => {
     for (const record of records) {
       const target = record.application.draft.target
-      await button(page,new RegExp(`${target.institution}.*${target.programme}.*${target.intake}`)).click()
-      assert.equal(new URL(page.url()).hash,`#applications/records/${record.application.application_id}`)
+      await button(page.getByRole('region',{name:'Application overview'}),new RegExp(`^${target.institution}.*${target.programme}.*${target.intake}`)).click()
+      const requirement=record.journey.tasks.find(item=>item.kind==='requirement')?.requirement_id
+      const suffix=requirement?'/requirement/'+requirement:''
+      assert.equal(new URL(page.url()).hash,`#applications/records/${record.application.application_id}${suffix}`)
       if (record.journey.stage==='waiting') {
         await page.goto(`${origin}/#applications/records/${record.application.application_id}/acknowledgement`,{waitUntil:'networkidle'})
         const acknowledgement=page.getByRole('region',{name:'Institution acknowledgement',exact:true})
         await acknowledgement.getByText('Northbridge receipt NB-41',{exact:true}).waitFor()
         assert.equal(new URL(page.url()).hash,`#applications/records/${record.application.application_id}/acknowledgement`)
       }
-      await button(nav(page),'Today').click()
+      await button(nav(page),'Home').click()
     }
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
   },{fixture:F.workspaceFixture({applications:records})})
@@ -79,23 +82,25 @@ test('failed progress read is unknown rather than empty and explicit retry resto
   },{fixture})
 })
 
-test('fresh Today discovery opens the destination map without creating an application',options,async () => withReviewFixture(async (page,{requests}) => {
-  const browse = button(page,'Explore universities')
+test('fresh Home discovery opens the destination map without creating an application',options,async () => withReviewFixture(async (page,{requests}) => {
+  const browse = button(nav(page),'Explore')
   await browse.waitFor()
   await browse.press('Enter')
   await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
+  await button(page,'Filters').click()
   await button(page,'Map').click()
   const map = page.getByRole('dialog',{name:'Study destinations map',exact:true})
   await button(map,'Canada').press('Enter')
   await map.waitFor({state:'hidden'})
-  assert.equal(await page.getByRole('combobox',{name:'Country',exact:true}).inputValue(),'Canada')
+  await button(page,'Remove filter Canada').waitFor()
+  assert.ok(await page.getByRole('checkbox',{name:'Canada',exact:true}).isChecked())
   assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
 }))
 
-test('a newly due follow-up appears on open Today without an application revision change',options,async()=>{
+test('a newly due follow-up appears on open Home without an application revision change',options,async()=>{
   const [north]=applications(),fixture=F.workspaceFixture({applications:[north]})
   await withReviewFixture(async(page,{requests})=>{
-    await page.getByRole('heading',{name:'This application has no recorded requirements yet.',exact:true}).waitFor()
+    await page.getByRole('heading',{name:north.application.draft.next_action.description,exact:true}).waitFor()
     await page.clock.install()
     north.journey.tasks=[{kind:'follow_up',requirement_id:null,text:'Follow up with the institution'}]
     north.journey.follow_up_at='2026-12-02'
@@ -110,6 +115,40 @@ test('a newly due follow-up appears on open Today without an application revisio
     await page.getByRole('combobox',{name:'Record type',exact:true}).selectOption('follow_up')
     assert.equal(await page.getByLabel('Follow-up date',{exact:true}).inputValue(),north.journey.follow_up_at)
     assert.equal(await button(page,'Save progress').isDisabled(),true)
+    await page.getByRole('combobox',{name:'Record type',exact:true}).selectOption('result')
+    const update=page.getByRole('form',{name:'Record application progress'})
+    await update.getByRole('textbox').fill('On waitlist')
+    assert.ok(await button(page,'Save progress').isDisabled())
+    await update.getByRole('textbox').fill('Final decision received')
+    await update.getByRole('checkbox',{name:/This decision is final/}).check()
+    assert.ok(await button(page,'Save progress').isEnabled())
+    await update.getByRole('textbox').fill('Interview pending')
+    assert.ok(await button(page,'Save progress').isDisabled())
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
   },{fixture})
+})
+
+test('an empty subject filter offers a deliberate name search while retaining the destination',options,async()=>{
+  await withReviewFixture(async(page,{requests})=>{
+    await button(nav(page),'Explore').click()
+    await button(page,'Filters').click()
+    await page.getByRole('checkbox',{name:'United Kingdom',exact:true}).check()
+    await page.getByRole('checkbox',{name:'Engineering',exact:true}).check()
+    const alternative=page.getByRole('button',{name:'Search by name instead · Engineering'})
+    await alternative.waitFor()
+    const lookup=page.waitForRequest(request=>{
+      const url=new URL(request.url())
+      return url.pathname==='/api/catalogue/explore'&&url.searchParams.get('country')==='United Kingdom'&&
+        url.searchParams.get('query')==='Engineering'&&!url.searchParams.has('subject')
+    })
+    await alternative.click()
+    await lookup
+    await button(page,'Remove filter United Kingdom').waitFor()
+    await page.getByText(F.institution.name,{exact:true}).first().waitFor()
+    assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+  },{intercept:async(route,url)=>{
+    if(url.pathname!=='/api/catalogue/explore'||url.searchParams.get('subject')!=='Engineering')return false
+    await route.fulfill({json:{ok:true,data:{items:[],total:0,offset:0,limit:25,facets:{degrees:['master'],subjects:['Engineering']}}}})
+    return true
+  }})
 })

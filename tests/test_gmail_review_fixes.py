@@ -131,7 +131,11 @@ def test_fresh_same_account_can_reconcile_but_never_replay(tmp_path, restore_fir
 def test_same_account_dedup_read_state_and_historical_coverage_survive_reconnect(tmp_path):
     _, app_id, pilot, provider, _, _ = connected(tmp_path)
     pilot.authorize_thread(app_id, "authorized", 1, True)
-    provider.messages["authorized"] = {"id": "authorized", "messages": [mail("reply1")]}
+    provider.messages["authorized"] = {
+        "id": "authorized",
+        "messages": [mail("reply1")],
+        "historyId": "synthetic-history",
+    }
     pilot.poll()
     first = pilot.notifications()[0]
     pilot.mark_read(first["id"])
@@ -177,7 +181,11 @@ def test_explicit_correction_preserves_messages_read_states_and_isolates_old_app
     rt, old_app, pilot, provider, _, _ = connected(tmp_path)
     new_app = other_application(rt)
     pilot.authorize_thread(old_app, "authorized", 1, True)
-    provider.messages["authorized"] = {"id": "authorized", "messages": [mail("reply1")]}
+    provider.messages["authorized"] = {
+        "id": "authorized",
+        "messages": [mail("reply1")],
+        "historyId": "synthetic-history",
+    }
     pilot.poll()
     evidence = pilot.notifications()[0]
     pilot.mark_read(evidence["id"])
@@ -192,12 +200,19 @@ def test_explicit_correction_preserves_messages_read_states_and_isolates_old_app
             pilot.correct_association(new_app, correction(pilot, old_app, new_app, **patch))
     assert pilot.application_view(new_app)["messages"] == []
     corrected = pilot.correct_association(new_app, correction(pilot, old_app, new_app))
-    assert corrected["threads"][0]["monitoring"] == "monitoring"
+    assert corrected["threads"][0]["monitoring"] == "stopped"
+    assert corrected["associations"][0]["last_message_subject"] == "Unverified document request"
     assert corrected["messages"][0]["id"] == evidence["id"]
     assert corrected["messages"][0]["read"] is True
     assert corrected["corrections"][0]["old_label"] != corrected["corrections"][0]["new_label"]
     assert pilot.application_view(old_app)["messages"] == []
     assert pilot.application_view(old_app)["corrections"]
+    before_reads = list(provider.calls)
+    pilot.poll()
+    assert provider.calls == before_reads
+    assert pilot.application_view(new_app)["threads"][0]["monitoring"] == "stopped"
+    pilot.authorize_thread(new_app, "authorized", 1, True)
+    assert pilot.application_view(new_app)["threads"][0]["monitoring"] == "monitoring"
     pilot.poll()
     assert pilot.notifications() == [] and len(pilot.application_view(new_app)["messages"]) == 1
     with pytest.raises(GmailError):
@@ -243,7 +258,14 @@ def install_google(pilot, raw=b"", hook=None):
         if step == "send":
             return httpx.Response(200, json={"id": "sent1", "threadId": "thread1"})
         if step == "thread":
-            return httpx.Response(200, json={"id": "authorized", "messages": [mail("reply1")]})
+            return httpx.Response(
+                200,
+                json={
+                    "id": "authorized",
+                    "messages": [mail("reply1")],
+                    "historyId": "synthetic-history",
+                },
+            )
         if step == "search":
             return httpx.Response(200, json={"messages": [{"id": "exact1"}]})
         return httpx.Response(

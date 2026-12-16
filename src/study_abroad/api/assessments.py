@@ -26,8 +26,11 @@ class Preview(Input):
     draft_id: UUID | None = None
 
 
-class Run(Input):
+class Selection(Input):
     expected_fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
+
+
+class Run(Selection):
     consent: bool = Field(strict=True)
 
 
@@ -70,6 +73,15 @@ def create_assessments_router(
             f"assessment:{identifier}",
             "run",
             lambda: service.run(identifier, body.expected_fingerprint, body.consent),
+        )
+
+    @router.post("/api/assessments/{identifier}/cancel")
+    def cancel(identifier: UUID, body: Selection) -> JSONResponse:
+        return mutate(
+            body,
+            f"assessment:{identifier}",
+            "cancel",
+            lambda: service.cancel(identifier, body.expected_fingerprint),
         )
 
     @router.get("/api/assessments")

@@ -53,30 +53,38 @@ def project_context(
     active = messages[start:]
     omitted_results = 0
     if recover_tool_results:
-        recovered: list[AnyMessage] = []
-        for message in active:
-            if isinstance(message, ToolMessage) and _size([message]) > 8_000:
-                message = message.model_copy(
-                    update={
-                        "content": json.dumps(
-                            {
-                                "ok": False,
-                                "error": {
-                                    "code": "context_result_omitted",
-                                    "message": (
-                                        "Result omitted from provider context. Read a narrower "
-                                        "scope before relying on it; full output stays saved."
-                                    ),
-                                },
-                            }
-                        ),
-                        "artifact": None,
-                        "additional_kwargs": {},
-                    }
-                )
+        active = list(active)
+        # Remove the largest result first, retaining recent focused evidence whenever it fits.
+        candidates = sorted(
+            (index for index, message in enumerate(active) if isinstance(message, ToolMessage)),
+            key=lambda index: _size([active[index]]),
+            reverse=True,
+        )
+        for index in candidates:
+            if _size(active) <= MAX_BYTES:
+                break
+            message = active[index]
+            replacement = message.model_copy(
+                update={
+                    "content": json.dumps(
+                        {
+                            "ok": False,
+                            "error": {
+                                "code": "context_result_omitted",
+                                "message": (
+                                    "Result omitted from provider context. Read a narrower "
+                                    "scope before relying on it; full output stays saved."
+                                ),
+                            },
+                        }
+                    ),
+                    "artifact": None,
+                    "additional_kwargs": {},
+                }
+            )
+            if _size([replacement]) < _size([message]):
+                active[index] = replacement
                 omitted_results += 1
-            recovered.append(message)
-        active = recovered
     size = _size(active)
     if len(active) > MAX_MESSAGES or size > MAX_BYTES:
         raise ContextOverflow("The active turn exceeds the provider context window.")

@@ -19,7 +19,7 @@ type Operation = keyof typeof operations
 function recordedValue(row: HomeJourneyApplication, operation: Operation) {
   switch (operation) {
     case 'applicant_reported': return row.applicant_reported
-    case 'institution_acknowledged': return row.submission?.state === 'institution_acknowledged' ? row.submission.receipt ?? '' : ''
+    case 'institution_acknowledged': return row.submission?.provenance==='fixture'?'':row.submission?.receipt ?? ''
     case 'document_request': return row.document_request?.text ?? ''
     case 'follow_up': return row.follow_up_at ?? ''
     case 'result': return row.result?.text ?? ''
@@ -34,6 +34,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
   const [row, setRow] = useState<HomeJourneyApplication | null>(null)
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [finalConfirmed, setFinalConfirmed] = useState(false)
   const [message, setMessage] = useState('')
   const [operation, setOperation] = useState<Operation>('applicant_reported')
   const [value, setValue] = useState<boolean | string>(false)
@@ -42,6 +43,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
   const path = '/applications/' + encodeURIComponent(applicationId)
 
   function choose(next: Operation, record: HomeJourneyApplication) {
+    setFinalConfirmed(false)
     setOperation(next)
     setValue(recordedValue(record, next))
     setMessage('')
@@ -62,9 +64,11 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     } finally {setBusy(false)}
   }
 
+  const needsFinalConfirmation = operation === 'result' && !!String(value).trim() && !finalConfirmed
+
   async function save(event: React.FormEvent) {
     event.preventDefault()
-    if (!row || busy) return
+    if (!row || busy || needsFinalConfirmation) return
     setBusy(true)
     setMessage('')
     try {
@@ -91,14 +95,24 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     <h3 id={heading}>{t('记录申请进展')}</h3>
     {busy && !row && <p role="status">{en ? 'Loading progress…' : '正在读取申请进展…'}</p>}
     {row && <fieldset disabled={busy}>
+      {row.submission?.state==='outcome_unknown'&&<p role="status">{en
+        ? 'The submission outcome is unknown. Check the original handoff before retrying. A manual update does not resolve that attempt.'
+        : '提交结果待核实。重试前请核对原交接记录。手动更新无法确认该次提交结果。'}</p>}
+      {operation==='result'&&<p>{en
+        ? 'Enter a final decision only. It closes this application after any uncertain submission is resolved. For a waitlist, interview or document request, use a follow-up or document request.'
+        : '仅填写最终决定。核实待确认的提交后，申请将关闭。候补、面试或补件请记录跟进日期或补充材料请求。'}</p>}
       <label htmlFor={typeId}>{t('记录类型')}</label><select id={typeId} value={operation} onChange={event => choose(event.target.value as Operation, row)}>
         {Object.entries(operations).map(([key, label]) => <option key={key} value={key} disabled={((key === 'follow_up'&&!row.follow_up_at)||(key === 'document_request'&&!row.document_request))&&!row.applicant_reported&&row.submission?.state!=='institution_acknowledged'}>{key==='document_request'?(en?'Document request':label):t(label)}</option>)}
       </select>
       {operation === 'applicant_reported'
         ? <label className={styles.check}><input type="checkbox" checked={value === true} onChange={event => setValue(event.target.checked)}/>{t('我已提交这份申请')}</label>
         : <label>{operation==='document_request'?(en?'Requested document (recorded by you)':'补充材料请求（由你记录）'):t(operation === 'institution_acknowledged' ? '学校回执编号或原文' : operations[operation])}
-          <input type={operation === 'follow_up' ? 'date' : 'text'} maxLength={1000} value={String(value)} onChange={event => setValue(event.target.value)}/>
+          <input type={operation === 'follow_up' ? 'date' : 'text'} maxLength={1000} value={String(value)} onChange={event => {setValue(event.target.value); setFinalConfirmed(false)}}/>
         </label>}
+      {operation === 'result' && !!String(value).trim() && <label className={styles.check}>
+        <input type="checkbox" checked={finalConfirmed} onChange={event => setFinalConfirmed(event.target.checked)}/>
+        {en ? 'This decision is final. Close this application once any uncertain submission is resolved.' : '这是最终决定。核实所有待确认的提交后关闭此申请。'}
+      </label>}
       {operation === 'applicant_reported' && <p>{en
         ? 'This updates your own record. Only a receipt confirms the institution received your application.'
         : '这里只记录你报告的提交情况。是否收件以学校回执为准。'}</p>}
@@ -109,7 +123,7 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
     {message && <p role="alert">{t(message)}</p>}
     <div className={styles.actions}>
       {row
-        ? <button className="primary-button" type="submit" disabled={busy || value === recordedValue(row, operation)}>{t('保存进展')}</button>
+        ? <button className="primary-button" type="submit" disabled={busy || needsFinalConfirmation || value === recordedValue(row, operation)}>{t('保存进展')}</button>
         : <button className="outline-button" type="button" disabled={busy} onClick={() => void load()}>{t('读取最新申请')}</button>}
       <button className="outline-button" type="button" disabled={busy} onClick={() => {setOpen(false); setMessage('')}}>{t('取消')}</button>
     </div>

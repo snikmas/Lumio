@@ -21,6 +21,7 @@ import shutil
 import signal
 import socket
 import subprocess
+import sys
 import time
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -177,6 +178,7 @@ def _stop(
     *,
     worker: subprocess.Popen[bytes] | None = None,
     grace: float = 5,
+    provider_services: Sequence[subprocess.Popen[bytes]] = (),
 ) -> None:
     # Each child starts in its own session. Do not pkill a name or touch an
     # already-running service belonging to another checkout or workspace.
@@ -201,12 +203,13 @@ def _stop(
     else:
         for child in active:
             try:
-                if child is worker and child.poll() is None:
+                if (child is worker or child in provider_services) and child.poll() is None:
                     # An in-flight provider CLI owns a separate session. Leave
                     # its worker alive through that call and cleanup;
                     # async exceptions or SIGKILL could skip provider ownership.
+                    role = "research worker" if child is worker else "API provider cleanup"
                     print(
-                        "Waiting for this launcher's research worker to finish its "
+                        f"Waiting for this launcher's {role} to finish its "
                         "current request and cleanup.",
                         flush=True,
                     )
@@ -217,7 +220,7 @@ def _stop(
     for child in children:
         # Provider cleanup owns its termination; wait for that unwind
         # rather than assuming a hard-kill deadline makes detached children safe.
-        child.wait(timeout=None if child is worker else 2)
+        child.wait(timeout=None if child is worker or child in provider_services else 2)
 
 
 def run(
@@ -263,11 +266,13 @@ def run(
         "--frontend-port",
         str(args.web_port),
     ]
-    worker_fixtures = []
+    worker_fixtures = ["--provider", args.provider]
+    for host in args.source_host or []:
+        worker_fixtures += ["--source-host", host]
     if args.fixtures_dir:
         fixtures_dir = str(args.fixtures_dir.absolute())
         backend += ["--fixtures-dir", fixtures_dir]
-        worker_fixtures = ["--fixtures", fixtures_dir]
+        worker_fixtures += ["--fixtures", fixtures_dir]
     for host in args.source_host or []:
         backend += ["--source-host", host]
     if langsmith_project is not None:
@@ -275,6 +280,7 @@ def run(
     frontend = [pnpm, "dev" if args.dev else "start", "--port", str(args.web_port)]
     children: list[subprocess.Popen[bytes]] = []
     worker = None
+    provider_services: list[subprocess.Popen[bytes]] = []
     previous = {}
     stopping = False
     registering = False
@@ -339,6 +345,7 @@ def run(
                 children.append(
                     subprocess.Popen(backend, cwd=project, env=environment, start_new_session=True)
                 )
+                provider_services.append(children[-1])
             _ready(args.api_port, children[-1])
             with register_child():
                 children.append(
@@ -365,10 +372,42 @@ def run(
         finally:
             stopping = True
             try:
-                _stop(children, worker=worker)
+                _stop(children, worker=worker, provider_services=provider_services)
             finally:
                 for signum, handler in previous.items():
                     signal.signal(signum, handler)
+
+
+def _recovery(project: Path, args: argparse.Namespace) -> None:
+    project = _project(project)
+    environment_path = project / ".venv"
+    python = environment_path / "bin/python"
+    if not python.is_file():
+        raise ArchiveError(
+            "Run Lumio setup first; recovery validates records in this checkout's .venv."
+        )
+    if Path(sys.prefix).absolute() != environment_path.absolute():
+        command = [
+            str(python),
+            "-m",
+            "study_abroad.clients.local",
+            "--project",
+            str(project),
+            args.command,
+            "--archive",
+            str(args.archive.absolute()),
+        ]
+        if args.command == "backup":
+            command += ["--workspace", str(args.workspace.absolute())]
+            if args.stopped:
+                command.append("--stopped")
+        else:
+            command += ["--destination", str(args.destination.absolute())]
+        subprocess.run(command, cwd=project, env=_environment(project), check=True)
+    elif args.command == "backup":
+        print(json.dumps(backup(args.workspace, args.archive, stopped=args.stopped)))
+    else:
+        print(json.dumps(restore(args.archive, args.destination)))
 
 
 def main(argv: list[str] | None = None, *, project: Path | None = None) -> int:
@@ -431,10 +470,8 @@ def main(argv: list[str] | None = None, *, project: Path | None = None) -> int:
             if not all(1024 <= port <= 65535 for port in (args.api_port, args.web_port)):
                 parser.error("Use local ports between 1024 and 65535.")
             run(args.project, args, langsmith_project=args.langsmith_project)
-        elif args.command == "backup":
-            print(json.dumps(backup(args.workspace, args.archive, stopped=args.stopped)))
         else:
-            print(json.dumps(restore(args.archive, args.destination)))
+            _recovery(args.project, args)
     except (ArchiveError, OSError, subprocess.SubprocessError) as error:
         parser.exit(2, f"Lumio: {error}\n")
     return 0

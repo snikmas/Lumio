@@ -42,7 +42,7 @@ const readers = [
 
 type Assessment = responses.ResponseOf<typeof responses.AssessmentSchema>
 
-export default function PenReview({matches=false,onWriting,onAsk}:{matches?:boolean;onWriting:()=>void;onAsk?:()=>void}) {
+export default function PenReview({matches=false,onWriting,onAsk}:{matches?:boolean;onWriting:()=>void;onAsk?:(excerpt?:string)=>void}) {
   const en=currentLanguage()==='en'
   const [tab,setTab]=useState<'analysis'|'panel'|'history'>('panel')
   const [reader,setReader]=useState(0)
@@ -50,6 +50,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   const [profile,setProfile]=useState<ProfileData|null>(null)
   const [review,setReview]=useState<Assessment|null>(null)
   const [readError,setReadError]=useState(false)
+  const [selectedExcerpt,setSelectedExcerpt]=useState('')
   useEffect(()=>{
     let alive=true
     void api('/profile', responses.ProfileDataSchema).then(value=>{if(alive)setProfile(value)}).catch(()=>{if(alive)setReadError(true)})
@@ -79,6 +80,11 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   const saved=review?.status==='succeeded' ? review.result : null
   const independent=review?.review_mode==='independent_v1'
   const current=saved?.readers?.find(item=>item.perspective===readers[reader].key)
+  const observations=[
+    ...(current?.evidence??[]).map(item=>item.text),
+    ...(current?.concerns??[]).map(item=>item.text),
+  ]
+  const excerpt=observations.includes(selectedExcerpt)?selectedExcerpt:''
   const stale=review?.stale||Boolean(review&&profile&&review.source_versions.profile<profile.version)
   const profileVersion=profile?.version??'—'
   const facts=profile?.fields
@@ -197,7 +203,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
         </div>
         <aside className={styles.compareStrip} aria-label={en?'Panel summary':'审阅概览'}>
           {saved?.summary&&<section className={styles.railCard}>
-            <div className={styles.railHead}><h3>{en?'Synthesis':'综合结论'}</h3></div>
+            <div className={styles.railHead}><h3>{en?'Panel overview · independent opinions':'审阅概览 · 独立意见'}</h3></div>
             <blockquote>{saved.summary}</blockquote>
           </section>}
           {Boolean(saved?.actions?.length)&&<section className={styles.railCard}>
@@ -207,7 +213,20 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
           <section className={styles.wren}>
             <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
             <blockquote>{en?'Check each opinion against the evidence.':'对照证据查看每位读者的判断。'}</blockquote>
-            <button type="button" onClick={onAsk??onWriting}>{en?'Ask about this review':'询问这次审阅'}<ArrowRight size={13}/></button>
+            {observations.length>0&&<label>
+              {en?'Choose an excerpt to share':'选择要分享的片段'}
+              <select value={excerpt} onChange={event=>setSelectedExcerpt(event.target.value)}>
+                <option value="">{en?'Keep review private':'不分享审阅'}</option>
+                {observations.map((text,index)=><option key={index} value={text}>{text}</option>)}
+              </select>
+            </label>}
+            <button type="button" onClick={()=>{
+              if(onAsk&&review&&excerpt)onAsk(
+                `Profile review ${review.assessment_id}; profile v${review.source_versions.profile}; ${readers[reader].name} (${readers[reader].key}):\n“${excerpt}”\n${en?'Help me understand this selected observation and its evidence.':'请帮我理解这条选定的观察及其证据。'}`
+              )
+              else if(onAsk)onAsk()
+              else onWriting()
+            }}>{en?(excerpt?'Ask Wren about selected excerpt':'Open Wren · review not shared'):(excerpt?'向小渡询问所选片段':'打开小渡 · 不分享审阅')}<ArrowRight size={13}/></button>
           </section>
         </aside>
       </div>
@@ -220,15 +239,21 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
       <header className={styles.head}><p>{review?(en?`Selected assessment reads profile v${review.source_versions.profile} · ${review.status}`:`所选评估读取资料 v${review.source_versions.profile} · ${assessmentStatus(review.status)}`):(en?'No saved assessment selected':'尚未选择已保存的评估')}</p>
         </header>
       <section className={styles.synthesis}>
-        <h2>{saved?.summary?(en?'Synthesis':'综合结论'):(en?'No synthesis yet':'尚无综合结论')}</h2>
+        <h2>{saved?.summary?(en?'Panel overview · independent opinions':'审阅概览 · 独立意见'):(en?'No synthesis yet':'尚无综合结论')}</h2>
         <p>{saved?.summary ?? (en?'Run a review to compare the four readers’ opinions.':'审阅后可比较四位读者的判断。')}</p>
         {saved?.evidence?.length?<>
-          <div className={styles.k}>{en?'STRONGEST EVIDENCE':'最有力的证据'}</div>
-          <ul className={styles.evidence}>{saved.evidence.slice(0,4).map((item,index)=><li key={index}>{item.text}</li>)}</ul>
+          <div className={styles.k}>{en?'ONE OBSERVATION PER READER':'每位读者的一条观察'}</div>
+          <ul className={styles.evidence}>{readers.flatMap(reader=>{
+            const item=saved.readers.find(report=>report.perspective===reader.key)?.evidence[0]
+            return item?[<li key={reader.key}><b>{reader.name}:</b> {item.text}</li>]:[]
+          })}</ul>
         </>:null}
         {saved?.concerns?.length?<>
-          <div className={styles.k}>{en?'BIGGEST RISK':'最大风险'}</div>
-          <ul className={styles.concerns}>{saved.concerns.slice(0,3).map((item,index)=><li key={index}>{item.text}</li>)}</ul>
+          <div className={styles.k}>{en?'ONE CONCERN PER READER':'每位读者的一条疑问'}</div>
+          <ul className={styles.concerns}>{readers.flatMap(reader=>{
+            const item=saved.readers.find(report=>report.perspective===reader.key)?.concerns[0]
+            return item?[<li key={reader.key}><b>{reader.name}:</b> {item.text}</li>]:[]
+          })}</ul>
         </>:null}
         {saved?.actions?.length?<>
           <div className={styles.k}>{en?'BEFORE THE DEADLINES':'截止前要做'}</div>

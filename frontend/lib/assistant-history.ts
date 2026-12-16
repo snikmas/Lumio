@@ -21,14 +21,23 @@ export function conversationHistory(
   return {chats, assistantUnlistedDraftChats, hasDraft}
 }
 
+const dateFormatters = new Map<string, Intl.DateTimeFormat>()
+const timeFormatters = new Map<string, Intl.DateTimeFormat>()
+function formatter(cache: Map<string, Intl.DateTimeFormat>, options: Intl.DateTimeFormatOptions) {
+  const language = currentLanguage()
+  let value = cache.get(language)
+  if (!value) {value = new Intl.DateTimeFormat(language, options); cache.set(language, value)}
+  return value
+}
+
 export function chatDate(timestamp?: string) {
   const date = timestamp ? new Date(timestamp) : null
   if (!date || Number.isNaN(date.getTime())) return ''
-  return new Intl.DateTimeFormat(currentLanguage(), {month: 'short', day: 'numeric', year: 'numeric'}).format(date)
+  return formatter(dateFormatters, {month: 'short', day: 'numeric', year: 'numeric'}).format(date)
 }
 
 export function messageTime(timestamp?: string) {
   const date = timestamp ? new Date(timestamp) : null
   if (!date || Number.isNaN(date.getTime())) return ''
-  return new Intl.DateTimeFormat(currentLanguage(), {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date)
+  return formatter(timeFormatters, {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(date)
 }

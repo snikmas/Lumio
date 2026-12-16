@@ -4,7 +4,6 @@ import hashlib
 import json
 import re
 import time
-import unicodedata
 from collections.abc import Callable
 from typing import Literal, Protocol, Self
 from urllib.parse import urlsplit
@@ -36,6 +35,18 @@ from study_abroad.domain.models import (
     SourceMode,
 )
 from study_abroad.domain.structured_output import strict_schema
+from study_abroad.infrastructure.sources.live_programme_evidence import (
+    condition_excerpt as _condition_excerpt,
+)
+from study_abroad.infrastructure.sources.live_programme_evidence import (
+    exact_excerpt as _exact_excerpt,
+)
+from study_abroad.infrastructure.sources.live_programme_evidence import (
+    identity_supported as _identity_supported,
+)
+from study_abroad.infrastructure.sources.live_programme_evidence import (
+    text_supported as _text_supported,
+)
 from study_abroad.infrastructure.sources.public_web import (
     PublicWebError,
     PublicWebFetcher,
@@ -608,8 +619,14 @@ class LiveProgrammeResearch:
         )
         evidence = []
 
-        def cite(citation: Citation, applicable_scope: str) -> SourceEvidence:
-            excerpt = _exact_excerpt(citation, pages)
+        def cite(
+            citation: Citation, applicable_scope: str, *, condition: bool = False
+        ) -> SourceEvidence:
+            excerpt = (
+                _condition_excerpt(citation, pages)
+                if condition
+                else _exact_excerpt(citation, pages)
+            )
             page = pages[citation.page_index]
             item = SourceEvidence(
                 url=page.url,
@@ -627,10 +644,10 @@ class LiveProgrammeResearch:
         requirements = []
         for item in extraction.requirements:
             applicable_scope = f"{scope}; {item.applicable_scope}"
-            source = cite(item, applicable_scope)
+            source = cite(item, applicable_scope, condition=True)
             requirements.append(
                 Requirement(
-                    text=item.text,
+                    text=source.excerpt,
                     evidence_ids=[source.evidence_id],
                     applicable_scope=applicable_scope,
                     evidence_state=(
@@ -665,19 +682,41 @@ class LiveProgrammeResearch:
         scholarships = []
         for award in extraction.funding:
             applicable_scope = f"{scope}; {award.applicable_scope}"
-            source = cite(award, applicable_scope)
+            source = cite(award, applicable_scope, condition=True)
             scholarships.append(
                 ScholarshipOpportunity(
-                    name=award.name,
+                    name=(
+                        award.name
+                        if _text_supported(award.name, source.excerpt)
+                        else "Funding mentioned in the cited source"
+                    ),
                     qualification=(
-                        Qualification(award.qualification) if award.qualification else None
+                        Qualification(award.qualification)
+                        if award.qualification
+                        and _identity_supported(
+                            "qualification", award.qualification, source.excerpt
+                        )
+                        else None
                     ),
                     benefits=[grounded_benefit(b, source.excerpt) for b in award.benefits],
-                    conditions=award.conditions,
-                    application_method=award.application_method,
-                    application_url=award.application_url,
+                    conditions=[source.excerpt],
+                    application_method=(
+                        award.application_method
+                        if award.application_method.strip() == source.excerpt.strip()
+                        else "Application method unknown; verify the cited source."
+                    ),
+                    application_url=(
+                        award.application_url
+                        if award.application_url is not None
+                        and re.fullmatch(
+                            rf"Apply at {re.escape(str(award.application_url))}\.?",
+                            source.excerpt.strip(),
+                        )
+                        is not None
+                        else None
+                    ),
                     applicable_scope=applicable_scope,
-                    note=award.note,
+                    note="Eligibility, dates and application destination require source review.",
                     consideration_state="needs_review",
                     evidence_ids=[source.evidence_id],
                     evidence_state=EvidenceState.UNCERTAIN,
@@ -725,41 +764,3 @@ class LiveProgrammeResearch:
                 ),
             ),
         )
-
-
-def _exact_excerpt(citation: Citation, pages: list[RetrievedPage]) -> str:
-    if citation.page_index >= len(pages):
-        raise ResearchFailure("unsupported_evidence", "Citation references an unavailable page.")
-    page = pages[citation.page_index]
-    if citation.excerpt is not None:
-        excerpt = citation.excerpt  # Compatibility with preserved exact-excerpt artifacts.
-    else:
-        lines = page.text.splitlines(keepends=True)
-        start, end = citation.line_start, citation.line_end
-        if start is None or end is None or end > len(lines) or end - start >= 40:
-            raise ResearchFailure(
-                "unsupported_evidence", "Citation references unavailable source lines."
-            )
-        excerpt = "".join(lines[start - 1 : end]).rstrip("\r\n")
-    if not excerpt or len(excerpt) > 2000 or excerpt not in page.text:
-        raise ResearchFailure(
-            "unsupported_evidence", "Citation does not match a bounded source passage."
-        )
-    return excerpt
-
-
-def _identity_supported(field: str, value: str, excerpt: str) -> bool:
-    """Conservative identity grounding; this does not prove semantic applicability."""
-
-    def normalized(text: str) -> str:
-        return " ".join(unicodedata.normalize("NFKC", text).casefold().split())
-
-    if field != "qualification":
-        return normalized(value) in normalized(excerpt)
-    tokens = re.sub(r"[^\w\s]", "", normalized(excerpt))
-    labels = {
-        "bachelor": ("bachelor", "bachelors", "bsc", "beng", "ba"),
-        "master": ("master", "masters", "msc", "meng", "ma", "mba", "mcomp"),
-        "phd": ("phd", "doctor", "doctoral", "doctorate"),
-    }
-    return any(re.search(rf"\b{label}\b", tokens) for label in labels.get(value, ()))

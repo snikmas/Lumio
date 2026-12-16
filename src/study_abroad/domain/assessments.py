@@ -1,5 +1,6 @@
 """Bounded AI opinions; references establish scope, not institutional endorsement."""
 
+import re
 from collections.abc import Mapping
 from typing import Annotated, Literal, Self, TypedDict
 from uuid import UUID
@@ -131,8 +132,6 @@ class AssessmentResult(Output):
         for match in self.matches:
             citations.extend(match.requirements)
             for requirement in match.requirements:
-                if requirement.status == "supported" and not requirement.source_refs:
-                    raise ValueError("Supported requirements need references")
                 # Another selected course cannot establish this course's requirements.
                 prefix = f"opportunity:{match.opportunity_id}:evidence:"
                 if any(
@@ -140,6 +139,38 @@ class AssessmentResult(Output):
                     for ref in requirement.source_refs
                 ):
                     raise ValueError("Requirement references cross source scope")
+                if requirement.status == "supported" and not any(
+                    ref.startswith(prefix) for ref in requirement.source_refs
+                ):
+                    raise ValueError("Supported requirements need programme evidence references")
+        if any(not item.source_refs for item in [*self.evidence, *self.concerns]):
+            raise ValueError("Factual observations need source references")
+        if any(
+            not item.source_refs
+            for reader in self.readers
+            for item in [*reader.evidence, *reader.concerns]
+        ):
+            raise ValueError("Reader observations need source references")
+        text = self.model_dump_json()
+        guarantees = re.finditer(
+            r"guarantee(?:d|s)?\s+(?:you\s+)?(?:admission|acceptance|an?\s+offer)"
+            r"|(?:will|certain\s+to)\s+be\s+admitted"
+            r"|(?:admission|acceptance)\s+is\s+guaranteed"
+            r"|(?:保证|确保|必定|一定|肯定)(?:被)?录取|包录取",
+            text,
+            re.IGNORECASE,
+        )
+        for guarantee in guarantees:
+            preceding = text[: guarantee.start()]
+            if (
+                re.search(
+                    r"(?:\bno|\bnot|\bcannot|\bcan't|\bnever|不|不能|无法|不会|并非)\s*$",
+                    preceding,
+                    re.IGNORECASE,
+                )
+                is None
+            ):
+                raise ValueError("Assessment cannot guarantee admission")
         if any(ref not in allowed for item in citations for ref in item.source_refs):
             raise ValueError("Unknown source reference")
         return self

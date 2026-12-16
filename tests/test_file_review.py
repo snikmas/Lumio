@@ -209,6 +209,7 @@ def test_private_once_has_no_trace_or_successive_prompt_leak(tmp_path):
         file_review=review(rt.route, [reference]),
     )
     assert answer["messages"][-1]["data"]["content"] == DERIVED
+    assert BrowserWorkspace(rt).chat_view(identifier)["messages"][0]["file_review_reply_retained"]
     sink.batch_ingest_runs.assert_not_called()
     assert provider.private_payloads == [
         {"question": QUESTION, "documents": [{"number": 1, "text": CANARY}]}
@@ -306,6 +307,11 @@ def test_failed_private_call_is_not_retried_by_receipt_or_continue(tmp_path):
     assert error.value.code == "no_pending_turn"
     assert len(provider.private_payloads) == 1
     assert CANARY not in rt.store.checkpoints.read_bytes().decode("latin1")
+    rt.stop(identifier)
+    messages = workspace.chat_view(identifier)["messages"]
+    assert messages[-1]["role"] == "ai"
+    assert messages[0]["file_review"] == body["file_review"]
+    assert not messages[0].get("file_review_reply_retained")
 
 
 def text_pdf(text):

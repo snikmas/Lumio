@@ -1,6 +1,7 @@
 """Local fact comparison is reachable through Wren and never expands source disclosure."""
 
 import json
+import re
 from dataclasses import replace
 
 import pytest
@@ -130,9 +131,20 @@ def test_active_preview_tool_is_local_and_does_not_save_facts(tmp_path):
     rt, chat = prepared_runtime(tmp_path)
     backend = rt.preparation_tasks.inspection_service.backend
     before = len(backend.client.calls), len(backend.fetcher.calls)
-    result = build_eligibility_tool(rt.preparation_tasks).invoke(
-        {"facts": {"prior_qualification": "bachelor", "ielts_overall": "7"}},
-        config={"configurable": {"thread_id": chat}},
+    tool = build_eligibility_tool(rt.preparation_tasks)
+    values = {"facts": {"prior_qualification": "bachelor", "ielts_overall": "7"}}
+    proposed = tool.invoke(values, config={"configurable": {"thread_id": chat}})
+    assert not proposed["ok"]
+    command = re.search(r"confirm eligibility facts [a-f0-9]+", proposed["error"]["message"])[0]
+    result = tool.invoke(
+        values,
+        config={
+            "configurable": {
+                "thread_id": chat,
+                "current_user_message": command,
+                "eligibility_fact_confirmation": proposed["data"]["fact_confirmation"],
+            }
+        },
     )
     assert result["ok"], result
     assert result["data"]["assessment"]["applicant_eligibility"] == "reported_facts_match"
@@ -150,7 +162,7 @@ def test_wren_can_invoke_comparison_and_receives_visible_results(tmp_path):
 
         def complete(self, **kwargs):
             self.calls.append(kwargs)
-            if len(self.calls) == 1:
+            if len(self.calls) in {1, 2}:
                 return {
                     "message": "",
                     "tool_call": {
@@ -172,10 +184,16 @@ def test_wren_can_invoke_comparison_and_receives_visible_results(tmp_path):
     response = rt.send(
         chat, "Compare my explicitly reported facts: bachelor degree and IELTS overall 6.5."
     )
-    assert len(client.calls) == 2
+    assert len(client.calls) == 1
+    assert "unconfirmed model-proposed" in response["messages"][-1]["data"]["content"]
+    command = re.search(
+        r"confirm eligibility facts [a-f0-9]+", response["messages"][-1]["data"]["content"]
+    )[0]
+    response = rt.send(chat, command)
+    assert len(client.calls) == 3
     registered = {item["function"]["name"] for item in client.calls[0]["payload"]["tools"]}
     assert "check_applicant_eligibility" in registered
-    payload = json.loads(client.calls[1]["payload"]["messages"][-1]["content"])
+    payload = json.loads(client.calls[2]["payload"]["messages"][-1]["content"])
     assert payload["data"]["assessment"]["applicant_eligibility"] == "reported_fact_mismatch"
     assert "does not match" in response["messages"][-1]["data"]["content"]
 

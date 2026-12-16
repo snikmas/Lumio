@@ -108,6 +108,10 @@ def create_pilot(workspace: BrowserWorkspace, port: int) -> GmailPilot:
 
 @asynccontextmanager
 async def gmail_lifespan(app: FastAPI) -> AsyncIterator[None]:
+    workspace: BrowserWorkspace | None = getattr(app.state, "workspace", None)
+    if workspace is not None and workspace.chat.policy.get("mode") == "fixture":
+        yield
+        return
     stop = asyncio.Event()
     pilot: GmailPilot = app.state.gmail
 

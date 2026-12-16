@@ -292,6 +292,12 @@ supports exclusive directory rename.
    python3 scripts/lumio.py restore --archive ./judge-demo-backup.zip --destination ./judge-restored
    python3 scripts/lumio.py run --workspace ./judge-restored --provider fixture --fixtures-dir tests/fixtures/programmes
 
+Backup and restore use this checkout's installed ``.venv`` to validate schemas
+and reopen saved application records before reporting success. Run setup first
+if that environment is absent. Unsupported records or unreferenced originals
+stop recovery with the original files preserved for repair. Bounded terminal
+activity history is included with chat state.
+
 Reopen **收藏** and **我的申请** in the restored workspace. Backups can contain
 application data, chat and original documents. The ZIP is unencrypted. Store
 it in a private location, preferably on encrypted storage.

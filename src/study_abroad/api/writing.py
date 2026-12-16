@@ -73,7 +73,8 @@ class AtVersion(Input):
 
 
 class Revise(AtVersion, DraftText):
-    pass
+    text: str = Field(max_length=MAX_WRITING_TEXT_CHARS)
+    title: str | None = Field(default=None, min_length=1, max_length=120)
 
 
 class Decision(AtVersion):
@@ -97,6 +98,14 @@ def create_writing_router(workspace: BrowserWorkspace, respond: Respond) -> APIR
         payload = body.model_dump(mode="json", exclude={"action_id"})
         if isinstance(body, Create) and body.brief is None:
             payload.pop("brief")
+        if (
+            isinstance(body, (Create, UpdateBrief))
+            and body.brief is not None
+            and body.brief.limit_unit is None
+        ):
+            payload["brief"].pop("limit_unit", None)
+        if isinstance(body, Revise) and body.title is None:
+            payload.pop("title")
         if isinstance(body, DraftText):
             if body.rich_text is None:
                 # Preserve the fingerprints of existing plain-text action receipts.
@@ -138,7 +147,9 @@ def create_writing_router(workspace: BrowserWorkspace, respond: Respond) -> APIR
             body,
             f"writing:{identifier}",
             "revise",
-            lambda: service.revise(identifier, body.text, body.expected_version, body.rich_text),
+            lambda: service.revise(
+                identifier, body.text, body.expected_version, body.rich_text, title=body.title
+            ),
         )
 
     @router.put("/api/writing/{identifier}/brief")

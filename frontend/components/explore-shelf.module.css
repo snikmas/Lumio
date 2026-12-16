@@ -440,3 +440,10 @@
 .filters { max-height: min(48dvh, 430px); overflow: auto; overscroll-behavior: contain; }
 .filterHead { position: sticky; top: -14px; z-index: 2; background: var(--surface); padding-block: 8px; }
 .fold[open] > .options { max-height: 180px; overflow: auto; overscroll-behavior: contain; }
+
+.matchTitle {
+  margin: 4px 0;
+  font: 500 13px/1.4 var(--ui);
+  color: var(--olive);
+  overflow-wrap: anywhere;
+}

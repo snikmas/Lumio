@@ -56,6 +56,17 @@ _RESEARCH_JOB_DATA = TypeAdapter(ResearchJobData)
 
 def _effective_configuration(self: _module.ResearchJobs, job: ResearchJob) -> ResearchConfiguration:
     configuration = job.configuration
+    allowed = self.worker_configuration
+    if allowed is not None and (
+        configuration.provider != allowed.provider
+        or configuration.source_hosts != allowed.source_hosts
+        or configuration.search_provider != allowed.search_provider
+        or configuration.policy != allowed.policy
+    ):
+        raise PreparationWorkflowError(
+            "worker_mode_held",
+            "Research is held until its saved mode and source policy are selected.",
+        )
     if configuration.provider != "fixture":
         return configuration
     original = _fixture_directory(configuration)
@@ -179,6 +190,7 @@ def _session(self: _module.ResearchJobs, chat_id: UUID) -> SessionInfo | None:
 
 
 def _permission(self: _module.ResearchJobs, job: ResearchJob) -> None:
+    self._effective_configuration(job)
     if job.session_route is None:
         if job.configuration.provider != "fixture":
             raise PreparationWorkflowError(
@@ -199,7 +211,19 @@ def _permission(self: _module.ResearchJobs, job: ResearchJob) -> None:
 def _status(
     self: _module.ResearchJobs, tx: PreparationTransaction, job: ResearchJob
 ) -> OperationResult[ResearchJobData]:
-    workflow = tx.load(job.chat_id, job.workflow_id)
+    try:
+        workflow = tx.load(job.chat_id, job.workflow_id)
+    except (PreparationWorkflowError, ValidationError):
+        data = _RESEARCH_JOB_DATA.validate_python(
+            job.model_dump(mode="json", exclude={"owner_token", "session_policy"})
+        )
+        data.update({"allowed_actions": ["show"], "manual_review_available": False})
+        data["failure"] = {
+            "code": "workflow_corrupt",
+            "message": "Stored workflow failed validation; retained for local repair.",
+            "next_action": "Inspect the retained workflow before retrying.",
+        }
+        return {"ok": True, "data": data}
     active_job = tx.active_job(job.workflow_id)
     manual_available = False
     if manual_review_candidate(job, workflow, active=bool(active_job)):

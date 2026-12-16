@@ -4,6 +4,7 @@ const path = require('node:path')
 const {chromium} = require('playwright')
 const {browserBundle} = require('./component-loader.cjs')
 const root = path.resolve(__dirname, '..')
+const {workspaceFixture}=require('./navigation-catalogue-fixture.cjs')
 const id='808e5d54-6fa8-4d97-ab10-000000000001'
 const date='2026-12-12T00:00:00+00:00'
 const bundle=browserBundle(`
@@ -25,15 +26,33 @@ const bundle=browserBundle(`
       React.createElement('button',{onClick:()=>show(false)},'Force leave'),
       React.createElement('button',{onClick:()=>navigation.navigate('首页')},'Home'),
       React.createElement('button',{onClick:()=>navigation.navigate('我的资料')},'Profile'),
-      visible&&navigation.page==='写作'?React.createElement(Writing,{workspace,draftId:navigation.writingDraftId,onDraftChange:navigation.rememberWritingDraft,onDirtyChange:navigation.onWritingDirtyChange,onAsk:()=>{}}):React.createElement('p',null,'Editor unmounted'))
+      visible&&navigation.page==='写作'?React.createElement(Writing,{workspace,draftId:navigation.writingDraftId,onDraftChange:navigation.rememberWritingDraft,onDirtyChange:navigation.onWritingDirtyChange,leaveIntent:navigation.writingLeaveIntent,onAsk:()=>{}}):React.createElement('p',null,'Editor unmounted'))
   }
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(root,'tests/writing-save-reliability-entry.cjs'))
-async function scenario(run,{failure=null,newDraft=false,hold=false}={}){
+const realBundle=browserBundle(`
+  const React=require('react'),{createRoot}=require('react-dom/client')
+  const Writing=require('../components/writing-workspace.tsx').default
+  const {useWorkspace}=require('../lib/use-workspace.ts')
+  const {useWorkspaceNavigation}=require('../lib/use-workspace-navigation.ts')
+  function App(){
+    const w=useWorkspace(),navigation=useWorkspaceNavigation(null,()=>{})
+    window.workspace=w
+    window.startOther=()=>{window.otherWork=w.execute(()=>new Promise(resolve=>{window.finishOther=resolve}),'assistant')}
+    return React.createElement(React.Fragment,null,
+      React.createElement('button',{onClick:()=>navigation.navigate('首页')},'Home'),
+      navigation.page==='写作'?React.createElement(Writing,{workspace:w,draftId:navigation.writingDraftId,
+        onDraftChange:navigation.rememberWritingDraft,onDirtyChange:navigation.onWritingDirtyChange,
+        leaveIntent:navigation.writingLeaveIntent,onAsk:()=>{}}):React.createElement('p',null,'Editor unmounted'))
+  }
+  createRoot(document.getElementById('root')).render(React.createElement(App))
+`,path.join(root,'tests/writing-real-workspace-entry.cjs'))
+async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,realWorkspace=false}={}){
   const browser=await chromium.launch({headless:true})
   let enter,release
   const entered=new Promise(resolve=>{enter=resolve}),gate=new Promise(resolve=>{release=resolve})
-  const state={writes:[],draft:{draft_id:id,title:'Original draft',text:'Original text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief:null,brief_version:0}}
+  const fixture=workspaceFixture()
+  const state={failure,exports:[],libraryExports:[],revisions:new Map([[1,'Original text']]),writes:[],draft:{draft_id:id,title:'Original draft',text:'Original text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief,brief_version:brief?1:0}}
   try{
     const page=await browser.newPage({serviceWorkers:'block'})
     page.setDefaultTimeout(6000)
@@ -50,20 +69,34 @@ async function scenario(run,{failure=null,newDraft=false,hold=false}={}){
       if(p==='/api/assessments')return ok({entries:[],total_count:0,next_offset:null})
       if(p==='/api/writing'&&request.method()==='GET')return ok({entries:newDraft?[]:[{draft_id:id,title:state.draft.title,version:state.draft.version}],total_count:newDraft?0:1,next_offset:null})
       if(p===`/api/writing/${id}`&&request.method()==='GET')return ok(state.draft)
+      if(p===`/api/writing/${id}/export`){
+        const version=Number(url.searchParams.get('version'));state.exports.push(version)
+        return route.fulfill({contentType:'text/plain',body:state.revisions.get(version)})
+      }
+      if(p===`/api/writing/${id}/library`){
+        const body=request.postDataJSON();state.libraryExports.push({body,text:state.revisions.get(body.version)})
+        return ok({entry_type:'export',document_id:'synthetic-export',filename:'Synthetic.txt',kind:'other',size:20,version:1,display_name:null,metadata_version:1,draft_id:id,draft_version:body.version,format:body.format})
+      }
       if((p==='/api/writing'&&request.method()==='POST')||(p===`/api/writing/${id}`&&request.method()==='PUT')){
         const body=request.postDataJSON();state.writes.push({p,body});enter()
         if(hold)await gate
-        if(failure==='lost')return route.abort('connectionreset')
-        if(failure)return route.fulfill({status:409,json:{ok:false,error:{code:failure==='conflict'?'writing_conflict':'writing_storage_error',message:'Synthetic save rejected'}}})
-        state.draft={...state.draft,title:body.title||state.draft.title,text:body.text,rich_text:body.rich_text,version:newDraft?1:state.draft.version+1}
+        if(state.failure==='lost')return route.abort('connectionreset')
+        if(state.failure)return route.fulfill({status:409,json:{ok:false,error:{code:state.failure==='conflict'?'writing_conflict':'writing_storage_error',message:'Synthetic save rejected'}}})
+        state.draft={...state.draft,title:body.title||state.draft.title,text:body.text,rich_text:body.rich_text,version:p==='/api/writing'?1:state.draft.version+1}
+        state.draft.versions=[{version:state.draft.version,kind:'manual',created_at:date,proposal_id:null},...state.draft.versions.filter(item=>item.version!==state.draft.version)]
+        state.revisions.set(state.draft.version,state.draft.text)
         return ok(state.draft)
       }
+      if(realWorkspace)return fixture.handle(route)
       assert.fail(`Unexpected request ${request.method()} ${p}`)
     })
     await page.goto(`https://writing-save-fixture.invalid/#writing${newDraft?'':'/'+id}`)
-    await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script})
+    const selected=realWorkspace?realBundle:bundle
+    await page.addStyleTag({content:selected.css});await page.addScriptTag({content:selected.script})
+    if(realWorkspace)await page.waitForFunction(()=>window.workspace?.recordsLoaded&&!window.workspace.busy)
     await run(page,state,{entered,release})
     assert.deepEqual(errors,[])
+    assert.deepEqual(fixture.unexpected,[])
   }finally{release();await browser.close()}
 }
 const button=(page,name)=>page.getByRole('button',{name,exact:true})
@@ -200,4 +233,143 @@ test('Writing keeps the full More menu inside the paper when footer actions wrap
     }
     assert.equal(state.writes.length,0)
   })
+})
+
+
+test('open export keeps v1 and its bytes pinned while autosave creates a newer revision',async()=>{
+  await scenario(async(page,state)=>{
+    await page.setViewportSize({width:375,height:760})
+    const toggle=page.locator('details > summary').filter({hasText:/^Export$/})
+    const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
+    await editor.fill('A newer essay that must not replace the selected export.')
+    await toggle.click()
+    const selector=page.getByRole('combobox',{name:'Export saved version'})
+    await selector.selectOption('1')
+    await page.getByTestId('writing-draft-meta').filter({hasText:'Version 2'}).waitFor()
+    assert.equal(await selector.inputValue(),'1')
+    await button(page,'Save to Documents · v1').click()
+    assert.deepEqual(state.libraryExports.map(item=>({version:item.body.version,text:item.text})),[{version:1,text:'Original text'}])
+    const download=page.waitForEvent('download')
+    await button(page,'Download TXT · v1').click()
+    const file=await download
+    const bytes=require('node:fs').readFileSync(await file.path())
+    assert.equal(require('node:crypto').createHash('sha256').update(bytes).digest('hex'),require('node:crypto').createHash('sha256').update('Original text').digest('hex'))
+    assert.deepEqual(state.exports,[1])
+  })
+})
+
+test('paste-first creation and a title edit during a slow save preserve the latest title and text',async()=>{
+  await scenario(async(page,state,{entered,release})=>{
+    const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
+    await editor.fill('Essay pasted before its intended title.')
+    await entered
+    const title=page.getByRole('textbox',{name:'Draft title',exact:true})
+    await title.fill('My intended title')
+    await title.dispatchEvent('compositionstart')
+    release()
+    await page.getByTestId('writing-draft-meta').waitFor()
+    assert.equal(await title.inputValue(),'My intended title')
+    await title.dispatchEvent('compositionend')
+    await page.waitForFunction(()=>document.querySelector('[data-testid="writing-draft-meta"]')?.textContent==='Version 2')
+    assert.equal(state.draft.title,'My intended title')
+    assert.equal(state.draft.text,'Essay pasted before its intended title.')
+    assert.deepEqual([...state.revisions.values()],['Essay pasted before its intended title.','Essay pasted before its intended title.'])
+    await title.fill('A later title edit')
+    await button(page,'Save new revision').click()
+    assert.equal(state.draft.title,'A later title edit')
+    assert.equal(state.draft.version,3)
+  },{newDraft:true,hold:true})
+})
+
+for(const unit of [null,'characters'])test(`Chinese and mixed-script counts respect the ${unit??'unknown'} institution unit`,async()=>{
+  await scenario(async(page,state)=>{
+    const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
+    const text='申请'.repeat(240)+'English words. １２３！'
+    await editor.fill(text)
+    const checks=page.getByRole('region',{name:'Checks and versions'})
+    assert.match(await checks.innerText(),/characters/)
+    assert.equal(await checks.getByText('1 word',{exact:true}).count(),0)
+    assert.match(await checks.innerText(),unit==='characters'?/over the characters limit/:/Counting unit unconfirmed/)
+    const first=checks.locator('[data-state]').first()
+    assert.notEqual(await first.getAttribute('data-state'),'ok')
+  },{brief:{opportunity_id:null,target_label:'Synthetic course',kind:'custom',prompt:'Official synthetic prompt',word_limit:100,limit_unit:unit,source_url:''}})
+})
+
+
+for(const newDraft of [false,true])test(`confirmed navigation discard sends no unsent ${newDraft?'new draft':'revision'}`,async()=>{
+  await scenario(async(page,state)=>{
+    await page.getByRole('textbox',{name:'Draft content',exact:true}).fill('Deliberately discarded unsent essay.')
+    assert.equal(state.writes.length,0)
+    const offered=page.waitForEvent('dialog')
+    const leaving=button(page,'Home').click()
+    const dialog=await offered
+    assert.equal(dialog.message(),'Discard unsaved draft edits and leave?')
+    assert.equal(state.writes.length,0)
+    await dialog.accept();await leaving
+    await page.getByText('Editor unmounted',{exact:true}).waitFor()
+    await page.waitForTimeout(1400)
+    assert.equal(state.writes.length,0)
+    assert.equal(state.draft.text,'Original text')
+  },{newDraft})
+})
+
+test('discard during an in-flight save leaves that save intact and never flushes newer title edits',async()=>{
+  await scenario(async(page,state,{entered,release})=>{
+    await page.getByRole('textbox',{name:'Draft content',exact:true}).fill('Already dispatched essay.')
+    await entered
+    await page.getByRole('textbox',{name:'Draft title',exact:true}).fill('Discard this unsent title')
+    const offered=page.waitForEvent('dialog'),leaving=button(page,'Home').click()
+    const dialog=await offered
+    await dialog.accept();await leaving
+    await page.getByText('Editor unmounted',{exact:true}).waitFor()
+    const settled=page.waitForResponse(response=>response.url().endsWith('/api/writing/'+id)&&response.request().method()==='PUT')
+    release();await settled
+    await page.waitForTimeout(1400)
+    assert.equal(state.writes.length,1)
+    assert.equal(state.draft.text,'Already dispatched essay.')
+    assert.equal(state.draft.title,'Original draft')
+  },{hold:true})
+})
+
+test('real workspace defers autosave behind unrelated assistant work and saves the latest edit after idle',async()=>{
+  await scenario(async(page,state)=>{
+    await page.evaluate(()=>window.startOther())
+    await page.waitForFunction(()=>window.workspace.busy)
+    const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
+    await editor.fill('First edit during unrelated work.')
+    await page.waitForTimeout(1400)
+    assert.equal(state.writes.length,0)
+    assert.equal(await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).count(),0)
+    await editor.fill('Latest unsent edit during unrelated work.')
+    await page.waitForTimeout(1400)
+    assert.equal(state.writes.length,0)
+    await page.evaluate(()=>window.finishOther())
+    await page.getByTestId('writing-draft-meta').filter({hasText:'Version 2'}).waitFor()
+    assert.equal(state.writes.length,1)
+    assert.equal(state.draft.text,'Latest unsent edit during unrelated work.')
+    assert.equal(await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).count(),0)
+    assert.equal(await page.getByText('Edits save automatically',{exact:true}).count(),0)
+  },{realWorkspace:true})
+})
+
+for(const failure of ['rejected','lost'])test(`real ${failure} save stays latched until explicit recovery, including further typing`,async()=>{
+  await scenario(async(page,state)=>{
+    const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
+    await editor.fill('A genuine save attempt.')
+    await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).waitFor()
+    await editor.fill('Keep newer edits without automatically repeating the failed save.')
+    await page.waitForTimeout(1400)
+    assert.equal(state.writes.length,1)
+    assert.equal(await page.getByText('Edits save automatically',{exact:true}).count(),0)
+    assert.equal(await page.getByText('Save unconfirmed · retry manually',{exact:true}).count(),1)
+    if(failure==='lost')assert.equal(await page.evaluate(()=>window.workspace.uncertain),true)
+    else{
+      state.failure=null
+      await button(page,'Save new revision').click()
+      await page.getByTestId('writing-draft-meta').filter({hasText:'Version 2'}).waitFor()
+      assert.equal(state.writes.length,2)
+      assert.equal(state.draft.text,'Keep newer edits without automatically repeating the failed save.')
+      assert.equal(await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).count(),0)
+    }
+  },{failure,realWorkspace:true})
 })

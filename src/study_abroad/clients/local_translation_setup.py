@@ -7,7 +7,12 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-from study_abroad.infrastructure.chinese_translation import MODEL_DIR, installed
+from study_abroad.infrastructure.chinese_translation import (
+    MODEL_DIR,
+    _load_model,
+    installed,
+    verify_model,
+)
 
 URL = "https://argos-net.com/v1/translate-en_zh-1_9.argosmodel"
 DIGEST = "433e7c4f034d87fbe2353161e05f18646d7999452f801a4e1f0378522b9850ab"
@@ -23,7 +28,12 @@ FILES = (
 
 def install(archive: str | Path | None = None) -> None:
     if installed():
-        return
+        try:
+            verify_model(MODEL_DIR)
+        except (OSError, RuntimeError, ValueError):
+            print("Offline translation pack is unusable; repairing it from the verified package.")
+        else:
+            return
     MODEL_DIR.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=MODEL_DIR.parent) as temp:
         source = Path(archive) if archive else Path(temp) / "download"
@@ -40,11 +50,17 @@ def install(archive: str | Path | None = None) -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with package.open(f"{MODEL_DIR.name}/{name}") as entry, target.open("wb") as output:
                     shutil.copyfileobj(entry, output)
+        verify_model(staging)
+        previous = Path(temp) / "previous-pack"
+        if MODEL_DIR.exists():
+            MODEL_DIR.rename(previous)
         try:
             staging.rename(MODEL_DIR)
         except OSError:
-            if not installed():
-                raise
+            if previous.exists():
+                previous.rename(MODEL_DIR)
+            raise
+        _load_model.cache_clear()
 
 
 if __name__ == "__main__":

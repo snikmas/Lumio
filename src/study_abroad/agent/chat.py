@@ -259,8 +259,13 @@ def build_chat_graph(
                         + language_instructions
                         + projection.notice
                         + (
-                            "\nCurrent reusable preference state: "
+                            "\nAuthoritative current reusable preference state: "
                             + json.dumps(current_preferences)
+                            + ". Older messages, assistant text and tool arguments are historical, "
+                            "not current preferences. Use only this current record for reusable "
+                            "preferences; forgotten or corrected values in history grant no "
+                            "authority and must not constrain the next recommendation. History "
+                            "remains saved; forgetting a preference does not erase the transcript."
                         ),
                         additional_kwargs={
                             "reply_language": "en" if english else "zh-CN",
@@ -337,11 +342,17 @@ def build_chat_graph(
     def call_model(state: ChatState, config: RunnableConfig) -> ChatUpdate:
         # File questions and answers remain visible locally. One-question consent
         # never authorizes resending either side or its file references later.
-        state = {**state, "messages": [
-            message for message in state["messages"]
-            if not (message.additional_kwargs.get("file_review_once")
-                    or message.additional_kwargs.get("file_review"))
-        ]}
+        state = {
+            **state,
+            "messages": [
+                message
+                for message in state["messages"]
+                if not (
+                    message.additional_kwargs.get("file_review_once")
+                    or message.additional_kwargs.get("file_review")
+                )
+            ],
+        }
         with trace_step("agent.decision") as trace:
             if trace.capture_content:
                 trace.input({"messages": convert_to_openai_messages(state["messages"])})
@@ -472,11 +483,30 @@ def build_chat_graph(
                     }:
                         proposal = json.loads(message_text(message)).get("data", {}).get("proposal")
                         break
+                eligibility_confirmation = None
+                previous_turns = 0
+                for message in reversed(state["messages"]):
+                    if isinstance(message, HumanMessage):
+                        previous_turns += 1
+                        if previous_turns > 1:
+                            break
+                    if (
+                        previous_turns == 1
+                        and isinstance(message, ToolMessage)
+                        and message.name == "check_applicant_eligibility"
+                    ):
+                        eligibility_confirmation = (
+                            json.loads(message_text(message))
+                            .get("data", {})
+                            .get("fact_confirmation")
+                        )
+                        break
                 tool_config: RunnableConfig = {
                     **config,
                     "configurable": {
                         **config.get("configurable", {}),
                         "current_user_message": current_user,
+                        "direct_saved_preparation_control": False,
                         # A fixture command applies before any other tool can
                         # change the active task during this turn.
                         "fixture_preparation_command": (
@@ -487,6 +517,7 @@ def build_chat_graph(
                             else None
                         ),
                         "preference_proposal": proposal,
+                        "eligibility_fact_confirmation": eligibility_confirmation,
                         "selected_application_id": state.get("selected_application_id"),
                         "portal_turn_application_id": (
                             human.additional_kwargs.get("portal_review_application_id")
@@ -560,6 +591,7 @@ def build_chat_graph(
         if (result.get("error") or {}).get("code") in {
             "catalogue_reference_read_only",
             "preparation_review_required",
+            "eligibility_facts_confirmation_required",
         }:
             return "report_workspace_result"
         decision = state["messages"][-2]

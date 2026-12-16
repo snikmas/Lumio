@@ -3,7 +3,7 @@
 import {useCallback, useMemo, useState} from 'react'
 import {publicHttps} from '@/lib/catalogue-content'
 import {costs, moneyText, minorUnits, type CostResult, type Estimate, type Expense} from '@/lib/funding-costs'
-import {awardChanged, directoryAwards, switchAward, type Lead, type Route} from '@/lib/funding-routes'
+import {awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type Route} from '@/lib/funding-routes'
 import {ScholarshipDirectorySchema} from '@/lib/response-schemas'
 import {api} from '@/lib/workspace-api'
 import {useCatalogueRead} from '@/lib/use-catalogue'
@@ -24,6 +24,71 @@ export function SourceLink({url, checked, name}: {url: string; checked: string; 
   const href = publicHttps(url)
   return href ? <a href={href} rel="noreferrer" target="_blank">{name} ↗ {checked && <span>· {checked}</span>}</a>
     : <span>{copy('Check source URL', '请核对来源链接')}</span>
+}
+
+function sourceFacts(source: Route | Award): [string, string][] {
+  const unknown = copy('Unknown', '未知')
+  const facts: [string, string][] = [
+    [copy('Name', '名称'), source.title], [copy('Source', '来源'), source.url],
+    [copy('Checked', '核实日期'), source.checked || unknown],
+    [copy('Deadline', '截止日期'), source.deadline || unknown],
+    [copy('Requirements and terms', '要求与条款'), source.terms.join(' · ') || unknown],
+  ]
+  if ('universityId' in source) facts.push(
+    [copy('University and degree', '学校与学位'), `${source.university} · ${source.level} · ${source.country}`],
+    [copy('Campus and intake', '校区与批次'), `${source.campus || unknown} · ${source.intake || unknown}`],
+    [copy('University city and campus names', '学校城市与校区名称'), `${source.location || unknown} · ${source.aliases.join(' / ') || unknown}`],
+    [copy('Annual tuition', '年学费'), source.tuition.map(item => `${item.currency} ${item.amount}`).join(' / ') || unknown],
+    [copy('Tuition evidence supported', '学费证据已支持'), source.supportedTuition ? copy('Yes', '是') : copy('No', '否')],
+    [copy('Award directory available', '有奖学金目录'), source.hasDirectory ? copy('Yes', '是') : copy('No', '否')],
+    [copy('Linked awards', '关联奖项'), source.linked.map(item =>
+      `${item.title} · ${item.url} · ${item.checked} · ${item.deadline} · ${item.terms.join(' · ')}`).join('\n') || unknown],
+  )
+  else facts.push([copy('Programme link verified', '项目关联已核实'), source.linked ? copy('Yes', '是') : copy('No', '否')])
+  return facts
+}
+
+export function SourceReview({before, current, accept}: {before: Route | Award; current: Route | Award; accept: () => void}) {
+  const previous = sourceFacts(before)
+  const differences = sourceFacts(current).filter(([name, value]) => previous.find(([key]) => key === name)?.[1] !== value)
+  return <details open className={styles.warning}>
+    <summary>{copy('Review source changes', '查看来源变动')}</summary>
+    <table style={{width: '100%', tableLayout: 'fixed', overflowWrap: 'anywhere'}}><thead><tr><th>{copy('Fact', '信息')}</th><th>{copy('Previous', '此前')}</th><th>{copy('Current', '当前')}</th></tr></thead>
+      <tbody>{differences.map(([name, value]) => <tr key={name}>
+        <th>{name}</th><td>{previous.find(([key]) => key === name)?.[1]}</td><td>{value}</td>
+      </tr>)}</tbody></table>
+    {!differences.length && <p>{copy('Other source metadata changed. Check both source records.', '其他来源信息已变化，请核对两份来源记录。')}</p>}
+    <SourceLink name={copy('Previous source', '此前来源')} {...before}/>{' · '}
+    <SourceLink name={copy('Current source', '当前来源')} {...current}/>
+    <p>{copy('Accepting keeps your previous evidence and personal estimates. Recheck the estimates against the new terms before relying on them. Save the lead to keep the refresh in this browser.', '接受后保留此前证据与个人估算。请根据新条款重新核实估算，确认前勿依赖其结果。保存线索后，刷新内容才会留在此浏览器中。')}</p>
+    <button type="button" onClick={accept}>{copy('Accept refreshed source', '接受更新来源')}</button>
+  </details>
+}
+
+export function SourceHistory({lead}: {lead: Lead}) {
+  if (!lead.sourceHistory?.length) return null
+  return <details><summary>{copy('Previous evidence and estimates', '此前证据与估算')} · {lead.sourceHistory.length}</summary>
+    {lead.sourceHistory.map((snapshot, index) => <section key={index}>
+      <h4>{copy('Previous version', '此前版本')} {index + 1} · {snapshot.route.title} · {snapshot.intake}</h4>
+      <dl>{sourceFacts(snapshot.route).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+      <SourceLink name={copy('Programme source', '项目来源')} {...snapshot.route}/>
+      {snapshot.award && <><dl>{sourceFacts(snapshot.award).map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value}</dd></div>)}</dl>
+        <SourceLink name={copy('Award source', '奖项来源')} {...snapshot.award}/></>}
+      <p>{copy('Previous personal estimate', '此前个人估算')} · {snapshot.estimate.currency} · {snapshot.note}</p>
+      <dl>{costs.map(key => <div key={key}><dt>{expenseName(key)}</dt><dd>
+        {snapshot.estimate.lines[key].cost || copy('Unknown', '未知')} · {({unknown: copy('Unverified', '未核实'),
+          direct: copy('Paid in full', '全额支付'), excluded: copy('Excluded', '明确不含'),
+          partial: copy('Part paid', '部分支付'), repaid: copy('Reimbursed', '事后报销')})[snapshot.estimate.lines[key].coverage]}
+        {' · '}{snapshot.estimate.lines[key].benefit}
+      </dd></div>)}</dl>
+      <dl>{([
+        ['prerequisite', copy('Test or nomination due', '考试或提名截止日')], ['deposit', copy('Deposit due', '押金截止日')],
+        ['decision', copy('Award decision', '资助结果公布日')], ['payment', copy('First payment', '首次资助到账')],
+        ['upfront', copy('Upfront cash', '预付款')], ['years', copy('Programme years', '学制年数')],
+        ['later', copy('Later years without funding', '后续学年自费')], ['renewed', copy('Later years with renewal', '续期后费用')],
+      ] as const).map(([key, name]) => <div key={key}><dt>{name}</dt><dd>{snapshot.estimate[key] || '—'}</dd></div>)}</dl>
+    </section>)}
+  </details>
 }
 
 export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, today: string) {
@@ -72,6 +137,9 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
     {!directory.loading && !directory.error && !options.length &&
       <p>{copy('No matching award in this university list. Check country-wide funding in Scholarships.', '该校目录中暂无匹配奖项，请在奖学金页查看全国性资助。')}</p>}
     {changed && <p className={styles.warning}>{copy('The listing changed or is missing. Recheck the terms before using these figures.', '奖项信息已变化或缺失。使用金额前请重新核实条件。')}</p>}
+    {changed && award && recent && <SourceReview before={award} current={recent}
+      accept={() => update(refreshLead(lead, lead.route, recent))}/>}
+    {changed && !recent && <p>{copy('The previous award is not available under the same identity. Keep its evidence here; choose another award explicitly after checking its source. A changed source URL may be a different award.', '当前没有相同身份的奖项。此前证据保留在此，请核对来源后明确选择其他奖项。来源链接变化可能代表不同奖项。')}</p>}
     {award && <p>{award.linked ? copy('Linked programme. Confirm personal eligibility and intake.', '已关联项目。请核实个人资格和入学批次。')
       : copy('University listing only. Check the degree, campus and intake before counting on it.', '仅为学校目录信息。请先核实学位、校区和入学批次。')}
       {' '}<SourceLink name={copy('Award terms', '奖项条款')} {...award}/></p>}

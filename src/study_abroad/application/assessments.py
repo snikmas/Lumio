@@ -290,6 +290,7 @@ class Assessments:
             "assessment_id": str(uuid4()),
             "kind": kind,
             "status": "preview",
+            "dispatch_count": 0,
             "route": route,
             "fingerprint": fingerprint(route, inputs, independent=kind == "profile_review"),
             "inputs": inputs,
@@ -444,6 +445,31 @@ class Assessments:
             "next_offset": offset + limit if offset + limit < total else None,
         }
 
+    def cancel(self, identifier: UUID | str, expected_fingerprint: str) -> AssessmentRecord:
+        """Revoke this preview even when its original run request has not arrived yet."""
+        with self.database() as db:
+            db.execute("BEGIN IMMEDIATE")
+            record = self.row(db, identifier)
+            if record["fingerprint"] != expected_fingerprint:
+                raise ChatError(
+                    "assessment_fingerprint_mismatch", "Select the exact assessment to stop."
+                )
+            if record["status"] in {"preview", "running"}:
+                record["status"] = "cancelled"
+                record["completed_at"] = self.clock().isoformat()
+                self.save(db, record)
+        return self.detail(identifier)
+
+    def _claim_dispatch(self, record: AssessmentRecord) -> None:
+        # Cancellation and each independent dispatch share one durable ordering point.
+        with self.database() as db:
+            db.execute("BEGIN IMMEDIATE")
+            current = self.row(db, record["assessment_id"])
+            if current["status"] != "running" or current["fingerprint"] != record["fingerprint"]:
+                raise ChatError("assessment_cancelled", "Assessment permission was withdrawn.")
+            current["dispatch_count"] = current.get("dispatch_count", 0) + 1
+            self.save(db, current)
+
     def run(
         self,
         identifier: UUID | str,
@@ -501,7 +527,9 @@ class Assessments:
                     "Saved inputs changed while waiting. Create a new preview.",
                 )
             if record["kind"] == "profile_review":
-                result = review_profile(record, self.provider_factory)
+                result = review_profile(
+                    record, self.provider_factory, lambda: self._claim_dispatch(record)
+                )
             else:
                 result = self._single_assessment(record)
             record.update({"status": "succeeded", "result": result.model_dump(mode="json")})
@@ -536,7 +564,13 @@ class Assessments:
             current = self.row(db, identifier)
             # The dispatch still owns its file lock; elapsed reply time is not recovery.
             if current["status"] == "running":
+                record["dispatch_count"] = current.get("dispatch_count", 0)
                 self.save(db, record)
+            elif current["status"] == "cancelled" and current.get("dispatch_count"):
+                current["usage"] = record["usage"]
+                if "reader_runs" in record:
+                    current["reader_runs"] = record["reader_runs"]
+                self.save(db, current)
         return self.detail(identifier)
 
     def _single_assessment(self, record: AssessmentRecord) -> AssessmentResult:
@@ -544,6 +578,7 @@ class Assessments:
             raw = self.fixture_result(record)
         else:
             provider = self.provider_factory(record["route"])
+            self._claim_dispatch(record)
             try:
                 raw = provider.complete(
                     system_prompt=SYSTEM_PROMPT,

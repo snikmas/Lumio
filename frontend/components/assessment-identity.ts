@@ -20,7 +20,7 @@ export function assessmentTarget(record: Assessment, id: string) {
 
 export function assessmentStatus(status: Assessment['status']) {
   return currentLanguage() === 'en' ? status : {
-    preview: '预览', running: '评估中', succeeded: '已完成', failed: '失败', interrupted: '已中断',
+    preview: '预览', running: '评估中', cancelled: '已停止', succeeded: '已完成', failed: '失败', interrupted: '已中断',
   }[status]
 }
 

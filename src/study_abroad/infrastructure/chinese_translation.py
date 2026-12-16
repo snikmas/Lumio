@@ -72,7 +72,7 @@ _TERMS = re.compile(
 
 def installed() -> bool:
     return all(
-        (MODEL_DIR / name).is_file()
+        (MODEL_DIR / name).is_file() and (MODEL_DIR / name).stat().st_size > 0
         for name in (
             "model/model.bin",
             "model/config.json",
@@ -84,12 +84,16 @@ def installed() -> bool:
 
 @cache
 def _load_model() -> tuple[TranslationModel, Tokenizer]:
+    return _load_from(MODEL_DIR)
+
+
+def _load_from(directory: Path) -> tuple[TranslationModel, Tokenizer]:
     from ctranslate2 import Translator
     from sentencepiece import SentencePieceProcessor
 
     return (
-        Translator(str(MODEL_DIR / "model"), device="cpu", compute_type="int8", intra_threads=2),
-        SentencePieceProcessor(model_file=str(MODEL_DIR / "sentencepiece.model")),
+        Translator(str(directory / "model"), device="cpu", compute_type="int8", intra_threads=2),
+        SentencePieceProcessor(model_file=str(directory / "sentencepiece.model")),
     )
 
 
@@ -99,6 +103,16 @@ def _infer(text: str, model: TranslationModel, tokenizer: Tokenizer) -> str:
     outputs = model.translate_batch(inputs, beam_size=4, max_decoding_length=240)
     decoded = "".join("".join(row.hypotheses[0]).replace("▁", " ").strip() for row in outputs)
     return re.sub(r"[\ue000-\uf8ff]", "", decoded)
+
+
+def verify_model(directory: Path = MODEL_DIR) -> None:
+    """Exercise actual tokenization and inference once during setup, without networking."""
+    model, tokenizer = _load_from(directory)
+    result = _infer("Hello, welcome to the university.", model, tokenizer)
+    if not result.strip() or not re.search(r"[\u3400-\u9fff]", result):
+        raise ValueError(
+            "Offline translation smoke check failed; rerun Lumio setup to repair the pack."
+        )
 
 
 def _sentence(text: str, model: TranslationModel, tokenizer: Tokenizer) -> str:

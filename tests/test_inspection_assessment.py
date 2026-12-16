@@ -88,7 +88,7 @@ def test_separate_assessments_preserve_money_conditions_and_sources(tmp_path):
     assert assessment.fees[0].money.currency == "GBP"
     assert assessment.fees[0].period == "academic_year"
     award = assessment.potential_funding[0]
-    assert award.conditions == terms()["funding"][0]["conditions"]
+    assert award.conditions == [AWARD]
     assert award.consideration_state == "needs_review"
     assert award.evidence_state == "uncertain"
     assert assessment.eligibility_checks[0].status == "unknown"
@@ -138,6 +138,6 @@ def test_wren_tool_receives_separate_assessments_without_saving(tmp_path):
     assert result["ok"] is True
     assessment = result["data"]["provenance"]["assessment"]
     assert assessment["fees"][0]["money"]["currency"] == "GBP"
-    assert assessment["potential_funding"][0]["conditions"][0] == "Alumni only"
+    assert assessment["potential_funding"][0]["conditions"] == [AWARD]
     assert assessment["eligibility_checks"][0]["status"] == "unknown"
     assert rt.applications.list() == []

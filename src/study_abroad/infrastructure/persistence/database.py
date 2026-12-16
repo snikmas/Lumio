@@ -5,6 +5,8 @@ from contextlib import closing
 from pathlib import Path
 from threading import Lock
 
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 from sqlalchemy import URL, Connection, Engine, create_engine, event
 
 from study_abroad.infrastructure.private_files import (
@@ -44,7 +46,6 @@ def _secure_database(path: Path) -> Path:
 def initialize_database(path: Path, *, require_existing: bool = False) -> None:
     """Explicitly apply packaged additive migrations; never load runtime secrets."""
     from alembic import command
-    from alembic.config import Config
 
     if require_existing and not path.is_file():
         raise ValueError("No existing workspace database is available.")
@@ -61,6 +62,15 @@ def initialize_database(path: Path, *, require_existing: bool = False) -> None:
             raise ValueError("Existing workspace has no valid schema revision.") from None
     config = Config()
     config.set_main_option("script_location", str(Path(__file__).with_name("migrations")))
+    head = ScriptDirectory.from_config(config).get_current_head()
+    try:
+        with closing(sqlite3.connect(path.absolute().as_uri() + "?mode=ro", uri=True)) as db:
+            revisions = db.execute("SELECT version_num FROM alembic_version").fetchall()
+        if revisions == [(head,)]:
+            return
+    except sqlite3.DatabaseError:
+        if require_existing:
+            raise ValueError("Existing workspace has no valid schema revision.") from None
     url = URL.create("sqlite", database=str(path)).render_as_string(hide_password=False)
     config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
     with _migration_lock:

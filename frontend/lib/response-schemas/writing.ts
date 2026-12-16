@@ -71,7 +71,7 @@ export const WritingProposalSchema = z.object({
 export const WritingBriefSchema = z.object({
   opportunity_id: z.string().nullable(), target_label: z.string(),
   kind: z.enum(['programme', 'scholarship', 'custom']), prompt: z.string(),
-  word_limit: z.number().int().nullable(), source_url: z.string(),
+  word_limit: z.number().int().nullable(), limit_unit: z.enum(['words', 'characters']).nullable().optional(), source_url: z.string(),
 })
 
 export const WritingDraftSchema = z.object({

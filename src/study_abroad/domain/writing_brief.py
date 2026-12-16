@@ -15,6 +15,7 @@ class WritingBrief(BaseModel):
     kind: Literal["programme", "scholarship", "custom"]
     prompt: str = Field(min_length=1, max_length=8000)
     word_limit: int | None = Field(default=None, ge=1, le=20000, strict=True)
+    limit_unit: Literal["words", "characters"] | None = None
     source_url: str = Field(default="", max_length=2000)
 
     @field_validator("prompt", "target_label")

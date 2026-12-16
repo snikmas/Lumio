@@ -22,9 +22,11 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
     config.set_main_option("sqlalchemy.url", f"sqlite:///{database}")
     assert ScriptDirectory.from_config(config).get_heads() == ["0020_gmail_pilot"]
     command.upgrade(config, previous_revision)
-    records = [("deadline_notification_settings", "synthetic-old", '{"retained":true}')]
+    records = [
+        ("deadline_notification_settings", "00000000000040008000000000000001", '{"retained":true}')
+    ]
     if previous_revision == "0019_portal_pilot":
-        records.append(("portal_action", "synthetic-portal", '{"version":3}'))
+        records.append(("portal_action", "00000000000040008000000000000002", '{"version":3}'))
     with sqlite3.connect(database) as db:
         db.executemany(
             "INSERT INTO workflow_records (kind, record_id, payload) VALUES (?, ?, ?)", records

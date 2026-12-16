@@ -247,7 +247,7 @@ def saved_preparation_control(
     action_id: str | None = None,
     expected_context: str | None = None,
 ) -> JsonObject:
-    """Direct controls share the exact validated tools without calling a model."""
+    """Explicit controls authorize one exact validated request without a model decision."""
     from study_abroad.application.saved_preparation import MUTATIONS, REQUESTS
 
     if operation not in REQUESTS:
@@ -275,6 +275,7 @@ def saved_preparation_control(
                             "selected_application_id"
                         ),
                         "preparation_action_id": action_id or str(uuid4()),
+                        "direct_saved_preparation_control": True,
                     }
                 },
             )

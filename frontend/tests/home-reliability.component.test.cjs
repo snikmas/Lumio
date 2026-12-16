@@ -16,7 +16,7 @@ const bundle=browserBundle(`
 const profile={version:1,documents:[],fields:{education:'',background:'',degree_goal:null,subject_goal:'',destinations:[],intake_goal:'',study_preferences:'',budget:null}}
 function application(overrides={}){return {...F.journeyRecord(structuredClone(F.firstApplication)),...overrides}}
 function plan(app,overrides={}){return {application_id:app.application_id,version:app.version,target:app.target,deadline:null,deadline_needs_review:false,deadline_source_needs_review:false,deadline_source:null,next_action:{description:'Check the plan source requirements',reason:'The official source needs review',blocker:null},blocker_count:0,...overrides}}
-async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],introduction=false}={}){
+async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],introduction=false,budget=null,lang='en'}={}){
   const browser=await chromium.launch({headless:true}),errors=[],gates=new Map(),failed=new Set(fail)
   for(const endpoint of hold){let release;const promise=new Promise(resolve=>{release=resolve});gates.set(endpoint,{promise,release})}
   try{
@@ -26,10 +26,10 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
     await page.route('**/*',async route=>{
       const request=route.request(),url=new URL(request.url()),p=url.pathname
       assert.equal(url.origin,'https://home.example.invalid');assert.equal(request.method(),'GET','No external action or mutation permitted')
-      if(p==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><div id="root"></div></html>'})
+      if(p==='/')return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${lang}"><div id="root"></div></html>`})
       if(gates.has(p))await gates.get(p).promise
       if(failed.has(p))return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable',message:'Synthetic failure'}}})
-      const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':profile,'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
+      const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':{...profile,fields:{...profile.fields,budget}},'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
       if(data!==undefined)return route.fulfill({json:{ok:true,data}})
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+p)
@@ -245,4 +245,50 @@ test('an empty profile never makes an existing application a first visit',async(
     assert.equal(await page.getByText('First visit starters',{exact:true}).count(),0)
     assert.equal(await page.getByRole('heading',{name:'Welcome to Lumio',exact:true}).count(),0)
   },{applications:[app],introduction:true})
+})
+
+for (const size of [0,6,7,8]) test(`Plan counts all ${size} requirements before showing a preview`,async()=>{
+  const requirements=Array.from({length:size},(_,i)=>({requirement_id:String(i),text:'Requirement '+(i+1),complete:i<6}))
+  const app=application({stage:'prepare',requirements})
+  await inHome(async({page})=>{
+    await page.getByRole('button',{name:/Plan applications/}).click()
+    const list=page.getByRole('region',{name:'Current step checklist'})
+    if(!size){
+      await list.getByText('Create an application',{exact:true}).waitFor()
+      assert.equal(await list.getByRole('img').getAttribute('aria-label'),'33%')
+      return
+    }
+    await list.getByText(`6 of ${size}`,{exact:true}).waitFor()
+    assert.equal(await list.getByRole('img').getAttribute('aria-label'),Math.round(600/size)+'%')
+    assert.equal(await list.getByRole('listitem').count(),6)
+    if(size>6){
+      assert.equal(await list.getByRole('listitem').first().innerText(),'Requirement 7')
+      await list.getByRole('button',{name:/Show all/}).click()
+      assert.equal(await list.getByRole('listitem').count(),size)
+    }
+  },{applications:[app],width:375})
+})
+
+for(const [period,english,chinese] of [['month','Per month','每月'],['year','Per year','每年'],['total','Entire programme','整个课程']]){
+  for(const [lang,label] of [['en',english],['zh-CN',chinese]])test(`Home retains budget period ${period} in ${lang}`,async()=>{
+    await inHome(async({page})=>{
+      await page.getByRole('button',{name:lang==='en'?/Funding/:/资助/}).first().click()
+      await page.getByText('2500 CNY '+label).first().waitFor()
+      assert.equal(await page.getByText('2500 CNY '+label).count(),2)
+    },{budget:{amount:'2500',currency:'CNY',period},lang})
+  })
+}
+
+test('an award due today outranks a later document while a submitted application retains only its follow-up',async()=>{
+  const later=application({stage:'prepare',tasks:[{kind:'requirement',text:'Later document',requirement_id:'doc'}]})
+  const award=application({stage:'submit',application_id:'award',application_kind:'scholarship',tasks:[{kind:'submission_review',text:'Check the award today',requirement_id:null}]})
+  const waiting=application({stage:'waiting',application_id:'sent',tasks:[],follow_up_at:'2027-01-01'})
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'Check the award today'}).waitFor()
+    const dates=page.getByRole('region',{name:'Application attention and dates'})
+    assert.equal(await dates.getByText(/Overdue/).count(),0)
+    await dates.getByText(/Personal follow-up.*January 1/).waitFor()
+    await page.getByRole('button',{name:'Continue my application'}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[['award',undefined]])
+  },{applications:[later,award,waiting],plans:[plan(later,{deadline:'2027-04-20T12:00:00Z'}),plan(award,{deadline:'2026-12-12T15:00:00Z'}),plan(waiting,{deadline:'2026-11-01T10:00:00Z'})]})
 })

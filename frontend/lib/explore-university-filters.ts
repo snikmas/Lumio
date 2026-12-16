@@ -75,11 +75,14 @@ export function filterUniversityCards(cards: UniversityCard[], filters: Universi
   }
   const rows = needsProgramme ? cards.flatMap(card => {
     const entries = card.entries.filter(matches)
-    if (!entries.length) return []
     const ids = new Set(entries.map(item => item.opportunity_id))
-    const programmes = card.programmes.filter(row => row.opportunity_id && ids.has(row.opportunity_id))
+    const programmes = card.programmes.filter(row => row.opportunity_id
+      ? ids.has(row.opportunity_id)
+      : row.intake && intake.includes(row.intake) && maxTuition === null && !closing && !withinBudget)
+    const count = entries.length + programmes.filter(row => !row.opportunity_id).length
+    if (!count) return []
     return [{...card, entries, programmes, match: {...card.match, programme_contributed_match: true,
-      matching_programme_count: entries.length}}]
+      matching_programmes: programmes, matching_programme_count: count}}]
   }) : [...cards]
   return rows.sort((a, b) => {
     const name = () => label(a.university.name).localeCompare(label(b.university.name))

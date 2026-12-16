@@ -97,13 +97,17 @@ class ApplicationDraftRow(Base):
         String, default="admission", server_default="admission"
     )
     scholarship_target_id: Mapped[UUID | None] = mapped_column(Uuid, nullable=True)
-    target: Mapped["ProgrammeTargetRow"] = relationship(cascade="all, delete-orphan")
-    next_action: Mapped["NextActionRow"] = relationship(cascade="all, delete-orphan")
+    target: Mapped["ProgrammeTargetRow"] = relationship(
+        cascade="all, delete-orphan", lazy="selectin"
+    )
+    next_action: Mapped["NextActionRow"] = relationship(
+        cascade="all, delete-orphan", lazy="selectin"
+    )
     requirements: Mapped[list["RequirementRow"]] = relationship(
-        cascade="all, delete-orphan", order_by="RequirementRow.position"
+        cascade="all, delete-orphan", lazy="selectin", order_by="RequirementRow.position"
     )
     evidence: Mapped[list["SourceEvidenceRow"]] = relationship(
-        cascade="all, delete-orphan", order_by="SourceEvidenceRow.position"
+        cascade="all, delete-orphan", lazy="selectin", order_by="SourceEvidenceRow.position"
     )
 
 
@@ -119,7 +123,7 @@ class ApplicationRow(Base):
     created_at: Mapped[datetime] = mapped_column(UTCDateTime)
     updated_at: Mapped[datetime] = mapped_column(UTCDateTime)
     draft_id: Mapped[UUID] = mapped_column(ForeignKey("application_drafts.draft_id"), unique=True)
-    draft: Mapped[ApplicationDraftRow] = relationship()
+    draft: Mapped[ApplicationDraftRow] = relationship(lazy="selectin")
     current_draft: Mapped[JsonObject | None] = mapped_column(JSON, nullable=True)
 
 
@@ -227,6 +231,7 @@ class RequirementRow(Base):
     ] = mapped_column(String, nullable=True)
     evidence_links: Mapped[list["RequirementEvidenceRow"]] = relationship(
         cascade="all, delete-orphan",
+        lazy="selectin",
         foreign_keys="[RequirementEvidenceRow.draft_id, RequirementEvidenceRow.requirement_id]",
         order_by="RequirementEvidenceRow.position",
     )

@@ -105,9 +105,18 @@ async function scenario(run,{matches=false,writing=false,history=[],historyFailu
         state.records.unshift(preview)
         return ok(preview)
       }
-      const match=p.match(/^\/api\/assessments\/([^/]+)(\/run)?$/)
+      const match=p.match(/^\/api\/assessments\/([^/]+)(\/run|\/cancel)?$/)
       if(match){
         const saved=state.records.find(item=>item.assessment_id===match[1]);assert(saved)
+        if(match[2]==='/cancel'){
+          const body=request.postDataJSON()
+          assert.equal(body.expected_fingerprint,saved.fingerprint)
+          assert.equal(request.headers()['x-csrf-token'],'synthetic')
+          assert(body.action_id)
+          saved.status='cancelled'
+          saved.dispatch_count=0
+          return ok(saved)
+        }
         if(match[2]){
           const body=request.postDataJSON();state.requests.push({p,body})
           assert.equal(body.consent,true);assert.equal(body.expected_fingerprint,saved.fingerprint);assert(body.action_id)
@@ -343,7 +352,7 @@ test('Writing saves a versioned prompt and runs feedback and outline without rep
     await page.getByRole('tab',{name:'Prompt',exact:true}).click()
     await page.getByRole('textbox',{name:'Target label (required)'}).fill('Synthetic target')
     await page.getByRole('textbox',{name:'Exact official prompt'}).fill('Explain your project and intended contribution.')
-    await page.getByRole('spinbutton',{name:'Word limit (optional)'}).fill('500')
+    await page.getByRole('spinbutton',{name:'Length limit (optional)'}).fill('500')
     await button(page,'Save writing brief').click()
     await page.getByRole('heading',{name:'Official prompt · brief v1'}).waitFor()
     await page.getByRole('tab',{name:'Review',exact:true}).click()
@@ -388,7 +397,7 @@ for (const width of [390, 1440]) {
   test(`Saved prompt edits survive tool changes, guard AI and require confirmation to discard at ${width}px`,async()=>{
     await scenario(async(page,state)=>{
       const prompt = page.getByRole('textbox',{name:'Exact official prompt'})
-      const limit = page.getByRole('spinbutton',{name:'Word limit (optional)'})
+      const limit = page.getByRole('spinbutton',{name:'Length limit (optional)'})
       const tools = page.getByRole('tablist',{name:'Writing tools'})
       const mode = name => tools.getByRole('tab',{name,exact:true})
       await mode('Prompt').click()
@@ -504,4 +513,15 @@ test('review consent identifies four isolated requests and distinguishes local s
     await page.getByText(/Four sample reviews run locally/).waitFor()
     assert.equal(await page.getByText(/four separate AI requests/).count(),0)
   })
+})
+
+test('a queued assessment can be stopped after reopening without another run',async()=>{
+  await scenario(async(page,state)=>{
+    await button(page,'Stop unsent requests').click()
+    await page.getByText('Stopped before any provider request was sent.').waitFor()
+    assert.equal(state.dispatches,0)
+    assert.equal(await button(page,'Run assessment').count(),0)
+    await button(page,'Check saved assessment').click()
+    await page.getByText('Stopped before any provider request was sent.').waitFor()
+  },{setup:false,history:[record('profile_review',{status:'running'})]})
 })

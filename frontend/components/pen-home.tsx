@@ -18,8 +18,8 @@ import {homeApplicationCounts,homeApplicationState,homeRecommendation} from '@/l
 import type {Workspace} from '@/lib/use-workspace'
 import {api} from '@/lib/workspace-api'
 import {profileFactValues, profileCompleteness, type ProfileData} from '@/lib/profile-editor'
-import {profileIntent} from '@/lib/profile-intent'
-import {money} from '@/lib/opportunity-facts'
+import {formatValue} from './profile-field-display'
+import {DeviceLeadChecks,useLeads} from './funding-leads'
 import styles from './pen-home.module.css'
 
 const readPlans=()=>api('/plan',responses.PlanItemListSchema)
@@ -56,7 +56,7 @@ const factLabels:[keyof ProfileData['fields'],string,string][]=[
   ['intake_goal','Intake','入学时间'],
   ['destinations','Destinations','意向地区'],
   ['study_preferences','Study preferences','就读偏好'],
-  ['budget','Annual budget','年度预算'],
+  ['budget','Budget','预算'],
   ['intended_subject','Subject','专业方向'],
 ]
 
@@ -92,6 +92,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const [profileState,setProfileState]=useState<'loading'|'ready'|'error'>('loading')
   const [picked,setPicked]=useState<StopKey|null>(null)
   const [checklistOpen,setChecklistOpen]=useState(false)
+  const [expandedPlan,setExpandedPlan]=useState<string|null>(null)
   const phaseRef=useRef<HTMLElement|null>(null)
   const homeHeading=useRef<HTMLHeadingElement>(null)
   const tourReturnTo=useRef<HTMLElement|null>(null)
@@ -126,7 +127,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const day=localDay(today??new Date())
   const daysUntil=(date:string)=>Math.round((Date.parse(`${date}T00:00:00Z`)-Date.parse(`${day}T00:00:00Z`))/86400000)
   const longDate=(date:string)=>new Intl.DateTimeFormat(en?'en':'zh-CN',{day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(`${date}T00:00:00Z`))
-  const intent=profileIntent(profile?.fields)
+  const leads=useLeads()
 
   const savedPending=saved.loading&&saved.data===null
   const savedFailed=Boolean(saved.error)&&!saved.loading
@@ -163,9 +164,9 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const recommendedAction=recommended?homeNextAction(recommended,(plans.data??[]).find(item=>item.application_id===recommended.application_id),day):null
   const recommendedDate=personalDates.find(event=>event.applicationId===recommended?.application_id&&event.confirmed&&(recommended?.stage!=='waiting'||event.kind==='follow_up'))
   const counts=homeApplicationCounts(journey.applications)
-  const savedOptionCount=(saved.data?.length??0)+(universities.data?.length??0)
-  const overviewSavedPending=savedPending||(universities.loading&&universities.data===null)
-  const overviewSavedFailed=savedFailed||Boolean(universities.error)
+  const savedOptionCount=(saved.data?.length??0)+(universities.data?.length??0)+leads.saved.length
+  const overviewSavedPending=!leads.loaded||savedPending||(universities.loading&&universities.data===null)
+  const overviewSavedFailed=(leads.loaded&&!leads.writable)||savedFailed||Boolean(universities.error)
   const staleCount=savedRows.filter(row=>row.stale).length
 
   // Facts come from the profile's own field list; evidence is counted separately.
@@ -193,7 +194,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const submissionViews=journey.applications.map(a=>homeSubmission(a.submission))
   const receiptCount=submissionViews.filter(view=>view.receipt).length
   const reportCount=submissionViews.filter(view=>view.reported).length
-  const budgetText=intent?.budget?`${money({amount:String(intent.budget.amount),currency:intent.budget.currency})} ${en?'a year':'每年'}`:null
+  const budgetText=fields?.budget?.amount.trim()?formatValue(fields.budget):null
 
   const activeIndex=activeApp?drawnIndex[activeApp.stage]:savedProgrammeCount>0?(profileOpen?1:2):0
 
@@ -217,16 +218,16 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const stateLabel=(state:StopState)=>state==='untracked'?(en?'Not assessed here':'此处未评估'):state==='done'?(en?'Complete':'已完成'):state==='active'?(en?'In progress':'进行中'):state==='blocked'?(en?'Blocked':'受阻'):(en?'Upcoming':'待开始')
 
   const stopStatus:Record<StopKey,string>={
-    choose:readNote??(savedProgrammeCount?(en?`${savedProgrammeCount} saved${undatedProgrammes?` · ${undatedProgrammes} without a date`:''}`:`已收藏 ${savedProgrammeCount} 个${undatedProgrammes?` · ${undatedProgrammes} 个无日期`:''}`):(en?'Nothing saved yet':'尚未收藏')),
+    choose:readNote??(savedProgrammeCount?(en?`${savedProgrammeCount} saved${undatedProgrammes?` · ${undatedProgrammes} without a date`:''}`:`已收藏 ${savedProgrammeCount} 个${undatedProgrammes?` · ${undatedProgrammes} 个无日期`:''}`):(savedOptionCount?(en?'No programmes bookmarked':'暂无收藏项目'):(en?'Nothing saved yet':'尚未收藏'))),
     profile:readNote??(profileOpen?(en?`${factsMissing} facts missing${evidence?'':' · add evidence'}`:`还差 ${profileOpen} 项`):(en?'Complete':'已完成')),
-    plan:readNote??(journey.ongoing.length?(en?`${counts.preparing} preparing · ${counts.waiting} waiting`:`${counts.preparing} 份准备中 · ${counts.waiting} 份等待中`):(en?'Opens after the profile':'资料齐备后开启')),
+    plan:readNote??(journey.ongoing.length?(en?`${counts.preparing} preparing · ${counts.waiting} waiting`:`${counts.preparing} 份准备中 · ${counts.waiting} 份等待中`):(en?'Choose a programme to start':'选择项目后开始')),
     write:en?'Open Writing to see your drafts':'此处不统计',
     funding:readNote??(scholarshipCount?(en?`${scholarshipCount} ${scholarshipCount===1?'award':'awards'} saved`:`已收藏 ${scholarshipCount} 个资助`):(en?'None saved':'暂无收藏')),
     submit:journeyPending||journeyFailed?readNote??'':activeApp?submissionView.label:(en?'Blocked: no application yet':'受阻：还没有申请'),
   }
 
   const headline:Record<StopKey,string>={
-    choose:en?(savedProgrammeCount?'Review your shortlist':'Find your first programme'):'查看候选清单',
+    choose:en?(savedOptionCount?'Review your shortlist':'Find your first programme'):'查看候选清单',
     profile:en?'Complete your profile':'完善个人资料',
     plan:en?'Plan your applications':'规划申请',
     write:en?'Work on your statement':'撰写申请文书',
@@ -235,7 +236,9 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   }
 
   const heroBody:Record<StopKey,string>={
-    choose:readNote??(savedProgrammeCount
+    choose:readNote??(!savedProgrammeCount&&savedOptionCount
+      ?(en?'Open Saved to continue from your universities, awards or browser leads.':'打开收藏，继续查看院校、奖项或浏览器中的线索。')
+      :savedProgrammeCount
       ?(undatedProgrammes
         ?(en?`Missing verified deadlines for ${undatedProgrammes} of ${savedProgrammeCount} saved ${savedProgrammeCount===1?'programme':'programmes'}.`:`已收藏的 ${savedProgrammeCount} 个项目中有 ${undatedProgrammes} 个尚无已核对的截止日期。`)
         :(en?'All saved programmes have verified deadlines.':'所有收藏项目均有已核对的截止日期。'))
@@ -245,11 +248,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
       :`${gapsPhrase}${missingFacts.length?`：${missingFacts.slice(0,3).join('、')}${missingFacts.length>3?` 等 ${missingFacts.length} 项`:''}`:''}。`),
     plan:readNote??(journey.applications.length
       ?(en?'Review requirements and deadlines for each application.':'逐一核对申请要求和截止日期。')
-      :(en?'Add grades, destinations and a transcript to start planning.':'添加成绩、意向地区和成绩单，开始规划。')),
+      :(en?'Choose a programme in Explore and review its requirements to start a plan.':'在探索页选择项目，查看申请要求并开始规划。')),
     write:en?'Open Writing to edit drafts and compare saved versions.':'前往写作页编辑文稿，比较已保存的版本。',
     funding:readNote??(en
       ?(budgetText?`Your stated budget is ${budgetText}. ${scholarshipCount?`${scholarshipCount} ${scholarshipCount===1?'award is':'awards are'} saved.`:'No award is saved yet.'}`:'No budget is recorded, so affordability cannot be checked.')
-      :(budgetText?`你填写的预算是每年 ${budgetText}。${scholarshipCount?`已收藏 ${scholarshipCount} 个资助。`:'还没有收藏资助。'}`:'尚未记录预算，因此无法核对负担能力。')),
+      :(budgetText?`你填写的预算是 ${budgetText}。${scholarshipCount?`已收藏 ${scholarshipCount} 个资助。`:'还没有收藏资助。'}`:'尚未记录预算，因此无法核对负担能力。')),
     submit:readNote??(journey.applications.length
       ?`${receiptCount} institution ${receiptCount===1?'receipt':'receipts'} entered by applicant · ${reportCount} applicant-reported ${reportCount===1?'submission':'submissions'}. ${submissionView.detail}`
       :(en?'Blocked: submitting needs an application record. Nothing is sent from this page.':'受阻：提交需要一条申请记录。本页不会发送任何内容。')),
@@ -271,10 +274,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
       items.push({label:en?'Transcript or other evidence':'成绩单或其他佐证',state:evidence?'done':'todo',hint:evidence?(en?`${evidence} ${evidence===1?'document':'documents'} linked`:`已关联 ${evidence} 份文档`):undefined})
       return items
     }
-    if(key==='plan'&&activeApp&&requirements.length) return requirements.slice(0,6).map((item,index):PhaseItem=>
-      ({label:item.text,state:item.complete?'done':requirements.slice(0,index).every(previous=>previous.complete)?'now':'todo'}))
+    if(key==='plan'&&activeApp&&requirements.length) return [...requirements]
+      .sort((a,b)=>Number(a.complete)-Number(b.complete))
+      .map((item,index):PhaseItem=>({label:item.text,state:item.complete?'done':index===0?'now':'todo'}))
     if(key==='plan') return [
-      {label:en?'Create an application':'创建一份申请',state:journey.applications.length?'done':profileOpen?'locked':'now'},
+      {label:en?'Create an application':'创建一份申请',state:journey.applications.length?'done':'now'},
       {label:en?'Record each deadline':'记录每个截止日期',state:activePlan?.deadline&&!activePlan.deadline_needs_review&&!activePlan.deadline_source_needs_review?'done':journey.applications.length?'now':'locked'},
       {label:en?'Open the requirements checklist':'打开要求清单',state:selected?.requirements.length?'done':journey.applications.length?'now':'locked'},
     ]
@@ -294,7 +298,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
     const done=items.filter(item=>item.state==='done').length
     const pendingCount=pending||readFailed
     const cta:Record<StopKey,{label:string;run:()=>unknown}>={
-      choose:{label:en?(savedProgrammeCount?'Review your shortlist':'Explore programmes'):'查看候选清单',run:()=>savedProgrammeCount?onOpenSaved('all'):explore()},
+      choose:{label:en?(savedOptionCount?'Review your shortlist':'Explore programmes'):'查看候选清单',run:()=>savedOptionCount?onOpenSaved('all'):explore()},
       profile:{label:en?'Continue this step':'继续这一步',run:()=>onNavigate('我的资料')},
       plan:{label:activeApp?(en?'Open the application':'打开申请'):(en?'Open explore':'去探索'),run:()=>activeApp?onOpenAction(activeApp.application_id):explore()},
       write:{label:en?'Open writing':'打开写作',run:()=>onNavigate('写作')},
@@ -302,11 +306,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
       submit:{label:activeApp?submissionView.action:(en?'See what is required':'查看所需材料'),run:()=>activeApp?onOpenAction(activeApp.application_id):explore()},
     }
     const note:Record<StopKey,string>={
-      choose:en?'Aim for a mix you can compare. Plan opens once the profile can be read against it.':'目标是一组可对比的组合。资料可比对后，规划就会开启。',
+      choose:en?'Choose a programme to start a plan. You can add profile details as needed.':'选择项目后即可规划。需要时再补充个人资料。',
       profile:en?'Check your details before using them in an application.':'后续每一步都读取这些资料。',
       plan:en?'Each application keeps its own requirements; nothing is shared between them.':'每份申请各自记录要求，互不共享。',
       write:en?'Drafts stay in Writing until you export them.':'在你导出之前，文稿只保存在写作页。',
-      funding:budgetText?(en?`Your stated budget is ${budgetText}.`:`你填写的预算是每年 ${budgetText}。`):(en?'No budget recorded yet, so affordability cannot be checked.':'尚未记录预算，无法核对负担能力。'),
+      funding:budgetText?(en?`Your stated budget is ${budgetText}.`:`你填写的预算是 ${budgetText}。`):(en?'No budget recorded yet, so affordability cannot be checked.':'尚未记录预算，无法核对负担能力。'),
       submit:journey.applications.length?(en?'Nothing is submitted from this page.':'本页不会提交任何内容。'):(en?'Create an application to unlock this step.':'受阻：有申请记录后自动解除。'),
     }
     return {
@@ -322,6 +326,9 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const displayKey:StopKey=picked??stopOrder[activeIndex]
   const displayIndex=stopOrder.indexOf(displayKey)
   const phase=phaseFor(displayKey)
+  const planKey=displayKey==='plan'&&activeApp&&phase.items.length>6
+    ?`${activeApp.application_id}:${activeApp.version}`:null
+  const visibleItems=planKey&&expandedPlan!==planKey?phase.items.slice(0,6):phase.items
 
   const dateLine=today?new Intl.DateTimeFormat(en?'en-GB':'zh-CN',{weekday:'long',day:'numeric',month:'long'}).format(today):''
   const applicationsRef=useRef<HTMLElement>(null)
@@ -342,7 +349,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
     :phase.cta
 
   const welcome=journey.status==='ready'&&!journey.applications.length&&profileState==='ready'&&!factsDone&&!picked&&!savedOptionCount&&!overviewSavedPending&&!overviewSavedFailed&&introduction
-  const tour=useQuickTour(Boolean(welcome),tourRequested,onTourOpened)
+  const tour=useQuickTour(false,tourRequested,onTourOpened)
   return <div className={styles.home}>
     <header className={styles.head}>
       <div className={styles.headCopy}>
@@ -412,6 +419,10 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         {activeApp&&journey.applications.length>1&&<p id="roadmap-target" className={styles.roadmapTarget}>
           {applicationLabel(activeApp.target,activeApp.application_kind,activeApp.scholarship_name)}
         </p>}
+        {leads.message&&<p role="status">{leads.message}</p>}
+        {leads.saved.length>0&&<button type="button" className={styles.quiet} onClick={()=>onOpenSaved('all')}>
+          {en?`Funding leads in this browser only · ${leads.saved.length}`:`仅此浏览器保存的资助线索 · ${leads.saved.length}`}
+        </button>}
         <div className={styles.path}>
           <ol className={styles.pathList} role="list">
             {stopOrder.map((key,index)=>{
@@ -473,13 +484,17 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
           </summary>
           <div className={styles.track} role="img" aria-label={`${phase.bar}%`}><i style={{width:`${phase.bar}%`}}/></div>
           <ul className={styles.phaseList} role="list">
-            {phase.items.map(item=><li key={item.label} data-state={item.state}>
+            {visibleItems.map((item,index)=><li key={`${index}:${item.label}`} data-state={item.state}>
               <span className={styles.bx} aria-hidden="true">
                 {item.state==='done'?<Check size={10}/>:item.state==='now'?<i/>:item.state==='locked'?<Lock size={9}/>:null}
               </span>
               <span>{item.label}{item.hint?<><br/><span className={styles.hint}>{item.hint}</span></>:null}</span>
             </li>)}
           </ul>
+          {planKey&&<button type="button" className={styles.quiet} aria-expanded={expandedPlan===planKey}
+            onClick={()=>setExpandedPlan(expandedPlan===planKey?null:planKey)}>
+            {expandedPlan===planKey?(en?'Show fewer':'收起'):(en?`Show all ${phase.items.length} requirements`:`查看全部 ${phase.items.length} 项要求`)}
+          </button>}
           <p className={styles.note}>{phase.note}</p>
           <button className={styles.primaryWide} onClick={()=>phase.cta.run()}>{phase.cta.label}</button>
           </details>
@@ -504,11 +519,15 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
           <p className={styles.applicationState}>{app.application_kind==='scholarship'?(en?'Funding':'资助'):(en?'Admission':'入学')}{' · '}{homeApplicationState(app,en)}</p>
           <button className={styles.applicationName} onClick={()=>onOpenAction(app.application_id,action.requirementId)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}<ArrowRight size={14} aria-hidden="true"/></button>
           <p>{homeSubmission(app.submission).label}</p>
+          {app.submission?.state==='outcome_unknown'&&app.applicant_reported&&
+            <p>{en?'Your submission report is saved. The uncertain attempt still needs checking.':'已保存你的提交记录。仍需核实结果不明的操作。'}</p>}
           {(!showingAction||app.application_id!==recommended.application_id)&&<p>{action.text}</p>}
           {journey.applications.length>1&&<button className={styles.quiet} aria-pressed={app.application_id===activeApp?.application_id} onClick={()=>onSelectApplication(app.application_id)}>{en?'Show roadmap':'查看路线图'}</button>}
         </li>
       })}</ul>
     </section>}
+
+    <DeviceLeadChecks className={styles.attention} saved={leads.saved} today={day} onReview={()=>onOpenSaved('all')}/>
 
     <section ref={datesRef} tabIndex={-1} className={styles.attention} aria-label="Application attention and dates">
       <div>

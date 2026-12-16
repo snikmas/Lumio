@@ -50,7 +50,8 @@ export const GmailDraftSchema = z.object({
 
 export const GmailAttemptSchema = z.object({
   draft_id: z.string(),
-  state: z.string(),
+  state: z.enum(['sent', 'not_sent', 'outcome_unknown']),
+  error_code: z.string().optional(),
   message_id: z.string(),
   provider_message_id: z.string().optional(),
 })
@@ -84,6 +85,7 @@ export const GmailEvidenceSchema = z.object({
 })
 
 export const GmailAssociationSchema = z.object({
+  last_message_subject: z.string().nullable().optional(),
   thread_id: z.string(),
   application_id: z.string(),
   application_label: z.string(),

@@ -24,9 +24,11 @@ const bundle = browserBundle(`
     const [open, setOpen] = React.useState(true)
     const [error, setError] = React.useState('')
     const [unknown, setUnknown] = React.useState(false)
+    const [operation,setOperation] = React.useState(null)
     const pending = React.useRef(null)
     const composer = React.useRef(null), form = React.useRef(null)
-    const execute = async run => {
+    const execute = async (run,owner='workspace',id='synthetic-operation') => {
+      setOperation({owner,id})
       pending.current = run
       setBlocked(true)
       try {await run(); pending.current = null; setUnknown(false); setError(''); return true}
@@ -36,7 +38,8 @@ const bundle = browserBundle(`
     const w = {chatId:'synthetic-chat', chat:{route,context_revision:context}, connection:{route,mode:'live'},
       aiSettings:{choices:[{route:'${routeName}',provider:'openai-codex',model:'gpt-6.1-sol'}]},
       assistantFiles:files,setAssistantFiles:setFiles,assistantDraft:draft,setAssistantDraft:setDraft,
-      busy:blocked,uncertain:unknown,assistantReference:reference,execute,
+      busy:blocked,uncertain:unknown,assistantReference:reference,execute,refresh:async()=>{},
+      recoveryOperation:unknown?operation:null,retryOperation:(id,owner)=>operation?.id===id&&operation.owner===owner?execute(pending.current,owner,id):Promise.resolve(false),
       sendFileReview:(text,route)=>window.sends.push({text,route,files})}
     window.changeContext = setContext
     window.changeRoute = setRoute
@@ -113,7 +116,7 @@ test('file selection pins document version; permission is explicit and only one 
     assert.match(await dialog.innerText(), /provider may retry the connection/)
     assert.match(await dialog.innerText(), /question and reply stay in this chat/)
     assert.match(await dialog.innerText(), /cloud permission is separate/)
-    assert.equal(await page.getByRole('button',{name:'Go back'}).evaluate(el=>el===document.activeElement),true)
+    assert.equal(await page.getByRole('heading',{name:'Let Wren read these files?'}).evaluate(el=>el===document.activeElement),true)
     await page.getByRole('button',{name:'Go back'}).click()
     assert.equal(await page.locator('#assistant-input').inputValue(),'Check my synthetic CV for clarity')
     assert.equal(await chip.count(),1)
@@ -167,11 +170,11 @@ test('upload stays local, recovers with one stable action id and retains draft',
     await page.getByRole('button',{name:'Add a file',exact:true}).click()
     await page.getByRole('button',{name:'Upload a file',exact:true}).click()
     await page.locator('input[type=file]').setInputFiles({name:'Synthetic upload.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF synthetic only')})
-    await page.getByRole('button',{name:'Recover local upload'}).waitFor()
+    await page.getByRole('button',{name:'Recover this upload'}).waitFor()
     assert.equal(writes.length,1)
     assert.equal(await page.locator('#assistant-input').inputValue(),'Preserve this draft')
     assert.deepEqual(await page.evaluate(()=>window.sends),[])
-    await page.getByRole('button',{name:'Recover local upload'}).click()
+    await page.getByRole('button',{name:'Recover this upload'}).click()
     await page.getByRole('button',{name:'Remove Synthetic upload.pdf'}).waitFor()
     assert.equal(writes.length,2)
     assert.equal(writes[0].headers['x-action-id'],writes[1].headers['x-action-id'])
@@ -250,5 +253,51 @@ test('narrow panel keeps file picker and confirmation reachable; closing discard
     await page.getByRole('button',{name:'Send message',exact:true}).click()
     await page.getByRole('button',{name:'Allow once'}).click()
     assert.equal(await page.evaluate(()=>window.sends.length),1)
+  })
+})
+
+
+test('file picker moves keyboard focus inside and Escape restores its trigger',async()=>{
+  await scenario(async page=>{
+    await page.setViewportSize({width:640,height:400})
+    const trigger=page.getByRole('button',{name:'Add a file',exact:true})
+    await trigger.focus();await trigger.press('Enter')
+    const upload=page.getByRole('button',{name:'Upload a file',exact:true})
+    assert.equal(await upload.evaluate(el=>el===document.activeElement),true)
+    await page.keyboard.press('Tab')
+    const choose=page.getByRole('button',{name:'Choose from my documents'})
+    assert.equal(await choose.evaluate(el=>el===document.activeElement),true)
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await upload.evaluate(el=>el===document.activeElement),true)
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('#assistant-file-menu').count(),0)
+    assert.equal(await trigger.evaluate(el=>el===document.activeElement),true)
+    await trigger.press('Enter');await page.keyboard.press('Tab');await page.keyboard.press('Enter')
+    await page.getByRole('button',{name:'Back',exact:true}).waitFor()
+    assert.equal(await page.getByRole('button',{name:'Back',exact:true}).evaluate(el=>el===document.activeElement),true)
+  })
+})
+
+for(const [width,height,text] of [[320,560,'Long English question '.repeat(26)],[390,840,'请核对这份材料中的信息。'.repeat(120)]])test(`long-question permission opens at its heading with file and provider visible at ${width}px`,async()=>{
+  await scenario(async page=>{
+    await page.setViewportSize({width,height})
+    await page.evaluate(({width,height})=>{document.getElementById('root').style.cssText='margin-top:'+(height-240)+'px;width:'+(width-16)+'px'},{width,height})
+    await pick(page)
+    const send=page.getByRole('button',{name:'Send message',exact:true})
+    await page.locator('#assistant-input').fill(text)
+    await send.click()
+    const dialog=page.getByRole('dialog')
+    const heading=page.getByRole('heading',{name:'Let Wren read these files?'})
+    assert.equal(await heading.evaluate(el=>el===document.activeElement),true)
+    assert.equal(await dialog.evaluate(el=>el.scrollTop),0)
+    for(const locator of [heading,dialog.getByText('Synthetic CV.pdf · v2',{exact:true}),dialog.getByText('openai-codex',{exact:true})]){
+      const rect=await locator.boundingBox()
+      assert.ok(rect.y>=0&&rect.y+rect.height<=height)
+    }
+    await dialog.locator('details summary').click()
+    assert.equal(await dialog.locator('details p').textContent(),text.trim())
+    await page.keyboard.press('Escape')
+    assert.equal(await send.evaluate(el=>el===document.activeElement),true)
+    assert.deepEqual(await page.evaluate(()=>window.sends),[])
   })
 })

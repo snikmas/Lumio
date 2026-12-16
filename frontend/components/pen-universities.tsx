@@ -14,11 +14,13 @@ import {
 Check,ChevronDown,MapPin,
 Search,SlidersHorizontal
 } from 'lucide-react'
-import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
+import { lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
 import {FundingPlanner} from './funding-planner'
 import sheet from './explore-shelf.module.css'
 
 import { Pager,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
+
+const DestinationMap = lazy(() => import('./explore-destination-map'))
 
 export function PenUniversities({matches,searchParams,entries,view,update,countries,facets,onOpenUniversity,onAsk,renderBookmark,onBookmarkChange,loading,updating,error,onRetry,pagination,intent}:{
   matches: ExploreUniversity[]
@@ -50,6 +52,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
   const [tuitionFilter, setTuitionFilter] = useState(false)
   // Keep the catalogue in view until filters are requested.
+  const [mapOpen, setMapOpen] = useState(false)
+  const mapButton = useRef<HTMLButtonElement>(null)
   const [panelOpen, setPanelOpen] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const dismissed = useRef(false)
@@ -66,8 +70,9 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const tuitionFloor = tuitionValues.length ? Math.min(...tuitionValues) : null
 
   const intakeOptions = useMemo(() => Array.from(new Set(
-    entries.map(entry => entry.target.intake?.match(/\b(20\d{2})\b/)?.[1]).filter((value): value is string => Boolean(value)),
-  )).sort(), [entries])
+    [...entries.map(item => item.target.intake), ...cards.flatMap(card => card.programmes.map(row => row.intake))]
+      .map(intake => intake?.match(/\b(20\d{2})\b/)?.[1]).filter((value): value is string => Boolean(value)),
+  )).sort(), [entries,cards])
 
   const degreeValues = listOf(view.degree)
   const countryValues = listOf(view.country)
@@ -75,6 +80,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const languageValues = listOf(view.language)
   const intakeValues = listOf(view.intake)
   const setDegree = (next: string[]) => update({degree: next.join(','), offset: 0, scrollY: 0})
+  function closeMap() {
+    setMapOpen(false)
+    requestAnimationFrame(() => mapButton.current?.focus({preventScroll:true}))
+  }
   const setCountry = (next: string[]) => update({country: next.join(','), offset: 0, scrollY: 0})
   const setSubject = (next: string[]) => update({subject: next.join('|'), offset: 0, scrollY: 0})
   const setLanguage = (next: string[]) => update({language: next.join(','), offset: 0, scrollY: 0})
@@ -109,6 +118,16 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const filterCount = degreeValues.length + countryValues.length + subjectValues.length
     + languageValues.length + advancedCount + (view.query ? 1 : 0)
   const cleared = filterCount === 0
+  const activeFilters = [
+    ...degreeValues.map(value => ({label: degreeLabels[value] || value, remove: () => setDegree(withValue(value,degreeValues))})),
+    ...countryValues.map(value => ({label: countryLabel(value), remove: () => setCountry(withValue(value,countryValues))})),
+    ...subjectValues.map(value => ({label: label(value), remove: () => setSubject(withValue(value,subjectValues))})),
+    ...languageValues.map(value => ({label: teachingLanguageLabel(value), remove: () => setLanguage(withValue(value,languageValues))})),
+    ...intakeValues.map(value => ({label: value, remove: () => setIntake(withValue(value,intakeValues))})),
+  ]
+  if (maxTuition !== null) activeFilters.push({label: `${currency} ≤ ${maxTuition}`, remove: () => changeLocalFilter(() => setMaxTuition(null))})
+  if (closing) activeFilters.push({label: copy(`Within ${closing} days`, `${closing} 天内`), remove: () => changeLocalFilter(() => setClosing(0))})
+  if (withinBudget) activeFilters.push({label: copy('Within budget', '预算内'), remove: () => changeLocalFilter(() => setTuitionFilter(false))})
 
   // Apply the confirmed profile once per session while the applicant has no
   // filters of their own. "Show all" is remembered as a deliberate choice.
@@ -183,6 +202,13 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
 
           <ShelfLongChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} folded={6}
             onToggle={value => setCountry(withValue(value, countryValues))}/>
+
+          {countries.length>0&&<button ref={mapButton} type="button" className={sheet.chip} aria-haspopup="dialog"
+            onClick={()=>setMapOpen(true)}>{copy('Map','地图')}</button>}
+          {mapOpen&&<Suspense fallback={<p role="status">{copy('Loading map…','加载地图中…')}</p>}>
+            <DestinationMap countries={countries} country={countryValues.length===1?countryValues[0]:''}
+              onClose={closeMap} onSelect={value=>{setCountry(Array.from(new Set([...countryValues,value])));closeMap()}}/>
+          </Suspense>}
 
           <ShelfLongChoice legend={copy('Subject', '专业方向')} values={subjectValues} options={subjectOptions}
             onToggle={value => setSubject(withValue(value, subjectValues))}/>
@@ -261,6 +287,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
       </aside>
 
       <div className={sheet.main} id="university-results" tabIndex={-1}>
+        {activeFilters.length>0&&<div className={sheet.chips} role="group" aria-label={copy('Active filters', '当前筛选')}>
+          {activeFilters.map(({label,remove},index)=><button key={index} type="button" className={sheet.chip}
+            aria-label={copy(`Remove filter ${label}`, `移除筛选 ${label}`)} onClick={remove}>{label} ×</button>)}
+        </div>}
         <div className={sheet.tools}>
           <span className={sheet.count} role="status" aria-live="polite">{countLabel}</span>
           <label className={sheet.order}>
@@ -283,7 +313,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           </label>
         </div>
 
-        <FundingPlanner searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
+        <FundingPlanner subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
           today={today} budget={budget} busy={Boolean(loading || updating || error)}/>
 
         {error && <div className={sheet.state} role="alert">
@@ -300,6 +330,16 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
 
         {!loading && !error && !visible.length && <div className={sheet.state}>
           <p>{copy('No university matches these filters yet.', '还没有符合这些筛选条件的大学。')}</p>
+          {subjectValues.length===1&&!view.query&&<div>
+            <p>{copy('Some programmes have a title but no subject tag. Search names and titles instead, keeping your other filters.', '部分项目只有名称，未标注学科。可保留其他筛选条件，改用名称搜索。')}</p>
+            <button type="button" onClick={()=>update({subject:'',query:subjectValues[0],offset:0,scrollY:0})}>
+              {copy('Search by name instead','改用名称搜索')} · {label(subjectValues[0])}
+            </button>
+          </div>}
+          {intakeValues.length>0&&cards.length>0&&<>
+            <p>{copy('Programmes without a recorded intake are excluded. A missing year does not mean applications are closed.', '未记录入学年份的项目不会显示。缺少年份不代表已截止申请。')}</p>
+            <button type="button" onClick={()=>setIntake([])}>{copy('Remove intake filter', '仅移除入学年份')}</button>
+          </>}
           <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
         </div>}
 
@@ -314,6 +354,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
             const placeLabel = [university.city, countryLabel(university.country)].filter(Boolean).join(', ')
             const programmeCount = match.programme_contributed_match ? match.matching_programme_count
               : Math.max(match.matching_programme_count, university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
+            const first = match.programme_contributed_match && (view.query || subjectValues.length || intakeValues.length)
+              ? programmes[0] : null
             return <article className={sheet.card} key={university.university_id}
               data-clickable
               onClick={event => {
@@ -325,6 +367,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
               <div className={sheet.body}>
                 <button type="button" data-university-title id={`university-${university.university_id}`} className={sheet.name}
                   onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget)}}>{name}</button>
+                {first && <p className={sheet.matchTitle}>
+                  {copy(first.name_en || first.name, first.name_zh || label(first.name))}
+                  {first.levels.map(level => ' · ' + (degreeLabels[level] || level))}{first.intake && ' · ' + first.intake}
+                </p>}
                 <p className={sheet.subLine} data-count-in-column={(!due && !tuition) || undefined}>
                   <MapPin size={12} aria-hidden="true"/>
                   <span className={sheet.place}>{placeLabel || copy('Location not recorded', '地点未记录')}</span>

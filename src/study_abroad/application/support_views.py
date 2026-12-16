@@ -268,6 +268,18 @@ class ExploreAward(TypedDict):
 class ExploreFacets(TypedDict):
     degrees: list[str]
     subjects: list[str]
+    languages: list[str]
+
+
+class CatalogueSourceFailure(TypedDict):
+    university_id: str
+    university_name: str
+    directory: Literal["programmes", "scholarships"]
+
+
+class CatalogueCoverage(TypedDict):
+    complete: bool
+    unavailable_sources: list[CatalogueSourceFailure]
 
 
 class ExploreFilters(ExploreFacets):
@@ -280,6 +292,7 @@ class ExploreResult(TypedDict):
     offset: int
     limit: int
     facets: ExploreFilters
+    coverage: CatalogueCoverage
 
 
 type IdentityField = Literal["institution", "programme", "qualification"]
@@ -416,7 +429,15 @@ class AssessmentVersions(TypedDict):
     opportunities: dict[str, str]
 
 
+class ReaderRun(TypedDict):
+    perspective: Literal["balanced", "sceptical", "opportunity", "fit_story"]
+    status: Literal["succeeded", "sample", "failed", "invalid"]
+    usage: dict[str, int | dict[str, int]] | None
+
+
 class AssessmentRecord(TypedDict):
+    review_mode: NotRequired[Literal["independent_v1"]]
+    reader_runs: NotRequired[list[ReaderRun]]
     assessment_id: str
     kind: Literal["matches", "profile_review", "writing_review", "writing_outline"]
     status: str

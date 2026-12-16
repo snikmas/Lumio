@@ -14,6 +14,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Protocol, TypedDict
+from uuid import UUID
 
 from pydantic import (
     AwareDatetime,
@@ -23,8 +24,11 @@ from pydantic import (
     HttpUrl,
     TypeAdapter,
     ValidationError,
+    model_validator,
 )
 
+from study_abroad.application.eligibility_criteria import EligibilityCriterion
+from study_abroad.application.inspection_assessment import assess_inspection
 from study_abroad.application.preparation import preview_preparation
 from study_abroad.application.preparation_contracts import (
     InspectionCoverage,
@@ -57,6 +61,13 @@ class ResearchResult(InspectionModel):
     draft: ApplicationDraft
     pages: list[RetrievedPage] = Field(min_length=1)
     warnings: list[NonEmptyText] = Field(default_factory=list)
+    eligibility_rules: dict[UUID, EligibilityCriterion] = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def rules_reference_requirements(self) -> "ResearchResult":
+        if not self.eligibility_rules.keys() <= {r.requirement_id for r in self.draft.requirements}:
+            raise ValueError("Eligibility rules must reference requirements in this draft.")
+        return self
 
 
 class ResearchBackend(Protocol):
@@ -238,6 +249,7 @@ class LiveProgrammeInspectionService:
         draft.source_gaps = list(
             dict.fromkeys(gap.strip() for gap in [*draft.source_gaps, *warnings] if gap.strip())
         )
+        assessment = assess_inspection(draft, result.eligibility_rules)
         return InspectionResult(
             draft=preview_preparation(draft),
             provenance={
@@ -248,7 +260,13 @@ class LiveProgrammeInspectionService:
                 "warnings": [value for value in warnings],
                 "requirements_exhaustive": False,
                 "validation_limit": "Provenance and structure checks do not prove semantic truth.",
-                "coverage": InspectionCoverage().model_dump(mode="json"),
+                "coverage": InspectionCoverage(
+                    scope="source_review",
+                    fees=assessment.fee_status,
+                    funding=assessment.funding_status,
+                    applicant_eligibility="criteria_review_only",
+                ).model_dump(mode="json"),
+                "assessment": assessment.model_dump(mode="json"),
             },
         )
 

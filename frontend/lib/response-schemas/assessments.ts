@@ -10,6 +10,12 @@ const ReaderSchema = z.object({
 })
 export const AssessmentKindSchema = z.enum(['profile_review', 'matches', 'writing_review', 'writing_outline'])
 export const AssessmentSchema = z.object({
+  review_mode: z.literal('independent_v1').optional(),
+  reader_runs: z.array(z.object({
+    perspective: ReaderSchema.shape.perspective,
+    status: z.enum(['succeeded','failed','invalid','sample']),
+    usage: z.record(z.string(), z.union([z.number().int().nonnegative(),z.record(z.string(), z.number().int().nonnegative())])).nullable(),
+  })).length(4).optional(),
   assessment_id: z.string(), kind: AssessmentKindSchema,
   status: z.enum(['preview', 'running', 'succeeded', 'failed', 'interrupted']),
   created_at: TimestampSchema, started_at: TimestampSchema.nullable(), completed_at: TimestampSchema.nullable(),

@@ -8,6 +8,7 @@ from langchain_core.tools import BaseTool
 from pydantic import Field, JsonValue
 
 from study_abroad.agent.contracts import JsonObject, runtime_context
+from study_abroad.agent.eligibility_tools import build_eligibility_tool
 from study_abroad.agent.preparation_tools import ToolArguments
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application.preparation_contracts import (
@@ -158,6 +159,7 @@ def build_preparation_task_tools(tasks: PreparationTasks) -> list[BaseTool]:
         return perform(config, action, values)
 
     return [
+        build_eligibility_tool(tasks),
         make_tool(
             name="inspect_programme",
             args_schema=StartPreparationRequest,
@@ -167,14 +169,16 @@ def build_preparation_task_tools(tasks: PreparationTasks) -> list[BaseTool]:
                 "Start and activate a distinct durable preparation task. Missing "
                 "URL/intake asks a question. Earlier tasks remain preserved. "
                 "Independent scope never inherits selection; provisional exploration "
-                "requires explicit uncertainty. Initial admission requirements only; "
+                "requires explicit uncertainty. Initial sourced requirements and partial "
+                "fee/funding terms; "
                 "For an unsaved fresh recheck of a saved application, pass its explicit "
                 "application_id and refresh=true, including after its original task completed. "
                 "This creates a research task, not a new application. Do not omit application_id "
                 "to update an existing record. Only the applicant's direct Save control updates "
                 "that record after applicant review. "
-                "fees, funding and applicant eligibility are not assessed. This is not "
-                "a funding-research tool. Empty fields do not establish source absence."
+                "Follow provenance.assessment for separate fees, potential funding and eligibility "
+                "criteria; personal fulfilment remains unknown. Empty fields do not establish "
+                "source absence, and funding discovery remains incomplete."
             ),
             func=inspect_programme,
         ),
@@ -226,8 +230,8 @@ def build_preparation_task_tools(tasks: PreparationTasks) -> list[BaseTool]:
                 "inspect_programme with application_id and refresh=true. This starts a research "
                 "task without creating/saving an application. Direct Save applies the "
                 "reviewed preview."
-                " Retained/historical previews disclose provenance.coverage; admission "
-                "inspection does not assess fees, funding or applicant eligibility."
+                " Retained/historical previews disclose provenance.coverage and any separate "
+                "source assessment; unknown fees, funding or personal fulfilment stay unknown."
             ),
             func=preparation_workflow,
             validation_error_handler=_invalid_control_arguments,

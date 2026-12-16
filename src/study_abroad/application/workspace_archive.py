@@ -77,6 +77,7 @@ DATABASES = frozenset(
         "preparation-checkpoints.sqlite3",
         "ai-settings.sqlite3",
         "writing.sqlite3",
+        "assessments.sqlite3",
         "chats/sessions.sqlite3",
         "chats/checkpoints.sqlite3",
     }
@@ -158,6 +159,7 @@ def _legacy_locks(workspace: Path) -> Iterator[None]:
         workspace / "chats/locks",
         workspace / ".browser-action-locks",
         workspace / ".gmail-access",
+        workspace / ".assessment-locks",
     ):
         safe_path(directory)
         if directory.is_dir():
@@ -190,6 +192,7 @@ def _files(workspace: Path) -> list[tuple[str, Path, ArchiveKind]]:
         "exports/.staging",
         "chats/locks",
         ".browser-action-locks",
+        ".assessment-locks",
         ".git",
         ".codex",
         ".aws",

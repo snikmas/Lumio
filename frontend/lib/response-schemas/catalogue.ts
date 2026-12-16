@@ -380,6 +380,14 @@ export const ExploreScholarshipSchema = z.object({
 })
 
 export const ExploreResponseSchema = z.object({
+  coverage: z.object({
+    complete: z.boolean(),
+    unavailable_sources: z.array(z.object({
+      university_id: z.string(),
+      university_name: z.string(),
+      directory: z.enum(['programmes', 'scholarships']),
+    })),
+  }).optional(),
   items: z.array(z.union([ExploreUniversitySchema, ExploreScholarshipSchema])),
   total: z.number(),
   offset: z.number(),
@@ -387,6 +395,7 @@ export const ExploreResponseSchema = z.object({
   facets: z.object({
     degrees: z.array(z.string()),
     subjects: z.array(z.string()),
+    languages: z.array(z.string()).default([]),
     countries: z.array(z.string()).optional(),
   }),
 })

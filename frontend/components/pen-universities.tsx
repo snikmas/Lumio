@@ -7,6 +7,7 @@ countryLabel,degreeLabels,type Opportunity,type University,
 import { RESULT_PAGE_SIZES,type CatalogueViewState } from '@/lib/catalogue-view-state'
 import type { ExploreUniversity } from '@/lib/explore-catalogue'
 import { money } from '@/lib/opportunity-facts'
+import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import { annualTuition,filterUniversityCards,subjectChoices,universityCards,universityDeadline } from '@/lib/explore-university-filters'
 import { type ProfileIntent } from '@/lib/profile-intent'
 import {
@@ -101,10 +102,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
     {value: 'phd', label: degreeLabels.phd},
     ...(facets?.degrees?.includes('other') ? [{value: 'other', label: copy('Other', '其他')}] : []),
   ]
-  const languageOptions = [
-    {value: 'english', label: copy('English', '英语')},
-    {value: 'chinese', label: copy('Chinese', '中文')},
-  ].filter(option => (facets?.languages ?? ['chinese', 'english']).includes(option.value))
+  const languageOptions = Array.from(new Set([...(facets?.languages ?? []), ...languageValues]))
+    .map(value => ({value, label: teachingLanguageLabel(value)}))
 
   const advancedCount = intakeValues.length + (maxTuition !== null ? 1 : 0) + (closing ? 1 : 0) + (withinBudget ? 1 : 0)
   const filterCount = degreeValues.length + countryValues.length + subjectValues.length

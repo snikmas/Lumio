@@ -316,6 +316,7 @@ def test_subscription_chat_decisions_use_bound_tools_without_native_tool_executi
     assert len(client.calls) == 2
     assert {tool["function"]["name"] for tool in client.calls[0]["payload"]["tools"]} == {
         "inspect_programme",
+        "check_applicant_eligibility",
         "preview_preparation",
         "save_application",
         "preparation_workflow",

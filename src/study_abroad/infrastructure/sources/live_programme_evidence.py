@@ -42,6 +42,20 @@ def text_supported(value: str, excerpt: str) -> bool:
     return normalized(value) in normalized(excerpt)
 
 
+_LANGUAGE_TEST = re.compile(r"\b(?:ielts|toefl|pte|duolingo)\b|雅思|托福", re.I)
+_CONDITION_HEADER = re.compile(
+    r"\b(?:either|one of|any of|following tests|alternatives?)\b"
+    r"|以下.*(?:之一|任一|择一)|任选|二选一|[:：]$",
+    re.I,
+)
+_CONNECTOR = re.compile(
+    r"^(?:[-*•]|\d+[.)])?\s*(?:or\b|alternatively\b|unless\b|except\b|however\b"
+    r"|waivers?\b|exempt(?:ion)?\b|或者|或|除外|豁免|但|否则)",
+    re.I,
+)
+_TRAILING_OR = re.compile(r"(?:\bor|或者|或)\s*[,，：:]?$", re.I)
+
+
 def condition_excerpt(citation: CitationReference, pages: list[RetrievedPage]) -> str:
     """Retain the full line and adjacent alternatives rather than a selected clause."""
     excerpt = exact_excerpt(citation, pages)
@@ -54,34 +68,38 @@ def condition_excerpt(citation: CitationReference, pages: list[RetrievedPage]) -
     right = text.find("\n", end)
     if right < 0:
         right = len(text)
-    continuation = re.compile(
-        r"\b(?:or|alternatively|unless|except|however|waiver|exempt|ielts|toefl"
-        r"|bachelor|master|phd|secondary|applicants?|age|minimum|maximum)\b"
-        r"|或者|或|除外|豁免|但|否则",
-        re.IGNORECASE,
-    )
-    # A selected second branch has to carry the preceding tests and their header too.
+    # Keep empty lines inside lists. An independent age or degree rule beside
+    # a language score must not turn a supported score into an ambiguous one.
+    language = _LANGUAGE_TEST.search(text[left:right]) is not None
     while left > 0:
-        previous_end = left - 1
+        previous_end = len(text[:left].rstrip())
+        if not previous_end:
+            break
         previous_start = text.rfind("\n", 0, previous_end) + 1
         previous = text[previous_start:previous_end].strip()
+        if _CONDITION_HEADER.search(previous):
+            left = previous_start
+            break
         if not (
-            continuation.search(previous)
-            or previous.endswith((":", "："))
-            or re.search(
-                r"\b(?:either|one of|any of|following tests|alternative)\b"
-                r"|以下.*(?:之一|任一|择一)|任选|二选一",
-                previous,
-                re.IGNORECASE,
-            )
+            _CONNECTOR.search(text[left:right].lstrip())
+            or _TRAILING_OR.search(previous)
+            or (language and _LANGUAGE_TEST.search(previous))
         ):
             break
         left = previous_start
     while right < len(text):
-        following_end = text.find("\n", right + 1)
+        next_start = len(text) - len(text[right:].lstrip())
+        if next_start == len(text):
+            break
+        following_end = text.find("\n", next_start)
         if following_end < 0:
             following_end = len(text)
-        if not continuation.search(text[right + 1 : following_end].strip()):
+        following = text[next_start:following_end]
+        if not (
+            _CONNECTOR.search(following)
+            or _TRAILING_OR.search(text[left:right].rstrip())
+            or (language and _LANGUAGE_TEST.search(following))
+        ):
             break
         right = following_end
     # A clipped condition must never be treated as a complete comparison rule.

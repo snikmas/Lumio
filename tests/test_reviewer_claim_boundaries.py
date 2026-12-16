@@ -77,10 +77,13 @@ def test_profile_schema_exposes_human_readable_safe_actions_and_neutral_notices(
 )
 @pytest.mark.parametrize("branch", ["ielts_overall", "toefl_total"])
 @pytest.mark.parametrize("prefix", ["", "- ", "2. "])
-def test_second_language_branch_retains_header_and_alternative(monkeypatch, header, branch, prefix):
+@pytest.mark.parametrize("separator", ["\n", "\n  \n"])
+def test_second_language_branch_retains_header_and_alternative(
+    monkeypatch, header, branch, prefix, separator
+):
     ielts = "IELTS overall score of at least 7.0 is required."
     toefl = "TOEFL overall score of at least 90 is required."
-    policy = header + "\n" + prefix + ielts + "\n" + prefix + toefl
+    policy = header + separator + prefix + ielts + separator + prefix + toefl
     monkeypatch.setattr("test_eligibility_comparison.POLICY", policy)
     backend = inspection()
     selected = ielts if branch == "ielts_overall" else toefl
@@ -101,3 +104,17 @@ def test_second_language_branch_retains_header_and_alternative(monkeypatch, head
     )
     assert compared.eligibility_checks[1].status == "unknown"
     assert compared.applicant_eligibility != "reported_fact_mismatch"
+
+@pytest.mark.parametrize("position", ["before", "after"])
+def test_language_comparison_does_not_absorb_unrelated_age_limit(monkeypatch, position):
+    ielts = "IELTS overall score of at least 7.0 is required."
+    age = "Age at most 30 is required."
+    lines = (age, ielts) if position == "before" else (ielts, age)
+    monkeypatch.setattr("test_eligibility_comparison.POLICY", "\n".join(lines))
+    backend = inspection()
+    backend.backend.client.data["requirements"][1].update(text=ielts, excerpt=ielts)
+    result = backend.inspect("https://example.edu/msc", "September 2027")
+    assert result.draft.requirements[1].text == ielts
+    assessment = PreparationProvenance.model_validate(result.provenance).assessment
+    compared = compare_applicant_facts(assessment, ApplicantEligibilityFacts(ielts_overall="8"))
+    assert compared.eligibility_checks[1].status == "matched"

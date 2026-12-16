@@ -14,11 +14,13 @@ import {
 Check,ChevronDown,MapPin,
 Search,SlidersHorizontal
 } from 'lucide-react'
-import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
+import { lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
 import {FundingPlanner} from './funding-planner'
 import sheet from './explore-shelf.module.css'
 
 import { Pager,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
+
+const DestinationMap = lazy(() => import('./explore-destination-map'))
 
 export function PenUniversities({matches,searchParams,entries,view,update,countries,facets,onOpenUniversity,onAsk,renderBookmark,onBookmarkChange,loading,updating,error,onRetry,pagination,intent}:{
   matches: ExploreUniversity[]
@@ -50,6 +52,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
   const [tuitionFilter, setTuitionFilter] = useState(false)
   // Keep the catalogue in view until filters are requested.
+  const [mapOpen, setMapOpen] = useState(false)
+  const mapButton = useRef<HTMLButtonElement>(null)
   const [panelOpen, setPanelOpen] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const dismissed = useRef(false)
@@ -76,6 +80,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const languageValues = listOf(view.language)
   const intakeValues = listOf(view.intake)
   const setDegree = (next: string[]) => update({degree: next.join(','), offset: 0, scrollY: 0})
+  function closeMap() {
+    setMapOpen(false)
+    requestAnimationFrame(() => mapButton.current?.focus({preventScroll:true}))
+  }
   const setCountry = (next: string[]) => update({country: next.join(','), offset: 0, scrollY: 0})
   const setSubject = (next: string[]) => update({subject: next.join('|'), offset: 0, scrollY: 0})
   const setLanguage = (next: string[]) => update({language: next.join(','), offset: 0, scrollY: 0})
@@ -194,6 +202,13 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
 
           <ShelfLongChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} folded={6}
             onToggle={value => setCountry(withValue(value, countryValues))}/>
+
+          {countries.length>0&&<button ref={mapButton} type="button" className={sheet.chip} aria-haspopup="dialog"
+            onClick={()=>setMapOpen(true)}>{copy('Map','地图')}</button>}
+          {mapOpen&&<Suspense fallback={<p role="status">{copy('Loading map…','加载地图中…')}</p>}>
+            <DestinationMap countries={countries} country={countryValues.length===1?countryValues[0]:''}
+              onClose={closeMap} onSelect={value=>{setCountry(Array.from(new Set([...countryValues,value])));closeMap()}}/>
+          </Suspense>}
 
           <ShelfLongChoice legend={copy('Subject', '专业方向')} values={subjectValues} options={subjectOptions}
             onToggle={value => setSubject(withValue(value, subjectValues))}/>
@@ -315,6 +330,12 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
 
         {!loading && !error && !visible.length && <div className={sheet.state}>
           <p>{copy('No university matches these filters yet.', '还没有符合这些筛选条件的大学。')}</p>
+          {subjectValues.length===1&&!view.query&&<div>
+            <p>{copy('Some programmes have a title but no subject tag. Search names and titles instead, keeping your other filters.', '部分项目只有名称，未标注学科。可保留其他筛选条件，改用名称搜索。')}</p>
+            <button type="button" onClick={()=>update({subject:'',query:subjectValues[0],offset:0,scrollY:0})}>
+              {copy('Search by name instead','改用名称搜索')} · {label(subjectValues[0])}
+            </button>
+          </div>}
           {intakeValues.length>0&&cards.length>0&&<>
             <p>{copy('Programmes without a recorded intake are excluded. A missing year does not mean applications are closed.', '未记录入学年份的项目不会显示。缺少年份不代表已截止申请。')}</p>
             <button type="button" onClick={()=>setIntake([])}>{copy('Remove intake filter', '仅移除入学年份')}</button>

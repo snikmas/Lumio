@@ -54,3 +54,8 @@
 .question { max-width: 100%; }
 .question summary { cursor: pointer; }
 .question p { max-height: 7rem; overflow: auto; white-space: pre-wrap; margin-top: 8px; }
+.retention { margin: 6px 5px 0; padding: 2px 6px; border: 0; font-size: 13px; }
+.retention legend { padding: 0; color: var(--ink2); font-size: 12px; }
+.retention label { display: flex; align-items: center; gap: 9px; min-height: 36px; cursor: pointer; }
+.retention input { margin: 0; accent-color: var(--brand); }
+.chip small { flex: none; color: var(--primary); font-size: 11px; }

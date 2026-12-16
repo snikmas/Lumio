@@ -88,7 +88,7 @@ for (const operation of ['message', 'continue', 'preparation', 'writing_review',
   })
 }
 
-for (const path of ['chats/synthetic/actions', 'assessments/synthetic/run']) {
+for (const path of ['chats/synthetic/actions', 'chats/synthetic/file-review', 'assessments/synthetic/run']) {
   test(`${path} propagates caller abort after an unlimited wait`, async t => {
     const h = harness(t)
     const controller = new AbortController()

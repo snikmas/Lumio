@@ -2,7 +2,7 @@
 
 import {assistantControlState, assistantFailureMessage} from './assistant-control-state'
 import { useWorkspacePolling } from './use-workspace-polling'
-import {reviewFields, useAssistantFiles} from './assistant-files'
+import {assistantDispatch, useAssistantFiles} from './assistant-files'
 import {conversationHistory, type DraftChat} from './assistant-history'
 import {restoredSelection} from './workspace-selection'
 
@@ -134,7 +134,7 @@ export function useWorkspace() {
         if (offered && (offered.session_id !== currentChat.value?.session_id ||
             offered.route !== currentChat.value.route || offered.context_revision !== currentChat.value.context_revision ||
             offered.consent_revision !== currentChat.value.consent_revision)) {
-          dismissAssistantApproval()
+          cancelAssistantRequest()
           setAssistantError(assistantRecoveryMessage('context_conflict')!)
         }
         const attempt = assistantRequest.current
@@ -233,6 +233,7 @@ export function useWorkspace() {
       const unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed', 'malformed_response'].includes(failure.code) || (recovering && failure.code === 'recovery_storage_unavailable'))
       setRecoveryOwner(unknown ? (attempt ? 'assistant' : owner) : null)
       if (!unknown) pending.current = null
+      if (attempt) files.releaseTemporary(attempt)
       if (attempt?.dispatch && !unknown) clearAssistantReference(attempt)
       if (attempt && !attempt.cancelled) setAssistantError(assistantFailureMessage(failure))
       if (!attempt) setError((failure as Error).message)
@@ -561,6 +562,7 @@ export function useWorkspace() {
     const attempt = assistantRequest.current
     if (!attempt) return
     attempt.cancelled = true
+    files.releaseTemporary(attempt)
     if (attempt.dispatch) clearAssistantReference(attempt)
     if (!preserveConsent && attempt.granting && attempt.chatId) temporarilyDenied.current.add(attempt.chatId)
     if (!running.current) {
@@ -574,7 +576,8 @@ export function useWorkspace() {
 
   function assertCurrent(attempt: AssistantAttempt) {
     if (!mounted.current) attempt.cancelled = true
-    if (attempt.cancelled || identity.current.chatId !== attempt.chatId || chatControls.current) {
+    if (attempt.cancelled || identity.current.chatId !== attempt.chatId || chatControls.current ||
+        (attempt.intent.operation === 'message' && attempt.intent.review?.expired)) {
       throw new ApiError('stopped', "发送已取消，草稿已保留。")
     }
   }
@@ -585,17 +588,8 @@ export function useWorkspace() {
     if (!attempt.dispatch) {
       const target = attempt.chatId
       if (!target || !context) throw new ApiError('context_conflict', '')
-      const path = `/chats/${target}/actions`
-      const id = crypto.randomUUID()
-      const reference = attempt.intent.operation === 'message' ? attempt.intent.reference : null
-      const review = reviewFields(attempt.intent, attempt.snapshot?.route)
-      attempt.dispatch = assistantMutation(path, responses.SessionReceiptSchema, `${path}/${id}`, id, {
-        ...review,
-        operation: attempt.intent.operation,
-        expected_context: context,
-        ...(attempt.intent.operation === 'message' ? {message: attempt.intent.message, ...(attempt.intent.language === 'en' ? {reply_language: 'en'} : {})} : {}),
-        ...(reference ? {catalogue_reference: {opportunity_id: reference.opportunity_id, filters: reference.filters}} : {}),
-      }, {receiptOnlyOnRetry: Boolean(review.file_review)})
+      attempt.dispatch = assistantDispatch(attempt.intent, target, context, attempt.snapshot?.route)
+      files.releaseTemporary(attempt)
     }
     if (!attempt.chatId) throw new ApiError('context_conflict', '')
     rememberAssistantReceipt({stage: 'dispatch', id: attempt.dispatch.id, chatId: attempt.chatId})

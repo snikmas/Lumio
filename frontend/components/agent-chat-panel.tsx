@@ -276,7 +276,8 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
             <div className="assistant-message-body">
               {item.role === 'ai' && <div className={styles.messageLabel}><CompanionArt avatar={avatar} className="assistant-message-avatar"/>{t(ASSISTANT_NAME)}</div>}
               {item.role === 'human' && item.file_review && <div className={styles.fileReceipt}>
-                {item.file_review.documents.map(({document_id, version}, index) => {
+                {item.file_review.documents.map(({document_id, version, use_once}, index) => {
+                  if (use_once) return <span key={document_id}>{currentLanguage() === 'en' ? `File ${index + 1} · Used once` : `文件 ${index + 1} · 仅使用一次`}</span>
                   const file = w.documents.find(doc => doc.document_id === document_id && doc.version === version)
                   const label = file?.display_name || file?.filename || (currentLanguage() === 'en' ? `Document ${index + 1}` : `文档 ${index + 1}`)
                   return <span key={document_id}>{label} · v{version}</span>

@@ -12,7 +12,12 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.models import SubscriptionChatModel
-from study_abroad.application.file_review import MAX_REVIEW_CHARS, FileReview, extract_review_text
+from study_abroad.application.file_review import (
+    MAX_REVIEW_CHARS,
+    FileReview,
+    TemporaryReview,
+    extract_review_text,
+)
 from study_abroad.application.session_views import ChatView, retained_state
 from study_abroad.domain.json_data import json_object
 from study_abroad.infrastructure.providers.codex_subscription import CodexSubscriptionClient
@@ -70,7 +75,15 @@ def send_file_review(
             check_execution()
             workspace = BrowserWorkspace(self)
             texts = []
+            copies = review.copies if isinstance(review, TemporaryReview) else {}
+            references = []
             for reference in review.documents:
+                receipt = reference.model_dump(mode="json")
+                references.append(receipt)
+                if copy := copies.get(reference.document_id):
+                    receipt["use_once"] = True
+                    texts.append(extract_review_text(copy.content, copy.suffix))
+                    continue
                 document, store = workspace.local_document(reference.document_id)
                 if document.version != reference.version:
                     raise ChatError(
@@ -91,7 +104,6 @@ def send_file_review(
                     "The selected files exceed the combined text limit. Select fewer files.",
                 )
             check_execution()
-            references = [reference.model_dump(mode="json") for reference in review.documents]
             human = HumanMessage(
                 content=message,
                 id=message_id or str(uuid4()),

@@ -8,7 +8,7 @@ const file={name:'Synthetic retained.pdf',mimeType:'application/pdf',buffer:Buff
 const documentId='2a5be909-18bc-4773-8c62-000000000998'
 const chat={session_id:F.chatId,title:'Synthetic recovery chat',route:'fixture',status:'idle',reservation:false,error_code:null,pending:[],selected_application_id:null,cloud_consent:false,consent_revision:0,context_revision:'synthetic-context',workflow_summary:null,workflow_selection_required:false,workflows:[],preparation:null,actions:[],messages:[]}
 
-async function scenario(run,{lostChat=false}={}){
+async function scenario(run,{lostChat=false,lostReview=false}={}){
   const browser=await chromium.launch({headless:true})
   const fixture=F.workspaceFixture()
   const documents=new Map(),writes=[],errors=[]
@@ -30,6 +30,14 @@ async function scenario(run,{lostChat=false}={}){
       if(p==='/api/chats'&&request.method()==='GET')return ok([chat])
       if(p===`/api/chats/${F.chatId}`)return ok(chat)
       if(p===`/api/chats/${F.chatId}/research-jobs`)return ok({jobs:[],limit:50,has_more:false})
+      if(p===`/api/chats/${F.chatId}/file-review`){
+        writes.push({kind:'temporary',bytes:request.postDataBuffer(),type:request.headers()['content-type']})
+        if(lostReview)return route.abort('connectionreset')
+        return ok({session_id:F.chatId})
+      }
+      if(p.startsWith(`/api/chats/${F.chatId}/actions/`) && request.method()==='GET'){
+        return route.fulfill({status:404,json:{ok:false,error:{code:'action_not_found',message:'No receipt.'}}})
+      }
       if(p==='/api/chats'&&request.method()==='POST'){
         writes.push({kind:'chat',body:request.postDataJSON()})
         assert(lostChat)
@@ -69,6 +77,8 @@ test('mobile initiating composer retains upload recovery and draft across close 
   await scenario(async({page,mount,open,writes,documents})=>{
     await open()
     await page.locator('#assistant-input').fill('Keep this question with my interrupted file.')
+    await page.getByRole('button',{name:'Add a file',exact:true}).click()
+    await page.getByRole('radio',{name:'Keep in Documents',exact:true}).check()
     await page.locator('#agent-chat-panel input[type=file]').setInputFiles(file)
     const recovery=page.getByRole('region',{name:'Upload recovery'})
     await recovery.getByRole('button',{name:'Recover this upload',exact:true}).waitFor()
@@ -123,4 +133,44 @@ test('retained conversation controls cannot retry or dismiss an unrelated docume
     assert.equal(writes[1].id,writes[2].id)
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('lumio-chat-creation')),chatMarker)
   },{lostChat:true})
+})
+
+for(const lostReview of [false,true])test(`one-use files leave this tab only on approval, with no document upload or replay (lost receipt ${lostReview})`,async()=>{
+  await scenario(async({page,mount,open,writes,documents})=>{
+    await open()
+    await page.locator('#assistant-input').fill('Check my file')
+    await page.getByRole('button',{name:'Add a file',exact:true}).click()
+    assert(await page.getByRole('radio',{name:'Use once',exact:true}).isChecked())
+    await page.locator('#agent-chat-panel input[type=file]').setInputFiles(file)
+    const remove=page.getByRole('button',{name:`Remove ${file.name}`})
+    await remove.waitFor()
+    await page.getByRole('button',{name:'Send message',exact:true}).click()
+    const allow=page.getByRole('button',{name:'Allow once'})
+    await allow.waitFor()
+    assert.deepEqual(writes,[])
+    const sent=page.waitForRequest('**/file-review')
+    await allow.click()
+    await sent
+    await remove.waitFor({state:'detached'})
+    assert.equal(writes.length,1)
+    const [{kind,bytes,type}]=writes
+    assert.equal(kind,'temporary')
+    assert.equal(type,'application/octet-stream')
+    const separator=bytes.indexOf(10)
+    const header=JSON.parse(bytes.subarray(0,separator).toString())
+    assert.equal(header.message,'Check my file')
+    assert.equal(header.file_review.approved_once,true)
+    assert.equal(header.file_review.route,'fixture')
+    assert.equal(header.file_review.documents.length,1)
+    assert.deepEqual(header.attachments,[{document_id:header.file_review.documents[0].document_id,size:file.buffer.length,suffix:'.pdf'}])
+    assert.equal(bytes.includes(file.name),false)
+    assert.deepEqual(bytes.subarray(separator+1),file.buffer)
+    assert.equal(await page.evaluate(()=>sessionStorage.getItem('lumio-wren-upload')),null)
+    assert.equal((await page.evaluate(()=>JSON.stringify([sessionStorage,localStorage]))).includes(file.name),false)
+    await page.reload()
+    await mount();await open()
+    assert.equal(await remove.count(),0)
+    assert.equal(writes.length,1)
+    assert.equal(documents.size,0)
+  },{lostReview})
 })

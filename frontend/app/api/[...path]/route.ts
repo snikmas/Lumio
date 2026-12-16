@@ -10,7 +10,7 @@ const forwardedHeaders = ['accept','content-type','cookie','origin','sec-fetch-s
 // Reviews and writing outlines run through assessments; writing CRUD is local-only.
 function waitsForModel(method: string, path: string[]) {
   return method === 'POST' && path.length === 3 && (
-    (path[0] === 'chats' && path[2] === 'actions') ||
+    (path[0] === 'chats' && (path[2] === 'actions' || path[2] === 'file-review')) ||
     (path[0] === 'assessments' && path[2] === 'run')
   )
 }

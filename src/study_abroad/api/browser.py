@@ -38,6 +38,7 @@ from study_abroad.api.portal_pilot import create_portal_pilot_router
 from study_abroad.api.portal_sandbox import create_portal_sandbox_router
 from study_abroad.api.research_jobs import create_research_jobs_router
 from study_abroad.api.review_history import create_review_history_router
+from study_abroad.api.temporary_review import create_temporary_review_router
 from study_abroad.api.writing import create_writing_router
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
@@ -251,6 +252,7 @@ def create_browser_app(
     settings = runtime_settings or RuntimeSettings(runtime)
     app.state.runtime_settings = settings
     app.include_router(create_review_history_router(settings))
+    app.include_router(create_temporary_review_router(workspace, settings, response))
     app.include_router(create_assessments_router(workspace, settings, response))
     app.include_router(create_settings_router(settings, workspace, response))
     app.include_router(create_research_jobs_router(settings, workspace, response))
@@ -323,8 +325,16 @@ def create_browser_app(
                     request.headers.get("x-csrf-token", ""), csrf
                 ):
                     return deny("A same-origin action and CSRF proof are required.")
-        if request.method in {"POST", "PUT", "PATCH"} and request.url.path != "/api/documents":
-            path = request.url.path
+        path = request.url.path
+        streamed_upload = request.method == "POST" and (
+            path == "/api/documents"
+            or (
+                path.startswith("/api/chats/")
+                and path.count("/") == 4
+                and path.endswith("/file-review")
+            )
+        )
+        if request.method in {"POST", "PUT", "PATCH"} and not streamed_upload:
             parent, _, last = path.rpartition("/")
             writing_create = request.method == "POST" and path == "/api/writing"
             writing_revise = request.method == "PUT" and parent == "/api/writing"

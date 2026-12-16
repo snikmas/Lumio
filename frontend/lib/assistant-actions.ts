@@ -17,7 +17,7 @@ export function receiptResult<T>(receipt: ActionReceipt<T>) {
 export type AssistantMutation<T> = {id: string; perform: (checkCurrent: () => void) => Promise<T>}
 
 /** After an interrupted acknowledgement, check the durable receipt before deciding whether to replay. */
-export function assistantMutation<S extends z.ZodType>(path: string, schema: S, receiptPath: string, id: string, body: object, options: {method?: string; recoverReservation?: boolean; previouslyAttempted?: boolean; receiptOnlyOnRetry?: boolean} = {}): AssistantMutation<z.output<S>> {
+export function assistantMutation<S extends z.ZodType>(path: string, schema: S, receiptPath: string, id: string, body: object | Blob, options: {method?: string; recoverReservation?: boolean; previouslyAttempted?: boolean; receiptOnlyOnRetry?: boolean} = {}): AssistantMutation<z.output<S>> {
   const receiptSchema = actionReceiptSchema(schema)
   let attempted = Boolean(options.previouslyAttempted)
   let result: z.output<S> | undefined
@@ -40,7 +40,9 @@ export function assistantMutation<S extends z.ZodType>(path: string, schema: S, 
       }
       checkCurrent()
       attempted = true
-      result = await api(path, schema, json({action_id: id, ...body}, options.method))
+      const request = body instanceof Blob ? {method: 'POST', body} : json({action_id: id, ...body}, options.method)
+      if (options.receiptOnlyOnRetry) body = {}
+      result = await api(path, schema, request)
       return result
     },
   }

@@ -13,12 +13,13 @@ const sourceSchema = z.object({
   title: z.string().min(1), url: z.string(), checked: z.string(), deadline: z.string(),
   terms: z.array(z.string()), id: z.string(),
 })
-const awardSchema = sourceSchema.extend({linked: z.boolean()})
+export const awardSchema = sourceSchema.extend({linked: z.boolean()})
 export type Award = z.infer<typeof awardSchema>
-const routeSchema = sourceSchema.extend({
+export const routeSchema = sourceSchema.extend({
   university: z.string(), universityId: z.string().min(1), country: z.string(),
   aliases: z.array(z.string()), level: z.string(), campus: z.string(), intake: z.string(), location: z.string(),
   tuition: z.array(z.object({amount: z.string(), currency: z.string()})),
+  tuitionWithheld: z.literal(true).optional(),
   supportedTuition: z.boolean(), hasDirectory: z.boolean(), linked: z.array(awardSchema),
 })
 export type Route = z.infer<typeof routeSchema>
@@ -167,7 +168,8 @@ export function switchAward(lead: Lead, award: Award | null): Lead {
 }
 
 export function routeChanged(previous: Route, current: Route) {
-  return JSON.stringify(routeSchema.parse(previous)) !== JSON.stringify(routeSchema.parse(current))
+  const candidate = previous.tuitionWithheld ? {...current, tuition: [], tuitionWithheld: true} : current
+  return JSON.stringify(routeSchema.parse(previous)) !== JSON.stringify(routeSchema.parse(candidate))
 }
 
 export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead {

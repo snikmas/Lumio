@@ -23,6 +23,8 @@ from study_abroad.application.catalogue_matching import (
 )
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.discovery_views import DiscoveryFilters
+from study_abroad.application.errors import ApplicationStorageError
+from study_abroad.application.funding_comparisons import comparison_page
 from study_abroad.application.funding_preparation import FundingPreparationService
 from study_abroad.application.local_changes import bookmark_change
 from study_abroad.domain.academic_display import academic_names
@@ -72,6 +74,7 @@ class CatalogueCompare(Arguments):
 
 
 class SavedRead(Arguments):
+    scope: Literal["bookmarks", "funding_comparisons"] = "bookmarks"
     limit: int = Field(default=10, ge=1, le=25, strict=True)
     offset: int = Field(default=0, ge=0, strict=True)
 
@@ -319,10 +322,13 @@ def build_catalogue_tools(
             return json_object(safe_failure(error))
 
     def list_saved_catalogue(
-        config: RunnableConfig, limit: int = 10, offset: int = 0
+        config: RunnableConfig, limit: int = 10, offset: int = 0,
+        scope: Literal["bookmarks", "funding_comparisons"] = "bookmarks",
     ) -> JsonObject:
         try:
             trusted_context(config)
+            if scope == "funding_comparisons":
+                return comparison_page(workspace, limit, offset)
             saved = discovery.saved_catalogue()
             counts = {"institution": 0, "programme": 0, "scholarship": 0}
             for item in saved:
@@ -352,7 +358,7 @@ def build_catalogue_tools(
                     },
                 }
             )
-        except ChatError as error:
+        except (ChatError, ApplicationStorageError) as error:
             return json_object(safe_failure(error))
 
     def catalogue_bookmark(
@@ -441,6 +447,8 @@ def build_catalogue_tools(
             "list_saved_catalogue",
             SavedRead,
             list_saved_catalogue,
+            "For saved funding leads use scope=funding_comparisons to read the exact programme, "
+            "award, source dates, open questions and next check. Default scope=bookmarks. "
             "Read all shared institution and opportunity bookmarks with entity_type, whole-read "
             "counts and next_offset. Page until next_offset is null; an empty beyond-end page "
             "does not mean no bookmarks. Opportunity snapshots retain notes/revisions/kind. "

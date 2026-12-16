@@ -226,6 +226,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (path === '/settings/ai') return ok({version: 1, route: fixtureRoute, scope: 'new_chats_only', choices: []})
       if (path === '/deadline-notifications') return ok({items: [], unread_count: 0, watched_saved_ids: [...watchedIds], quiet_now: false,
         settings: {timezone: 'UTC', quiet_hours_start: '22:00', quiet_hours_end: '07:00', urgent_override: false}})
+      if (path === '/funding-comparisons') return ok([])
       if (path === '/catalogue/explore') return ok(explore(searchParams))
       if (path === '/catalogue') return ok(catalogue)
       if (path === '/catalogue/universities') return ok(universities.map(item => ({...item,

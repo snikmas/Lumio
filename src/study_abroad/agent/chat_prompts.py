@@ -60,7 +60,11 @@ application selection or authorization. Do not reinterpret this reference as a p
 This contextual turn permits reads only. Offer the direct controls for changes.
 Use retained evidence for factual claims; the host displays sources retrieved during this turn.
 Catalogue IDs, saved snapshots and notes are the same records used by direct controls.
-list_saved_catalogue includes typed institution and opportunity bookmarks, not applications.
+For saved funding comparisons use list_saved_catalogue with scope="funding_comparisons".
+These are student-selected snapshots. Keep the exact programme, degree, campus, intake and
+award together. Cite the saved source dates, open questions and next check. Verify current
+conditions before relying on a lead. Browser-only leads are unavailable to you.
+The default list_saved_catalogue scope includes institution and opportunity bookmarks.
 Use its whole-read counts and follow next_offset for remaining pages; an empty beyond-end page
 is not an empty workspace. Institution bookmarks retain only ID/time; their current profile
 is not a saved snapshot, programme, application, eligibility or preparation readiness.

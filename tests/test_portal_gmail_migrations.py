@@ -20,7 +20,7 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
     database = source / "applications.sqlite3"
     config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
     config.set_main_option("sqlalchemy.url", f"sqlite:///{database}")
-    assert ScriptDirectory.from_config(config).get_heads() == ["0020_gmail_pilot"]
+    assert ScriptDirectory.from_config(config).get_heads() == ["0021_funding_comparisons"]
     command.upgrade(config, previous_revision)
     records = [
         ("deadline_notification_settings", "00000000000040008000000000000001", '{"retained":true}')
@@ -36,7 +36,7 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
     initialize_database(database, require_existing=True)
     with sqlite3.connect(database) as db:
         assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (
-            "0020_gmail_pilot",
+            "0021_funding_comparisons",
         )
         assert sorted(db.execute("SELECT kind, record_id, payload FROM workflow_records")) == (
             sorted(records)
@@ -65,5 +65,5 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
             ).fetchone()[0]
         ) == {"outcome": "unknown", "version": 2}
         assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (
-            "0020_gmail_pilot",
+            "0021_funding_comparisons",
         )

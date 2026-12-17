@@ -50,7 +50,7 @@ def test_actual_target_choice_takes_precedence_and_correction_ends_agent_task(tm
         resolution = service.resolve_target(corrected, application_id=app_id)
         status = service.get_application_status(app_id)
         assert status.pending_target_choices
-        assert "Resolve the consequential target choice" in status.next_action.description
+        assert status.next_action.description == "Confirm your programme and intake."
         assert status.next_action.owner == "applicant"
         service.confirm_target_choice(resolution.resolution_id, "correct_provisional")
     with open_workflow(tmp_path, source_adapter=Source(intake_gap)) as service:
@@ -67,7 +67,7 @@ def test_other_missing_identity_is_still_applicant_clarification(tmp_path, intak
     with open_workflow(tmp_path, source_adapter=Source(intake_gap)) as service:
         app_id = service.save_application(intake_gap)
         status = service.get_application_status(app_id)
-        assert "Resolve the consequential target choice" in status.next_action.description
+        assert status.next_action.description == "Confirm your programme and intake."
         assert status.next_action.owner == "applicant"
         assert field in service.get_target_clarifications(app_id).missing_fields
 

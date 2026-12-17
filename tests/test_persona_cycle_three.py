@@ -17,10 +17,8 @@ from study_abroad.application.runtime import open_workflow
 
 def expected_status(rt, app):
     status = preparation.application_status_view(rt.applications.status(UUID(app)))
-    assert status["next_action"]["description"] == (
-        "Refresh the source requirements before continuing preparation."
-    )
-    assert any("partial" in blocker for blocker in status["blockers"])
+    assert status["next_action"]["description"] == "Recheck the university’s requirements."
+    assert "This checklist may be incomplete." in status["blockers"]
     assert any("stale" in blocker for blocker in status["blockers"])
     return status
 

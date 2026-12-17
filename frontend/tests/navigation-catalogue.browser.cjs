@@ -480,7 +480,7 @@ test('Blocked and preview research stay outside Plan until the student explicitl
     const tabs = page.getByRole('group', {name: '申请视图', exact: true})
     await button(tabs, '计划与下一步').click()
     await heading(page, '我的计划').waitFor()
-    await main(page, '申请').getByText('保存一个项目后，在这里继续准备。', {exact: true}).waitFor()
+    await main(page, '申请').getByText('还没有申请。', {exact: true}).waitFor()
     assert.equal(await page.locator('.plan-row').count(), 0)
     assert.equal(await selectedApplication(page), null)
 

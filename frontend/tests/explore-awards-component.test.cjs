@@ -53,8 +53,8 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.evaluate(() => window.mount({
         items: [
           {id:'one', title:'Travel award', country:'Canada', opportunity_id:'travel'},
-          {id:'two', title:'Fee waiver', country:'China', opportunity_id:'waiver'},
-          {id:'three', title:'Visiting award', country:'China', applicant_scope:'exchange_only'},
+          {id:'two', title:'Fee waiver', country:'China', opportunity_id:'waiver', application_process:'application', scope_levels:['bachelor']},
+          {id:'three', title:'Visiting award', country:'China', applicant_scope:'exchange_only',award_level:'postgraduate'},
         ],
         entries: [
           {opportunity_id:'travel', scholarship:{benefits:[{money:{amount:'10949.25',currency:'CAD'}}]}},
@@ -66,7 +66,13 @@ test('award defaults include all profile destinations and preserve leads until e
         {award_sort:'deadline', award_level:'bachelor', award_international:'true'})
       await page.getByText('Canada matches your destination').waitFor()
       const rows = page.getByRole('article')
-      assert.match(await rows.first().innerText(), /Level unconfirmed/)
+      const unknown = page.getByText('Degree level and application method are unverified unless listed.',{exact:true})
+      assert.equal(await unknown.count(),1)
+      assert.equal(await rows.getByText(/Level unconfirmed|Method unconfirmed/).count(),0)
+      assert.equal(await rows.getByRole('button',{name:'Details',exact:true}).count(),3)
+      assert.match(await rows.nth(1).innerText(),/Separate application/)
+      assert.match(await rows.nth(1).innerText(),/Bachelor/)
+      assert.match(await rows.last().innerText(),/Title suggests Postgraduate/)
       assert.match(await rows.first().innerText(), /CAD 10949\.25/)
       assert.match(await rows.last().innerText(), /Exchange or visiting students only/)
       await page.getByRole('button',{name:'Visiting award',exact:true}).click()
@@ -94,6 +100,7 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.waitForFunction(() => window.params.award_amount === 'true')
       await page.evaluate(() => window.mount({items:[], entries:[]}))
       await page.getByText(/search programmes first/).waitFor()
+      assert.equal(await unknown.count(),0)
       await page.getByRole('button',{name:'Include awards without an indexed amount'}).click()
       await page.waitForFunction(() => !window.params.award_amount)
       assert.equal(await page.evaluate(() => window.view.country), 'Canada')
@@ -109,6 +116,21 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.getByRole('button',{name:'Close details'}).click()
       assert.equal(await title.evaluate(button=>document.activeElement===button),true)
       assert(Math.abs((await title.boundingBox()).y - y)<2)
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      await page.evaluate(()=>{
+        document.documentElement.lang='zh-CN'
+        window.mount({entries:[],items:[
+          {id:'one', title:'Travel award', country:'Canada',application_process:'unknown'},
+          {id:'two', title:'Fee waiver', country:'China',application_process:'application',scope_levels:['bachelor']},
+          {id:'three', title:'Visiting award', country:'China',applicant_scope:'exchange_only'},
+        ]})
+      })
+      await page.getByText('未注明的学位层次和申请方式仍待核实。',{exact:true}).waitFor()
+      assert.equal(await rows.getByText(/层次待核实|申请方式未确认/).count(),0)
+      assert.equal(await rows.getByRole('button',{name:'详情',exact:true}).count(),3)
+      assert.match(await rows.nth(1).innerText(),/需单独申请/)
+      assert.match(await rows.nth(1).innerText(),/本科/)
+      assert.match(await rows.last().innerText(),/仅限交流或访学学生/)
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
       assert.deepEqual(errors, [])
     } finally {

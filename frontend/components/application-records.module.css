@@ -13,6 +13,16 @@
   box-shadow: none;
 }
 
+.page :global(.page-heading) + .recordOverview {
+  border-block-start: 0;
+  margin-block-start: 0;
+}
+
+.recordOverview + .entryStarts {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
 .recordOverview h2 {
   margin-block: 8px;
 }
@@ -163,6 +173,14 @@
     max-width: 100%;
     white-space: normal;
   }
+}
+
+.clearSelection {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
 }
 
 .entrySelection {

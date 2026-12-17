@@ -15,12 +15,13 @@ const original = {
 const deadline = '2027-11-25T23:30:00-05:00'
 const timezone = 'Asia/Shanghai'
 
-async function visit(t, hash, width, language = 'en') {
+async function visit(t, hash, width, language = 'en', {single = false, portal = false} = {}) {
   const browser = await chromium.launch()
   t.after(() => browser.close())
   const page = await browser.newPage({viewport: {width, height: 844}, serviceWorkers: 'block', reducedMotion: 'reduce'})
   page.setDefaultTimeout(5000)
-  const records = structuredClone([F.firstApplication, F.secondApplication])
+  const records = structuredClone(single ? [F.firstApplication] : [F.firstApplication, F.secondApplication])
+  records[0].show_hit_portal = portal
   const errors = [], writes = []
   const source = records[0].application.draft.evidence[0]
   records[0].application.draft.requirements = [{
@@ -117,11 +118,13 @@ test('unselected Plan rows expose progress and both deadline zones at phone widt
   const rows = page.locator('.plan-row')
   const progress = page.getByRole('button', {name: 'Record application progress'})
   await progress.nth(1).waitFor()
+  await page.getByText('Sorted by deadline.', {exact: true}).waitFor()
   assert.equal(await progress.count(), 2)
   await rows.first().getByText('23:30 UTC-05:00').waitFor()
   await rows.first().getByText(/Nov 26, 2027.*12:30.*Asia\/Shanghai/).waitFor()
   await progress.nth(1).click()
   await rows.nth(1).getByLabel('Record type').waitFor()
+  await rows.nth(1).getByText('Only a university receipt confirms delivery.', {exact: true}).waitFor()
   await rows.first().getByRole('button', {name: 'Recheck deadline'}).click()
   const input = page.locator('input[type=date]')
   await input.waitFor()
@@ -176,7 +179,7 @@ for (const language of ['en', 'zh-CN']) test(`saved mail checks once and preserv
 })
 
 test('Chinese disclosures explain conversation access and manual portal preparation', async t => {
-  const {page, writes} = await visit(t, 'applications/records/' + appId, 390, 'zh-CN')
+  const {page, writes} = await visit(t, 'applications/records/' + appId, 390, 'zh-CN', {portal: true})
   await page.route('**/api/applications/' + appId + '/portal-preparation', route => {
     assert.equal(route.request().method(), 'GET')
     return route.fulfill({json: {ok: true, data: {
@@ -189,13 +192,13 @@ test('Chinese disclosures explain conversation access and manual portal preparat
   const consent = page.getByRole('checkbox', {name: /我确认此会话属于.*MSc Tidal Engineering.*检查此会话的回复/})
   assert.equal(await consent.isChecked(), false)
   await page.getByText('哈工大申请系统准备', {exact: true}).click()
-  await page.getByText(/请自行核对官方来源并手动完成后续步骤/).waitFor()
+  await page.getByText('暂无哈工大申请准备记录。请核对官方要求，自行完成申请系统中的步骤。', {exact: true}).waitFor()
   assert.deepEqual(writes, [])
 })
 
 test('inquiry edits are scoped, reversible and never inherit changed attachment versions', async t => {
   const {page, writes, records} = await visit(t, 'applications/records/' + appId, 390)
-  const message = page.getByLabel('Exact message', {exact: true})
+  const message = page.getByLabel('Message', {exact: true})
   const selector = page.getByRole('combobox', {name: 'Choose application'})
   const attachment = page.getByRole('checkbox', {name: /copy.pdf/})
   await message.fill('Private synthetic inquiry')
@@ -251,7 +254,7 @@ test('notification settings show both calendar days for an instant that crosses 
 
 test('Chinese inquiry controls preserve original names and clearly offer discard', async t => {
   const {page, writes} = await visit(t, 'applications/records/' + appId, 390, 'zh-CN')
-  const message = page.getByLabel('完整邮件正文', {exact: true})
+  const message = page.getByLabel('邮件正文', {exact: true})
   await message.fill('Applicant text')
   assert.equal(await message.inputValue(), 'Applicant text')
   await page.getByRole('checkbox', {name: /copy.pdf · 版本 3/}).waitFor()
@@ -277,10 +280,10 @@ test('a pending inquiry save survives changing records and completes once in the
       application_label: 'Synthetic application', account: null, approved_until: null,
     }}})
   })
-  await page.getByLabel('Unresolved question', {exact: true}).fill('Which transcript?')
-  await page.getByLabel('One exact recipient', {exact: true}).fill('admissions@example.invalid')
+  await page.getByLabel('Your question', {exact: true}).fill('Which transcript?')
+  await page.getByLabel('Recipient email (one only)', {exact: true}).fill('admissions@example.invalid')
   await page.getByLabel('Subject', {exact: true}).fill('Transcript')
-  await page.getByLabel('Exact message', {exact: true}).fill('Which transcript should I attach?')
+  await page.getByLabel('Message', {exact: true}).fill('Which transcript should I attach?')
   try {
     await review.click()
     await started.promise
@@ -299,4 +302,29 @@ test('a pending inquiry save survives changing records and completes once in the
   await page.getByRole('button', {name: 'Start a new inquiry'}).waitFor()
   assert.equal(await page.getByText(/Unsaved inquiry for this application/).count(), 0)
   assert.equal(writes.length, 1)
+})
+
+for (const language of ['en', 'zh-CN']) test('opening one saved record keeps new applications separate in ' + language, async t => {
+  const {page, writes} = await visit(t, 'applications/records/' + appId, 390, language, {single: true})
+  const en = language === 'en'
+  const clear = page.getByRole('button', {name: en ? 'Clear selection' : '取消选择', exact: true})
+  await clear.waitFor()
+  const start = page.locator('details').filter({has: page.getByRole('heading', {
+    name: en ? 'Start an application' : '开始申请', exact: true,
+  })})
+  const selection = page.getByRole('combobox', {name: en ? 'Choose application' : '选择申请', exact: true})
+  assert.equal(await selection.count(), 0)
+  assert.equal(await start.evaluate(node => node.open), false)
+  assert.equal(await page.getByText(en ? 'HIT portal preparation' : '哈工大申请系统准备', {exact: true}).count(), 0)
+  const toggle = start.locator(':scope > summary')
+  await toggle.press('Enter')
+  await page.getByText(en ? 'Prepare HIT · 2027 master’s' : '准备哈工大 2027 年硕士申请', {exact: true}).waitFor()
+  await toggle.press('Enter')
+  await clear.press('Enter')
+  await selection.waitFor()
+  assert.equal(await selection.inputValue(), '')
+  await selection.selectOption(appId)
+  await clear.waitFor()
+  assert.equal(await start.evaluate(node => node.open), false)
+  assert.deepEqual(writes, [])
 })

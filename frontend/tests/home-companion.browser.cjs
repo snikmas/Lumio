@@ -118,7 +118,7 @@ test('Home selection retains the current conversation without a continuation ban
     assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-chat-id')), F.chatId)
     assert.equal(await input.inputValue(), firstDraft)
     assert.deepEqual(mutations, [])
-    await panel.getByRole('button',{name:/^New chat about .*MSc Materials Design.*September 2027/}).waitFor()
+    await panel.getByRole('button',{name:/^New application chat .*MSc Materials Design.*September 2027/}).waitFor()
     await panel.getByRole('button', {name: 'Change', exact: true}).click()
     await panel.locator('#assistant-target-select').waitFor()
   }))

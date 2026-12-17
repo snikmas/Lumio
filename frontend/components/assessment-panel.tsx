@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useRef, useState} from 'react'
+import {type ReactNode, useEffect, useRef, useState} from 'react'
 import {currentLanguage} from '@/lib/language'
 import {useAssessments, type Assessment, type AssessmentKind} from '@/lib/use-assessments'
 import {AssessmentOpportunities} from './assessment-opportunities'
@@ -20,7 +20,7 @@ function versionLabel(item: Assessment, history = false) {
   const {profile, draft, brief} = item.source_versions
   const label = en ? history ? 'profile' : 'Profile' : '个人资料'
   const parts = [label + ' v' + profile]
-  if (draft !== null) parts.push((en ? 'draft' : '文稿') + ' v' + draft, (en ? 'brief' : '写作要求') + ' v' + brief)
+  if (draft !== null) parts.push((en ? 'draft' : '文稿') + ' v' + draft, (en ? 'prompt' : '写作要求') + ' v' + brief)
   parts.push(assessmentStatus(item.status))
   if (history && item.stale) parts.push(en ? 'stale' : '已过期')
   return parts.join(' · ')
@@ -61,7 +61,9 @@ export function AssessmentResult({record}: {record: Assessment}) {
   </article>
 }
 
-export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, briefVersion, disabled = false, showResult = true, historyFirst = false, onSelected, onShowReview}: {
+export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, briefVersion, disabled = false, showResult = true, historyFirst = false, onSelected, onReviewHistory, onShowReview, browse}: {
+  browse?: ReactNode
+  onReviewHistory?: (hasResults: boolean) => void
   kind: AssessmentKind; draftId?: string; profileVersion?: number; draftVersion?: number; briefVersion?: number;
   disabled?: boolean; showResult?: boolean; historyFirst?: boolean; onSelected?: (record: Assessment | null) => void; onShowReview?: () => void
 }) {
@@ -74,6 +76,7 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
   const focusRun = useRef(false)
   const record = flow.selected
   const opportunities = selectedIds.filter(id => available?.has(id))
+  const canCompare = kind !== 'matches' || Boolean(available?.size)
   const removed = available ? selectedIds.length - opportunities.length : 0
   const selectionKey = [...opportunities].sort().join(',')
   const previewKey = record?.inputs.opportunities.map(item => item.id).sort().join(',') ?? ''
@@ -88,6 +91,9 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
   const canConsent = !blocked && !stale && !selectionChanged
 
   useEffect(() => {onSelected?.(record)}, [record, onSelected])
+  useEffect(() => {
+    onReviewHistory?.(flow.listing.entries.some(item => item.status === 'succeeded'))
+  }, [flow.listing.entries, onReviewHistory])
   useEffect(() => {setSelectedIds(record?.inputs.opportunities.map(item => item.id) ?? [])}, [record?.assessment_id])
   useEffect(() => {setConsent(false)}, [record, selectionKey, profileVersion, draftVersion, briefVersion, disabled])
   useEffect(() => {
@@ -127,25 +133,25 @@ export function AssessmentPanel({kind, draftId, profileVersion, draftVersion, br
   </>
   return <section className={styles.panel} aria-label={en ? `${kind.replaceAll('_', ' ')} assessment` : title} aria-busy={flow.busy}>
     {historyFirst && history}
-    <h2>{title}</h2>
-    <p>{en ? 'Assessments use confirmed saved facts and selected sources. They are opinions and do not predict admission.'
-      : '评估基于已确认的资料和所选来源，仅供参考，无法预测录取结果。'}</p>
-    {!draftId && <AssessmentOpportunities value={opportunities} onChange={setSelectedIds} onAvailable={setAvailable} disabled={blocked}/>}
+    {kind !== 'matches' && <h2>{title}</h2>}
+    {(canCompare || record) && <p>{en ? 'Assessments use confirmed saved facts and selected sources. They are opinions and do not predict admission.'
+      : '评估基于已确认的资料和所选来源，仅供参考，无法预测录取结果。'}</p>}
+    {!draftId && <AssessmentOpportunities matches={kind === 'matches'} value={opportunities} onChange={setSelectedIds} onAvailable={setAvailable} disabled={blocked}/>}
     {removed > 0 && <p role="status">{en
       ? `${removed} previous ${removed === 1 ? 'selection is' : 'selections are'} no longer saved and will be excluded from new previews. The original assessment is still in history.`
       : `之前选择的 ${removed} 个项目已不在收藏中，新预览会排除这些项目。原始评估仍保留在历史记录中。`}</p>}
-    {disabled && <p role="status">{en ? 'Save your current text and writing brief, and resolve any save conflict before previewing.'
+    {disabled && <p role="status">{en ? 'Save the draft and prompt, then resolve any conflicts before previewing.'
       : '请先保存正文和写作要求，并解决保存冲突后再预览。'}</p>}
-    {kind === 'matches' && !opportunities.length && <p>{en ? 'Choose at least one option to preview the comparison.' : '请至少选择一个项目以预览比较内容。'}</p>}
     <div className={styles.actions}>
-      <button type="button" className="primary-button" disabled={blocked || (kind === 'matches' && !opportunities.length) || (!draftId && !available && Boolean(previewKey))}
+      {canCompare && <button type="button" className="primary-button" disabled={blocked || (kind === 'matches' && !opportunities.length) || (!draftId && !available && Boolean(previewKey))}
         onClick={() => {setConsent(false); void flow.preview(opportunities)}}>
         {en ? (record ? 'Preview new assessment' : 'Preview assessment') : (record ? '预览新评估' : '预览评估')}
-      </button>
+      </button>}
       {record && <button type="button" className="outline-button" disabled={flow.busy}
         onClick={() => {setConsent(false); focusRun.current = pending; void flow.refresh()}}>
         {en ? 'Check saved assessment' : '检查已保存的评估'}
       </button>}
+      {browse}
     </div>
     {flow.error && <p role="alert">{flow.error}</p>}
     {flow.uncertain && <p role="alert">{en

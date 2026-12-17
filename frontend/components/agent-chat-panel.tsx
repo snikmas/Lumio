@@ -425,13 +425,13 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? t("查看这项研究预览") : t("查看这项研究")}</button></div>}
         {savedId && <div className="assistant-outcome"><strong>{t("已保存申请")}</strong><button className="outline-button" onClick={() => onOpenApplication(savedId)}>{t("查看已保存的申请")}</button></div>}
         {viewed&&viewedLabel&&viewed.application_id!==selectedId&&<section className={styles.contextChat} aria-label={currentLanguage()==='en'?'Viewed application — new conversation choice':'正在查看的申请 — 新对话选择'}>
-          <button type="button" aria-label={currentLanguage()==='en'?`New chat about ${viewedLabel}`:`新建关于${viewedLabel}的对话`}
+          <button type="button"
             disabled={targetBlocked||!w.canCreateChat} onClick={()=>{
             const id=viewed.application_id
             const generation=viewGeneration.current
             void w.newChat(id,()=>viewGeneration.current===generation)
           }}>
-            <strong>{currentLanguage()==='en'?'New chat about this application':'就此申请新建对话'} <ArrowRight size={13} aria-hidden/></strong>
+            <strong>{currentLanguage()==='en'?'New application chat':'新建申请对话'} <ArrowRight size={13} aria-hidden/></strong>
             <span>{viewedLabel}</span>
           </button>
         </section>}

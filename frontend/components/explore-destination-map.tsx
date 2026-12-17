@@ -3,7 +3,7 @@
 import {type CSSProperties, useEffect, useId, useRef, useState} from 'react'
 import {X} from 'lucide-react'
 import {countryLabel} from '@/lib/catalogue'
-import {t} from '@/lib/language'
+import {currentLanguage, t} from '@/lib/language'
 // Natural Earth v5.1.1 Admin 0 map units (public domain). The 1:50m shapes
 // for Hong Kong and Singapore supplement the 1:110m world and Europe views.
 import geometry from './explore-destination-geometry.json'
@@ -116,6 +116,6 @@ export default function ExploreDestinationMap({countries, country, onSelect, onC
     {unmapped.length > 0 && <div className={styles.additional}>
       {unmapped.map(({name, value}) => <button type="button" key={value} aria-pressed={country === value} onClick={() => onSelect(value)}>{name}</button>)}
     </div>}
-    <small className={styles.credit}>Made with Natural Earth.</small>
+    <small className={styles.credit}>{currentLanguage()==='en'?'Map data from Natural Earth.':'地图数据来自 Natural Earth。'}</small>
   </dialog>
 }

@@ -63,7 +63,7 @@ async function tab(page, name) {
 async function openExplore(page, item, action = 'panel') {
   await button(page, item.title).waitFor()
   const row = page.locator('article').filter({has: button(page, item.title)})
-  const open = button(row, 'Open')
+  const open = button(row, 'Details')
   if (await open.count()) {
     if (action === 'row') await open.click()
     else {
@@ -85,6 +85,7 @@ async function assertRichSheet(page) {
   assert.equal(await sheet.locator(`a[href="${proof}"]`).count(), 1)
   assert.equal(await sheet.getByRole('heading', {level: 1}).count(), 1)
   await button(sheet, 'Save this item').waitFor()
+  await sheet.getByText('Saving an award doesn’t confirm eligibility or start an application.', {exact: true}).waitFor()
   return sheet
 }
 

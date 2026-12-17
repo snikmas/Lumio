@@ -187,7 +187,7 @@ def test_conflicting_source_keeps_old_new_evidence_and_specific_human_gap(prepar
     assert status.sources
     assert status.changes[-1]["previous_draft"]["requirements"][0]["evidence_state"] == "supported"
     assert status.changes[-1]["new_draft"]["requirements"][0]["evidence_state"] == "conflicting"
-    assert "source gaps" in status.next_action.description
+    assert status.next_action.description == "Check the missing requirements and evidence."
 
 
 def test_failed_refresh_preserves_last_good_snapshot_and_blocks_readiness(prepared):
@@ -204,7 +204,9 @@ def test_failed_refresh_preserves_last_good_snapshot_and_blocks_readiness(prepar
     assert state.last_refresh_attempt_at == NOW
     status = service.get_application_status(app_id)
     assert status.refresh_error.startswith("source_unavailable")
-    assert "allowed excerpt" in status.next_action.description
+    assert status.next_action.description == (
+        "Recheck the official source or share an excerpt with permission."
+    )
     assert not service.check_application_readiness(app_id).ready_for_review
     source.fail = False
     service.refresh_requirements(app_id)

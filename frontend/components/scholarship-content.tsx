@@ -9,6 +9,10 @@ import {countryLabel} from '@/lib/catalogue'
 import styles from './catalogue-content.module.css'
 
 
+export function savingAwardNotice() {
+  return contentText('Saving an award doesn’t confirm eligibility or start an application.', '收藏不代表符合申请资格，也不会创建申请。')
+}
+
 export function exchangeOnlyNotice() {
   return contentText('Only for incoming non-degree exchange or visiting students.', '仅限来校参加非学历交流或访学的学生。')
 }
@@ -100,7 +104,6 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
   ].map(source => [JSON.stringify([source.url, source.checked_on]), source])).values()] : []
   return <div className={styles.scholarship}>
     <ScholarshipSummary detail={detail} context={context} closesOn={closesOn}/>
-    {detailsStatus === 'unavailable' && <p role="status">{contentText('Rich award details are temporarily unavailable. Listing context and official sources remain available.', '丰富奖项详情暂时不可用，仍可查看条目背景与官方来源。')}</p>}
     {detail ? <>
       {detail.published_title_years.length > 0 && <p className={styles.note}>{contentText('Published title years', '标题所载年份')}: {detail.published_title_years.join(' / ')}</p>}
       {detail.scope_note !== (context?.scope_note ?? detail.scope_note) && <p>{contentText('Detail source scope', '详情来源范围')}: <SourceText value={detail.scope_note}/></p>}
@@ -112,6 +115,11 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
       <details className={styles.sources}><summary>{contentText('Award sources and checked dates', '奖项来源与核对日期')}</summary>
         {sources.map(source => <p key={JSON.stringify(source)}><a href={source.url} target="_blank" rel="noreferrer">{contentText('Official source', '官方来源')} · {new URL(source.url).hostname}</a> · {contentText('Checked', '核对日期')} {source.checked_on}</p>)}
       </details>
-    </> : <p className={styles.note}>{contentText('Award details have not yet been verified. Check the official source for benefits, eligibility and dates; missing details do not mean no funding is available.', '奖项详情尚待核实，请查看官方来源的资助、资格与日期；缺少详情不代表没有资助。')}</p>}
+    </> : <p className={styles.note} role="status">
+      {detailsStatus === 'unavailable'
+        ? contentText('Award details temporarily unavailable.', '奖学金详情暂时无法加载。')
+        : contentText('Award details unverified.', '奖学金详情待核实。')}
+      {' '}{contentText('Funding may still be available. Check benefits, eligibility and dates at the official source.', '仍可能有资助，请在官网核实资助内容、资格和日期。')}
+    </p>}
   </div>
 }

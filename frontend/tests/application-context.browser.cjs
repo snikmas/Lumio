@@ -115,7 +115,7 @@ async function visit(run, {existing = true, hold = null, failBinding = false, lo
     await page.getByRole('heading',{name:/MSc Materials Design/}).waitFor()
     if (!await page.locator('#assistant-input').isVisible()) await page.getByRole('button',{name:'Open Wren',exact:true}).click()
     const panel=page.locator('#agent-chat-panel')
-    const choice=panel.getByRole('button',{name:/^New chat about .*MSc Materials Design.*September 2027.*Admission/})
+    const choice=panel.getByRole('button',{name:/^New application chat .*MSc Materials Design.*September 2027.*Admission/})
     await choice.waitFor()
     await run({page,panel,choice,writes,chats,started,release})
     assert.deepEqual(fixture.unexpected,[])

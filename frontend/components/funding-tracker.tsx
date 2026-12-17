@@ -27,7 +27,7 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
     <section className={`page-content ${styles.tracker}`} aria-label={en ? 'Saved funding leads' : '已收藏的资助线索'}>
       <header className="page-heading">
         <h1>{en ? 'Saved funding leads' : '已收藏的资助线索'}</h1>
-        <p>{en ? 'Bookmarks and date reminders are leads, not scholarship applications. Only sourced dates generate reminders.' : '收藏与日期提醒是线索，不是奖学金申请。只有有来源的日期才会产生提醒。'}</p>
+        <p>{en ? 'Reminders need a published deadline. Saving an award doesn’t submit an application.' : '公布截止日期后才能收到提醒。收藏奖学金不会提交申请。'}</p>
       </header>
       <DeviceLeads saved={leads} onCompare={onCompare}/>
       {saved.error && <div className={`connection-notice ${styles.readStatus}`} role="alert"><p>{en ? 'Could not read saved funding.' : '无法读取已收藏资助。'} {saved.data !== null && (en ? 'Showing the last retained shortlist.' : '正在显示上次读取的清单。')}</p><button className="outline-button" onClick={() => void saved.load()}>{en ? 'Retry saved funding' : '重新读取资助收藏'}</button></div>}
@@ -38,7 +38,7 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
         const date = nextCatalogueDeadline(item)
         return <article key={item.opportunity_id} className={`interview-card ${styles.lead}`}>
           <h2><PublicName record={item}/></h2>
-          <p>{en ? 'Saved lead · eligibility and intake still need checking.' : '收藏线索 · 仍需核实资格与入学时间。'}</p>
+          <p>{en ? 'Check eligibility and intake.' : '请核实申请资格和入学批次。'}</p>
           {(bookmark.current===null||bookmark.stale)&&<p className={styles.retained}>{en?'Retained bookmark snapshot — current source information is unavailable or changed. Recheck the official source.':'已保留的收藏快照 — 最新来源不可用或已变化，请重新核对官网。'}</p>}
           <p className={styles.date}>{date ? `${date.date}${date.time ? ` ${date.time}` : ''} · ${date.timezone || (en ? 'Source time zone unconfirmed' : '来源时区待核实')}` : en ? 'Date unknown — enabling a watch does not schedule a deadline.' : '日期未知 — 开启关注不代表已安排截止提醒。'}</p>
           {date && <p className={styles.source}>{date.source_text}</p>}
@@ -53,6 +53,6 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
       </div>
     </section>
     <Plan workspace={workspace} scholarships openApplication={openApplication} onExplore={onExplore} onJourneySaved={onJourneySaved}
-      emptyContent={<p>{en ? 'No scholarship applications yet. Saving an award or enabling reminders does not create an application. Retained funding preparations are shown separately below.' : '尚无奖学金申请。收藏奖项或开启提醒不会创建申请。已保留的资助准备在下方单独显示。'}</p>}/>
+      emptyContent={<p>{en ? 'No scholarship applications yet.' : '暂无奖学金申请。'}</p>}/>
   </>
 }

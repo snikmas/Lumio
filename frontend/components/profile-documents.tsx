@@ -1,5 +1,6 @@
 'use client'
 
+import {documentFormats, documentUploadError} from '@/lib/document-upload'
 import { savedFields } from './profile-field-display'
 
 import { useAcademicLabel } from '@/lib/academic-names'
@@ -22,6 +23,8 @@ export function ProfileDocuments({workspace: w, profile, reloading, reloadProfil
 }) {
   const chinese = useAcademicLabel()
   const [file, setFile] = useState<File | null>(null)
+  const [checked, setChecked] = useState(false)
+  const validationError = file && checked ? documentUploadError(file) : ''
   const [kind, setKind] = useState('other')
   const [chosen, setChosen] = useState('')
   const [notice, setNotice] = useNotice()
@@ -59,6 +62,10 @@ export function ProfileDocuments({workspace: w, profile, reloading, reloadProfil
       return
     }
     if (!file) return
+    if (documentUploadError(file)) {
+      setChecked(true)
+      return
+    }
     const uploadId = crypto.randomUUID(), linkId = crypto.randomUUID(), expectedVersion = profile.version
     // An uncertain response replays the same action IDs. Once upload returns,
     // both replay and a new association attempt use its original receipt.
@@ -82,9 +89,11 @@ export function ProfileDocuments({workspace: w, profile, reloading, reloadProfil
     <p>{t("上传的原件会保存在文档库并关联到资料。目前不会自动填写上方表单，请手动填写需要使用的信息。")}</p>
     <form className="preparation-form" onSubmit={event => {event.preventDefault(); void upload()}}>
       <label>{t("上传原件（最多 20 MiB）")}
-        <input ref={fileRef} type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked || Boolean(stored)}
-          onChange={event => setFile(event.target.files?.[0] ?? null)}/>
+        <input ref={fileRef} type="file" accept={documentFormats} disabled={blocked || Boolean(stored)}
+          aria-invalid={Boolean(validationError)} aria-describedby={validationError ? 'profile-upload-error' : undefined}
+          onChange={event => {setFile(event.target.files?.[0] ?? null); setChecked(false)}}/>
       </label>
+      {validationError && <p id="profile-upload-error" role="alert">{validationError}</p>}
       <label>{t("文档类型")}<select value={kind} disabled={blocked || Boolean(stored)} onChange={event => setKind(event.target.value)}>
         {Object.entries(documentKinds).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
       </select></label>

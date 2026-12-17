@@ -78,6 +78,7 @@ class ApplicationPlan(TypedDict):
 
 class ApplicationDetail(TypedDict):
     application: JsonObject
+    show_hit_portal: bool
     status: JsonObject
     journey: JsonObject
     documents: list[DocumentView]

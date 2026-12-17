@@ -162,7 +162,14 @@ test('JOB-01/02 worker results wait for matching chat context, then answer and s
   const savedJob = await read(page, `/chats/${first.chat_id}/research-jobs/${continuation.job_id}`)
   const applications = await read(page, '/applications')
   assert.ok(savedJob.result_application_id)
-  assert.equal(await page.getByRole('combobox', {name:'选择申请', exact:true}).inputValue(), savedJob.result_application_id)
+  const selector = page.getByRole('combobox', {name:'选择申请', exact:true})
+  if (applications.length === 1) {
+    await page.getByRole('button', {name:'取消选择', exact:true}).waitFor()
+    assert.equal(await selector.count(), 0)
+    assert.equal(await page.evaluate(() => sessionStorage.getItem('jingdong-application-id')), savedJob.result_application_id)
+  } else {
+    assert.equal(await selector.inputValue(), savedJob.result_application_id)
+  }
   assert.ok(applications.some(item => item.application_id === savedJob.result_application_id))
   // A repeated test may explicitly save to the existing exact target; it must not create duplicates.
   const existed = before.some(item => item.application_id === savedJob.result_application_id)

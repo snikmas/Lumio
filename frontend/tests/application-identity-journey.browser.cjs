@@ -135,7 +135,7 @@ for (const width of [1440, 720, 390]) {
       await select.press('Home')
       assert.equal(await select.inputValue(), waitingId)
       await readable(recommendation.getByText(admissionLabel, {exact: true}))
-      await recommendation.getByText('September 2028', {exact: true}).waitFor()
+      assert.equal((await recommendation.innerText()).split('September 2028').length - 1, 1)
       await readable(roadmap.locator('p').filter({hasText: waitingLabel}))
       await select.press('ArrowDown')
       assert.equal(await select.inputValue(), admissionId)
@@ -205,7 +205,7 @@ for (const width of [1440, 720, 390]) {
       await button(page, 'Open Wren').press('Enter')
       const conversation = page.getByRole('complementary', {name: 'Current conversation context'})
       await conversation.getByText(waitingLabel, {exact: true}).waitFor()
-      await button(page, `New chat about ${awardLabel}`).waitFor()
+      await button(page, `New application chat ${awardLabel}`).waitFor()
       assert.deepEqual(requests.filter(request => request.method !== 'GET').map(({method, path}) => [method, path]),
         [['POST', `/applications/${awardId}/documents`]])
     }, {width, fixture, intercept, storage: {'jingdong-chat-id': F.chatId}})

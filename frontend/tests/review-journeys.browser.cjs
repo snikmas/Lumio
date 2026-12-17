@@ -16,7 +16,7 @@ function cloudFixture({progress=null,failed=false,approved=true}={}) {
     selected_application_id:F.firstApplication.application.application_id,context_revision:'retained-context',
     cloud_consent:approved,consent_revision:approved?1:0,workflow_selection_required:false,
     workflow_summary:null,workflows:[],preparation:null,actions:failed?[{id:'2a5be909-18bc-4773-8c62-000000000901',operation:'message',state:'pending',result:null}]:[],
-    messages:[{role:'human',text:'Inspect my retained synthetic shortlist without changing it.'}],
+    messages:[{id:'synthetic-turn',role:'human',text:'Inspect my retained synthetic shortlist without changing it.'}],
     ...(progress?{turn_progress:progress}:{})}
   return {chat,async intercept(request,url) {
     if(request.request().method()!=='GET')return false
@@ -26,7 +26,7 @@ function cloudFixture({progress=null,failed=false,approved=true}={}) {
       route,provider:'synthetic',provider_label:'Synthetic provider',model:'synthetic',model_label:'Synthetic model',
       reasoning:'high',selectable:true,availability:'available',reason:'',
     }]});return true}
-    if(path==='/chats') {await json(request,[{session_id:chat.session_id,title:chat.title,route,status:chat.status}]);return true}
+    if(path==='/chats') {await json(request,[{session_id:chat.session_id,title:chat.title,route,status:chat.status,selected_application_id:chat.selected_application_id}]);return true}
     if(path===`/chats/${F.chatId}`) {await json(request,chat);return true}
     if(path===`/chats/${F.chatId}/research-jobs`) {await json(request,F.researchJobList([]));return true}
     return false
@@ -39,7 +39,13 @@ function sameCourseApplications() {
   c.application.draft.target = {...b.application.draft.target}
   c.application.draft.application_kind='scholarship'
   c.application.draft.scholarship_target_id=F.award.opportunity_id
-  c.application.draft.scholarships=[{scholarship_id:F.award.opportunity_id,name:F.award.name}]
+  const award=F.award
+  c.application.draft.evidence=award.evidence
+  c.application.draft.scholarships=[{scholarship_id:award.opportunity_id,name:award.name,
+    applicable_scope:award.catalogue.applicable_scope,evidence_ids:award.evidence.map(e=>e.evidence_id),
+    evidence_state:'supported',note:award.scholarship.note,application_url:award.target.candidate_url,
+    application_method:award.catalogue.application_method,conditions:award.scholarship.conditions,
+    benefits:award.scholarship.benefits.map(benefit=>({...benefit,money:null,period:null})),consideration_state:'unassessed'}]
   for(const record of [a,b,c]) record.journey={...F.journeyRecord(record),
     application_kind:record.application.draft.application_kind,
     scholarship_name:record===c?F.award.name:null}
@@ -49,10 +55,12 @@ function sameCourseApplications() {
 for(const language of ['en','zh-CN']) test(`Today full labels distinguish the same programme by intake and admission versus funding identity (${language})`,options,async()=>{
   const records=sameCourseApplications()
   const en=language==='en'
-  await withReviewFixture(async(page,{requests})=>{
+  await withReviewFixture(async(page,{requests,reload})=>{
     const select=page.getByRole('combobox',{name:en?'Active application':'当前申请',exact:true})
-    await select.waitFor()
-    const names=await select.locator('option').allTextContents()
+    const roadmap=page.getByRole('region',{name:en?'Your route':'申请路线',exact:true})
+    const home=button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Home':'首页')
+    const hero=page.locator('section[aria-labelledby="home-hero-title"]')
+    const names=await select.evaluate(element=>Array.from(element.options,option=>option.label))
     assert.equal(names.length,3)
     assert.match(names[0],en?/MSc Tidal Engineering.*September 2027.*Admission application/:/MSc Tidal Engineering.*2027 年 9 月.*录取申请/)
     assert.match(names[1],en?/MSc Tidal Engineering.*September 2028.*Admission application/:/MSc Tidal Engineering.*2028 年 9 月.*录取申请/)
@@ -60,13 +68,22 @@ for(const language of ['en','zh-CN']) test(`Today full labels distinguish the sa
     for(let index=0;index<records.length;index++) {
       const id=records[index].application.application_id
       await select.selectOption({label:names[index]})
-      await page.reload({waitUntil:'networkidle'})
+      await reload()
+      const label=roadmap.locator('p').filter({hasText:names[index]})
+      await label.waitFor()
       assert.equal(await select.inputValue(),id)
-      await button(page,en?'Continue my application':'继续申请').click()
-      assert.equal(new URL(page.url()).hash,`#applications/records/${id}`)
-      await button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Today':'首页').click()
+      await roadmap.getByRole('button',{name:en?/Plan applications/:/规划申请/}).click()
+      await button(hero,en?'Open the application':'打开申请').click()
+      await page.waitForURL(`**/#applications/records/${id}`)
+      await home.click()
+      await label.waitFor()
       assert.equal(await select.inputValue(),id)
     }
+    await hero.getByText(names[0],{exact:true}).waitFor()
+    await button(hero,en?'Continue my application':'继续申请').click()
+    await page.waitForURL(`**/#applications/records/${records[0].application.application_id}`)
+    await home.click()
+    assert.equal(await select.inputValue(),records[2].application.application_id)
     assert.deepEqual(mutations(requests),[])
   },{language,fixture:F.workspaceFixture({applications:records})})
 })
@@ -75,35 +92,65 @@ test('Today B documents handoff keeps the selected full identity when another ap
   const records=sameCourseApplications(), target=records[1].application.application_id
   await withReviewFixture(async(page,{requests})=>{
     await page.getByRole('combobox',{name:'Active application',exact:true}).selectOption(target)
-    await button(page,'Add documents').click()
-    assert.equal(new URL(page.url()).hash,'#documents')
+    await button(page.getByRole('region',{name:'Knowledge library'}),'Documents').click()
+    await page.waitForURL('**/#documents')
     const destination=page.getByRole('region',{name:'Application to link',exact:true})
     await destination.getByText(/MSc Tidal Engineering.*September 2028.*Admission application/).waitFor()
-    await page.locator('input[type=file]').waitFor()
-    assert.deepEqual(mutations(requests),[])
-    await button(nav(page),'Today').click()
+    const upload=button(page,'Choose file')
+    await upload.waitFor()
+    assert.equal(await upload.getAttribute('type'),'file')
+    assert.ok(await button(page,'Save original locally').isDisabled())
+    await button(nav(page),'Home').click()
     assert.equal(await page.getByRole('combobox',{name:'Active application',exact:true}).inputValue(),target)
+    assert.deepEqual(mutations(requests),[])
   },{fixture:F.workspaceFixture({applications:records}),storage:{'jingdong-application-id':records[0].application.application_id}})
 })
 
-for(const [name,bookmarks,school,section,region] of [
-  ['institution-only',[],true,'All saved','Saved universities'],
-  ['programme-only',[F.degree],false,'Courses','Saved courses'],
-  ['award-only',[F.award],false,'Scholarships','Saved funding'],
-  ['mixed',[F.degree,F.award],true,'All saved','Saved universities'],
+const shortlistStep=page=>page.getByRole('region',{name:'Your route'}).getByRole('button',{name:/Choose courses/})
+const firstVisit=page=>page.getByRole('region',{name:'Where are you starting from?',exact:true})
+const savedReadError=page=>page.getByRole('alert').filter({hasText:'The next action or deadline list may be incomplete.'})
+
+async function assertNoEmptyShortlistPrompt(page) {
+  assert.equal(await firstVisit(page).count(),0)
+  assert.equal(await page.getByText('6 milestones · 0 saved',{exact:true}).count(),0)
+  assert.doesNotMatch(await shortlistStep(page).innerText(),/Nothing saved yet/)
+  assert.equal(await button(page,'Explore programmes').count(),0)
+  assert.equal(await button(page,'Explore universities').count(),0)
+}
+
+async function openShortlist(page) {
+  const step=shortlistStep(page)
+  if(await step.getAttribute('aria-pressed')!=='true')await step.click()
+  await button(page.locator('section[aria-labelledby="home-hero-title"]'),'Open Saved').click()
+  await page.waitForURL('**/#saved/universities')
+  const list=page.getByRole('region',{name:'Saved list',exact:true})
+  await list.waitFor()
+  return list
+}
+
+for(const [name,bookmarks,school] of [
+  ['institution-only',[],true],
+  ['programme-only',[F.degree],false],
+  ['award-only',[F.award],false],
+  ['mixed',[F.degree,F.award],true],
 ]) test(`saved-only Today resumes ${name} leads without creating an application`,options,async()=>{
   const fixture=F.workspaceFixture({bookmarks})
   if(school)fixture.savedUniversities.set(F.institution.university_id,{university_id:F.institution.university_id,saved_at:F.checkedAt})
   await withReviewFixture(async(page,{requests})=>{
-    await page.getByRole('heading',{name:'Pick up where your shortlist left off.',exact:true}).waitFor()
-    assert.equal(requests.some(request=>request.path==='/catalogue'||request.path==='/catalogue/universities'),false)
-    assert.equal(await button(page,'Explore universities').count(),0)
-    await button(page,'Review saved options').click()
-    assert.equal(new URL(page.url()).hash,'#saved')
-    assert.equal(await button(page.getByRole('navigation',{name:'Saved sections',exact:true}),section).getAttribute('aria-current'),'page')
-    const pile=page.getByRole('region',{name:region,exact:true})
-    if(school)await button(pile,F.institution.name).waitFor()
-    else await pile.getByRole('heading',{name:bookmarks[0].name,exact:true}).waitFor()
+    const items=school?[...bookmarks,F.institution]:bookmarks
+    await page.getByText(`6 milestones · ${items.length} saved`,{exact:true}).waitFor()
+    assert.equal(requests.some(({path})=>path==='/catalogue'||path.startsWith('/catalogue/')),false)
+    await assertNoEmptyShortlistPrompt(page)
+    const list=await openShortlist(page)
+    const types=list.getByRole('navigation',{name:'Saved type'})
+    assert.equal(await button(types,`All saved ${items.length}`).getAttribute('aria-pressed'),'true')
+    for(const item of items)await button(list,item.name).waitFor()
+    for(const item of bookmarks) {
+      const tab=button(types,item.kind==='programme'?'Courses 1':'Scholarships 1')
+      await tab.click()
+      assert.equal(await tab.getAttribute('aria-pressed'),'true')
+      await button(list,item.name).waitFor()
+    }
     assert.deepEqual(mutations(requests),[])
   },{fixture})
 })
@@ -113,13 +160,20 @@ for(const path of ['/saved','/saved/universities']) test(`Today does not infer e
   if(path.endsWith('universities'))fixture.savedUniversities.set(F.institution.university_id,{university_id:F.institution.university_id,saved_at:F.checkedAt})
   fixture.failing.add(path)
   await withReviewFixture(async(page,{requests})=>{
-    await page.getByRole('heading',{name:'Your next step is still being checked.',exact:true}).waitFor()
-    assert.equal(await button(page,'Explore universities').count(),0)
-    const retry=button(page,path==='/saved'?'Retry saved options':'Retry saved universities')
-    await retry.waitFor()
+    const alert=savedReadError(page)
+    await alert.waitFor()
+    await shortlistStep(page).getByText('Saved options unavailable',{exact:true}).waitFor()
+    await assertNoEmptyShortlistPrompt(page)
+    const reads=()=>requests.filter(request=>request.path===path).length
+    const failedReads=reads()
+    assert.ok(failedReads>0)
     fixture.failing.delete(path)
-    await retry.click()
-    await button(page,'Review saved options').waitFor()
+    await button(alert,'Try again').click()
+    await page.getByText('6 milestones · 1 saved',{exact:true}).waitFor()
+    assert.ok(reads()>failedReads)
+    await alert.waitFor({state:'hidden'})
+    const list=await openShortlist(page)
+    await button(list,path==='/saved'?F.degree.name:F.institution.name).waitFor()
     assert.deepEqual(mutations(requests),[])
   },{fixture})
 })
@@ -128,11 +182,11 @@ test('a known saved programme remains actionable while the institution collectio
   const fixture=F.workspaceFixture({bookmarks:[F.degree]})
   fixture.failing.add('/saved/universities')
   await withReviewFixture(async(page,{requests})=>{
-    await button(page,'Review saved options').waitFor()
-    await page.getByText('Showing known saved options; part of the shortlist is refreshing or unavailable.',{exact:true}).waitFor()
-    assert.equal(await button(page,'Explore universities').count(),0)
-    await button(page,'Review saved options').click()
-    await page.getByRole('region',{name:'Saved courses',exact:true}).getByRole('heading',{name:F.degree.name,exact:true}).waitFor()
+    await savedReadError(page).waitFor()
+    await shortlistStep(page).getByText('Saved options unavailable',{exact:true}).waitFor()
+    await assertNoEmptyShortlistPrompt(page)
+    const list=await openShortlist(page)
+    await button(list,F.degree.name).waitFor()
     assert.deepEqual(mutations(requests),[])
   },{fixture})
 })
@@ -143,10 +197,14 @@ test('held shortlist reads remain loading rather than known-empty until both col
   try {
     await withReviewFixture(async(page,{requests})=>{
       await requested
-      await page.getByRole('heading',{name:'Your next step is still being checked.',exact:true}).waitFor()
-      assert.equal(await button(page,'Explore universities').count(),0)
+      await shortlistStep(page).getByText('Reading saved options…',{exact:true}).waitFor()
+      await assertNoEmptyShortlistPrompt(page)
       release()
-      await button(page,'Explore universities').waitFor()
+      await firstVisit(page).waitFor()
+      await page.getByText('6 milestones · 0 saved',{exact:true}).waitFor()
+      await shortlistStep(page).getByText('Nothing saved yet',{exact:true}).waitFor()
+      await button(firstVisit(page),'Skip').click()
+      await button(page.locator('section[aria-labelledby="home-hero-title"]'),'Explore programmes').waitFor()
       assert.deepEqual(mutations(requests),[])
     },{intercept:async(route,url)=>{
       if(url.pathname!=='/api/saved/universities')return false
@@ -155,20 +213,42 @@ test('held shortlist reads remain loading rather than known-empty until both col
   } finally {release()}
 })
 
-for(const state of ['existing','unknown','fresh']) test(`Route puts ${state==='fresh'?'the guide':'actual plans'} first for ${state} application state`,options,async()=>{
+for(const state of ['existing','unknown','fresh']) test(`Route puts ${state==='fresh'?'the starter guide':'the next application action'} before the roadmap for ${state} application state`,options,async()=>{
   const fixture=F.workspaceFixture({applications:state==='fresh'?[]:structuredClone([F.firstApplication,F.secondApplication])})
   if(state==='unknown')fixture.failing.add('/applications')
   await withReviewFixture(async(page,{requests})=>{
-    const plan=page.getByRole('heading',{name:'Application plan',exact:true}),guide=page.getByRole('region',{name:'Your route',exact:true})
-    await plan.waitFor();await guide.waitFor()
-    const first=(await plan.boundingBox()).y,second=(await guide.boundingBox()).y
-    assert.equal(first<second,state!=='fresh')
-    if(state==='existing') {
+    await page.getByRole('heading',{name:'Application plan',exact:true}).waitFor()
+    const empty=page.getByText('No applications yet.',{exact:true})
+    if(state==='fresh') {
+      await empty.waitFor()
+      await button(page,'Explore universities').waitFor()
+      assert.equal(await page.locator('.plan-row').count(),0)
+    } else {
       const target=F.secondApplication.application.application_id
       const row=page.getByRole('article',{name:/MSc Materials Design.*September 2027.*Admission application/})
       await row.waitFor()
+      assert.equal(await empty.count(),0)
+      assert.equal(await page.locator('.plan-row').count(),2)
+      if(state==='unknown') {
+        const retry=button(page.getByRole('alert'),'Reload records')
+        await retry.waitFor()
+        fixture.failing.delete('/applications')
+        await retry.click()
+        await retry.waitFor({state:'hidden'})
+        assert.ok(requests.filter(({path})=>path==='/applications').length>=2)
+      }
       await row.getByRole('button',{name:/^View application requirements and documents for/}).click()
-      assert.equal(new URL(page.url()).hash,`#applications/records/${target}`)
+      await page.waitForURL(`**/#applications/records/${target}`)
+    }
+    await button(nav(page),'Home').click()
+    const route=page.getByRole('region',{name:'Your route',exact:true})
+    const first=state==='fresh'?firstVisit(page):button(page,'Continue my application')
+    await first.waitFor()
+    await route.waitFor()
+    assert.ok((await first.boundingBox()).y < (await route.boundingBox()).y)
+    if(state==='fresh') {
+      await button(first,'Before you start').click()
+      await page.getByRole('heading',{name:'Build your application on confirmed facts',exact:true}).waitFor()
     }
     assert.deepEqual(mutations(requests),[])
   },{fixture,hash:'applications/plan'})
@@ -177,37 +257,47 @@ for(const state of ['existing','unknown','fresh']) test(`Route puts ${state==='f
 test('Money tracker distinguishes a saved award, its watch and actual scholarship preparations',options,async()=>{
   const fixture=F.workspaceFixture({applications:structuredClone([F.firstApplication])})
   await withReviewFixture(async(page,{requests})=>{
-    await button(nav(page),'Money').click()
-    await button(page,F.award.name).click()
+    await button(nav(page),'Explore').click()
+    await button(page.getByRole('navigation',{name:'Explore sections'}),'Scholarships').click()
+    const award=page.getByRole('article').filter({has:button(page,F.award.name)})
+    await button(award,'Details').click()
     await button(page.locator('.opportunity-detail'),'Save this item').click()
     await button(page.locator('.opportunity-detail'),'Remove from Saved').waitFor()
     await button(page,'Close scholarship details').click()
-    await button(nav(page),'Money').click()
-    await button(page.getByRole('navigation',{name:'Scholarships sections',exact:true}),'My tracker').click()
+    await button(page,'Open tracker').click()
     const leads=page.getByRole('region',{name:'Saved funding leads',exact:true})
     await leads.getByRole('heading',{name:F.award.name,exact:true}).waitFor()
     await leads.getByText('Date unknown — enabling a watch does not schedule a deadline.',{exact:true}).waitFor()
     const watch=button(leads,'Date reminders')
     assert.equal(await watch.getAttribute('aria-pressed'),'false')
     await watch.click()
-    await page.waitForFunction(()=>document.querySelector('section[aria-label="Saved funding leads"] button[aria-pressed="true"]'))
-    await page.getByText('No scholarship applications yet. Saving an award or enabling reminders does not create an application. Retained funding preparations are shown separately below.',{exact:true}).waitFor()
+    await leads.getByRole('button',{name:'Date reminders',exact:true,pressed:true}).waitFor()
+    await leads.getByText('Reminders need a published deadline. Saving an award doesn’t submit an application.',{exact:true}).waitFor()
+    await page.getByText('No scholarship applications yet.',{exact:true}).waitFor()
     assert.equal(await page.locator('.plan-row').count(),0,'admission plan must not appear as a scholarship application')
+    await button(leads,'Open saved funding details').click()
+    await page.waitForURL(`**/#saved/universities/opportunity/${F.award.opportunity_id}`)
+    await page.locator('.opportunity-detail').getByRole('heading',{name:F.award.name,exact:true}).waitFor()
     assert.deepEqual(mutations(requests).map(({method,path})=>({method,path})),[
       {method:'PUT',path:`/saved/${F.award.opportunity_id}`},
       {method:'PATCH',path:`/deadline-notifications/watch/${F.award.opportunity_id}`},
     ])
-    await button(leads,'Open saved funding details').click()
-    assert.equal(new URL(page.url()).hash,'#saved')
-    await page.locator('.opportunity-detail').getByRole('heading',{name:F.award.name,exact:true}).waitFor()
+    assert.equal(mutations(requests)[1].payload.watch,true)
   },{fixture})
 })
+
+async function openWrenPanel(page,en) {
+  await page.locator('#workspace-navigation').waitFor({state:'attached'})
+  await frame(page)
+  const panel=page.locator('#agent-chat-panel')
+  if(await panel.getAttribute('aria-hidden')==='true') await button(page,en?'Open Wren':'打开小渡').click()
+  await panel.locator('#assistant-input').waitFor()
+}
 
 for(const language of ['en','zh-CN']) test(`exact localized Documents Enter uses guarded navigation and arbitrary text searches catalogue (${language})`,options,async()=>{
   await withReviewFixture(async(page,{requests})=>{
     const en=language==='en', navigation=page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true})
-    await button(navigation,en?'Write':'写作').click()
-    await button(page.getByRole('navigation',{name:'Writing sections',exact:true}),'New draft').click()
+    await button(navigation,en?'Writing':'写作').click()
     const title=page.getByRole('textbox',{name:en?'Draft title':'文稿标题',exact:true})
     await title.fill('Keep this guarded synthetic draft')
     await page.keyboard.press('Control+k')
@@ -230,16 +320,16 @@ for(const language of ['en','zh-CN']) test(`exact localized Documents Enter uses
     assert.equal(new URL(page.url()).hash,'#documents')
     await page.keyboard.press('Control+k')
     await search.fill(en?'Documents':'文档')
-    await button(dialog,en?/^Search the catalogue for.*Documents/:/^搜索目录：.*文档/).click()
+    await button(dialog,en?/^Search the catalogue for.*Documents/:/^搜索大学和项目.*文档/).click()
     await dialog.waitFor({state:'hidden'})
-    assert.equal(new URL(page.url()).hash,'#explore')
-    assert.equal(await page.getByRole('searchbox',{name:en?'Search universities or programmes':'搜索大学或项目',exact:true}).inputValue(),en?'Documents':'文档')
+    assert.equal(new URL(page.url()).hash,'#explore/universities')
+    assert.equal(await page.getByRole('textbox',{name:en?'Search universities, programmes or cities':'搜索大学、项目或城市',exact:true}).inputValue(),en?'Documents':'文档')
     await page.keyboard.press('Control+k')
     await search.fill('Tideline')
     await search.press('Enter')
     await dialog.waitFor({state:'hidden'})
-    assert.equal(new URL(page.url()).hash,'#explore')
-    assert.equal(await page.getByRole('searchbox',{name:en?'Search universities or programmes':'搜索大学或项目',exact:true}).inputValue(),'Tideline')
+    assert.equal(new URL(page.url()).hash,'#explore/universities')
+    assert.equal(await page.getByRole('textbox',{name:en?'Search universities, programmes or cities':'搜索大学、项目或城市',exact:true}).inputValue(),'Tideline')
     assert.deepEqual(mutations(requests),[])
   },{language,intercept:async(route,url)=>{
     if(url.pathname!=='/api/writing')return false
@@ -273,7 +363,7 @@ for(const entry of ['explore','saved']) test(`directory-only ${entry} requires a
     await form.getByRole('textbox',{name:'Intake',exact:true}).fill('September 2028')
     const result=page.waitForResponse(response=>new URL(response.url()).pathname===`/api/chats/${F.chatId}/research-jobs`&&response.request().method()==='POST')
     await research.click();await result
-    await page.getByRole('alert').filter({hasText:'Synthetic research enqueue unavailable'}).waitFor()
+    await page.getByRole('main').getByRole('alert').filter({hasText:'Synthetic research enqueue unavailable'}).waitFor()
     assert.equal(await url.inputValue(),exact)
     const writes=mutations(requests)
     assert.equal(writes.length,1)
@@ -299,9 +389,10 @@ for(const entry of ['explore','saved']) test(`directory-only ${entry} requires a
 test('Wren Model settings opens Agent preferences and focuses the model section without changing its conversation',options,async()=>{
   const cloud=cloudFixture()
   await withReviewFixture(async(page,{requests})=>{
-    await page.locator('.assistant-launcher').click()
+    await openWrenPanel(page,true)
     const panel=page.locator('#agent-chat-panel')
-    await panel.locator('summary').filter({hasText:'Synthetic model'}).click()
+    await panel.getByText('Inspect my retained synthetic shortlist without changing it.',{exact:true}).waitFor()
+    assert.equal(await button(panel,'Model settings').getAttribute('title'),'Synthetic model')
     await button(panel,'Model settings').click()
     assert.equal(new URL(page.url()).hash,'#settings/agent')
     await page.getByRole('heading',{name:'Agent preferences',exact:true}).waitFor()
@@ -323,8 +414,8 @@ for(const language of ['en','zh-CN'])for(const [name,progress] of [
   const fixture=F.workspaceFixture({bookmarks:[F.degree],applications:structuredClone([F.firstApplication])})
   fixture.saved.get(F.degree.opportunity_id).note='Retain this committed course note'
   const en=language==='en'
-  await withReviewFixture(async(page,{requests})=>{
-    await button(page,en?'Ask Wren':'问小渡').click()
+  await withReviewFixture(async(page,{requests,reload})=>{
+    await openWrenPanel(page,en)
     const panel=page.locator('#agent-chat-panel'),input=panel.locator('#assistant-input')
     const retained=panel.getByRole('region',{name:en?'Retained turn progress':'本轮已保留进度',exact:true})
     await retained.waitFor()
@@ -355,20 +446,22 @@ for(const language of ['en','zh-CN'])for(const [name,progress] of [
     assert.equal(await input.inputValue(),'Preserve the unsent follow-up draft')
     assert.deepEqual(mutations(requests),[])
     await button(panel,en?'Browse catalogue directly':'直接浏览目录').click()
-    await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
-    await page.waitForFunction(()=>document.activeElement?.getAttribute('type')==='search')
+    await page.getByRole('heading',{name:en?'Universities':'大学',exact:true}).waitFor()
+    await page.waitForFunction(()=>document.activeElement?.matches('main input[data-catalogue-search]'))
     const view=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('lumio-catalogue-view:explore')))
     assert.equal(view.query,'Tideline')
     for(const key of ['selected','selectedUniversityId','preparing'])assert.equal(view[key],null)
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id')),F.chatId)
     assert.equal(cloud.chat.cloud_consent,true)
-    await button(page,en?'Ask Wren':'问小渡').click()
+    await openWrenPanel(page,en)
     assert.equal(await input.inputValue(),'Preserve the unsent follow-up draft')
     await button(panel,en?'Minimize Wren':'收起 小渡 助手').click()
-    await button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Plan':'收藏').click()
-    await page.getByRole('region',{name:en?'Saved courses':'收藏的项目',exact:true}).getByRole('heading',{name:F.degree.name,exact:true}).waitFor()
+    if (await page.locator('.mobile-menu').isVisible()) await button(page,en?'Toggle sidebar':'切换侧栏').click()
+    await button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Open saved':'打开收藏').click()
+    await button(page.getByRole('region',{name:en?'Saved list':'收藏列表',exact:true}),F.degree.name).waitFor()
     assert.equal(fixture.saved.get(F.degree.opportunity_id).note,'Retain this committed course note')
-    await page.reload({waitUntil:'networkidle'})
+    await reload()
+    await button(page.getByRole('region',{name:en?'Saved list':'收藏列表',exact:true}),F.degree.name).waitFor()
     assert.equal(fixture.saved.get(F.degree.opportunity_id).note,'Retain this committed course note')
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id')),F.chatId)
     assert.deepEqual(mutations(requests),[],'inspect, fallback and reload must not resume, regrant, rebind or edit records')
@@ -379,19 +472,27 @@ for(const language of ['en','zh-CN'])for(const width of [700,701,768,855,856])te
   const en=language==='en'
   await withReviewFixture(async(page,{requests})=>{
     const navigation=page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true})
-    for(const [rail,mobile,hash] of en?[
-      ['Today','Today',''],['Route','Route','applications/plan'],['Plan','Plan','saved'],['Write','Writing','writing'],['Money','Funding','explore'],['About you','About you','profile'],
+    for(const [visible,hash,name=visible] of en?[
+      ['Home',''],['Applications','applications/records','My applications'],['Saved','saved','Open saved'],
+      ['Writing','writing'],['Explore','explore/universities'],['Profile','profile'],
     ]:[
-      ['首页','首页',''],['申请','申请','applications/plan'],['收藏','收藏','saved'],['写作','写作','writing'],['资助','资助','explore'],['我的资料','个人资料','profile'],
+      ['首页',''],['申请','applications/records','查看我的申请'],['收藏','saved','打开收藏'],
+      ['写作','writing'],['探索','explore/universities'],['我的资料','profile'],
     ]) {
-      const inMore=width===700&&(['writing','profile'].includes(hash)||rail===(en?'Money':'资助'))
-      if(inMore){const more=navigation.locator('summary').filter({hasText:en?'More':'更多'});await more.focus();await more.press('Enter')}
-      const target=button(navigation,inMore?mobile:rail)
-      assert.equal((await target.innerText()).trim(),inMore?mobile:rail)
-      await target.focus();await target.press('Enter')
-      assert.equal(new URL(page.url()).hash,hash?'#'+hash:'')
-      if(hash==='writing')await page.getByRole('navigation',{name:'Writing sections',exact:true}).waitFor()
-      if(rail===(en?'Money':'资助'))assert.equal(await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Scholarships').getAttribute('aria-current'),'page')
+      await button(page,en?'Toggle sidebar':'切换侧栏').press('Enter')
+      const target=button(navigation,name)
+      assert.equal((await target.innerText()).trim(),visible)
+      await target.press('Enter')
+      await page.waitForURL(url=>url.hash===(hash?'#'+hash:''))
+      if(hash==='writing')await page.getByRole('textbox',{name:en?'Draft title':'文稿标题',exact:true}).waitFor()
+      if(hash==='applications/records'||hash==='explore/universities'){
+        const plan=hash==='applications/records'
+        const tabs=page.getByRole('navigation',{name:plan?(en?'Application sections':'申请分区'):(en?'Explore sections':'探索分区')})
+        const tab=button(tabs,plan?(en?'Plan':'申请计划'):(en?'Scholarships':'奖学金'))
+        await tab.press('Enter')
+        assert.equal(await tab.getAttribute('aria-current'),'page')
+        await page.waitForURL(plan?'**/#applications/plan':'**/#explore/scholarships')
+      }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
     }
     assert.deepEqual(mutations(requests),[])
@@ -401,29 +502,30 @@ for(const language of ['en','zh-CN'])for(const width of [700,701,768,855,856])te
   }})
 })
 
-for(const width of [320,390,1600]) test(`Review exposes a useful Writing action before unsupported reader cards at ${width}px`,options,async()=>withReviewFixture(async(page,{requests})=>{
-  await page.getByText('Reader analysis is not connected in this workspace. Your evidence stays yours; no score or verdict is inferred.',{exact:true}).waitFor()
-  const action=button(page,'Open writing workspace')
-  await action.waitFor()
-  const bounds=await action.boundingBox(),firstReader=await page.getByRole('region',{name:'Balanced reader assessment',exact:true}).boundingBox()
-  assert.ok(bounds.y+bounds.height<=firstReader.y)
-  assert.ok(bounds.y>=0&&bounds.y+bounds.height<=1000,'real next action must not require scrolling past unsupported assessments')
-  await action.focus();await action.press('Enter')
+for(const width of [320,390,1600]) test(`Review exposes setup before sample guidance and opens Writing from History at ${width}px`,options,async()=>withReviewFixture(async(page,{requests})=>{
+  await page.getByText('Example guidance · no review result',{exact:true}).waitFor()
+  const setup=page.locator('#review-assessment-controls > summary')
+  await setup.getByText('Set up review',{exact:true}).waitFor()
+  const bounds=await setup.boundingBox(),readers=await page.getByRole('tablist',{name:'Review perspectives'}).boundingBox()
+  assert.ok(bounds.y+bounds.height<=readers.y)
+  assert.ok(bounds.y>=0&&bounds.y+bounds.height<=1000,'real next action must not require scrolling past example guidance')
+  await button(page.getByRole('navigation',{name:'Review sections'}),'History').press('Enter')
+  await page.getByText('No assessments recorded.',{exact:true}).waitFor()
+  await button(page,'Open writing workspace').press('Enter')
   assert.equal(new URL(page.url()).hash,'#writing')
-  await page.getByRole('navigation',{name:'Writing sections',exact:true}).waitFor()
+  await page.getByRole('textbox',{name:'Draft title',exact:true}).waitFor()
   assert.deepEqual(mutations(requests),[])
 },{width,hash:'review',intercept:async(route,url)=>{
-  if(url.pathname!=='/api/writing')return false
+  if(!['/api/assessments','/api/writing'].includes(url.pathname))return false
   await json(route,{entries:[],total_count:0,next_offset:null});return true
 }}))
 
 for(const width of [390,1600]) test(`direct catalogue recovery respects dirty Writing guard and preserves the current chat at ${width}px`,options,async()=>{
   const cloud=cloudFixture({failed:true})
   await withReviewFixture(async(page,{requests})=>{
-    await button(page.getByRole('navigation',{name:'Writing sections',exact:true}),'New draft').click()
     const title=page.getByRole('textbox',{name:'Draft title',exact:true})
     await title.fill('Retain this unsaved synthetic title')
-    await button(page,'Ask Wren').and(page.locator('[aria-controls="agent-chat-panel"]')).click()
+    await openWrenPanel(page,true)
     const panel=page.locator('#agent-chat-panel'),input=panel.locator('#assistant-input')
     await input.fill('Retain this conversation draft too')
     page.once('dialog',dialog=>dialog.dismiss())
@@ -436,8 +538,8 @@ for(const width of [390,1600]) test(`direct catalogue recovery respects dirty Wr
     await button(panel,'Browse catalogue directly').click()
     await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
     assert.equal(await panel.getAttribute('aria-hidden'),'true')
-    await page.waitForFunction(()=>document.activeElement?.getAttribute('type')==='search')
-    await button(page,'Ask Wren').and(page.locator('[aria-controls="agent-chat-panel"]')).click()
+    await page.waitForFunction(()=>document.activeElement?.matches('main input[data-catalogue-search]'))
+    await openWrenPanel(page,true)
     assert.equal(await input.inputValue(),'Retain this conversation draft too')
     assert.equal(await page.evaluate(()=>sessionStorage.getItem('jingdong-chat-id')),F.chatId)
     assert.equal(cloud.chat.cloud_consent,true)
@@ -542,6 +644,8 @@ for(const language of ['en','zh-CN'])test(`funding matrix separates sourced date
   await withReviewFixture(async(page,{requests})=>{
     const leads=page.getByRole('region',{name:en?'Saved funding leads':'已收藏的资助线索',exact:true})
     const card=item=>leads.getByRole('article').filter({has:page.getByRole('heading',{name:item.name,exact:true})})
+    await leads.getByText(en?'Reminders need a published deadline. Saving an award doesn’t submit an application.':'公布截止日期后才能收到提醒。收藏奖学金不会提交申请。',{exact:true}).waitFor()
+    await card(dated).getByText(en?'Check eligibility and intake.':'请核实申请资格和入学批次。',{exact:true}).waitFor()
     await card(dated).getByText('2099-06-15 17:00 · Europe/London',{exact:true}).waitFor()
     await card(dated).getByText(dated.catalogue.deadlines[0].source_text,{exact:true}).waitFor()
     await card(undated).getByText(en?'Date unknown — enabling a watch does not schedule a deadline.':'日期未知 — 开启关注不代表已安排截止提醒。',{exact:true}).waitFor()

@@ -18,7 +18,8 @@
 .library > :global(.primary-button):hover { border-color: var(--olive); color: var(--olive-deep); background: var(--card); }
 .library > :global(.primary-button) svg { width: 12px; height: 12px; }
 .libraryNote { margin-top: 10px; font: 400 12px/1.5 Inter,sans-serif; color: var(--ink3); }
-.emptyLibrary { padding: 10px 0; }.workspace .emptyLibrary h2 { font: 500 16px/1.35 var(--display-font,Georgia,serif); margin: 0; }
+.writingBody:not(:has(.library)) .canvas { grid-column: 1 / 3 }
+.writingBody:not(:has(.library)) .document > :global(.connection-notice) { grid-column: 1 / -1 }
 .canvas { position: relative; grid-column: 2; min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; min-height: 600px; display: flex; flex-direction: column; }
 .documentHeader { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--line); font: 400 12px/1 Inter,sans-serif; color: var(--ink3); }
 .documentIdentity { flex: 1; min-width: 0; }.state { margin: 0; line-height: 1.4; }
@@ -72,7 +73,8 @@
   .libraryRow { flex: none; width: 196px; border-left: 0; border-bottom: 2px solid transparent; padding: 10px 12px; background: var(--card); }.libraryRow[aria-current] { border-bottom-color: var(--olive); }
   .library > :global(.primary-button) { flex: none; width: 132px; height: auto; margin-top: 0; align-self: stretch; justify-content: center; padding: 10px; }
   .canvas,.margin,.conflict,.document > :global(.connection-notice) { grid-column: 1; }.margin { grid-template-columns: 1fr; }
-  .newFields { padding: 22px 20px 0; }.workspace .newFields input { font-size: 22px; }.paperBody { padding-inline: 20px; font-size: 14.5px; }.bodyPlaceholder { left: 20px; right: 20px; font-size: 14.5px; }.promptNote { padding: 11px 12px; }.toolbar { padding-inline: 16px; }.documentHeader { flex-wrap: wrap; }.emptyLibrary { flex: none; width: 196px; }
+  .newFields { padding: 22px 20px 0; }.workspace .newFields input { font-size: 22px; }.paperBody { padding-inline: 20px; font-size: 14.5px; }.bodyPlaceholder { left: 20px; right: 20px; font-size: 14.5px; }.promptNote { padding: 11px 12px; }.toolbar { padding-inline: 16px; }.documentHeader { flex-wrap: wrap; }
+  .writingBody:not(:has(.library)) .canvas { grid-column: 1 }
 }
 @container writing (max-width: 640px) { .wordMeter { display: none; } }
 

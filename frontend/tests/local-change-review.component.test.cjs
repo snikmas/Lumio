@@ -85,7 +85,7 @@ async function scenario(operation, width, run) {
     await page.goto(origin + '/#documents')
     await page.addStyleTag({content: bundle.css})
     await page.addScriptTag({content: bundle.script})
-    await page.getByRole('heading', {name: 'Documents', exact: true}).waitFor()
+    await page.getByRole('heading', {name: 'Document library', exact: true}).waitFor()
     if (!await page.locator('#assistant-input').isVisible()) {
       await page.locator('[aria-controls="agent-chat-panel"]:visible').first().click()
     }

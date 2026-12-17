@@ -159,19 +159,12 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   }
 
   const totalLabel = shownTotal.toLocaleString()
-  // Held results keep their wording until the new page lands, so the label never
-  // reads "165 match these filters" above a list fetched without them.
+  // Keep the count paired with the visible results while the next page loads.
   const settledLabel = (() => {
     if (loading && !shownTotal) return copy('Searching…', '搜索中…')
     if (error) return copy('Results unavailable', '结果暂不可用')
-    if (shownTotal === 1) {
-      return filterCount
-        ? copy('1 university matches these filters', '1 所大学符合这些筛选')
-        : copy('1 university in the catalogue', '目录中 1 所大学')
-    }
-    return filterCount
-      ? copy(`${totalLabel} universities match these filters`, `${totalLabel} 所大学符合这些筛选`)
-      : copy(`${totalLabel} universities in the catalogue`, `目录中 ${totalLabel} 所大学`)
+    const count = `${totalLabel} ${shownTotal === 1 ? 'university' : 'universities'}`
+    return filterCount ? copy(`${count} found`, `找到 ${totalLabel} 所大学`) : copy(count, `${totalLabel} 所大学`)
   })()
   const [heldLabel, setHeldLabel] = useState(settledLabel)
   useEffect(() => {
@@ -183,7 +176,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
     <div className={sheet.searchTools}>
       <label className={sheet.search}>
         <Search size={14} aria-hidden="true"/>
-        <input data-paper-field maxLength={200} value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
+        <input data-catalogue-search data-paper-field maxLength={200} value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
           placeholder={copy('University, programme or city', '大学、项目或城市')}
           aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
       </label>
@@ -234,8 +227,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
                     aria-pressed={languageValues.includes(option.value)}
                     onClick={() => setLanguage(withValue(option.value, languageValues))}>{option.label}</button>)}
                 </div>
-                <p className={sheet.help}>{copy('Uses recorded programme teaching languages. Unknown languages do not match.',
-                  '使用项目已记录的授课语言；语言未知的项目不计入筛选结果。')}</p>
+                <p className={sheet.help}>{copy('This filter excludes programmes with no listed language.',
+                  '筛选后不显示未注明授课语言的项目。')}</p>
               </div>
 
               {intakeOptions.length ? <div className={sheet.field}>
@@ -264,7 +257,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
                   value={maxTuition ?? tuitionCeiling} aria-label={copy('Maximum tuition', '最高学费')}
                   onChange={event => changeLocalFilter(() => {setCurrency(currency); setMaxTuition(Number(event.target.value) >= tuitionCeiling ? null : Number(event.target.value))})}/>
               </div>}
-              <p className={sheet.help}>{copy('Fee filters use recorded annual tuition in the selected currency. Unknown fees and other periods are excluded; no currency conversion is applied.', '学费筛选仅使用所选货币的已记录年费，排除未知费用及其他周期，不进行汇率换算。')}</p>
+              <p className={sheet.help}>{copy('Only listed annual fees in this currency count. No conversion.', '仅筛选以此币种标明年学费的项目，不换算汇率。')}</p>
 
               <div className={sheet.field}>
                 <span className={sheet.fieldLbl}>{copy('Deadline within', '截止时间')}</span>
@@ -285,8 +278,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
             </div>
           </details>
 
-          <p className={sheet.note}>{copy('Choices inside one group are added; groups narrow one another.',
-            '同一组内多选为合并，不同组之间为递进筛选。')}</p>
+          <p className={sheet.note}>{copy('Choose China and Finland to see both. Add Bachelor’s to narrow the results.',
+            '同时选择中国和芬兰，可查看两国的项目。再选“本科”，就只显示两国的本科项目。')}</p>
         </div>
       </aside>
 

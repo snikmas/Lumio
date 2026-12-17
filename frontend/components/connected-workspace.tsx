@@ -32,8 +32,8 @@ import { PortalPreparationLauncher,PortalPreparationPanel } from './portal-prepa
 import { ProfileSnapshot } from './profile-workspace'
 import { ResearchJobsPanel } from './research-jobs'
 
-export function Heading({title, description, children}: {title: string; description: string; children?: React.ReactNode}) {
-  return <div className="page-heading"><div><h1>{title}</h1><p>{description}</p></div>{children}</div>
+export function Heading({title, description, children}: {title: string; description?: string; children?: React.ReactNode}) {
+  return <div className="page-heading"><div><h1>{title}</h1>{description && <p>{description}</p>}</div>{children}</div>
 }
 
 export type DirectoryPreparationSource = {
@@ -220,6 +220,9 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const applicationLabel = useApplicationLabel()
   const detail = w.detail?.application.application_id === w.applicationId ? w.detail : null
   const application = detail?.application
+  const singleSelection = application && w.applications.length === 1 &&
+    w.applications[0].application_id === application.application_id
+  const selectApplication = onSelectApplication ?? w.selectApplication
   const target = application?.draft.target
   const label = useAcademicLabel()
   const issues = detail ? applicationIssues(detail.status) : []
@@ -227,8 +230,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const deadlineButton = useRef<HTMLButtonElement>(null)
   const [preparing, setPreparing] = useState(false)
   const [startedPreparation, setStartedPreparation] = useState(false)
-  const [creationOpen, setCreationOpen] = useState(false)
-  useEffect(() => {setCreationOpen(false)}, [w.applicationId])
+  const [creationOpen, setCreationOpen] = useState(!w.applicationId)
+  useEffect(() => {setCreationOpen(!w.applicationId)}, [w.applicationId])
   const [deadlineApplicationId, setDeadlineApplicationId] = useState<string | null>(null)
   useEffect(() => {setDeadlineApplicationId(null)}, [w.applicationId])
   const destination = useRef<HTMLElement>(null)
@@ -251,7 +254,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
     deadlineButton.current?.focus()
   }
   function openPreparedApplication(id?: string) {
-    if (id) (onSelectApplication ?? w.selectApplication)(id)
+    if (id) selectApplication(id)
     setPreparing(false)
   }
   if (focus?.kind === 'ongoing') return <section className="page-content" ref={destination} tabIndex={-1}>
@@ -259,14 +262,17 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
     {journey.status === 'loading' ? <p role="status">{t("正在读取已保存的申请…")}</p>
       : journey.status === 'error' ? <div role="alert"><p>{t("目前无法查看此事项。")}</p><button type="button" className="outline-button" onClick={journey.refresh}>{t("重新读取记录")}</button></div>
         : journey.ongoing.length ? <ul>{journey.ongoing.map(app => <li key={app.application_id}>
-          <button type="button" className="outline-button" onClick={() => (onSelectApplication ?? w.selectApplication)(app.application_id)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}</button>
+          <button type="button" className="outline-button" onClick={() => selectApplication(app.application_id)}>{applicationLabel(app.target,app.application_kind,app.scholarship_name)}</button>
         </li>)}</ul> : <p>{t("没有进行中的申请。")}</p>}
   </section>
   return <div className={`page-content ${styles.page}`}>
-    <Heading title={t("我的申请")} description={t("查看已保存的项目、官方要求和下一步。")} />
-    <div className={styles.entrySelection}>
+    <Heading title={t("我的申请")}>
+      {singleSelection && <button type="button" className={styles.clearSelection}
+        onClick={() => selectApplication(null)}>{t("取消选择")}</button>}
+    </Heading>
+    {!singleSelection && <div className={styles.entrySelection}>
       {w.applications.length > 0 && <label className="task-selector">{t("选择申请")}
-        <select value={w.applicationId || ''} onChange={event => (onSelectApplication ?? w.selectApplication)(event.target.value || null)}>
+        <select value={w.applicationId || ''} onChange={event => selectApplication(event.target.value || null)}>
           <option value="">{t("请选择")}</option>
           {w.applications.map(app => <option key={app.application_id} value={app.application_id}>
             {applicationLabel(app.draft.target, app.draft.application_kind, selectedAwardName(app.draft))}
@@ -282,7 +288,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
               <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button>
             </div>
       )}
-    </div>
+    </div>}
     {application && target && detail && <section className={styles.recordOverview} aria-label={t("已保存申请")}>
         <div>
           <p className="status-badge">{applicationKindLabel(application.draft.application_kind, label(selectedAwardName(application.draft)))}</p>
@@ -301,7 +307,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           {deadlineApplicationId === application.application_id && <ApplicationDeadlineForm key={application.application_id} applicationId={application.application_id} close={closeDeadline} confirmed={() => {closeDeadline(); void w.refresh()}}/>}
         </div>
       </section>}
-    <details className={styles.entryStarts} open={!detail || creationOpen} onToggle={event => setCreationOpen(event.currentTarget.open)} aria-label={currentLanguage()==='en'?'Start an application':'开始申请'}>
+    <details className={styles.entryStarts} open={creationOpen} onToggle={event => setCreationOpen(event.currentTarget.open)} aria-label={currentLanguage()==='en'?'Start an application':'开始申请'}>
       <summary><h2>{currentLanguage()==='en'?'Start an application':'开始申请'}</h2></summary>
       <PortalPreparationLauncher onCreated={id => {void w.refresh(); openPreparedApplication(id)}} />
       <details className="manual-research" open={preparing} onToggle={event => {
@@ -354,15 +360,16 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           </DocumentDownload>)}
           <p className="section-description">{t("关联文档后，仍需核对它是否满足项目要求。")}</p>
           {w.chat
-            ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn || Boolean(w.assistantApproval) || w.chatControlBusy || w.assistantReadbackRequired} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>{t("用于当前助手对话")}</button>
-            : <button type="button" className="outline-button" onClick={openAssistant}>{currentLanguage()==='en'?'Open Wren to choose a new conversation context':'打开助手，选择新对话的上下文'}</button>}
-          <p className="section-description">{t("需要帮助时，可让助手使用这份申请。")}</p>
+            ? <button type="button" className="outline-button" disabled={w.busy || w.uncertain || w.pendingTurn || Boolean(w.assistantApproval) || w.chatControlBusy || w.assistantReadbackRequired} onClick={() => {void w.action('select', {application_id: application.application_id}); openAssistant()}}>{t("在小渡当前对话中使用此申请")}</button>
+            : <button type="button" className="outline-button" onClick={openAssistant}>{t("打开小渡选择申请")}</button>}
         </aside>
       </div>
       <GmailApplication key={application.application_id} detail={detail}/>
       <ProfileSnapshot workspace={w} />
       {application.draft.application_kind === 'scholarship' && <FundingRulesPanel key={application.application_id} applicationId={application.application_id} revision={application.version}/>}
-      <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents} onUpdated={() => void w.refresh()} reviewReference={focus?.kind==='portal_review'?focus.reference:undefined} />
+      {(detail.show_hit_portal !== false || focus?.kind === 'portal_review') &&
+        <PortalPreparationPanel key={application.application_id} application={application} documents={detail.documents}
+          onUpdated={() => void w.refresh()} reviewReference={focus?.kind==='portal_review'?focus.reference:undefined}/>}
     </>}
   </div>
 }
@@ -399,8 +406,11 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
     .filter(item => item !== selectedItem)
     .sort((a, b) => (a.deadline ? Date.parse(a.deadline) : Infinity) - (b.deadline ? Date.parse(b.deadline) : Infinity))
   if (selectedItem) ordered.unshift(selectedItem)
+  const sortDescription = items.length > 1
+    ? selectedItem ? t('当前申请置顶，其余按截止日期排序。') : t('按截止日期排序。')
+    : undefined
   return <div className="page-content">
-    <Heading title={scholarships?(currentLanguage()==='en'?'Scholarship applications':'奖学金申请'):(currentLanguage()==='en'?'Application plan':'申请计划')} description={t("当前申请置顶，其余按截止时间排序。待确认日期排在最后。")} />
+    <Heading title={scholarships?(currentLanguage()==='en'?'Scholarship applications':'奖学金申请'):(currentLanguage()==='en'?'Application plan':'申请计划')} description={sortDescription} />
     {error && <div className="connection-notice" role="alert">
       <p>{t("暂时无法读取最新计划。")}{items.length > 0 && t(" 下方仍显示上次读取的计划。")}</p>
       <button type="button" className="outline-button" onClick={() => void load()}>{t("重新读取计划")}</button>
@@ -448,7 +458,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
       </article>
     })}</div>
     {!loading && !error && !items.length && <div className="empty-state">
-      {emptyContent??<><p>{t("保存一个项目后，在这里继续准备。")}</p>
+      {emptyContent??<><p>{t("还没有申请。")}</p>
       <button type="button" className="outline-button" onClick={onExplore}>{t("去探索大学")} <ArrowRight size={16} aria-hidden="true" /></button></>}
     </div>}
     <FundingPreparationList workspace={w}/>

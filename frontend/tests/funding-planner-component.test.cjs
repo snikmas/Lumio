@@ -71,13 +71,23 @@ test('China funding comparison survives missing tuition, changing the award and 
       const props={matches:[school('College A','Shanghai'),school('College B','Shenzhen')],entries:[],total:2,
         view:{degree:'bachelor',country:'China',subject:'',language:'',query:'',intake:'',limit:24}, countries:['China'],
         intent:{country:'China',degree:'bachelor',budget:{amount:30000,currency:'CNY',period:'year'}},loading:false,error:false}
-      const mount=async()=>{
+      const mount=async(language='en')=>{
         await page.goto('https://funding.example.invalid/')
+        await page.evaluate(lang=>{document.documentElement.lang=lang},language)
         await page.addStyleTag({content:bundle.css})
         await page.addScriptTag({content:bundle.script})
         await page.evaluate(props=>window.mount(props),props)
-        await page.locator('summary').filter({hasText:'Compare funding'}).click()
+        await page.locator('summary').filter({hasText:language==='en'?'Compare funding':'比较资助'}).click()
       }
+      await mount('zh-CN')
+      const cities=page.getByLabel(/偏好城市/)
+      await cities.fill(await cities.getAttribute('placeholder'))
+      await page.getByLabel('仅限校区名称匹配').check()
+      await page.getByText('自行选择方案',{exact:true}).click()
+      const university=page.getByRole('combobox',{name:'选择大学',exact:true})
+      await university.waitFor()
+      const choices=university.locator('option')
+      assert.deepEqual(await choices.allTextContents(),['选择大学','College A','College B'])
       await mount()
       assert.equal(await page.locator('article').count(),2)
       const compare = page.getByRole('button',{name:'Compare research leads'})
@@ -285,6 +295,10 @@ test('Workspace saves need a click, keep distinct copies, and reopen with only t
       await mount()
       await page.evaluate(()=>window.showSaved())
       await button('All saved 3').waitFor()
+      await page.getByText('Export includes sources and excludes private notes and estimates.',{exact:true}).waitFor()
+      await page.getByText('Recheck dates and eligibility before applying.',{exact:true}).waitFor()
+      assert.equal(await page.getByText('Compare saved options before starting an application.').count(),0)
+      assert.equal(await page.getByText('Next',{exact:true}).count(),2)
       assert.equal(await button('Reopen comparison').count(),2)
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
       await button('Reopen comparison').last().click()
@@ -299,6 +313,11 @@ test('Workspace saves need a click, keep distinct copies, and reopen with only t
       assert.equal(await button('Edit costs').count(),2)
       await page.locator('button[aria-pressed="false"]').filter({hasText:'Edit costs'}).click()
       assert.equal(await input('Tuition').inputValue(),'8000')
+      await page.evaluate(()=>{document.documentElement.lang='zh-CN';window.showSaved()})
+      await page.getByText('导出清单包含来源，不含个人备注和费用估算。',{exact:true}).waitFor()
+      await page.getByText('申请前请再次核实日期和申请资格。',{exact:true}).waitFor()
+      assert.equal(await page.getByText('下一步',{exact:true}).count(),2)
+      assert.equal(await button('重新打开比较').count(),2)
       assert.equal(posts.length,3)
       assert.deepEqual(unexpected,[])
       assert.deepEqual(errors,[])

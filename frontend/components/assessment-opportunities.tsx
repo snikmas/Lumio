@@ -11,7 +11,7 @@ type SavedItem = responses.ResponseOf<typeof responses.SavedItemSchema>
 export type WritingTarget = Pick<SavedItem['snapshot'], 'opportunity_id' | 'name' | 'kind'>
 type Selection =
   | {single: true; value: WritingTarget | null; onChange: (target: WritingTarget | null) => void}
-  | {single?: false; value: string[]; onChange: (ids: string[]) => void; onAvailable: (ids: ReadonlySet<string>) => void}
+  | {single?: false; matches?: boolean; value: string[]; onChange: (ids: string[]) => void; onAvailable: (ids: ReadonlySet<string>) => void}
 
 export function AssessmentOpportunities(props: Selection & {disabled?: boolean}) {
   const {disabled, single, value, onChange} = props
@@ -35,7 +35,13 @@ export function AssessmentOpportunities(props: Selection & {disabled?: boolean})
       .finally(() => {if (current) setLoading(false)})
     return () => {current = false}
   }, [reload, onAvailable])
-  if (single && !loading && !error && !saved.length && !value) return null
+  const matches = !single && props.matches
+  if (!loading && !error && !saved.length) {
+    if (single && !value) return null
+    if (matches) return <p>{en
+      ? 'Save a course or scholarship in Explore to compare it with your profile.'
+      : '在“探索”中收藏课程或奖学金，即可对照个人资料查看匹配情况。'}</p>
+  }
   const options = saved.map(item => {
     const {name, kind, target} = item.current ?? item.snapshot
     return {name, kind, item, details: targetDetails(kind, target)}
@@ -48,6 +54,7 @@ export function AssessmentOpportunities(props: Selection & {disabled?: boolean})
   }
   return <fieldset disabled={disabled || loading}>
     <legend>{single ? (en ? 'Course or award (optional)' : '课程或奖学金（选填）')
+      : matches ? (en ? 'Choose 1–4 saved courses or scholarships' : '选择 1 至 4 项已收藏的课程或奖学金')
       : (en ? 'Saved courses or awards (up to four)' : '已收藏的课程或奖学金（最多四项）')}</legend>
     {loading && <p role="status">{en ? 'Loading saved options…' : '正在读取收藏…'}</p>}
     {error && <p role="alert">{en ? 'Saved options could not be read.' : '暂时无法读取收藏。'} {error}

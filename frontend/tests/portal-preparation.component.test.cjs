@@ -13,7 +13,7 @@ const guide = 'https://studyathit.hit.edu.cn/18367/list.htm'
 const destination = 'https://apply.hit.edu.cn/'
 const now = '2026-12-08T12:00:00.000Z'
 const labels = {registration:'Register or use your existing account',authentication:'Sign in to HIT',verification:'Complete verification',form_entry:'Enter application details',upload:'Upload your reviewed documents',fee:'Pay the application fee',declarations_signature:'Review declarations and sign',submission:'Complete your application'}
-const instructions = {registration:'First-time applicants use a non-Gmail address. Existing students use their institution-provided account.',authentication:'Sign in only on HIT’s portal.',verification:'Complete verification on HIT; never paste codes here.',form_entry:'Check the major, intake, teaching language and application type.',upload:'Upload only the reviewed versions after checking portal constraints.',fee:'Pay the fee yourself on the official site.',declarations_signature:'Review the declarations and sign yourself.',submission:'Check the official portal outcome before any retry.'}
+const instructions = {registration:'First-time applicants use a non-Gmail address. Existing students use their institution-provided account.',authentication:'Sign in yourself on HIT\'s official website. Your password stays there.',verification:'Complete verification on HIT; never paste codes here.',form_entry:'Check the major, intake, teaching language and application type.',upload:'Upload only the reviewed versions after checking portal constraints.',fee:'Pay the fee yourself on the official site.',declarations_signature:'Review the declarations and sign yourself.',submission:'Check the official portal outcome before any retry.'}
 const route = {
   institution:'Harbin Institute of Technology',faculty:'Faculty of Computing',programme:'Computer Science and Technology',intake:'2027',award:'HIT International Students Scholarship',destination,duration_years:'2.5',
   registration_url:destination+'#/signIn',registration_note:'First-time HIT registration asks for a non-Gmail email. Current or former HIT students use their institution-provided account. This does not prohibit Gmail as a general contact address; Gmail inquiries do not guarantee portal notices. No forwarding or second mailbox is configured.',
@@ -130,7 +130,10 @@ async function scenario(run,{width=1440,loseCreation=false,holdSave=false}={}) {
       }
       assert.fail(`Unexpected request ${request.method()} ${p}`)
     })
-    const mount=async()=>{await page.goto('https://portal-fixture.invalid/');await page.addStyleTag({content:globalStyles.toString()+bundle.css});await page.addScriptTag({content:bundle.script});await page.evaluate(()=>document.fonts.ready)}
+    const mount=async(language='en')=>{
+      await page.goto('https://portal-fixture.invalid/')
+      await page.evaluate(value=>{document.documentElement.lang=value},language)
+      await page.addStyleTag({content:globalStyles.toString()+bundle.css});await page.addScriptTag({content:bundle.script});await page.evaluate(()=>document.fonts.ready)}
     const screenshot=async state=>{if(process.env.LUMIO_PORTAL_REPORT_DIR)await page.screenshot({path:path.join(process.env.LUMIO_PORTAL_REPORT_DIR,`portal-fix-${state}-${width}.png`),fullPage:true})}
     await mount()
     await run({page,requests,view:()=>view,mount,entered,release,screenshot})
@@ -199,7 +202,7 @@ for(const width of [1440,390])test(`readable normal/review/uncertain/resumed wor
     await page.getByRole('button',{name:'Save my progress',exact:true}).click()
     await page.getByRole('heading',{name:'Check an uncertain portal action',exact:true}).waitFor()
     assert.equal(await page.getByRole('button',{name:'Review prepared package',exact:true}).isDisabled(),true)
-    await page.getByRole('button',{name:'Check complete your application · handoff 1',exact:true}).click()
+    await page.getByRole('button',{name:'Check handoff 1 · Complete your application',exact:true}).click()
     await page.waitForFunction(()=>document.activeElement===document.querySelector('select[aria-label="Step to update"]'))
     await screenshot('uncertain')
     await page.getByLabel('What did you find?',{exact:true}).selectOption('not_sent')
@@ -267,7 +270,7 @@ test('an earlier uncertain payment is selectable and reconciliation addresses on
     view().handoffs.push(second);view().record.handoff_id=second.handoff_id
     view().pending_steps=[{handoff_id:first.handoff_id,step:'fee'}]
     await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
-    await page.getByRole('button',{name:'Check pay the application fee · handoff 1',exact:true}).click()
+    await page.getByRole('button',{name:'Check handoff 1 · Pay the application fee',exact:true}).click()
     assert.equal(await page.getByLabel('Handoff to update',{exact:true}).inputValue(),first.handoff_id)
     assert.equal(await page.getByLabel('Step to update',{exact:true}).inputValue(),'fee')
     await page.waitForFunction(()=>document.activeElement===document.querySelector('select[aria-label="Step to update"]'))
@@ -329,7 +332,7 @@ test('reopening the active uncertain handoff preserves its selected reconciliati
     active.progress.fee={state:'outcome_unknown',recorded_at:now,provenance:'applicant_report'};active.version++
     view().pending_steps=[{handoff_id:active.handoff_id,step:'fee'}]
     await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
-    await page.getByRole('button',{name:'Check pay the application fee · handoff 1',exact:true}).click()
+    await page.getByRole('button',{name:'Check handoff 1 · Pay the application fee',exact:true}).click()
     await page.getByLabel('What did you find?',{exact:true}).selectOption('not_sent')
     await page.getByLabel(/^I checked this step for this handoff/).check()
     await page.getByRole('button',{name:'Reload saved details (discard unsaved edits)',exact:true}).click()
@@ -428,6 +431,51 @@ test('Chinese portal recovery retains user-entered text and localizes stale vers
     await page.getByText(/未保存的修改仅保留/).waitFor({state: 'hidden'})
     assert.equal(await page.getByLabel('法定姓名（与护照一致）').inputValue(), '')
   }, {width: 390})
+})
+
+test('Chinese review preserves original data and reconciles only a confirmed handoff step',async()=>{
+  await scenario(async({page,mount,requests,view})=>{
+    await create(page);await edit(page);await freeze(page)
+    view().package.warnings=[...view().package.warnings,
+      'Incomplete reference package: Degree certificates needs 1 explicitly selected original(s), or a human/referee handoff.']
+    await mount('zh-CN')
+    await page.getByText('哈工大申请系统准备',{exact:true}).click()
+    const pack=page.getByRole('region',{name:'待核对的材料包',exact:true})
+    await pack.getByText('Synthetic Applicant',{exact:true}).waitFor()
+    assert.match(await pack.innerText(),/北京时间（UTC\+08:00）/)
+    assert.ok((await pack.innerText()).includes(original.filename))
+    await pack.getByText(/请为“学位证书”选择 1 份原件/).waitFor()
+    assert.equal(await pack.getByRole('link',{name:/HIT International Student Application System/}).getAttribute('href'),destination)
+    await pack.getByText('官方来源',{exact:true}).click()
+    assert.equal(await pack.getByRole('link',{name:'哈工大奖学金指南'}).getAttribute('href'),guide)
+    await pack.getByText(route.sources[0].excerpt,{exact:true}).waitFor()
+    await pack.getByText(/核对日期 2026年12月8日/).first().waitFor()
+    const action=name=>page.getByRole('button',{name,exact:true})
+    assert.ok(await action('批准本次交接').isDisabled())
+    await page.getByLabel(/^我已核对申请人/).check()
+    await action('批准本次交接').click()
+    await page.getByText(/批准已保存 · 有效期至/).waitFor()
+    await action('保存交接记录并自行继续').click()
+    const progress=page.getByRole('region',{name:'申请系统进度',exact:true})
+    const step=progress.getByLabel('要更新的步骤',{exact:true})
+    assert.equal(await progress.getByLabel('要更新的交接记录').inputValue(),view().record.handoff_id)
+    await step.selectOption({label:'登录哈工大申请系统'})
+    await progress.getByText('请本人登录哈工大官网，密码只在官网输入。',{exact:true}).first().waitFor()
+    await step.selectOption({label:'缴纳申请费'})
+    await progress.getByLabel('进度记录',{exact:true}).selectOption({label:'我不确定结果'})
+    await action('保存进度').click()
+    await action('核实交接 1 · 缴纳申请费').click()
+    await progress.getByLabel('核实结果',{exact:true}).selectOption('not_sent')
+    assert.ok(await action('保存这一步的核实结果').isDisabled())
+    await progress.getByLabel('我已在官方申请系统核对本次交接的这一步。').check()
+    await action('保存这一步的核实结果').click()
+    await progress.getByLabel('进度记录',{exact:true}).waitFor()
+    assert.equal(view().handoffs[0].progress.fee.state,'waiting')
+    assert.equal(requests.at(-1).body.step,'fee')
+    assert.equal(requests.at(-1).body.handoff_id,view().record.handoff_id)
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true)
+    assert.deepEqual(requests.slice(1).map(entry=>entry.body.action),['save','freeze','approve','handoff','report','reconcile'])
+  },{width:390})
 })
 
 test('stale HIT edits are selectable by keyboard without enabling another save', async () => {

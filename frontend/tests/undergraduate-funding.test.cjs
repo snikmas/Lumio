@@ -1,6 +1,8 @@
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
-require('./component-loader.cjs')
+const {render} = require('./component-loader.cjs')
+const {FundingSummary} = require('../components/funding-summary.tsx')
+const {ExploreProgrammeLink} = require('../components/discovery-workspace.tsx')
 const {institution} = require('./navigation-catalogue-fixture.cjs')
 const {ExploreProgrammeSchema} = require('../lib/response-schemas.ts')
 const {universityCards, filterUniversityCards, universityDeadline} = require('../lib/explore-university-filters.ts')
@@ -28,6 +30,46 @@ function listing(programme) {
     matching_programmes:[ExploreProgrammeSchema.parse(programme)],
   }],[])
 }
+
+test('matching programmes keep each distinct check once and retain the preparation action',()=>{
+  const detail = admissions_note => render(ExploreProgrammeLink, {
+    programme:{...row,admissions_note}, hasOpportunity:()=>false, onPrepareSource(){},
+  })
+  const repeated = detail(offer.next_check)
+  assert.equal(repeated.split(offer.next_check).length-1,1)
+  assert.match(repeated,/Check admission and funding separately\./)
+  assert.match(repeated,/Prepare from source/)
+  const distinct = detail('Apply before the final batch.')
+  assert.match(distinct,/Verify places/)
+  assert.match(distinct,/Apply before the final batch\./)
+})
+
+test('first due marks an earlier award once while admission and time uncertainty stay visible',()=>{
+  const cards = listing({...row, tuition_waiver:{...offer,admission_batches:[],time_zone:null,
+    admission_close:'2027-05-31',award_close:'2027-04-20'}})
+  const [route] = routeChoices(cards,[],[],date)
+  const html = render(FundingSummary,{leads:[startLead(route,'CNY')],today:date,active:0,exclusions:[],
+    limit:{period:'year',currency:'CNY',amount:'30000',minimum:''}})
+  assert.equal(html.split('2027-04-20').length-1,1)
+  assert.match(html,/First due.*Funding 2027-04-20/)
+  assert.match(html,/Final admission deadline · 2027-05-31/)
+  assert.match(html,/Time zone unverified/)
+  assert.match(html,/Cost still unclear/)
+})
+
+test('Chinese programme detail uses the localised check once and keeps a distinct admission note',t=>{
+  const previous = global.document
+  t.after(()=>{global.document = previous})
+  global.document = {documentElement:{lang:'zh-CN'}}
+  const detail = admissions_note => render(ExploreProgrammeLink, {
+    programme: {...row,admissions_note}, hasOpportunity:()=>false, onPrepareSource(){},
+  })
+  const repeated = detail(offer.next_check)
+  assert.equal(repeated.split(offer.next_check_zh).length-1,1)
+  assert.doesNotMatch(repeated,/Verify places/)
+  assert.match(repeated,/请分别核实录取和资助条件。/)
+  assert.match(detail('名额有限。'),/名额有限。/)
+})
 
 test('a degree search applies the starting year, annual fee and next batch to the same course',()=>{
   const cards = listing(row)

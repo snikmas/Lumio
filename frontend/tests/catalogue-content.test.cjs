@@ -56,7 +56,7 @@ test('closed, historical, standing and unknown calls never become open; missing 
     const html = render(ScholarshipContent, {detail: status ? {...detail, call_status: status} : undefined})
     assert(html.includes('Current application round not verified'))
   }
-  assert(render(ScholarshipContent, {}).includes('missing details do not mean no funding'))
+  assert(render(ScholarshipContent, {}).includes('Award details unverified. Funding may still be available.'))
 })
 
 test('details join requires exact award and source identities and rejects ambiguous cross-university matches', () => {
@@ -78,9 +78,9 @@ test('missing/unavailable/mismatched detail retains canonical scope, status, row
   for (const details_status of ['not_indexed', 'unavailable']) {
     const html = render(DirectoryAwardDetail, {item: {...exploreAward, country: null, details: null, details_status}})
     for (const text of ['External study destination', 'Not verified', 'Synthetic Listing University', 'New Zealand',
-      listingAward.scope_note, 'Historical information', 'Historical closed call', '2026-12-06', 'missing details do not mean no funding']) assert(html.includes(text), text)
+      listingAward.scope_note, 'Historical information', 'Historical closed call', '2026-12-06', 'Funding may still be available. Check benefits, eligibility and dates at the official source.']) assert(html.includes(text), text)
     assert(!html.includes('5000'))
-    if (details_status === 'unavailable') assert(html.includes('Rich award details are temporarily unavailable'))
+    if (details_status === 'unavailable') assert(html.includes('Award details temporarily unavailable.'))
   }
   for (const key of ['title', 'url', 'source_url']) {
     const html = render(DirectoryAwardDetail, {item: {...exploreAward, details: {...detail, [key]: 'different'}}})

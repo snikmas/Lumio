@@ -41,26 +41,27 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
     .sort((a, b) => Number(Boolean(exclusions[a.index])) - Number(Boolean(exclusions[b.index])))
   const inScope = ranked.filter(row => !exclusions[row.index] && !row.timing.elapsed.length)
   const plans = inScope.filter(row => row.lead.award).map(row => row.lead.estimate)
-  const dates: Record<string, string> = {
-    prerequisite: copy('Test or nomination', '考试或提名'), deposit: copy('Deposit', '押金'),
-    admission: copy('Admission', '入学申请'), funding: copy('Funding', '奖学金申请'),
-  }
   const unknown = copy('Unknown', '未知')
   const closest = inScope.find(row => row.result.group === 'over')
   const hasMatch = inScope.some(row => ['now', 'win'].includes(row.result.group))
   return <>
     {inScope.length > 0 && inScope.every(row => row.result.group === 'unknown')
       ? <p className={styles.warning}>{copy(
-        'Affordability is still unknown for these options. Check your budget, currencies and any missing costs.',
-        '暂无足够信息判断这些选项是否在预算内。请核实预算、币种和缺失金额。'
+        'Check your budget, currencies and missing costs.',
+        '请核对预算、币种和缺失的费用。'
       )}</p>
-      : <p>{copy('Your estimates, ordered by budget group and personal cost. Check the intake and terms before relying on an award.', '以下为个人估算，按预算组别和自付费用排列。请先核实入学批次和奖项条件。')}</p>}
+      : <p>{copy('These are estimates. Check the intake and award terms.', '以下为估算费用，请核实入学批次和资助条件。')}</p>}
     <div className={styles.results}>
       {ranked.map(({lead, index, result, timing}) => {
         const {route, award, estimate} = lead
         const {review} = route
         const waiver = review && award?.linked && award.url === review.awardUrl
-        const nextBatch = timing.batch
+        const first = timing.first
+        const firstAdmission = first?.kind === 'admission' && first.date === route.deadline
+        const firstFunding = first?.kind === 'funding'
+        const admissionLabel = review ? copy('Final admission deadline', '最终申请截止日') : timingName('admission')
+        const firstLabel = firstAdmission ? admissionLabel
+          : first?.kind === 'admission' ? copy('Next batch', '下一批次') : first && timingName(first.kind)
         const scheduled = timing.check?.kind === 'admission' || (timing.check?.kind === 'funding' && waiver)
         const beijing = scheduled && review?.timeZone === 'Asia/Shanghai'
         const action = review ? copy(review.nextCheck, review.nextCheckZh) : ''
@@ -69,13 +70,16 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const upfront = minorUnits(estimate.upfront)
         const pending = result.missing[0] ?? result.unclear[0]
         const conflict = timing.elapsed.length > 0
-        const next = timing.check
-          ? copy('Check ', '核实') + timingName(timing.check.kind) + ' · ' + timing.check.date
+        const check = timing.check
+        const deadlineCheck = check?.kind === 'funding' ? copy('Confirm the funding deadline', '核实奖学金申请截止日期')
+          : check?.kind === 'admission' ? copy('Confirm the admission deadline', '核实入学申请截止日期') : null
+        const next = deadlineCheck || (check
+          ? copy('Check ', '核实') + timingName(check.kind) + ' · ' + check.date
           : pending ? copy('Verify ', '核实') + expenseName(pending)
           : limit.period === 'total' && result.fullBefore === null ? copy('Check later years', '核实后续学年')
-          : copy('Confirm requirements and timing', '确认要求与时间')
-        const reminder = timing.check && ['deposit', 'prerequisite'].includes(timing.check.kind)
-          ? copy('Check your planned date for ', '核实个人计划日期 · ') + timingName(timing.check.kind) : next
+          : copy('Confirm requirements and timing', '确认要求与时间'))
+        const reminder = !check ? next : deadlineCheck ? deadlineCheck + ' · ' + check.date
+          : copy('Check your planned date for ', '核实个人计划日期 · ') + timingName(check.kind)
         const nextCheck = action && scheduled ? action + ' ' + reminder : reminder
         const openQuestions = [
           exclusions[index],
@@ -117,9 +121,10 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           {result.minimumGap !== null && <p className={styles.warning}>{copy('Short by at least ', '至少还差 ')}{price(result.minimumGap)}</p>}
           {result.crossesRange && <p>{copy('Needs the upper end of your budget range.', '需要动用预算范围的较高部分。')}</p>}
           {limit.currency !== estimate.currency && <p className={styles.warning}>{copy('Different currencies. No conversion applied.', '币种不同，未换算。')}</p>}
-          <p>{review ? copy('Final admission deadline', '最终申请截止日') : dates.admission} · {route.deadline || unknown}<br/>{dates.funding} · {award?.deadline || unknown}</p>
-          {conflict && <p className={styles.warning}>{copy('Date passed. Check the next intake.', '日期已过，请核实下一批次。')} {timing.elapsed.map(item => dates[item.kind]).join(', ')}</p>}
-          {timing.first && <p><strong>{copy('First due', '最早到期')}</strong> · {nextBatch === timing.first.date && timing.first.kind === 'admission' ? copy('Next batch', '下一批次') : dates[timing.first.kind]} {timing.first.date}</p>}
+          {!firstAdmission && <p>{admissionLabel} · {route.deadline || unknown}</p>}
+          {!firstFunding && <p>{timingName('funding')} · {award?.deadline || unknown}</p>}
+          {first && <p><strong>{copy('First due', '最早到期')}</strong> · {firstLabel} {first.date}</p>}
+          {conflict && <p className={styles.warning}>{copy('Date passed. Check the next intake.', '日期已过，请核实下一批次。')} {timing.elapsed.map(item => timingName(item.kind)).join(', ')}</p>}
           {timing.check && <p className={styles.warning}>{copy('Unconfirmed date', '日期未确认')} · {timingStatus(timing.check.date, timing.day)} · {beijing ? copy('Beijing time · confirm closing hour', '北京时间 · 请核实截止时刻') : copy('Time zone unverified', '时区未核实')}</p>}
           {timing.beforeDecision && <p className={styles.warning}>{copy('Deposit due before the award decision. Check refund terms.', '押金早于获奖结果，请核实退款条款。')}</p>}
           {timing.beforePayment && <p className={styles.warning}>{copy('Deposit due before funding arrives.', '押金须在资助到账前支付。')}</p>}

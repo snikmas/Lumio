@@ -128,7 +128,7 @@ def _readiness(
         if selected.evidence_state != EvidenceState.SUPPORTED:
             blockers.append("The selected scholarship's terms are not supported.")
     if not app.draft.requirements_complete:
-        blockers.append("The source checklist is partial; completeness has not been established.")
+        blockers.append("This checklist may be incomplete.")
     if not app.draft.requirements:
         blockers.append("No sourced requirements have been established.")
     if requirement_blockers is None:

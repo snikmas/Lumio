@@ -214,8 +214,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       </> : <button type="button" onClick={() => setConfirmDiscard(true)}>{copy('Reset comparison', '重置比较')}</button>}
     </div>}
     <div className={styles.fields}>
-      <label>{copy('Preferred cities, separated by commas', '偏好城市，用逗号分隔')}
-        <input placeholder="Shanghai, Shenzhen" value={cities} onChange={event => change({cities: event.target.value})}/></label>
+      <label>{copy('Preferred cities, separated by commas', '偏好城市（按目录名称填写，用逗号分隔）')}
+        <input placeholder={copy('Shanghai, Shenzhen', 'Shanghai，Shenzhen')} value={cities} onChange={event => change({cities: event.target.value})}/></label>
       <label className={styles.check}><input type="checkbox" checked={firm} onChange={event => change({firm: event.target.checked})}/>
         {copy('Require a matching campus', '仅限校区名称匹配')}</label>
     </div>

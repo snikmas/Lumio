@@ -55,6 +55,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [briefEdit, setBriefEdit] = useState<BriefEdit | null>(null)
   const [promptEdited, setPromptEdited] = useState(false)
   const [promptTitle, setPromptTitle] = useState('')
+  const toolsPanel = useRef<HTMLDetailsElement>(null)
+  const moreMenu = useRef<HTMLDetailsElement>(null)
   const [library,setLibrary]=useState(!draftId)
   const titleField = useRef<HTMLInputElement>(null)
   const focusNewTitle = useRef(false)
@@ -216,7 +218,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   async function canSwitch() {
     if (composing || conflict || w.uncertain) return false
-    if (briefEdit && !window.confirm(copy('Discard your changes to the writing brief?', '放弃对写作要求的修改？'))) return false
+    if (briefEdit && !window.confirm(copy('Discard your changes to the prompt?', '放弃对写作要求的修改？'))) return false
     if (!dirty && !pendingSave.current) return true
     if (!draft && !editor.text.trim() && !pendingSave.current) {
       return window.confirm(copy('Discard the unsaved draft title?', '放弃尚未保存的文稿标题？'))
@@ -402,8 +404,15 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     })
   }
 
+  function editPrompt() {
+    if (focusMode) onFocusModeChange(false)
+    if (toolsPanel.current) toolsPanel.current.open = true
+    setMode('Prompt')
+    requestAnimationFrame(() => document.getElementById('writing-mode-Prompt')?.focus())
+  }
+
   const labels = {
-    Prompt: copy('Prompt', '题目'), Outline: copy('Outline', '提纲'),
+    Prompt: copy('Prompt', '写作要求'), Outline: copy('Outline', '提纲'),
     Review: copy('Review', '反馈'), Ask: copy('Ask', '提问'),
   }
   const proposal = draft?.proposal
@@ -432,12 +441,17 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const wordLimit=draft?.brief?.word_limit
   const limitUnit = draft?.brief?.limit_unit
   const limitCount = limitUnit === 'characters' ? characters : words
-  const overLimit = wordLimit != null && Boolean(limitUnit) && limitCount > wordLimit
+  const excess = wordLimit != null && limitUnit ? limitCount - wordLimit : 0
+  const overLimit = excess > 0
+  const excessUnit = limitUnit === 'characters' ? (excess === 1 ? 'character' : 'characters') : (excess === 1 ? 'word' : 'words')
   const lowerText=editor.text.toLowerCase()
   const phrases=['passionate about','ever-evolving','since i was a child','dream of','make a difference','unique perspective']
     .filter(phrase=>lowerText.includes(phrase))
+  const showChecks = words > 0 || paragraphs > 0 || wordLimit != null
+  const addPrompt = copy('Add a prompt', '添加写作要求')
   const newDraftButton = <button type="button" className="primary-button" disabled={blocked} onClick={async()=>{
     if(!await canSwitch())return
+    if (moreMenu.current) moreMenu.current.open = false
     focusNewTitle.current = true
     fresh()
   }}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
@@ -445,8 +459,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   return <div className={`page-content ${styles.workspace}`} data-view={draft?'editor':library&&!dirty?'library':'new'}>
     <StudioHeading
       title={copy('Statements', '申请文稿')}
-      metric={words}
-      detail={copy('estimated words', '词（估算）')}
+      metric={null}
+      detail={null}
     />
     {listError && <div className={styles.libraryError} role="alert">
       <p>{t("暂时无法读取我的文稿。当前编辑内容已保留，请检查本地服务后重试。")}</p>
@@ -456,19 +470,18 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     {saveFailed && <p className="connection-notice" role="alert">{copy('Your save was not confirmed. Your edits are still here. Check the error before retrying.', '未确认保存成功。已保留编辑内容，请查看错误后重试。')}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     <div className={styles.writingBody} data-focus={focusMode}>
-    <section className={styles.library} aria-label={copy("Drafts", "文稿")}>
+    {!emptyLibrary && <section className={styles.library} aria-label={copy("Drafts", "文稿")}>
       <nav className={styles.libraryHeading} aria-label={copy('Writing sections', '写作栏目')}><button disabled={blocked} onClick={async()=>{if(await canSwitch()){fresh();setLibrary(true)}}}>{copy("Drafts", "文稿")}</button></nav>
       {showLibraryTools&&<label className={styles.librarySearch}><Search size={13} aria-hidden="true"/><span className={styles.titleLabel}>{copy("Search drafts", "搜索文稿")}</span><input data-paper-field type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={copy("Search drafts", "搜索文稿")}/></label>}
       <div className={styles.libraryList} aria-label={copy('Draft library', '文稿库')}>
         {listLoading&&<p role="status">{copy("Loading your drafts…", "正在读取文稿…")}</p>}
-        {emptyLibrary&&<div className={styles.emptyLibrary}><h2>{copy('Start your first draft', '开始第一份文稿')}</h2></div>}
         {!listLoading&&listing.entries.length>0&&!listing.entries.some(item=>item.title.toLowerCase().includes(search.toLowerCase()))&&<p>{copy("No matching drafts on this page.", "本页没有匹配的文稿。")}</p>}
         {listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><button className={styles.libraryRow} key={item.draft_id} disabled={blocked} aria-current={draft?.draft_id===item.draft_id?'true':undefined} onClick={async()=>{if(draft?.draft_id!==item.draft_id && await canSwitch())void open(item.draft_id)}} aria-label={`${copy('Open draft', '打开文稿')}: ${item.title}`}><h2>{item.title}</h2><span className={styles.draftMeta}>{copy('Version', '版本')} {item.version}</span></button>)}
         {(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>{t('上一页')}</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>listing.next_offset !== null && setOffset(listing.next_offset)}>{t('下一页')}</button></div>}
       </div>
       {newDraftButton}
-      <p className={styles.libraryNote}>{copy('Draft text autosaves locally. Save prompt edits separately.', '正文自动保存在本地。题目修改需单独保存。')}</p>
-    </section>
+      <p className={styles.libraryNote}>{copy('Drafts autosave locally. Save prompt edits separately.', '文稿自动保存在本地。写作要求需单独保存。')}</p>
+    </section>}
     <section className={styles.document} data-new={!draft} aria-label={t("文稿编辑")} aria-busy={loading || mutating}>
       {exportError && <p className="connection-notice" role="alert">{exportError}</p>}
       {conflict && draft && <div className={styles.conflict}>
@@ -485,7 +498,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         <div className={styles.canvas} ref={canvas}>
       <div className={styles.documentHeader}>
         <div className={styles.documentIdentity}>
-          <p className={styles.state} role="status">{briefEdit ? copy('Unsaved brief changes','写作要求未保存') : status}</p>
+          <p className={styles.state} role="status">{briefEdit ? copy('Unsaved prompt changes','写作要求未保存') : status}</p>
         </div>
         <div className={styles.actions}>
           {draft && <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
@@ -499,17 +512,18 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               <label className={styles.field}>{t("导出保存版本")}<select value={exportVersion} disabled={exporting} onChange={event => setExportVersion(Number(event.target.value))}>
                 {draft.versions.map(item => <option key={item.version} value={item.version}>v{item.version} · {versionName(item.kind)}</option>)}
               </select></label>
+              {dirty && <p role="status">{copy('Unsaved edits are excluded.', '导出文件不包含未保存的修改。')}</p>}
               <div className={styles.exportOptions}>
-                <button type="button" disabled={exporting} onClick={() => void exportSaved('docx')}>{t("下载 DOCX")} · v{exportVersion}</button>
-                <button type="button" disabled={exporting} onClick={() => void exportSaved('pdf')}>{t("下载 PDF")} · v{exportVersion}</button>
-                <button type="button" disabled={exporting} onClick={() => void exportSaved('print')}>{t("打印 / 另存为 PDF")} · v{exportVersion}</button>
-                <button type="button" disabled={exporting} onClick={() => void exportSaved('txt')}>{t("下载 TXT")} · v{exportVersion}</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('docx')}>{t("下载 DOCX")}</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('pdf')}>{t("下载 PDF")}</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('print')}>{t("打印 / 另存为 PDF")}</button>
+                <button type="button" disabled={exporting} onClick={() => void exportSaved('txt')}>{t("下载 TXT")}</button>
               </div>
               <div className={styles.libraryExport}>
                 <label className={styles.field}>{t("存入格式")}<select value={libraryFormat} onChange={event => setLibraryFormat(event.target.value as 'docx' | 'pdf')}>
                   <option value="docx">DOCX</option><option value="pdf">PDF</option>
                 </select></label>
-                <button className="outline-button" type="button" disabled={blocked || exporting} onClick={() => void storeExport()}>{t("存入文档库")} · v{exportVersion}</button>
+                <button className="outline-button" type="button" disabled={blocked || exporting} onClick={() => void storeExport()}>{t("存入文档库")}</button>
               </div>
             </div>
           </details>}
@@ -524,25 +538,29 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             <label className={styles.field}><span className={styles.titleLabel}>{t("文稿标题")}</span><input data-paper-field ref={titleField} value={title} maxLength={120} disabled={titleLocked} onCompositionStart={()=>setComposing(true)} onCompositionEnd={()=>setComposing(false)} onChange={event=>setTitle(event.target.value)} placeholder={copy('Untitled statement','未命名文稿')}/></label>
             {draft&&<p className={styles.draftMeta} data-testid="writing-draft-meta">{copy('Version', '版本')} {draft.version}</p>}
             <div className={styles.promptNote}>
-              <span className={styles.eyebrow}>{copy('Your brief', '写作要求')}</span>
               {pendingPrompt ? <p>{copy('Retry the pending prompt before editing.', '请先重试保存写作要求，再编辑正文。')}</p> : draft?.brief?.prompt ? <>
+                <span className={styles.eyebrow}>{labels.Prompt}</span>
                 <blockquote>{draft.brief.prompt}</blockquote>
                 {draft.brief.word_limit!==null&&<p>{copy('Limit', '字数上限')}: {draft.brief.word_limit} · {limitUnit === 'characters' ? copy('characters including spaces', '字符（含空格）') : limitUnit === 'words' ? copy('words', '词') : copy('counting unit unconfirmed', '计量单位待确认')}</p>}
               </> : !draft && !editor.text.trim() ?
                 <button className={styles.startPrompt} disabled={blocked} onClick={() => {setPromptTitle(title); setDrawer('prompt')}}>
-                  <Plus size={15} aria-hidden="true"/>{copy('Start with a prompt', '先添加写作要求')}
+                  <Plus size={15} aria-hidden="true"/>{addPrompt}
                 </button>
-                : <p>{copy('Add the official prompt and word limit in the Prompt tab.', '在“题目”标签中添加官方题目和字数限制。')}</p>}
+                : !draft || dirty || conflict
+                  ? <p>{copy('Save to add a prompt.', '保存文稿后可添加写作要求。')}</p>
+                  : <button className={styles.startPrompt} disabled={blocked} onClick={editPrompt}>
+                      <Plus size={15} aria-hidden="true"/>{copy('Add prompt and limit', '添加写作要求与字数上限')}
+                    </button>}
             </div>
           </div>
           <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
           <div className={styles.documentFooter}>
-            <span><b>{words}</b> {copy('estimated words', '词（估算）')} · {characters} {copy('characters', '字符')}</span>
-            <span className={styles.wordMeter} aria-hidden="true"><i style={{width:`${wordLimit && limitUnit ? Math.min(100,limitCount/wordLimit*100) : 0}%`}}/></span>
-            <span>{copy(`${Math.ceil(words/140)} min read`, `阅读约 ${Math.ceil(words/140)} 分钟`)}</span>
+            <span><b>{words}</b> {copy(words === 1 ? 'estimated word' : 'estimated words', '词（估算）')} · {characters} {copy(characters === 1 ? 'character' : 'characters', '字符')}</span>
+            {wordLimit && limitUnit && <span className={styles.wordMeter} aria-hidden="true"><i style={{width:`${Math.min(100,limitCount/wordLimit*100)}%`}}/></span>}
             <span className={styles.footerSpacer}/>
             <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
-            <details className={styles.moreActions}><summary>{copy('More', '更多')}</summary><div>
+            <details className={styles.moreActions} ref={moreMenu}><summary>{copy('More', '更多')}</summary><div>
+              {emptyLibrary && newDraftButton}
               <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>
               <button type="button" className={styles.textButton} disabled={loading || pendingPrompt} onClick={()=>setDrawer('drafts')}>{copy('My drafts','我的文稿')}</button>
               {dirty&&!conflict&&<button type="button" className={styles.textButton} disabled={blocked} onClick={()=>{if(draft){resetEditor(draft);setTitle(draft.title)}else fresh()}}>{t('放弃未保存编辑')}</button>}
@@ -552,32 +570,27 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           </div>
         </div>
         <section className={styles.margin} aria-label={copy('Checks and versions', '检查与版本')}>
-          <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Local checks', '本地检查')}</h2></div>
-            <div className={styles.check} data-state={overLimit?"warn":"empty"}><span className={styles.checkMark}>{overLimit?'!':'–'}</span><div>
-              <b>{words} {copy('estimated words', '词（估算）')} · {characters} {copy('characters', '字符')}</b>
-              <small className={overLimit?styles.limitExceeded:undefined}>{wordLimit==null?copy('No limit set','尚未设置字数限制'):
-                !limitUnit ? copy('Counting unit unconfirmed. Check the official rule.', '计量单位待确认，请核实官方规则。') :
-                overLimit ? copy(`${limitCount-wordLimit} over the ${limitUnit} limit`, `超出上限 ${limitCount-wordLimit} ${limitUnit === 'characters' ? '字符' : '词（估算）'}`) :
-                copy('Within the local estimate. Verify the institution’s counting rule.', '在本地估算范围内，请核实院校计数规则。')}</small></div></div>
-            <div className={styles.check} data-state={paragraphs?"ok":"empty"}><span className={styles.checkMark}>{paragraphs?'✓':'–'}</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b></div></div>
+          {showChecks && <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Local checks', '本地检查')}</h2></div>
+            {wordLimit != null && <div className={styles.check} data-state={overLimit?"warn":"empty"}><span className={styles.checkMark}>{overLimit?'!':'–'}</span><div>
+              <small className={overLimit?styles.limitExceeded:undefined}>{!limitUnit ? copy('Counting unit unconfirmed. Check the official rule.', '计量单位待确认，请核实官方规则。') :
+                overLimit ? copy(`${excess} ${excessUnit} over the limit`, `超出上限 ${excess} ${limitUnit === 'characters' ? '字符' : '词（估算）'}`) :
+                copy('Within the estimated limit.', '按估算未超出上限。')}</small></div></div>}
+            {paragraphs > 0 && <div className={styles.check} data-state="ok"><span className={styles.checkMark}>✓</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b></div></div>}
             {words>0&&<div className={styles.check} data-state={phrases.length?"warn":"ok"}>
               <span className={styles.checkMark}>{phrases.length?'!':'✓'}</span>
               <div><b>{phrases.length?copy('Phrases to revisit','可再斟酌的表达'):copy('No stock phrases found','未发现常见套话')}</b>
                 <small>{phrases.length?phrases.join(' · '):copy('Limited English list','仅检查少量英文表达')}</small>
               </div>
             </div>}
-            <div className={styles.check} data-state={draft?.brief?"ok":"warn"}><span className={styles.checkMark}>{draft?.brief?'✓':'–'}</span><div><b>{draft?.brief ? copy('Brief saved', '已保存写作要求') : copy('No brief yet', '尚无写作要求')}</b></div></div>
-            {words>0&&<p className={styles.railNote}>{copy('Confirm the word count in the application portal.', '请在申请系统中核对词数。')}</p>}
-          </section>
-          <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Versions', '版本')}</h2><span>{draft?.versions.length ?? 0}</span></div>
-            {draft?.versions.map(version=><button key={version.version} data-current={version.version===draft.version||undefined} className={styles.versionRow} onClick={()=>{setDrawer('history');void loadVersion(version.version)}}><span>v{version.version}</span><div><b>{versionName(version.kind)}</b>{version.version===draft.version&&<small>{copy('Current', '当前版本')}</small>}</div></button>)}
-            <p className={styles.railNote}>{draft
-              ? copy('Exports include only the saved version you choose.', '仅导出选中的已保存版本。')
-              : copy('Save a draft to start its history.', '保存文稿后可查看历史版本。')}</p>
-          </section>
-          <details className={styles.tools} open={Boolean(draft)}><summary>{copy('Prompt & feedback', '写作要求与反馈')}</summary>
+            {words>0&&<p className={styles.railNote}>{copy('Check the count in the application portal.', '请在申请系统中核对字数。')}</p>}
+          </section>}
+          {draft && draft.versions.length > 0 && <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Versions', '版本')}</h2><span>{draft.versions.length}</span></div>
+            {draft.versions.map(version=><button key={version.version} data-current={version.version===draft.version||undefined} className={styles.versionRow} onClick={()=>{setDrawer('history');void loadVersion(version.version)}}><span>v{version.version}</span><div><b>{versionName(version.kind)}</b>{version.version===draft.version&&<small>{copy('Current', '当前版本')}</small>}</div></button>)}
+            <p className={styles.railNote}>{copy('Exports include only the saved version you choose.', '仅导出选中的已保存版本。')}</p>
+          </section>}
+          <details className={styles.tools} ref={toolsPanel} open={Boolean(draft)}><summary>{copy('Prompt & feedback', '写作要求与反馈')}</summary>
           {!draft?<div className={styles.newSupport}>
-            <p>{copy('Save a draft and its brief to request an outline or feedback.', '保存文稿和写作要求后，即可请求提纲或反馈。')}</p>
+            <p>{copy('Save a draft and prompt to request an outline or feedback.', '保存文稿和写作要求后，即可请求提纲或反馈。')}</p>
             <p>{copy('You preview and approve the exact text before AI review.', 'AI 审阅前，请先预览并授权分享具体内容。')}</p>
             <button className="outline-button" onClick={onAsk}>{t('问{0}',t(ASSISTANT_NAME))}</button>
           </div>:<>
@@ -588,13 +601,13 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
               event.preventDefault();setMode(values[next]);event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role=tab]')[next]?.focus()
             }}>{labels[value]}</button>)}</div>
             <section id="writing-tools-panel" role="tabpanel" aria-labelledby={`writing-mode-${mode}`}>
-              <div className={styles.toolHeading}><h2>{mode==='Review'?copy('Reviewer','写作反馈'):labels[mode]}</h2></div>
+              {mode !== 'Prompt' && <div className={styles.toolHeading}><h2>{mode==='Review'?copy('Reviewer','写作反馈'):labels[mode]}</h2></div>}
               {briefEdit && <p className={styles.briefNotice} role="status">
-                {copy('Your prompt edits are unsaved. Save or discard them before requesting feedback.', '题目修改尚未保存。请保存或放弃修改后再请求反馈。')}
+                {copy('Your prompt edits are unsaved. Save or discard them before requesting feedback.', '写作要求尚未保存。请保存或放弃修改后再请求反馈。')}
                 {mode !== 'Prompt' && <button type="button" className={styles.textButton} onClick={() => {
                   setMode('Prompt')
                   document.getElementById('writing-mode-Prompt')?.focus()
-                }}>{copy('Return to prompt','返回题目')}</button>}
+                }}>{copy('Return to prompt','返回写作要求')}</button>}
               </p>}
               {mode==='Prompt'&&<WritingBriefEditor edit={briefEdit} onEdit={setBriefEdit} key={`${draft.draft_id}:${draft.brief_version ?? 0}`} brief={draft.brief ?? null} version={draft.brief_version ?? 0} disabled={blocked || dirty || Boolean(conflict)}
                 onSave={brief => mutation(`/writing/${draft.draft_id}/brief`, {expected_brief_version: draft.brief_version ?? 0, brief}, 'brief', 'PUT')}/>}
@@ -633,7 +646,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     <dialog ref={dialog} className={styles.drawer} aria-labelledby="writing-drawer-title"
       onCancel={event => {event.preventDefault(); closeDrawer()}}>
       {drawer && <>
-        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawer === 'prompt' ? copy('Start with a prompt', '先添加写作要求') : drawerTitles[drawer]}</h2>
+        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawer === 'prompt' ? addPrompt : drawerTitles[drawer]}</h2>
           <button className={styles.close} type="button" aria-label={t("关闭写作面板")} disabled={drawer === 'prompt' && mutating} onClick={closeDrawer} autoFocus><X size={22} aria-hidden="true" /></button>
         </header>
         {drawer === 'prompt' && !draft && <div onChange={() => setPromptEdited(true)}>

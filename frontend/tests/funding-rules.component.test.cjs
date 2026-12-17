@@ -34,3 +34,39 @@ test('funding rule action and application revisions invalidate saved checks',asy
   await page.getByText('No official holding restriction is recorded.',{exact:true}).waitFor()
  }finally{await browser.close()}
 })
+
+test('Chinese funding guidance keeps source text verbatim and distinguishes review from permission', async t => {
+  const browser=await chromium.launch()
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:390,height:844}})
+  page.setDefaultTimeout(5000)
+  const text='Official wording · 2027 only'
+  const instructions='No official applying restriction is recorded. This is not confirmation that combining awards is allowed. Research the exact award/intake or prepare an inquiry for your approval.'
+  const requests=[]
+  const data={
+    action:'applying',application_version:3,reviews:[{token:'review-1',reviewed:false}],
+    rules:[{award_key:'Harbour',intake:'2027',applicant_category:'Undergraduate',action:'applying',scope:'all_awards',text}],
+    source_urls:['https://example.invalid/award'],conflicts:[],unknowns:[instructions],
+    linked_admission_id:null,dependency:null,
+  }
+  await page.route('**/*',async route=>{
+    const url=new URL(route.request().url())
+    assert.equal(route.request().method(),'GET')
+    requests.push(url.pathname)
+    if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<html lang="zh-CN"><div id="root"></div></html>'})
+    if(url.pathname==='/api/bootstrap')return route.fulfill({json:{ok:true,data:{mode:'fixture',csrf:'synthetic'}}})
+    return route.fulfill({json:{ok:true,data}})
+  })
+  await page.goto('https://funding.example.invalid/')
+  await page.addScriptTag({content:bundle.script})
+  await page.getByText('奖学金申请步骤与冲突',{exact:true}).click()
+  await page.getByText(/申请奖学金的限制尚未核实/).waitFor()
+  await page.getByText('核对规则及适用范围',{exact:true}).click()
+  await page.getByText(/不会授权访问文件或账户/).waitFor()
+  await page.getByRole('button',{name:/我已对照官方来源核实/}).waitFor()
+  assert.deepEqual(await page.locator('option').allTextContents(),['申请奖学金','接受奖学金','领取资助'])
+  assert.ok((await page.getByRole('listitem').innerText()).includes(text))
+  assert.equal(await page.getByRole('link',{name:'查看奖学金说明'}).getAttribute('href'),data.source_urls[0])
+  assert.equal(await page.getByText(instructions).count(),0)
+  assert.equal(requests.filter(path=>path.endsWith('/funding-rules')).length,1)
+})

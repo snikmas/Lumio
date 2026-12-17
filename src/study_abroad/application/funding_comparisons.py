@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from study_abroad.application.errors import ApplicationStorageError
@@ -38,6 +38,16 @@ def read_comparisons(session: Session) -> list[SavedFundingComparison]:
         FundingComparisonRow.saved_at.desc(), FundingComparisonRow.comparison_id
     )
     return [_read(row) for row in session.scalars(query)]
+
+
+def count_comparisons(workspace: BrowserWorkspace) -> int:
+    """Home needs only a count, without reading any saved notes or costs."""
+    if not workspace.applications.path.exists():
+        return 0
+    with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+        return tx.session.execute(
+            select(func.count()).select_from(FundingComparisonRow)
+        ).scalar_one()
 
 
 def list_comparisons(workspace: BrowserWorkspace) -> list[SavedFundingComparison]:

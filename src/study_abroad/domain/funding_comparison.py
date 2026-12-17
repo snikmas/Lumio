@@ -14,7 +14,6 @@ from pydantic import (
     ConfigDict,
     Field,
     TypeAdapter,
-    field_validator,
     model_validator,
 )
 from pydantic.alias_generators import to_camel
@@ -43,29 +42,31 @@ class _Snapshot(BaseModel):
     )
 
 
+def _public_source(value: str) -> str:
+    parsed = urlsplit(value)
+    if (
+        parsed.scheme != "https"
+        or not parsed.hostname
+        or parsed.username is not None
+        or parsed.password is not None
+        or "\\" in value
+        or any(char.isspace() or ord(char) < 32 for char in value)
+    ):
+        raise ValueError("Use an HTTPS source without credentials.")
+    _ = parsed.port
+    return value
+
+
+type SourceURL = Annotated[str, Field(max_length=4096), AfterValidator(_public_source)]
+
+
 class _Source(_Snapshot):
     id: str = Field(min_length=1, max_length=16000)
     title: Name
-    url: str = Field(max_length=4096)
+    url: SourceURL
     checked: CalendarDate
     deadline: CalendarDate
     terms: list[Annotated[str, Field(max_length=8000)]] = Field(max_length=150)
-
-    @field_validator("url")
-    @classmethod
-    def public_source(cls, value: str) -> str:
-        parsed = urlsplit(value)
-        if (
-            parsed.scheme != "https"
-            or not parsed.hostname
-            or parsed.username is not None
-            or parsed.password is not None
-            or "\\" in value
-            or any(char.isspace() or ord(char) < 32 for char in value)
-        ):
-            raise ValueError("Use an HTTPS source without credentials.")
-        _ = parsed.port
-        return value
 
 
 class AwardSnapshot(_Source):
@@ -77,7 +78,22 @@ class TuitionQuote(_Snapshot):
     currency: Currency
 
 
+class TuitionWaiverReview(_Snapshot):
+    course: SourceURL
+    award_url: SourceURL
+    alternate_name: Name
+    award_zh: Name
+    next_check: Name
+    next_check_zh: Name
+    terms: Name
+    terms_zh: Name
+    time_zone: Literal["Asia/Shanghai"] | None
+    batches: list[Annotated[CalendarDate, Field(min_length=10)]] = Field(max_length=24)
+
+
 class ProgrammeSnapshot(_Source):
+    # Omit absent evidence so snapshots saved before this field retain their identity.
+    review: TuitionWaiverReview | None = Field(default=None, exclude_if=lambda value: value is None)
     university: Name
     university_id: Name
     country: Label
@@ -93,6 +109,12 @@ class ProgrammeSnapshot(_Source):
 
     @model_validator(mode="after")
     def source_identity(self) -> Self:
+        if self.review:
+            dates = self.review.batches
+            if self.level != "bachelor" or not self.deadline or not self.intake:
+                raise ValueError("Tuition waiver requires a dated undergraduate route.")
+            if sorted(set(dates)) != dates or any(d > self.deadline for d in dates):
+                raise ValueError("Admission batches must be ordered and within the cycle.")
         key = TypeAdapter(
             tuple[str, str | None, str, str, str, str, str | None, str]
         ).validate_json(self.id)

@@ -152,14 +152,15 @@ test('mobile award detail explains the listed amount and dates without audit not
     reviewed_facts:{scope,call_status,application_open:'1 September 2026',application_open_iso:'2026-09-01',application_deadline:'20 December 2026',application_deadline_iso:'2026-12-20'}}
   for(const lang of ['en','zh']){
     await page.evaluate(({lang,detail})=>window.mount(lang,{detail}),{lang,detail})
-    await page.getByText(lang==='en'?/A donor’s total gift/:/捐赠总额/).waitFor()
+    await page.getByText(lang==='en'?/award amount and who can apply/:/资助金额和申请资格/).waitFor()
     const text=await page.locator('#root').textContent()
     assert.match(text,lang==='en'?/Confirm that applications are open/:/是否开放申请仍待核实/)
+    assert.doesNotMatch(text,/donor’s total|捐赠总额|Current application round not verified|当前申请轮次待核实/)
     assert.doesNotMatch(text,/per-award URL|h1 title|labelled Value field|Published deadline not passed|_confirmed|deadline iso|open iso/i)
-    await page.getByText(lang==='en'?'Benefits, eligibility and application details':'资助、资格与申请说明',{exact:true}).click()
+    await page.getByText(lang==='en'?'Application dates':'申请日期',{exact:true}).click()
     await page.getByText(lang==='en'?'1 September 2026':'2026-09-01',{exact:true}).waitFor()
     await page.getByText(lang==='en'?'20 December 2026':'2026-12-20',{exact:true}).waitFor()
-    await page.getByText(lang==='en'?'Benefits, eligibility and application details':'资助、资格与申请说明',{exact:true}).click()
+    await page.getByText(lang==='en'?'Application dates':'申请日期',{exact:true}).click()
   }
   await page.evaluate(detail=>window.mount('zh',{detail,closesOn:'2001-01-01'}),detail)
   await page.getByText('来源状态: 已过所列截止日期。',{exact:true}).waitFor()

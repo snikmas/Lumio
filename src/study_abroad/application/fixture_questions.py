@@ -111,7 +111,12 @@ def application_reply(
             if qualifier:
                 institution = app.draft.target.institution or ""
                 names = (institution.casefold(), chinese_name(institution).casefold())
-                if not any(qualifier.casefold() in name for name in names):
+                term = qualifier.strip().casefold()
+                if term.isascii():
+                    matches_school = bool(re.search(rf"\b{re.escape(term)}\b", names[0]))
+                else:
+                    matches_school = term in (names[1], names[1].removesuffix("大学"))
+                if not term or not matches_school:
                     return AIMessage(
                         content=(
                             "Check the institution and select its application before asking again."

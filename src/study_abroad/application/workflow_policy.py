@@ -54,7 +54,8 @@ SOURCE_MAX_AGE = timedelta(hours=24)
 
 _DEADLINE_TOPIC = re.compile(
     r"\b(?:deadlines?|closing date|closes?|apply by|applications? (?:due|end)|"
-    r"submit(?:ted)? by|last day to apply)\b|截止|申请时间|申請時間|申請期限|申请期限|受理时间",
+    r"submit(?:ted)? by|last day to apply)\b\s*(?:(?:is|on|by)\s*)?[:：–-]?\s*$"
+    r"|(?:截止(?:时间|日期|日)?|申請期限|申请期限)\s*[为為是至于於]?\s*[:：]?\s*$",
     re.IGNORECASE,
 )
 
@@ -70,9 +71,10 @@ _CLOSING_DATE = re.compile(
 def deadline_day(source: SourceEvidence) -> date | None:
     """Only an unambiguous closing day can support applicant confirmation."""
     excerpt = source.excerpt
-    if not _DEADLINE_TOPIC.search(excerpt) or re.search(
+    if re.search(
         r"\b(?:unknown|unconfirmed|not (?:yet )?(?:been )?(?:published|announced|set)|"
-        r"to be announced|tba|tbd)\b|待定|未公布|尚未确定",
+        r"to be announced|tba|tbd|no|without|not|tentative|provisional)\b|"
+        r"待定|未公布|尚未确定|没有|暂无|无截止|未设|不设|并非|不是|暂定",
         excerpt,
         re.IGNORECASE,
     ):
@@ -81,6 +83,8 @@ def deadline_day(source: SourceEvidence) -> date | None:
     if len(matches) != 1:
         return None
     match = matches[0]
+    if not _DEADLINE_TOPIC.search(excerpt[: match.start()]):
+        return None
     if match[1]:
         try:
             return date(int(match[1]), int(match[2]), int(match[3]))

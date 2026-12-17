@@ -97,11 +97,12 @@ export function ScholarshipSummary({detail, context, closesOn}: ContentProps) {
   const scopeText = scope && scholarshipScopeCopy(scope)
   const label = state === 'closed' ? contentText('Closed call', '申请已截止') : state === 'historical' ? contentText('Historical information · not a current open call', '往期资料 · 非当前开放申请') : contentText('Current application round not verified', '当前申请轮次待核实')
   return <div>
-    <p><strong>{label}</strong></p>
+    {status !== 'published_deadline_not_passed_open_status_not_independently_confirmed' &&
+      <p><strong>{label}</strong></p>}
     {scopeText ? <p>{scopeText}</p> : scope && (/agent source-reader|985\/211|positive funding-detail|calendar contents hierarchy/i.test(scope)
       ? <details><summary>{contentText('Source scope', '来源范围')}</summary><p><SourceText value={scope}/></p></details>
       : <p><SourceText value={scope}/></p>)}
-    {status && status !== 'published_deadline_not_passed_open_status_not_independently_confirmed' && <p className={styles.note}>{contentText('Source status', '来源状态')}: {scholarshipSourceState(status, state === 'closed')}</p>}
+    {status && <p className={styles.note}>{contentText('Source status', '来源状态')}: {scholarshipSourceState(status, state === 'closed')}</p>}
     {checked && <p className={styles.note}>{contentText('Listing checked', '奖项条目核对日期')}: {checked}</p>}
   </div>
 }

@@ -131,6 +131,8 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const reminder = !check ? next : deadlineCheck ? deadlineCheck + ' · ' + actionDate(lead, check)
           : copy('Check your planned date for ', '核实个人计划日期 · ') + timingName(check.kind)
         const nextCheck = action && scheduled ? action + ' ' + reminder : reminder
+        const budgetStatus = maximum === null && result.complete && (!award || result.funded)
+          ? copy('Enter a budget to compare', '填写预算后比较') : groupLabel(result.group)
         const openQuestions = [
           exclusions[index],
           !route.level && copy('Which degree level is offered?', '提供哪个学位层次？'),
@@ -145,7 +147,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         ].filter((value): value is string => Boolean(value))
         return <section key={index} className={styles.option} data-active={active === index}>
           <div className={styles.status} data-group={conflict || exclusions[index] || lowerBound ? 'over' : result.group}>
-            {exclusions[index] || (conflict ? copy('Recheck dates', '请核实日期') : lowerBound ?? groupLabel(result.group))}
+            {exclusions[index] || (conflict ? copy('Recheck dates', '请核实日期') : lowerBound ?? budgetStatus)}
           </div>
           {(conflict || exclusions[index]) && lowerBound && <p className={styles.warning}>{lowerBound}</p>}
           {award && lowerBound && result.minimumGap === null && <p>{copy('Cost if awarded still unclear', '获奖后费用仍待核实')}</p>}

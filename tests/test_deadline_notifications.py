@@ -524,6 +524,10 @@ def test_deadline_review_is_preserved_for_unrelated_evidence_and_manual_links(tm
         "截止日期：2026年11月21日。",
         "Apply by 21 November 2026.",
         "Application deadline: TBD. Last checked 2026-11-20.",
+        "There is no deadline. Applications open on 2026-11-20.",
+        "申请没有截止日期。开放申请日期为2026年11月20日。",
+        "No application deadline. Last updated 2026-11-20.",
+        "Applications open 2026-11-20. Check the deadline elsewhere.",
     ],
 )
 def test_different_or_missing_day_cannot_confirm_the_entered_deadline(tmp_path, clock, excerpt):
@@ -545,3 +549,15 @@ def test_different_or_missing_day_cannot_confirm_the_entered_deadline(tmp_path, 
         data(api.put(path, json=body))
         assert data(api.get("/api/plan"))[0]["deadline_source_needs_review"]
         assert data(api.get(f"/api/applications/{app}"))["status"]["deadline"] is None
+
+
+@pytest.mark.parametrize(
+    "excerpt",
+    ["Apply by 20 November 2026.", "申请截止日期为2026年11月20日。", "Deadline: November 20, 2026"],
+)
+def test_explicit_closing_day_in_retained_excerpt(excerpt):
+    from study_abroad.application.workflow_policy import deadline_day
+
+    evidence = preview_preparation(fixture_data("manchester")).evidence[0]
+    evidence.excerpt = excerpt
+    assert deadline_day(evidence) == (NOW + timedelta(days=2)).date()

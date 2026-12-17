@@ -83,12 +83,12 @@ function VersionPreview({item, includeEstimates, includeTiming, today}: {
     {terms.map((term, index) => <p key={index}>{term}</p>)}
     {includeEstimates && estimate && !estimateNeedsReview
       ? <FirstYear estimate={estimate} award={Boolean(award)}/>
-      : <p>{includeEstimates && !estimate
+      : <p>{!estimate
         ? copy('No estimates saved for this version.', '此版本未保存费用估算。')
         : includeEstimates && estimateNeedsReview
         ? copy('Check changed terms before using these estimates.', '条款有变动，请先核实再使用估算费用。')
         : copy('First-year estimates excluded. Confirm the total cost with and without funding.', '未附首年费用估算，请核实有资助和无资助时的总费用。')}</p>}
-    {!includeTiming && <p>{copy('Check nomination and test dates separately.', '请另行核对提名和考试日期。')}</p>}
+    {(!includeTiming || !estimate || estimateNeedsReview || !hasTiming(estimate)) && <p>{copy('Check nomination and test dates separately.', '请另行核对提名和考试日期。')}</p>}
     {includeTiming && estimate && !estimateNeedsReview && hasTiming(estimate) && <PersonalTiming plan={estimate} today={today}/>}
     {(includeTiming || includeEstimates) && estimate && !estimateNeedsReview && estimate.deposit &&
       ((estimate.decision && estimate.deposit < estimate.decision) || (estimate.payment && estimate.deposit < estimate.payment)) &&

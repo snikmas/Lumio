@@ -79,6 +79,9 @@ def test_conversational_deadlines_stay_with_the_selected_application(tmp_path, l
             else "爱丁堡大学的申请截止日期是哪天？"
         )
         assert "application_form" not in ask(api, chat, language, other)
+        if language == "en":
+            chester = "When is my application deadline for Chester?"
+            assert "application_form" not in ask(api, chat, language, chester)
 
 
 @pytest.mark.parametrize("language", QUESTIONS)

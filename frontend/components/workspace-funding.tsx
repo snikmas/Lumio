@@ -1,6 +1,7 @@
 'use client'
 
 import {useState, type ReactNode} from 'react'
+import {costResult, moneyText, type Estimate} from '@/lib/funding-costs'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
 import {ComparisonCheck} from './comparison-check'
 import {ComparisonReminder} from './comparison-reminder'
@@ -14,6 +15,15 @@ import {useFundingDraft} from './funding-draft'
 import {SourceLink} from './funding-editor'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
+
+function SavedCosts({estimate}: {estimate: Estimate}) {
+  const {currency} = estimate
+  const result = costResult(estimate, {amount: '', minimum: '', currency, period: 'year'}, false)
+  if (!result.knownBefore || result.invalid.length) return null
+  const label = result.complete ? copy('First year without funding', '无资助首年费用')
+    : copy('First year without funding, at least', '无资助首年费用至少')
+  return <p>{label} · {moneyText(result.before, currency)}</p>
+}
 
 export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: FundingChecks; invalid: boolean}) {
   const [expanded, setExpanded] = useState<Lead | null>(null)
@@ -137,10 +147,8 @@ export function WorkspaceComparisons({items, bookmarks, onCompare, renderPrepara
           <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
           <p><strong>{awardTitle || copy('No award selected', '未选择奖项')}</strong></p>
           <p>{copy('Saved', '已保存')} · {version}</p>
-          {placement === 'saved' && item.snapshot.estimate?.lines.tuition.cost && <p>
-            {copy('Saved tuition', '已保存的学费')} · {item.snapshot.estimate.currency}{' '}
-            {Number(item.snapshot.estimate.lines.tuition.cost).toLocaleString('en-GB', {maximumFractionDigits: 2})}
-          </p>}
+          {placement === 'saved' && item.snapshot.estimate && !item.snapshot.estimateNeedsReview &&
+            <SavedCosts estimate={item.snapshot.estimate}/>}
           {placement === 'saved' && note && <p>{copy('Note', '备注')} · {note}</p>}
           <div className={styles.sources}>
             <SourceLink name={copy('Programme source', '项目来源')} {...route}/>

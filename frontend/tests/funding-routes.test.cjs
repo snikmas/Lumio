@@ -322,3 +322,18 @@ for(const lang of ['en','zh-CN'])test('saved indexed admission and funding retai
   }
   assert.ok(comparisonDates(snapshot,after).funding.includes(passed))
 })
+
+test('directory awards use their own cutoff even on a reviewed Beijing programme',()=>{
+  const listing={title:'Separate award',url:'https://example.invalid/grant',source_url:'https://example.invalid',
+    closes_on:'2027-01-15'}
+  const course={...route,review:{timeZone:'Asia/Shanghai',awardUrl:'https://example.invalid/waiver'},linked:[]}
+  const options=(when,change={})=>directoryAwards(course,{awards:[{...listing,...change}]},new Date(when),'2027')
+  assert.equal(options('2027-01-15T16:00Z').length,1)
+  assert.equal(options('2027-01-16T11:59:59Z').length,1)
+  assert.equal(options('2027-01-16T12:00Z').length,0)
+  for(const call_status of ['historical','closed'])assert.equal(options('2027-01-15T16:00Z',{call_status}).length,0)
+  course.linked=[{...listing,id:'linked',deadline:listing.closes_on,closing:{time:'11:00',timezone:'Europe/London'},
+    linked:true,terms:[]}]
+  assert.equal(options('2027-01-15T11:00:59Z').length,1)
+  assert.equal(options('2027-01-15T11:01Z').length,0)
+})

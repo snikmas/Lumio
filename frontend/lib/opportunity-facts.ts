@@ -1,5 +1,6 @@
 import {currentLanguage} from './language'
-import {benefitTerms, catalogueDay, cataloguePassed, catalogueMilestones, feeTerms, formatMoney, type Opportunity, type SavedItem} from './catalogue'
+import {benefitTerms, cataloguePassed, catalogueMilestones, feeTerms, formatMoney, type Opportunity, type SavedItem} from './catalogue'
+import {sourceCalendarDay} from './catalogue-clock'
 import {catalogueText} from './catalogue-display'
 
 export type Money = {amount: string | null; currency: string}
@@ -41,15 +42,15 @@ export function opportunityDates(item: Opportunity, when: Date | string, saved?:
   return catalogueMilestones(item, when).map(event => {
     const funding = event.event === 'funding_application'
     const opening = event.phase === 'opening'
-    const today = catalogueDay(event, when)
+    const today = sourceCalendarDay(event, when)
     const passed = cataloguePassed(event, when)
     const purpose = opening
       ? funding ? copy('Funding opens', '资助申请开放') : copy('Admission opens', '入学申请开放')
       : funding ? copy('Funding closes', '资助申请截止') : copy('Admission closes', '入学申请截止')
     const label = [purpose, event.date, event.time, event.timezone || copy('Check time zone', '时区待核实'),
       passed && copy('Date passed', '日期已过')].filter(Boolean).join(' · ')
-    const days = (Date.parse(event.date) - Date.parse(today)) / 86_400_000
-    const countdown = saved?.current === null || opening || passed || !event.timezone || days > 14 ? null
+    const days = today === null ? null : (Date.parse(event.date) - Date.parse(today)) / 86_400_000
+    const countdown = saved?.current === null || opening || passed || days === null || days > 14 ? null
       : !days ? copy('Due today', '今日截止')
       : copy(`Due in ${days} ${days === 1 ? 'day' : 'days'}`, `${days} 天后截止`)
     return {label, countdown, event}

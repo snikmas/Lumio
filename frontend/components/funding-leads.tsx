@@ -69,6 +69,7 @@ export function DeviceLeadChecks({saved, today, onReview, className}: {
       <h3>{lead.route.university} · {leadTitle(lead)}</h3>
       {lead.award && <p>{lead.award.title}</p>}
       <p><strong>{overdue ? copy('Overdue · recheck', '已过期 · 请核实')
+        : dueToday === null ? copy('Check time zone', '请核实时区')
         : dueToday ? copy('Due today', '今日到期') : copy('Upcoming', '即将到期')}</strong> · {kind === 'admission' && date !== lead.route.deadline ? copy('Next batch', '下一批次') : timingName(kind)} · {actionDate(lead, {kind, date})} · {copy('Unconfirmed', '未确认')}</p>
       {next && <p>{copy('Next', '下一步')} · {next.kind === 'admission' && next.date !== lead.route.deadline
         ? copy('Next batch', '下一批次') : timingName(next.kind)} · {actionDate(lead, next)}</p>}

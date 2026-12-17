@@ -1,7 +1,6 @@
 'use client'
 
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
-import {calendarDay} from '@/lib/calendar-day'
 import {reopenComparison} from '@/lib/funding-comparisons'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
@@ -211,9 +210,9 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     return route && (!firm || cityFit(route, cities) === 0) ? route : undefined
   })
   const directories = [
-    useLeadAwards(leads[0], live[0], calendarDay(today, live[0]?.review?.timeZone)),
-    useLeadAwards(leads[1], live[1], calendarDay(today, live[1]?.review?.timeZone)),
-    useLeadAwards(leads[2], live[2], calendarDay(today, live[2]?.review?.timeZone)),
+    useLeadAwards(leads[0], live[0], today),
+    useLeadAwards(leads[1], live[1], today),
+    useLeadAwards(leads[2], live[2], today),
   ]
   const snapshot = live[active]
   const sourceChanges = Boolean(current && ((snapshot && routeChanged(current.route, snapshot)) || directories[active].changed))
@@ -225,7 +224,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     if (!route && pages[index].uncheckedPages) return copy('Programme not yet verified', '项目暂未核实')
     if (!route) return copy('Outside current results', '不在当前搜索结果中')
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
-    if (lead.award && (directory.error || directory.loading || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
+    if (lead.award && directory.loading) return copy('Checking award listings…', '正在查找奖学金…')
+    if (lead.award && (directory.error || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
     if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
     return ''
   })

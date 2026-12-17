@@ -94,7 +94,7 @@ export function SourceHistory({lead}: {lead: Lead}) {
   </details>
 }
 
-export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, today: string) {
+export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, today: string | Date) {
   const key = route?.hasDirectory ? route.universityId : ''
   const read = useCallback(async () => key ? {
     key, rows: await api('/catalogue/universities/' + encodeURIComponent(key) + '/scholarship-directory', ScholarshipDirectorySchema),

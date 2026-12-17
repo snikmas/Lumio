@@ -150,3 +150,27 @@ test('a stale saved lead refreshes only on acceptance, retains estimates and pre
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[])
   }finally{await browser.close()}
 })
+
+for (const lang of ['en','zh-CN'])test('an unzoned deadline never borrows a relative day on Home or Reopen in '+lang,t=>{
+  global.document={documentElement:{lang}}
+  t.after(()=>{delete global.document})
+  const first={...lead,route:{...route,deadline:'2027-01-01'},estimate:{...lead.estimate,prerequisite:''}}
+  const second={...first,route:{...first.route,deadline:'2027-04-01'},
+    award:{title:'Other',id:'other',url:'https://example.invalid/award',checked:'2026-12-12',
+      deadline:'2027-01-01',linked:false,terms:[]}}
+  for(const current of [first,second]){
+    for(const today of [new Date('2027-01-01T01:00Z'),new Date('2027-01-02T11:59:59Z')]){
+      const home=render(DeviceLeadChecks,{saved:[current],today,onReview(){}})
+      const reopen=render(FundingSummary,{leads:[current],limit,today,active:0,exclusions:[],select(){},remove(){}})
+      for(const view of [home,reopen]){
+        assert.ok(view.includes('2027-01-01'))
+        assert.doesNotMatch(view,/Due today|今日到期|Upcoming|即将到期|Overdue|已过期/)
+        assert.match(view,/Check time zone|请核实时区|Time zone unverified|时区未核实/)
+      }
+    }
+    const expired=render(DeviceLeadChecks,{saved:[current],today:new Date('2027-01-02T12:00Z'),onReview(){}})
+    assert.match(expired,/Overdue|已过期/)
+  }
+  const exact={...first,route:{...first.route,closing:{timezone:'Asia/Shanghai',time:null}}}
+  assert.match(render(DeviceLeadChecks,{saved:[exact],today:new Date('2027-01-01T04:00Z'),onReview(){}}),/Due today|今日到期/)
+})

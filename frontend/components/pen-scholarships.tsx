@@ -6,7 +6,7 @@ import {useCatalogueDay} from '@/lib/use-catalogue-day'
 import {calendarDay} from '@/lib/calendar-day'
 import type { SavedItem } from '@/lib/catalogue'
 import {
-countryLabel,degreeLabels,formatMoney,staleDate,type Opportunity
+catalogueClosings,countryLabel,degreeLabels,formatMoney,staleDate,type Opportunity
 } from '@/lib/catalogue'
 import { scholarshipCallState } from '@/lib/catalogue-content'
 import { type CatalogueViewState } from '@/lib/catalogue-view-state'
@@ -96,7 +96,12 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   const selectedPanel = useRef<HTMLElement>(null)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const customDestination = useRef(false)
-  const today = calendarDay(useCatalogueDay())
+  const now = useCatalogueDay()
+  const today = calendarDay(now)
+  function callFor({item, opportunity, deadline}: ScholarshipRow) {
+    const clock = opportunity && catalogueClosings(opportunity).find(date => date.date === deadline)
+    return scholarshipCallState(item.call_status ?? undefined, deadline, now, clock ?? undefined)
+  }
   const byId = useMemo(() => new Map(entries.map(entry => [entry.opportunity_id, entry])), [entries])
   const countryValues = listOf(view.country)
   const setCountry = (next: string[]) => {
@@ -259,7 +264,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     const active = activeRow === row
     const source = item.source_url ?? item.url
     const process = item.application_process
-    const callState = scholarshipCallState(item.call_status ?? undefined, deadline, today)
+    const callState = callFor(row)
     const closed = callState === 'closed' ? copy('Closed call', '申请已截止')
       : callState === 'historical' ? copy('Historical listing', '往期资料') : null
     const tags = [
@@ -291,7 +296,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           ? <span className={styles.amount}>{amountLabel}</span>
           : null}
         {deadline
-          ? <span className={styles.due} data-urgent={urgent}>{rowDate(deadline)}{due !== null && due < 0 ? ` · ${copy('closed', '已截止')}` : ''}</span>
+          ? <span className={styles.due} data-urgent={urgent}>{rowDate(deadline)}{callState === 'closed' ? ` · ${copy('closed', '已截止')}` : ''}</span>
           : source ? <a className={styles.sourceLink} href={source} target="_blank" rel="noreferrer">{copy('Check source', '核对来源')}<ExternalLink size={11} aria-hidden="true"/></a>
           : <span className={styles.due}>{copy('No closing date', '未公布截止日期')}</span>}
         <div className={styles.awardActions}>
@@ -308,7 +313,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   }
 
   const detail = activeRow ? (() => {
-    const {item, opportunity, amountLabel, deadline} = activeRow
+    const {item, opportunity, amountLabel} = activeRow
     const id = opportunity ? opportunity.opportunity_id : `directory-award-${item.id}`
     const scholarship = opportunity?.scholarship
     const benefit = scholarship?.benefits?.find(entry => entry.money?.amount) ?? scholarship?.benefits?.[0]
@@ -326,7 +331,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
       benefit?.description || opportunity?.catalogue?.coverage_note || null,
     ].filter(Boolean))).join(' · ') || null
     const verify = verifyRows(activeRow)
-    const callState = scholarshipCallState(item.call_status ?? undefined, deadline, today)
+    const callState = callFor(activeRow)
     const statusText = callState === 'closed' ? copy('Closed call', '申请已截止')
       : callState === 'historical' ? copy('Historical listing', '往期资料')
       : copy('Round not verified', '轮次待核实')

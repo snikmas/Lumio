@@ -27,12 +27,17 @@ function sourceClock(zone: string) {
   }
 }
 
-export function catalogueDay(event: SourceDate, when: Date | string) {
+export function sourceCalendarDay(event: SourceDate, when: Date | string) {
   if (typeof when === 'string') return when
   const localTime = event.timezone ? sourceClock(event.timezone)?.(when.valueOf()) : undefined
+  return localTime === undefined ? null : new Date(localTime).toISOString().slice(0, 10)
+}
+
+export function catalogueDay(event: SourceDate, when: Date | string) {
+  if (typeof when === 'string') return when
   // Match the reminder service. Without a published zone, the source day
   // can still be current until midnight in UTC−12.
-  return new Date(localTime ?? when.valueOf() - 12 * 3_600_000).toISOString().slice(0, 10)
+  return sourceCalendarDay(event, when) ?? new Date(when.valueOf() - 12 * 3_600_000).toISOString().slice(0, 10)
 }
 
 function boundary(event: SourceDate) {

@@ -169,7 +169,8 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           {!firstFunding && <p>{timingName('funding')} · {sourceDeadline(award) || unknown}</p>}
           {first && <p><strong>{copy('First due', '最早到期')}</strong> · {firstLabel} {actionDate(lead, first)}</p>}
           {conflict && <p className={styles.warning}>{copy('Date passed', '日期已过')} {timing.elapsed.map(item => timingName(item.kind)).join(', ')}</p>}
-          {timing.check && <p className={styles.warning}>{copy('Unconfirmed date', '日期未确认')} · {timingStatus(timing.check.date, timing.day)} · {timeHint}</p>}
+          {timing.check && <p className={styles.warning}>{copy('Unconfirmed date', '日期未确认')}
+            {timing.day && <> · {timingStatus(timing.check.date, timing.day)}</>} · {timeHint}</p>}
           {timing.beforeDecision && <p className={styles.warning}>{copy('Deposit due before the award decision. Check refund terms.', '押金早于获奖结果，请核实退款条款。')}</p>}
           {timing.beforePayment && <p className={styles.warning}>{copy('Deposit due before funding arrives.', '押金须在资助到账前支付。')}</p>}
           {upfront !== null && <p>{copy('Upfront', '预付')} · {price(upfront)}</p>}

@@ -1,5 +1,5 @@
 import {calendarDay} from './calendar-day'
-import {catalogueDay, cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock'
+import {sourceCalendarDay, cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock'
 import {z} from 'zod/v4'
 import type {Opportunity} from './catalogue'
 import {publicHttps, scholarshipCallState, type ScholarshipDetail} from './catalogue-content'
@@ -126,7 +126,7 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
   return [...new Map(result.map(item => [item.id, item])).values()]
 }
 
-export function directoryAwards(route: Route, directory: Directory, today: string, intake: string) {
+export function directoryAwards(route: Route, directory: Directory, today: string | Date, intake: string) {
   const options = new Map<string, Award>()
   const blocked = new Set<string>()
   const identity = (item: {title: string; url: string}) =>
@@ -159,7 +159,7 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
     const excludedYear = row.not_expected_for_new_entrants_in?.match(/20\d{2}/)?.[0]
     const level = awardLevel(row.title + ' ' + (row.title_en ?? ''))
     if (row.applicant_scope || row.destination_is_external || detail?.destination_is_external || !publicHttps(row.url)
-      || scholarshipCallState(row.call_status ?? undefined, close, today) !== 'unverified'
+      || scholarshipCallState(row.call_status ?? undefined, close, today, linked?.closing) !== 'unverified'
       || scholarshipCallState(detail?.call_status, null, today) !== 'unverified'
       || (excludedYear && intake.includes(excludedYear))
       || (level === 'bachelor' && ['master', 'phd'].includes(route.level))
@@ -275,8 +275,8 @@ export function leadTiming(lead: Lead, when: string | Date) {
   const admission = batch ? batchDate : admissionDate
   const timing = fundingTiming(admission, fundingDate, lead.estimate, when)
   const check = timing.first
-  const day = check?.kind === 'admission' ? catalogueDay(admission, when)
-    : check?.kind === 'funding' ? catalogueDay(fundingDate, when) : calendarDay(when)
+  const day = check?.kind === 'admission' ? sourceCalendarDay(admission, when)
+    : check?.kind === 'funding' ? sourceCalendarDay(fundingDate, when) : calendarDay(when)
   return {...timing, check, batch, day}
 }
 
@@ -285,7 +285,8 @@ export function deviceLeadChecks(leads: Lead[], when: string | Date) {
     const {check, elapsed, day} = leadTiming(lead, when)
     const reminder = elapsed[0] ?? check
     return reminder ? [{lead, ...reminder, overdue: elapsed.length > 0,
-      dueToday: !elapsed.length && reminder.date === day, next: elapsed.length ? check : undefined}] : []
+      dueToday: !elapsed.length && (day === null ? null : reminder.date === day),
+      next: elapsed.length ? check : undefined}] : []
   }).sort((a, b) => a.date.localeCompare(b.date))
 }
 

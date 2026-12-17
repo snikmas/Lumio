@@ -1,6 +1,7 @@
 'use client'
 
 import type {Ref} from 'react'
+import {catalogueText} from '@/lib/catalogue-display'
 import {calendarDay} from '@/lib/calendar-day'
 import {countryLabel, degreeLabels} from '@/lib/catalogue'
 import {minorUnits, moneyText, type BudgetGroup, type Limit} from '@/lib/funding-costs'
@@ -46,7 +47,7 @@ function ComparisonTerms({lead, waiver}: {lead: Lead; waiver: boolean}) {
   const reviewed = route.review ? copy(route.review.terms, route.review.termsZh) : ''
   // Keep the surrounding source text with any exception or refund condition.
   const indexed = [...route.terms, ...(!waiver && award ? award.terms : [])]
-    .filter(term => importantTerm(term) && !reviewed.includes(term))
+    .filter(term => importantTerm(term) && !reviewed.includes(term)).map(catalogueText)
   const terms = [...new Set([reviewed, ...indexed].filter(Boolean))]
   if (!terms.length) return null
   return <div className={styles.coverage}>

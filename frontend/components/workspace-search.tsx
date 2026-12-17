@@ -44,7 +44,7 @@ async function readComparisonIndex() {
     return {
       id: item.comparison_id,
       label: [route.university, title, awardTitle, version].filter(Boolean).join(' · '),
-      names: [route.university, route.title, route.review?.alternateName, award?.title, localAward],
+      names: [item.comparison_id.slice(0,10), route.university, route.title, route.review?.alternateName, award?.title, localAward],
     }
   })
 }

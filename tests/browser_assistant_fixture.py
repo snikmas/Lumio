@@ -1,8 +1,10 @@
 """Serve the actual assistant API with synthetic inference and offline sources only."""
 
 import argparse
+from contextlib import ExitStack
 from pathlib import Path
 from threading import Event, Lock
+from unittest.mock import patch
 
 import uvicorn
 from fastapi import HTTPException
@@ -14,6 +16,7 @@ from study_abroad.api.browser import create_browser_app
 from study_abroad.application.ai_settings import RuntimeSettings
 from study_abroad.application.chat_runtime import create_chat_runtime
 from study_abroad.domain.models import ApplicationDraft
+from study_abroad.infrastructure import chinese_translation
 from study_abroad.infrastructure.providers.codex_subscription import (
     SUBSCRIPTION_MODELS,
     SubscriptionError,
@@ -77,7 +80,7 @@ class AssistantBrowserModel(FixtureChatModel):
                 "The university offers academic support throughout the semester."
                 if "English translation example" in text
                 else f"Synthetic answer from {self.recorded_route}"
-            )
+            ),
         )
         return ChatResult(generations=[ChatGeneration(message=message)])
 
@@ -163,14 +166,36 @@ def make_app(workspace, frontend_port, api_port):
     return app
 
 
+def synthetic_translation(text: str, model: None, tokenizer: None) -> str:
+    """Deterministic inference for the same single example as AssistantBrowserModel."""
+    if text == "The university offers academic support throughout the semester.":
+        return "学校在整个学期提供学术支持。"
+    return text
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--port", type=int, default=8798)
     parser.add_argument("--frontend-port", type=int, default=3058)
+    parser.add_argument("--synthetic-translation", action="store_true")
     args = parser.parse_args()
     if args.workspace.exists() or not args.workspace.resolve().is_relative_to(Path("/tmp")):
         parser.error("Use a new, nonexistent /tmp workspace for synthetic acceptance.")
-    uvicorn.run(
-        make_app(args.workspace, args.frontend_port, args.port), host="127.0.0.1", port=args.port
-    )
+    with ExitStack() as inference:
+        if args.synthetic_translation:
+            print("Using synthetic translation inference for browser recovery tests.")
+            inference.enter_context(
+                patch.object(chinese_translation, "installed", return_value=True)
+            )
+            inference.enter_context(
+                patch.object(chinese_translation, "_load_model", return_value=(None, None))
+            )
+            inference.enter_context(
+                patch.object(chinese_translation, "_infer", synthetic_translation)
+            )
+        uvicorn.run(
+            make_app(args.workspace, args.frontend_port, args.port),
+            host="127.0.0.1",
+            port=args.port,
+        )

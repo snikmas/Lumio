@@ -31,9 +31,9 @@ def _intent(text: str) -> Literal["inquiry", "deadline"] | None:
     ):
         return "inquiry"
     if re.fullmatch(
-        r"(?:which deadline is (?:the )?closest|what(?:’s|'s| is) (?:my |the )?"
-        r"(?:next |closest |application )?deadline|when is (?:my |the )?"
-        r"(?:next |application )?deadline(?: for (?:this|my|the) application)?|"
+        r"(?:which deadline is (?:the )?closest|(?:what(?:’s|'s| is)|when(?:’s|'s| is)) "
+        r"(?:(?:my|the) )?(?:next |closest |application )?deadline"
+        r"(?: for (?:this|my|the) application)?|"
         r"最近的截止日期是哪个|(?:这份|我的|本次)?申请什么时候截止|"
         r"(?:最近的|(?:这份|我的|本次)?申请的?)?截止(?:日期|时间)(?:是什么时候|是哪天|是几号)?)",
         text.strip(" .!?。！？"),

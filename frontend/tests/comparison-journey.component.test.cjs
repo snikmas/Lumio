@@ -157,6 +157,9 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
         assert.ok(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth+1))
       }
       await page.setViewportSize({width,height:820})
+      await search.fill(copies[1].comparison_id.slice(0,10))
+      assert.equal(await results.count(),1)
+      assert.match(await results.first().innerText(),/bbbbbbbbbb/)
       for(const term of ['Local only','33600','26000']){
         await search.fill(term)
         assert.equal(await results.count(),0)

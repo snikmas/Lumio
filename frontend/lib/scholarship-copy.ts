@@ -5,7 +5,7 @@ type Copy = readonly [english: string, chinese: string]
 // Only replace known editorial templates. An award-specific restriction must survive verbatim.
 const scopeNotes = new Map<string, Copy>([
   ['Exact per-award URL and h1 title. Value comes only from the labelled Value field, never from donor/endowment amounts in background prose. Individual restrictions and published application dates retained.',
-    ['Use the award value listed by the university. A donor’s total gift may be much larger.', '请以学校列出的奖学金金额为准。捐赠总额可能远高于个人可获资助额。']],
+    ['Check the official page for the award amount and who can apply.', '请在奖学金官网核实资助金额和申请资格。']],
   ['Exact per-award URL and h1 title. Financial values, eligibility, application requirements and displayed status are scoped to this award. Missing exact deadlines remain missing.',
     ['Check this award’s own conditions and deadline before applying.', '申请前请核对这项奖学金的具体条件和截止日期。']],
   ['Exact Award Explorer row; offered-by, stage, citizenship, application requirement and estimated value apply only to this named listing. No per-row cycle inferred.',

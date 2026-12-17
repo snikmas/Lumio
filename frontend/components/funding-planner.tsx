@@ -121,7 +121,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const editor = useRef<HTMLHeadingElement>(null)
   const savedPanel = useRef<HTMLDetailsElement>(null)
   const selectedCard = useRef<HTMLHeadingElement>(null)
-  const [focus, setFocus] = useState<'card' | 'editor' | null>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const [focus, setFocus] = useState<'card' | 'editor' | 'panel' | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const {saved, loaded, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
@@ -152,7 +153,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     setFocus('card')
   }
   function remove(slot: number) {
-    if (leads.length > 1) setFocus('card')
+    setFocus(leads.length > 1 ? 'card' : 'panel')
     change({leads: leads.filter((_, index) => index !== slot),
       active: active === slot ? 0 : active > slot ? active - 1 : active})
   }
@@ -163,7 +164,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   }
   useEffect(() => {
     if (!focus) return
-    const heading = focus === 'card' ? selectedCard.current : editor.current
+    const heading = focus === 'panel' ? panel.current?.parentElement?.querySelector('summary')
+      : focus === 'card' ? selectedCard.current : editor.current
     if (!heading) return
     heading.focus({preventScroll: true})
     heading.scrollIntoView({block: 'start'})
@@ -229,7 +231,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
     return ''
   })
-  return <div className={styles.panel}>
+  return <div ref={panel} className={styles.panel}>
     <BudgetFields limit={limit} update={limit => change({limit, budgetInitialized: true})}/>
     {draft && <div className={styles.actions}>
       <span>{copy('Draft kept while you navigate. Save each lead before reloading.', '切换页面时保留草稿。刷新前请分别保存线索。')}</span>

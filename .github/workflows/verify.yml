@@ -107,8 +107,6 @@ jobs:
         with:
           version: 11.15.1
       - run: uv sync --frozen
-      - name: Install and verify the pinned offline translation pack
-        run: .venv/bin/python -m study_abroad.clients.local_translation_setup
       - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build
         working-directory: frontend
       - name: Verify first send, approval, recovery and revocation with synthetic inference
@@ -118,7 +116,7 @@ jobs:
         run: |
           set -eo pipefail
           dir=$(mktemp -d /tmp/lumio-assistant.XXXXXXXX)
-          .venv/bin/python tests/browser_assistant_fixture.py --workspace "$dir/workspace" &
+          .venv/bin/python tests/browser_assistant_fixture.py --synthetic-translation --workspace "$dir/workspace" &
           api=$!
           cd frontend
           node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3058 &

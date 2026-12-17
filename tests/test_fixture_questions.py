@@ -59,6 +59,7 @@ def test_empty_and_ambiguous_questions_do_not_pick_an_application(tmp_path, lang
     "language, question",
     [
         ("en", "When is the deadline for this application?"),
+        ("en", "What is the deadline for this application?"),
         ("zh-CN", "这份申请的截止日期是哪天？"),
         ("en", "When is my application deadline for Manchester?"),
         ("zh-CN", "曼彻斯特大学的申请截止日期是哪天？"),

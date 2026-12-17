@@ -137,7 +137,7 @@ test('the source date can be yesterday while the application deadline is still a
   const app=application({tasks:[]})
   await inHome(async({page})=>{
     const dates=page.getByRole('region',{name:'Application attention and dates'})
-    await dates.getByText(/Confirmed application deadline · December 11 \(America\/Los_Angeles\)/).waitFor()
+    await dates.getByText(/Confirmed application deadline · December 11.*19:00 \(America\/Los_Angeles\)/).waitFor()
     assert.doesNotMatch(await dates.innerText(),/Overdue/)
     assert.match(await dates.innerText(),/1 confirmed application deadline this week/)
   },{applications:[app],plans:[plan(app,{deadline:'2026-12-11T19:00:00-08:00',deadline_timezone:'America/Los_Angeles',deadline_passed:false})]})

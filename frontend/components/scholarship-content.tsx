@@ -101,7 +101,7 @@ export function ScholarshipSummary({detail, context, closesOn}: ContentProps) {
     {scopeText ? <p>{scopeText}</p> : scope && (/agent source-reader|985\/211|positive funding-detail|calendar contents hierarchy/i.test(scope)
       ? <details><summary>{contentText('Source scope', '来源范围')}</summary><p><SourceText value={scope}/></p></details>
       : <p><SourceText value={scope}/></p>)}
-    {status && <p className={styles.note}>{contentText('Source status', '来源状态')}: {scholarshipSourceState(status, state === 'closed')}</p>}
+    {status && status !== 'published_deadline_not_passed_open_status_not_independently_confirmed' && <p className={styles.note}>{contentText('Source status', '来源状态')}: {scholarshipSourceState(status, state === 'closed')}</p>}
     {checked && <p className={styles.note}>{contentText('Listing checked', '奖项条目核对日期')}: {checked}</p>}
   </div>
 }
@@ -111,6 +111,7 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
   const facts = reviewedFacts(detail, scope)
   const prominent = facts.filter(([key]) => /^(eligibility|nationality|age|requirements|route|applicant_scope|excluded_applicants)$/.test(key))
   const remaining = facts.filter(([key]) => !prominent.some(([primary]) => primary === key))
+  const datesOnly = facts.length > 0 && facts.every(([key]) => /^application_(open|deadline)(_iso)?$/.test(key))
   const sources = detail ? [...new Map([
     {url: detail.url, checked_on: detail.checked_on},
     {url: detail.source_url, checked_on: detail.checked_on},
@@ -123,7 +124,8 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
       {detail.scope_note !== (context?.scope_note ?? detail.scope_note) && <p>{contentText('Detail source scope', '详情来源范围')}: <SourceScope scope={detail.scope_note}/></p>}
       {detail.call_status !== (context?.call_status ?? detail.call_status) && <p className={styles.note}>{contentText('Detail source status', '详情来源状态')}: {scholarshipSourceState(detail.call_status, scholarshipCallState(detail.call_status, closesOn) === 'closed')}</p>}
       {prominent.length > 0 && <dl className={styles.reviewed}>{prominent.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value}/></dd></div>)}</dl>}
-      {remaining.length > 0 ? <details><summary>{contentText('Benefits, eligibility and application details', '资助、资格与申请说明')}</summary>
+      {remaining.length > 0 ? <details><summary>{datesOnly ? contentText('Application dates', '申请日期')
+        : contentText('Benefits, eligibility and application details', '资助、资格与申请说明')}</summary>
         <dl className={styles.reviewed}>{remaining.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value}/></dd></div>)}</dl>
       </details> : !prominent.length && <p>{contentText('Benefits and eligibility have not yet been verified. This does not mean no award is available.', '资助与资格尚待核实，不代表没有奖学金。')}</p>}
       <details className={styles.sources}><summary>{contentText('Award sources and checked dates', '奖项来源与核对日期')}</summary>

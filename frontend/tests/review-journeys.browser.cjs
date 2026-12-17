@@ -238,7 +238,8 @@ for(const state of ['existing','unknown','fresh']) test(`Route puts ${state==='f
         assert.ok(requests.filter(({path})=>path==='/applications').length>=2)
       }
       await row.getByRole('button',{name:/^View application requirements and documents for/}).click()
-      await page.waitForURL(`**/#applications/records/${target}`)
+      await page.waitForURL(`**/#applications/records/${target}/requirements`)
+      await page.waitForFunction(() => document.activeElement?.getAttribute('aria-label') === 'Application requirements and sources')
     }
     await button(nav(page),'Home').click()
     const route=page.getByRole('region',{name:'Your route',exact:true})

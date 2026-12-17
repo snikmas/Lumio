@@ -9,6 +9,10 @@ import {countryLabel} from '@/lib/catalogue'
 import styles from './catalogue-content.module.css'
 
 
+export function exchangeOnlyNotice() {
+  return contentText('Only for incoming non-degree exchange or visiting students.', '仅限来校参加非学历交流或访学的学生。')
+}
+
 const factLabels: Record<string, string> = {
   eligibility: '申请资格', nationality: '国籍要求', age: '年龄要求', requirements: '申请要求', route: '申请途径',
   routes: '申请途径', applicant_scope: '申请人范围', excluded_applicants: '不适用申请人', benefit: '资助内容',

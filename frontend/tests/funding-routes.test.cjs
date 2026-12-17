@@ -115,9 +115,11 @@ test('directory leads retain exact degree and campus, never inherit an award or 
   assert.equal(suggestions(rows,limit,match.university.city,true,[]).length,0)
   const listing={title:'Undergraduate and Postgraduate Scholarship',url:'https://test.invalid/award'}
   const directory={awards:[listing,{...listing,title:'Master scholarship'}, {...listing,title:'Domestic',applicant_scope:'domestic_only'},
+    {...listing,title:'International exchange scholarship',applicant_scope:'exchange_only'},
     {...listing,title:'Past',closes_on:'2026-01-01'}, {...listing,title:'External',destination_is_external:true}, {...listing,title:'Old',call_status:'historical'}]}
   const options=directoryAwards(rows[0],directory,today,'2027')
   assert.equal(options.length,1)
+  assert.equal(options[0].title,listing.title)
   assert.equal(options[0].linked,false)
   assert.equal(startLead(rows[0],'CNY').estimate.lines.tuition.cost,'')
 })

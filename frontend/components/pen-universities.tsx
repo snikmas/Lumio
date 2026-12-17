@@ -1,5 +1,7 @@
 'use client'
 
+import {useCatalogueDay} from '@/lib/use-catalogue-day'
+
 import { useAcademicLabel } from '@/lib/academic-names'
 import {
 countryLabel,degreeLabels,type Opportunity,type University,
@@ -8,7 +10,7 @@ import { RESULT_PAGE_SIZES,type CatalogueViewState } from '@/lib/catalogue-view-
 import type { ExploreUniversity } from '@/lib/explore-catalogue'
 import { money } from '@/lib/opportunity-facts'
 import {teachingLanguageLabel} from '@/lib/teaching-languages'
-import { annualTuition,filterUniversityCards,subjectChoices,universityCards,universityDeadline } from '@/lib/explore-university-filters'
+import { listedTuition,filterUniversityCards,type UniversityFilters,subjectChoices,universityCards,universityDeadline } from '@/lib/explore-university-filters'
 import { type ProfileIntent } from '@/lib/profile-intent'
 import {
 Check,ChevronDown,MapPin,
@@ -31,7 +33,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   update: (patch: Partial<CatalogueViewState>) => void
   countries: string[]
   facets?: {degrees: string[]; subjects: string[]; languages?: string[]}
-  onOpenUniversity: (id: string, opener?: HTMLElement | null) => void
+  onOpenUniversity: (id: string, opener: HTMLElement | null, filters: UniversityFilters) => void
   onAsk?: () => void
   renderBookmark: (university: University, name: string) => ReactNode
   onBookmarkChange?: (id: string) => void
@@ -47,7 +49,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const label = useAcademicLabel()
   /** Days ahead the next deadline may fall; 0 means any date. */
   const [closing, setClosing] = useState(0)
-  const [currency, setCurrency] = useState('GBP')
+  const [preferredCurrency, setCurrency] = useState('GBP')
   const [maxTuition, setMaxTuition] = useState<number | null>(null)
   const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
   const [tuitionFilter, setTuitionFilter] = useState(false)
@@ -57,12 +59,13 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const [panelOpen, setPanelOpen] = useState(false)
   const [advancedOpen, setAdvancedOpen] = useState(false)
   const dismissed = useRef(false)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = useCatalogueDay()
   const budget = intent?.budget ?? null
 
   const cards = useMemo(() => universityCards(matches, entries), [matches, entries])
-  const annualFees = cards.flatMap(card => card.entries.flatMap(annualTuition))
+  const annualFees = cards.flatMap(card => listedTuition(card, today))
   const currencies = Array.from(new Set(annualFees.map(fee => fee.currency))).sort()
+  const currency = maxTuition === null && currencies.length === 1 ? currencies[0] : preferredCurrency
   const comparableBudget = budget?.period === 'year' && currencies.includes(budget.currency)
   const withinBudget = tuitionFilter && comparableBudget
   const tuitionValues = annualFees.filter(fee => fee.currency === currency).map(fee => Number(fee.amount))
@@ -90,9 +93,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const setIntake = (next: string[]) => update({intake: next.join(','), offset: 0, scrollY: 0})
   const setPageSize = (limit: number) => update({limit, offset: 0, scrollY: 0})
 
-  const filtered = filterUniversityCards(cards, {
+  const filters: UniversityFilters = {
     intake: intakeValues, maxTuition, currency, closing, withinBudget, budget, sort, today,
-  }, label)
+  }
+  const filtered = filterUniversityCards(cards, filters, label)
   const shownTotal = filtered.length
   const offset = Math.min(pagination.offset, Math.max(0, Math.ceil(shownTotal / pagination.limit) - 1) * pagination.limit)
   const visible = filtered.slice(offset, offset + pagination.limit)
@@ -258,7 +262,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
                 </p>
                 <input type="range" className={sheet.range} min={tuitionFloor ?? 0} max={tuitionCeiling} step={500}
                   value={maxTuition ?? tuitionCeiling} aria-label={copy('Maximum tuition', '最高学费')}
-                  onChange={event => changeLocalFilter(() => setMaxTuition(Number(event.target.value) >= tuitionCeiling ? null : Number(event.target.value)))}/>
+                  onChange={event => changeLocalFilter(() => {setCurrency(currency); setMaxTuition(Number(event.target.value) >= tuitionCeiling ? null : Number(event.target.value))})}/>
               </div>}
               <p className={sheet.help}>{copy('Fee filters use recorded annual tuition in the selected currency. Unknown fees and other periods are excluded; no currency conversion is applied.', '学费筛选仅使用所选货币的已记录年费，排除未知费用及其他周期，不进行汇率换算。')}</p>
 
@@ -343,11 +347,11 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
         </div>}
 
-        {!loading && visible.some(card => card.entries.some(entry=>annualTuition(entry).length) || universityDeadline(card,today)) && <p className={sheet.dateNote}>{copy('Deadlines and annual tuition vary by programme. Only recorded amounts and dates are shown.', '各项目截止日期与年学费不同，仅显示已有记录的金额和日期。')}</p>}
+        {!loading && visible.some(card => listedTuition(card, today).length || universityDeadline(card,today)) && <p className={sheet.dateNote}>{copy('Deadlines and annual tuition vary by programme. Only recorded amounts and dates are shown.', '各项目截止日期与年学费不同，仅显示已有记录的金额和日期。')}</p>}
         <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
           {visible.map(({match, university, entries: owned, programmes}) => {
             const name = copy(university.name, university.name_zh || label(university.name))
-            const prices = owned.flatMap(annualTuition)
+            const prices = listedTuition({match, university, entries: owned, programmes}, today)
             const tuition = prices.find(price => price.currency === currency) ?? prices[0] ?? null
             const deadline = universityDeadline({match, university, entries: owned, programmes}, today)
             const due = deadline ? rowDate(deadline) : null
@@ -361,12 +365,12 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
               onClick={event => {
                 const target = event.target as HTMLElement
                 if (target.closest('button,a,[data-bookmark]')) return
-                onOpenUniversity(university.university_id, event.currentTarget.querySelector<HTMLButtonElement>('button[data-university-title]'))
+                onOpenUniversity(university.university_id, event.currentTarget.querySelector<HTMLButtonElement>('button[data-university-title]'), filters)
               }}>
               <ShelfPlate university={university} name={name}/>
               <div className={sheet.body}>
                 <button type="button" data-university-title id={`university-${university.university_id}`} className={sheet.name}
-                  onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget)}}>{name}</button>
+                  onClick={event => {event.stopPropagation(); onOpenUniversity(university.university_id, event.currentTarget, filters)}}>{name}</button>
                 {first && <p className={sheet.matchTitle}>
                   {copy(first.name_en || first.name, first.name_zh || label(first.name))}
                   {first.levels.map(level => ' · ' + (degreeLabels[level] || level))}{first.intake && ' · ' + first.intake}

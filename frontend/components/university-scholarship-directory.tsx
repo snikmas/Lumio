@@ -10,7 +10,7 @@ import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import type {ExploreScholarship} from '../lib/explore-catalogue'
 import {contentText, scholarshipDetail} from '../lib/catalogue-content'
-import {AwardDestination, ScholarshipContent} from './scholarship-content'
+import {AwardDestination, exchangeOnlyNotice, ScholarshipContent} from './scholarship-content'
 import styles from './university-programme-directory.module.css'
 
 
@@ -71,6 +71,7 @@ function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: Props) 
             <OriginalPublicName record={award}/>
             {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
             {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
+            {award.applicant_scope === 'exchange_only' && <p><strong>{exchangeOnlyNotice()}</strong></p>}
             {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
             {award.closes_on && <p>{contentText('Recorded deadline', '已记录截止日期')}: {award.closes_on}</p>}
             {award.destination_is_external && <AwardDestination item={{country: award.destination_country, destination_is_external: true}}/>}

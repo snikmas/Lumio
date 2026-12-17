@@ -308,7 +308,7 @@ export const ScholarshipDirectorySchema = z.object({
     title_zh: z.string().nullable().optional(),
     url: z.string(),
     source_url: z.string(),
-    applicant_scope: z.union([z.literal('domestic_only'), z.literal('uk_home_fee_status'), z.null()]).optional(),
+    applicant_scope: z.enum(['domestic_only', 'uk_home_fee_status', 'exchange_only']).nullish(),
     not_expected_for_new_entrants_in: z.string().nullable().optional(),
     closes_on: z.string().nullable().optional(),
   })),
@@ -326,7 +326,24 @@ export const SavedUniversitySchema = z.object({
 
 export const UniversityRemovedSchema = z.object({university_id: z.string(), saved: z.literal(false)})
 
+const TuitionWaiverSchema = z.object({
+  annual_tuition_cny: z.int().positive().max(9999999999),
+  admission_close: z.iso.date(),
+  admission_batches: z.array(z.iso.date()),
+  time_zone: z.literal('Asia/Shanghai').nullable(),
+  award: z.string().min(1),
+  award_zh: z.string().min(1),
+  award_url: z.url({protocol: /^https$/}),
+  award_close: z.iso.date(),
+  next_check: z.string().min(1),
+  next_check_zh: z.string().min(1),
+  terms: z.string().min(1),
+  terms_zh: z.string().min(1),
+}).refine(row => row.admission_batches.every((date, i, dates) =>
+  date <= row.admission_close && (i === 0 || date > dates[i - 1])))
+
 export const ExploreProgrammeSchema = z.object({
+  tuition_waiver: TuitionWaiverSchema.optional(),
   intake: z.string().optional(),
   preparation_route: z.string().optional(),
   campus_aliases: z.array(z.string()).optional(),

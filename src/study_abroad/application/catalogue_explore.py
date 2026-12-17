@@ -44,6 +44,7 @@ from study_abroad.application.support_views import (
     ExploreUniversity,
     ProgrammeView,
 )
+from study_abroad.application.undergraduate_programmes import reviewed_bachelor
 from study_abroad.domain.academic_display import academic_names
 from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.domain.workflow import Opportunity
@@ -273,6 +274,8 @@ def _university_groups(
         rows = list(_programme_rows(_SnapshotKey(directory)))
         if route := prepared_programme(university_id):
             rows.insert(0, (route, "Computer Science", (route["intake"],), ("Chinese", "English")))
+        if bachelor := reviewed_bachelor(university_id):
+            rows.insert(0, (bachelor, "Computer Science", (bachelor["intake"],), ("English",)))
         # An explicitly restricted directory route must retain that restriction even
         # if an indexed opportunity uses the same official link and degree.
         directory_indices = {

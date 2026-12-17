@@ -1,5 +1,7 @@
 'use client'
 
+import {useCatalogueDay} from '@/lib/use-catalogue-day'
+
 import {useCallback, useState} from 'react'
 import {readUniversityResults} from '@/lib/read-university-results'
 import {useCatalogueRead} from '@/lib/use-catalogue'
@@ -13,6 +15,7 @@ import styles from './funding-planner.module.css'
 export function ScholarshipFundingDiscovery({countries, entries, intent}: {
   countries: string[]; entries: Opportunity[]; intent: ProfileIntent | null
 }) {
+  const today = useCatalogueDay()
   const [degree, setDegree] = useState(intent?.degree || '')
   const [expanded, setExpanded] = useState(false)
   const params = new URLSearchParams({tab: 'universities', limit: '100', offset: '0'})
@@ -25,7 +28,7 @@ export function ScholarshipFundingDiscovery({countries, entries, intent}: {
   const cards = universityCards(page?.items.filter(item => 'university' in item) ?? [], entries)
   return <section className={styles.fundingDiscovery} aria-label={copy('Find an affordable route', '寻找负担得起的方案')}>
     <FundingPlanner searchParams={query} cards={cards} entries={entries} countries={countries}
-      degrees={degree ? [degree] : []} today={new Date().toISOString().slice(0, 10)}
+      degrees={degree ? [degree] : []} today={today}
       title={copy('Find an affordable route', '寻找负担得起的方案')} onExpanded={setExpanded}
       introduction={<div className={styles.discoveryHeading}>
         <p>{copy('Your degree filters the programmes in this comparison. The award list has separate filters.', '学位筛选仅用于当前项目比较。下方奖学金列表可单独筛选。')}</p>

@@ -15,7 +15,7 @@ ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X
 } from 'lucide-react'
 import { useEffect,useMemo,useRef,useState } from 'react'
 import styles from './pen-explore.module.css'
-import { AwardDestination } from './scholarship-content'
+import { AwardDestination, exchangeOnlyNotice } from './scholarship-content'
 import {ScholarshipFundingDiscovery} from './scholarship-funding-discovery'
 
 import { Chip,ChoiceGroup,ShelfLongChoice,PageSize,Pager,copy,crestOf,en,listOf,longDate,rowDate,withValue } from './pen-explore-controls'
@@ -210,6 +210,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   function verifyRows(row: ScholarshipRow): VerifyRow[] {
     const scholarship = row.opportunity?.scholarship
     const result: VerifyRow[] = []
+    if (row.item.applicant_scope === 'exchange_only') result.push({kind: 'no', text: exchangeOnlyNotice()})
     if (row.item.applicant_scope === 'domestic_only' || row.item.applicant_scope === 'not_listed_for_international') {
       result.push({kind: 'no', text: row.item.applicant_scope === 'domestic_only' ? copy('Domestic applicants only', '仅限本地申请人') : copy('International eligibility not listed', '未列明国际生资格')})
     }
@@ -261,6 +262,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <p className={styles.provider}>{provider}</p>
         {item.destination_is_external && <p className={styles.provider}>{copy('External study destination', '校外就读目的地')}: {item.country ? countryLabel(item.country) : copy('Not verified', '尚未核实')}</p>}
         <ul className={styles.tags}>
+          {item.applicant_scope === 'exchange_only' && <li className={styles.tag}>{copy('Exchange or visiting students only', '仅限交流或访学学生')}</li>}
           {callState === 'closed' ? <li className={styles.tag} data-kind="closed">{copy('Closed call', '申请已截止')}</li> : null}
           {callState === 'historical' ? <li className={styles.tag} data-kind="closed">{copy('Historical listing', '往期资料')}</li> : null}
           {chips.map(chip => <li key={chip[0]} className={styles.tag}>{copy(chip[0], chip[1])}</li>)}

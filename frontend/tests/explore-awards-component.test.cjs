@@ -54,6 +54,7 @@ test('award defaults include all profile destinations and preserve leads until e
         items: [
           {id:'one', title:'Travel award', country:'Canada', opportunity_id:'travel'},
           {id:'two', title:'Fee waiver', country:'China', opportunity_id:'waiver'},
+          {id:'three', title:'Visiting award', country:'China', applicant_scope:'exchange_only'},
         ],
         entries: [
           {opportunity_id:'travel', scholarship:{benefits:[{money:{amount:'10949.25',currency:'CAD'}}]}},
@@ -67,6 +68,9 @@ test('award defaults include all profile destinations and preserve leads until e
       const rows = page.getByRole('article')
       assert.match(await rows.first().innerText(), /Level unconfirmed/)
       assert.match(await rows.first().innerText(), /CAD 10949\.25/)
+      assert.match(await rows.last().innerText(), /Exchange or visiting students only/)
+      await page.getByRole('button',{name:'Visiting award',exact:true}).click()
+      await page.getByText('Only for incoming non-degree exchange or visiting students.').waitFor()
       await page.getByRole('button',{name:'Fee waiver',exact:true}).click()
       await page.getByText('45% of tuition').waitFor()
       await page.getByRole('button',{name:'View award details'}).click()

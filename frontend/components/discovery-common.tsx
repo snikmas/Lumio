@@ -2,7 +2,7 @@
 
 
 
-import { t } from '../lib/language'
+import { currentLanguage, t } from '../lib/language'
 
 
 
@@ -60,6 +60,7 @@ export const cdeAwardId = 'e6df2755-7d2e-5c39-b605-5890b6bf1f32'
 export const filterKeys = Object.keys(filters) as (keyof CatalogueFilters)[]
 
 export function programmeRestriction(scope?: string | null) {
+  if (scope === 'restricted') return currentLanguage() === 'en' ? 'Applicant restrictions apply' : '申请人范围受限'
   if (scope === 'domestic_only') return t('仅限本地申请者')
   if (scope === 'not_listed_for_international') return t('官网未列为国际生可申请项目')
   return null

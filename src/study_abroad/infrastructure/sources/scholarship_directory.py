@@ -53,7 +53,7 @@ class ListedScholarship(DomainModel):
     call_status: NonEmptyText | None = None
     destination_is_external: bool = False
     destination_country: NonEmptyText | None = None
-    applicant_scope: Literal["domestic_only", "uk_home_fee_status"] | None = None
+    applicant_scope: Literal["domestic_only", "uk_home_fee_status", "exchange_only"] | None = None
     not_expected_for_new_entrants_in: str | None = Field(
         default=None, pattern=r"^[0-9]{4}/[0-9]{2}$"
     )

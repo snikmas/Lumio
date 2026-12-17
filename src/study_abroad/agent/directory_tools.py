@@ -17,6 +17,7 @@ from study_abroad.application.award_filters import AwardFilters, Process
 from study_abroad.application.browser import safe_failure
 from study_abroad.application.discovery import DiscoveryService
 from study_abroad.application.prepared_programme import prepared_programme
+from study_abroad.application.undergraduate_programmes import reviewed_bachelor
 from study_abroad.domain.json_data import json_object
 from study_abroad.infrastructure.sources.programme_directory import (
     DegreeLevel,
@@ -181,17 +182,17 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
             sources: list[JsonObject] = []
             checked_on: str | None = None
             if kind == "programme":
-                route = prepared_programme(university_id)
-                if (
-                    route
-                    and route["name"] == name
-                    and level in (None, "master")
-                    and url in (None, route["url"])
-                    and campus is None
-                ):
-                    records.append(json_object(route))
-                    sources.append({"url": route["source_url"], "scope": route["source_scope"]})
-                    checked_on = route["checked_on"]
+                for route in (prepared_programme(university_id), reviewed_bachelor(university_id)):
+                    if (
+                        route
+                        and route["name"] == name
+                        and (level is None or level in route["levels"])
+                        and url in (None, route["url"])
+                        and campus is None
+                    ):
+                        records.append(json_object(route))
+                        sources.append({"url": route["source_url"], "scope": route["source_scope"]})
+                        checked_on = route["checked_on"]
                 directory = read_programme_directory(profile)
                 for row in directory.programmes:
                     if (

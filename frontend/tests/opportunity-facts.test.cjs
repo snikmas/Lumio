@@ -6,6 +6,9 @@ const {opportunityValue, opportunityDates} = require('../lib/opportunity-facts.t
 const {nextCatalogueDeadline, sortByCatalogueDeadline, catalogueClosings} = require('../lib/catalogue.ts')
 const {applicationClose} = require('../lib/explore-university-filters.ts')
 const {savedCsv} = require('../lib/saved-export.ts')
+const {OpportunitySchema} = require('../lib/response-schemas/catalogue.ts')
+const {routes} = require('../../src/study_abroad/infrastructure/sources/data/routes.json')
+const supported = {evidence_state:'supported', applicable_scope:'Named intake'}
 
 for(const lang of ['en','zh-CN']){
   const en=lang==='en'
@@ -35,9 +38,9 @@ for(const lang of ['en','zh-CN']){
     global.document={documentElement:{lang}}
     t.after(()=>{delete global.document})
     const today='2027-01-01'
-    const event=(date,phase='closing',event='funding_application')=>({date,phase,event,
+    const event=(date,phase='closing',event='funding_application')=>({...supported,date,phase,event,
       evidence_ids:[degree.evidence[0].evidence_id],timezone:'Asia/Shanghai'})
-    const item=(name,deadlines)=>({...degree,name,catalogue:{...degree.catalogue,deadlines}})
+    const item=(name,deadlines)=>({...degree,name,catalogue:{...degree.catalogue,applicable_scope:supported.applicable_scope,deadlines}})
     const mixed=item('Course with funding',[event('2027-01-02','opening'),event('2027-01-06'),
       event('2027-01-02','closing','decision'),event('2027-02-01','closing','application')])
     const old=item('Expired',[event('2026-12-31')])
@@ -60,12 +63,52 @@ for(const lang of ['en','zh-CN']){
     assert.ok(expired.label.includes(en?'Date passed':'日期已过'))
     assert.ok(savedCsv([mixed],[],[],[],today).includes([opening,funding,admission].map(d=>d.label).join(' / ')))
   })
+
+  test(`Melbourne's July cutoff cannot reopen the February application in ${lang}`, t=>{
+    global.document={documentElement:{lang}}
+    t.after(()=>{delete global.document})
+    const source=routes.find(route => route.identity.intake==='February 2027' && route.identity.campus==='Parkville')
+    const course=OpportunitySchema.parse({...degree,opportunity_id:source.opportunity_id,
+      target:{...degree.target,...source.identity},evidence:source.evidence,
+      catalogue:{...degree.catalogue,applicable_scope:source.applicable_scope,deadlines:source.deadlines}})
+    assert.equal(course.catalogue.deadlines.length,2)
+    assert.deepEqual(catalogueClosings(course).map(row=>row.date),['2026-11-30'])
+    assert.equal(applicationClose(course,'2026-11-29'),'2026-11-30')
+    for(const today of ['2026-12-17','2027-01-01']){
+      assert.equal(applicationClose(course,today),undefined)
+      assert.equal(nextCatalogueDeadline(course,today).date,'2026-11-30')
+      const rows=opportunityDates(course,today)
+      assert.equal(rows.length,1)
+      assert.equal(rows[0].countdown,null)
+      assert.ok(rows[0].label.includes(en?'Date passed':'日期已过'))
+      const csv=savedCsv([course],[],[],[],today)
+      assert.ok(csv.includes(rows[0].label))
+      assert.doesNotMatch(csv,/2027-05-31/)
+      const open={...course,catalogue:{...course.catalogue,deadlines:[{...course.catalogue.deadlines[0],date:'2027-06-15'}]}}
+      assert.deepEqual(sortByCatalogueDeadline([course,open],today),[open,course])
+    }
+  })
 }
 
+test('only supported events with matching scope and all evidence retained can drive an application date',()=>{
+  const source=routes.find(route=>route.deadlines.some(date=>date.label==='Stage2 application receipt'))
+  const date=source.deadlines.find(date=>date.label==='Stage2 application receipt')
+  const course=changes=>OpportunitySchema.parse({...degree,evidence:source.evidence,
+    catalogue:{...degree.catalogue,applicable_scope:source.applicable_scope,deadlines:[{...date,...changes}]}})
+  const check=changes=>nextCatalogueDeadline(course(changes),'2026-12-17')
+  assert.equal(check({}).date,'2027-01-01')
+  for(const evidence_state of ['uncertain','conflicting','unavailable',undefined]){
+    assert.equal(check({evidence_state}),null)
+  }
+  assert.equal(check({event:undefined}),null)
+  assert.equal(check({evidence_ids:[...date.evidence_ids,'not-retained']}),null)
+  assert.deepEqual(opportunityDates(course({applicable_scope:'Another intake',phase:'opening'}),'2026-12-17'),[])
+})
+
 test('the legacy Helsinki opening never displaces the actual close or becomes due',()=>{
-  const source = require('../../src/study_abroad/infrastructure/sources/data/routes.json').routes.find(route =>
+  const source = routes.find(route =>
     route.deadlines.some(row => row.label === 'Application window opens'))
-  const course={...degree,evidence:source.evidence,catalogue:{...degree.catalogue,deadlines:source.deadlines}}
+  const course={...degree,evidence:source.evidence,catalogue:{...degree.catalogue,applicable_scope:source.applicable_scope,deadlines:source.deadlines}}
   const today='2027-01-01'
   const milestones=opportunityDates(course,today)
   assert.equal(milestones.length,2)
@@ -81,7 +124,7 @@ test('the legacy Helsinki opening never displaces the actual close or becomes du
 
 test('documented closing minute, fixed offsets and ambiguous local times respect source precision',()=>{
   const {cataloguePassed}=require('../lib/catalogue.ts')
-  const event={event:'application',date:'2027-01-01',time:'12:00:00',timezone:'Asia/Shanghai',
+  const event={...supported,event:'application',date:'2027-01-01',time:'12:00:00',timezone:'Asia/Shanghai',
     evidence_ids:[degree.evidence[0].evidence_id]}
   const after=new Date('2027-01-01T04:01:00Z')
   const earlier=new Date('2027-01-01T04:00:59Z')
@@ -93,9 +136,9 @@ test('documented closing minute, fixed offsets and ambiguous local times respect
     new Date('2027-11-07T06:35:00Z')),false)
   assert.equal(cataloguePassed({...event,timezone:'not verified'},after),false)
   assert.equal(cataloguePassed({...event,time:'12:00:03'},new Date('2027-01-01T04:00:03Z')),true)
-  const single={...degree,catalogue:{...degree.catalogue,deadlines:[event]}}
+  const single={...degree,catalogue:{...degree.catalogue,applicable_scope:event.applicable_scope,deadlines:[event]}}
   const another={...event,date:'2027-01-03'}
-  const multi={...degree,catalogue:{...degree.catalogue,deadlines:[another,event]}}
+  const multi={...degree,catalogue:{...single.catalogue,deadlines:[another,event]}}
   assert.equal(applicationClose(single,after),undefined)
   assert.equal(nextCatalogueDeadline(multi,earlier).date,event.date)
   assert.equal(nextCatalogueDeadline(multi,after).date,another.date)
@@ -107,6 +150,7 @@ for(const lang of ['en','zh-CN'])test('retained award deadlines remain labelled 
   global.document={documentElement:{lang}}
   t.after(()=>{delete global.document})
   const entry={...award,catalogue:{...award.catalogue,deadlines:[{date:'2027-01-02',event:'application',
+    applicable_scope:award.catalogue.applicable_scope,evidence_state:'supported',
     evidence_ids:[award.evidence[0].evidence_id]}]}}
   const saved={current:null,stale:true,status:'unavailable'}
   const today='2027-01-01'
@@ -115,4 +159,18 @@ for(const lang of ['en','zh-CN'])test('retained award deadlines remain labelled 
   assert.ok(date.label.startsWith(lang==='en'?'Funding closes':'资助申请截止'))
   const csv=savedCsv([entry],[],[],[],today,new Map([[entry.opportunity_id,saved]]))
   assert.ok(csv.includes(lang==='en'?'Saved copy only':'仅显示收藏时的记录'))
+})
+
+test('an unzoned Manchester stage stays actionable until its last possible calendar day ends',()=>{
+  const source=routes.find(route=>route.deadlines.some(date=>date.label==='Stage2 application receipt'))
+  const course=OpportunitySchema.parse({...degree,evidence:source.evidence,
+    catalogue:{...degree.catalogue,applicable_scope:source.applicable_scope,deadlines:source.deadlines}})
+  const before=new Date('2027-01-02T11:59:59.999Z')
+  const after=new Date('2027-01-02T12:00:00Z')
+  for (const when of [new Date('2027-01-01T16:30:00Z'),before]){
+    assert.equal(nextCatalogueDeadline(course,when).date,'2027-01-01')
+    assert.equal(applicationClose(course,when),'2027-01-01')
+    assert.equal(opportunityDates(course,when)[0].countdown,null)
+  }
+  assert.equal(nextCatalogueDeadline(course,after).date,'2027-02-26')
 })

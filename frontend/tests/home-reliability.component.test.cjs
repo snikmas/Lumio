@@ -283,7 +283,9 @@ test('closed results stay visible while discovery remains the next step', {timeo
 
 test('undated awards do not change programme deadlines on the roadmap or checklist',async()=>{
   const dated=structuredClone(F.degree)
+  dated.catalogue.applicable_scope='All'
   dated.catalogue.deadlines=[{
+    event:'application',evidence_state:'supported',
     label:'Closing date',source_text:'31 December 2026',date:'2026-12-31',
     time:null,timezone:null,applicable_scope:'All',evidence_ids:[dated.evidence[0].evidence_id],
   }]

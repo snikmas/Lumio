@@ -1,4 +1,5 @@
 import {z} from 'zod/v4'
+import {calendarDay} from './calendar-day.ts'
 import {cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock.ts'
 
 export const costs = ['tuition', 'housing', 'food', 'insurance', 'travel', 'other'] as const
@@ -130,7 +131,9 @@ export function fundingTiming(admission: string | SourceDate, funding: string | 
   let first
   for (const {kind, source} of actions) {
     const action = {kind, date: source.date}
-    if (cataloguePassed(source, when)) elapsed.push(action)
+    const personal = kind === 'prerequisite' || kind === 'deposit'
+    const passed = personal ? source.date < calendarDay(when) : cataloguePassed(source, when)
+    if (passed) elapsed.push(action)
     else first ??= action
   }
   return {

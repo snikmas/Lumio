@@ -49,7 +49,7 @@ export function opportunityDates(item: Opportunity, when: Date | string, saved?:
     const label = [purpose, event.date, event.time, event.timezone || copy('Check time zone', '时区待核实'),
       passed && copy('Date passed', '日期已过')].filter(Boolean).join(' · ')
     const days = (Date.parse(event.date) - Date.parse(today)) / 86_400_000
-    const countdown = saved?.current === null || opening || passed || days > 14 ? null
+    const countdown = saved?.current === null || opening || passed || !event.timezone || days > 14 ? null
       : !days ? copy('Due today', '今日截止')
       : copy(`Due in ${days} ${days === 1 ? 'day' : 'days'}`, `${days} 天后截止`)
     return {label, countdown, event}

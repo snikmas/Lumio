@@ -1,4 +1,3 @@
-import {calendarDay} from './calendar-day.ts'
 import type * as responses from './response-schemas'
 
 export type CatalogueDate = responses.ResponseOf<typeof responses.SourcedDeadlineSchema> & {date: string}
@@ -29,9 +28,11 @@ function sourceClock(zone: string) {
 }
 
 export function catalogueDay(event: SourceDate, when: Date | string) {
-  if (typeof when === 'string' || !event.timezone) return calendarDay(when)
-  const localTime = sourceClock(event.timezone)?.(when.valueOf())
-  return localTime === undefined ? calendarDay(when) : new Date(localTime).toISOString().slice(0, 10)
+  if (typeof when === 'string') return when
+  const localTime = event.timezone ? sourceClock(event.timezone)?.(when.valueOf()) : undefined
+  // Match the reminder service. Without a published zone, the source day
+  // can still be current until midnight in UTC−12.
+  return new Date(localTime ?? when.valueOf() - 12 * 3_600_000).toISOString().slice(0, 10)
 }
 
 function boundary(event: SourceDate) {

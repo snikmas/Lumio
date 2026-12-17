@@ -88,7 +88,8 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
       if(p==='/api/saved'&&retained){
         const snapshot=structuredClone(F.award)
         snapshot.catalogue.deadlines=[{event:'application',phase:'closing',date:'2027-01-02',label:'Scholarship deadline',
-          source_text:'Closing Jan 2',time:null,timezone:null,applicable_scope:'Synthetic',evidence_ids:[snapshot.evidence[0].evidence_id]}]
+          source_text:'Closing Jan 2',time:null,timezone:null,applicable_scope:snapshot.catalogue.applicable_scope,
+          evidence_state:'supported',evidence_ids:[snapshot.evidence[0].evidence_id]}]
         return ok([{opportunity_id:snapshot.opportunity_id,snapshot,current:null,note:'',revision:1,status:'unavailable',stale:true}])
       }
       if(p==='/api/funding-comparisons'){
@@ -390,4 +391,32 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]])test('Home and Saved agree
       await page.getByText(future).waitFor()
     }
   })
+})
+
+for (const lang of ['en','zh-CN'])test('a separate award cannot inherit the reviewed waiver time zone in '+lang,t=>{
+  const {comparisonDates,savedCsv}=require('../lib/saved-export.ts')
+  global.document={documentElement:{lang}}
+  t.after(()=>{delete global.document})
+  const saved=structuredClone(snapshot)
+  saved.award.deadline='2027-01-15'
+  const before=new Date('2027-01-15T16:30:00Z')
+  const when=new Date('2027-01-16T11:59:59Z')
+  assert.equal(publicComparisonTiming(saved,before).fundingPassed,true)
+  for(const alternate of [{linked:false},{url:'https://example.invalid/other-award'}]){
+    const copy={...saved,award:{...saved.award,...alternate}}
+    const timing=publicComparisonTiming(copy,when)
+    assert.equal(timing.fundingDate.timezone,null)
+    assert.equal(timing.next.kind,'funding')
+    const zone=lang==='en'?'Check closing time and time zone':'请核实截止时刻和时区'
+    assert.equal(comparisonDates(copy,when).zone,zone)
+    assert.ok(savedCsv([],[],[{...item,snapshot:copy}],[],when).includes(zone))
+    assert.equal(publicComparisonTiming(copy,new Date('2027-01-16T12:00Z')).fundingPassed,true)
+  }
+  const home={route:saved.route,award:{deadline:saved.award.deadline,reviewed:true}}
+  assert.equal(publicComparisonTiming(home,before).fundingPassed,true)
+  home.award.reviewed=false
+  assert.equal(publicComparisonTiming(home,before).fundingPassed,false)
+  const local=new Date(2027,0,16,0,1)
+  const timing=leadTiming({...saved,estimate:{...saved.estimate,deposit:'2027-01-15'}},local)
+  assert.ok(timing.elapsed.some(event=>event.kind==='deposit'))
 })

@@ -35,6 +35,7 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
   onOpenPlan?: () => boolean
 }) {
   const chinese = useAcademicLabel()
+  const english = currentLanguage() === 'en'
   const dialog = useRef<HTMLDialogElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
@@ -123,14 +124,16 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
                   const source = sourceLink(notice.source_url)
                   const needsReview = notice.kind === 'source_review'
                   const status = needsReview && notice.provisional
-                    ? currentLanguage() === 'en' ? 'Provisional date · Verify the time and time zone with HIT' : '日期待核实 · 请向哈工大确认具体时间和时区'
-                    : needsReview ? t("上次记录的日期，来源需核对") : notice.kind === 'deadline_due'
-                    ? kindCopy.deadline_due : kindCopy[notice.kind] + (dateOnly ? t("日期") : t("时间"))
+                    ? english ? 'Provisional date · Verify the time and time zone with HIT' : '日期待核实 · 请向哈工大确认具体时间和时区'
+                    : needsReview ? t("上次记录的日期，来源需核对") : english || notice.kind === 'deadline_due'
+                    ? kindCopy[notice.kind] : kindCopy[notice.kind] + (dateOnly ? '日期' : '时间')
                   const funding = notice.event === 'funding_application'
                   let remaining: string | null = null
                   if (notice.kind === 'deadline_due') {
                     if (!dateOnly) remaining = notice.days_remaining === 0 ? t("今天截止")
-                      : notice.days_remaining === 1 && currentLanguage() === 'en' ? '1 day left' : t("还有 {0} 天", notice.days_remaining)
+                      : notice.days_remaining === 1 && english ? '1 day left' : t("还有 {0} 天", notice.days_remaining)
+                    else if (notice.days_remaining === 1 && english) remaining = notice.source_calendar_timezone
+                      ? '1 day until the recorded deadline' : 'About 1 day until the recorded deadline'
                     else if (notice.days_remaining > 0) remaining = notice.source_calendar_timezone
                       ? t("距记录的截止日期还有 {0} 天", notice.days_remaining)
                       : t("距记录的截止日期约 {0} 天", notice.days_remaining)
@@ -139,12 +142,12 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
                   const openLabel = notice.application_id ? t("查看计划")
                     : notice.funding_opportunity_id ? t("查看资助准备") : t("查看收藏")
                   return <li key={notice.id} className={styles.notice}>
-                    <p className={styles.meta}>{funding && t("资助申请 · ")}{status} · {notice.read ? t("已读") : t("未读")}</p>
+                    <p className={styles.meta}>{funding && <>{t("资助申请")} · </>}{status} · {notice.read ? t("已读") : t("未读")}</p>
                     <h3 tabIndex={-1}>{noticeTitle}</h3>
                     <NotificationTime notice={notice} timezone={inbox.settings.timezone} remaining={remaining} className={styles.meta}/>
                     <div className={styles.actions}>
                       <button type="button" className="primary-button" aria-disabled={n.pending}
-                        aria-label={`${openLabel}：${noticeTitle}`} onClick={() => closeAfterNavigation(notice)}>{openLabel}</button>
+                        aria-label={`${openLabel}${english ? ': ' : '：'}${noticeTitle}`} onClick={() => closeAfterNavigation(notice)}>{openLabel}</button>
                       {source && <a className={styles.textAction} href={source} target="_blank" rel="noreferrer">
                         {needsReview ? t("核对日期来源") : t("日期来源")}</a>}
                       {!notice.read && <button type="button" className={styles.textAction} aria-disabled={n.pending}

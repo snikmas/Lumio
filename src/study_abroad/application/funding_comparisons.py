@@ -67,6 +67,7 @@ class ComparisonDates(BaseModel):
     funding_clock: ClosingClock | None = Field(exclude_if=lambda value: value is None)
     batches: list[CalendarDate] | None = Field(max_length=24)
     time_zone: Literal["Asia/Shanghai"] | None
+    reviewed_award: bool | None = Field(exclude_if=lambda value: not value)
 
 
 def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
@@ -87,6 +88,10 @@ def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
         snapshot["award"]["closing"].label("funding_clock"),
         route["review"]["batches"].label("batches"),
         route["review"]["timeZone"].as_string().label("time_zone"),
+        (
+            snapshot["award"]["linked"].as_boolean()
+            & (snapshot["award"]["url"].as_string() == route["review"]["awardUrl"].as_string())
+        ).label("reviewed_award"),
     ).order_by(FundingComparisonRow.saved_at.desc(), FundingComparisonRow.comparison_id)
     with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
         try:

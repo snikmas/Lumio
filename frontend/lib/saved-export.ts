@@ -10,7 +10,7 @@ export type SavedSchool = {id: string; name: string; place: string | null}
 type PublicLead = Pick<Lead, 'route' | 'award' | 'intake'>
 
 export function comparisonDates(lead: Parameters<typeof publicComparisonTiming>[0], when: Date | string) {
-  const {batch, admission, funding, next, admissionPassed, fundingPassed} = publicComparisonTiming(lead, when)
+  const {batch, admission, funding, next, nextDate, admissionPassed, fundingPassed} = publicComparisonTiming(lead, when)
   const labels = {
     batch: copy('Next batch', '下一批次'),
     admission: lead.route.review ? copy('Final admission deadline', '最终申请截止日') : copy('Admission closes', '入学申请截止'),
@@ -26,7 +26,7 @@ export function comparisonDates(lead: Parameters<typeof publicComparisonTiming>[
     : copy('Check the next intake and closing dates', '核实下一入学批次和截止日期')
   const clock = next?.kind === 'admission' ? lead.route.closing : next?.kind === 'funding' ? lead.award?.closing : null
   const zone = clock?.timezone ? (clock.time ? copy('Verify against the source', '请核对官方来源') : copy('Confirm closing hour', '请核实截止时刻'))
-    : lead.route.review?.timeZone === 'Asia/Shanghai'
+    : nextDate?.timezone === 'Asia/Shanghai'
       ? copy('Beijing time · confirm closing hour', '北京时间 · 请核实截止时刻')
       : copy('Check closing time and time zone', '请核实截止时刻和时区')
   return {check, zone, ...dates, labels, next}
@@ -59,10 +59,11 @@ export function savedCsv(items: Opportunity[], schools: SavedSchool[], compariso
   function addLead(kind: string, lead: PublicLead, savedAt = '') {
     const {route, award, intake} = lead
     const dates = comparisonDates(lead, when)
-    const zones = [...new Set([route.closing?.timezone, award?.closing?.timezone].filter(Boolean))]
+    const zone = dates.next?.kind === 'funding' ? award?.closing?.timezone
+      : dates.next?.kind === 'admission' ? route.closing?.timezone : null
     rows.push([kind, route.title, route.university, dates.labels.admission + ' · ' + dates.admission, '', '', intake,
       route.url, route.checked, award?.title ?? '', dates.funding, award?.url ?? '', award?.checked ?? '', route.campus,
-      route.level, '', savedAt, dates.batch ?? '', dates.check, zones.join(' / ') || dates.zone, route.review?.course ?? ''])
+      route.level, '', savedAt, dates.batch ?? '', dates.check, zone || dates.zone, route.review?.course ?? ''])
   }
   for (const item of comparisons) addLead(copy('workspace comparison', '工作区比较'), item.snapshot, item.saved_at)
   for (const lead of leads) addLead(copy('browser lead', '浏览器线索'), lead)

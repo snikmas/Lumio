@@ -157,7 +157,7 @@ def test_each_private_field_requires_its_own_choice(
         assert saved["note"] == snapshot.get("note")
 
 
-def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path: Path) -> None:
+def reviewed_comparison() -> JsonObject:
     snapshot = comparison()
     route = json_object(snapshot["route"])
     route["intake"] = snapshot["intake"]
@@ -186,6 +186,11 @@ def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path:
         "batches": ["2026-12-31", "2027-02-28"],
     }
     snapshot["route"] = route
+    return snapshot
+
+
+def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path: Path) -> None:
+    snapshot = reviewed_comparison()
     snapshot["award"] = None
     with client(runtime(tmp_path)) as browser:
         saved = browser.post(PATH, json={"snapshot": snapshot}).json()["data"]
@@ -202,6 +207,25 @@ def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path:
                 "time_zone": "Asia/Shanghai",
             }
         ]
+
+
+@pytest.mark.parametrize(("linked", "same_url"), [(False, True), (True, False), (True, True)])
+def test_home_clock_is_scoped_to_the_reviewed_award(
+    tmp_path: Path, linked: bool, same_url: bool
+) -> None:
+    snapshot = reviewed_comparison()
+    award = json_object(snapshot["award"])
+    award["linked"] = linked
+    if not same_url:
+        award["url"] = "https://school.example.invalid/other"
+    snapshot["award"] = award
+    with client(runtime(tmp_path)) as browser:
+        saved = browser.post(PATH, json={"snapshot": snapshot})
+        assert saved.status_code == 200
+        [dates] = browser.get(PATH + "/dates").json()["data"]
+        assert dates["time_zone"] == "Asia/Shanghai"
+        assert dates.get("reviewed_award", False) is (linked and same_url)
+        assert "url" not in dates
 
 
 def test_wren_does_not_receive_private_workspace_fields(tmp_path: Path) -> None:

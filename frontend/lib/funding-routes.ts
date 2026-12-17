@@ -226,8 +226,8 @@ export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead
 
 type DatedSource = Pick<Award, 'deadline' | 'closing'>
 type ComparisonDates = {
-  route: DatedSource & {review?: Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> | null}
-  award: DatedSource | null
+  route: DatedSource & {review?: (Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> & {awardUrl?: string}) | null}
+  award: DatedSource & (Pick<Award, 'linked' | 'url'> | {reviewed: boolean}) | null
 }
 
 export function sourceDeadline(source?: DatedSource | null) {
@@ -253,7 +253,8 @@ export function publicComparisonTiming({route, award}: ComparisonDates, when: st
   const funding = calendarDate.safeParse(award?.deadline).data
   const batch = route.review?.batches.find(date => date >= today && admission && date < admission)
   const admissionDate = sourceDate(admission, route, zone)
-  const fundingDate = sourceDate(funding, award, zone)
+  const reviewed = award && ('reviewed' in award ? award.reviewed : award.linked && award.url === route.review?.awardUrl)
+  const fundingDate = sourceDate(funding, award, reviewed ? zone : null)
   const batchDate = sourceDate(batch, null, zone)
   const admissionPassed = Boolean(admission && cataloguePassed(admissionDate, when))
   const fundingPassed = Boolean(funding && cataloguePassed(fundingDate, when))

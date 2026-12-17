@@ -287,16 +287,21 @@ export function directoryOpportunity(opportunities: Opportunity[], title: string
 }
 
 function applicationDates(item: Opportunity): CatalogueDate[] {
+  const scope = item.catalogue?.applicable_scope
+  if (!scope) return []
   const evidence = new Set(item.evidence?.map(source => source.evidence_id))
   return (item.catalogue?.deadlines ?? []).flatMap<CatalogueDate>(deadline => {
-    if (deadline.event && !['application', 'funding_application'].includes(deadline.event)) return []
+    // A dossier may also retain dates for alternative intakes. Match the reminder scope.
+    if (deadline.applicable_scope !== scope || deadline.evidence_state !== 'supported') return []
+    if (deadline.event !== 'application' && deadline.event !== 'funding_application') return []
+    if (!deadline.evidence_ids.length || !deadline.evidence_ids.every(id => evidence.has(id))) return []
     const date = deadline.date
-    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !deadline.evidence_ids.some(id => evidence.has(id))) return []
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return []
     const parsed = new Date(`${date}T00:00:00Z`)
     if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) return []
     // The Helsinki dossier predates structured phases. Match is_opening in deadline_notifications.py.
     const phase = deadline.phase ?? (deadline.label?.toLowerCase() === 'application window opens' ? 'opening' : 'closing')
-    const event = item.kind === 'scholarship' ? 'funding_application' : deadline.event ?? 'application'
+    const event = item.kind === 'scholarship' ? 'funding_application' : deadline.event
     return [{...deadline, date, event, phase}]
   }).sort(compareCatalogueDates)
 }

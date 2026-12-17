@@ -367,7 +367,6 @@ export function GmailApplication({detail}:{detail:Detail}) {
   async function sendApproved(draft: Draft) {
     if (needsAcknowledgment) return
     setAcknowledgment('')
-    setAcknowledgment('')
     setSelected({...draft, approved_until: null})
     const result = await api(`${path}/drafts/${draft.draft_id}/send`, responses.GmailAttemptSchema,
       json({digest:draft.digest,revision:draft.revision,acknowledged:matchingIds}))

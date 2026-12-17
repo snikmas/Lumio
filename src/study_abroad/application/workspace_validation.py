@@ -33,10 +33,11 @@ from study_abroad.application.gmail_records import (
     MailCorrection,
     MailDraft,
     MailMessage,
+    MailPackage,
     MailThread,
     OAuthFeedback,
 )
-from study_abroad.application.gmail_storage import MailTx
+from study_abroad.application.gmail_storage import MailTx, digest
 from study_abroad.application.home_journey import LifecycleAction
 from study_abroad.application.manual_source_review import KIND, ManualReviewReceipt
 from study_abroad.application.portal_pilot_contracts import PortalReceipt
@@ -313,10 +314,30 @@ def _mail(tx: MailTx, owners: set[UUID]) -> None:
             raise ValueError("Missing mail connection state.")
         tx.record("oauth_feedback", OAuthFeedback)
         tx.record("poll_sequence", int)
-        for _, draft in tx.records("draft:", MailDraft):
+        drafts: dict[str, MailDraft] = {}
+        package = TypeAdapter(MailPackage)
+        for key, draft in tx.records("draft:", MailDraft):
             require_owner(draft["application_id"])
-        for _, attempt in tx.records("attempt:", MailAttempt):
-            require_owner(attempt["application_id"])
+            identifier = draft["draft_id"]
+            if (
+                key != "draft:" + identifier
+                or digest(package.validate_python(draft)) != draft["digest"]
+            ):
+                raise ValueError("Saved inquiry identity or content changed.")
+            drafts[identifier] = draft
+        for key, attempt in tx.records("attempt:", MailAttempt):
+            identifier = attempt["draft_id"]
+            original = drafts.get(identifier)
+            if (
+                key != "attempt:" + identifier
+                or original is None
+                or original["application_id"] != attempt["application_id"]
+                or original["account"] != attempt["account"]
+                or original["generation"] != attempt["generation"]
+                or original["message_id"] != attempt["message_id"]
+                or original["digest"] != attempt["digest"]
+            ):
+                raise ValueError("Saved delivery does not match its original inquiry.")
         for _, thread in tx.records("thread:", MailThread):
             require_owner(thread["application_id"])
         for _, association in tx.records("association:", MailAssociation):

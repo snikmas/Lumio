@@ -575,7 +575,9 @@ test('Saved cards expose sourced dates, tuition, watch controls and deadline ord
   const early = structuredClone(degree)
   const late = structuredClone(second)
   for (const [item, date] of [[early, '2027-01-03'], [late, '2027-06-01']]) {
+    item.catalogue.applicable_scope = 'Named intake only'
     item.catalogue.deadlines = [{label: 'Stage2 application receipt', date, time: null, timezone: null,
+      event: 'application', evidence_state: 'supported',
       source_text: 'Synthetic calendar date', applicable_scope: 'Named intake only', evidence_ids: [item.evidence[0].evidence_id]}]
   }
   const fixture = workspaceFixture({bookmarks: [late, fourth, early]})

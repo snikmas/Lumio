@@ -79,8 +79,9 @@ test('annualizes monthly budgets, checks range, exact decimals and refuses silen
 })
 
 test('uses only evidenced application closes and surfaces earlier prerequisites and payment risk', () => {
-  const event = (date,event,phase,evidence_ids=['verified']) => ({date,event,phase,evidence_ids})
-  const entry = {...F.degree,evidence:[{evidence_id:'verified'}],catalogue:{...F.degree.catalogue,deadlines:[
+  const event = (date,event,phase,evidence_ids=['verified']) => ({date,event,phase,evidence_ids,
+    applicable_scope:'Named intake',evidence_state:'supported'})
+  const entry = {...F.degree,evidence:[{evidence_id:'verified'}],catalogue:{...F.degree.catalogue,applicable_scope:'Named intake',deadlines:[
     event('2026-12-13','application','opening'),event('2026-12-14','decision'),event('2026-12-15','reference'),
     event('2026-12-16','funding_application','closing'),event('2026-12-17','application','closing',[]),
     event('2027-01-05','application','closing') ]}}
@@ -283,8 +284,9 @@ for(const lang of ['en','zh-CN'])test('saved indexed admission and funding retai
   const {opportunityDates}=require('../lib/opportunity-facts.ts')
   global.document={documentElement:{lang}}
   t.after(()=>{delete global.document})
-  const indexed=(entry,time,timezone)=>({...entry,catalogue:{...entry.catalogue,deadlines:[
-    {date:'2027-01-01',phase:'closing',event:'application',time,timezone,evidence_ids:[entry.evidence[0].evidence_id]},
+  const indexed=(entry,time,timezone)=>({...entry,catalogue:{...entry.catalogue,applicable_scope:'Named intake',deadlines:[
+    {date:'2027-01-01',phase:'closing',event:'application',time,timezone,evidence_ids:[entry.evidence[0].evidence_id],
+      applicable_scope:'Named intake',evidence_state:'supported'},
   ]}})
   const course=indexed(F.degree,'12:00:00','Asia/Shanghai')
   const award=indexed(F.award,'04:03:00','UTC')

@@ -4,7 +4,7 @@ import hashlib
 import json
 import sqlite3
 import zipfile
-from contextlib import closing
+from contextlib import closing, contextmanager
 from uuid import UUID, uuid4
 
 import pytest
@@ -264,6 +264,26 @@ def mail_archive(tmp_path_factory):
     return archive
 
 
+@contextmanager
+def rejected_mail_archive(tmp_path, mail_archive):
+    archive = tmp_path / "broken.zip"
+    archive.write_bytes(mail_archive.read_bytes())
+    source = tmp_path / "source"
+    restore(archive, source)
+    database = source / "applications.sqlite3"
+    with closing(sqlite3.connect(database)) as db, db:
+        yield db
+    with pytest.raises(ArchiveError, match="saved mail record"):
+        backup(source, tmp_path / "invalid.zip", stopped=True)
+    replace_archive_database(archive, database)
+    destination = tmp_path / "destination"
+    with pytest.raises(ArchiveError, match="saved mail record") as exc:
+        restore(archive, destination)
+    assert "private change" not in str(exc.value)
+    assert "example.invalid" not in str(exc.value)
+    assert not destination.exists()
+
+
 @pytest.mark.parametrize(
     "kind,field",
     [
@@ -279,25 +299,60 @@ def mail_archive(tmp_path_factory):
     ],
 )
 def test_staging_rejects_missing_mail_owners(tmp_path, mail_archive, kind, field):
-    archive = tmp_path / "broken.zip"
-    archive.write_bytes(mail_archive.read_bytes())
-    source = tmp_path / "source"
-    restore(archive, source)
-    database = source / "applications.sqlite3"
-    with closing(sqlite3.connect(database)) as db, db:
+    with rejected_mail_archive(tmp_path, mail_archive) as db:
         changed = db.execute(
             "UPDATE gmail_pilot SET payload=json_set(payload,?,?) WHERE key LIKE ?",
             ("$." + field, str(uuid4()), kind + ":%"),
         )
         assert changed.rowcount == 1
-    with pytest.raises(ArchiveError, match="saved mail record"):
-        backup(source, tmp_path / "invalid.zip", stopped=True)
-    replace_archive_database(archive, database)
-    destination = tmp_path / "destination"
-    with pytest.raises(ArchiveError, match="saved mail record") as exc:
-        restore(archive, destination)
-    assert "example.invalid" not in str(exc.value)
-    assert not destination.exists()
+
+
+@pytest.mark.parametrize(
+    "corruption",
+    [
+        "unsupported_state",
+        "missing_draft",
+        "wrong_draft_key",
+        "wrong_attempt_key",
+        "changed_body",
+        "application_id",
+        "account",
+        "generation",
+        "message_id",
+        "digest",
+    ],
+)
+def test_staging_rejects_unreadable_delivery_or_mismatched_draft(
+    tmp_path, mail_archive, corruption
+):
+    with rejected_mail_archive(tmp_path, mail_archive) as db:
+        if corruption == "missing_draft":
+            changed = db.execute("DELETE FROM gmail_pilot WHERE key LIKE 'draft:%'")
+        elif corruption in {"wrong_draft_key", "wrong_attempt_key"}:
+            prefix = "draft:" if corruption == "wrong_draft_key" else "attempt:"
+            changed = db.execute(
+                "UPDATE gmail_pilot SET key=? WHERE key LIKE ?",
+                (prefix + str(uuid4()), prefix + "%"),
+            )
+        elif corruption == "changed_body":
+            changed = db.execute(
+                "UPDATE gmail_pilot SET payload=json_set(payload, '$.body', 'private change') "
+                "WHERE key LIKE 'draft:%'"
+            )
+        else:
+            field = "state" if corruption == "unsupported_state" else corruption
+            replacement = "private change"
+            if field == "application_id":
+                # Both applications exist, so a simple owner-existence check cannot detect this.
+                replacement = db.execute(
+                    "SELECT json_extract(payload,'$.new_application_id') FROM gmail_pilot "
+                    "WHERE key LIKE 'correction:%'"
+                ).fetchone()[0]
+            changed = db.execute(
+                "UPDATE gmail_pilot SET payload=json_set(payload,?,?) WHERE key LIKE 'attempt:%'",
+                ("$." + field, replacement),
+            )
+        assert changed.rowcount == 1
 
 
 @pytest.mark.parametrize("record", ["portal_action", "application_lifecycle"])

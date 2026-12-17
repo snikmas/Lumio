@@ -75,6 +75,7 @@ jobs:
           JINGDONG_NAVIGATION_QA_URL: http://127.0.0.1:3000
           JINGDONG_QA_URL: http://127.0.0.1:3000
           JINGDONG_DOCUMENTS_QA_URL: http://127.0.0.1:3000
+          JINGDONG_DEADLINES_QA_URL: http://127.0.0.1:3000
         run: |
           set -eo pipefail
           .venv/bin/python scripts/lumio.py run --workspace "$RUNNER_TEMP/fixture" --provider fixture --fixtures-dir tests/fixtures/programmes &
@@ -88,6 +89,7 @@ jobs:
             tests/reader-guide-journey.browser.cjs tests/preparation-chat-recovery.browser.cjs \
             tests/home-current-work.browser.cjs tests/application-context.browser.cjs \
             tests/documents.browser.cjs tests/review-journeys.browser.cjs tests/saved-review.browser.cjs \
+            tests/deadline-notifications.browser.cjs \
             | tee "$RUNNER_TEMP/browser.tap"
           grep -Eq '^# tests [1-9][0-9]*$' "$RUNNER_TEMP/browser.tap"
           grep -Fxq '# skipped 0' "$RUNNER_TEMP/browser.tap"

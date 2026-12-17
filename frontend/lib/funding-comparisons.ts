@@ -46,13 +46,14 @@ const homeDatesSchema = z.object({
   university: z.string().min(1), title: z.string().min(1), intake: z.string(),
   award: z.string().min(1).nullable(), admission: closeDate, funding: closeDate.nullable(),
   admission_clock: closingSchema.optional(), funding_clock: closingSchema.optional(),
+  reviewed_award: z.boolean().optional(),
   batches: z.array(z.iso.date()).max(24).nullable(), time_zone: z.literal('Asia/Shanghai').nullable(),
 }).refine(({admission, batches}) => !batches || batches.every((date, index) =>
   date <= admission && (!index || batches[index-1] < date)
-)).transform(({comparison_id, university, title, intake, award, admission, funding, batches, time_zone, admission_clock, funding_clock}) => ({
+)).transform(({comparison_id, university, title, intake, award, admission, funding, batches, time_zone, admission_clock, funding_clock, reviewed_award}) => ({
   comparison_id, university, title, intake,
   route: {deadline: admission, closing: admission_clock, review: batches ? {batches, timeZone: time_zone} : undefined},
-  award: award ? {title: award, deadline: funding ?? '', closing: funding_clock} : null,
+  award: award ? {title: award, deadline: funding ?? '', closing: funding_clock, reviewed: reviewed_award === true} : null,
 }))
 
 export type SavedComparisonDates = z.infer<typeof homeDatesSchema>

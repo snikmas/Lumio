@@ -38,7 +38,7 @@ test('university shelf orders the full set before slicing and shows the filtered
   assert.equal(filterUniversityCards(cards,{...filters,maxTuition:200}).length,3)
   const view={query:'',degree:'',country:'',subject:'',language:'',intake:''}
   const html=render(PenUniversities,{matches,entries,total:999,view,update:()=>{},countries:[],onOpenUniversity:()=>{},renderBookmark:()=>null,loading:false,error:false,onRetry:()=>{},intent:null,pagination:{offset:24,limit:24,go:()=>{}}})
-  assert.match(html,/30 universities in the catalogue/)
+  assert.match(html,/>30 universities</)
   assert.doesNotMatch(html,/999 universities/)
   assert.equal((html.match(/<article/g)||[]).length,6)
   assert.match(html,/University 24/)

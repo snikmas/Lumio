@@ -49,9 +49,6 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
   const title = kind === 'scholarship' ? copy('Saved scholarships', '收藏的奖学金')
     : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Your shortlist', '收藏')
   const picked = compare.entries.length
-  const sub = picked
-    ? copy(`${picked} selected for comparison`, `已选择 ${picked} 项进行对比`)
-    : copy('Compare saved options before starting an application.', '开始申请前，先对比收藏的选项。')
 
   function exportList() {
     const rows = [['Kind', 'Name', 'Institution', 'Deadline', 'Tuition', 'Length', 'Intake', 'Source', 'Source checked', 'Award', 'Award deadline', 'Award source', 'Award checked', 'Campus', 'Degree']]
@@ -88,9 +85,9 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
     <header className={styles.head}>
       <div className={styles.headText}>
         <h1>{title}</h1>
-        {total > 0 && <p>{sub}</p>}
-        {(leads.length > 0 || workspaceLeads.length > 0) && <p>{copy('Export includes leads and sources. Private estimates and notes stay here.',
-          '导出包含线索和来源。个人估算与备注保留在本地。')}</p>}
+        {picked > 0 && <p>{copy(`${picked} selected for comparison`, `已选择 ${picked} 项进行对比`)}</p>}
+        {(leads.length > 0 || workspaceLeads.length > 0) && <p>{copy('Export includes sources and excludes private notes and estimates.',
+          '导出清单包含来源，不含个人备注和费用估算。')}</p>}
       </div>
       <div className={styles.headActions}>
         {total > 0 && <button type="button" className={styles.ghost} onClick={exportList}><Download size={13}/>{copy('Export list', '导出列表')}</button>}

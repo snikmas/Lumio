@@ -30,7 +30,7 @@ import { PreparationPanel } from './connected-workspace'
 
 import { FundingPreparationPanel } from './funding-preparation-panel'
 
-import { SourceText } from './scholarship-content'
+import { savingAwardNotice, SourceText } from './scholarship-content'
 import { ScholarshipListingContent } from './directory-award-detail'
 
 import { indexedScholarshipContext } from '@/lib/catalogue-content'
@@ -288,6 +288,7 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
         {programmePreparation && onAsk && <button type="button" className="outline-button" onClick={askAboutProgramme}>{t("打开助手")}</button>}
         {programmePreparation && <button className="primary-button" disabled={model.actionsBlocked || !canPrepare} aria-describedby={!canPrepare ? 'programme-preparation-limit' : undefined} onClick={prepare}>{t("开始准备这个项目")}</button>}
       </div>
+      {item.kind === 'scholarship' && <p className="section-description">{savingAwardNotice()}</p>}
       {programmePreparation && !capability?.available && (model.context.error ? <ReadStatus resource={model.context} label={t("准备选项")}/> : <p id="programme-preparation-limit" className="connection-notice">{model.context.loading ? t("正在读取准备选项…") : workspace.connection?.mode === 'fixture' ? (currentLanguage() === 'en' ? 'Programme preparation is available for sample programmes in this demo. The current catalogue programme can still be saved and compared.' : '演示模式仅支持样例项目的申请准备；你仍可收藏和比较当前目录项目。') : t(catalogueText(capability?.reason)) || t("此项目暂不可自动准备。")}</p>)}
       <p className={styles.sourceLine}><SourceLink item={item}/><span>{t("核对日期")} {checkDate(item.catalogue.checked_at)}{staleDate(item.catalogue.checked_at) ? t(" · 请重新核对") : ''}</span></p>
       {item.kind === 'programme' ? <p>{catalogueText(item.catalogue.coverage_note)}</p> : <details><summary>{currentLanguage() === 'en' ? 'Listing scope' : '条目范围'}</summary><p>{catalogueText(item.catalogue.coverage_note)}</p></details>}
@@ -308,7 +309,7 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
       <section>
         <h2>{item.kind === 'scholarship' ? t("资助金额与资格条件") : t("资助与申请")}</h2>
         <p>{fundingLabels[item.catalogue.funding_state] || t(unknown)}</p>
-        {item.kind === 'scholarship' && <><AwardTerms item={item}/>{item.scholarship?.note && <p><SourceText value={catalogueText(item.scholarship.note)}/></p>}</>}
+        {item.kind === 'scholarship' && item.scholarship && <><AwardTerms item={item}/>{item.scholarship.note && <p><SourceText value={catalogueText(item.scholarship.note)}/></p>}</>}
         {scholarshipContext && <ScholarshipListingContent item={scholarshipContext}/>}
         {awards.map(award => <button className="funding-link" key={award.opportunity_id} id={`funding-${item.opportunity_id}-${award.opportunity_id}`} onClick={event => model.navigation.openLinkedAward(award.opportunity_id, event.currentTarget)}><PublicName record={award}/> · {fundingLabels[award.catalogue.funding_state] || t(unknown)}</button>)}
         {fundingNote && <p><SourceText value={catalogueText(fundingNote)}/></p>}

@@ -31,7 +31,7 @@ test('Explore opens HIT preparation, saves once and restores the application pla
     await page.getByRole('button',{name:'Included in admission',exact:true}).click()
     const matches=(await (await scoped).json()).data
     assert(matches.total>=3)
-    await page.getByText(matches.total.toLocaleString('en')+' awards match these filters',{exact:true}).waitFor()
+    await page.getByText(matches.total.toLocaleString('en')+' awards found',{exact:true}).waitFor()
     for(const school of ['Manchester','Nankai','Copernicus']) {
       await page.locator('article').filter({hasText:school}).first().waitFor()
     }

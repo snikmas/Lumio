@@ -59,7 +59,7 @@ export function AssessmentPreview({record}: {record: Assessment}) {
       </>}
       {writing && <>
         <h4>{writing.title} · v{writing.version}</h4>
-        <p>{en ? 'Brief' : '写作要求'} v{writing.brief_version} · {factValue(writing.brief.target_label ?? null, en)}</p>
+        <p>{en ? 'Prompt' : '写作要求'} v{writing.brief_version} · {factValue(writing.brief.target_label ?? null, en)}</p>
         <blockquote>{factValue(writing.brief.prompt ?? null, en)}</blockquote>
         <details><summary>{en ? 'Read the full draft' : '查看完整文稿'}</summary><p>{writing.text}</p></details>
       </>}

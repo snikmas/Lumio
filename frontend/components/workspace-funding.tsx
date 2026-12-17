@@ -3,6 +3,7 @@
 import {useState} from 'react'
 import {saveComparison, workspaceSnapshot, type FundingChecks, type SavedComparison} from '@/lib/funding-comparisons'
 import type {Lead} from '@/lib/funding-routes'
+import {degreeLabels} from '@/lib/catalogue'
 import {ApiError} from '@/lib/workspace-api'
 import {useFundingDraft} from './funding-draft'
 import {SourceLink} from './funding-editor'
@@ -75,14 +76,14 @@ export function WorkspaceComparisons({items, onCompare}: {items: SavedComparison
   if (!items.length) return null
   return <section className={styles.comparisons}>
     <h2>{copy('Workspace funding comparisons', '工作区资助比较')} · {items.length}</h2>
-    <p>{copy('These are saved copies. Recheck dates and eligibility before applying.', '这些是已保存的副本。申请前请核实日期与资格。')}</p>
+    <p>{copy('Recheck dates and eligibility before applying.', '申请前请再次核实日期和申请资格。')}</p>
     {full && <p>{copy('Three options are open. Remove one in Explore to reopen another.', '已有三个选项，请先在探索中移除一个。')}</p>}
     {items.map(item => {
       const {route, award, intake, note, estimate, openQuestions, nextCheck} = item.snapshot
       return <article key={item.comparison_id} className={styles.device}>
         <div>
           <h3>{route.university} · {route.title}</h3>
-          <p>{[route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
+          <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
           <p><strong>{award?.title || copy('No award selected', '未选择奖项')}</strong></p>
           <p>{copy('Saved', '已保存')} · {new Date(item.saved_at).toLocaleString()} · {estimate ? copy('Costs included', '已含费用') : copy('Costs excluded', '未含费用')}</p>
           {note && <p>{copy('Note', '备注')} · {note}</p>}
@@ -90,7 +91,7 @@ export function WorkspaceComparisons({items, onCompare}: {items: SavedComparison
             <SourceLink name={copy('Programme source', '项目来源')} {...route}/>
             {award && <SourceLink name={copy('Award source', '奖项来源')} {...award}/>}
           </div>
-          <p><strong>{copy('Next check', '下一步核实')}</strong> · {nextCheck}</p>
+          <p><strong>{copy('Next', '下一步')}</strong> · {nextCheck}</p>
           <details><summary>{copy('Open questions', '待核实问题')}</summary>
             <ul>{openQuestions.map(question => <li key={question}>{question}</li>)}</ul>
           </details>

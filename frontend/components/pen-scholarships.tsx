@@ -15,7 +15,7 @@ ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X
 } from 'lucide-react'
 import { useEffect,useMemo,useRef,useState } from 'react'
 import styles from './pen-explore.module.css'
-import { AwardDestination, exchangeOnlyNotice } from './scholarship-content'
+import { AwardDestination, exchangeOnlyNotice, savingAwardNotice } from './scholarship-content'
 import {ScholarshipFundingDiscovery} from './scholarship-funding-discovery'
 
 import { Chip,ChoiceGroup,ShelfLongChoice,PageSize,Pager,copy,crestOf,en,listOf,longDate,rowDate,withValue } from './pen-explore-controls'
@@ -191,20 +191,18 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
       : relevant && intent?.degree ? degreeLabels[intent.degree] : null,
     ...countryValues.map(countryLabel),
   ].filter(Boolean).join(' · ')
-  const summary = copy(
-    'Check the teaching campus and eligibility for each programme.',
-    '请逐一核实项目的授课校区和申请资格。'
-  )
+  const hasMissingDetails = rows.some(({item}) =>
+    !item.scope_levels?.length || !item.application_process || item.application_process === 'unknown')
 
   function conditionChips(row: ScholarshipRow) {
     const scholarship = row.opportunity?.scholarship
     const text = `${scholarship?.conditions?.join(' ') ?? ''} ${row.opportunity?.catalogue?.application_method ?? ''} ${row.opportunity?.catalogue?.coverage_note ?? ''}`
-    const found: [string, string][] = [[...processes[row.item.application_process ?? 'unknown']]]
+    const found: [string, string][] = []
     for (const rule of CONDITION_RULES) {
       if (!rule.test.test(text)) continue
       if (!found.some(chip => chip[0] === rule.chip[0])) found.push(rule.chip)
     }
-    return found.slice(0, 3)
+    return found.slice(0, 2)
   }
 
   function verifyRows(row: ScholarshipRow): VerifyRow[] {
@@ -228,8 +226,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         ? {kind: 'yes', text: copy(`${degreeLabels[intent.degree]} level matches your goal`, `${degreeLabels[intent.degree]}层次与你的目标一致`)}
         : {kind: 'no', text: copy(`Award is for ${degreeLabels[qualification]} study`, `奖项面向${degreeLabels[qualification]}学习`)})
     }
-    for (const chip of conditionChips(row).slice(1)) result.push({kind: 'no', text: copy(`${chip[0]}, unconfirmed`, `${chip[1]}，未确认`)})
-    if (conditionChips(row).length === 1 && (scholarship?.conditions?.length ?? 0) > 0) {
+    const conditions = conditionChips(row)
+    for (const chip of conditions) result.push({kind: 'no', text: copy(`${chip[0]}, unconfirmed`, `${chip[1]}，未确认`)})
+    if (!conditions.length && (scholarship?.conditions?.length ?? 0) > 0) {
       result.push({kind: 'no', text: copy('Eligibility conditions, unconfirmed', '资格条件，未确认')})
     }
     return result.slice(0, 4)
@@ -247,8 +246,18 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     const urgent = due !== null && due >= 0 && due <= 21
     const active = activeRow === row
     const source = item.source_url ?? item.url
-    const chips = conditionChips(row)
+    const process = item.application_process
     const callState = scholarshipCallState(item.call_status ?? undefined, deadline)
+    const closed = callState === 'closed' ? copy('Closed call', '申请已截止')
+      : callState === 'historical' ? copy('Historical listing', '往期资料') : null
+    const tags = [
+      item.applicant_scope === 'exchange_only' && copy('Exchange or visiting students only', '仅限交流或访学学生'),
+      closed,
+      process && process !== 'unknown' && copy(processes[process][0], processes[process][1]),
+      ...conditionChips(row).map(([english, chinese]) => copy(english, chinese)),
+      item.scope_levels?.length ? item.scope_levels.map(levelLabel).join(' · ')
+        : awardLevel && copy(`Title suggests ${levelLabel(awardLevel)}`, `根据名称推测适用于${levelLabel(awardLevel)}`),
+    ].filter((tag): tag is string => Boolean(tag))
     const provider = [item.university_name, item.listing_country ? countryLabel(item.listing_country) : !item.destination_is_external && item.country ? countryLabel(item.country) : null].filter(Boolean).join(' · ')
       || copy('Provider not recorded', '未记录提供方')
     return <article key={item.id} id={`explore-award-${item.id}`} className={styles.awardRow} data-active={active}>
@@ -261,17 +270,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           }}><PublicName record={item}/></button>
         <p className={styles.provider}>{provider}</p>
         {item.destination_is_external && <p className={styles.provider}>{copy('External study destination', '校外就读目的地')}: {item.country ? countryLabel(item.country) : copy('Not verified', '尚未核实')}</p>}
-        <ul className={styles.tags}>
-          {item.applicant_scope === 'exchange_only' && <li className={styles.tag}>{copy('Exchange or visiting students only', '仅限交流或访学学生')}</li>}
-          {callState === 'closed' ? <li className={styles.tag} data-kind="closed">{copy('Closed call', '申请已截止')}</li> : null}
-          {callState === 'historical' ? <li className={styles.tag} data-kind="closed">{copy('Historical listing', '往期资料')}</li> : null}
-          {chips.map(chip => <li key={chip[0]} className={styles.tag}>{copy(chip[0], chip[1])}</li>)}
-          <li className={styles.tag}>{item.scope_levels?.length
-            ? item.scope_levels.map(levelLabel).join(' · ')
-            : awardLevel
-            ? copy(`Title suggests ${levelLabel(awardLevel)}`, `名称提示${levelLabel(awardLevel)}`)
-            : copy('Level unconfirmed', '层次待核实')}</li>
-        </ul>
+        {tags.length > 0 && <ul className={styles.tags}>
+          {tags.map(tag => <li key={tag} className={styles.tag} data-kind={tag === closed ? 'closed' : undefined}>{tag}</li>)}
+        </ul>}
       </div>
       <div className={styles.awardSide}>
         {amountLabel !== null
@@ -287,7 +288,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           <button id={`open-award-${item.id}`} className={styles.openAward} onClick={event => {
             setActiveId(id)
             onOpen(id, event.currentTarget, item)
-          }}>{copy('Open', '查看')}</button>
+          }}>{copy('Details', '详情')}</button>
         </div>
       </div>
     </article>
@@ -342,19 +343,19 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           {opportunity ? <button className={styles.trackAward} data-saved={Boolean(saved(opportunity.opportunity_id))}
             onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Tracking', '已跟踪') : copy('Track this award', '跟踪此奖学金')}{saved(opportunity.opportunity_id) ? <Check size={14} aria-hidden="true"/> : <Plus size={14} aria-hidden="true"/>}</button> : null}
         </div>
+        {opportunity && <p className={styles.detailFoot}>{savingAwardNotice()}</p>}
       </div>
       <div className={styles.detailVerify}>
         <h3 className={styles.verifyHead}>{copy('Eligibility checks', '资格核实')}</h3>
         <ul className={styles.verify}>
-          {!verify.length && <li data-kind="no"><AlertCircle size={14} aria-hidden="true"/>
-            <span>{copy('Check the official terms for your degree, programme and intake.', '请核实官方条款是否适用于你的学位、项目和入学时间。')}</span>
-          </li>}
+          <li data-kind="no"><AlertCircle size={14} aria-hidden="true"/>
+            <span>{copy('Check the official terms for your degree, programme, campus and intake.', '请核实官方条款是否适用于你的学位、项目、校区和入学批次。')}</span>
+          </li>
           {verify.map((row, index) => <li key={index} data-kind={row.kind}>
             {row.kind === 'yes' ? <Check size={14} aria-hidden="true"/> : <AlertCircle size={14} aria-hidden="true"/>}
             <span>{row.text}</span>
           </li>)}
         </ul>
-        <p className={styles.detailFoot}>{copy('Saving an award does not claim eligibility or start an application.', '收藏奖学金不代表符合资格，也不会开始申请。')}</p>
         {item.checked_on && staleDate(item.checked_on) && <p className={styles.detailFoot}>
           {copy('Source older than 30 days. Recheck the round and dates.', '来源已超过 30 天，请重新核对轮次与日期。')}
         </p>}
@@ -370,7 +371,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     <section className={styles.pageHead}>
       <div className={styles.headText}>
         <h1 className="sr-only">{copy('Scholarships', '奖学金')}</h1>
-        <p className={styles.sub}>{focus && <>{focus} · </>}{summary}</p>
+        {focus && <p className={styles.sub}>{focus}</p>}
       </div>
       <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
     </section>
@@ -380,7 +381,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     <div className={styles.searchTools}>
       <label className={styles.searchField}>
         <Search size={14} aria-hidden="true"/>
-        <input data-paper-field maxLength={200} value={view.scholarshipQuery} onChange={event => update({scholarshipQuery: event.target.value, offset: 0, scrollY: 0})}
+        <input data-catalogue-search data-paper-field maxLength={200} value={view.scholarshipQuery} onChange={event => update({scholarshipQuery: event.target.value, offset: 0, scrollY: 0})}
           type="search" placeholder={copy('Award, university or city', '奖学金、学校或城市')} aria-label={copy('Search scholarships', '搜索奖学金')}/>
       </label>
       <button className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
@@ -481,13 +482,15 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           <b className={styles.count}>{loading && !items.length ? copy('Reading awards…', '读取中…')
             : error ? copy('Awards unavailable', '奖学金暂不可用')
             : filterCount
-              ? total === 1 ? copy('1 award matches these filters', '1 项奖学金符合这些筛选')
-                : copy(`${totalLabel} awards match these filters`, `${totalLabel} 项奖学金符合这些筛选`)
-              : total === 1 ? copy('1 award in the catalogue', '目录中 1 项奖学金')
-                : copy(`${totalLabel} awards in the catalogue`, `目录中 ${totalLabel} 项奖学金`)}</b>
+              ? copy(`${totalLabel} ${total === 1 ? 'award' : 'awards'} found`, `找到 ${totalLabel} 项奖学金`)
+              : copy(`${totalLabel} ${total === 1 ? 'award' : 'awards'}`, `${totalLabel} 项奖学金`)}</b>
           {filterCount ? <span className={styles.onCount}>{filterCount === 1
             ? copy('1 filter on', '已启用 1 项')
             : copy(`${filterCount} filters on`, `已启用 ${filterCount} 项`)}</span> : null}
+          {hasMissingDetails && <p className={styles.help}>{copy(
+            'Degree level and application method are unverified unless listed.',
+            '未注明的学位层次和申请方式仍待核实。'
+          )}</p>}
           <div className={styles.headTools}>
             <PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>
             <label className={styles.sort}>

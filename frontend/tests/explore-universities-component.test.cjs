@@ -52,7 +52,7 @@ test('university controls filter the full catalogue from a later page and do not
     assert.equal(await filters.getAttribute('aria-expanded'),'true')
     await page.getByText('Advanced filters',{exact:true}).click()
     await page.getByRole('checkbox',{name:'Tuition within my budget'}).check()
-    await page.getByText('3 universities match these filters',{exact:true}).waitFor()
+    await page.getByText('3 universities found',{exact:true}).waitFor()
     assert.equal(await page.locator('article').count(),3)
     assert.match(await page.locator('article').first().innerText(),/University 27/)
     assert.equal(await page.evaluate(()=>window.patches.at(-1).offset),0)

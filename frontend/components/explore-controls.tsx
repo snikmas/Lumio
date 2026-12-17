@@ -79,10 +79,11 @@ export function ExploreControls({view, update, countries, facets}: Props) {
         onClick={() => setDraft({degree, subject})}>{filterLabel}{count > 0 ? ` · ${count}` : ''}</button>}
     </div>
     <div className={styles.desktopFilters}>
-      <h2>Filters</h2>
-      <label>DESTINATION<select value={country} onChange={event=>change({country:event.target.value})}><option value="">All destinations</option>{selectOptions(countryOptions,countryLabel)}</select></label>
-      {isUniversity&&<><label>DEGREE LEVEL<select value={degree} onChange={event=>change({degree:event.target.value})}><option value="">All degrees</option>{selectOptions(options(facets?.degrees??[],degree),value=>degreeLabels[value]||value)}</select></label><label>SUBJECT<select value={subject} onChange={event=>change({subject:event.target.value})}><option value="">All subjects</option>{selectOptions(options(facets?.subjects??[],subject),subjectLabel)}</select></label></>}
-      <button type="button" className={styles.resetFilters} onClick={()=>change({country:'',degree:'',subject:''})}>Clear filters</button>
+      <h2>{filterLabel}</h2>
+      <label>{exploreText('Destination','目的地')}<select value={country} onChange={event=>change({country:event.target.value})}><option value="">{exploreText('All destinations','所有目的地')}</option>{selectOptions(countryOptions,countryLabel)}</select></label>
+      {isUniversity&&<><label>{exploreText('Degree level','学位层次')}<select value={degree} onChange={event=>change({degree:event.target.value})}><option value="">{exploreText('All degrees','所有学位')}</option>{selectOptions(options(facets?.degrees??[],degree),value=>degreeLabels[value]||value)}</select></label>
+        <label>{exploreText('Subject','学科')}<select value={subject} onChange={event=>change({subject:event.target.value})}><option value="">{exploreText('All subjects','所有学科')}</option>{selectOptions(options(facets?.subjects??[],subject),subjectLabel)}</select></label></>}
+      <button type="button" className={styles.resetFilters} onClick={()=>change({country:'',degree:'',subject:''})}>{exploreText('Clear filters','清除筛选')}</button>
     </div>
     {(country || (isUniversity && count > 0)) && <div className={styles.exploreChips}>
       {isUniversity && (['degree', 'subject'] as const).map(key => view[key] &&

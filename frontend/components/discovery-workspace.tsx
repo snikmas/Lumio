@@ -249,6 +249,9 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
   const {opportunity_id: id} = programme
   const source = programme.url || programme.source_url
   const scope = programmeRestriction(programme.applicant_scope)
+  const waiver = programme.tuition_waiver
+  const note = programme.admissions_note?.trim()
+  const repeatsCheck = waiver && (note === waiver.next_check.trim() || note === waiver.next_check_zh.trim())
   const indexed = Boolean(id && hasOpportunity(id))
   const link = id && indexed ? <button type="button" className={styles.titleButton} id={`explore-programme-${id}`}
     onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={programme}/></button>
@@ -258,9 +261,9 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
     <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
     {scope && <p><strong>{scope}</strong></p>}
     {programme.intake && <span>{programme.intake}</span>}
-    {programme.tuition_waiver && <p>
-      {copy(programme.tuition_waiver.next_check, programme.tuition_waiver.next_check_zh)}
-      {' '}{copy('Preparation starts by checking the guide. Confirm the exact course and funding separately.', '准备工作从核实简章开始，专业和资助须分别确认。')}
+    {waiver && <p>
+      {copy(waiver.next_check, waiver.next_check_zh)}
+      {' '}{copy('Check admission and funding separately.', '请分别核实录取和资助条件。')}
     </p>}
     {!indexed && !programme.preparation_route && source && onPrepareSource && <button type="button" className="outline-button"
       aria-label={copy(`Prepare from source: ${programme.name}`, `从来源开始准备：${programme.name}`)}
@@ -271,7 +274,7 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
         admissions_note: programme.admissions_note}, event.currentTarget)}>
       {copy('Prepare from source', '从来源开始准备')}
     </button>}
-    {programme.admissions_note && <p>{programme.admissions_note}</p>}
+    {note && !repeatsCheck && <p>{note}</p>}
     {programme.source_url && <details><summary>{copy('Programme source and coverage', '项目来源与范围')}</summary>
       <p><a href={programme.source_url} target="_blank" rel="noreferrer">{copy('Official source', '官方来源')}</a>{programme.checked_on && ` · ${copy('Checked', '核对日期')} ${programme.checked_on}`}</p>
       {programme.source_scope && <p>{programme.source_scope}</p>}

@@ -47,7 +47,7 @@ const writingBundle = browserBundle(`
   createRoot(document.getElementById('root')).render(React.createElement(WritingScreen))
 `,path.join(root,'tests/assessment-writing-entry.cjs'))
 
-async function scenario(run,{matches=false,writing=false,history=[],historyFailure=false,loseRun=false,failRun=false,width=1280,setup=true,language='en'}={}) {
+async function scenario(run,{matches=false,emptySaved=false,writing=false,history=[],historyFailure=false,loseRun=false,failRun=false,width=1280,setup=true,language='en'}={}) {
   const browser=await chromium.launch({headless:true})
   const state={profileVersion:8,records:structuredClone(history),requests:[],dispatches:0,historyFailure,loseRun,failRun,
     draft:{draft_id:draftId,title:'Synthetic statement',text:'Synthetic text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief:null,brief_version:0}}
@@ -65,7 +65,7 @@ async function scenario(run,{matches=false,writing=false,history=[],historyFailu
       if(!p.startsWith('/api/'))return route.fulfill({status:204,body:''})
       if(p==='/api/bootstrap')return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
       if(p==='/api/profile')return ok({version:state.profileVersion,fields,documents:[]})
-      if(p==='/api/saved')return ok([{opportunity_id:courseId,snapshot:course,current:course,note:'',revision:1,status:'saved',stale:false}])
+      if(p==='/api/saved')return ok(emptySaved?[]:[{opportunity_id:courseId,snapshot:course,current:course,note:'',revision:1,status:'saved',stale:false}])
       if(p==='/api/writing')return ok({entries:[{draft_id:draftId,title:state.draft.title,version:state.draft.version}],total_count:1,next_offset:null})
       if(p===`/api/writing/${draftId}`){
         if(request.method()==='PUT'){
@@ -164,6 +164,11 @@ test('Review puts real setup before a compact named selector without inventing r
     assert.equal(await summary.getByRole('heading',{name:'Synthesis',exact:true}).count(),0)
     assert.equal(await summary.getByText('No review actions recorded yet.',{exact:true}).count(),0)
     await page.getByText('Example guidance · no review result',{exact:true}).waitFor()
+    await page.getByText('You approve what you share before each review.',{exact:true}).waitFor()
+    await button(page,'Analysis').click()
+    await page.getByText('Set up a review to compare feedback.',{exact:true}).waitFor()
+    assert.equal(await page.getByText('No synthesis yet',{exact:true}).count(),0)
+    await button(page,'Panel').click()
     const setup=page.locator('#review-assessment-controls > summary')
     assert((await setup.boundingBox()).y<(await readers.boundingBox()).y)
     assert.equal(await button(page,'Preview assessment').isVisible(),false)
@@ -222,10 +227,10 @@ test('Review preserves old source versions, runs only with exact consent, and re
     await page.getByRole('alert').filter({hasText:'assessment is stale'}).waitFor()
     await page.getByRole('heading',{name:'What needs proof?',exact:true}).waitFor()
     await page.getByRole('article').getByText('Profile v4',{exact:true}).waitFor()
-    await page.getByText('Current profile v8 ·',{exact:false}).waitFor()
+    await page.getByText('Current profile v8',{exact:true}).waitFor()
     await button(page,'Analysis').click()
     await page.getByText('Selected assessment reads profile v4 · succeeded',{exact:true}).waitFor()
-    await page.getByText('Current profile v8 ·',{exact:false}).waitFor()
+    await page.getByText('Current profile v8',{exact:true}).waitFor()
     await button(page,'History').click()
     await button(page,`${displayDate} · profile v4 · succeeded · stale`).waitFor()
     assert.match(await page.locator('b').filter({hasText:'Profile v4'}).textContent(),/Profile v4/)
@@ -308,9 +313,24 @@ test('history pagination keeps earlier reviews available with their original pro
   },{history:Array.from({length:21},(_,i)=>({...record('profile_review',{version:21-i,status:'succeeded',id:`history-${i}`}),stale:true}))})
 })
 
+for (const language of ['en','zh-CN']) test(`Empty Matches offers browsing and past assessments without a dead preview (${language})`,async()=>{
+  await scenario(async(page,state)=>{
+    const en = language === 'en'
+    await page.getByText(en ? 'Save a course or scholarship in Explore to compare it with your profile.'
+      : '在“探索”中收藏课程或奖学金，即可对照个人资料查看匹配情况。',{exact:true}).waitFor()
+    assert(await button(page,en ? 'Browse universities' : '浏览大学').isEnabled())
+    assert.equal(await button(page,en ? 'Preview assessment' : '预览评估').count(),0)
+    await page.getByText(en ? 'Assessment history' : '评估历史',{exact:true}).click()
+    await page.getByText(en ? 'No assessments recorded.' : '暂无评估记录。',{exact:true}).waitFor()
+    assert.deepEqual(state.requests,[])
+  },{matches:true,emptySaved:true,width:390,language})
+})
+
 test('Matches selects sourced options and renders requirement-level uncertainty on mobile',async()=>{
   await scenario(async(page,state)=>{
     await page.getByRole('checkbox',{name:course.name,exact:true}).waitFor()
+    await page.getByText('Choose 1–4 saved courses or scholarships',{exact:true}).waitFor()
+    await page.getByText(/do not predict admission/).waitFor()
     assert.equal(await button(page,'Preview assessment').isDisabled(),true)
     await page.getByRole('checkbox',{name:course.name,exact:true}).check()
     await button(page,'Preview assessment').click()
@@ -353,8 +373,8 @@ test('Writing saves a versioned prompt and runs feedback and outline without rep
     await page.getByRole('textbox',{name:'Target label (required)'}).fill('Synthetic target')
     await page.getByRole('textbox',{name:'Exact official prompt'}).fill('Explain your project and intended contribution.')
     await page.getByRole('spinbutton',{name:'Length limit (optional)'}).fill('500')
-    await button(page,'Save writing brief').click()
-    await page.getByRole('heading',{name:'Official prompt · brief v1'}).waitFor()
+    await button(page,'Save prompt').click()
+    await page.getByRole('heading',{name:'Prompt v1'}).waitFor()
     await page.getByRole('tab',{name:'Review',exact:true}).click()
     await button(page,'Preview assessment').click()
     assert.match(await page.locator('pre').textContent(),/Explain your project/)
@@ -376,7 +396,7 @@ test('Writing saves a versioned prompt and runs feedback and outline without rep
     await page.getByRole('alert').filter({hasText:'assessment is stale'}).waitFor()
     assert.equal(state.records.find(item=>item.kind==='writing_review').source_versions.draft,1)
     await button(page,'Preview new assessment').click()
-    await page.getByRole('status').filter({hasText:'draft v2 · brief v1 · preview'}).waitFor()
+    await page.getByRole('status').filter({hasText:'draft v2 · prompt v1 · preview'}).waitFor()
     assert.equal(await consent(page).isChecked(),false)
   },{writing:true})
 })
@@ -404,8 +424,8 @@ for (const width of [390, 1440]) {
       await page.getByRole('textbox',{name:'Target label (required)'}).fill('Synthetic target')
       await prompt.fill('Previous question')
       await limit.fill('500')
-      await button(page,'Save writing brief').click()
-      await page.getByRole('heading',{name:'Official prompt · brief v1'}).waitFor()
+      await button(page,'Save prompt').click()
+      await page.getByRole('heading',{name:'Prompt v1'}).waitFor()
       assert.ok((await prompt.boundingBox()).width >= 240)
       await prompt.fill('Revised question')
       await limit.fill('250')
@@ -426,13 +446,13 @@ for (const width of [390, 1440]) {
       await button(page,'Show tools').click()
       assert.equal(await prompt.inputValue(),'Revised question')
       page.once('dialog',dialog=>dialog.accept())
-      await button(page,'Discard brief edits').click()
+      await button(page,'Discard prompt edits').click()
       assert.equal(await prompt.inputValue(),'Previous question')
       assert.equal(await limit.inputValue(),'500')
       await prompt.fill('Revised question')
       await limit.fill('250')
-      await button(page,'Save writing brief').click()
-      await page.getByRole('heading',{name:'Official prompt · brief v2'}).waitFor()
+      await button(page,'Save prompt').click()
+      await page.getByRole('heading',{name:'Prompt v2'}).waitFor()
       await mode('Outline').click()
       await button(page,'Preview assessment').click()
       await consent(page).waitFor()

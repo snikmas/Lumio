@@ -451,6 +451,14 @@ test('Successful profile review focuses the actual result and preserves the inpu
     await preview.getByText('Synthetic project',{exact:true}).waitFor()
     await page.getByText('Exact assessment input and source references').click()
     assert.deepEqual(JSON.parse(await page.locator('pre').innerText()),state.records[0].inputs.data)
+    await page.evaluate(()=>{
+      window.readerArrivals=[]
+      document.addEventListener('focus',event=>{
+        if(event.target.id==='review-reader-panel'){
+          window.readerArrivals.push({top:event.target.getBoundingClientRect().top,ready:event.target.innerText.includes('Evidence retained')})
+        }
+      },true)
+    })
     await runPreview(page)
     await page.waitForFunction(()=>document.activeElement?.id==='review-reader-panel')
     const panel=page.getByRole('tabpanel')
@@ -460,6 +468,12 @@ test('Successful profile review focuses the actual result and preserves the inpu
     await button(page,'Run the panel again').click()
     await button(page,'Read review results').click()
     await page.waitForFunction(()=>document.activeElement?.id==='review-reader-panel')
+    const arrivals=await page.evaluate(()=>window.readerArrivals)
+    assert.equal(arrivals.length,2)
+    for(const arrival of arrivals){
+      assert.ok(arrival.ready)
+      assert.ok(arrival.top>=0 && arrival.top<400)
+    }
     assert.equal(state.dispatches,1)
   },{width:390})
 })

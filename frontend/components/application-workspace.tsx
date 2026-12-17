@@ -257,7 +257,10 @@ export default function ApplicationWorkspace() {
     setMobileOpen(false)
     const changingTab=next==='申请'&&destination?.applicationTab&&destination.applicationTab!==applicationTab
     const changingRecord=next==='申请'&&destination?.applicationId&&destination.applicationId!==w.applicationId
+    const previousFocus=document.activeElement
     if(focusMain&&(next!==page||changingTab||changingRecord))requestAnimationFrame(()=>{
+      // Preserve the destination's own focus, such as a reopened funding comparison.
+      if(document.activeElement!==previousFocus&&mainRef.current?.contains(document.activeElement))return
       if(next!=='探索'&&next!=='收藏')window.scrollTo(0,0)
       mainRef.current?.focus({preventScroll:true})
     })

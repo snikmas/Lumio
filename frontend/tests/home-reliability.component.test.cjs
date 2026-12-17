@@ -162,9 +162,12 @@ for (const lang of ['en','zh-CN']) test(`a workspace comparison alone restores t
       await page.getByText(en?'6 milestones · 1 saved':'6 个里程碑 · 已收藏 1 个',{exact:true}).waitFor()
       assert.equal(await page.getByText('First visit starters').count(),0)
       const funding=page.getByRole('region',{name:en?'Your route':'申请路线'}).getByRole('button',{name:en?/Funding/:/资助/})
-      assert.match(await funding.innerText(),en?/1 workspace comparison/:/1 份工作区比较/)
+      assert.match(await funding.innerText(),en?/1 saved funding comparison/:/已保存 1 份资助比较/)
       assert.doesNotMatch(await page.locator('body').innerText(),/1 award saved|Nothing saved yet|已收藏 1 个资助/)
-      await page.getByRole('button',{name:en?'Review your shortlist':'查看候选清单',exact:true}).first().click()
+      const hero=page.getByRole('region',{name:en?'Review saved funding':'查看已收藏的资助'})
+      await hero.getByRole('button',{name:en?'Open Saved':'打开收藏',exact:true}).click()
+      assert.equal(await page.getByText(en?'1 saved funding comparison':'已保存 1 份资助比较',{exact:true}).count(),1)
+      assert.equal(await page.getByRole('button',{name:en?/Review saved comparisons/:/查看已保存的比较/}).count(),0)
       assert.deepEqual(await page.evaluate(()=>window.opened),['all'])
     }
   },{comparisonCount:1,introduction:true,lang,width:320})
@@ -178,7 +181,7 @@ test('a failed comparison count never implies an empty workspace and retry resto
     failed.clear()
     await page.getByRole('button',{name:'Try again'}).click()
     await page.getByText('6 milestones · 3 saved',{exact:true}).waitFor()
-    await page.getByText(/1 award saved · 2 workspace comparisons/).waitFor()
+    await page.getByText(/1 award saved · 2 saved funding comparisons/).waitFor()
   },{comparisonCount:2,introduction:true,saved,fail:['/api/funding-comparisons/count']})
 })
 

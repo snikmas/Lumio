@@ -162,7 +162,6 @@
 }
 .stopSelect:hover .stopTitle { color: var(--olive); }
 .kicker { display: block; order: 2; font: 400 11px/1.45 var(--home-body); color: var(--ink2); }
-.kicker b { display: none; }
 .stop[data-state=upcoming] .kicker {
   position: absolute;
   width: 1px;

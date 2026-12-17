@@ -183,7 +183,6 @@
 .settings-content{max-width:1000px}
 .settings-heading{padding:12px 0 28px;background:none;border-radius:0;min-height:0;display:block}
 .settings-heading h1{font:500 clamp(32px,4cqi,46px)/1.06 var(--display-font);letter-spacing:-.026em}
-.settings-heading p{font-size:13px;max-width:60ch}
 .source-settings-form{background:transparent;border:0;border-radius:0;padding:0;margin-bottom:26px;box-shadow:none}
 .source-settings-form section+section{border-top:1px solid var(--line);margin-top:18px;padding-top:24px}
 .source-settings-form h2,.settings-section h2{font:500 23px var(--display-font);margin:12px 0 8px}
@@ -225,7 +224,6 @@
 .settings-content[data-section=agent] .avatar-option{border-radius:0;padding:12px;font-size:12px;border-color:var(--line)}
 .settings-content[data-section=agent] .settings-model-fields{display:grid;grid-template-columns:1fr minmax(180px,360px);align-items:center;gap:8px 24px}
 .settings-model-fields .settings-help{grid-column:1/-1}
-.source-conversation{padding-block:22px}
 .layout-reset,.settings-chat,.provider-connection{border-color:var(--line)}
 @container workspace (max-width:650px){.settings-grid{grid-template-columns:1fr}.settings-content[data-section=agent] .settings-model-fields{grid-template-columns:1fr}.settings-content[data-section=agent] .avatar-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.source-settings-form{padding:16px 18px}.source-setting-row{grid-template-columns:minmax(0,1fr);gap:12px}.source-setting-row>span,.source-setting-row>select{max-width:100%;text-align:left}.settings-grid{grid-template-columns:1fr}.settings-content[data-section=agent] .avatar-options{grid-template-columns:repeat(2,minmax(0,1fr))}.settings-content[data-section=agent] .settings-model-fields{grid-template-columns:1fr}}

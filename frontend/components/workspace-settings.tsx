@@ -115,10 +115,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
   const agent = section === 'agent'
   return <div className="page-content settings-content" data-section={section}>
     <header className="campus-heading settings-heading">
-      <h1>{agent ? en?'Agent preferences':'助手偏好' : en?'Settings':'设置'}</h1>
-      <p>{agent
-        ? en?'Choose a default model, manage chat privacy and personalise Wren.':'选择默认模型、管理对话隐私并设置小渡的形象。'
-        : en?'Manage your local workspace, language and connections.':'管理本地工作区、界面语言和连接。'}</p>
+      <h1>{agent ? en?'Agent preferences':'助手偏好' : en?'General':'常规'}</h1>
     </header>
     {!agent && <>
       <details className="settings-integration">
@@ -128,11 +125,11 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
       <div className="source-settings-form">
         <section>
           <h2>{en?'Workspace':'工作区'}</h2>
-          <p>{en?'This installation uses a local workspace. Manage application details in Profile.':'你正在使用本地工作区。请在个人资料中管理申请信息。'}</p>
+          <p>{en?'Your workspace is stored locally.':'工作区保存在本机。'}</p>
           <div className="source-setting-row">
             <div>
               <h3>{en?'Language':'界面语言'}</h3>
-              <p>{en?'Changes the interface in this browser. Saved documents and drafts keep their original language.':'更改此浏览器中的界面语言。已保存的文件和草稿保留原文。'}</p>
+              <p>{en?'This changes the interface in this browser. Files and drafts keep their original language.':'仅改变本浏览器的界面语言，文件和文稿保留原文。'}</p>
             </div>
             <select aria-label={en?'Workspace language':'工作区语言'} value={language} disabled={!onLanguageChange}
               onChange={event=>onLanguageChange?.(event.target.value==='zh-CN'?'zh-CN':'en')}>
@@ -142,23 +139,18 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
           <div className="source-setting-row">
             <div>
               <h3>{en?'Reminder time zone':'提醒时区'}</h3>
-              <p>{en?'Change this in reminder settings. Check each official deadline in the institution’s time zone.':'可在提醒设置中更改。请按院校使用的时区核对官方截止时间。'}</p>
+              <p>{en?'Check deadlines in the university’s time zone.':'请按学校所在时区核对截止时间。'}</p>
             </div>
             <span>{timezone || (en?'Not available':'暂无信息')}</span>
           </div>
         </section>
         <section>
           <h2>{en?'Privacy & data':'隐私与数据'}</h2>
-          <p>{en?'Download individual files from Documents and saved drafts from Writing. Full workspace export is unavailable.':'可在材料库下载单个文件，在写作页导出已保存的草稿。暂不支持导出整个工作区。'}</p>
-          <p>{en?'Uploaded originals, drafts, conversations and consent records remain in this local workspace. Stopping a review or removing a chat selection does not erase them. Full local removal is unavailable here; backups and providers may retain copies already made. This workspace has no hosted account to delete.':'上传原件、草稿、对话和授权记录保留在本机工作区。停止审阅或移除对话中的文件选择不会删除这些记录。此处暂不支持完整删除本地数据；备份和服务商可能保留已生成的副本。本工作区没有可注销的托管账户。'}</p>
+          <p>{en?'Download individual files from Documents and saved drafts from Writing. Full workspace export is unavailable.':'可在文档库下载单个文件，在写作页导出已保存的草稿。暂不支持导出整个工作区。'}</p>
+          <p>{en?'Stopping a review or deselecting a file keeps your originals, drafts, chats and consent records. Backups and providers may retain copies. You can’t clear all local data here. There’s no online account to delete.':'上传原件、草稿、对话和授权记录保留在本机工作区。停止审阅或移除对话中的文件选择不会删除这些记录。此处无法清除所有本地数据。备份和服务商可能保留副本。本工作区没有可注销的托管账户。'}</p>
         </section>
       </div>
     </>}
-    {agent && <section className="source-settings-form source-conversation">
-      <h2>{en?'Conversation':'对话'}</h2>
-      <p>{en?'The default model applies to new conversations. Existing chats retain their model and consent.':'默认模型仅用于新对话。已有对话保留原模型和授权。'}</p>
-      <p>{en?'Ask for a language or level of detail in your message. The workspace language controls the interface only.':'请在消息中说明希望使用的语言和详细程度。工作区语言只影响界面。'}</p>
-    </section>}
     <div className="settings-grid">
       <section className="settings-section settings-models" aria-labelledby="settings-models">
         <div className="settings-title-row">
@@ -178,7 +170,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
                   </option>)}</optgroup>
               })}
             </select><ChevronDown aria-hidden="true"/></span>
-            <p id="model-scope" className="settings-help">{t("用于之后创建的对话。已有对话继续使用原模型。")}</p>
+            <p id="model-scope" className="settings-help">{t("已有对话保留原模型和授权。")}</p>
             {selected?.reasoning === 'high' && <p className="settings-model-meta">{t("推理强度 ·")} {reasoningLabel(selected.reasoning)}{t("（固定）")}</p>}
           </div>
           <div className="settings-save">

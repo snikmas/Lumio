@@ -88,15 +88,15 @@ export function WritingBriefEditor(props: BriefProps) {
         kind: selected?.kind ?? 'custom',
         prompt, word_limit: limit ? Number(limit) : null, limit_unit: unit === 'unknown' ? null : unit, source_url: source.trim(),
       })
-      if (!ok && !newDraft) setError(en ? 'Check the workspace error before retrying. Your brief is still here.' : '保存失败，请查看工作区提示后重试。已保留你的修改。')
+      if (!ok && !newDraft) setError(en ? 'Your prompt is still here. Check the error before retrying.' : '保存失败，请查看工作区提示后重试。已保留你的修改。')
     } finally {setSaving(false)}
   }
 
-  return <div className={styles.toolBody} aria-label={en ? 'Writing brief' : '写作要求'}>
+  return <div className={styles.toolBody} aria-label={en ? 'Prompt' : '写作要求'}>
     {props.newDraft ? <p>{en ? 'Save the question now. You can write your response later.' : '先保存题目，稍后再撰写文稿。'}</p>
-      : <h3>{en ? 'Official prompt · brief' : '官方题目 · 写作要求'} v{props.version}</h3>}
+      : props.version > 0 && <h3>{en ? 'Prompt' : '写作要求'} v{props.version}</h3>}
     {stale && <p role="alert">{en
-      ? 'A newer brief was saved. Copy any edits you need, then discard these changes to view the newer brief.'
+      ? 'A newer prompt was saved. Copy any edits you need, then discard them to see the new version.'
       : '写作要求已有新版本。请先复制你需要的修改，然后放弃当前修改以查看新版本。'}</p>}
     <fieldset disabled={disabled || saving}>
       {newDraft && <label className={styles.field}>{en ? 'Draft title' : '文稿标题'}
@@ -121,16 +121,16 @@ export function WritingBriefEditor(props: BriefProps) {
       {!validUrl && <p role="alert">{en ? 'Use an HTTP or HTTPS link without sign-in details.' : '请输入不含登录信息的 HTTP 或 HTTPS 链接。'}</p>}
       {!validLimit && <p role="alert">{en ? 'Enter a whole-number length limit from 1 to 20000.' : '字数上限须为 1 至 20000 之间的整数。'}</p>}
       <button type="button" className={newDraft ? 'primary-button' : 'outline-button'} disabled={!ready} onClick={() => void save()}>
-        {newDraft ? (en ? 'Save prompt and create draft' : '保存题目并创建文稿') : (en ? 'Save writing brief' : '保存写作要求')}
+        {newDraft ? (en ? 'Save prompt and create draft' : '保存写作要求并创建文稿') : (en ? 'Save prompt' : '保存写作要求')}
       </button>
       {!props.newDraft && props.edit && <button type="button" className="outline-button" onClick={() => {
-        if (window.confirm(en ? 'Discard your changes to the writing brief?' : '放弃对写作要求的修改？')) {
+        if (window.confirm(en ? 'Discard your changes to the prompt?' : '放弃对写作要求的修改？')) {
           props.onEdit(null)
           setError('')
         }
-      }}>{en ? 'Discard brief edits' : '放弃写作要求的修改'}</button>}
+      }}>{en ? 'Discard prompt edits' : '放弃写作要求的修改'}</button>}
     </fieldset>
-    {!newDraft && disabled && <p>{en ? 'Save the current text and resolve any conflict before changing the brief.' : '请先保存正文并解决版本冲突，再编辑写作要求。'}</p>}
+    {!newDraft && disabled && <p>{en ? 'Save the draft and resolve any conflict before changing the prompt.' : '请先保存正文并解决版本冲突，再编辑写作要求。'}</p>}
     {error && <p role="alert">{error}</p>}
   </div>
 }

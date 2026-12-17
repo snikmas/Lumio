@@ -19,6 +19,7 @@ test('Guide picker shows the new chapter above the fold and preserves keyboard s
   await withReviewFixture(async (page, {reload, requests}) => {
     const picker = page.getByRole('combobox', {name:'Chapter'})
     await picker.selectOption('direction')
+    await button(page,'On this page').press('Enter')
     await page.getByRole('link', {name:'Confirm before using'}).press('Enter')
     assert(await focused(page.locator('#guide-direction-3')))
     await picker.focus()
@@ -50,6 +51,7 @@ test('Guide keyboard navigation crosses chapter boundaries at 200% equivalent wi
     await heading(page, 'Keep every application’s next step visible').waitFor()
     await button(page, 'Previous: Funding').press('Enter')
     await heading(page, 'Plan funding as its own decision').waitFor()
+    await button(page,'On this page').press('Enter')
     await page.getByRole('link', {name:'Use your own budget'}).press('Enter')
     assert(await focused(page.locator('#guide-funding-3')))
     await fits(page)
@@ -143,7 +145,7 @@ for (const viewport of [phone, zoomed]) {
       await button(controls, 'Reload history').press('Enter')
       await stale.waitFor()
       await summary.getByText('Synthetic summary v1').waitFor()
-      await page.getByText(/Current profile v2 ·/).waitFor()
+      await page.getByText('Current profile v2',{exact:true}).waitFor()
       await readers.getByRole('tab', {name:/Evidence/}).focus()
       for (const [key, index] of [['ArrowLeft',3], ['ArrowRight',0], ['ArrowRight',1], ['ArrowRight',2], ['End',3], ['Home',0]]) {
         await page.keyboard.press(key)
@@ -201,7 +203,7 @@ for (const viewport of [phone, zoomed]) {
       await panel.getByText('sceptical feedback v1').waitFor()
       await panel.getByText('Earlier research placement').waitFor()
       assert.equal(await panel.getByText(fields.background).count(), 0)
-      await page.getByText(/Current profile v2 ·/).waitFor()
+      await page.getByText('Current profile v2',{exact:true}).waitFor()
       const writes = mutations(requests)
       assert.deepEqual(writes.map(request => request.path), ['/assessments/preview', '/assessments/review-2/run'])
       assert.equal(writes[0].payload.kind, kind)

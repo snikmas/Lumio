@@ -2,7 +2,7 @@
 
 import type {z} from 'zod/v4'
 import * as responses from '@/lib/response-schemas'
-import {useNotice} from "../lib/use-notice"
+import {documentFormats, documentUploadError} from '@/lib/document-upload'
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
 import {useCallback, useEffect, useRef, useState, type ReactNode, type RefObject} from 'react'
@@ -160,9 +160,12 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
     entry.entry_type !== 'draft' && entry.document_id === selection.file.document_id,
   )
 
+  const emptyLibrary = entries?.length === 0 && !search && !readError
+  const en = currentLanguage() === 'en'
+  const storageNote = en ? 'Files stay on this device. You choose which applications use them.' : '文件保存在本机。由你选择哪些申请可以使用这些文件。'
   return <div className={`page-content ${styles.workspace}`}>
     <header className={`page-heading ${styles.heading}`}>
-      <div><h1>{t("文档库")}</h1><p>{t("上传的原件、写作文稿和已保存的导出文件都在这里。")}</p></div>
+      <h1>{t("文档库")}</h1>
       <button ref={uploadHeadingTrigger} className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
         onClick={event => openUpload(event.currentTarget)}><Upload size={16} aria-hidden="true"/>{t("上传文档")}</button>
     </header>
@@ -175,19 +178,12 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
     </section>}
     <div className={styles.columns}>
     <aside className={styles.sourceSidebar}>
-      <section>
-        <h2>{t("文档")}</h2>
-        <p>{currentLanguage() === 'en' ? 'Upload once and choose which applications use each file.' : '上传一次，再选择每份文件要用于哪份申请。'}</p>
-        {uploadOpen && <UploadForm workspace={w} input={uploadInput} onCancel={cancelUpload} onStored={file => {
-          refreshLibrary()
-          if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
-        }}/>}
-      </section>
-      <section>
-        <h2>{currentLanguage() === 'en' ? 'Your facts stay yours' : '你的资料由你掌控'}</h2>
-        <p>{currentLanguage() === 'en' ? 'Files are stored locally. Linking a file does not verify its contents or silently change confirmed profile facts.' : '文件保存在本机。关联文件不会验证内容，也不会自动修改已确认的个人资料。'}</p>
-        <p>{currentLanguage() === 'en' ? 'Automatic fact extraction and suggestions are not connected in this workspace.' : '此工作台尚未接入自动资料提取和建议功能。'}</p>
-      </section>
+      {uploadOpen && <UploadForm workspace={w} input={uploadInput} onCancel={cancelUpload} onStored={file => {
+        refreshLibrary()
+        if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
+      }}/>}
+      {!emptyLibrary && !uploadOpen && <p>{storageNote}</p>}
+      <p>{en ? 'Linking a file won’t verify it or change your profile.' : '关联文件不会验证内容，也不会修改你的个人资料。'}</p>
     </aside>
     <div className={styles.libraryColumn}>
     {(entries?.length || query) ? <div className="document-toolbar">
@@ -217,9 +213,9 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
       <h2>{currentLanguage() === 'en' ? 'No matching documents' : '没有匹配的文档'}</h2>
       <p>{currentLanguage() === 'en' ? 'Try a different name, or clear the search to see everything saved here.' : '换一个名称，或清除搜索以查看这里保存的全部内容。'}</p>
     </div>}
-    {entries && !entries.length && !search && !readError && <LibraryIntro library="documents"
+    {emptyLibrary && <LibraryIntro library="documents"
       title={currentLanguage() === 'en' ? 'Your library is empty' : '文档库为空'}
-      description={currentLanguage() === 'en' ? 'Upload a transcript or save a draft in Writing. You choose which files to link to each application.' : '上传成绩单或保存写作文稿后，再选择要关联到每份申请的文件。'}>
+      description={storageNote}>
       {onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
     </LibraryIntro>}
     {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label={t("文档库分页")}>
@@ -246,13 +242,14 @@ function UploadForm({workspace: w, input, onStored, onCancel}: {
   const [file, setFile] = useState<File | null>(null)
   const [kind, setKind] = useState('other')
   const [stored, setStored] = useState(false)
-  const [validationError, setValidationError] = useNotice()
+  const [checked, setChecked] = useState(false)
+  const validationError = file && checked ? documentUploadError(file) : ''
   const blocked = w.busy || w.uncertain
 
   function submit() {
     if (!file || blocked) return
-    if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || file.size === 0 || file.size > MAX_PREVIEW_BYTES) {
-      setValidationError("请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。")
+    if (documentUploadError(file)) {
+      setChecked(true)
       return
     }
     const actionId = crypto.randomUUID()
@@ -272,13 +269,15 @@ function UploadForm({workspace: w, input, onStored, onCancel}: {
   return <form id="document-upload" className={`preparation-form ${styles.upload}`}
     onSubmit={event => {event.preventDefault(); submit()}}>
     <p className={`section-description ${styles.uploadNote}`}>{currentLanguage() === 'en'
-      ? 'Uploading keeps an original in local Documents, even if you decline or stop a later review. Backups may retain copies. Model review requires separate permission; removing a chat selection does not delete the original.'
-      : '上传会将原件保存在本机文档库，即使你拒绝或停止后续审阅，原件仍会保留；备份也可能保留副本。模型审阅需要单独授权，移除对话中的选择不会删除原件。'}</p>
-    <label>{t("选择文档")} <small>{t("PDF / DOCX / JPEG / PNG，最多 20 MiB")}</small>
+      ? 'AI review needs separate permission. Declining or stopping a review, or removing a chat selection, leaves the original in local Documents. Backups may retain copies.'
+      : 'AI 审阅需要单独授权。拒绝或停止审阅、取消对话中的文件选择后，原件仍保存在本机文档库。备份也可能保留副本。'}</p>
+    <label><small id="document-formats">{t("PDF / DOCX / JPEG / PNG，最多 20 MiB")}</small>
       <span className={styles.fileChooser}>
         <span>{t("选择文件")}</span><span className={styles.chosenName}>{file?.name || t("尚未选择文件")}</span>
-        <input ref={input} type="file" required accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={blocked}
-          onChange={event => {setFile(event.target.files?.[0] || null); setStored(false); setValidationError('')}}/>
+        <input ref={input} type="file" required accept={documentFormats} disabled={blocked}
+          aria-label={t("选择文件")} aria-invalid={Boolean(validationError)}
+          aria-describedby={validationError ? 'document-formats document-error' : 'document-formats'}
+          onChange={event => {setFile(event.target.files?.[0] || null); setStored(false); setChecked(false)}}/>
       </span>
     </label>
     <label>{t("文档类型")}<select value={kind} disabled={blocked} onChange={event => setKind(event.target.value)}>
@@ -288,9 +287,9 @@ function UploadForm({workspace: w, input, onStored, onCancel}: {
     <button type="button" className="outline-button" disabled={blocked} onClick={onCancel}>
       {currentLanguage() === 'en' ? 'Cancel upload' : '取消上传'}
     </button>
-    {validationError && <p className={styles.uploadNote} role="alert">{validationError}</p>}
+    {validationError && <p id="document-error" className={styles.uploadNote} role="alert">{validationError}</p>}
     {stored && <p className={`section-description ${styles.uploadNote}`} role="status">{t("原件已保存。")}</p>}
-    <p className={`section-description ${styles.uploadNote}`}>{t("原件保存在本机文档库，不会提交给学校。保存后可预览、下载，或手动关联到申请。上传和关联不验证材料是否满足申请要求。")}</p>
+    <p className={`section-description ${styles.uploadNote}`}>{currentLanguage() === 'en' ? 'Saving won’t submit this file to a university. Check each programme’s requirements.' : '保存文件不会提交给学校。请核对各项目的材料要求。'}</p>
   </form>
 }
 

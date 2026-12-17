@@ -152,6 +152,13 @@ function writingRoutes() {
   }
 }
 
+async function newDraftFromEmptyLibrary(page) {
+  await textbox(page,'Draft title').waitFor()
+  await page.getByRole('region', {name:'Drafts', exact:true}).waitFor({state:'detached'})
+  await page.getByText('More', {exact:true}).press('Enter')
+  await button(page, 'New draft').press('Enter')
+}
+
 async function openPrompt(page) {
   const tab = page.getByRole('tab', {name: 'Review', exact: true})
   await tab.press('Home')
@@ -163,7 +170,7 @@ for (const width of [1440, 390]) {
     await withReviewFixture(async (page, {requests, reload}) => {
       const content = textbox(page, 'Draft content')
       const meta = page.getByTestId('writing-draft-meta')
-      await button(page, 'New draft').press('Enter')
+      await newDraftFromEmptyLibrary(page)
       await textbox(page, 'Draft title').fill(title)
       await content.fill(original)
       await meta.filter({hasText: 'Version 1'}).waitFor()
@@ -176,9 +183,9 @@ for (const width of [1440, 390]) {
       await textbox(page, 'Official source URL (optional)').fill(brief.source_url)
       await fits(page)
       await page.keyboard.press('Tab')
-      assert.ok(await button(page, 'Save writing brief').evaluate(node => node === document.activeElement))
+      assert.ok(await button(page, 'Save prompt').evaluate(node => node === document.activeElement))
       await page.keyboard.press('Enter')
-      await heading(page, 'Official prompt · brief v1').waitFor()
+      await heading(page, 'Prompt v1').waitFor()
       assert.equal(await meta.textContent(), 'Version 1')
       assert.equal(await content.textContent(), original)
       await content.fill(revision)
@@ -200,7 +207,7 @@ for (const width of [1440, 390]) {
       assert.equal(await textbox(page, 'Draft title').inputValue(), title)
       assert.equal(await content.textContent(), revision)
       await openPrompt(page)
-      await heading(page, 'Official prompt · brief v1').waitFor()
+      await heading(page, 'Prompt v1').waitFor()
       assert.equal(await textbox(page, 'Target label (required)').inputValue(), brief.target_label)
       assert.equal(await textbox(page, 'Exact official prompt').inputValue(), brief.prompt)
       assert.equal(await textbox(page, 'Official source URL (optional)').inputValue(), brief.source_url)
@@ -225,11 +232,11 @@ for (const width of [1440, 320]) {
     const routeWriting = writingRoutes()
     let loseResponse = width === 320
     await withReviewFixture(async (page, {requests, reload}) => {
-      await button(page, 'New draft').click()
+      await newDraftFromEmptyLibrary(page)
       const field = textbox(page, 'Draft title')
       await field.fill(title)
-      await button(page, 'Start with a prompt').press('Enter')
-      const panel = page.getByRole('dialog', {name: 'Start with a prompt'})
+      await button(page, 'Add a prompt').press('Enter')
+      const panel = page.getByRole('dialog', {name: 'Add a prompt'})
       const create = button(panel, 'Save prompt and create draft')
       assert.equal(await textbox(panel, 'Draft title').inputValue(), title)
       assert.ok(await create.isDisabled())
@@ -295,7 +302,7 @@ for (const width of [1440, 320]) {
 
 test('New draft focuses the title once and respects the next keyboard selection', options, async () => {
   await withReviewFixture(async (page, {requests}) => {
-    const start = button(page, 'Start with a prompt')
+    const start = button(page, 'Add a prompt')
     await start.evaluate(button => {
       const workspace = button.closest('[data-view]')
       const observer = new MutationObserver(() => {
@@ -306,22 +313,22 @@ test('New draft focuses the title once and respects the next keyboard selection'
       })
       observer.observe(workspace, {attributes: true, attributeFilter: ['data-view']})
     })
-    await button(page, 'New draft').click()
+    await newDraftFromEmptyLibrary(page)
     const field = textbox(page, 'Draft title')
     assert.ok(await field.evaluate(node => node === window.initialDraftFocus))
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     assert.ok(await start.evaluate(node => node === document.activeElement))
     await page.keyboard.press('Enter')
-    await page.getByRole('dialog', {name: 'Start with a prompt'}).waitFor()
+    await page.getByRole('dialog', {name: 'Add a prompt'}).waitFor()
     assert.deepEqual(requests.filter(item => item.method !== 'GET'), [])
   }, {hash: 'writing', intercept: writingRoutes()})
 })
 
 test('Closing an unfinished prompt asks before discarding and leaves the paper unchanged', options, async () => {
   await withReviewFixture(async (page, {requests}) => {
-    await button(page, 'New draft').click()
-    await button(page, 'Start with a prompt').press('Enter')
-    const panel = page.getByRole('dialog', {name:'Start with a prompt'})
+    await newDraftFromEmptyLibrary(page)
+    await button(page, 'Add a prompt').press('Enter')
+    const panel = page.getByRole('dialog', {name:'Add a prompt'})
     await textbox(panel, 'Draft title').fill(title)
     await textbox(panel, 'Exact official prompt').fill(brief.prompt)
     page.once('dialog', dialog => dialog.dismiss())
@@ -337,10 +344,10 @@ test('Closing an unfinished prompt asks before discarding and leaves the paper u
 })
 
 async function startPrompt(page) {
-  await button(page, 'New draft').click()
+  await newDraftFromEmptyLibrary(page)
   await textbox(page, 'Draft title').fill('Initial')
-  await button(page, 'Start with a prompt').click()
-  const panel = page.getByRole('dialog', {name: 'Start with a prompt'})
+  await button(page, 'Add a prompt').click()
+  const panel = page.getByRole('dialog', {name: 'Add a prompt'})
   await textbox(panel, 'Draft title').fill(title)
   await textbox(panel, 'Target label (required)').fill(brief.target_label)
   await textbox(panel, 'Exact official prompt').fill(brief.prompt)
@@ -448,9 +455,9 @@ test('A rejected global retry restores an unsaved prompt even when the paper sta
   const routeWriting = writingRoutes()
   let attempts = 0
   await withReviewFixture(async (page, {requests}) => {
-    await button(page, 'New draft').click()
-    await button(page, 'Start with a prompt').click()
-    const panel = page.getByRole('dialog', {name: 'Start with a prompt'})
+    await newDraftFromEmptyLibrary(page)
+    await button(page, 'Add a prompt').click()
+    const panel = page.getByRole('dialog', {name: 'Add a prompt'})
     await textbox(panel, 'Draft title').fill(title)
     await textbox(panel, 'Target label (required)').fill(brief.target_label)
     await textbox(panel, 'Exact official prompt').fill(brief.prompt)
@@ -503,6 +510,7 @@ test('Profile scores and languages open the shared note directly and keep the sa
     await button(page,'Confirm and save profile').click()
     await button(page,'Return to profile').click()
     await page.getByRole('region',{name:'Test scores'}).getByText('IELTS 7.5 in November 2026').waitFor()
+    assert.ok(await button(page,'Edit Test scores').evaluate(node=>node===document.activeElement))
     await button(page,'Edit Languages').click()
     assert.equal(await notes.inputValue(),'IELTS 7.5 in November 2026')
     assert.equal(requests.filter(item => item.method !== 'GET').length,1)
@@ -529,7 +537,7 @@ for (const language of ['en', 'zh-CN']) {
       await button(page,en?'Preview assessment':'预览评估').waitFor()
       await page.locator('.mobile-menu').click()
       await button(page,en?'Writing':'写作').click()
-      await button(page,en?'Start with a prompt':'先添加写作要求').click()
+      await button(page,en?'Add a prompt':'添加写作要求').click()
       await page.getByRole('radio',{name:/Tideline Institute.*September 2027/}).waitFor()
       await page.getByRole('radio',{name:/Second College.*January 2028/}).check()
       await textbox(page,en?'Exact official prompt':'官方题目原文').waitFor()

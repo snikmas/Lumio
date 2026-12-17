@@ -106,7 +106,7 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide, onFun
       }}>{step ? (en ? 'Back' : '返回') : (en ? 'Skip' : '跳过')}</button>
     </div>
     {!step && <>
-      <p>{en ? 'Compare programmes and save your favourites. No documents needed.' : '比较项目并收藏心仪的选择。无需先上传文档。'}</p>
+      <p>{en ? 'No documents needed.' : '无需上传文档。'}</p>
       <div className={styles.choices}>
         <button className={styles.primary} onClick={() => setStep('destination')}>
           <Compass size={16} aria-hidden/>{en ? 'I have a country in mind' : '我有目标国家'}

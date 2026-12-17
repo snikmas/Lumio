@@ -56,6 +56,9 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     }
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
     await page.goto(origin+'/#writing')
+    await page.getByRole('textbox',{name:'Draft title',exact:true}).waitFor()
+    await page.getByRole('region',{name:'Drafts',exact:true}).waitFor({state:'detached'})
+    await page.getByText('More',{exact:true}).press('Enter')
     const newDraft=button(page,/^(New draft|新文稿)$/)
     await newDraft.waitFor()
     assert.equal(await newDraft.count(),1)
@@ -82,10 +85,31 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
   },{width,intercept:async(route,url)=>{
     if(url.pathname!='/api/writing')return false
-    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,data:{entries:[],total_count:0,offset:0,limit:20}})})
+    await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({ok:true,data:{entries:[],total_count:0,next_offset:null,offset:0,limit:20}})})
     return true
   }})
 })
+
+async function populatedStudio(route,url){
+  if(route.request().method()!=='GET')return false
+  if(url.pathname==='/api/profile'){
+    await route.fulfill({json:{ok:true,data:{version:1,documents:[],fields:{
+      education:'Synthetic school',background:'',budget:null,degree_goal:'master',subject_goal:'Statistics',
+      destinations:['China'],intake_goal:'2027',study_preferences:'',
+    }}}})
+    return true
+  }
+  const draft={draft_id:'808e5d54-6fa8-4d97-ab10-000000000001',title:'Synthetic draft',version:1}
+  if(url.pathname==='/api/writing/'+draft.draft_id){
+    await route.fulfill({json:{ok:true,data:{...draft,text:'A local example.',proposal:null,brief:null,brief_version:0,
+      versions:[{version:1,kind:'original',created_at:'2026-12-12T10:00:00Z',proposal_id:null}]}}})
+    return true
+  }
+  if(!['/api/writing','/api/assessments'].includes(url.pathname))return false
+  const entries=url.pathname==='/api/writing'?[draft]:[]
+  await route.fulfill({json:{ok:true,data:{entries,total_count:entries.length,next_offset:null}}})
+  return true
+}
 
 test('approved workspace layouts keep controls and rails in the served desktop shell',options,async()=>{
   await withReviewFixture(async(page,{requests})=>{
@@ -126,6 +150,9 @@ test('approved workspace layouts keep controls and rails in the served desktop s
 
     await page.goto(origin+'/#writing')
     const paper=main.getByRole('textbox',{name:'Draft content'})
+    await button(main,'Open draft: Synthetic draft').click()
+    await heading('Local checks').waitFor()
+    await heading('Versions').waitFor()
     await rightOf(main.getByRole('region',{name:'Drafts',exact:true}),main.getByRole('textbox',{name:'Draft title'}))
     await rightOf(paper,main.getByRole('region',{name:'Checks and versions'}))
 
@@ -171,11 +198,7 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     await button(main,'All chapters').click()
     await heading('The application guide').waitFor()
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
-  },{width:1440,intercept:async(route,url)=>{
-    if(route.request().method()!=='GET'||!['/api/writing','/api/assessments'].includes(url.pathname))return false
-    await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
-    return true
-  }})
+  },{width:1440,intercept:populatedStudio})
 })
 
 test('the five studio pages use the approved 810px layout and keep navigation reachable',options,async()=>{
@@ -250,11 +273,7 @@ test('the five studio pages use the approved 810px layout and keep navigation re
     const last=await button(main,/After you apply/).boundingBox()
     assert.ok((await main.getByRole('complementary').boundingBox()).y>=last.y+last.height)
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
-  },{width:810,intercept:async(route,url)=>{
-    if(!['/api/writing','/api/assessments'].includes(url.pathname))return false
-    await route.fulfill({json:{ok:true,data:{entries:[],total_count:0,next_offset:null}}})
-    return true
-  }})
+  },{width:810,intercept:populatedStudio})
 })
 
 for(const language of ['en','zh-CN'])test(`Mobile drawers keep one current primary destination in ${language}`,options,async()=>{
@@ -600,4 +619,30 @@ test('Deadline reminders name and open the application plan',options,async()=>{
     await page.getByRole('heading',{name:'Application plan',exact:true}).waitFor()
     assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
   },{hash:'explore/universities'})
+})
+
+for(const language of ['en','zh-CN']) test('Settings state the scope of each action once at phone width in '+language,options,async()=>{
+  const en=language==='en'
+  await withReviewFixture(async(page,{requests})=>{
+    const main=page.getByRole('main')
+    const fits=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    const text=async(english,chinese)=>main.getByText(en?english:chinese,{exact:true}).waitFor()
+    await text('This changes the interface in this browser. Files and drafts keep their original language.','仅改变本浏览器的界面语言，文件和文稿保留原文。')
+    await main.getByText(en?/Backups and providers may retain copies/:/备份和服务商可能保留副本/).waitFor()
+    await fits()
+    await button(main,en?'Agent preferences':'助手偏好').click()
+    await text('Existing chats keep their model and permissions.','已有对话保留原模型和授权。')
+    assert.equal(await main.locator('#ai-model').getAttribute('aria-describedby'),'model-scope')
+    await fits()
+    await button(main,en?'Notifications':'通知').click()
+    await text('No deadline reminders','没有截止提醒')
+    await text('Watch a saved course or confirm a deadline in Plan.','关注已收藏的课程，或在申请计划中确认截止日期。')
+    await text('Replies won’t change your application status or authorize actions.','回复不会自动更改申请状态或授权操作。')
+    await fits()
+    await button(main,en?'Help & feedback':'帮助与反馈').click()
+    await text('Feedback is copied only. Your draft stays here until you reload or close this tab.','此表单只会复制反馈。刷新或关闭此标签页后，反馈草稿会清空。')
+    assert.ok(await button(main,en?'Copy feedback':'复制反馈').isDisabled())
+    await fits()
+    assert.deepEqual(requests.filter(row=>row.method!=='GET'),[])
+  },{language,width:390,hash:'settings'})
 })

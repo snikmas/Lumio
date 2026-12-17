@@ -7,7 +7,13 @@ const english = require('../lib/messages.en.json')
 const origin = process.env.JINGDONG_DOCUMENTS_QA_URL
 const options = {skip: !origin, timeout: 45_000}
 const button = (view, name) => view.getByRole('button', {name, exact: true})
-const nav = (page, name) => name==='文档'?page.getByRole('navigation',{name:'Profile sections'}).getByRole('button',{name:'Documents',exact:true}):button(page.getByRole('navigation', {name: '主导航'}), name)
+const nav = (page, name, language = 'zh-CN') => {
+  const en = language === 'en'
+  if (name === '文档') return button(page.getByRole('navigation', {name: en ? 'Profile sections' : '个人资料分区'}), en ? 'Documents' : '文档')
+  const labels = en ? {'首页': 'Home', '我的资料': 'Profile', '申请': 'My applications'} : {'申请': '查看我的申请'}
+  return button(page.getByRole('navigation', {name: en ? 'Main navigation' : '主导航'}), labels[name] || name)
+}
+const uploadInput = page => page.locator('#document-upload input[type=file]')
 const original = {entry_type: 'original', document_id: '2a5be909-18bc-4773-8c62-000000000801',
   filename: 'synthetic-original.pdf', display_name: '成绩单原件', version: 1, metadata_version: 1,
   kind: 'transcript', size: 32, application_ids: []}
@@ -96,10 +102,16 @@ async function fixture(run, {entries = [original, exported], language = 'zh-CN',
       return base.handle(route)
     })
     const page = await context.newPage(); page.setDefaultTimeout(8000)
-    await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 60000}); await page.getByText(copy('离线样例'), {exact: true}).waitFor()
-    if (!home) await button(page.getByRole('navigation', {name: copy('主导航')}), language === 'en' ? 'About you' : '我的资料').click()
+    const errors = []
+    page.on('pageerror', error => errors.push(error.message))
+    await page.goto(origin, {waitUntil: 'domcontentloaded', timeout: 60000})
+    await page.getByRole('combobox', {name: language === 'en' ? 'Active application' : '当前申请', exact: true}).waitFor()
+    assert.ok(base.requests.some(request => request.path === '/bootstrap'))
+    await button(page, language === 'en' ? 'Minimize Wren' : '收起 小渡 助手').click()
+    if (!home) await nav(page, '我的资料', language).click()
     await run(page, {...state, failures, copy, controls: state, chat})
     assert.deepEqual(base.unexpected, [])
+    assert.deepEqual(errors, [])
   } finally {await browser.close()}
 }
 
@@ -143,7 +155,7 @@ test('application handoff retains its target through upload and requires explici
   const target = page.getByRole('region', {name: '材料关联目标', exact: true})
   await target.waitFor()
   assert.equal(await target.getByText(/MSc Tidal Engineering/).count(), 1)
-  await page.locator('input[type=file]').setInputFiles({name: 'synthetic-handoff.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 Synthetic')})
+  await uploadInput(page).setInputFiles({name: 'synthetic-handoff.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 Synthetic')})
   await button(page, '保存本地原件').click()
   const dialog = page.getByRole('dialog', {name: '关联到申请', exact: true})
   await dialog.waitFor()
@@ -158,20 +170,33 @@ test('application handoff retains its target through upload and requires explici
   assert.equal(await target.count(), 0, 'ordinary navigation must not restore a consumed target')
 }))
 
-test('empty upload controls use Chinese copy and reject an invalid file before posting', options, async () => fixture(async (page, state) => {
-  await nav(page, '文档').click(); await button(page, '上传文档').click()
-  await page.getByText('尚未选择文件', {exact: true}).waitFor()
-  await page.locator('input[type=file]').setInputFiles({name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('Synthetic')})
-  await button(page, '保存本地原件').click()
-  await page.getByRole('alert').filter({hasText: '请选择非空的 PDF'}).waitFor()
-  assert.equal(state.writes.length, 0)
-  await button(page, '开始写作').click()
-  await page.getByRole('heading', {name: 'Your writing', exact: true}).waitFor()
-}, {entries: []}))
+for (const language of ['en', 'zh-CN']) for (const width of [390, 1440]) {
+  test(`empty upload controls reject invalid and empty files before posting (${language}, ${width}px)`, options, async () => fixture(async (page, state) => {
+    const {copy} = state, en = language === 'en'
+    await page.setViewportSize({width, height: 780})
+    await nav(page, '文档', language).click()
+    await page.getByRole('heading', {name: en ? 'Your library is empty' : '文档库为空', exact: true}).waitFor()
+    await button(page, copy('上传文档')).click()
+    await page.getByText(copy('尚未选择文件'), {exact: true}).waitFor()
+    const input = uploadInput(page)
+    const save = button(page, copy('保存本地原件'))
+    assert.ok(await save.isDisabled())
+    await input.setInputFiles({name: 'invalid.txt', mimeType: 'text/plain', buffer: Buffer.from('Synthetic')})
+    await save.click()
+    await page.getByRole('alert').filter({hasText: en ? 'TXT files aren’t supported.' : '不支持 TXT 文件。'}).waitFor()
+    await input.setInputFiles({name: 'empty.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(0)})
+    await save.click()
+    await page.getByRole('alert').filter({hasText: en ? 'This file is empty.' : '文件为空。'}).waitFor()
+    assert.equal(state.writes.length, 0)
+    await button(page, copy('开始写作')).click()
+    await page.getByRole('heading', {name: en ? 'Statements' : '申请文稿', exact: true}).waitFor()
+    assert.equal(state.writes.length, 0)
+  }, {entries: [], language}))
+}
 
 async function chooserIsVisible(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-  const geometry = await page.locator('input[type=file]').evaluate(input => {
+  const geometry = await uploadInput(page).evaluate(input => {
     const box = input.parentElement.getBoundingClientRect()
     const top = document.querySelector('main .topbar').getBoundingClientRect().bottom
     const chrome = [...document.querySelectorAll('.sidebar, .workspace-shell > button[aria-controls="agent-chat-panel"]')]
@@ -194,13 +219,14 @@ const pdf = {name: 'synthetic-selected.pdf', mimeType: 'application/pdf', buffer
 
 for (const viewport of [{width: 390, height: 780}, {width: 320, height: 640}]) {
   for (const entries of [[], populatedLibrary]) {
-    test(`upload opens before ${entries.length} files, focuses once and cancels to either trigger at ${viewport.width}px`, options, async () => fixture(async (page, state) => {
+    test(`upload opens before ${entries.length} files, focuses once and returns to the trigger after pointer or keyboard activation at ${viewport.width}px`, options, async () => fixture(async (page, state) => {
       await page.setViewportSize(viewport)
       await nav(page, '文档').click()
-      for (const name of ['上传文档', '上传一份文档']) {
-        const trigger = button(page, name)
-        await trigger.click()
-        const input = page.locator('input[type=file]')
+      const trigger = button(page, '上传文档')
+      assert.equal(await page.locator('button[aria-controls="document-upload"]').count(), 1)
+      for (const activate of [() => trigger.click(), () => trigger.press('Enter')]) {
+        await activate()
+        const input = uploadInput(page)
         await chooserIsVisible(page)
         assert.equal(await input.count(), 1)
         await input.evaluate(node => node.dispatchEvent(new Event('cancel', {bubbles: true})))
@@ -210,7 +236,7 @@ for (const viewport of [{width: 390, height: 780}, {width: 320, height: 640}]) {
         assert.equal(await page.getByRole('combobox', {name: '文档类型', exact: true}).evaluate(node => node === document.activeElement), true)
         await page.keyboard.press('Shift+Tab')
         await chooserIsVisible(page)
-        await trigger.click()
+        await activate()
         assert.equal(await input.count(), 1, 'a second activation must not toggle away selected work')
         await button(page, '取消上传').click()
         assert.equal(await input.count(), 0)
@@ -230,7 +256,8 @@ for (const language of ['en', 'zh-CN']) {
     await current.selectOption({label: await current.locator('option').filter({hasText: 'MSc Materials Design'}).innerText()})
     await page.setViewportSize({width: 390, height: 780})
     controls.libraryFailures = 1
-    await button(page, language === 'en' ? 'Add documents' : '添加文档').click()
+    const knowledge = page.getByRole('region', {name: language === 'en' ? 'Knowledge library' : '资料库', exact: true})
+    await button(knowledge, copy('文档')).click()
     const target = page.getByRole('region', {name: copy('材料关联目标'), exact: true})
     await target.getByText(/MSc Materials Design/).waitFor()
     await page.getByRole('alert').filter({hasText: copy('无法读取文档库。')}).waitFor()
@@ -243,7 +270,7 @@ for (const language of ['en', 'zh-CN']) {
     assert.equal(await headingTrigger.evaluate(node => node === document.activeElement), true)
     assert.equal(await target.isVisible(), true)
     await headingTrigger.click()
-    const input = page.locator('input[type=file]')
+    const input = uploadInput(page)
     await input.setInputFiles(pdf)
     const kind = page.getByRole('combobox', {name: copy('文档类型'), exact: true})
     await kind.selectOption('transcript')
@@ -276,19 +303,21 @@ for (const language of ['en', 'zh-CN']) {
     assert.equal(state.chat.selected_application_id, firstApplication.application.application_id)
     assert.equal(state.chat.cloud_consent, true)
     assert.deepEqual(state.base.requests.filter(item => item.method !== 'GET'), [], 'handoff, retry and upload cannot mutate chat A')
-    await button(page.getByRole('navigation', {name: copy('主导航')}), language === 'en' ? 'Today' : '首页').click()
+    await button(page, copy('切换侧栏')).click()
+    await nav(page, '首页', language).click()
     await page.setViewportSize({width: 1440, height: 1000})
-    await button(page.getByRole('navigation', {name: copy('主导航')}), language === 'en' ? 'About you' : '我的资料').click()
-    await page.getByRole('navigation', {name: 'Profile sections'}).getByRole('button', {name: 'Documents', exact: true}).click()
+    await nav(page, '我的资料', language).click()
+    await nav(page, '文档', language).click()
+    await page.getByRole('heading', {name: copy('文档库'), exact: true}).waitFor()
     assert.equal(await target.count(), 0, 'ordinary Documents navigation must not restore consumed B')
-    assert.equal(await page.locator('input[type=file]').count(), 0)
+    assert.equal(await uploadInput(page).count(), 0)
   }, {entries: populatedLibrary, language, home: true, retainedChat: true}))
 }
 
 test('pending and uncertain uploads cannot be cancelled or replayed with a new identity', options, async () => fixture(async (page, state) => {
   await nav(page, '文档').click()
   await button(page, '上传文档').click()
-  const input = page.locator('input[type=file]')
+  const input = uploadInput(page)
   await input.setInputFiles(pdf)
   let release
   state.controls.uploadGate = new Promise(resolve => {release = resolve})
@@ -324,7 +353,7 @@ test('a removed scoped application stays unavailable instead of linking to anoth
   await button(page, '申请记录').click()
   await page.getByRole('combobox', {name: '选择申请', exact: true}).selectOption(secondApplication.application.application_id)
   await button(page, '上传文档并关联').click()
-  await page.locator('input[type=file]').setInputFiles(pdf)
+  await uploadInput(page).setInputFiles(pdf)
   state.records.splice(1, 1)
   await button(page, '保存本地原件').click()
   const dialog = page.getByRole('dialog', {name: '关联到申请', exact: true})
@@ -339,18 +368,18 @@ test('a removed scoped application stays unavailable instead of linking to anoth
 test('document source stays a desktop sidebar and moves before files in a dock-narrowed container', options, async () => fixture(async page => {
   await nav(page, '文档').click()
   await button(page, '上传文档').click()
-  const positions = () => page.locator('input[type=file]').evaluate(input => {
+  const positions = () => uploadInput(page).evaluate(input => {
     const source = input.closest('aside').getBoundingClientRect(), library = document.querySelector('[aria-label="文档列表"]').getBoundingClientRect()
     return {source: {x: source.x, y: source.y, bottom: source.bottom}, library: {x: library.x, y: library.y}}
   })
   const desktop = await positions()
   assert.ok(desktop.source.x > desktop.library.x, JSON.stringify(desktop))
   await page.setViewportSize({width: 1200, height: 1000})
-  await button(page, '问小渡').click()
+  await button(page, '打开小渡').click()
   await page.waitForFunction(() => document.querySelector('#agent-chat-panel')?.getAttribute('aria-hidden') === 'false')
   const narrow = await positions()
   assert.ok(narrow.source.bottom <= narrow.library.y, JSON.stringify(narrow))
-  assert.equal(await page.locator('input[type=file]').count(), 1)
+  assert.equal(await uploadInput(page).count(), 1)
 }, {entries: populatedLibrary}))
 
 test('scoped loading never hides or remounts the selected upload form', options, async () => fixture(async (page, state) => {
@@ -365,7 +394,7 @@ test('scoped loading never hides or remounts the selected upload form', options,
     const target = page.getByRole('region', {name: '材料关联目标', exact: true})
     await target.getByText(/MSc Materials Design/).waitFor()
     await chooserIsVisible(page)
-    const input = page.locator('input[type=file]')
+    const input = uploadInput(page)
     await input.setInputFiles(pdf)
     await page.getByRole('combobox', {name: '文档类型', exact: true}).selectOption('transcript')
     release()

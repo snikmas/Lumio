@@ -147,10 +147,10 @@
 .nameBlock {
   min-width: 0;
 }
-.nameBlock .byline {
-  font-size: 12px;
-  color: var(--brand);
-  margin-bottom: 8px;
+.wrap .consentNote {
+  font-size: 13px;
+  color: var(--ink2);
+  margin-top: 8px;
 }
 .nameBlock h2 {
   font: 550 25px/1.2 var(--display-font);

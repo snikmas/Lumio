@@ -60,7 +60,7 @@ async function scenario(run,{lostChat=false,lostReview=false}={}){
     const mount=async()=>{
       await page.goto('https://wren-audit.example.invalid/#documents')
       await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script})
-      await page.getByRole('heading',{name:'Documents',exact:true}).waitFor()
+      await page.getByRole('heading',{name:'Document library',exact:true}).waitFor()
     }
     const open=async()=>{
       await page.getByRole('button',{name:'Open Wren',exact:true}).click()

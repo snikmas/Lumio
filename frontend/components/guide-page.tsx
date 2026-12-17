@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react'
 import {createPortal} from 'react-dom'
-import {ArrowLeft, ArrowRight} from 'lucide-react'
+import {ArrowLeft, ArrowRight, ChevronDown} from 'lucide-react'
 import type {Workspace} from '@/lib/use-workspace'
 import type {OpenApplication, WorkspacePage} from '@/lib/use-workspace-navigation'
 import {startUniversityBrowse, useCatalogueViewState} from '@/lib/catalogue-view-state'
@@ -35,8 +35,7 @@ function GuideRail({onAsk}:{onAsk:()=>void}) {
   const en = currentLanguage() === 'en'
   return <aside className={styles.rail}>
     <section className={styles.wren}>
-      <h2><CompanionArt/>{en?'Need help choosing?':'需要帮助选择章节？'}</h2>
-      <button onClick={onAsk}>{en?'Ask where to start':'询问从哪里开始'} <ArrowRight size={13} aria-hidden="true"/></button>
+      <button onClick={onAsk}><CompanionArt/>{en?'Ask Wren where to start':'问小渡从哪里开始'} <ArrowRight size={13} aria-hidden="true"/></button>
     </section>
   </aside>
 }
@@ -68,6 +67,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
   const sectionCount = filtered.reduce((sum, chapter) => sum + chapter.sections.length, 0)
   const [selected,setSelected]=useState<ChapterId|null>(initialChapter ?? null)
   const [storageBlocked,setStorageBlocked]=useState(false)
+  const [contentsOpen,setContentsOpen]=useState(false)
   const listRef=useRef<HTMLDivElement>(null)
   const headingRef=useRef<HTMLHeadingElement>(null)
   const headingAction=useRef<'focus'|'scroll'|null>(null)
@@ -84,6 +84,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
   },[selected])
   function select(id:ChapterId|null,action:'focus'|'scroll'='focus') {
     headingAction.current=action
+    setContentsOpen(false)
     setSelected(id)
     try {
       if(id)sessionStorage.setItem('lumio-guide-stage',id)
@@ -149,7 +150,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
         <div className={styles.index}>
           <label className={styles.search}>
             <span className="sr-only">{en ? 'Search all chapters' : '搜索全部章节'}</span>
-            <input type="search" value={query} placeholder={en ? 'Search topics and chapter text' : '搜索主题和章节正文'}
+            <input type="search" value={query} placeholder={en ? 'Search guide' : '搜索指南'}
               onChange={event => setQuery(event.target.value)}
               onKeyDown={event => {
                 if (event.nativeEvent.isComposing) return
@@ -164,10 +165,9 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
             <span className={styles.num}>{numberOf(chapters.indexOf(item))}</span>
             <ChapterCover id={item.id}/>
             <span>
-              <span className={styles.title}>{item.title}</span>
+              <span className={styles.title}>{item.title} <ArrowRight className={styles.open} size={14} aria-hidden="true"/></span>
               <span className={styles.description}>{item.description}</span>
             </span>
-            <span className={styles.open}>{en?'Open':'打开'} <ArrowRight aria-hidden="true"/></span>
           </button>)}
         </div>
           {!filtered.length && <p role="status">{en ? 'No matching chapters. Try another word.' : '没有匹配的章节，请尝试其他关键词。'}</p>}
@@ -195,7 +195,11 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
         </article>
         <aside className={styles.contents} aria-label={en?'On this page':'本章目录'}>
           <h2>{en?'On this page':'本章目录'}</h2>
-          <ol>{chapter.sections.map((section,index)=><li key={section.title}>
+          <button type="button" className={styles.contentsToggle} aria-controls="guide-contents" aria-expanded={contentsOpen}
+            onClick={() => setContentsOpen(open => !open)}>
+            {en ? 'On this page' : '本章目录'}<ChevronDown size={15} aria-hidden="true"/>
+          </button>
+          <ol id="guide-contents">{chapter.sections.map((section,index)=><li key={section.title}>
             <a href={`#guide-${chapter.id}-${index}`} onClick={event=>{
               event.preventDefault()
               const target=document.getElementById(`guide-${chapter.id}-${index}`)

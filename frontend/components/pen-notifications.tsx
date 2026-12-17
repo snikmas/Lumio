@@ -18,9 +18,7 @@ export default function PenNotifications({notifications: n, onOpen}: {
   return <>
     <section className={styles.review}>
       <header>
-        <p className={styles.eyebrow}>{en ? 'what needs your attention' : '需要留意的事项'}</p>
         <h1>{en ? 'Notifications' : '通知'}</h1>
-        <p>{en ? 'Deadline reminders for the opportunities and applications you watch.' : '你关注的机会和申请的截止提醒。'}</p>
       </header>
       {n.readError && <div role="alert" className="connection-notice">
         {en ? 'Could not load notifications.' : '无法读取通知。'}
@@ -31,7 +29,7 @@ export default function PenNotifications({notifications: n, onOpen}: {
       {inbox && !n.readError && inbox.items.length === 0 && <div className={styles.empty}>
         <Bell size={32} aria-hidden="true"/>
         <h2>{en ? 'No deadline reminders' : '没有截止提醒'}</h2>
-        <p>{en ? 'Watch a saved course or confirm an application deadline to receive reminders here.' : '关注收藏的课程或确认申请截止日期，即可在此接收提醒。'}</p>
+        <p>{en ? 'Watch a saved course or confirm a deadline in Plan.' : '关注已收藏的课程，或在申请计划中确认截止日期。'}</p>
       </div>}
       {inbox && !n.readError && inbox.items.map(item => {
         const title = item.title.split(' · ').map(label).join(' · ')

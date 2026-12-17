@@ -42,7 +42,7 @@ import {DeadlineNotificationsButton,SavedDeadlineWatch} from './deadline-notific
 import FundingTracker from './funding-tracker'
 
 const settingsSections:{value:string;label:string;zh:string;icon:typeof House}[] = [
-  {value:'',label:'Settings',zh:'设置',icon:Settings2},
+  {value:'',label:'General',zh:'常规',icon:Settings2},
   {value:'agent',label:'Agent preferences',zh:'助手偏好',icon:SlidersHorizontal},
   {value:'notifications',label:'Notifications',zh:'通知',icon:Bell},
   {value:'help',label:'Help & feedback',zh:'帮助与反馈',icon:BookOpen},
@@ -182,7 +182,7 @@ export default function ApplicationWorkspace() {
   useEffect(()=>{
     if(!focusRequest)return
     const frame=requestAnimationFrame(()=>{
-      const target=focusRequest.target==='models'?document.getElementById('settings-models'):mainRef.current?.querySelector<HTMLElement>('input[type="search"]')
+      const target=focusRequest.target==='models'?document.getElementById('settings-models'):mainRef.current?.querySelector<HTMLElement>('input[data-catalogue-search]')
       if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
     })
     return()=>cancelAnimationFrame(frame)
@@ -375,7 +375,7 @@ export default function ApplicationWorkspace() {
   </nav>
   const navigationPage = page === '文档' ? '我的资料' : page
   const pageTitle=navigationPage==='我的资料'?(english?'Profile':'个人资料'):
-    page==='收藏'?(english?'Saved':'收藏'):page==='探索'?(english?'Explore':'探索'):page==='申请'?(english?'Applications':'我的申请'):t(page)
+    page==='收藏'?(english?'Saved':'收藏'):page==='探索'?(english?'Explore':'探索'):t(page)
   function navigateSearch(next:SearchDestination){
     switch(next){
       case '探索':return openCatalogue('universities')
@@ -487,7 +487,6 @@ export default function ApplicationWorkspace() {
        page==='申请'?<Applications workspace={w} journey={journey} focus={navigation.applicationFocus} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:
        page==='设置'?<div className={pen.settingsShell}>
          <nav className={pen.settingsNav} aria-label={language==='en'?'Settings sections':'设置分区'}>
-           <p className={pen.settingsNavLabel}>{language==='en'?'Settings':'设置'}</p>
            {settingsSections.map(({value,label,zh,icon:Icon})=><button type="button" key={label} aria-current={familyView===value?'page':undefined} onClick={()=>{if(changePage('设置'))setFamilyView(value)}}><Icon size={17} aria-hidden="true"/><span>{english?label:zh}</span></button>)}
          </nav>
          <div className={pen.settingsBody}>

@@ -7,7 +7,7 @@ export const chapters = [
     article:'Build your application on confirmed facts',
     sections:[
       {title:'Start with what you know', text:'In Profile, record your current or previous school, prior subject and education. Keep the subject you have studied separate from the subject you want to study next. Leave undecided goals open.'},
-      {title:'Make experience specific', text:'Write down your role, what you contributed, what changed and what evidence supports the result. Include dates and the grading scale for any scores. Lumio stores your notes separately from verified documents.'},
+      {title:'Make experience specific', text:'Write down your role, what you contributed, what changed and what evidence supports the result. Include dates and the grading scale for any scores. Lumio stores your notes separately from uploaded files.'},
       {title:'Keep documents reusable', text:'Upload an original once in Documents, then confirm which applications it belongs to. Check each institution’s language, certification and file-format requirements. Upload separate versions when those requirements differ.'},
       {title:'Confirm before using', text:'Saving your profile confirms that record. It does not rewrite an existing application. Review the sourced requirements and the information being used before confirming an application.'},
     ],
@@ -28,7 +28,7 @@ export const chapters = [
     description:'Support your answer with specific examples.',
     article:'Write to the actual question',
     sections:[
-      {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. In Writing, choose “Start with a prompt” or open Prompt in an existing draft. Save the question and word limit before requesting feedback. Check them against the portal before you export.'},
+      {title:'Keep the brief beside you', text:'Read the exact statement prompt and official word limit in the application portal. In Writing, choose “Add a prompt” or open Prompt in an existing draft. Save the question and word limit before requesting feedback. Check them against the portal before you export.'},
       {title:'Use evidence, not a template', text:'Choose experiences that explain why this subject is a sensible next step. Describe your own contribution and result, then connect them to what you want to learn. A possible outline is motivation, relevant evidence, programme connection and next steps. Adapt it to the question.'},
       {title:'Save before checking', text:'Writing saves drafts locally and retains revisions. Save the current text before running local structure and formatting checks. Those checks report counts and self-review questions. They cannot predict admission. Preview a formatting proposal before accepting it.'},
       {title:'Export the right version', text:'Choose a saved version when exporting. Download DOCX, PDF or TXT, use print, or store a supported export in Documents. Unsaved text is not part of that saved-version export. Check the final file against the application portal’s instructions.'},
@@ -75,8 +75,8 @@ const chinese: readonly GuideChapter[] = [
     article:'从已确认的信息开始准备申请',
     sections:[
       {title:'先填已确定的信息', text:'在个人资料里填写就读或毕业院校、所学专业和学历。把原来的专业和下一阶段希望学习的方向分开填写。尚未确定的目标可以先留空。'},
-      {title:'把经历写具体', text:'记录你的角色、具体贡献、成果和能证明成果的材料。写明时间，成绩还要注明评分标准。你填的备注和已核实的文件会分开保存。'},
-      {title:'让材料可以重复使用', text:'在材料库上传原件，再确认它适用于哪些申请。逐一核对各院校对语言、认证和文件格式的要求。要求不同时，请分别上传相应版本。'},
+      {title:'把经历写具体', text:'记录你的角色、具体贡献、成果和能证明成果的材料。写明时间，成绩还要注明评分标准。你填的备注和上传的原件会分开保存。'},
+      {title:'让材料可以重复使用', text:'在文档库上传原件，再确认它适用于哪些申请。逐一核对各院校对语言、认证和文件格式的要求。要求不同时，请分别上传相应版本。'},
       {title:'使用前再确认一次', text:'保存个人资料后，已有的申请仍保留原来的信息。确认申请前，请核对有来源的院校要求和这次申请实际使用的资料。'},
     ],
   },
@@ -96,10 +96,10 @@ const chinese: readonly GuideChapter[] = [
     description:'用具体事例回答题目。',
     article:'紧扣院校的文书题目',
     sections:[
-      {title:'把题目放在手边', text:'在申请系统核对原题和字数上限。在写作页从题目开始新建草稿，或打开已有草稿的题目。请求反馈前先保存原题和字数限制，导出前再对照官网核实。'},
+      {title:'把题目放在手边', text:'在申请系统核对原题和字数上限。在写作页选择“添加写作要求”，或打开已有文稿的“写作要求”。请求反馈前先保存原题和字数限制，导出前再对照官网核实。'},
       {title:'用经历支撑你的观点', text:'选择能说明你为何想继续学习这个专业的经历。写清你做了什么、取得哪些成果，再联系想深入学习的内容。可按动机、相关经历、项目契合度和未来计划组织内容，具体顺序根据题目调整。'},
       {title:'先保存，再检查', text:'写作区会保留本地草稿和修订版本。运行本地结构与格式检查前先保存正文。检查会给出统计和自查问题，无法预测录取结果。应用格式建议前请先查看预览。'},
-      {title:'导出正确的版本', text:'选择已保存的版本，下载 DOCX、PDF 或 TXT，或打印、将支持的格式保存到材料库。未保存的文字不会出现在该版本的导出文件中。请按申请系统的要求检查最终文件。'},
+      {title:'导出正确的版本', text:'选择已保存的版本，下载 DOCX、PDF 或 TXT，或打印、将支持的格式保存到文档库。未保存的文字不会出现在该版本的导出文件中。请按申请系统的要求检查最终文件。'},
     ],
   },
   {

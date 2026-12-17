@@ -15,9 +15,9 @@ export function StudioHeading({title, deck, metric, detail, headingRef}: StudioH
       <h1 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{title}</h1>
       {deck && <p className={styles.deck}>{deck}</p>}
     </div>
-    <div className={styles.stat}>
+    {metric != null && <div className={styles.stat}>
       <span>{metric}</span>
       {detail}
-    </div>
+    </div>}
   </header>
 }

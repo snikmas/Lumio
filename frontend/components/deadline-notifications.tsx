@@ -107,11 +107,10 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
           </div>
           : inbox && <>
             <p className={styles.meta} role="status">
-              {inbox.unread_count ? t("{0} 条未读", inbox.unread_count) : t("没有未读提醒")}
+              {inbox.items.length === 0 ? t("暂无提醒") : inbox.unread_count ? t("{0} 条未读", inbox.unread_count) : t("没有未读提醒")}
               {inbox.quiet_now && t(" · 当前为免打扰时段")}
             </p>
             {inbox.items.length === 0 ? <div className={styles.empty}>
-              <p>{t("目前没有截止提醒。你可以在收藏中开启日期提醒，或在申请计划中核对截止日期。")}</p>
               <div className={styles.actions}>
                 {onOpenSaved && <button type="button" className="outline-button" onClick={() => openDestination(onOpenSaved)}>{t("去收藏开启提醒")}</button>}
                 {onOpenPlan && <button type="button" className="outline-button" onClick={() => openDestination(onOpenPlan)}>{t("去申请计划核对日期")}</button>}

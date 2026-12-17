@@ -1,7 +1,7 @@
 import {calendarDay} from './calendar-day'
-import {nextCatalogueDeadline, type Opportunity, type University} from './catalogue'
+import {catalogueDay, cataloguePassed, nextCatalogueDeadline, type Opportunity, type University} from './catalogue'
 import type {ExploreProgramme, ExploreUniversity} from './explore-catalogue'
-import type {Money} from './opportunity-facts'
+import {tuitionFees, type Money} from './opportunity-facts'
 import type {ProfileIntent} from './profile-intent'
 
 export type UniversityCard = {
@@ -34,22 +34,27 @@ export function additionalProgrammes(programmes: ExploreProgramme[], indexed: Op
 }
 
 export function annualTuition(entry: Opportunity): Money[] {
-  return [...entry.fees, ...(entry.catalogue?.costs ?? [])].flatMap(fee => {
+  return tuitionFees(entry).flatMap(fee => {
     const amount = Number(fee.money?.amount)
     const annual = ['year', 'academic_year'].includes(fee.period)
-    const tuition = fee.fee_category === 'tuition'
-      || (!fee.fee_category && /tuition|学费/i.test(fee.description))
-    return annual && tuition && fee.money?.currency && fee.money.amount !== null && fee.money.amount.trim() !== ''
+    return annual && fee.money?.currency && fee.money.amount !== null && fee.money.amount.trim() !== ''
       && Number.isFinite(amount) && amount >= 0
       ? [{amount: String(amount), currency: fee.money.currency}] : []
   })
 }
 
+export function applicationWindow(entry: Opportunity, today: string | Date) {
+  const deadlines = entry.kind === 'scholarship' ? entry.catalogue.deadlines
+    : entry.catalogue.deadlines?.filter(row => row.event !== 'funding_application')
+  const close = nextCatalogueDeadline({...entry, catalogue: {...entry.catalogue, deadlines}}, today)
+  if (!close) return null
+  const closing = close.time || close.timezone ? {time: close.time ?? null, timezone: close.timezone ?? null} : undefined
+  return {date: close.date, closing, day: catalogueDay(close, today), passed: cataloguePassed(close, today)}
+}
+
 export function applicationClose(entry: Opportunity, today: string | Date) {
-  const deadlines = (entry.catalogue.deadlines ?? []).filter(row =>
-    row.phase !== 'opening' && (!row.event || row.event === 'application'
-      || (entry.kind === 'scholarship' && row.event === 'funding_application')))
-  return nextCatalogueDeadline({...entry, catalogue: {...entry.catalogue, deadlines}}, calendarDay(today))?.date
+  const close = applicationWindow(entry, today)
+  return close && !close.passed ? close.date : undefined
 }
 
 export function reviewedTuition(row: ExploreProgramme, today: string | Date): Money[] {
@@ -71,7 +76,7 @@ function reviewedDeadline(row: ExploreProgramme, today: string | Date) {
 }
 
 export function universityDeadline(card: UniversityCard, today: string | Date): string | null {
-  return [...card.entries.map(entry => applicationClose(entry, today)).filter(d => d && d >= calendarDay(today)),
+  return [...card.entries.map(entry => applicationClose(entry, today)),
     ...card.programmes.map(row => reviewedDeadline(row, today))]
     .filter((value): value is string => Boolean(value)).sort()[0] ?? null
 }
@@ -91,23 +96,27 @@ export function filterUniversityCards(cards: UniversityCard[], filters: Universi
   label: (name: string) => string = name => name): UniversityCard[] {
   const {intake, maxTuition, currency, closing, withinBudget, budget, sort, today} = filters
   const needsProgramme = intake.length > 0 || maxTuition !== null || closing > 0 || withinBudget
-  function matches(cycle: string | null | undefined, fees: Money[], date: string | null | undefined, zone?: 'Asia/Shanghai' | null) {
+  function matches(cycle: string | null | undefined, fees: Money[], date: string | null | undefined, day: string) {
     if (intake.length && !intake.some(year => year === cycle || year === cycle?.match(/\b20\d{2}\b/)?.[0])) return false
     if (maxTuition !== null && !fees.some(fee => fee.currency === currency && Number(fee.amount) <= maxTuition)) return false
     if (withinBudget && (!budget || budget.period !== 'year'
       || !fees.some(fee => fee.currency === budget.currency && Number(fee.amount) <= budget.amount))) return false
     if (closing) {
-      const days = date ? (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${calendarDay(today, zone)}T00:00:00Z`)) / 86400000 : NaN
+      const days = date ? (Date.parse(`${date}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) / 86400000 : NaN
       if (!Number.isFinite(days) || days < 0 || days > closing) return false
     }
     return true
   }
   const rows = needsProgramme ? cards.flatMap(card => {
-    const entries = card.entries.filter(entry => matches(entry.target.intake, annualTuition(entry), applicationClose(entry, today)))
+    const entries = card.entries.filter(entry => {
+      const close = applicationWindow(entry, today)
+      return matches(entry.target.intake, annualTuition(entry), close?.passed ? null : close?.date,
+        close?.day ?? calendarDay(today))
+    })
     const ids = new Set(entries.map(item => item.opportunity_id))
     const programmes = card.programmes.filter(row => row.opportunity_id
       ? ids.has(row.opportunity_id)
-      : matches(row.intake, reviewedTuition(row, today), reviewedDeadline(row, today), row.tuition_waiver?.time_zone))
+      : matches(row.intake, reviewedTuition(row, today), reviewedDeadline(row, today), calendarDay(today, row.tuition_waiver?.time_zone)))
     // Advanced filters can only match the directory preview and the indexed records.
     // Materialise both here so detail cannot page into a different, unfiltered set.
     programmes.push(...additionalProgrammes(programmes, entries, card.match))

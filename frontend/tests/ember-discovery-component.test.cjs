@@ -76,7 +76,7 @@ test('university cards count the directory and additional indexed routes togethe
   await page.getByText('124 programmes',{exact:true}).first().waitFor()
   assert.equal(await page.getByText('123 programmes',{exact:true}).count(),0)
   await page.getByRole('button',{name:'Filters',exact:true}).click()
-  await page.getByRole('button',{name:'Show 1 results',exact:true}).click()
+  await page.getByRole('button',{name:'Show 1 result',exact:true}).click()
   assert.equal(await page.locator('#university-results').evaluate(element=>element===document.activeElement),true)
 }))
 

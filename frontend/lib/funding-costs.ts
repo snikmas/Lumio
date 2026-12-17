@@ -1,4 +1,5 @@
 import {z} from 'zod/v4'
+import {cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock.ts'
 
 export const costs = ['tuition', 'housing', 'food', 'insurance', 'travel', 'other'] as const
 export type Expense = typeof costs[number]
@@ -117,18 +118,23 @@ export function costResult(plan: Estimate, limit: Limit, hasAward: boolean) {
 
 export type CostResult = ReturnType<typeof costResult>
 
-export function fundingTiming(admission: string, funding: string, plan: Estimate, today: string, sourceDay = today) {
+export function fundingTiming(admission: string | SourceDate, funding: string | SourceDate, plan: Estimate, when: string | Date) {
+  const at = (value: string | SourceDate) => typeof value === 'string' ? {date: value, time: null, timezone: null} : value
   const actions = [
-    {kind: 'prerequisite', date: plan.prerequisite},
-    {kind: 'admission', date: admission},
-    {kind: 'funding', date: funding},
-    {kind: 'deposit', date: plan.deposit},
-  ].filter(event => event.date).sort((a, b) => a.date.localeCompare(b.date))
-  const elapsed = (action: {date: string; kind: string}) =>
-    action.date < (['admission', 'funding'].includes(action.kind) ? sourceDay : today)
+    {kind: 'prerequisite', source: at(plan.prerequisite)},
+    {kind: 'admission', source: at(admission)},
+    {kind: 'funding', source: at(funding)},
+    {kind: 'deposit', source: at(plan.deposit)},
+  ].filter(event => event.source.date).sort((a, b) => compareCatalogueDates(a.source, b.source))
+  const elapsed = []
+  let first
+  for (const {kind, source} of actions) {
+    const action = {kind, date: source.date}
+    if (cataloguePassed(source, when)) elapsed.push(action)
+    else first ??= action
+  }
   return {
-    first: actions.find(action => !elapsed(action)),
-    elapsed: actions.filter(elapsed),
+    first, elapsed,
     beforeDecision: Boolean(plan.deposit && plan.decision && plan.deposit < plan.decision),
     beforePayment: Boolean(plan.deposit && plan.payment && plan.deposit < plan.payment),
   }

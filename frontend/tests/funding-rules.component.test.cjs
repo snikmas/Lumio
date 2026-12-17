@@ -10,6 +10,12 @@ const bundle=browserBundle(`
  window.draw=(revision)=>root.render(React.createElement(FundingRulesPanel,{applicationId:'synthetic-award',revision}))
  window.draw(1)
 `,path.join(__dirname,'funding-rules-entry.cjs'))
+const conflict={
+  application_id:'other-synthetic-award',institution:'Synthetic University B',phase:'applying',
+  rule:'Synthetic applying restriction',rule_application_id:'other-synthetic-award',
+  rule_award:'Harbour scholarship',rule_institution:'Synthetic University B',
+  source_urls:['https://example.invalid/harbour-policy'],
+}
 test('funding rule action and application revisions invalidate saved checks',async()=>{
  const browser=await chromium.launch({headless:true})
  try{
@@ -19,11 +25,13 @@ test('funding rule action and application revisions invalidate saved checks',asy
    if(url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<div id="root"></div>'})
    if(url.pathname==='/api/bootstrap')return route.fulfill({json:{ok:true,data:{mode:'fixture',csrf:'synthetic'}}})
    const action=url.searchParams.get('action')||'applying';reads++
-   return route.fulfill({json:{ok:true,data:{action,application_version:1,reviews:[],rules:[],source_urls:[],conflicts:action==='applying'?[{application_id:'other-synthetic-award',institution:'Synthetic University B',phase:'applying',rule:'Synthetic applying restriction',source_urls:[]}]:[],unknowns:action==='holding'?['No official holding restriction is recorded.']:[],linked_admission_id:null,dependency:null}}})
+   return route.fulfill({json:{ok:true,data:{action,application_version:1,reviews:[],rules:[],source_urls:[],conflicts:action==='applying'?[conflict]:[],unknowns:action==='holding'?['No official holding restriction is recorded.']:[],linked_admission_id:null,dependency:null}}})
   })
   await page.goto('https://funding.example.invalid/');await page.addScriptTag({content:bundle.script})
   await page.getByText('Funding steps and award conflicts',{exact:true}).click()
   await page.getByText('Synthetic applying restriction',{exact:true}).waitFor()
+  await page.getByText('Rule from Harbour scholarship · Synthetic University B',{exact:true}).waitFor()
+  assert.equal(await page.getByRole('link',{name:'Read the official restriction'}).getAttribute('href'),conflict.source_urls[0])
   await page.getByRole('combobox').selectOption('holding')
   await page.getByText('No official holding restriction is recorded.',{exact:true}).waitFor()
   assert.equal(await page.getByText('Synthetic applying restriction',{exact:true}).count(),0)
@@ -46,7 +54,7 @@ test('Chinese funding guidance keeps source text verbatim and distinguishes revi
   const data={
     action:'applying',application_version:3,reviews:[{token:'review-1',reviewed:false}],
     rules:[{award_key:'Harbour',intake:'2027',applicant_category:'Undergraduate',action:'applying',scope:'all_awards',text}],
-    source_urls:['https://example.invalid/award'],conflicts:[],unknowns:[instructions],
+    source_urls:['https://example.invalid/award'],conflicts:[conflict],unknowns:[instructions],
     linked_admission_id:null,dependency:null,
   }
   await page.route('**/*',async route=>{
@@ -61,6 +69,8 @@ test('Chinese funding guidance keeps source text verbatim and distinguishes revi
   await page.addScriptTag({content:bundle.script})
   await page.getByText('奖学金申请步骤与冲突',{exact:true}).click()
   await page.getByText(/申请奖学金的限制尚未核实/).waitFor()
+  await page.getByText('规则来源：Harbour scholarship · Synthetic University B',{exact:true}).waitFor()
+  assert.equal(await page.getByRole('link',{name:'查看官方限制'}).getAttribute('href'),conflict.source_urls[0])
   await page.getByText('核对规则及适用范围',{exact:true}).click()
   await page.getByText(/不会授权访问文件或账户/).waitFor()
   await page.getByRole('button',{name:/我已对照官方来源核实/}).waitFor()

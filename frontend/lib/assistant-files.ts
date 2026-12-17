@@ -11,6 +11,15 @@ const empty: readonly AssistantFile[] = []
 
 export function useAssistantFiles(chatId: string | null) {
   const [drafts, setDrafts] = useState<Record<string, readonly AssistantFile[]>>({})
+  // An empty entry is a retained review question. Only an explicit switch or success removes it.
+  function clear(id: string, expected: readonly AssistantFile[]) {
+    setDrafts(previous => {
+      if (previous[id] !== expected) return previous
+      const next = {...previous}
+      delete next[id]
+      return next
+    })
+  }
   const key = chatId ?? ''
   useEffect(() => () => {
     setDrafts(previous => previous[key]?.some(file => file.temporary)
@@ -18,17 +27,28 @@ export function useAssistantFiles(chatId: string | null) {
   }, [key])
   return {
     current: drafts[key] ?? empty,
+    reviewOnly: drafts[key]?.length === 0,
+    retainReview(origin: string | null) {
+      const id = origin ?? ''
+      setDrafts(previous => previous[id] ? previous : {...previous, [id]: empty})
+    },
+    switchToChat() {
+      if (drafts[key]?.length === 0) clear(key, drafts[key])
+    },
     drafts,
     set(files: readonly AssistantFile[]) {
       setDrafts(previous => ({...previous, [key]: files}))
     },
     move(from: string, to: string) {
-      setDrafts(previous => previous[from]?.length
-        ? {...previous, [to]: previous[from], [from]: empty}
-        : previous)
+      setDrafts(previous => {
+        if (!previous[from] || to === from) return previous
+        const next = {...previous, [to]: previous[from]}
+        delete next[from]
+        return next
+      })
     },
     finish(id: string, files: readonly AssistantFile[]) {
-      setDrafts(previous => previous[id] === files ? {...previous, [id]: empty} : previous)
+      clear(id, files)
     },
     releaseTemporary(attempt: AssistantAttempt) {
       const {intent} = attempt

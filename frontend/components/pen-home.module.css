@@ -148,15 +148,16 @@
   right: 8.3%;
   border-top: 1px dashed #8b7359;
 }
-.stop { position: relative; padding: 46px 5px 6px; min-width: 0; text-align: center; }
-.copy { min-width: 0; }
-.stopSelect {
+.stop { position: relative; min-width: 0; text-align: center; }
+.home .stopSelect {
+  position: relative;
+  padding: 46px 5px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 5px;
   width: 100%;
-  min-height: 82px;
+  min-height: 134px;
   border-radius: 7px;
   text-align: center;
 }
@@ -188,7 +189,6 @@
   border: 1px solid #8b7359;
   color: var(--ink3);
   font: 400 11px/1 var(--home-body);
-  pointer-events: none;
 }
 .stop[data-state=done] .node { color: #b6c7a6; border-color: #8d9a7d; }
 .stop[data-state=active] .node { color: #282624; background: var(--olive); border-color: var(--olive); box-shadow: 0 0 0 5px #efba7910,0 0 22px #efba791a; }
@@ -293,17 +293,14 @@
   border-radius: 7px;
   background: #3c3730;
 }
-.kNumber { display: flex; align-items: baseline; gap: 4px; margin-top: 8px; }
-.kNumber b { font: 500 28px/1 var(--home-display); color: var(--ink); }
-.kNumber span { font: 400 11px/1.5 var(--home-body); color: var(--ink3); }
-.kBar,.track {
+.track {
   height: 3px;
   margin-top: 10px;
   border-radius: 2px;
   background: var(--paper-3);
   overflow: hidden;
 }
-.kBar i,.track i { display: block; height: 100%; background: var(--olive); }
+.track i { display: block; height: 100%; background: var(--olive); }
 .home .kFine { margin-top: 8px; font: 400 11px/1.5 var(--home-body); color: var(--ink3); }
 .kActions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
 .kActions .ghost { flex: 1; white-space: nowrap; }
@@ -456,8 +453,7 @@
   .heroCopy h2 { font-size: 23px; }
   .pathList { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 0; }
   .pathList:before { display: none; }
-  .stop { padding-top: 42px; }
-  .stopSelect { min-height: 61px; }
+  .home .stopSelect { padding-top: 42px; min-height: 109px; }
   .journeyHead { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
   .journeyMeta { justify-content: flex-start; }
   .head { gap: 10px; }
@@ -482,5 +478,5 @@
 }
 @media(pointer:coarse) {
   .primary,.ghost,.primaryWide,.quiet,.ask,.summary button,.applicationName,.attentionList button { min-height: 44px; }
-  .stopSelect { min-height: 80px; }
+  .home .stopSelect { min-height: 128px; }
 }

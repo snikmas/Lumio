@@ -94,6 +94,15 @@ function NamedStart({linkedAdmissionId,linkedLanguage,onCreated}:{linkedAdmissio
     <button type="button" className="primary-button" disabled={busy||!route||(!pending.current&&(!confirmed||!language))} onClick={()=>void start()}>{busy?copy("Saving preparation…", "正在保存准备记录…"):pending.current?copy("Recover earlier creation request", "恢复之前的创建请求"):linkedAdmissionId?copy("Prepare linked scholarship", "准备关联奖学金申请"):copy("Start HIT preparation", "开始准备哈工大申请")}</button>
   </section>
 }
+export function LinkedScholarshipStart({admissionId, language, onCreated}: {
+  admissionId: string; language: string; onCreated:(id:string)=>void
+}) {
+  const [open,setOpen]=useState(false)
+  return <details className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}>
+    <summary>{copy('Prepare the linked scholarship separately', '单独准备关联的奖学金申请')}</summary>
+    {open&&<NamedStart linkedAdmissionId={admissionId} linkedLanguage={language} onCreated={onCreated}/>}
+  </details>
+}
 export function PortalPreparationLauncher({onCreated,showProgramme=false}:{onCreated:(id:string)=>void;showProgramme?:boolean}) {
   const [open,setOpen]=useState(false)
   return <details className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}><summary>{showProgramme ? copy('Prepare at HIT · ' + title, '准备哈工大申请 · 计算机科学与技术 · 硕士 · 2027') : copy("Prepare HIT · 2027 master’s", "准备哈工大 2027 年硕士申请")}</summary>{open&&<NamedStart onCreated={id=>{setOpen(false);onCreated(id)}}/>}</details>
@@ -382,6 +391,5 @@ function PreparationEditor({application,documents,onUpdated,reviewReference,draf
       <button type="button" className="outline-button" disabled={blocked||!view.available} onClick={()=>void act({action:'award_phase',phase,confirmed_facts:true})}>{copy('Record scholarship stage','记录奖学金阶段')}</button><ul>{view.warnings.map((warning,index)=><li key={index}><PreparationNotice text={portalGuidance(warning,view.route)}/></li>)}</ul>
     </details>}
     <Sources sources={view.route.sources}/>
-    {view.available&&view.scope.application_kind==='admission'&&<details><summary>{copy("Prepare the linked scholarship separately", "单独准备关联的奖学金申请")}</summary><NamedStart linkedAdmissionId={application.application_id} linkedLanguage={view.record.instruction_language} onCreated={()=>{onUpdated();setError(copy('Scholarship preparation saved. Open its separate application to continue.','已保存奖学金申请资料。请打开单独的奖学金申请继续。'))}}/></details>}
   </div>
 }

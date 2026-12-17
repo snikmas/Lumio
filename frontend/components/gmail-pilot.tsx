@@ -78,7 +78,7 @@ export function GmailSettings() {
         setStatus(latest)
         if(latest.oauth_flow?.id===flow.flow_id&&latest.state!=='connected')setAuthorization(flow)
       } else {
-        const result = await api(`/gmail/${kind}`, responses.GmailStatusSchema, json(kind==='disconnect'?{revoke_project_grant:revoke}:{}))
+        const result = await api(`/gmail/${kind}`, responses.GmailStatusSchema, json(kind==='disconnect'?{revoke_project_grant:revoke}:{account:status?.account,generation:status?.generation}))
         setStatus(result)
         if (kind === 'disconnect' && result.state === 'disconnected') setRevoke(false)
       }
@@ -133,7 +133,7 @@ export function GmailSettings() {
         {status?.account?copy("Reconnect Gmail", "重新连接 Gmail"):copy("Connect Gmail", "连接 Gmail")}
       </button>}
       <button className="outline-button" disabled={busy||checking} onClick={()=>void refresh()}>{copy("Refresh connection", "刷新连接")}</button>
-      {status?.state === 'connected' && <button className="outline-button" disabled={busy} onClick={()=>void action('check')}>
+      {status?.state === 'connected' && <button className="outline-button" disabled={busy||!status.generation} onClick={()=>void action('check')}>
         {copy("Check replies now", "立即检查回复")}
       </button>}
     </div>
@@ -252,7 +252,15 @@ export function GmailApplication({detail}:{detail:Detail}) {
   const [thread,setThread]=useState('')
   const [confirmed,setConfirmed]=useState(false)
   const [correction,setCorrection]=useState('')
-  const [confirmedCorrection,setConfirmedCorrection]=useState(false)
+  const [approvedMove,setApprovedMove]=useState('')
+  const [acknowledgment, setAcknowledgment] = useState('')
+  const scope = status?.state === 'connected' && status.account && status.generation
+    ? {account: status.account, generation: status.generation} : null
+  useEffect(() => {
+    setConfirmed(false)
+    setApprovedMove('')
+    setAcknowledgment('')
+  }, [app.application_id, app.version, status?.account, status?.generation, status?.state])
   const refresh=useCallback(async()=>{const [mail,connection]=await Promise.all([api(path, responses.GmailMailViewSchema),api('/gmail', responses.GmailStatusSchema)]);setView(mail);setStatus(connection)},[path])
   useEffect(() => {
     if (!saving) {
@@ -288,10 +296,27 @@ export function GmailApplication({detail}:{detail:Detail}) {
   async function act(run:()=>Promise<unknown>) {
     setMailCheck('idle')
     setBusy(true);setError('')
-    try {await run();await refresh()} catch(error) {setError(errorCode(error))}
+    try {
+      await run()
+      await refresh()
+    } catch (error) {
+      if (!(error instanceof ApiError)) throw error
+      setError(errorCode(error))
+      if (error.code === 'gmail_connection_changed' || error.code === 'gmail_possible_duplicate') {
+        setConfirmed(false)
+        setApprovedMove('')
+        setAcknowledgment('')
+        try {await refresh()} catch (refreshError) {
+          if (!(refreshError instanceof ApiError)) throw refreshError
+          setStatus(null)
+          setError(errorCode(refreshError))
+        }
+      }
+    }
     finally {setBusy(false)}
   }
   function changeInquiry(changes: Partial<InquiryEdit>) {
+    setAcknowledgment('')
     const next = {...compose, ...changes}
     const unsaved = Boolean(next.editing || next.question || next.recipient || next.subject || next.body || next.attachments.length)
     if (unsaved) inquiries.set(app.application_id, next)
@@ -301,6 +326,7 @@ export function GmailApplication({detail}:{detail:Detail}) {
     setSelected(null)
   }
   function discardInquiry() {
+    setAcknowledgment('')
     inquiries.delete(app.application_id)
     setCompose(blankInquiry())
     setDirty(false)
@@ -339,14 +365,19 @@ export function GmailApplication({detail}:{detail:Detail}) {
     await act(async()=>setSelected(await api(`${path}/drafts/${selected.draft_id}/${action}`, responses.GmailDraftSchema,json({digest:selected.digest,revision:selected.revision}))))
   }
   async function sendApproved(draft: Draft) {
+    if (needsAcknowledgment) return
+    setAcknowledgment('')
+    setAcknowledgment('')
     setSelected({...draft, approved_until: null})
     const result = await api(`${path}/drafts/${draft.draft_id}/send`, responses.GmailAttemptSchema,
-      json({digest:draft.digest,revision:draft.revision}))
+      json({digest:draft.digest,revision:draft.revision,acknowledged:matchingIds}))
     if (result.state === 'not_sent') {
-      setError(result.error_code === 'gmail_reconnect_required' ? 'mail_not_sent_reconnect' : 'mail_not_sent')
+      setError(result.error_code === 'gmail_possible_duplicate' ? result.error_code
+        : result.error_code === 'gmail_reconnect_required' ? 'mail_not_sent_reconnect' : 'mail_not_sent')
     }
   }
   async function openReview(row:Draft) {
+    setAcknowledgment('')
     await act(async()=>{
       const attempted=view?.attempts.some(attempt=>attempt.draft_id===row.draft_id)
       setSelected(status?.state==='connected'&&!attempted
@@ -355,7 +386,20 @@ export function GmailApplication({detail}:{detail:Detail}) {
     })
   }
   const attempt=view?.attempts.find(row=>row.draft_id===selected?.draft_id)
+  const unresolved = view?.attempts.filter(row => row.state === 'outcome_unknown') ?? []
+  const matchingIds = unresolved.flatMap(row => {
+    const original = view?.drafts.find(item => item.draft_id === row.draft_id)
+    if (!original || !selected || selected.draft_id === row.draft_id) return []
+    return original.recipient.toLowerCase() === selected.recipient.toLowerCase()
+      && original.subject.trim() === selected.subject.trim() && original.body.replace(/\r\n?/g, '\n').trim() === selected.body.replace(/\r\n?/g, '\n').trim()
+      ? [row.draft_id] : []
+  }).sort()
+  const duplicateKey = JSON.stringify([selected?.draft_id, selected?.revision, selected?.digest, matchingIds])
+  const needsAcknowledgment = matchingIds.length > 0 && acknowledgment !== duplicateKey
   const oldMatch=view?.associations?.find(row=>row.thread_id===correction&&row.application_id!==app.application_id)
+  const moveKey = JSON.stringify([scope, app.application_id, app.version, correction, oldMatch?.application_id,
+    oldMatch?.application_version, oldMatch?.revision])
+  const confirmedCorrection = approvedMove === moveKey
   return <section className={styles.panel} aria-label={copy("Application Gmail inquiry", "申请邮件咨询")}>
     <h2>{copy("University inquiry & replies", "院校咨询与回复")}</h2><p>{identity}</p>
     <p>{!status && error ? copy("Connection status unavailable", "无法获取连接状态") : connectionLabel(status)}{status?.account&&` · ${status.account}`} · <a href="#settings">{copy("Manage Gmail connection", "管理 Gmail 连接")}</a></p>
@@ -366,6 +410,20 @@ export function GmailApplication({detail}:{detail:Detail}) {
       ? copy('Saved mail refreshed for this application.', '已刷新此申请的邮件记录。')
       : copy('No mail saved for this application yet.', '此申请暂无已保存的邮件。')}</p>}
     {error&&<p role="alert">{mailGuidance(error)}</p>}
+    {unresolved.map(row => {
+      const original = view?.drafts.find(draft => draft.draft_id === row.draft_id)
+      return <section key={row.draft_id} className={styles.evidence} aria-label={copy('Unconfirmed delivery', '发送结果待核实')}>
+        <h3>{copy('Delivery not confirmed', '发送结果未确认')}</h3>
+        <p>{original?.subject} · {original?.recipient}</p>
+        <p>{copy(
+          `Check Sent in ${original?.account ?? 'the original account'} before sending again. No result does not prove delivery failed.`,
+          `再次发送前，请核对 ${original?.account ?? '原账号'} 的已发邮件。未查到记录不代表发送失败。`,
+        )}</p>
+        <button type="button" className="outline-button" disabled={busy||!scope||original?.account!==scope.account} onClick={()=>void act(()=>api(
+          `${path}/drafts/${row.draft_id}/reconcile`, responses.GmailAttemptSchema, json({...scope}),
+        ))}>{copy("Check exact Sent mail", "核对已发邮件")}</button>
+      </section>
+    })}
     {saving && <p role="status">{copy("Saving inquiry…", "正在保存咨询邮件…")}</p>}
     {!saving && dirty && <p role="status">{copy("Unsaved inquiry for this application. Select “Review inquiry” to save a local draft before reloading or closing this tab.", "咨询邮件尚未保存。刷新或关闭标签页前，请点击“核对咨询邮件”将草稿保存到本机。")}</p>}
     {(dirty || editing || selected) && <button type="button" className="outline-button" disabled={busy} onClick={discardInquiry}>
@@ -426,20 +484,17 @@ export function GmailApplication({detail}:{detail:Detail}) {
           : attempt.state==='not_sent'
             ? mailGuidance("mail_not_sent")
             : copy("Delivery not confirmed. Do not send this inquiry again.", "发送结果未确认。请勿重复发送。")}</p>
-        {attempt.state==='outcome_unknown' && <>
-          <p>{copy(
-            `If access expired, reconnect ${selected.account ?? 'the original account'}. Check Sent in Gmail. A missing result or timeout doesn’t mean the email wasn’t sent.`,
-            `如果授权已过期，请重新连接 ${selected.account ?? '原账号'}。请在 Gmail 中核对已发邮件。未找到结果或检查超时均不能证明邮件未发送。`,
-          )}</p>
-          <button className="outline-button" disabled={busy} onClick={()=>void act(()=>api(
-            `${path}/drafts/${selected.draft_id}/reconcile`, responses.GmailAttemptSchema, json({}),
-          ))}>{copy("Check exact Sent mail", "核对已发邮件")}</button>
-        </>}
       </> : <>
         <button className="outline-button" disabled={busy||!selected.account} onClick={()=>void reviewAction('approve')}>
           {copy("Approve this exact email", "批准发送这封邮件")}
         </button>
-        <button className="primary-button" disabled={busy||!selected.account||!selected.approved_until} onClick={()=>void act(()=>sendApproved(selected))}>
+        {matchingIds.length > 0 && <label className={styles.check}>
+          <input type="checkbox" checked={!needsAcknowledgment} disabled={busy}
+            onChange={event => setAcknowledgment(event.target.checked ? duplicateKey : '')}/>
+          {copy('An identical email may already have been sent. I checked the earlier attempt and accept the risk of sending twice.',
+            '相同邮件可能已发出。我已核对上次发送结果，仍愿意承担重复发送的风险。')}
+        </label>}
+        <button className="primary-button" disabled={busy||!selected.account||!selected.approved_until||needsAcknowledgment} onClick={()=>void act(()=>sendApproved(selected))}>
           {copy("Send approved email once", "发送一次已批准的邮件")}
         </button>
         {selected.approved_until !== null && <p role="status">{copy("Approved until", "批准有效期至")} {mailTime(selected.approved_until)}</p>}
@@ -452,7 +507,7 @@ export function GmailApplication({detail}:{detail:Detail}) {
       </details>
     </section>}
     <h3>{copy("Conversations & reply checks", "邮件会话与回复检查")}</h3>
-    {view?.threads.length===0 && <p>{copy(
+    {view?.threads.length===0 && !unresolved.length && <p>{copy(
       "No conversation is being checked for this application. Send an approved inquiry or add an existing conversation.",
       "此申请尚未跟踪邮件回复。请发送已批准的咨询邮件，或添加已有会话。",
     )}</p>}
@@ -467,22 +522,22 @@ export function GmailApplication({detail}:{detail:Detail}) {
         `${path}/threads/${encodeURIComponent(row.thread_id)}`, responses.GmailMailViewSchema, {method:'DELETE'},
       ))}>{copy("Stop checking replies", "停止检查回复")}</button>}
       {(row.monitoring==='needs_reauthorization'||row.monitoring==='stopped') && row.account===status?.account &&
-        <button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void act(()=>api(
-          `${path}/threads`, responses.GmailMailViewSchema, json({thread_id:row.thread_id,application_version:app.version,confirmed_application:true}),
+        <button className="outline-button" disabled={busy||!scope} onClick={()=>void act(()=>api(
+          `${path}/threads`, responses.GmailMailViewSchema, json({...scope,thread_id:row.thread_id,application_version:app.version,confirmed_application:true}),
         ))}>{copy("Confirm reply checks for this application", "确认检查此申请的回复")}</button>}
       <details><summary>{copy("Technical details", "技术详情")}</summary><p>{copy("Conversation", "会话编号")} {row.thread_id}</p></details>
     </article>)}
     <details><summary>{copy("Add an existing conversation", "添加已有会话")}</summary>
       <p>{copy("Lumio won’t search your inbox.", "知渡不会搜索你的收件箱。")}</p>
       <label>{copy("Gmail conversation ID", "Gmail 会话编号")}<input value={thread} onChange={event=>{setThread(event.target.value);setConfirmed(false)}}/></label>
-      <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/>
+      <label className={styles.check}><input type="checkbox" disabled={!scope||busy} checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/>
         {copy(`I confirm this conversation belongs to ${identity}, and allow its replies to be checked using ${status?.account||'my connected Gmail account'}.`,
           `我确认此会话属于「${identity}」，并允许使用${status?.account||'我已连接的 Gmail 账号'}检查此会话的回复。`)}</label>
-      <button className="outline-button" disabled={busy||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:thread,application_version:app.version,confirmed_application:true})))}>{copy("Confirm conversation", "确认会话")}</button>
+      <button className="outline-button" disabled={busy||!scope||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({...scope,thread_id:thread,application_version:app.version,confirmed_application:true})))}>{copy("Confirm conversation", "确认会话")}</button>
     </details>
     {!!view?.associations?.some(row=>row.application_id!==app.application_id)&&<details><summary>{copy("Correct a conversation match", "更正会话关联")}</summary>
       <label>{copy("Conversation to move", "要移动的会话")}
-        <select value={correction} onChange={event=>{setCorrection(event.target.value);setConfirmedCorrection(false)}}>
+        <select value={correction} onChange={event=>{setCorrection(event.target.value);setApprovedMove('')}}>
           <option value="">{copy("Choose a saved conversation", "选择已保存的会话")}</option>
           {view.associations.filter(row=>row.application_id!==app.application_id).map(row=>
             <option key={row.thread_id} value={row.thread_id}>
@@ -492,20 +547,20 @@ export function GmailApplication({detail}:{detail:Detail}) {
       </label>
       {oldMatch && <>
         <label className={styles.check}>
-          <input type="checkbox" checked={confirmedCorrection} onChange={event=>setConfirmedCorrection(event.target.checked)}/>
+          <input type="checkbox" checked={confirmedCorrection} onChange={event=>setApprovedMove(event.target.checked ? moveKey : '')}/>
           {copy(
             `Move this conversation and its saved messages from ${oldMatch.application_label} to ${identity}. Keep read and unread status.`,
             `将此会话及已保存的邮件从「${oldMatch.application_label}」移至「${identity}」，保留已读和未读状态。`,
           )}
         </label>
-        <button className="outline-button" disabled={busy||!confirmedCorrection} onClick={()=>void act(async()=>{
+        <button className="outline-button" disabled={busy||!scope||!confirmedCorrection} onClick={()=>void act(async()=>{
           await api(`${path}/threads/correct`, responses.GmailMailViewSchema, json({
-            thread_id:oldMatch.thread_id, old_application_id:oldMatch.application_id,
+            ...scope, thread_id:oldMatch.thread_id, old_application_id:oldMatch.application_id,
             old_application_version:oldMatch.application_version, new_application_version:app.version,
             association_revision:oldMatch.revision, confirmed:true,
           }))
           setCorrection('')
-          setConfirmedCorrection(false)
+          setApprovedMove('')
         })}>{copy("Correct application match", "更正关联申请")}</button>
       </>}
     </details>}

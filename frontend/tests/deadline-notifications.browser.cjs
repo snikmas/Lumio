@@ -176,7 +176,7 @@ async function serveApi(route, state) {
     if (path === '/api/settings/ai') return success({version: 1, route: 'fixture', choices: []})
     if (path === '/api/catalogue') return success({entries: [state.award], preparation_by_id: {}, next_offset: null})
     if (path === '/api/saved/universities') return success([])
-    if (path === '/api/funding-comparisons/count') return success(0)
+    if (path === '/api/funding-comparisons/dates') return success([])
     if (path === '/api/saved') return success(state.awardSaved ? [{
       opportunity_id: awardId, snapshot: state.award, current: state.award, revision: 1, note: '', status: 'current', stale: false,
     }] : [])

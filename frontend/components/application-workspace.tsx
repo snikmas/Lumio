@@ -3,10 +3,12 @@
 import * as responses from '@/lib/response-schemas'
 
 import {t, type Language} from '../lib/language'
-import {useCallback,useEffect,useRef,useState,type CSSProperties,type FocusEvent} from 'react'
+import {Activity,useCallback,useEffect,useRef,useState,type CSSProperties,type FocusEvent} from 'react'
 import {Bell,Bookmark,CircleHelp,FolderOpen,ChevronRight,ClipboardCheck,BookOpen,GraduationCap,House,Menu,PanelLeftClose,PanelLeftOpen,PenLine,Settings2,SlidersHorizontal,UserRound,X} from 'lucide-react'
 import {PreparationProvider} from './preparation-provider'
-import {FundingDraftProvider} from './funding-draft'
+import {FundingDraftProvider, useFundingDraft} from './funding-draft'
+import {ComparisonPreparation} from './comparison-preparation'
+import {MatchComparisons, type RenderPreparation} from './workspace-funding'
 import {ChineseDisplayProvider} from '@/lib/chinese-display'
 import pen from './pen-workspace.module.css'
 import PenHome from './pen-home'
@@ -66,6 +68,11 @@ const campusScenes: Record<WorkspacePage, 'quadrangle' | 'riverwalk' | 'reading-
 }
 
 export default function ApplicationWorkspace() {
+  return <FundingDraftProvider><WorkspaceShell/></FundingDraftProvider>
+}
+
+function WorkspaceShell() {
+  const fundingDraft = useFundingDraft()
   const [language, setLanguage] = useState<Language>('en')
   function applyLanguage(next: Language) {
     document.documentElement.lang = next
@@ -131,10 +138,18 @@ export default function ApplicationWorkspace() {
   }
   useEffect(()=>{
     const restore=()=>{const [path,value]=window.location.hash.slice(1).split('/');setFamilyState(['explore','profile','settings'].includes(path)&&['matches','tracker','experience','agent','notifications','help'].includes(value)?value:'')}
-    restore();window.addEventListener('popstate',restore);window.addEventListener('hashchange',restore)
-    return()=>{window.removeEventListener('popstate',restore);window.removeEventListener('hashchange',restore)}
+    const onHistory=()=>{
+      restore()
+      const scroll = window.history.state?.exploreScroll
+      if (scroll?.hash === window.location.hash && Number.isFinite(scroll.y)) {
+        requestAnimationFrame(() => window.scrollTo({top:scroll.y,behavior:'instant'}))
+      }
+    }
+    restore();window.addEventListener('popstate',onHistory);window.addEventListener('hashchange',restore)
+    return()=>{window.removeEventListener('popstate',onHistory);window.removeEventListener('hashchange',restore)}
   },[])
   const assistantLauncher=useRef<HTMLButtonElement>(null)
+  const [stepTopic,setStepTopic]=useState<{text:string; chatId:string|null}|null>(null)
   const assistantOpener=useRef<HTMLElement|null>(null)
   const layout=useWorkspaceLayout()
   const [writingFocus,setWritingFocus]=useState(false)
@@ -272,6 +287,32 @@ export default function ApplicationWorkspace() {
     updateExplore({tab,selected:null,selectedUniversityId:null,preparing:null,offset:0,programmeOffset:0,scrollY:0})
     return true
   }
+  function openFundingPlanner() {
+    if (!openCatalogue('scholarships')) return false
+    fundingDraft.setExpanded(true)
+    return true
+  }
+  function openExploreSection(section: 'matches' | 'tracker') {
+    if (page !== '探索') {
+      if (!changePage('探索')) return false
+      setFamilyView(section)
+      return true
+    }
+    if (familyView === section) return true
+    const {history, location} = window
+    const hash = '#explore/' + section
+    history.replaceState({...history.state, exploreScroll: {hash: location.hash, y: window.scrollY}}, '')
+    history.pushState({...history.state, lumioIndex: (history.state?.lumioIndex ?? 0) + 1,
+      exploreScroll: {hash, y: 0}, catalogueParent: null, cataloguePreparing: null}, '',
+      location.pathname + location.search + hash)
+    setMobileOpen(false)
+    setFamilyState(section)
+    requestAnimationFrame(() => {
+      window.scrollTo({top: 0, behavior: 'instant'})
+      mainRef.current?.focus({preventScroll:true})
+    })
+    return true
+  }
   function openSaved(kind:SavedKind,id?:string) {
     if(!changePage('收藏'))return false
     openSavedSection(kind,id)
@@ -332,6 +373,8 @@ export default function ApplicationWorkspace() {
     return true
   }
   const openExplore=()=>openCatalogue('universities')
+  const renderPreparation: RenderPreparation = item => <ComparisonPreparation item={item} workspace={w}
+    onPrepare={openApplicationRecord} onOpenAssistant={openAssistant}/>
   function showAssistant(reference:CatalogueReference|null,opener:HTMLElement|null) {
     assistantOpener.current=opener??assistantLauncher.current
     w.declineAssistant()
@@ -339,6 +382,22 @@ export default function ApplicationWorkspace() {
     if(assistantOpen)document.getElementById('agent-chat-panel')?.focus()
     setAssistantOpen(true)
   }
+  function askAboutStep(text: string) {
+    const active = document.activeElement
+    assistantOpener.current = active instanceof HTMLElement ? active : assistantLauncher.current
+    if (!w.assistantDraft && !w.assistantFiles.length && !w.reviewOnly && !w.assistantReference &&
+        !w.busy && !w.assistantApproval && !w.uncertain && !w.chatCreationPending) {
+      w.setAssistantDraft(text)
+      setStepTopic(null)
+    } else {
+      setStepTopic({text, chatId: w.chatId})
+    }
+    setAssistantOpen(true)
+    if (assistantOpen) document.getElementById('assistant-input')?.focus()
+  }
+  useEffect(() => {
+    if (!assistantOpen || page !== '首页' || stepTopic?.chatId !== w.chatId) setStepTopic(null)
+  }, [assistantOpen, page, stepTopic, w.chatId])
   function askAboutReview(excerpt?: string) {
     if (excerpt) w.setAssistantDraft(w.assistantDraft ? `${w.assistantDraft}\n\n${excerpt}` : excerpt)
     openAssistant()
@@ -382,8 +441,9 @@ export default function ApplicationWorkspace() {
       case 'scholarships':return openCatalogue('scholarships')
       case '申请':return openApplication('records')
       case 'plan':return openApplication('plan')
-      case 'matches':case 'tracker':case 'experience':case 'agent':case 'help':case 'notifications':
-        if(!changePage(next==='matches'||next==='tracker'?'探索':next==='experience'?'我的资料':'设置'))return false
+      case 'matches':case 'tracker':return openExploreSection(next)
+      case 'experience':case 'agent':case 'help':case 'notifications':
+        if(!changePage(next==='experience'?'我的资料':'设置'))return false
         setFamilyView(next)
         return true
       default:return changePage(next)
@@ -394,7 +454,7 @@ export default function ApplicationWorkspace() {
   const welcome=useWelcome()
   const introduction=welcome.visible && page==='首页' && journey.status==='ready' && !journey.applications.length &&
         w.recordsLoaded && !w.recordsReadError && !w.applications.length && !w.documents.length &&
-        <FirstVisit dismiss={welcome.dismiss} onFunding={()=>openCatalogue('scholarships')} english={english} onSearch={(country,query)=>{
+        <FirstVisit dismiss={welcome.dismiss} onFunding={openFundingPlanner} english={english} onSearch={(country,query)=>{
           if(!changePage('探索'))return
           startUniversityBrowse()
           updateExplore({country,query})
@@ -406,7 +466,7 @@ export default function ApplicationWorkspace() {
         }}/>
   const sidebarAction=navigationHidden
     ? (english?'Expand sidebar':'展开侧栏') : (english?'Collapse sidebar':'收起侧栏')
-  return <CompanionAvatar.Provider value={appearance.avatar}><PreparationProvider timezone={deadlines.inbox?.settings.timezone}><FundingDraftProvider><ChineseDisplayProvider connection={w.connection}><div data-ember data-navigation-collapsed={navigationHidden||undefined} data-studio data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${focusMode?0:layout.sidebarWidth}px`} as CSSProperties}>
+  return <CompanionAvatar.Provider value={appearance.avatar}><PreparationProvider timezone={deadlines.inbox?.settings.timezone}><ChineseDisplayProvider connection={w.connection}><div data-ember data-navigation-collapsed={navigationHidden||undefined} data-studio data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${focusMode?0:layout.sidebarWidth}px`} as CSSProperties}>
     <title>{t('{0} · 留学申请工作台', t(BRAND_NAME))}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
@@ -440,7 +500,10 @@ export default function ApplicationWorkspace() {
           <PanelLeftOpen size={18}/>
         </button>}
         <span className={`${pen.intake} ember-crumb`}>
-          <span>{pageTitle}</span>
+          <span>{page === '申请' ? <>
+            <span className={pen.fullTitle}>{pageTitle}</span>
+            <span className={pen.compactTitle}>{section}</span>
+          </> : pageTitle}</span>
           {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:page!=='收藏'&&<span className={pen.crumbDetail}>
             <span className={pen.crumbSep} aria-hidden="true">/</span>
             <span className={pen.crumbNow}>{section}</span>
@@ -476,7 +539,18 @@ export default function ApplicationWorkspace() {
       </nav>}
       {w.error&&!compactRecovery&&!(assistantOpen&&w.assistantUncertain)&&<WorkspaceRecovery workspace={w}/>}
 
-      {page==='首页'?<PenHome tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={openAssistant} onOpenFunding={()=>openCatalogue('scholarships')}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'&&familyView==='tracker'?<FundingTracker onCompare={()=>openCatalogue('universities')} workspace={w} onOpenSaved={id=>openSaved('scholarship',id)} onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={()=>openCatalogue('scholarships')} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:page==='探索'&&familyView==='matches'?<PenReview matches onWriting={()=>{setFamilyView('');updateExplore({tab:'universities',selected:null,selectedUniversityId:null,offset:0});changePage('探索')}} onAsk={askAboutReview}/>:page==='探索'?<Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onTracker={()=>setFamilyView('tracker')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
+      {page==='首页'?<PenHome tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
+        <Activity mode={familyView==='tracker'||familyView==='matches'?'hidden':'visible'}>
+          <Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
+            onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
+            renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>
+        </Activity>
+        {familyView==='tracker'&&<FundingTracker onCompare={openExplore} workspace={w} onOpenSaved={id=>openSaved('scholarship',id)}
+          onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={()=>openCatalogue('scholarships')}
+          renderPreparation={renderPreparation} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>}
+        {familyView==='matches'&&<PenReview matches onWriting={openExplore} onAsk={askAboutReview}
+          comparisons={<MatchComparisons onCompare={openExplore} renderPreparation={renderPreparation}/>}/>}
+      </>:
        page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
        page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
@@ -497,7 +571,8 @@ export default function ApplicationWorkspace() {
        </div>:<GuidePage breadcrumb={guideCrumb} allChapters={section} initialChapter={starterChapter} workspace={w} onAsk={openAssistant} onNavigate={changePage} onOpenApplication={openApplication}/>}
     </main>
     <div className="assistant-host" inert={mobileNavOpen}>
-      <AgentChatPanel page={page==='探索'&&familyView==='matches'?'审阅':page} funding={fundingView} avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={open=>{
+      <AgentChatPanel stepTopic={stepTopic?.chatId === w.chatId ? stepTopic.text : undefined}
+        onDismissTopic={()=>setStepTopic(null)} page={page==='探索'&&familyView==='matches'?'审阅':page} funding={fundingView} avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={open=>{
         if(!open&&!assistantOpener.current)assistantOpener.current=assistantLauncher.current
         setAssistantOpen(open)
       }}
@@ -508,5 +583,5 @@ export default function ApplicationWorkspace() {
           if(opened&&(portalReview||modalOpen))dismissAssistantForNavigation()
         }}/>
     </div>
-  </div></ChineseDisplayProvider></FundingDraftProvider></PreparationProvider></CompanionAvatar.Provider>
+  </div></ChineseDisplayProvider></PreparationProvider></CompanionAvatar.Provider>
 }

@@ -1,7 +1,10 @@
 'use client'
 
-import {useState} from 'react'
-import {saveComparison, workspaceSnapshot, type FundingChecks, type SavedComparison} from '@/lib/funding-comparisons'
+import {useState, type ReactNode} from 'react'
+import {useCatalogueDay} from '@/lib/use-catalogue-day'
+import {ComparisonCheck} from './comparison-check'
+import {useCatalogueRead} from '@/lib/use-catalogue'
+import {readComparisons, saveComparison, workspaceSnapshot, type FundingChecks, type SavedComparison} from '@/lib/funding-comparisons'
 import type {Lead} from '@/lib/funding-routes'
 import {degreeLabels} from '@/lib/catalogue'
 import {ApiError} from '@/lib/workspace-api'
@@ -70,13 +73,36 @@ export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: Fun
   </div>
 }
 
-export function WorkspaceComparisons({items, onCompare}: {items: SavedComparison[]; onCompare: () => void}) {
+export type RenderPreparation = (item: SavedComparison) => ReactNode
+
+export function MatchComparisons({onCompare, renderPreparation}: {
+  onCompare: () => void; renderPreparation: RenderPreparation
+}) {
+  const comparisons = useCatalogueRead(readComparisons)
+  if (comparisons.loading) return <p role="status">{copy('Reading funding comparisons…', '正在读取资助比较…')}</p>
+  if (comparisons.error) return <p role="alert">{copy('Could not read workspace comparisons.', '无法读取工作区比较。')}{' '}
+    <button type="button" className="outline-button" onClick={() => void comparisons.load()}>{copy('Retry', '重试')}</button></p>
+  if (!comparisons.data?.length) return null
+  return <WorkspaceComparisons items={comparisons.data} onCompare={onCompare} placement="matches" renderPreparation={renderPreparation}/>
+}
+
+export function WorkspaceComparisons({items, onCompare, renderPreparation, reminders, placement = 'saved'}: {
+  placement?: 'tracker' | 'matches' | 'saved'
+  items: SavedComparison[]
+  onCompare: () => void
+  renderPreparation?: RenderPreparation
+  reminders?: (item: SavedComparison) => ReactNode
+}) {
+  const today = useCatalogueDay()
   const {draft, setTarget} = useFundingDraft()
   const full = draft?.leads.length === 3
   if (!items.length) return null
   return <section className={styles.comparisons}>
     <h2>{copy('Workspace funding comparisons', '工作区资助比较')} · {items.length}</h2>
-    <p>{copy('Recheck dates and eligibility before applying.', '申请前请再次核实日期和申请资格。')}</p>
+    <p>{placement === 'matches'
+      ? copy('Profile matching uses bookmarked courses or awards. A funding comparison alone cannot be assessed.',
+        '项目匹配需要单独收藏的课程或奖学金。仅保存资助比较无法进行评估。')
+      : copy('Recheck dates and eligibility before applying.', '申请前请再次核实日期和申请资格。')}</p>
     {full && <p>{copy('Three options are open. Remove one in Explore to reopen another.', '已有三个选项，请先在探索中移除一个。')}</p>}
     {items.map(item => {
       const {route, award, intake, note, estimate, openQuestions, nextCheck} = item.snapshot
@@ -86,13 +112,15 @@ export function WorkspaceComparisons({items, onCompare}: {items: SavedComparison
           <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
           <p><strong>{award?.title || copy('No award selected', '未选择奖项')}</strong></p>
           <p>{copy('Saved', '已保存')} · {new Date(item.saved_at).toLocaleString()} · {estimate ? copy('Costs included', '已含费用') : copy('Costs excluded', '未含费用')}</p>
-          {note && <p>{copy('Note', '备注')} · {note}</p>}
+          {placement === 'saved' && note && <p>{copy('Note', '备注')} · {note}</p>}
           <div className={styles.sources}>
             <SourceLink name={copy('Programme source', '项目来源')} {...route}/>
             {award && <SourceLink name={copy('Award source', '奖项来源')} {...award}/>}
           </div>
-          <p><strong>{copy('Next', '下一步')}</strong> · {nextCheck}</p>
-          <details><summary>{copy('Open questions', '待核实问题')}</summary>
+          <ComparisonCheck snapshot={item.snapshot} when={today}/>
+          {reminders?.(item)}
+          <details><summary>{copy('Original check and open questions', '保存时的核实计划和待核实问题')}</summary>
+            <p>{nextCheck}</p>
             <ul>{openQuestions.map(question => <li key={question}>{question}</li>)}</ul>
           </details>
         </div>
@@ -100,6 +128,7 @@ export function WorkspaceComparisons({items, onCompare}: {items: SavedComparison
           setTarget({comparison: item})
           onCompare()
         }}>{copy('Reopen comparison', '重新打开比较')}</button>
+        {renderPreparation?.(item)}
       </article>
     })}
   </section>

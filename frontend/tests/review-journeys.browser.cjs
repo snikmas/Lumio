@@ -260,7 +260,7 @@ test('Money tracker distinguishes a saved award, its watch and actual scholarshi
     await button(nav(page),'Explore').click()
     await button(page.getByRole('navigation',{name:'Explore sections'}),'Scholarships').click()
     const award=page.getByRole('article').filter({has:button(page,F.award.name)})
-    await button(award,'Details').click()
+    await button(award,`Details for ${F.award.name}`).click()
     await button(page.locator('.opportunity-detail'),'Save this item').click()
     await button(page.locator('.opportunity-detail'),'Remove from Saved').waitFor()
     await button(page,'Close scholarship details').click()

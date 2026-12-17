@@ -8,31 +8,46 @@ const file={name:'Synthetic retained.pdf',mimeType:'application/pdf',buffer:Buff
 const documentId='2a5be909-18bc-4773-8c62-000000000998'
 const chat={session_id:F.chatId,title:'Synthetic recovery chat',route:'fixture',status:'idle',reservation:false,error_code:null,pending:[],selected_application_id:null,cloud_consent:false,consent_revision:0,context_revision:'synthetic-context',workflow_summary:null,workflow_selection_required:false,workflows:[],preparation:null,actions:[],messages:[]}
 
-async function scenario(run,{lostChat=false,lostReview=false}={}){
+async function scenario(run,{lostChat=false,lostReview=false,rejected=false,language='en',consent}={}){
   const browser=await chromium.launch({headless:true})
   const fixture=F.workspaceFixture()
+  const conversation=consent===undefined?chat:{...chat,route:'synthetic-cloud',cloud_consent:consent,consent_revision:consent?1:0}
   const documents=new Map(),writes=[],errors=[]
   let dropped=false
   try{
-    const page=await browser.newPage({viewport:{width:390,height:840},serviceWorkers:'block'})
+    const page=await browser.newPage({viewport:{width:consent===false?1440:390,height:840},serviceWorkers:'block'})
     page.setDefaultTimeout(6000)
     page.on('pageerror',error=>errors.push(error.message))
-    await page.addInitScript(chat=>{
+    await page.addInitScript(({chat,language})=>{
       sessionStorage.setItem('jingdong-chat-id',chat)
-      localStorage.setItem('lumio-language','en')
+      localStorage.setItem('lumio-language',language)
       localStorage.setItem('lumio-welcome','dismissed')
-    },F.chatId)
+    },{chat:F.chatId,language})
     await page.route('**/*',async route=>{
       const request=route.request(),url=new URL(request.url()),p=url.pathname
       assert.equal(url.origin,'https://wren-audit.example.invalid','No external network permitted')
       const ok=data=>route.fulfill({json:{ok:true,data}})
       if(p==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><div id="root"></div></html>'})
-      if(p==='/api/chats'&&request.method()==='GET')return ok([chat])
-      if(p===`/api/chats/${F.chatId}`)return ok(chat)
+      if(consent!==undefined&&p==='/api/bootstrap')return ok({csrf:'synthetic',route:conversation.route,mode:'live'})
+      if(consent!==undefined&&p==='/api/settings/ai')return ok({version:1,route:conversation.route,scope:'new_chats_only',
+        choices:[{route:conversation.route,provider:'synthetic',provider_label:'Synthetic provider',model:'synthetic',
+          model_label:'Synthetic model',reasoning:'high',selectable:true,availability:'available',reason:''}]})
+      if(p==='/api/chats'&&request.method()==='GET')return ok([conversation])
+      if(p===`/api/chats/${F.chatId}`)return ok(conversation)
+      if(consent===false&&p===`/api/chats/${F.chatId}/consent`){
+        writes.push({kind:'consent',body:request.postDataJSON()})
+        Object.assign(conversation,{cloud_consent:true,consent_revision:1,context_revision:'after-consent'})
+        return ok({granted:true,route:conversation.route,consent_revision:1,context_revision:'after-consent'})
+      }
       if(p===`/api/chats/${F.chatId}/research-jobs`)return ok({jobs:[],limit:50,has_more:false})
       if(p===`/api/chats/${F.chatId}/file-review`){
         writes.push({kind:'temporary',bytes:request.postDataBuffer(),type:request.headers()['content-type']})
+        if(rejected)return route.fulfill({status:422,json:{ok:false,error:{code:'file_review_unsupported',message:'Rejected PDF'}}})
         if(lostReview)return route.abort('connectionreset')
+        return ok({session_id:F.chatId})
+      }
+      if(p===`/api/chats/${F.chatId}/actions` && rejected){
+        writes.push({kind:'ordinary',body:request.postDataJSON()})
         return ok({session_id:F.chatId})
       }
       if(p.startsWith(`/api/chats/${F.chatId}/actions/`) && request.method()==='GET'){
@@ -60,10 +75,10 @@ async function scenario(run,{lostChat=false,lostReview=false}={}){
     const mount=async()=>{
       await page.goto('https://wren-audit.example.invalid/#documents')
       await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script})
-      await page.getByRole('heading',{name:'Document library',exact:true}).waitFor()
+      await page.getByRole('heading',{name:language==='en'?'Document library':'文档库',exact:true}).waitFor()
     }
     const open=async()=>{
-      await page.getByRole('button',{name:'Open Wren',exact:true}).click()
+      if(!await page.locator('#assistant-input').isVisible())await page.getByRole('button',{name:language==='en'?'Open Wren':'打开小渡',exact:true}).click()
       await page.locator('#assistant-input').waitFor({state:'visible'})
     }
     await mount()
@@ -174,3 +189,86 @@ for(const lostReview of [false,true])test(`one-use files leave this tab only on 
     assert.equal(documents.size,0)
   },{lostReview})
 })
+
+test('rejected single-use review requires a new file or explicit change before Enter can send',async()=>{
+  await scenario(async({page,open,writes})=>{
+    await open()
+    const input=page.locator('#assistant-input')
+    await input.fill('Check my file')
+    await page.getByRole('button',{name:'Add a file',exact:true}).click()
+    await page.locator('#agent-chat-panel input[type=file]').setInputFiles(file)
+    await input.press('Enter')
+    await page.getByRole('button',{name:'Allow once'}).click()
+    const change=page.getByRole('button',{name:'Switch to chat',exact:true})
+    await change.waitFor()
+    assert.equal(await input.inputValue(),'Check my file')
+    assert.ok(await page.getByRole('button',{name:'Send message',exact:true}).isDisabled())
+    await input.press('Enter')
+    await page.getByRole('button',{name:'Reattach a file'}).click()
+    await page.getByRole('radio',{name:'Use once',exact:true}).waitFor()
+    assert.deepEqual(writes.map(x=>x.kind),['temporary'])
+    await page.keyboard.press('Escape')
+    await change.click()
+    await input.press('Enter')
+    await page.waitForFunction(()=>!document.querySelector('#assistant-input').value)
+    assert.deepEqual(writes.map(x=>x.kind),['temporary','ordinary'])
+    assert.equal(writes.at(-1).body.file_review,undefined)
+  },{rejected:true})
+})
+
+for(const language of ['en','zh-CN'])for(const consent of [true,false]){
+  const interruption=consent?'chat creation':'upload'
+  test(`failed review stays private after interrupted ${interruption}, reload and dismissal in ${language}`,async()=>{
+    const en=language==='en'
+    await scenario(async({page,mount,open,writes})=>{
+      await open()
+      const input=page.locator('#assistant-input')
+      const button=(english,chinese)=>page.getByRole('button',{name:en?english:chinese,exact:true})
+      const question=en?'Check my private file':'请核对我的文件'
+      const change=button('Switch to chat','切换至普通对话')
+      const attach=()=>page.locator('#agent-chat-panel input[type=file]').setInputFiles(file)
+      await input.fill(question)
+      await button('Add a file','添加文件').click()
+      await attach()
+      await input.press('Enter')
+      await button('Allow once','允许一次').click()
+      if(!consent){
+        await page.getByText(en?/For this review, the provider/:/本次审阅仅会/).waitFor()
+        await button('Allow and send','允许并发送').click()
+      }
+      await change.waitFor()
+      await input.press('Enter')
+      assert.deepEqual(writes.map(row=>row.kind),consent?['temporary']:['consent','temporary'])
+      if(consent){
+        await button('Start a new conversation','开始新对话').click()
+        await button('Recover conversation','恢复对话').waitFor()
+      }else{
+        await button('Reattach a file','重新添加文件').click()
+        await page.getByRole('radio',{name:en?'Keep in Documents':'保留在文档库',exact:true}).check()
+        await attach()
+        await button('Recover this upload','恢复本次上传').waitFor()
+      }
+      const marker=await page.evaluate(key=>JSON.parse(sessionStorage.getItem(key)),
+        consent?'lumio-chat-creation':'lumio-wren-upload')
+      assert.equal(marker.reviewOnly,true)
+      assert.equal(marker.draft,question)
+      assert.ok(!JSON.stringify(marker).includes(file.buffer.toString()))
+      if(consent)assert.ok(!JSON.stringify(marker).includes(file.name))
+      await page.reload()
+      await mount()
+      await open()
+      if(consent)await button('Leave this recovery','结束此次恢复').click()
+      else await button('Keep saved files and end this recovery','保留已保存文件并结束此次恢复').click()
+      await change.waitFor()
+      assert.equal(await input.inputValue(),question)
+      assert.ok(await button('Send message','发送消息').isDisabled())
+      await input.press('Enter')
+      await change.click()
+      assert.equal(await input.inputValue(),question)
+      assert.equal(writes.some(row=>row.kind==='ordinary'),false)
+      await input.press('Enter')
+      await page.waitForFunction(()=>!document.querySelector('#assistant-input').value)
+      assert.deepEqual(writes.filter(row=>row.kind==='ordinary').map(row=>row.body.message),[question])
+    },{consent,language,lostChat:true,rejected:true})
+  })
+}

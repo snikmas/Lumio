@@ -224,6 +224,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   function submit() {
     if (locked) return
     if (!files.length) {
+      if (w.reviewOnly) return
       if (w.assistantDraft.trim()) onSubmit(w.assistantDraft, true)
       return
     }
@@ -243,6 +244,12 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       closeMenu()
     }
   }}>
+    {w.reviewOnly && !locked && <div className={styles.note}>
+      <p role="status">{copy('This question is still for file review. Reattach a file or switch to regular chat.',
+        '此问题仍用于文件审阅。请重新添加文件，或切换至普通对话。')}</p>
+      <button type="button" className="outline-button" onClick={() => {setKeep(false); setMenu('main')}}>{copy('Reattach a file', '重新添加文件')}</button>
+      <button type="button" className="outline-button" onClick={() => {w.switchToChat(); composer.current?.focus()}}>{copy('Switch to chat', '切换至普通对话')}</button>
+    </div>}
     {menu && <section ref={picker} id="assistant-file-menu" className={styles.popover}
       aria-label={menu === 'docs' ? copy('My documents', '我的文档') : copy('Add a file', '添加文件')}>
       {menu === 'main' ? <>
@@ -319,7 +326,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
             if (file) upload(file, keep)
           }}/>
         <button type="submit" className={`assistant-send ${styles.circle} ${styles.send}`}
-          disabled={locked || Boolean(permission) || (files.length ? !canReview : !w.assistantDraft.trim())}
+          disabled={locked || Boolean(permission) || (files.length ? !canReview : w.reviewOnly || !w.assistantDraft.trim())}
           aria-label={copy('Send message', '发送消息')}><ArrowUp size={20} aria-hidden/></button>
       </div>
     </form>

@@ -6,6 +6,7 @@ import { catalogueText,intakeLabel } from '../lib/catalogue-display'
 
 import { AcademicName,OriginalAcademicNames,OriginalPublicName,PublicName,useAcademicLabel } from '@/lib/academic-names'
 
+import {opportunityValue} from '@/lib/opportunity-facts'
 import { publicName } from '@/lib/public-names'
 
 import { useEffect,useRef,type MouseEvent,type ReactNode } from 'react'
@@ -14,7 +15,7 @@ import { Bookmark,ExternalLink } from 'lucide-react'
 
 import {
 benefitTerms,checkDate,countryLabel,degreeLabels,feeTerms,filterOpportunities,filters,
-fundingLabels,nextCatalogueDeadline,
+fundingLabels,cataloguePassed,nextCatalogueDeadline,
 staleDate,unknown,
 type Opportunity,
 type SavedItem
@@ -94,17 +95,16 @@ export function OpportunityList({items, model, shortlist = false, campus = false
       </div>
       {shortlist && <ShortlistSummary item={item} saved={saved} renderDeadlineWatch={renderDeadlineWatch}/>}
       {!cardLayout && !campus && actions}
-      {shortlist && saved && <NoteEditor key={item.opportunity_id} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
+      {shortlist && saved && <NoteEditor key={item.opportunity_id} item={saved} blocked={model.blocked} uncertain={model.uncertain} onSave={(value, revision) => model.note(saved, value, revision)}/>}
     </article>
   })}</div>
 }
 
 export function ShortlistSummary({item, saved, renderDeadlineWatch}: {item: Opportunity; saved?: SavedItem; renderDeadlineWatch?: Props['renderDeadlineWatch']}) {
   const deadline = nextCatalogueDeadline(item)
-  const tuition = (item.catalogue.costs ?? []).find((fee: CatalogueFee) => fee.fee_category === 'tuition' || /tuition|学费/i.test(fee.description))
   return <div className={styles.shortlistSummary}>
-    <p><strong>{item.kind === 'scholarship' ? t("费用") : t("学费")}</strong> · {tuition ? feeTerms(tuition) : t(unknown)}</p>
-    <p><strong>{deadline && deadline.date! < new Date().toISOString().slice(0, 10) ? t("上次记录的日期") : t("下一个记录日期")}</strong> · {deadline ? `${deadline.date} · ${catalogueText(deadline.label)}` : t("日期待核实")}</p>
+    <p><strong>{item.kind === 'scholarship' ? (currentLanguage() === 'en' ? 'Benefit' : '资助内容') : t("学费")}</strong> · {opportunityValue(item)}</p>
+    <p><strong>{deadline && cataloguePassed(deadline, new Date()) ? t("上次记录的日期") : t("下一个记录日期")}</strong> · {deadline ? `${deadline.date} · ${catalogueText(deadline.label)}` : t("日期待核实")}</p>
     {deadline && <CollapsibleText text={catalogueText(deadline.applicable_scope)}/>}
     {saved && renderDeadlineWatch?.(item.opportunity_id)}
     {saved?.note && <p className={styles.shortNote}>{t("备注 ·")} {saved.note}</p>}
@@ -329,7 +329,7 @@ export function OpportunityView({item, model, workspace, onPrepare, onAsk, onOpe
         {!!item.unknowns?.length && <ul>{item.unknowns.map((value, index) => <li key={index}>{catalogueText(value)}</li>)}</ul>}
         {otherSources.map(source => <EvidenceDisclosure key={source.evidence_id} source={source}/>)}
       </details>}
-      {saved && <NoteEditor key={`note-${saved.opportunity_id}`} item={saved} blocked={model.blocked} onSave={(value, revision) => model.note(saved, value, revision)}/>}
+      {saved && <NoteEditor key={`note-${saved.opportunity_id}`} item={saved} blocked={model.blocked} uncertain={model.uncertain} onSave={(value, revision) => model.note(saved, value, revision)}/>}
     </article>
     <Comparison model={model}/>
     {programmePreparation && <>
@@ -356,10 +356,11 @@ export function DeadlineScope({scope}: {scope?: string | null}) {
 
 export function Deadlines({item}: {item: Opportunity}) {
   const next = nextCatalogueDeadline(item)
+  const past = next && cataloguePassed(next, new Date())
   if (!item.catalogue.deadlines?.length) return <p>{t("截止日期")} {catalogueText(item.catalogue.deadline) || t(unknown)}</p>
   return <div className="sourced-deadlines">
     <h3>{t("日期与适用范围")}</h3>
-    {next && (item.catalogue.deadlines.length > 1 || (next.date && next.date < new Date().toISOString().slice(0, 10))) && <p className={styles.nextDate}>{t("下一记录日期 ·")} {next.date} · {catalogueText(next.label)}{next.date! < new Date().toISOString().slice(0, 10) && t(" · 已过记录日期，需复核")}</p>}
+    {next && (item.catalogue.deadlines.length > 1 || past) && <p className={styles.nextDate}>{past ? t("上次记录的日期") : t("下一记录日期 ·")} {next.date} · {catalogueText(next.label)}{past && t(" · 已过记录日期，需复核")}</p>}
     {item.catalogue.deadlines.map((deadline, index) => <article key={index}>
       <h4>{catalogueText(deadline.label)}</h4>
       <p><strong>{deadline.date || t("完整日期待核实")}</strong>{deadline.time ? ` · ${deadline.time}` : t(" · 具体时间未提供")}{deadline.timezone ? ` · ${deadline.timezone}` : t(" · 时区未提供")}</p>

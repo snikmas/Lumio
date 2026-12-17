@@ -107,6 +107,10 @@ const guidance: Labels = {
     'Access expired or was revoked. Reconnect the original Gmail account. Your saved inquiries and replies are still here.',
     '授权已过期或被撤销。请重新连接原 Gmail 账号，已保存的咨询邮件和回复仍在。',
   ],
+  gmail_possible_duplicate: [
+    'An identical email may have been sent. Check saved mail and review the earlier attempt.',
+    '相同的邮件可能已发送。请查看已保存的邮件，核对上次发送结果。',
+  ],
   gmail_connection_changed: [
     'The connection changed. Check saved mail before continuing. Lumio won’t resend automatically.',
     '连接已变更，请先检查已保存的邮件。知渡不会自动重发。',

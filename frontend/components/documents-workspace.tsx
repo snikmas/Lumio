@@ -2,7 +2,7 @@
 
 import type {z} from 'zod/v4'
 import * as responses from '@/lib/response-schemas'
-import {documentFormats, documentUploadError} from '@/lib/document-upload'
+import {documentFormats, documentUploadError, uploadOriginal} from '@/lib/document-upload'
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
 import {useCallback, useEffect, useRef, useState, type ReactNode, type RefObject} from 'react'
@@ -254,10 +254,7 @@ function UploadForm({workspace: w, input, onStored, onCancel}: {
     }
     const actionId = crypto.randomUUID()
     void w.execute(async () => {
-      const document = await api('/documents', responses.DocumentSchema, {method: 'POST', body: file, headers: {
-        'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
-        'X-Document-Kind': kind, 'X-Action-ID': actionId,
-      }})
+      const document = await uploadOriginal(file, kind, actionId)
       setFile(null)
       setStored(true)
       if (input.current) input.current.value = ''

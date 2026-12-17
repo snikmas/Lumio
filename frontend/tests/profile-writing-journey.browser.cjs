@@ -572,6 +572,7 @@ test('Experience keeps unfinished Facts visible and focuses an incomplete budget
     assert(await preferences.isVisible())
     assert.equal(await preferences.inputValue(),goals)
     await experience.fill('Updated internship and coursework')
+    await textbox(page,'Role or project name').fill('Statistics project')
     await page.getByText(/Saving will confirm both/).waitFor()
     await fits(page)
     await save.click()
@@ -580,10 +581,124 @@ test('Experience keeps unfinished Facts visible and focuses an incomplete budget
     assert.deepEqual(writes.map(item=>[item.method,item.path]),[['PUT','/profile']])
     assert.deepEqual(writes[0].payload.fields.budget,{amount:'25000',currency:'CNY',period:'year'})
     assert.equal(writes[0].payload.fields.study_preferences,goals)
-    assert.equal(writes[0].payload.fields.background,'Updated internship and coursework')
+    assert.equal(writes[0].payload.fields.background,background)
+    assert.equal(writes[0].payload.fields.experiences.length,1)
+    assert.equal(writes[0].payload.fields.experiences[0].role,'Statistics project')
+    assert.equal(writes[0].payload.fields.experiences[0].contribution,'Updated internship and coursework')
     assert.equal(await amount.isVisible(),false)
     assert.equal(await experience.inputValue(),'Updated internship and coursework')
   },{width:390,hash:'profile',intercept:async(route,url)=>{
+    if(url.pathname!=='/api/profile')return false
+    if(route.request().method()==='PUT'){
+      profile.version++
+      Object.assign(profile.fields,route.request().postDataJSON().fields)
+    }
+    return respond(route,profile)
+  }})
+})
+
+for(const language of ['en','zh-CN']) test(`A score stays under tests and a project counts as one experience in ${language}`,options,async()=>{
+  const en=language==='en'
+  const score='IELTS 7.5, November 2026'
+  const profile={version:1,documents:[],fields:{
+    education,background:score,budget:null,degree_goal:null,subject_goal:'',intake_goal:'',destinations:[],study_preferences:'',
+  }}
+  await withReviewFixture(async(page,{requests,reload})=>{
+    const experience=page.getByRole('region',{name:en?'Experience':'个人经历',exact:true})
+    const tab=button(page,en?'Experience':'经历')
+    await experience.waitFor()
+    assert.doesNotMatch(await experience.innerText(),/IELTS/)
+    assert.match(await tab.textContent(),/0$/)
+    await button(experience,en?'Add experience':'添加经历').click()
+    const body=textbox(page,en?'Your experience':'个人经历')
+    assert.equal(await body.inputValue(),'')
+    await textbox(page,en?'Role or project name':'角色或项目名称').fill('Tidal models')
+    await body.fill('   ')
+    await button(page,en?'Confirm and save profile':'确认并保存资料').click()
+    await page.getByText(en?'Describe what you did.':'请说明你的工作内容。',{exact:true}).waitFor()
+    assert.equal(requests.filter(request=>request.method==='PUT').length,0)
+    await body.fill('Tested the model on 100 synthetic records.')
+    await button(page,en?'Confirm and save profile':'确认并保存资料').click()
+    await button(page,en?'Return to profile':'返回个人资料').click()
+    await reload()
+    await experience.getByRole('heading',{name:'Tidal models',exact:true}).waitFor()
+    await button(experience,en?'Add experience':'添加经历').waitFor()
+    assert.match(await tab.textContent(),/1$/)
+    assert.doesNotMatch(await experience.innerText(),/IELTS/)
+    await fits(page)
+    await button(page,en?'Facts':'基本资料').click()
+    await page.getByRole('region',{name:en?'Test scores':'考试成绩'}).getByText(score,{exact:true}).waitFor()
+    assert.equal(requests.filter(request=>request.method==='PUT').length,1)
+  },{language,width:en?1440:320,hash:'profile/experience',intercept:async(route,url)=>{
+    if(url.pathname!=='/api/profile')return false
+    if(route.request().method()==='PUT'){
+      profile.version++
+      const fields=route.request().postDataJSON().fields
+      assert.equal(fields.background,score)
+      assert.equal(fields.experiences.length,1)
+      Object.assign(profile.fields,fields)
+    }
+    return respond(route,profile)
+  }})
+})
+
+for(const language of ['en','zh-CN']) test(`Concurrent experience edits show both versions before saving in ${language}`,options,async()=>{
+  const en=language==='en'
+  const project={id:'project',role:'Tidal models',contribution:'Initial contribution',outcome:'Initial outcome',
+    organisation:'Coastal lab',dates:'2025',evidence:'Model report',source_document_id:report.document_id,source_document_version:1}
+  const profile={version:1,documents:[report],fields:{
+    education,background:'IELTS 7.5',budget:null,degree_goal:null,subject_goal:'',intake_goal:'',destinations:[],
+    study_preferences:'',experiences:[project],
+  }}
+  await withReviewFixture(async(page,{requests,reload})=>{
+    const body=textbox(page,en?'Your experience':'个人经历')
+    const save=button(page,en?'Confirm and save profile':'确认并保存资料')
+    const edit=button(page,en?'Edit Tidal models':'编辑 Tidal models')
+    await edit.click()
+    await body.fill('My synthetic revision')
+    const latest={...project,contribution:'Edited elsewhere',outcome:'New separate outcome',source_document_version:2}
+    profile.fields.experiences=[latest]
+    profile.version++
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+    await page.getByText('Edited elsewhere',{exact:true}).waitFor()
+    await page.getByText(en?'Your edit · My synthetic revision':'你的修改 · My synthetic revision',{exact:true}).waitFor()
+    assert.equal(await save.isDisabled(),true)
+    assert.equal(await body.inputValue(),'My synthetic revision')
+    const choice=button(page,en?'Use my edits for conflicts':'冲突项采用我的修改')
+    for(const width of [320,1440]){
+      await page.setViewportSize({width,height:860})
+      await choice.waitFor()
+      await fits(page)
+    }
+    await choice.click()
+    assert.equal(await body.inputValue(),'My synthetic revision')
+    assert.equal(await textbox(page,en?'Outcome (optional)':'成果（选填）').inputValue(),'New separate outcome')
+    await save.click()
+    await button(page,en?'Return to profile':'返回个人资料').click()
+    const writes=requests.filter(request=>request.method==='PUT')
+    assert.equal(writes.length,1)
+    assert.equal(writes[0].payload.expected_version,2)
+    assert.deepEqual(writes[0].payload.fields.experiences,[{...latest,contribution:'My synthetic revision'}])
+    await reload()
+    await edit.click()
+    await body.fill('Restore this draft')
+    profile.fields.experiences=[]
+    profile.version++
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')))
+    const restore=button(page,en?'Restore as a new entry':'恢复为新经历')
+    await restore.waitFor()
+    assert.equal(await save.isDisabled(),true)
+    await restore.click()
+    assert.equal(await body.inputValue(),'Restore this draft')
+    await save.click()
+    await button(page,en?'Return to profile':'返回个人资料').waitFor()
+    assert.equal(profile.fields.experiences.length,1)
+    const [restored]=profile.fields.experiences
+    assert.notEqual(restored.id,project.id)
+    assert.equal(restored.contribution,'Restore this draft')
+    assert.equal(restored.source_document_id,undefined)
+    assert.equal(restored.source_document_version,undefined)
+  },{language,width:en?1440:320,hash:'profile/experience',intercept:async(route,url)=>{
     if(url.pathname!=='/api/profile')return false
     if(route.request().method()==='PUT'){
       profile.version++

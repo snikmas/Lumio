@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {
   adoptProfile, confirmSavedProfile, emptyIntake, emptyReference, hasProfileEdits,
-  receiveProfile, saveProfileFields, startEditor, validateProfileDraft,
+  experienceConflict, receiveProfile, saveProfileFields, startEditor, validateProfileDraft,
 } = require('../lib/profile-editor.ts')
 
 const baseline = {
@@ -58,6 +58,75 @@ test('local preference clears survive an assistant update of the same fields', (
   assert.equal(saved.subject_goal, '')
   assert.equal(saved.intake_choice, null)
   assert.equal(saved.intake_goal, '')
+})
+
+test('a local project edit survives a profile conflict without removing other records or evidence', () => {
+  const project = {id: 'one', role: 'Developer', contribution: 'Designed a prototype',
+    source_document_id: 'example-evidence', source_document_version: 2}
+  const newer = {id: 'two', role: 'Tutor', contribution: 'Ran workshops'}
+  const editor = startEditor(remote(1, {experiences: [project], background: 'IELTS 7.5'}))
+  const edit = {...project, contribution: 'Built and tested a prototype'}
+  editor.draft.experienceEdit = edit
+  const conflict = receiveProfile(editor, remote(2, {experiences: [project, newer], background: 'IELTS 7.5'}))
+  assert.equal(conflict.external.version, 2)
+  const kept = adoptProfile(conflict, true)
+  const saved = saveProfileFields(kept.draft, kept.profile.fields.experiences)
+  assert.deepEqual(saved.experiences, [edit, newer])
+  assert.equal(saved.background, 'IELTS 7.5')
+  assert.equal(hasProfileEdits(adoptProfile(conflict, false)), false)
+})
+
+const project = {id: 'project', role: 'Researcher', contribution: 'Baseline', organisation:'Team',
+  dates:'2025', outcome:'First outcome', evidence:'Report', source_document_id:'a', source_document_version:1}
+
+function experienceEdit(incoming, local) {
+  const editor = startEditor(remote(1, {experiences:[project]}))
+  editor.draft.experienceEdit = {...project, ...local}
+  editor.draft.study_preferences = 'Local preference'
+  return receiveProfile(editor, remote(2, {experiences:incoming}))
+}
+
+test('concurrent edits to different fields on one project preserve the latest document link and unrelated edits', () => {
+  const latest = {...project, outcome:'Latest outcome', source_document_id:'b', source_document_version:3}
+  const conflict = experienceEdit([latest], {contribution:'My revision'})
+  assert.deepEqual(experienceConflict(conflict).conflicts, [])
+  const merged = adoptProfile(conflict, true)
+  const saved = saveProfileFields(merged.draft, merged.profile.fields.experiences)
+  assert.deepEqual(saved.experiences, [{...latest, contribution:'My revision'}])
+  assert.equal(saved.study_preferences, 'Local preference')
+})
+
+test('a concurrent edit to the same experience field requires an explicit choice and preserves independent edits', () => {
+  const latest = {...project, contribution:'Their revision', outcome:'Latest outcome', source_document_version:2}
+  const conflict = experienceEdit([latest], {contribution:'My revision', organisation:'My team'})
+  assert.deepEqual(experienceConflict(conflict).conflicts, ['contribution'])
+  assert.equal(adoptProfile(conflict,true), conflict)
+  for (const choice of ['latest', 'mine']) {
+    const merged = adoptProfile(conflict, true, choice)
+    const fields = saveProfileFields(merged.draft, merged.profile.fields.experiences)
+    assert.deepEqual(fields.experiences, [{...latest, organisation:'My team',
+      contribution:choice==='latest'?'Their revision':'My revision'}])
+    assert.equal(fields.study_preferences, 'Local preference')
+  }
+})
+
+test('a deleted project stays deleted unless explicitly restored as a new record without a stale source', () => {
+  const conflict = experienceEdit([], {contribution:'Another revision'})
+  assert.equal(experienceConflict(conflict).kind,'deleted')
+  assert.equal(adoptProfile(conflict,true),conflict)
+  const discarded = adoptProfile(conflict,true,'latest')
+  assert.equal(discarded.draft.experienceEdit,undefined)
+  assert.equal(discarded.draft.study_preferences,'Local preference')
+  const restored = adoptProfile(conflict,true,'mine')
+  const [entry] = saveProfileFields(restored.draft,restored.profile.fields.experiences).experiences
+  assert.notEqual(entry.id,project.id)
+  assert.equal(entry.contribution,'Another revision')
+  assert.equal(entry.source_document_id,undefined)
+  assert.equal(entry.source_document_version,undefined)
+  const full = experienceEdit(Array.from({length:30},(_,index)=>({...project,id:String(index)})),{role:'Local role'})
+  assert.equal(experienceConflict(full).kind,'full')
+  assert.equal(adoptProfile(full,true,'mine'),full)
+  assert.equal(adoptProfile(full,true,'latest').draft.experienceEdit,undefined)
 })
 
 test('confirmed choices and custom labels serialize without transient queries or stale preference mirrors', () => {

@@ -1,6 +1,6 @@
 import {z} from 'zod/v4'
 import * as responses from './response-schemas'
-import {t} from './language'
+import {currentLanguage, t} from './language'
 
 export type Target = responses.ResponseOf<typeof responses.TargetSchema>
 export type Evidence = responses.ResponseOf<typeof responses.EvidenceSchema>
@@ -61,7 +61,15 @@ async function responseData<S extends z.ZodType>(response: Response, schema: S, 
     throw new ApiError('outcome_unknown', "服务响应中断。请检查记录后重试同一请求。")
   }
   const failure = errorEnvelopeSchema.safeParse(value)
-  if (failure.success) throw new ApiError(failure.data.error.code, failure.data.error.message)
+  if (failure.success) {
+    const {code, message} = failure.data.error
+    if (code === 'storage_busy') {
+      throw new ApiError(code, currentLanguage() === 'en'
+        ? 'Another change is being saved. Wait a moment and try again.'
+        : '正在保存其他更改，请稍后重试。')
+    }
+    throw new ApiError(code, message)
+  }
   if (!response.ok) throw malformedResponse(uncertainOutcome)
   const envelope = successEnvelopeSchema.safeParse(value)
   if (!envelope.success || !Object.hasOwn(envelope.data, 'data')) throw malformedResponse(uncertainOutcome)

@@ -1,8 +1,9 @@
 import {calendarDay} from './calendar-day'
+import {catalogueDay, cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock'
 import {z} from 'zod/v4'
 import type {Opportunity} from './catalogue'
 import {publicHttps, scholarshipCallState, type ScholarshipDetail} from './catalogue-content'
-import {additionalProgrammes, annualTuition, applicationClose, type UniversityCard} from './explore-university-filters'
+import {additionalProgrammes, annualTuition, applicationWindow, type UniversityCard} from './explore-university-filters'
 import {awardLevel} from './profile-intent'
 import type {ResponseOf, ScholarshipDirectorySchema} from './response-schemas'
 import {budgetMaximum, costResult, costs, emptyEstimate, estimateSchema, fundingTiming, minorUnits,
@@ -10,7 +11,12 @@ import {budgetMaximum, costResult, costs, emptyEstimate, estimateSchema, funding
 
 export type Directory = ResponseOf<typeof ScholarshipDirectorySchema>
 const calendarDate = z.iso.date()
+export const closingSchema = z.strictObject({
+  time: z.string().regex(/^(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,6})?)?$/).nullable(),
+  timezone: z.string().max(128).regex(/\S/).nullable(),
+}).refine(value => value.time !== null || value.timezone !== null)
 const sourceSchema = z.object({
+  closing: closingSchema.optional(),
   title: z.string().min(1), url: z.string(), checked: z.string(), deadline: z.string(),
   terms: z.array(z.string()), id: z.string(),
 })
@@ -45,13 +51,16 @@ export type Lead = z.infer<typeof leadSchema>
 export const savedLeads = z.array(leadSchema).max(12)
 export const storageKey = 'lumio.funding-leads.v1'
 
-function awardFor(entry: Opportunity, today: string): Award {
-  return {
+function awardFor(entry: Opportunity, when: string | Date): Award[] {
+  const close = applicationWindow(entry, when)
+  if (close?.passed) return []
+  return [{
     title: entry.name, id: entry.opportunity_id, linked: true, url: entry.target.candidate_url,
-    checked: entry.catalogue.checked_at.slice(0, 10), deadline: applicationClose(entry, today) ?? '',
+    checked: entry.catalogue.checked_at.slice(0, 10), deadline: close?.date ?? '',
+    ...(close?.closing && {closing: close.closing}),
     terms: [...(entry.scholarship?.benefits.map(item => item.description) ?? []),
       ...entry.scholarship?.conditions ?? [], entry.catalogue.application_method, entry.catalogue.coverage_note].filter(Boolean),
-  }
+  }]
 }
 
 export function routeChoices(cards: UniversityCard[], entries: Opportunity[], degrees: string[], when: string | Date) {
@@ -69,13 +78,14 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
         publicHttps(row.source_url) && row.tuition_waiver && publicHttps(row.tuition_waiver.award_url)
         ? row.tuition_waiver : undefined
       const today = calendarDay(when, offer?.time_zone)
-      const deadline = offer?.admission_close ?? (indexedRow && applicationClose(indexedRow, today))
-      if (deadline && deadline < today) continue
+      const close = indexedRow && applicationWindow(indexedRow, when)
+      if (close?.passed || (offer && offer.admission_close < today)) continue
+      const deadline = offer?.admission_close ?? close?.date
       const campus = indexedRow?.target.campus || row.campus || ''
       const linked = indexedRow ? awards.filter(award =>
         indexedRow.catalogue.funding_ids.includes(award.opportunity_id) ||
         award.catalogue.programme_ids.includes(indexedRow.opportunity_id)
-      ).map(award => awardFor(award, today)).filter(award => !award.deadline || award.deadline >= today) : []
+      ).flatMap(award => awardFor(award, when)) : []
       if (offer && offer.award_close >= today) {
         linked.push({id: JSON.stringify([row.source_key, offer.award, offer.award_url]),
           title: offer.award, linked: true, url: offer.award_url, checked: row.checked_on ?? '',
@@ -106,7 +116,7 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
         result.push({id, ...(review ? {review} : {}), universityId: university.university_id, university: university.name,
           country: university.country, supportedTuition, aliases: row.campus_aliases ?? [], location: university.city ?? '', campus, title, level, intake, url,
           checked: indexedRow?.catalogue.checked_at.slice(0, 10) || row.checked_on || '',
-          deadline: deadline || '', linked, hasDirectory: Boolean(university.scholarship_directory_count),
+          deadline: deadline || '', ...(close?.closing && {closing: close.closing}), linked, hasDirectory: Boolean(university.scholarship_directory_count),
           tuition: prices.flatMap(price => price.amount === null ? [] : [{amount: price.amount, currency: price.currency}]),
           terms: indexedRow ? [...indexedRow.catalogue.requirements.map(rule => rule.text), indexedRow.catalogue.application_method,
             ...indexedRow.catalogue.costs.map(fee => fee.note)].filter(Boolean) : row.admissions_note ? [row.admissions_note] : []})
@@ -165,6 +175,7 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
     const key = linked?.id ?? JSON.stringify([row.title, row.url, row.source_url])
     options.set(key, {id: key, title: row.title, url: row.url, linked: Boolean(linked),
       checked: row.checked_on || detail?.checked_on || directory.checked_on || linked?.checked || '',
+      ...(linked?.closing && {closing: linked.closing}),
       deadline: close || linked?.deadline || '', terms: Array.from(new Set(terms))})
   }
   for (const linked of route.linked) if (!options.has(linked.id)) options.set(linked.id, linked)
@@ -213,21 +224,67 @@ export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead
     sourceHistory: [...lead.sourceHistory ?? [], leadSnapshotSchema.parse(lead)]}
 }
 
+type DatedSource = Pick<Award, 'deadline' | 'closing'>
+type ComparisonDates = {
+  route: DatedSource & {review?: Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> | null}
+  award: DatedSource | null
+}
+
+export function sourceDeadline(source?: DatedSource | null) {
+  return [source?.deadline, source?.closing?.time, source?.closing?.timezone].filter(Boolean).join(' ')
+}
+
+export function actionDate(lead: Lead, action: {kind: string; date: string}) {
+  if (action.kind === 'admission' && action.date === lead.route.deadline) return sourceDeadline(lead.route)
+  if (action.kind === 'funding') return sourceDeadline(lead.award)
+  return action.date
+}
+
+function sourceDate(date: string | undefined, source?: DatedSource | null, zone?: string | null): SourceDate {
+  return {date: date ?? '', time: source?.closing?.time ?? null, timezone: source?.closing?.timezone ?? zone ?? null}
+}
+
+// Derive current checks from the original evidence. Never parse the translated
+// reminder text or include a personal deposit date in public exports.
+export function publicComparisonTiming({route, award}: ComparisonDates, when: string | Date) {
+  const zone = route.review?.timeZone
+  const today = calendarDay(when, zone)
+  const admission = calendarDate.safeParse(route.deadline).data
+  const funding = calendarDate.safeParse(award?.deadline).data
+  const batch = route.review?.batches.find(date => date >= today && admission && date < admission)
+  const admissionDate = sourceDate(admission, route, zone)
+  const fundingDate = sourceDate(funding, award, zone)
+  const batchDate = sourceDate(batch, null, zone)
+  const admissionPassed = Boolean(admission && cataloguePassed(admissionDate, when))
+  const fundingPassed = Boolean(funding && cataloguePassed(fundingDate, when))
+  const closes = [
+    {kind: 'batch', source: batchDate, passed: false},
+    {kind: 'admission', source: admissionDate, passed: admissionPassed},
+    {kind: 'funding', source: fundingDate, passed: fundingPassed},
+  ] as const
+  const first = closes.filter(({source, passed}) => source.date && !passed)
+    .sort((a,b) => compareCatalogueDates(a.source, b.source)).at(0)
+  const next = first && {kind: first.kind, date: first.source.date}
+  return {batch, admission, funding, today, next, nextDate: first?.source, admissionPassed, fundingPassed,
+    admissionDate, fundingDate, batchDate}
+}
+
 export function leadTiming(lead: Lead, when: string | Date) {
-  const today = calendarDay(when, lead.route.review?.timeZone)
-  const local = calendarDay(when)
-  const admission = calendarDate.safeParse(lead.route.deadline)
-  const funding = calendarDate.safeParse(lead.award?.deadline)
-  const batch = lead.route.review?.batches.find(date => date >= today)
-  const timing = fundingTiming(batch ?? (admission.success ? admission.data : ''), funding.success ? funding.data : '', lead.estimate, local, today)
-  const check = timing.elapsed[0] ?? timing.first
-  return {...timing, check, batch, day: check && ['deposit','prerequisite'].includes(check.kind) ? local : today}
+  const {batch, admissionDate, fundingDate, batchDate} = publicComparisonTiming(lead, when)
+  const admission = batch ? batchDate : admissionDate
+  const timing = fundingTiming(admission, fundingDate, lead.estimate, when)
+  const check = timing.first
+  const day = check?.kind === 'admission' ? catalogueDay(admission, when)
+    : check?.kind === 'funding' ? catalogueDay(fundingDate, when) : calendarDay(when)
+  return {...timing, check, batch, day}
 }
 
 export function deviceLeadChecks(leads: Lead[], when: string | Date) {
   return leads.flatMap(lead => {
-    const {check, day: today} = leadTiming(lead, when)
-    return check ? [{lead, ...check, overdue: check.date < today, dueToday: check.date === today}] : []
+    const {check, elapsed, day} = leadTiming(lead, when)
+    const reminder = elapsed[0] ?? check
+    return reminder ? [{lead, ...reminder, overdue: elapsed.length > 0,
+      dueToday: !elapsed.length && reminder.date === day, next: elapsed.length ? check : undefined}] : []
   }).sort((a, b) => a.date.localeCompare(b.date))
 }
 

@@ -1,6 +1,6 @@
 'use client'
 
-import {documentFormats, documentUploadError} from '@/lib/document-upload'
+import {documentFormats, documentUploadError, uploadOriginal} from '@/lib/document-upload'
 import { savedFields } from './profile-field-display'
 
 import { useAcademicLabel } from '@/lib/academic-names'
@@ -71,12 +71,7 @@ export function ProfileDocuments({workspace: w, profile, reloading, reloadProfil
     // both replay and a new association attempt use its original receipt.
     let receipt: Document | null = null
     await w.execute(async () => {
-      if (!receipt) receipt = await api('/documents', responses.DocumentSchema, {
-        method: 'POST', body: file, headers: {
-          'Content-Type': 'application/octet-stream', 'X-Document-Name': encodeURIComponent(file.name),
-          'X-Document-Kind': kind, 'X-Action-ID': uploadId,
-        },
-      })
+      if (!receipt) receipt = await uploadOriginal(file, kind, uploadId)
       setStored(receipt)
       setFile(null)
       if (fileRef.current) fileRef.current.value = ''

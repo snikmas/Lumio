@@ -72,6 +72,7 @@ export const DeadlineNotificationSchema = z.intersection(z.intersection(z.object
   days_remaining: z.number(),
 }), z.object({
   kind: z.literal('source_review'),
+  provisional: z.boolean().optional(),
   days_remaining: z.null(),
 })])), z.union([z.object({
   application_id: z.string(),
@@ -103,10 +104,12 @@ export const DeadlineInboxSchema = z.object({
 })
 
 export const DeadlineConfirmationSchema = z.object({
+  application_kind: ApplicationKindSchema.optional(),
   application_id: z.string(),
   version: z.number(),
   target: TargetSchema,
   deadline: z.string().nullable(),
+  provisional_date: z.iso.date().nullish(),
   deadline_timezone: z.string().nullable(),
   deadline_evidence_id: z.string().nullable(),
   deadline_needs_review: z.boolean(),
@@ -120,6 +123,7 @@ export const PlanItemSchema = z.object({
   application_kind: ApplicationKindSchema.optional(),
   scholarship_name: z.string().nullable().optional(),
   deadline: z.string().nullable(),
+  provisional_date: z.iso.date().nullish(),
   deadline_needs_review: z.boolean(),
   deadline_source_needs_review: z.boolean(),
   deadline_source: z.string().nullable(),

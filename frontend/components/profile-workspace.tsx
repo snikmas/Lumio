@@ -9,8 +9,8 @@ import { useAcademicLabel } from '@/lib/academic-names'
 import { countryLabel } from '@/lib/catalogue'
 import {
 profileCompleteness,profileFactValues,adoptProfile,confirmSavedProfile,emptyReference,editedProfileFields,intakeLabel,
-receiveProfile,saveProfileFields,startEditor,validateProfileDraft,
-type Editor,
+receiveProfile,saveProfileFields,startEditor,validateProfileDraft,experienceConflict,experienceKeys,
+type Editor,type Experience,type ExperienceChoice,type ExperienceKey,
 type ProfileDraft,type ProfileErrors,type ProfileFields
 } from '@/lib/profile-editor'
 import {
@@ -29,12 +29,10 @@ import styles from './profile-workspace.module.css'
 import CompanionArt from './companion-art'
 import {StudioHeading} from './studio-heading'
 
-const WORDS: Record<string, number> = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12}
 const DEGREE = /\b(BSc|B\.Sc|BA|B\.A|BEng|B\.Eng|BBA|LLB|MSc|M\.Sc|MA|M\.A|MBA|MEng|M\.Eng|PhD|EdD)\b/i
 const GRADE = /(first class(?: honours)?|second class upper|second class lower|upper second|lower second|2:1|2:2|first division|distinction|merit)/i
 const SPAN = /\b((?:19|20)\d{2})\s*[–—-]\s*((?:19|20)\d{2}|present|now)\b/i
 const INSTITUTION = /\b((?:University|College|Institute|Polytechnic|Academy) of [A-Z][\w'-]+|[A-Z][\w'&.-]*(?:\s+[A-Z][\w'&.-]*)*\s+(?:University|College|Institute|Polytechnic|Academy))\b/
-const SKILLS = ['SQL','Excel','Python','R','Tableau','Power BI','Bloomberg','SAS','KYC','reconciliation','settlement','payments','merchant support','risk','compliance','modelling','forecasting','audit','payroll','customer support']
 
 /** Reads what the free-text notes already state. It extracts, never invents: no match, no row. */
 function notesFacts(education: string, background: string) {
@@ -43,16 +41,9 @@ function notesFacts(education: string, background: string) {
   const field = degree ? new RegExp(`${degree.replace('.', '\\.')}\\s+([^,.;]+)`, 'i').exec(all)?.[1]?.trim() ?? null : null
   const cgpa = /\bCGPA\s*:?\s*([0-9.]+\s*\/\s*[0-9.]+)/i.exec(all)?.[1] ?? /\bGPA\s*:?\s*([0-9.]+\s*\/\s*[0-9.]+)/i.exec(all)?.[1] ?? null
   const grade = GRADE.exec(all)?.[1] ?? null
-  const yearsMatch = /\b([0-9]{1,2}|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s*(?:\+\s*)?years?\b/i.exec(background)
-  const years = yearsMatch ? (/^[0-9]+$/.test(yearsMatch[1]) ? Number(yearsMatch[1]) : WORDS[yearsMatch[1].toLowerCase()] ?? null) : null
-  const sector = /\byears?\s+(?:of\s+)?(?:in|working in)\s+([^,(.]+)/i.exec(background)?.[1]?.trim() ?? null
-  const roleRaw = /\bcurrently\s+([^,.;:]+)/i.exec(background)?.[1]?.trim() ?? null
-  const role = roleRaw ? roleRaw.replace(/\s+at\s+.*$/i, '').trim() : null
-  const team = /\bteam of\s+(\d+)/i.exec(background)?.[1] ?? null
   const span = SPAN.exec(education)?.[0] ?? null
   const institution = INSTITUTION.exec(education)?.[1] ?? null
-  const skills = SKILLS.filter(skill => new RegExp(`\\b${skill.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(background))
-  return {degree, field, cgpa, grade, years, sector, role, team, span, institution, skills}
+  return {degree, field, cgpa, grade, span, institution}
 }
 const currencies = ['CNY', 'GBP', 'USD', 'EUR', 'SGD', 'AUD', 'CAD', 'NZD', 'HKD', 'JPY', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK']
 
@@ -84,11 +75,15 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const [editor, setEditor] = useState<Editor | null>(null)
   const changed = editor ? editedProfileFields(editor) : []
   const dirty = changed.length > 0
-  const pendingFacts = changed.some(key => key !== 'background')
-  const notesOnly = section === 'facts' && !pendingFacts && (editSection === 'profile-tests' || editSection === 'profile-languages')
-  const showFacts = pendingFacts || (section === 'facts' && !notesOnly)
+  const [experienceId, setExperienceId] = useState<string>()
+  const pendingExperience = editor?.draft.experienceEdit
+  const blankContribution = Boolean(pendingExperience?.contribution && !pendingExperience.contribution.trim())
+  const pendingFacts = changed.some(key => key !== 'experienceEdit')
+  const notesOnly = section === 'facts' && !changed.some(key => key !== 'background' && key !== 'experienceEdit') && (editSection === 'profile-tests' || editSection === 'profile-languages')
+  const showFacts = !notesOnly && (pendingFacts || section === 'facts')
   const editorHeading = useRef<HTMLHeadingElement>(null)
   const notesInput = useRef<HTMLTextAreaElement>(null)
+  const experienceInput = useRef<HTMLTextAreaElement>(null)
   const backgroundInput = useRef<HTMLTextAreaElement>(null)
   const editorForm = useRef<HTMLFormElement>(null)
   const budgetInput = useRef<HTMLInputElement>(null)
@@ -109,7 +104,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     }
     const target = notesOnly ? notesInput.current
       : editSection === 'profile-background' ? backgroundInput.current
-      : editSection === 'profile-experience' ? backgroundInput.current
+      : editSection === 'profile-experience' ? experienceInput.current
       : editSection === 'profile-budget' ? budgetInput.current
       : editorForm.current?.querySelector<HTMLElement>(`[data-profile-field="${editSection}"] input, [data-profile-field="${editSection}"] select, [data-profile-field="${editSection}"] textarea`) ?? editorHeading.current
     target?.focus()
@@ -169,8 +164,9 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     updateDraft({[key]: value})
   }
 
-  function adopt(keepDraft: boolean) {
-    setEditor(previous => previous && adoptProfile(previous, keepDraft))
+  function adopt(keepDraft: boolean, choice?: ExperienceChoice) {
+    const next = editor && adoptProfile(editor, keepDraft, choice)
+    setEditor(previous => previous === editor ? next : previous)
     setErrors({})
     setNotice(keepDraft ? "已保留你的修改并合并其他最新资料。请核对后保存。" : "已采用最新资料。")
   }
@@ -192,6 +188,10 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
 
   async function save() {
     if (!editor || editor.external || !dirty || w.busy || w.uncertain || manualReload.current) return
+    if (blankContribution) {
+      experienceInput.current?.focus()
+      return
+    }
     const validation = validateProfileDraft(editor.draft)
     setErrors(validation)
     if (Object.keys(validation).length) {
@@ -201,7 +201,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
 
     const body = {
       action_id: crypto.randomUUID(), expected_version: editor.profile.version, confirmed: true,
-      fields: saveProfileFields(editor.draft),
+      fields: saveProfileFields(editor.draft, editor.profile.fields.experiences),
     }
     await w.execute(async () => {
       saving.current = true
@@ -209,6 +209,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
       try {
         const profile = await api('/profile', responses.ProfileDataSchema, json(body, 'PUT'))
         if (mounted.current) {
+          if (pendingExperience) setExperienceId(pendingExperience.id)
           setEditor(previous => confirmSavedProfile(previous, profile))
           setNotice("资料已保存。已有申请不会自动改写。")
         }
@@ -273,13 +274,26 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     setEditingProfile(true)
   }
 
-  const experienceRows: {label: string; value: string}[] = [
-    {label: en ? 'Years of experience' : '工作年限', value: factsFromNotes.years !== null ? `${factsFromNotes.years} ${en ? 'years' : '年'}` : ''},
-    {label: en ? 'Current role' : '当前职位', value: factsFromNotes.role ?? ''},
-    {label: en ? 'Industry' : '行业', value: factsFromNotes.sector ? t(factsFromNotes.sector) : ''},
-    {label: en ? 'Team size' : '团队规模', value: factsFromNotes.team ? `${factsFromNotes.team} ${en ? 'people' : '人'}` : ''},
-  ]
-  const skills = factsFromNotes.skills
+  const experiences = savedForView?.experiences ?? []
+  const editingRecord = experiences.find(record => record.id === experienceId)
+  const canAddExperience = experiences.length < 30
+  const experience = pendingExperience ?? editingRecord
+  const incomingExperience = editor && experienceConflict(editor)
+  const needsChoice = incomingExperience && (incomingExperience.kind !== 'updated' || incomingExperience.conflicts.length > 0)
+  const experienceLabels: Record<ExperienceKey, string> = {
+    role: en ? 'Role or project name' : '角色或项目名称',
+    organisation: en ? 'Organisation' : '机构',
+    dates: en ? 'Dates' : '时间',
+    contribution: en ? 'Contribution' : '工作内容',
+    outcome: en ? 'Outcome' : '成果',
+    evidence: en ? 'Evidence' : '证明材料',
+  }
+  function editExperience(key: ExperienceKey, value: string) {
+    const initial: Experience = experience ?? {
+      id: crypto.randomUUID(), role: '', contribution: '', organisation: '', dates: '', outcome: '', evidence: '',
+    }
+    edit('experienceEdit', {...initial, [key]: value})
+  }
 
   const factsView = section !== 'experience'
   const notSet = en ? 'Not added' : '尚未添加'
@@ -351,7 +365,6 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   }
   const hasEducation = educationFacts.some(row => row.value || row.sub)
   const hasNotes = Boolean(savedForView?.background?.trim())
-  const hasExperience = hasNotes || Boolean(savedForView?.experiences?.length)
   const profileDocs = profile?.documents ?? []
   const docCount = profileDocs.length
 
@@ -359,12 +372,43 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
 
     {external && <section className="connection-notice" aria-label={t("资料更新冲突")}>
       <p role="status">{t("助手或其他窗口已更新已保存资料。你的未保存修改仍保留，请核对后再保存。")}</p>
+      {incomingExperience?.kind === 'updated' && <>
+        <strong>{en ? 'Latest saved experience' : '最新保存的经历'}</strong>
+        <dl className={styles.changedFields}>
+          {experienceKeys.map(key => {
+            const {latest, edit, conflicts} = incomingExperience
+            if (!latest[key] && !conflicts.includes(key)) return null
+            return <div key={key}>
+              <dt>{experienceLabels[key]}</dt>
+              <dd>{latest[key] || notSet}</dd>
+              {conflicts.includes(key) && <dd>{en ? 'Your edit' : '你的修改'} · {edit[key] || notSet}</dd>}
+            </div>
+          })}
+          {incomingExperience.latest.source_document_version &&
+            <div><dt>{en ? 'Source document version' : '来源文档版本'}</dt><dd>{incomingExperience.latest.source_document_version}</dd></div>}
+        </dl>
+      </>}
+      {incomingExperience?.kind === 'deleted' && <p>{en
+        ? `“${incomingExperience.edit.role}” was removed elsewhere. You can restore your edits as a new entry without the old document link.`
+        : `“${incomingExperience.edit.role}”已在其他页面删除。你可以将修改保存为新经历，不会恢复原文档关联。`}</p>}
+      {incomingExperience?.kind === 'full' && <p>{en
+        ? 'The latest profile already has 30 experiences. Copy your unsaved experience before accepting the latest records.'
+        : '最新资料已有 30 条经历。采用最新记录前，请先复制未保存的经历。'}</p>}
       <details><summary>{t("查看最新保存的资料")}</summary><dl className={styles.changedFields}>
         {savedFields(external.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl></details>
       <div className="action-row">
         <button className="outline-button" disabled={blocked} onClick={() => adopt(false)}>{t("采用最新资料，替换未保存修改")}</button>
-        <button className="outline-button" disabled={blocked} onClick={() => adopt(true)}>{t("保留我的修改并核对最新资料")}</button>
+        {needsChoice ? <>
+          <button className="outline-button" disabled={blocked} onClick={() => adopt(true, 'latest')}>
+            {incomingExperience.kind === 'updated' ? (en ? 'Use saved values for conflicts' : '冲突项采用已保存内容')
+              : (en ? 'Discard this experience edit' : '放弃本条经历的修改')}
+          </button>
+          {incomingExperience.kind !== 'full' && <button className="outline-button" disabled={blocked} onClick={() => adopt(true, 'mine')}>
+            {incomingExperience.kind === 'deleted' ? (en ? 'Restore as a new entry' : '恢复为新经历')
+              : (en ? 'Use my edits for conflicts' : '冲突项采用我的修改')}
+          </button>}
+        </> : <button className="outline-button" disabled={blocked} onClick={() => adopt(true)}>{t("保留我的修改并核对最新资料")}</button>}
       </div>
     </section>}
     {readError && <div role="alert" className="connection-notice">{readError} <button className="outline-button" disabled={blocked} onClick={() => void load()}>{t("重新读取资料")}</button></div>}
@@ -393,7 +437,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
                 {testFacts.length > 0 && renderRows(testFacts)}
                 {hasNotes
                   ? <div className={styles.notes}>
-                      <strong>{en ? 'Shared notes on grades, languages and experience' : '成绩、语言和经历的共用备注'}</strong>
+                      <strong>{en ? 'Grade and language notes' : '成绩和语言备注'}</strong>
                       <p>{savedForView?.background}</p>
                     </div>
                   : addNotes('profile-tests', en ? 'Add a test score' : '添加考试成绩')}
@@ -406,16 +450,30 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               <section className={styles.card} aria-labelledby="profile-goals">{sectionHead('profile-goals',en?'Goals':'目标')}{renderRows(goalFacts)}</section>
               <section className={styles.card} aria-labelledby="profile-budget">{sectionHead('profile-budget',en?'Budget':'预算')}{renderRows([{label:en?(savedFact?.budget?.period==='year'?'Annual budget':savedFact?.budget?.period==='month'?'Monthly budget':'Budget'):(savedFact?.budget?.period==='year'?'年度预算':savedFact?.budget?.period==='month'?'月度预算':'预算'),value:budgetAmount,sub:budgetPeriod,source:sourceYou}])}</section>
             </>:<section className={styles.card} aria-labelledby="profile-experience">
-              {sectionHead('profile-experience',en?'Experience':'个人经历',hasExperience?'edit':'none')}
-              {savedForView?.experiences?.length?savedForView.experiences.map(record=><article className={styles.experience} key={record.id}><p className={styles.experienceDate}>{record.dates||notSet}</p><div><h3>{record.role}</h3><span className={styles.experienceOrg}>{record.organisation}</span><p>{record.contribution}</p>{record.outcome?<p>{record.outcome}</p>:null}{record.evidence?<span className={styles.experienceEvidence}>{record.evidence}</span>:null}</div></article>):<>
-                {renderRows(experienceRows.filter(row => row.value).map(row=>({...row,source:sourceNotes})))}
-                {savedForView?.background?<p className={styles.experienceNotes}>{savedForView.background}</p>:null}
-                {skills.length?<ul className={styles.skillChips}>{skills.map(skill=><li key={skill}>{skill}</li>)}</ul>:null}
-              </>}
-              {!hasExperience && <>
-                <p className={styles.experienceNotes}>{en ? 'Include projects, work or volunteering. Say what you did and what changed.' : '可以写项目、工作或志愿活动。说说你做了什么，带来了哪些变化。'}</p>
-                <button className={styles.addExperience} onClick={event => openEditor('profile-experience', event.currentTarget)}>{en?'Add experience':'添加经历'}</button>
-              </>}
+              {sectionHead('profile-experience', en ? 'Experience' : '个人经历', 'none')}
+              {experiences.map(record => <article className={styles.experience} key={record.id}>
+                <p className={styles.experienceDate}>{record.dates || notSet}</p>
+                <div>
+                  <h3>{record.role}</h3>
+                  {record.organisation && <span className={styles.experienceOrg}>{record.organisation}</span>}
+                  <p>{record.contribution}</p>
+                  {record.outcome && <p>{record.outcome}</p>}
+                  {record.evidence && <span className={styles.experienceEvidence}>{record.evidence}</span>}
+                  {!pendingExperience && <button type="button" className={styles.iconBtn} onClick={event => {
+                    setExperienceId(record.id)
+                    openEditor('profile-experience', event.currentTarget)
+                  }}>{en ? 'Edit' : '编辑'} {record.role}</button>}
+                </div>
+              </article>)}
+              {!experiences.length && <p className={styles.experienceNotes}>
+                {en ? 'Include projects, work or volunteering. Say what you did and what changed.' : '可以写项目、工作或志愿活动。说说你做了什么，带来了哪些变化。'}
+              </p>}
+              {canAddExperience || pendingExperience
+                ? <button className={styles.addExperience} onClick={event => {
+                    setExperienceId(pendingExperience?.id)
+                    openEditor('profile-experience', event.currentTarget)
+                  }}>{pendingExperience ? (en ? 'Continue editing experience' : '继续编辑经历') : (en ? 'Add experience' : '添加经历')}</button>
+                : <p>{en ? 'You have saved the maximum of 30 experiences.' : '已达到 30 条经历的上限。'}</p>}
             </section>}
             <p className={styles.footerNote}>{en?'Uploading documents won’t change your confirmed details.':'上传文档不会改动已确认的资料。'}</p>
           </div>
@@ -447,22 +505,50 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           </aside>
         </div>
       </div>
-      {editingProfile&&<div className={styles.editHeading}><h2 ref={editorHeading} tabIndex={-1} className={styles.editTitle}>{notesOnly ? (en ? 'Edit shared notes' : '编辑共用备注') : section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit profile facts':'编辑个人资料')}</h2><button type="button" className={styles.outlineBtn} onClick={()=>setEditingProfile(false)}>{en?'View saved profile':'查看已保存资料'}</button></div>}
+      {editingProfile&&<div className={styles.editHeading}><h2 ref={editorHeading} tabIndex={-1} className={styles.editTitle}>{notesOnly ? (en ? 'Edit notes' : '编辑备注') : section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit profile facts':'编辑个人资料')}</h2><button type="button" className={styles.outlineBtn} onClick={()=>setEditingProfile(false)}>{en?'View saved profile':'查看已保存资料'}</button></div>}
       <form ref={editorForm} hidden={!editingProfile} className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
         {section === 'experience' && pendingFacts && <p role="status" className={styles.help}>{en
           ? 'You also have unsaved changes in Facts. Saving will confirm both your experience and the profile fields below.'
           : '基本资料中还有未保存的修改。保存时将同时确认个人经历和下方的基本资料。'}</p>}
         {notesOnly && <fieldset disabled={inputsBlocked}>
-          <legend>{en ? 'Tests, languages and experience' : '考试、语言和经历'}</legend>
+          <legend>{en ? 'Tests and languages' : '考试和语言'}</legend>
           <label className={styles.experienceField}>{labels.background}
             <textarea ref={notesInput} rows={8} value={fields.background} maxLength={4000}
               aria-describedby="shared-notes-help" onChange={event => edit('background', event.target.value)}/>
           </label>
           <p id="shared-notes-help" className={styles.help}>{en
-            ? 'These notes also appear in Experience. Include the test name, score and date or language level. Existing document records stay separate.'
-            : '这段备注也会显示在个人经历中。请填写考试名称、成绩和日期，或语言水平。已有文档记录会单独保留。'}</p>
+            ? 'Include the test name, score and date or language level. Existing document records stay separate.'
+            : '请填写考试名称、成绩和日期，或语言水平。已有文档记录会单独保留。'}</p>
         </fieldset>}
-        {section==='experience'&&<fieldset disabled={inputsBlocked}><p className={styles.help}>{en?'Include your role, dates, contribution and results.':'请注明角色、日期、贡献和成果。'}</p><label className={styles.experienceField}>{en?'Your experience':'个人经历'}<textarea ref={backgroundInput} rows={12} value={fields.background} maxLength={4000} onChange={event=>edit('background',event.target.value)}/></label><p className={styles.help}>{en?'These notes remain in your confirmed profile. They are not automatically sent to a model.':'这些笔记保存在已确认资料中，不会自动发送给模型。'}</p></fieldset>}
+        {((section === 'experience' && (canAddExperience || editingRecord)) || pendingExperience) && <fieldset disabled={inputsBlocked}>
+          <legend>{en ? 'Project, work or volunteering' : '项目、工作或志愿活动'}</legend>
+          <div className={styles.grid}>
+            <label className={styles.wide}>{en ? 'Your experience' : '个人经历'}
+              <textarea ref={experienceInput} rows={5} maxLength={4000} required={Boolean(pendingExperience)}
+                placeholder={en ? 'Describe your contribution' : '请说明你负责的工作'}
+                aria-invalid={blankContribution} aria-describedby={blankContribution ? 'experience-contribution-error' : undefined}
+                value={experience?.contribution ?? ''} onChange={event => editExperience('contribution', event.target.value)}/>
+            </label>
+            {blankContribution && <p className={styles.wide} id="experience-contribution-error" role="alert">{en ? 'Describe what you did.' : '请说明你的工作内容。'}</p>}
+            <label>{experienceLabels.role}
+              <input maxLength={200} required={Boolean(pendingExperience)} pattern=".*\S.*" value={experience?.role ?? ''}
+                onChange={event => editExperience('role', event.target.value)}/>
+            </label>
+            <label>{en ? 'Organisation (optional)' : '机构（选填）'}
+              <input maxLength={200} value={experience?.organisation ?? ''} onChange={event => editExperience('organisation', event.target.value)}/>
+            </label>
+            <label>{en ? 'Dates (optional)' : '时间（选填）'}
+              <input maxLength={200} value={experience?.dates ?? ''} onChange={event => editExperience('dates', event.target.value)}/>
+            </label>
+            <label>{en ? 'Outcome (optional)' : '成果（选填）'}
+              <textarea maxLength={4000} value={experience?.outcome ?? ''} onChange={event => editExperience('outcome', event.target.value)}/>
+            </label>
+            <label>{en ? 'Evidence (optional)' : '证明材料（选填）'}
+              <textarea maxLength={4000} value={experience?.evidence ?? ''} onChange={event => editExperience('evidence', event.target.value)}/>
+            </label>
+          </div>
+          <p className={styles.help}>{en ? 'Your experience stays in your confirmed profile. It is not automatically sent to a model.' : '个人经历保存在已确认资料中，不会自动发送给模型。'}</p>
+        </fieldset>}
         <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
           <legend>{t("我的教育经历")}</legend>
           <div className={styles.grid}>
@@ -482,7 +568,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
                 ? (en?'Include your degree, institution, graduation date, thesis topic and grade with its scale.':'请注明学位、学校、毕业时间、论文题目，以及成绩和评分标准。')
                 : t("例如：目前本科大三，预计 2028 年 6 月毕业；也可补充交换或其他学习经历。")}</small>
             </div>
-            {section === 'facts' && <div className={styles.wide}>
+            {(section === 'facts' || changed.includes('background')) && <div className={styles.wide}>
               <label>{labels.background}
                 <textarea ref={backgroundInput} value={fields.background} rows={3} maxLength={4000} aria-describedby="profile-background-help"
                   onChange={event => edit('background', event.target.value)}/>

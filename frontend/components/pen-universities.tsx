@@ -20,7 +20,7 @@ import { lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode } from '
 import {FundingPlanner} from './funding-planner'
 import sheet from './explore-shelf.module.css'
 
-import { Pager,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
+import { Pager,ResultsHeading,ShelfChoice,ShelfLongChoice,ShelfPlate,copy,listOf,rowDate,withValue } from './pen-explore-controls'
 
 const DestinationMap = lazy(() => import('./explore-destination-map'))
 
@@ -172,7 +172,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   }, [updating, settledLabel])
   const countLabel = updating ? heldLabel : settledLabel
   return <div className={sheet.shelfPage}>
-    <h1 className="sr-only">{copy('Universities', '大学')}</h1>
+    <h1 id="explore-universities-heading" className="sr-only">{copy('Universities', '大学')}</h1>
     <div className={sheet.searchTools}>
       <label className={sheet.search}>
         <Search size={14} aria-hidden="true"/>
@@ -194,7 +194,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           <div className={sheet.filterHead}>
             <span>{copy('Filters', '筛选')}</span>
             <button className={sheet.clearAll} onClick={clear} disabled={cleared}>{copy('Clear all', '清除全部')}</button>
-            <button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('university-results')?.focus()}}>{copy(`Show ${shownTotal} results`, `显示 ${shownTotal} 个结果`)}</button>
+            <button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('university-results')?.focus()}}>{copy(`Show ${totalLabel} ${shownTotal === 1 ? 'result' : 'results'}`, `显示 ${shownTotal} 个结果`)}</button>
           </div>
 
           <ShelfLongChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} folded={6}
@@ -289,7 +289,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
             aria-label={copy(`Remove filter ${label}`, `移除筛选 ${label}`)} onClick={remove}>{label} ×</button>)}
         </div>}
         <div className={sheet.tools}>
-          <span className={sheet.count} role="status" aria-live="polite">{countLabel}</span>
+          <ResultsHeading kind="universities" className={sheet.count} offset={offset} limit={pagination.limit}
+            total={shownTotal} busy={Boolean(loading || updating)} error={error}>{countLabel}</ResultsHeading>
           <label className={sheet.order}>
             <span>{copy('Order', '排序')}</span>
             <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => {

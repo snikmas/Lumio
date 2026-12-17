@@ -1,27 +1,35 @@
+import {z} from 'zod/v4'
 import {saveRecoveryMarker, recoveryStorageMessage} from './recovery-storage'
 import * as responses from './response-schemas'
 import {api, ApiError} from './workspace-api'
 import {assistantMutation} from './assistant-actions'
 
-export type ChatCreation = {
-  id: string
-  origin: string | null
-  applicationId: string | null
-  draft: string
-  title: string
-  selection?: {id: string; context: string}
-}
 const key = 'lumio-chat-creation'
-const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i
+const uuid = z.string().regex(/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i)
+const chatCreation = z.object({
+  id: uuid,
+  origin: uuid.nullable(),
+  applicationId: uuid.nullable(),
+  draft: z.string(),
+  title: z.string(),
+  reviewOnly: z.boolean().optional(),
+  selection: z.object({id: uuid, context: z.string()}).optional(),
+}).transform(marker => ({
+  ...marker,
+  // An older marker cannot tell us whether its nonempty question accompanied a file.
+  reviewOnly: marker.reviewOnly ?? Boolean(marker.draft),
+}))
+export type ChatCreation = z.infer<typeof chatCreation>
 
 export function restoreChatCreation(): ChatCreation | null {
   try {
-    const value = JSON.parse(sessionStorage.getItem(key) ?? 'null')
-    if (value && uuid.test(value.id) && (value.origin === null || uuid.test(value.origin)) &&
-        (value.applicationId === null || uuid.test(value.applicationId)) && typeof value.draft === 'string' && typeof value.title === 'string' &&
-        (!value.selection || (uuid.test(value.selection.id) && typeof value.selection.context === 'string'))) return value
-  } catch { /* Storage may be disabled. */ }
-  return null
+    const value: unknown = JSON.parse(sessionStorage.getItem(key) ?? 'null')
+    const parsed = chatCreation.safeParse(value)
+    return parsed.success ? parsed.data : null
+  } catch (error) {
+    if (error instanceof SyntaxError || error instanceof DOMException) return null
+    throw error
+  }
 }
 
 export function rememberChatCreation(value: ChatCreation | null, required = false) {

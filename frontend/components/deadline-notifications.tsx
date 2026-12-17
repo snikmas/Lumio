@@ -122,7 +122,9 @@ export function DeadlineNotificationsButton({notifications: n, onOpenRecord, onO
                   const dateOnly = calendarDatePattern.test(notice.due_at)
                   const source = sourceLink(notice.source_url)
                   const needsReview = notice.kind === 'source_review'
-                  const status = needsReview ? t("上次记录的日期，来源需核对") : notice.kind === 'deadline_due'
+                  const status = needsReview && notice.provisional
+                    ? currentLanguage() === 'en' ? 'Provisional date · Verify the time and time zone with HIT' : '日期待核实 · 请向哈工大确认具体时间和时区'
+                    : needsReview ? t("上次记录的日期，来源需核对") : notice.kind === 'deadline_due'
                     ? kindCopy.deadline_due : kindCopy[notice.kind] + (dateOnly ? t("日期") : t("时间"))
                   const funding = notice.event === 'funding_application'
                   let remaining: string | null = null

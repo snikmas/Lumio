@@ -27,6 +27,8 @@ import WrenComposer from './wren-composer'
 
 type Props = {
   page?: WorkspacePage
+  stepTopic?: string
+  onDismissTopic?: () => void
   funding?: boolean
   avatar: AssistantAvatar
   workspace: Workspace
@@ -61,7 +63,7 @@ function starterQuestion(page?: WorkspacePage, funding?: boolean) {
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({page,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
+export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -455,8 +457,17 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
 
       {approvalOpen && <section className={`consent-notice ${styles.consent}`} aria-labelledby="assistant-consent-title">
         <strong id="assistant-consent-title">{t("允许本次对话使用云端模型？")}</strong>
+        {w.approvingFileReview ? <>
+          <p>{currentLanguage() === 'en'
+            ? 'For this review, the provider receives only your question and the selected file text.'
+            : '本次审阅仅会将你的问题和所选文件的文字发送给服务商。'}</p>
+          <p>{currentLanguage() === 'en'
+            ? 'This also allows later messages in this chat to share chat history, tool results, saved preferences and selected task details. File review content stays separate.'
+            : '授权后，本对话后续的普通消息也可发送对话历史、工具结果、已保存的偏好和所选任务信息。文件审阅内容不会随之发送。'}</p>
+        </> : <>
         {targetLabel&&<p>{currentLanguage()==='en'?'Selected task for this approval: ':'本次授权的已选任务：'}{targetLabel}</p>}
         <p>{t("本对话的消息、工具结果、已保存的申请偏好及已选择的申请任务信息将发送给")} {(model && t(model.provider_label)) ?? route}{t("。文档原件保留在本机。")}</p>
+        </>}
         {w.assistantApprovalReference && <p>{t("本次还将发送项目「")}<AcademicName value={w.assistantApprovalReference.label}/>{t("」的目录参考与所选筛选条件。")}</p>}
         <p className={styles.consentRoute}>{(model && t(model.model_label)) ?? route}{model?.reasoning && t(" · 推理强度{0}", reasoningLabel(model.reasoning))}</p>
         <div className={styles.consentActions}>
@@ -471,6 +482,16 @@ export default function AgentChatPanel({page,funding,avatar, workspace: w, open,
         {showStop && <button type="button" className="assistant-stop" disabled={w.chatControlBusy} onClick={() => void w.stop()}><Square aria-hidden size={16}/>{t("停止生成")}</button>}
         {showCancelWork && <button type="button" className={styles.revoke} disabled={w.chatControlBusy} onClick={() => void w.cancelWork()}>{t("取消此对话全部工作")}{route !== 'fixture' && t("并撤销授权")}</button>}
         {showRevoke && <button type="button" className={styles.revoke} disabled={w.chatControlBusy} onClick={() => void w.consent(false)}>{t("撤销此对话授权")}</button>}
+      </div>}
+      {stepTopic && <div className={styles.starters}>
+        <button type="button" disabled={blocked || w.chatCreationPending || w.reviewOnly || w.assistantFiles.length > 0 ||
+          Boolean(w.assistantReference) || w.assistantDraft.length + stepTopic.length + 2 > 20000}
+          onClick={() => {
+            w.setAssistantDraft(w.assistantDraft ? `${w.assistantDraft}\n\n${stepTopic}` : stepTopic)
+            onDismissTopic?.()
+            composer.current?.focus()
+          }}>{currentLanguage()==='en' ? 'Add to draft' : '添加到草稿'} · {stepTopic}</button>
+        <button type="button" onClick={onDismissTopic}>{currentLanguage()==='en' ? 'Dismiss' : '关闭'}</button>
       </div>}
       <WrenComposer workspace={w} open={open} blocked={blocked || w.chatCreationPending} approvalOpen={approvalOpen}
         composer={composer} form={form} onSubmit={submitMessage}/>

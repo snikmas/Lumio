@@ -152,6 +152,8 @@ export const ManualReviewReceiptSchema = z.object({
 
 export const DetailSchema = z.object({
   show_hit_portal: z.boolean().optional(),
+  hit_admission_language: z.enum(['Chinese', 'English']).nullish(),
+  linked_application_id: z.string().nullish(),
   journey: ApplicationJourneySchema.optional(),
   manual_reviews: z.array(ManualReviewReceiptSchema).optional(),
   application: ApplicationSchema,

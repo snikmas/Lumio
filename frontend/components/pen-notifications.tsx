@@ -39,8 +39,12 @@ export default function PenNotifications({notifications: n, onOpen}: {
           <Bell size={20} aria-hidden="true"/>
           <div>
             <h2>{title}</h2>
-            <p>{item.kind === 'source_review' && <>{t("上次记录的日期，来源需核对")} · </>}{item.read ? t("已读") : t("未读")}</p>
+            <p>{item.kind === 'source_review' && <>{item.provisional
+              ? en ? 'Provisional date · Verify the time and time zone with HIT' : '日期待核实 · 请向哈工大确认具体时间和时区'
+              : t("上次记录的日期，来源需核对")} · </>}{item.read ? t("已读") : t("未读")}</p>
             <NotificationTime notice={item} timezone={inbox.settings.timezone}/>
+            {item.kind === 'source_review' && item.provisional && item.source_url.startsWith('https://') &&
+              <a className="outline-button" href={item.source_url} target="_blank" rel="noreferrer">{t("核对日期来源")}</a>}
           </div>
           <button type="button" className="outline-button" aria-label={`${open} · ${title}`} onClick={() => onOpen(item)}>
             {open} <ArrowRight size={14} aria-hidden="true"/>

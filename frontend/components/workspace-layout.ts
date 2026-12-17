@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useState} from 'react'
+import {useEffect, useLayoutEffect, useState} from 'react'
 
 const STORAGE = 'jingdong-workspace-layout-v3'
 const LEGACY_STORAGE = 'jingdong-workspace-layout-v2'
@@ -43,7 +43,7 @@ export function useWorkspaceLayout() {
   const [ready, setReady] = useState(false)
   const [preferences, setPreferences] = useState(DEFAULTS)
   const [storageUnavailable, setStorageUnavailable] = useState(false)
-  useEffect(() => {
+  useLayoutEffect(() => {
     try {
       const saved=localStorage.getItem(STORAGE)
       const legacy=saved===null?restoreWorkspaceLayoutPreferences(localStorage.getItem(LEGACY_STORAGE)):null

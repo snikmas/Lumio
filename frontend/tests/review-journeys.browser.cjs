@@ -260,7 +260,7 @@ test('Money tracker distinguishes a saved award, its watch and actual scholarshi
     await button(nav(page),'Explore').click()
     await button(page.getByRole('navigation',{name:'Explore sections'}),'Scholarships').click()
     const award=page.getByRole('article').filter({has:button(page,F.award.name)})
-    await button(award,'Details').click()
+    await button(award,`Details for ${F.award.name}`).click()
     await button(page.locator('.opportunity-detail'),'Save this item').click()
     await button(page.locator('.opportunity-detail'),'Remove from Saved').waitFor()
     await button(page,'Close scholarship details').click()
@@ -558,7 +558,8 @@ function fundingMatrix({empty=false}={}) {
     Object.assign(item,{opportunity_id:id(940+index),name})
     item.target={...item.target,candidate_url:source}
     item.evidence=[{...item.evidence[0],evidence_id:id(950+index),url:source,excerpt:`Synthetic public source for ${name}`}]
-    item.catalogue={...item.catalogue,deadlines:index===1?[]:[{
+    item.catalogue={...item.catalogue,applicable_scope:'Named award intake only',deadlines:index===1?[]:[{
+      event:'funding_application',evidence_state:'supported',
       label:'Closing date',source_text:`Synthetic sourced closing date for ${name}`,
       date:index===0?'2099-06-15':'2099-06-17',time:index===0?'17:00':'09:00',
       timezone:index===0?'Europe/London':null,applicable_scope:'Named award intake only',evidence_ids:[id(950+index)],
@@ -646,10 +647,11 @@ for(const language of ['en','zh-CN'])test(`funding matrix separates sourced date
     const card=item=>leads.getByRole('article').filter({has:page.getByRole('heading',{name:item.name,exact:true})})
     await leads.getByText(en?'Reminders need a published deadline. Saving an award doesn’t submit an application.':'公布截止日期后才能收到提醒。收藏奖学金不会提交申请。',{exact:true}).waitFor()
     await card(dated).getByText(en?'Check eligibility and intake.':'请核实申请资格和入学批次。',{exact:true}).waitFor()
-    await card(dated).getByText('2099-06-15 17:00 · Europe/London',{exact:true}).waitFor()
+    const prefix=en?'Funding deadline · ':'资助申请截止日 · '
+    await card(dated).getByText(prefix+'2099-06-15 17:00 · Europe/London',{exact:true}).waitFor()
     await card(dated).getByText(dated.catalogue.deadlines[0].source_text,{exact:true}).waitFor()
     await card(undated).getByText(en?'Date unknown — enabling a watch does not schedule a deadline.':'日期未知 — 开启关注不代表已安排截止提醒。',{exact:true}).waitFor()
-    await card(retained).getByText(en?'2099-06-17 09:00 · Source time zone unconfirmed':'2099-06-17 09:00 · 来源时区待核实',{exact:true}).waitFor()
+    await card(retained).getByText(prefix+'2099-06-17 09:00 · '+(en?'Source time zone unconfirmed':'来源时区待核实'),{exact:true}).waitFor()
     await card(retained).getByText(en?/Retained bookmark snapshot.*current source information is unavailable or changed/:/已保留的收藏快照.*最新来源不可用或已变化/).waitFor()
     assert.equal(await button(card(dated),copy('日期提醒')).getAttribute('aria-pressed'),'true')
     assert.equal(await button(card(undated),copy('日期提醒')).getAttribute('aria-pressed'),'false')

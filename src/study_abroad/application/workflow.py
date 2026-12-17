@@ -24,7 +24,7 @@ from uuid import UUID
 
 from pydantic import JsonValue
 
-from study_abroad.application import preparation
+from study_abroad.application import document_registration, preparation
 from study_abroad.application import workflow_facts as _facts
 from study_abroad.application import workflow_readiness as _readiness
 from study_abroad.application import workflow_refresh as _refresh
@@ -318,7 +318,7 @@ class WorkflowService:
         kind: Literal["transcript", "language_test", "identity", "statement", "cv", "other"],
         mode: Literal["fixture", "local"] = "local",
     ) -> Document:
-        return _facts.register_document(self, path, kind=kind, mode=mode)
+        return document_registration.register_document(self, path, kind=kind, mode=mode)
 
     def _editable(
         self,

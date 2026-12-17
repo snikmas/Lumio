@@ -36,6 +36,7 @@ from study_abroad.infrastructure.documents import (
     EXPORT_FORMATS,
     export_document_id,
     export_filename,
+    registration_metadata,
 )
 from study_abroad.infrastructure.documents import (
     MAX_BYTES as MAX_DOCUMENT_BYTES,
@@ -45,6 +46,7 @@ if TYPE_CHECKING:
     from pydantic import JsonValue
 
     from study_abroad.domain.json_data import JsonObject
+    from study_abroad.domain.workflow import Document
 
 type ArchiveKind = Literal["sqlite", "original", "export", "registration", "public_evidence"]
 
@@ -191,6 +193,7 @@ def _files(workspace: Path) -> list[tuple[str, Path, ArchiveKind]]:
         ".gmail-access",
         "inbox",
         "exports/.staging",
+        ".registration-recovery/.staging",
         "chats/locks",
         ".browser-action-locks",
         ".assessment-locks",
@@ -264,10 +267,14 @@ def _check_database(path: Path) -> None:
 
 
 def _validate_database(path: Path, name: str) -> None:
-    from study_abroad.application.workspace_validation import validate_database
+    from study_abroad.application.workspace_validation import InvalidRecord, validate_database
 
     try:
         validate_database(path, name)
+    except InvalidRecord as error:
+        raise ArchiveError(
+            f"Workspace database {name} has invalid saved records ({error})."
+        ) from None
     except (ValueError, sqlite3.Error):
         raise ArchiveError(
             f"Workspace database {name} has an unsupported schema or invalid saved records; "
@@ -325,9 +332,33 @@ def _copy_stream(incoming: IO[bytes], outgoing: IO[bytes], limit: int) -> None:
         outgoing.write(block)
 
 
+def _check_upload(directory: Path, action: UUID, document: Document, registered: bool) -> None:
+    from study_abroad.application.document_registration import document_view, upload_payload
+    from study_abroad.infrastructure.browser_actions import action_fingerprint
+
+    payload = upload_payload(document.filename, document.kind, document.sha256)
+    with closing(_connect(directory / "browser-actions.sqlite3", immutable=True)) as db:
+        row = db.execute(
+            "SELECT state, result FROM actions WHERE id=? AND scope='documents' "
+            "AND operation='upload' AND fingerprint=?",
+            (str(action), action_fingerprint(payload)),
+        ).fetchone()
+    if row is not None:
+        state, result = row
+        if state == "pending" and result is None:
+            return
+        if state == "done" and registered and isinstance(result, str):
+            if json.loads(result) == {"ok": True, "data": document_view(document)}:
+                return
+    raise ArchiveError("The original has no matching upload receipt.")
+
+
 def _document_records(
     directory: Path, manifest: dict[str, ArchiveEntry]
 ) -> list[tuple[str, JsonValue, bool]]:
+    from study_abroad.application.document_registration import verify_same_original
+    from study_abroad.domain.workflow import Document
+
     records: list[tuple[str, JsonValue, bool]] = []
     database = directory / "applications.sqlite3"
     if database.exists():
@@ -343,11 +374,23 @@ def _document_records(
                         f"SELECT {record_id}, payload FROM workflow_records WHERE kind='document'"
                     )
                 )
+    registered = {identifier: payload for identifier, payload, _ in records}
+    upload_ids: set[UUID] = set()
     for name, entry in manifest.items():
         if entry["kind"] == "registration":
-            records.append(
-                (PurePosixPath(name).stem, json.loads((directory / name).read_text()), True)
-            )
+            try:
+                document, action = registration_metadata(directory / name)
+                key = document.document_id.hex
+                if key in registered:
+                    verify_same_original(Document.model_validate(registered[key]), document)
+            except ValueError:
+                raise ArchiveError("Invalid document recovery record.") from None
+            if action is not None:
+                if action in upload_ids or not database.exists():
+                    raise ArchiveError("Invalid upload recovery request.")
+                upload_ids.add(action)
+                _check_upload(directory, action, document, key in registered)
+            records.append((PurePosixPath(name).stem, document.model_dump(mode="json"), True))
     return records
 
 

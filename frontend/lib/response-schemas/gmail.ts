@@ -7,6 +7,7 @@ export const GmailOAuthFlowSchema = z.object({
 
 export const GmailStatusSchema = z.object({
   state: z.string(),
+  generation: z.string().nullable().optional(),
   account: z.string().nullable(),
   last_successful_check: z.union([z.number(), z.null()]),
   monitoring_problem: z.enum(['internal', 'provider', 'busy', 'storage']).nullable().optional(),

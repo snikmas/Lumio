@@ -12,6 +12,7 @@ const key = 'lumio-wren-upload'
 const markerSchema = z.object({
   id: z.string().uuid(), name: z.string(), size: z.number().int().positive(),
   hash: z.string().regex(/^[a-f0-9]{64}$/), chatId: z.string().nullable(), draft: z.string(),
+  reviewOnly: z.boolean().default(true),
 })
 type Marker = z.infer<typeof markerSchema>
 type Saved = responses.ResponseOf<typeof responses.DocumentSchema>
@@ -40,7 +41,9 @@ export function useWrenUpload(w: Workspace, onSaved: (file: Saved) => void, onNo
   latest.current = {w, onSaved, onNotice}
   useEffect(() => {setPending(restore())}, [])
   useEffect(() => {
-    if (pending && pending.chatId === w.chatId && !w.assistantDraft) w.setAssistantDraft(pending.draft)
+    if (!pending || pending.chatId !== w.chatId) return
+    if (!w.assistantDraft) w.setAssistantDraft(pending.draft)
+    if (pending.reviewOnly && !w.assistantFiles.length) w.setAssistantFiles([])
   }, [pending, w.chatId])
 
   async function upload(file: File) {
@@ -54,7 +57,8 @@ export function useWrenUpload(w: Workspace, onSaved: (file: Saved) => void, onNo
         return
       }
       const marker = pending ?? {id: crypto.randomUUID(), name: file.name, size: file.size, hash,
-        chatId: w.chatId, draft: w.assistantDraft}
+        chatId: w.chatId, draft: w.assistantDraft,
+        reviewOnly: w.reviewOnly || w.assistantFiles.length > 0 || /\.(pdf|docx)$/i.test(file.name)}
       if (!saveRecoveryMarker(key, marker)) throw new ApiError('recovery_storage_unavailable', recoveryStorageMessage)
       setPending(marker)
       if (w.uncertain) {

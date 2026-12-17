@@ -1,7 +1,6 @@
 'use client'
 
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
-import {calendarDay} from '@/lib/calendar-day'
 import {reopenComparison} from '@/lib/funding-comparisons'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
@@ -20,6 +19,7 @@ import styles from './funding-planner.module.css'
 type Props = {
   searchParams: string
   subjectFiltered?: boolean
+  degreePicker?: boolean
   cards: UniversityCard[]
   entries: Opportunity[]
   countries: string[]
@@ -30,6 +30,16 @@ type Props = {
   title?: string
   introduction?: ReactNode
   onExpanded?: (expanded: boolean) => void
+}
+
+function matchesSubject(route: Route, subject: string) {
+  const computing = ['computer science', '计算机', '计算机科学'].includes(subject)
+  return [route.title, route.review?.alternateName].some(raw => {
+    const name = raw?.normalize('NFKC').toLowerCase()
+    if (!name) return false
+    if (subject === 'cs') return /\bcs\b/.test(name)
+    return computing ? /\bcomputer science\b|计算机科学/.test(name) : name.includes(subject)
+  })
 }
 
 function initialBudget(budget: Props['budget'], countries: string[]): Limit {
@@ -85,14 +95,26 @@ function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entr
   return {...page, route, uncheckedPages}
 }
 
-function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered}: Props & {
+function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, degreePicker}: Props & {
   session: ReturnType<typeof useFundingDraft>
 }) {
   const {draft, setDraft, target, setTarget} = session
   const state = draft ?? {
-    limit: initialBudget(budget, countries), cities: '', firm: false,
+    limit: initialBudget(budget, countries), budgetInitialized: Boolean(budget), cities: '', firm: false,
     leads: [], active: 0, school: '', programme: '',
   }
+  // A reopen can create a draft before Profile has arrived. An explicit blank
+  // is an edit, so never infer the user's intent from an empty amount.
+  useEffect(() => {
+    if (!budget || !draft || draft.budgetInitialized) return
+    setDraft(previous => {
+      if (!previous || previous.budgetInitialized) return previous
+      const leads = previous.leads.map(lead => lead.awaitingProfileCurrency
+        ? {...lead, estimate: {...lead.estimate, currency: budget.currency}, awaitingProfileCurrency: false}
+        : lead)
+      return {...previous, leads, limit: initialBudget(budget, countries), budgetInitialized: true}
+    })
+  }, [draft, budget, countries, setDraft])
   const {limit, cities, firm, leads, active, school, programme} = state
   const change = (patch: Partial<typeof state>) => setDraft({...state, ...patch})
   const editor = useRef<HTMLHeadingElement>(null)
@@ -108,19 +130,22 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const candidate = chosenSchool.find(item => item.id === programme)
   const [level, setLevel] = useState('')
   const [field, setField] = useState('')
+  const [literalCS, setLiteralCS] = useState(false)
   const levels = Array.from(new Set(available.map(route => route.level).filter(Boolean)))
   const selectedLevel = degrees.length === 1 ? degrees[0] : level
   const subject = field.trim().normalize('NFKC').toLowerCase()
+  const ambiguous = !subjectFiltered && subject === 'cs' && !literalCS
   const scoped = available.filter(route => route.level === selectedLevel &&
-    (subjectFiltered || (subject && [route.title, route.review?.alternateName].some(
-      name => name?.normalize('NFKC').toLowerCase().includes(subject)))))
+    (subjectFiltered || (!ambiguous && subject && matchesSubject(route, subject))))
   const supported = scoped.filter(route => route.linked.length || route.supportedTuition)
   const picks = supported.length
     ? suggestions(supported, limit, cities, firm, countries, today)
     : scoped.slice(0, 3)
   const current = leads[active]
   const result = current && costResult(current.estimate, limit, Boolean(current.award))
-  const update = (lead: Lead) => change({leads: leads.map((item, index) => index === active ? lead : item)})
+  const update = (lead: Lead) => change({leads: leads.map((item, index) => index === active
+    ? {...lead, awaitingProfileCurrency: item.awaitingProfileCurrency && lead.estimate === item.estimate}
+    : item)})
   function add(next: Lead[]) {
     const existing = leads.findIndex(item => leadKey(item) === leadKey(next[0]))
     if (existing >= 0) return edit(existing)
@@ -156,7 +181,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       if (leads.length < 3) {
         // Reopen exactly this saved copy without changing any open draft.
         const restored = reopenComparison(target.comparison, limit.currency)
-        change({active: leads.length, leads: [...leads, restored]})
+        const awaitingProfileCurrency = !state.budgetInitialized && target.comparison.snapshot.estimate === null
+        change({active: leads.length, leads: [...leads, {...restored, awaitingProfileCurrency}]})
         setFocus('card')
       }
     } else {
@@ -184,9 +210,9 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     return route && (!firm || cityFit(route, cities) === 0) ? route : undefined
   })
   const directories = [
-    useLeadAwards(leads[0], live[0], calendarDay(today, live[0]?.review?.timeZone)),
-    useLeadAwards(leads[1], live[1], calendarDay(today, live[1]?.review?.timeZone)),
-    useLeadAwards(leads[2], live[2], calendarDay(today, live[2]?.review?.timeZone)),
+    useLeadAwards(leads[0], live[0], today),
+    useLeadAwards(leads[1], live[1], today),
+    useLeadAwards(leads[2], live[2], today),
   ]
   const snapshot = live[active]
   const sourceChanges = Boolean(current && ((snapshot && routeChanged(current.route, snapshot)) || directories[active].changed))
@@ -198,12 +224,13 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     if (!route && pages[index].uncheckedPages) return copy('Programme not yet verified', '项目暂未核实')
     if (!route) return copy('Outside current results', '不在当前搜索结果中')
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
-    if (lead.award && (directory.error || directory.loading || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
+    if (lead.award && directory.loading) return copy('Checking award listings…', '正在查找奖学金…')
+    if (lead.award && (directory.error || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
     if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
     return ''
   })
   return <div className={styles.panel}>
-    <BudgetFields limit={limit} update={limit => change({limit})}/>
+    <BudgetFields limit={limit} update={limit => change({limit, budgetInitialized: true})}/>
     {draft && <div className={styles.actions}>
       <span>{copy('Draft kept while you navigate. Save each lead before reloading.', '切换页面时保留草稿。刷新前请分别保存线索。')}</span>
       {confirmDiscard ? <>
@@ -224,17 +251,22 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     {leads.length < 3 && <>
       {!leads.length && <>
         <div className={styles.fields}>
-          {degrees.length !== 1 && <label>{copy('Degree to compare', '对比学位')}
+          {!degreePicker && degrees.length !== 1 && <label>{copy('Degree to compare', '对比学位')}
             <select value={level} onChange={event=>setLevel(event.target.value)}>
               <option value="">{copy('Choose a degree', '选择学位')}</option>
               {levels.map(value=><option key={value} value={value}>{degreeLabels[value] || value}</option>)}
             </select>
           </label>}
           {!subjectFiltered && <label>{copy('Subject or programme name', '专业或项目名称')}
-            <input value={field} maxLength={120} onChange={event=>setField(event.target.value)}/>
+            <input value={field} maxLength={120} onChange={event=>{setField(event.target.value); setLiteralCS(false)}}/>
           </label>}
         </div>
-        {selectedLevel && (subjectFiltered || subject) && !busy && <div className={styles.actions}>
+        {ambiguous && <div className={styles.actions}>
+          <span>{copy('Do you mean Computer Science?', '你想找的是计算机科学吗？')}</span>
+          <button type="button" onClick={() => setField(copy('Computer Science', '计算机科学'))}>{copy('Computer Science', '计算机科学')}</button>
+          <button type="button" onClick={() => setLiteralCS(true)}>{copy('Search for “CS” as a word', '只查找独立的“CS”')}</button>
+        </div>}
+        {!ambiguous && selectedLevel && (subjectFiltered || subject) && !busy && <div className={styles.actions}>
           {picks.length ? <>
             <button className={styles.primary} type="button" onClick={() => add(picks.map(makeLead))}>
               {supported.length ? copy('Compare matching routes', '对比匹配方案') : copy('Compare research leads', '对比待核实线索')}

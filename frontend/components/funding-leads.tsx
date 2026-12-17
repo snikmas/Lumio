@@ -1,10 +1,9 @@
 'use client'
 
-import {calendarDay} from '@/lib/calendar-day'
 import {useEffect, useState} from 'react'
-import {deviceLeadChecks, leadKey, savedLeads, storageKey, type Lead} from '@/lib/funding-routes'
+import {actionDate, deviceLeadChecks, leadKey, savedLeads, storageKey, type Lead} from '@/lib/funding-routes'
 import {SourceLink} from './funding-editor'
-import {leadTitle, timingName, timingStatus} from './funding-summary'
+import {leadTitle, timingName} from './funding-summary'
 import {copy} from './pen-explore-controls'
 import {useFundingDraft} from './funding-draft'
 import styles from './funding-planner.module.css'
@@ -66,10 +65,14 @@ export function DeviceLeadChecks({saved, today, onReview, className}: {
   return <section className={className} aria-label={copy('Unconfirmed funding lead dates', '未确认的资助线索日期')}>
     <h2>{copy('Check your saved funding leads', '核实已保存的资助线索')}</h2>
     <p>{copy('Browser leads only. These dates are unconfirmed and are separate from application deadlines. Time zones and current requirements need checking.', '仅为浏览器中的线索。日期未确认，与申请截止日期分开。请核实时区与当前要求。')}</p>
-    {checks.map(({lead, kind, date}) => <article key={leadKey(lead)}>
+    {checks.map(({lead, kind, date, overdue, dueToday, next}) => <article key={leadKey(lead)}>
       <h3>{lead.route.university} · {leadTitle(lead)}</h3>
       {lead.award && <p>{lead.award.title}</p>}
-      <p><strong>{timingStatus(date, calendarDay(today, kind === 'admission' || kind === 'funding' ? lead.route.review?.timeZone : null))}</strong> · {timingName(kind)} · {date} · {copy('Unconfirmed', '未确认')}</p>
+      <p><strong>{overdue ? copy('Overdue · recheck', '已过期 · 请核实')
+        : dueToday === null ? copy('Check time zone', '请核实时区')
+        : dueToday ? copy('Due today', '今日到期') : copy('Upcoming', '即将到期')}</strong> · {kind === 'admission' && date !== lead.route.deadline ? copy('Next batch', '下一批次') : timingName(kind)} · {actionDate(lead, {kind, date})} · {copy('Unconfirmed', '未确认')}</p>
+      {next && <p>{copy('Next', '下一步')} · {next.kind === 'admission' && next.date !== lead.route.deadline
+        ? copy('Next batch', '下一批次') : timingName(next.kind)} · {actionDate(lead, next)}</p>}
       <SourceLink name={copy('Programme source', '项目来源')} {...lead.route}/>{' · '}
       {lead.award && <SourceLink name={copy('Award source', '奖项来源')} {...lead.award}/>}
       <p>{copy('Check this first to avoid closing off the option. Review this lead in Saved before starting preparation.', '请先核实此项，以免错过机会。开始准备前，请在收藏中查看此线索。')}</p>

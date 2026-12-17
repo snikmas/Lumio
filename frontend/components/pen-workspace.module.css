@@ -61,8 +61,10 @@
   font:600 11px/1 Inter,sans-serif;letter-spacing:.06em;
   color:var(--ink2);border:1px solid var(--line);border-radius:var(--r-s);
 }
+.compactTitle{display:none}
 @container workspace (max-width:550px){
-  .crumbDetail,.askPrefix{display:none}
+  .crumbDetail,.askPrefix,.fullTitle{display:none}
+  .compactTitle{display:inline}
 }
 .crumbNow{font-weight:550;color:var(--ink)}
 .crumbSep{color:var(--ink3);font-weight:400}

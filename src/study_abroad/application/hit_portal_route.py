@@ -444,3 +444,25 @@ def matches_route(app: Application) -> bool:
             and award.applicable_scope == SCOPE
         )
     return True
+
+
+def deadline_sources(app: Application) -> list[SourceEvidence]:
+    """Only the guide for the selected HIT route supports its application date."""
+    if not matches_route(app):
+        return [item for item in app.draft.evidence if item.source_version != ROUTE_ID]
+    guide = GUIDE if app.draft.application_kind == "scholarship" else MASTER_GUIDE
+    reference = next(source for source in sources() if source["url"] == guide)
+    return [
+        item
+        for item in app.draft.evidence
+        if str(item.url) == guide
+        and item.applicable_scope == SCOPE
+        and item.source_version == ROUTE_ID
+        and item.excerpt == reference["excerpt"]
+    ]
+
+
+def provisional_date(app: Application) -> str | None:
+    if not matches_route(app) or not deadline_sources(app):
+        return None
+    return "2027-04-20" if app.draft.application_kind == "scholarship" else "2027-05-31"

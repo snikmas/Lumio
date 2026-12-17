@@ -1,6 +1,6 @@
 {
   "审阅": "Review",
-  "无法读取完整文本。请尝试较短的文字版 PDF 或 DOCX，或粘贴需要审阅的内容。": "Couldn’t read the full text. Try a shorter text PDF or DOCX, or paste the passage you want reviewed.",
+  "无法读取完整文本。请尝试较短的文字版 PDF 或 DOCX。": "Couldn’t read the full text. Try a shorter text PDF or DOCX.",
   "当前模型无法审阅文档。请移除文件，或选择支持的模型并新建对话。": "This model can’t review documents. Remove the files or start a chat with a supported model.",
   "文档版本已更改。请移除后重新选择。": "The document version changed. Remove the file and select it again.",
   "已取消偏好变更。": "Preference change cancelled.",
@@ -368,7 +368,7 @@
   "查看计划": "View plan",
   "查看资助准备": "View funding preparation",
   "查看收藏": "View saved item",
-  "资助申请 · ": "Funding application ·",
+  "资助申请": "Funding application",
   "已读": "Read",
   "未读": "Unread",
   "核对日期来源": "Check date source",

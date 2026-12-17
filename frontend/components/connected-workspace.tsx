@@ -1,5 +1,6 @@
 'use client'
 
+import {copy} from '../lib/preparation-labels'
 import {reminderTime, sourceTime} from '../lib/deadline-display'
 import {useReminderTimezone} from './preparation-provider'
 import {FundingRulesPanel} from './funding-rules-panel'
@@ -28,7 +29,7 @@ import { DocumentDownload } from './document-download'
 import { DraftDetails,useProgrammeTitle } from './draft-details'
 import {InspectionSummary} from './inspection-summary'
 import { FundingPreparationList } from './funding-preparation-panel'
-import { PortalPreparationLauncher,PortalPreparationPanel } from './portal-preparation'
+import { LinkedScholarshipStart,PortalPreparationLauncher,PortalPreparationPanel } from './portal-preparation'
 import { ProfileSnapshot } from './profile-workspace'
 import { ResearchJobsPanel } from './research-jobs'
 
@@ -43,6 +44,7 @@ export type DirectoryPreparationSource = {
   unit?: string | null
   languages?: string[]
   url: string
+  intake?: string
   source_key: string | null
   opportunity_id?: string | null
   listing_url: string | null
@@ -106,7 +108,7 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
     if(directorySource) intakeInput.current?.focus()
     else if(institutionContext) urlInput.current?.focus()
   },[sourceDraftKey])
-  const initialSource = directorySource ? {source_url: directorySource.url, intake: ''} : preset
+  const initialSource = directorySource ? {source_url: directorySource.url, intake: directorySource.intake ?? ''} : preset
   const [draft, setDraft] = useState(() => preparationDraft(sourceDraftKey, initialSource, Boolean(directorySource)))
   const [sourceConfirmed, setSourceConfirmed] = useState(false)
   const {url, intake, provisional} = draft
@@ -294,6 +296,16 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
           <p className="status-badge">{applicationKindLabel(application.draft.application_kind, label(selectedAwardName(application.draft)))}</p>
           <h2>{programmeTitle(target)}</h2><OriginalAcademicNames values={[target.institution, target.programme]}/>
           <p className="section-description">{intakeLabel(target.intake)}</p>
+          {detail.hit_admission_language && <p>{label('HIT International Students Scholarship')}</p>}
+          {detail.linked_application_id
+            ? <button type="button" className="outline-button" onClick={() => selectApplication(detail.linked_application_id ?? null)}>
+              {application.draft.application_kind === 'scholarship'
+                ? copy('Open linked admission', '查看关联的入学申请')
+                : copy('Open linked scholarship', '查看关联的奖学金申请')}
+            </button>
+            : detail.hit_admission_language && <LinkedScholarshipStart key={application.application_id}
+              admissionId={application.application_id} language={detail.hit_admission_language}
+              onCreated={id => {void w.refresh(); openPreparedApplication(id)}}/>}
         </div>
         <div className={styles.nextAction}>
           <h2 className="section-title">{t("下一步")}</h2>
@@ -401,13 +413,20 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
     setEditing(null)
   }
 
-  const selectedItem = items.find(item => item.application_id === w.applicationId)
+  const hasChecks = items.some(item => item.provisional_date)
+  const selectedItem = hasChecks ? undefined : items.find(item => item.application_id === w.applicationId)
   const ordered = items
     .filter(item => item !== selectedItem)
-    .sort((a, b) => (a.deadline ? Date.parse(a.deadline) : Infinity) - (b.deadline ? Date.parse(b.deadline) : Infinity))
+    .sort((a, b) => {
+      if (a.deadline && b.deadline) return Date.parse(a.deadline) - Date.parse(b.deadline)
+      const left = a.provisional_date || a.deadline?.slice(0, 10)
+      const right = b.provisional_date || b.deadline?.slice(0, 10)
+      return left && right ? left.localeCompare(right) : left ? -1 : right ? 1 : 0
+    })
   if (selectedItem) ordered.unshift(selectedItem)
   const sortDescription = items.length > 1
-    ? selectedItem ? t('当前申请置顶，其余按截止日期排序。') : t('按截止日期排序。')
+    ? hasChecks ? copy('Sorted by date, including dates to verify.', '按日期排序，包含待核实的日期。')
+      : selectedItem ? t('当前申请置顶，其余按截止日期排序。') : t('按截止日期排序。')
     : undefined
   return <div className="page-content">
     <Heading title={scholarships?(currentLanguage()==='en'?'Scholarship applications':'奖学金申请'):(currentLanguage()==='en'?'Application plan':'申请计划')} description={sortDescription} />
@@ -423,7 +442,13 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
         <span className="plan-date">
           {item.deadline ? <Deadline value={item.deadline} sourceChanged={item.deadline_needs_review}
             needsReview={item.deadline_source_needs_review} sourceTimezone={item.deadline_timezone}
-            passed={item.deadline_passed}/> : t("日期待核对")}
+            passed={item.deadline_passed}/> : item.provisional_date ? <>
+              <time dateTime={item.provisional_date}><strong>{item.provisional_date}</strong></time>
+              <small>{item.application_kind === 'scholarship'
+                ? copy('Provisional funding date', '奖学金申请日期待核实')
+                : copy('Provisional self-funded admission date', '自费入学申请日期待核实')}</small>
+              <small>{copy('Verify the time and time zone with HIT.', '请向哈工大核实具体时间和时区。')}</small>
+            </> : t("日期待核对")}
         </span>
         <span className="plan-marker" aria-hidden="true"><FileText size={14} /></span>
         <div className={styles.planTarget}>
@@ -443,7 +468,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
                 opener.current = {applicationId: item.application_id, button: event.currentTarget}
                 setEditing(item.application_id)
               }
-            }}>{item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button>
+            }}>{item.provisional_date ? copy('Check this date', '核对日期') : item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button>
           <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>
           </div>
           {editing === item.application_id && <ApplicationDeadlineForm applicationId={item.application_id} close={() => closeEditor(item.application_id)}
@@ -454,7 +479,11 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
               onDeadlineConfirmed?.()
             }}/>}
         </div>
-        <button type="button" className="icon-button" aria-label={t("查看申请要求与材料：{0}", applicationLabel(item.target, item.application_kind, item.scholarship_name))} title={t("查看申请要求与材料")} onClick={() => openApplication(item.application_id)}><ArrowRight size={16} aria-hidden="true" /></button>
+        <button type="button" className={`outline-button ${styles.openPlanRecord}`}
+          aria-label={t("查看申请要求与材料：{0}", applicationLabel(item.target, item.application_kind, item.scholarship_name))}
+          onClick={() => openApplication(item.application_id)}>
+          {t("查看申请要求与材料")} <ArrowRight size={16} aria-hidden="true"/>
+        </button>
       </article>
     })}</div>
     {!loading && !error && !items.length && <div className="empty-state">

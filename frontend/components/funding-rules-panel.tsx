@@ -9,7 +9,7 @@ import {api, ApiError, json} from '@/lib/workspace-api'
 const ruleSchema = z.object({award_key:z.string(), intake:z.string(), applicant_category:z.string(), action:z.enum(fundingActions), scope:z.enum(['single_university','all_awards']), text:z.string()})
 const viewSchema = z.object({
   action:z.enum(fundingActions), application_version:z.number(), reviews:z.array(z.object({token:z.string(), reviewed:z.boolean()})), rules:z.array(ruleSchema), source_urls:z.array(z.string()),
-  conflicts:z.array(z.object({application_id:z.string(),institution:z.string().nullable(),phase:z.enum(fundingActions),rule:z.string(),source_urls:z.array(z.string())})),
+  conflicts:z.array(z.object({application_id:z.string(),institution:z.string().nullable(),phase:z.enum(fundingActions),rule:z.string(),rule_application_id:z.string(),rule_award:z.string(),rule_institution:z.string().nullable(),source_urls:z.array(z.string())})),
   unknowns:z.array(z.string()), linked_admission_id:z.string().nullable(),
   dependency:z.object({consideration:z.enum(['automatic','separate_application','unknown']),portal_url:z.string().nullable(),account:z.string().nullable(),required_application_number:z.string().nullable(),prerequisite:z.string().nullable(),deadline_text:z.string().nullable()}).nullable(),
 }).refine(value => value.reviews.length === value.rules.length)
@@ -57,8 +57,10 @@ export function FundingRulesPanel({applicationId,revision}:{applicationId:string
     {!view&&!error&&<p role="status">{copy('Checking award rules…','正在核对奖学金规则…')}</p>}
     <button type="button" className="outline-button" onClick={()=>setRetry(value=>value+1)}>{copy('Recheck current records','重新核对当前记录')}</button>
     {view&&<>
-      {view.conflicts.map(conflict=><div role="alert" key={`${conflict.application_id}:${conflict.rule}`}>
+      {view.conflicts.map(conflict=><div role="alert" key={`${conflict.application_id}:${conflict.rule_application_id}:${conflict.rule}`}>
         <p><strong>{copy('Resolve this conflict first','请先处理冲突')}</strong> · {conflict.institution||copy('Another university','其他大学')} · {fundingActionText(conflict.phase)} · {copy('Application','申请编号')} {conflict.application_id}</p>
+        <p>{copy('Rule from ', '规则来源：')}{conflict.rule_award}
+          {conflict.rule_institution && ` · ${conflict.rule_institution}`}</p>
         <p>{conflict.rule}</p>
         {conflict.source_urls.map(url=><p key={url}><a href={url} target="_blank" rel="noreferrer">{copy('Read the official restriction','查看官方限制')}</a></p>)}
       </div>)}

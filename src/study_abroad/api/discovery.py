@@ -17,6 +17,7 @@ from study_abroad.application.catalogue_explore import explore
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.application.funding_comparisons import (
+    comparison_dates,
     count_comparisons,
     list_comparisons,
     save_comparison,
@@ -561,6 +562,12 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
     @router.get("/api/funding-comparisons/count")
     def saved_comparison_count() -> JSONResponse:
         return JSONResponse({"ok": True, "data": count_comparisons(workspace)})
+
+    @router.get("/api/funding-comparisons/dates")
+    def saved_comparison_dates() -> JSONResponse:
+        return JSONResponse(
+            {"ok": True, "data": [model_json(item) for item in comparison_dates(workspace)]}
+        )
 
     @router.get("/api/funding-comparisons")
     def saved_comparisons() -> JSONResponse:

@@ -595,3 +595,62 @@ def test_backup_refuses_workspace_containing_only_unpublished_bytes(tmp_path):
     with pytest.raises(ArchiveError, match="no committed state"):
         backup(exports.parent, target, stopped=True)
     assert not target.exists()
+
+
+def test_stalled_pdf_does_not_block_profile_save_and_exact_replay(tmp_path, monkeypatch):
+    rt = runtime(tmp_path)
+    workspace = BrowserWorkspace(rt)
+    library = DocumentLibrary(workspace)
+    identifier = UUID(library.writing.create("Synthetic", "Saved first revision.")["draft_id"])
+    action = uuid4()
+    began, finish = Event(), Event()
+    calls = []
+
+    def render(saved, format):
+        calls.append((saved["text"], format))
+        began.set()
+        assert finish.wait(10)
+        return b"%PDF synthetic rendition"
+
+    monkeypatch.setattr(document_library, "render_revision", render)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        pending = pool.submit(library.save_export, identifier, action, 1, "pdf")
+        try:
+            assert began.wait(5)
+            profile = pool.submit(workspace.profile.save, {"education": "Synthetic MSc"}, 0)
+            committed = profile.result(timeout=3)
+            assert committed["version"] == 1
+            assert not pending.done()
+        finally:
+            finish.set()
+        saved = pending.result(timeout=5)
+    reopened = BrowserWorkspace(runtime(tmp_path))
+    assert reopened.profile.get() == committed
+    assert DocumentLibrary(reopened).save_export(identifier, action, 1, "pdf") == saved
+    assert calls == [("Saved first revision.", "pdf")]
+    assert len(reopened.actions.list(f"writing:{identifier}")) == 1
+    assert len(reopened.document_list(include_exports=True)) == 1
+
+
+def test_storage_contention_is_recoverable_and_safe(tmp_path, monkeypatch):
+    from study_abroad.application.errors import ApplicationStorageBusy
+    from study_abroad.application.profile import BrowserProfile
+
+    def busy(*args, **kwargs):
+        raise ApplicationStorageBusy("Synthetic internal detail")
+
+    with client(runtime(tmp_path)) as browser:
+        body = {
+            "action_id": str(uuid4()),
+            "fields": {"education": "Synthetic MSc"},
+            "confirmed": True,
+            "expected_version": 0,
+        }
+        with monkeypatch.context() as patch:
+            patch.setattr(BrowserProfile, "save", busy)
+            failed = browser.put("/api/profile", json=body)
+        assert failed.status_code == 503
+        assert failed.json()["error"]["code"] == "storage_busy"
+        assert "Synthetic internal detail" not in failed.text
+        body["action_id"] = str(uuid4())
+        assert browser.put("/api/profile", json=body).json()["data"]["version"] == 1

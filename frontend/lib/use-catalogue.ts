@@ -1,7 +1,7 @@
 'use client'
 
 import * as responses from './response-schemas'
-import {t} from './language'
+import {currentLanguage, t} from './language'
 import {useCallback, useEffect, useRef, useState, useSyncExternalStore} from 'react'
 import type {Workspace} from './use-workspace'
 import {api, json} from './workspace-api'
@@ -286,10 +286,10 @@ export function useCatalogue(workspace: Workspace) {
       const result = await api(`/saved/${item.opportunity_id}/note`, responses.SavedItemSchema, json({action_id: action, expected_revision: revision, note: value}, 'PUT'))
       updateSaved(result, item.opportunity_id)
       void loadSaved()
-    })
+    }, 'workspace', action, currentLanguage() === 'en' ? 'Save note' : '保存备注')
     if (!ok) void loadSaved()
     return ok
   }
 
-  return {context, saved, schoolSaves, blocked, actionsBlocked, bookmark, note, pendingUndos: removals, undoBookmark}
+  return {context, saved, schoolSaves, blocked, actionsBlocked, uncertain: workspace.uncertain, bookmark, note, pendingUndos: removals, undoBookmark}
 }

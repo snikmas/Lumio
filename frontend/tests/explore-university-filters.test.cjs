@@ -49,7 +49,9 @@ test('closing order uses sourced live programme dates globally and puts expired 
   const matches=[group('old','Expired'),group('late','Later'),group('near','Soon'),group('unknown','Unknown')]
   const entries=matches.map((match,i)=>{
     const row={...entry(`p${i}`,[]),university_id:match.university.university_id,evidence:[{evidence_id:'source'}]}
-    row.catalogue.deadlines=[{date:['2026-01-01','2027-01-10','2026-12-20','2026-12-21'][i],evidence_ids:i===3?[]:['source']}]
+    row.catalogue.applicable_scope='September 2027'
+    row.catalogue.deadlines=[{date:['2026-01-01','2027-01-10','2026-12-20','2026-12-21'][i],evidence_ids:i===3?[]:['source'],
+      event:'application',evidence_state:'supported',applicable_scope:row.catalogue.applicable_scope}]
     return row
   })
   const cards=universityCards(matches,entries)

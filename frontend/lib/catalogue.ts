@@ -1,3 +1,5 @@
+import {cataloguePassed, compareCatalogueDates, type CatalogueDate} from './catalogue-clock.ts'
+export {catalogueDay, cataloguePassed, compareCatalogueDates} from './catalogue-clock.ts'
 import type * as responses from './response-schemas'
 import {localizedLabels, t, currentLanguage} from './language.ts'
 import type {CatalogueViewState} from './catalogue-view-state'
@@ -92,7 +94,7 @@ const subjectTerms: Record<string, readonly string[]> = {
 }
 
 const periodLabels: Record<string, string> = localizedLabels({
-  academic_year: '每学年', semester: '每学期', subject: '每学科', once: '一次性', programme: '整个项目',
+  academic_year: '每学年', year: '每年', semester: '每学期', subject: '每学科', once: '一次性', programme: '整个项目',
 })
 
 export const unknown = '待核实'
@@ -284,25 +286,55 @@ export function directoryOpportunity(opportunities: Opportunity[], title: string
   return matches.length === 1 ? matches[0] : undefined
 }
 
-// Only dated events tied to retained source evidence can drive shortlist ordering.
-export function nextCatalogueDeadline(item: Opportunity, today = new Date().toISOString().slice(0, 10)) {
-  const dated = (item.catalogue.deadlines ?? []).filter(deadline => {
+function applicationDates(item: Opportunity): CatalogueDate[] {
+  const scope = item.catalogue?.applicable_scope
+  if (!scope) return []
+  const evidence = new Set(item.evidence?.map(source => source.evidence_id))
+  return (item.catalogue?.deadlines ?? []).flatMap<CatalogueDate>(deadline => {
+    // A dossier may also retain dates for alternative intakes. Match the reminder scope.
+    if (deadline.applicable_scope !== scope || deadline.evidence_state !== 'supported') return []
+    if (deadline.event !== 'application' && deadline.event !== 'funding_application') return []
+    if (!deadline.evidence_ids.length || !deadline.evidence_ids.every(id => evidence.has(id))) return []
     const date = deadline.date
-    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false
+    if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return []
     const parsed = new Date(`${date}T00:00:00Z`)
-    return Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === date
-      && deadline.evidence_ids.some(id => item.evidence?.some(source => source.evidence_id === id))
-  }).sort((a, b) => a.date!.localeCompare(b.date!))
-  return dated.find(deadline => deadline.date! >= today) ?? dated.at(-1) ?? null
+    if (!Number.isFinite(parsed.valueOf()) || parsed.toISOString().slice(0, 10) !== date) return []
+    // The Helsinki dossier predates structured phases. Match is_opening in deadline_notifications.py.
+    const phase = deadline.phase ?? (deadline.label?.toLowerCase() === 'application window opens' ? 'opening' : 'closing')
+    const event = item.kind === 'scholarship' ? 'funding_application' : deadline.event
+    return [{...deadline, date, event, phase}]
+  }).sort(compareCatalogueDates)
 }
 
-export function sortByCatalogueDeadline(items: Opportunity[], today?: string) {
-  return [...items].sort((a, b) => {
-    const left = nextCatalogueDeadline(a, today)?.date
-    const right = nextCatalogueDeadline(b, today)?.date
-    return left && right ? left.localeCompare(right) || a.name.localeCompare(b.name)
-      : left ? -1 : right ? 1 : a.name.localeCompare(b.name)
+export function catalogueClosings(item: Opportunity) {
+  return applicationDates(item).filter(date => date.phase !== 'opening')
+}
+
+export function nextCatalogueDeadline(item: Opportunity, when: string | Date = new Date()) {
+  const dates = catalogueClosings(item)
+  return dates.find(row => !cataloguePassed(row, when)) ?? dates.at(-1) ?? null
+}
+
+export function catalogueMilestones(item: Opportunity, when: Date | string) {
+  const dates = applicationDates(item)
+  return ['application', 'funding_application'].flatMap(event => {
+    const relevant = dates.filter(row => row.event === event)
+    const opening = relevant.find(row => row.phase === 'opening' && !cataloguePassed(row, when))
+    const closes = relevant.filter(row => row.phase !== 'opening')
+    const closing = closes.find(row => !cataloguePassed(row, when)) ?? closes.at(-1)
+    return [opening, closing].flatMap(row => row ? [row] : [])
+  }).sort(compareCatalogueDates)
+}
+
+export function sortByCatalogueDeadline(items: Opportunity[], when: string | Date = new Date()) {
+  const order = items.map(item => {
+    const deadline = nextCatalogueDeadline(item, when)
+    const rank = !deadline ? 2 : cataloguePassed(deadline, when) ? 1 : 0
+    return {item, rank, deadline}
   })
+  return order.sort((a, b) => a.rank - b.rank
+    || (a.deadline && b.deadline ? compareCatalogueDates(a.deadline, b.deadline) : 0)
+    || a.item.name.localeCompare(b.item.name)).map(row => row.item)
 }
 
 export function formatMoney(money: Money) {

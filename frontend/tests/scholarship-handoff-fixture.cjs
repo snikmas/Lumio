@@ -63,7 +63,7 @@ async function tab(page, name) {
 async function openExplore(page, item, action = 'panel') {
   await button(page, item.title).waitFor()
   const row = page.locator('article').filter({has: button(page, item.title)})
-  const open = button(row, 'Details')
+  const open = button(row, `Details for ${item.title}`)
   if (await open.count()) {
     if (action === 'row') await open.click()
     else {

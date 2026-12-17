@@ -2,15 +2,18 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
-from pydantic import ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from study_abroad.application.errors import ApplicationStorageError
 from study_abroad.domain.funding_comparison import (
+    CalendarDate,
+    ClosingClock,
     FundingSnapshot,
+    Name,
     SavedFundingComparison,
     SaveFundingComparison,
 )
@@ -41,13 +44,63 @@ def read_comparisons(session: Session) -> list[SavedFundingComparison]:
 
 
 def count_comparisons(workspace: BrowserWorkspace) -> int:
-    """Home needs only a count, without reading any saved notes or costs."""
+    """Return the number of copies without loading any saved details."""
     if not workspace.applications.path.exists():
         return 0
     with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
         return tx.session.execute(
             select(func.count()).select_from(FundingComparisonRow)
         ).scalar_one()
+
+
+class ComparisonDates(BaseModel):
+    model_config = ConfigDict(strict=True, hide_input_in_errors=True)
+
+    comparison_id: str = Field(pattern=r"^[a-f0-9]{64}$")
+    university: Name
+    title: Name
+    intake: str = Field(max_length=80)
+    award: Name | None
+    admission: CalendarDate
+    funding: CalendarDate | None
+    admission_clock: ClosingClock | None = Field(exclude_if=lambda value: value is None)
+    funding_clock: ClosingClock | None = Field(exclude_if=lambda value: value is None)
+    batches: list[CalendarDate] | None = Field(max_length=24)
+    time_zone: Literal["Asia/Shanghai"] | None
+    reviewed_award: bool | None = Field(exclude_if=lambda value: not value)
+
+
+def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
+    """Read public dates for Home without loading notes, estimates or tuition."""
+    if not workspace.applications.path.exists():
+        return []
+    snapshot = FundingComparisonRow.snapshot
+    route = snapshot["route"]
+    query = select(
+        FundingComparisonRow.comparison_id,
+        route["university"].as_string().label("university"),
+        route["title"].as_string().label("title"),
+        snapshot["intake"].as_string().label("intake"),
+        snapshot["award"]["title"].as_string().label("award"),
+        route["deadline"].as_string().label("admission"),
+        snapshot["award"]["deadline"].as_string().label("funding"),
+        route["closing"].label("admission_clock"),
+        snapshot["award"]["closing"].label("funding_clock"),
+        route["review"]["batches"].label("batches"),
+        route["review"]["timeZone"].as_string().label("time_zone"),
+        (
+            snapshot["award"]["linked"].as_boolean()
+            & (snapshot["award"]["url"].as_string() == route["review"]["awardUrl"].as_string())
+        ).label("reviewed_award"),
+    ).order_by(FundingComparisonRow.saved_at.desc(), FundingComparisonRow.comparison_id)
+    with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+        try:
+            return [
+                ComparisonDates.model_validate(dict(row))
+                for row in tx.session.execute(query).mappings()
+            ]
+        except ValidationError:
+            raise ApplicationStorageError("Could not read saved comparison dates.") from None
 
 
 def list_comparisons(workspace: BrowserWorkspace) -> list[SavedFundingComparison]:

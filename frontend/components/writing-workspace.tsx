@@ -163,12 +163,12 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   }, [drawer, pendingPrompt])
   useEffect(() => {
     if (drawer === 'prompt' && promptError) promptAlert.current?.focus()
-    if (drawer !== 'prompt' && !w.uncertain && failedSave) setFailedSave(null)
+    if (drawer !== 'prompt' && !w.busy && !w.uncertain && failedSave) setFailedSave(null)
     if (focusAfterCreate.current && !drawer && !editorLocked) {
       focusAfterCreate.current = false
       canvas.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus()
     }
-  }, [drawer, promptError, w.uncertain, failedSave, editorLocked])
+  }, [drawer, promptError, w.busy, w.uncertain, failedSave, editorLocked])
   useEffect(() => {
     function outsideExportMenu(event: PointerEvent) {
       const menu = exportMenu.current
@@ -329,7 +329,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     const firstLine = snapshot.text.trim().split('\n').map(line => line.trim()).find(Boolean) ?? ''
     const request = saved
       ? mutation(`/writing/${saved.draft_id}`, {...body, title: currentTitle.trim(), expected_version: saved.version}, operation, 'PUT')
-      : mutation('/writing', {...body, title: currentTitle.trim() || firstLine.slice(0, 60) || 'Untitled draft'}, operation)
+      : mutation('/writing', {...body, title: currentTitle.trim() || Array.from(firstLine).slice(0, 60).join('') || copy('Untitled draft', '未命名文稿')}, operation)
     const tracked = request.finally(() => {if (pendingSave.current === tracked) pendingSave.current = null})
     pendingSave.current = tracked
     return tracked
@@ -416,20 +416,27 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     Review: copy('Review', '反馈'), Ask: copy('Ask', '提问'),
   }
   const proposal = draft?.proposal
-  const saveDisabled = blocked || !dirty || (!editor.text.trim() && !draft?.brief) || characters > 20000 || !title.trim() || Boolean(conflict)
-  const status = loading ? t("正在读取文稿…") : mutating ? t("正在自动保存…") : saveFailed ? copy('Save unconfirmed · retry manually', '保存未确认 · 请手动重试') : !draft && !editor.text.trim() ? t("尚未保存") : dirty ? t("编辑将自动保存") : draft ? (savedAt ? t("已自动保存 {0}", savedAt) : t("已保存在本地")) : t("尚未保存")
+  const needsBody = !editor.text.trim() && !draft?.brief
+  const needsTitle = Boolean(draft && !title.trim())
+  const saveDisabled = blocked || !dirty || needsBody || characters > 20000 || needsTitle || Boolean(conflict)
+  const status = loading ? t("正在读取文稿…") : mutating ? t("正在自动保存…")
+    : saveFailed && w.busy ? copy('Checking save…', '正在核对保存结果…')
+    : saveFailed && w.uncertain ? copy('Save unconfirmed', '保存结果待确认')
+    : saveFailed ? copy('Not saved', '未保存')
+    : !draft && !editor.text.trim() ? t("尚未保存") : dirty ? t("编辑将自动保存")
+    : draft ? (savedAt ? t("已自动保存 {0}", savedAt) : t("已保存在本地")) : t("尚未保存")
   const saveHint = loading ? t("文稿读取完成后可继续编辑。")
     : mutating ? t("正在保存当前版本，请稍候。")
     : composing ? t("完成当前文字输入后即可保存。")
     : w.uncertain ? t("请先在页面上方检查记录并处理待确认的请求。")
     : w.busy ? t("当前请求处理完成后即可保存。")
     : conflict ? t("请先对照并处理下方保存冲突。")
-    : saveFailed ? copy('Check the save error, then choose Save to retry.', '请先查看保存错误，再点击保存以重试。')
     : characters > 20000 ? t("正文超出 20000 字符，请至少减少 {0} 个字符。", characters - 20000)
-    : !title.trim() && !editor.text.trim() ? t("填写文稿标题并输入正文后，即可保存原稿。")
-    : !title.trim() ? t("请填写文稿标题后保存。")
-    : !editor.text.trim() ? t("请在下方输入正文后保存。")
+    : needsTitle ? t("请填写文稿标题后保存。")
+    : needsBody ? t("请在下方输入正文后保存。")
     : !dirty ? t("当前版本已保存；修改正文后可保存新修订。")
+    : !draft && !title.trim() ? copy('The first line will become your title when you save.', '保存时会用首行文字作为标题。')
+    : saveFailed ? copy('Choose Save to retry.', '点击保存以重试。')
     : draft ? t("保存后会新增一个修订版本，保留先前版本。") : t("可以保存原稿，随后继续修订或导出。")
 
   const emptyLibrary = !listLoading && !listError && listing.total_count === 0
@@ -467,7 +474,10 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       <button type="button" className="outline-button" disabled={listLoading} onClick={() => void loadList()}>{t("重新读取我的文稿")}</button>
     </div>}
     {readError && <p className="connection-notice" role="alert">{readError}</p>}
-    {saveFailed && <p className="connection-notice" role="alert">{copy('Your save was not confirmed. Your edits are still here. Check the error before retrying.', '未确认保存成功。已保留编辑内容，请查看错误后重试。')}</p>}
+    {saveFailed && !w.busy && <p className="connection-notice" role="alert">{w.uncertain
+      ? copy('Your save was not confirmed. Your edits are still here. Check the pending request before retrying.',
+        '未确认保存成功。已保留编辑内容，请先核对待确认的请求。')
+      : copy('This change was not saved. Your edits are still here.', '本次修改未保存，已保留编辑内容。')}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     <div className={styles.writingBody} data-focus={focusMode}>
     {!emptyLibrary && <section className={styles.library} aria-label={copy("Drafts", "文稿")}>

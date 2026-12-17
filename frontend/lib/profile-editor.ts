@@ -12,10 +12,15 @@ export type IntakeChoice = responses.ResponseOf<typeof responses.IntakeChoiceSch
 export type ProfileFields = responses.ResponseOf<typeof responses.ProfileFieldsSchema>
 
 export type ProfileData = responses.ResponseOf<typeof responses.ProfileDataSchema>
+export type Experience = responses.ResponseOf<typeof responses.ExperienceRecordSchema>
+export const experienceKeys = ['role', 'organisation', 'dates', 'contribution', 'outcome', 'evidence'] as const
+export type ExperienceKey = typeof experienceKeys[number]
+export type ExperienceChoice = 'mine' | 'latest'
 export type ReferenceKey = 'school' | 'prior_major' | 'intended_subject'
 export type ReferenceEdit = {query: string; selected: ProfileSelection | null}
 export type IntakeEdit = {kind: IntakeKind | ''; year: string; term: IntakeTerm; month: number}
 export type ProfileDraft = Omit<ProfileFields, ReferenceKey | 'intake_choice'> & {
+  experienceEdit?: Experience
   school: ReferenceEdit
   prior_major: ReferenceEdit
   intended_subject: ReferenceEdit
@@ -45,7 +50,7 @@ export function profileDraft(fields: ProfileFields): ProfileDraft {
 }
 
 const fieldGroups: (keyof ProfileDraft)[][] = [
-  ['education'], ['school'], ['prior_major'], ['background'], ['degree_goal'],
+  ['experienceEdit'], ['education'], ['school'], ['prior_major'], ['background'], ['degree_goal'],
   ['intended_subject', 'subject_goal'], ['destination_choices', 'destinations'],
   ['intake_choice', 'intake_goal'], ['study_preferences'], ['budget'],
 ]
@@ -72,19 +77,55 @@ export function receiveProfile(editor: Editor | null, incoming: ProfileData): Ed
   if (!editor) return startEditor(incoming)
   if (incoming.version <= (editor.external ?? editor.profile).version) return editor
   if (!hasProfileEdits(editor)) return startEditor(incoming)
-  if (!changedFields(profileDraft(editor.profile.fields), profileDraft(incoming.fields)).length) {
+  const changedExperiences = editor.draft.experienceEdit &&
+    JSON.stringify(editor.profile.fields.experiences) !== JSON.stringify(incoming.fields.experiences)
+  if (!changedExperiences && !changedFields(profileDraft(editor.profile.fields), profileDraft(incoming.fields)).length) {
     return {...editor, profile: incoming, external: null}
   }
   return {...editor, external: incoming}
 }
 
-export function adoptProfile(editor: Editor, keepDraft: boolean): Editor {
+export function experienceConflict(editor: Editor) {
+  const edit = editor.draft.experienceEdit
+  if (!edit || !editor.external) return null
+  const previous = editor.profile.fields.experiences?.find(item => item.id === edit.id)
+  const records = editor.external.fields.experiences ?? []
+  const latest = records.find(item => item.id === edit.id)
+  if (!latest) {
+    if (records.length >= 30) return {kind: 'full' as const, edit}
+    if (previous) return {kind: 'deleted' as const, edit}
+    return null
+  }
+  const changed = experienceKeys.filter(key => edit[key] !== previous?.[key] && edit[key] !== latest[key])
+  const conflicts = changed.filter(key => latest[key] !== previous?.[key])
+  return {kind: 'updated' as const, edit, latest, changed, conflicts}
+}
+
+export function adoptProfile(editor: Editor, keepDraft: boolean, choice?: ExperienceChoice): Editor {
   if (!editor.external) return editor
   const incoming = startEditor(editor.external)
   if (!keepDraft) return incoming
+  const experience = experienceConflict(editor)
+  if (experience && !choice && (experience.kind !== 'updated' || experience.conflicts.length)) return editor
+  if (experience?.kind === 'full' && choice !== 'latest') return editor
   const groups = changedFields(profileDraft(editor.profile.fields), editor.draft)
   for (const group of groups) {
-    for (const key of group) Object.assign(incoming.draft, {[key]: editor.draft[key]})
+    for (const key of group) {
+      if (key !== 'experienceEdit' || !experience) Object.assign(incoming.draft, {[key]: editor.draft[key]})
+    }
+  }
+  if (experience?.kind === 'updated') {
+    const {latest, edit, changed, conflicts} = experience
+    const keep = changed.filter(key => choice === 'mine' || !conflicts.includes(key))
+    if (keep.length) {
+      const merged = {...latest}
+      for (const key of keep) merged[key] = edit[key]
+      incoming.draft.experienceEdit = merged
+    }
+  } else if (experience?.kind === 'deleted' && choice === 'mine') {
+    // A restored entry needs its own identity and must not revive a removed document link.
+    const {role, organisation, dates, contribution, outcome, evidence} = experience.edit
+    incoming.draft.experienceEdit = {id: crypto.randomUUID(), role, organisation, dates, contribution, outcome, evidence}
   }
   return incoming
 }
@@ -121,9 +162,9 @@ function intakeValue({kind, year, term, month}: IntakeEdit): IntakeChoice | null
 }
 
 type LegacyPreference = 'subject_goal' | 'destinations' | 'intake_goal'
-type ProfileSaveFields = Omit<ProfileFields, LegacyPreference> & Partial<Pick<ProfileFields, LegacyPreference>>
+type ProfileSaveFields = Omit<ProfileFields, LegacyPreference> & Partial<Pick<ProfileFields, LegacyPreference>> & {experiences?: Experience[]}
 
-export function saveProfileFields(draft: ProfileDraft): ProfileSaveFields {
+export function saveProfileFields(draft: ProfileDraft, experiences: Experience[] = []): ProfileSaveFields {
   // Only send fields exposed by this editor. Unknown server fields may have
   // changed in another client; omission preserves their current stored values.
   const fields: ProfileSaveFields = {
@@ -140,6 +181,12 @@ export function saveProfileFields(draft: ProfileDraft): ProfileSaveFields {
     prior_major: draft.prior_major.selected,
     intended_subject: draft.intended_subject.selected,
     intake_choice: intakeValue(draft.intake_choice),
+  }
+  const edit = draft.experienceEdit
+  if (edit) {
+    fields.experiences = experiences.some(item => item.id === edit.id)
+      ? experiences.map(item => item.id === edit.id ? edit : item)
+      : [...experiences, edit]
   }
   // The server derives compatibility labels from confirmed structured choices.
   if (fields.intended_subject) delete fields.subject_goal

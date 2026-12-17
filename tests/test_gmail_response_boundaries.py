@@ -2,7 +2,7 @@
 
 import pytest
 from pydantic import TypeAdapter, ValidationError
-from test_gmail_pilot import connected, mail
+from test_gmail_pilot import connected, connection_scope, mail
 
 
 @pytest.mark.parametrize(
@@ -16,8 +16,8 @@ from test_gmail_pilot import connected, mail
 )
 def test_invalid_thread_keeps_prior_coverage_and_does_not_block_healthy_thread(tmp_path, payload):
     _, app_id, pilot, provider, _, now = connected(tmp_path)
-    pilot.authorize_thread(app_id, "broken", 1, True)
-    pilot.authorize_thread(app_id, "healthy", 1, True)
+    pilot.authorize_thread(app_id, "broken", 1, True, connection_scope(pilot))
+    pilot.authorize_thread(app_id, "healthy", 1, True, connection_scope(pilot))
     with pilot.transaction() as (tx, _):
         key, row = next(
             (key, row) for key, row in tx.items("thread:") if row["thread_id"] == "broken"
@@ -47,7 +47,7 @@ def test_invalid_thread_keeps_prior_coverage_and_does_not_block_healthy_thread(t
 
 def test_draft_and_sent_messages_are_not_unread_incoming_evidence(tmp_path):
     _, app_id, pilot, provider, _, now = connected(tmp_path)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     draft = mail("draft")
     draft["labelIds"] = ["DRAFT"]
     sent = mail("sent")
@@ -66,7 +66,7 @@ def test_draft_and_sent_messages_are_not_unread_incoming_evidence(tmp_path):
 
 def test_internal_validation_error_is_not_hidden_as_provider_failure(tmp_path, monkeypatch):
     _, app_id, pilot, provider, _, _ = connected(tmp_path)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     provider.messages["authorized"] = {
         "id": "authorized",
         "historyId": "complete-cursor",

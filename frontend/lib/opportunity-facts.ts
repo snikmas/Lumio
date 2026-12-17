@@ -1,30 +1,60 @@
 import {currentLanguage} from './language'
-import type {Opportunity} from './catalogue'
+import {benefitTerms, cataloguePassed, catalogueMilestones, feeTerms, formatMoney, type Opportunity, type SavedItem} from './catalogue'
+import {sourceCalendarDay} from './catalogue-clock'
+import {catalogueText} from './catalogue-display'
 
 export type Money = {amount: string | null; currency: string}
 
 const en = () => currentLanguage() === 'en'
-
-export function tuitionOf(item?: Opportunity | null): Money | null {
-  if (!item) return null
-  const fees = [...(item.fees ?? []), ...(item.catalogue?.costs ?? [])]
-    .filter(fee => (fee as {fee_category?: string}).fee_category !== 'application')
-    .filter(fee => fee.money?.amount && Number(fee.money.amount) > 0)
-    .map(fee => ({amount: fee.money.amount as string, currency: fee.money.currency || ''}))
-  if (!fees.length) return null
-  return fees.sort((a, b) => Number(a.amount) - Number(b.amount))[0]
-}
+const copy = (english: string, chinese: string) => en() ? english : chinese
 
 export function money(value: Money | null) {
-  if (!value) return '—'
-  const amount = Number(value.amount)
-  if (!Number.isFinite(amount)) return value.amount || '—'
-  const symbol: Record<string, string> = {
-    GBP: '£', USD: '$', EUR: '€', CNY: '¥', RMB: '¥', AUD: 'A$', CAD: 'C$',
-    SGD: 'S$', HKD: 'HK$', JPY: '¥', KRW: '₩', CHF: 'CHF ', SEK: 'kr ',
+  return value ? formatMoney(value) : '—'
+}
+
+type Fee = Opportunity['fees'][number]
+
+export function tuitionFees(item: Opportunity) {
+  return [...item.fees, ...item.catalogue.costs].filter((fee: Fee) =>
+    fee.fee_category === 'tuition' || (!fee.fee_category && /tuition|学费/i.test(fee.description)))
+}
+
+export function opportunityValue(item: Opportunity) {
+  if (item.kind === 'scholarship') {
+    const benefits = item.scholarship?.benefits.map(benefit => {
+      if (benefit.money?.amount != null || benefit.tuition_percent != null) return benefitTerms(benefit)
+      return catalogueText(benefit.description).trim()
+    }).filter(Boolean)
+    return [...new Set(benefits)].join(' / ') || copy('Check terms', '请核实资助条款')
   }
-  const rounded = amount >= 10000 ? Math.round(amount / 100) * 100 : Math.round(amount)
-  return `${symbol[value.currency] ?? `${value.currency} `}${rounded.toLocaleString('en-GB')}`
+  const fees = tuitionFees(item).map(fee => [feeTerms(fee), catalogueText(fee.student_category)]
+    .filter(Boolean).join(' · '))
+  return [...new Set(fees)].join(' / ') || copy('Tuition unverified', '学费待核实')
+}
+
+export function savedSourceWarning(saved?: SavedItem) {
+  if (saved?.current === null) return copy('Saved copy only. Check the official source for current terms and dates.',
+    '仅显示收藏时的记录。请查看官网，核实最新条款和日期。')
+  return saved?.stale ? copy('Recheck the source for current terms and dates.', '请重新核对来源，确认最新条款和日期。') : ''
+}
+
+export function opportunityDates(item: Opportunity, when: Date | string, saved?: SavedItem) {
+  return catalogueMilestones(item, when).map(event => {
+    const funding = event.event === 'funding_application'
+    const opening = event.phase === 'opening'
+    const today = sourceCalendarDay(event, when)
+    const passed = cataloguePassed(event, when)
+    const purpose = opening
+      ? funding ? copy('Funding opens', '资助申请开放') : copy('Admission opens', '入学申请开放')
+      : funding ? copy('Funding closes', '资助申请截止') : copy('Admission closes', '入学申请截止')
+    const label = [purpose, event.date, event.time, event.timezone || copy('Check time zone', '时区待核实'),
+      passed && copy('Date passed', '日期已过')].filter(Boolean).join(' · ')
+    const days = today === null ? null : (Date.parse(event.date) - Date.parse(today)) / 86_400_000
+    const countdown = saved?.current === null || opening || passed || days === null || days > 14 ? null
+      : !days ? copy('Due today', '今日截止')
+      : copy(`Due in ${days} ${days === 1 ? 'day' : 'days'}`, `${days} 天后截止`)
+    return {label, countdown, event}
+  })
 }
 
 export function lengthOf(item?: Opportunity | null) {
@@ -35,19 +65,4 @@ export function lengthOf(item?: Opportunity | null) {
   const years = mode.match(/(\d+)\s*year/i)
   if (years) return `${years[1]} ${en() ? 'yr' : '年'}`
   return null
-}
-
-export function shortDate(date?: string | null) {
-  if (!date) return null
-  const parsed = new Date(`${date}T00:00:00Z`)
-  if (Number.isNaN(parsed.getTime())) return null
-  return new Intl.DateTimeFormat(en() ? 'en' : 'zh-CN', {day: 'numeric', month: 'short', timeZone: 'UTC'}).format(parsed)
-}
-
-export function daysUntil(date?: string | null) {
-  if (!date) return null
-  const target = Date.parse(`${date}T00:00:00Z`)
-  if (Number.isNaN(target)) return null
-  const today = Date.parse(new Date().toISOString().slice(0, 10) + 'T00:00:00Z')
-  return Math.round((target - today) / 86_400_000)
 }

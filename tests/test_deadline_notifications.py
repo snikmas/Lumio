@@ -365,3 +365,93 @@ def test_existing_workspace_migrates_and_notifications_restore(tmp_path, clock):
     restore(archive, destination)
     with client(runtime(destination)) as api:
         assert data(api.get(BASE)) == before
+
+
+def test_hit_separate_application_checks_are_sourced_and_never_assume_a_time(tmp_path, clock):
+    from study_abroad.application import hit_portal_route as hit
+
+    endpoint = "/api/portal-pilot/applications"
+    request = {
+        "application_kind": "admission",
+        "instruction_language": "English",
+        "confirmed_exact_route": True,
+        "resume_existing": True,
+    }
+    with client(runtime(tmp_path)) as api:
+        admission = data(api.post(endpoint, json={**request, "action_id": str(uuid4())}))[
+            "application_id"
+        ]
+        record = data(api.get(f"/api/applications/{admission}"))
+        assert record["hit_admission_language"] == "English"
+        assert record["documents"] == [] and record["profile_snapshot"] is None
+        linked = {
+            **request,
+            "application_kind": "scholarship",
+            "linked_admission_id": admission,
+            "action_id": str(uuid4()),
+        }
+        funding = data(api.post(endpoint, json=linked))["application_id"]
+        assert data(api.post(endpoint, json=linked))["application_id"] == funding
+        assert data(api.get("/api/documents")) == []
+    with client(runtime(tmp_path)) as api:
+        rows = data(api.get("/api/plan"))
+        notifications = data(api.get(BASE))["items"]
+        assert [row["application_id"] for row in rows] == [funding, admission]
+        assert [item["application_id"] for item in notifications] == [funding, admission]
+        routes = [(funding, hit.GUIDE, "2027-04-20"), (admission, hit.MASTER_GUIDE, "2027-05-31")]
+        for row, item, (identifier, guide, lead) in zip(rows, notifications, routes, strict=True):
+            assert row["deadline"] is None and row["deadline_timezone"] is None
+            assert row["deadline_source_needs_review"] and not row["deadline_passed"]
+            assert row["provisional_date"] == item["due_at"] == lead
+            assert row["deadline_source"] == item["source_url"] == guide
+            assert item["kind"] == "source_review" and item["provisional"]
+            assert item["days_remaining"] is None and item["source_calendar_timezone"] is None
+            record = data(api.get(f"/api/applications/{identifier}"))
+            assert record["linked_application_id"] == (
+                funding if identifier == admission else admission
+            )
+            path = f"{BASE}/applications/{identifier}"
+            view = data(api.get(path))
+            assert view["provisional_date"] == lead
+            [evidence] = view["evidence"]
+            assert evidence["url"] == guide
+            body = {
+                "expected_version": view["version"],
+                "date": lead,
+                "time": "15:00",
+                "timezone": "UTC",
+                "applicant_confirmed": True,
+                "evidence_id": evidence["evidence_id"],
+            }
+            for candidate in record["application"]["draft"]["evidence"]:
+                if candidate["url"] != guide:
+                    rejected = api.put(path, json={**body, "evidence_id": candidate["evidence_id"]})
+                    assert rejected.status_code == 422
+            for invalid in ({"time": ""}, {"timezone": ""}, {"date": "2027-06-01"}):
+                assert api.put(path, json={**body, **invalid}).status_code == 422
+            assert data(api.get(path))["deadline"] is None
+        first_id = notifications[0]["id"]
+        data(api.patch(f"{BASE}/{first_id}", json={"action": "read"}))
+        assert data(api.get(BASE))["items"][0]["read"]
+        # Deliberate confirmation of a synthetic verified time retires only that reminder.
+        data(api.put(path, json=body))
+        [remaining] = data(api.get(BASE))["items"]
+        assert remaining["id"] == first_id
+        assert data(api.get(path))["provisional_date"] is None
+
+
+def test_hit_provisional_dates_require_retained_support_and_correct_intake(tmp_path):
+    from study_abroad.application import hit_portal_route as hit
+
+    rt = runtime(tmp_path)
+    for kind in ("admission", "scholarship"):
+        draft = hit.named_draft(kind)
+        guide = hit.MASTER_GUIDE if kind == "admission" else hit.GUIDE
+        next(e for e in draft.evidence if str(e.url) == guide).excerpt = "No closing date supplied."
+        rt.applications.save(draft)
+    changed = hit.named_draft("admission")
+    changed.target.intake = "2028"
+    rt.applications.save(changed)
+    with client(rt) as api:
+        assert not any(row["provisional_date"] for row in data(api.get("/api/plan")))
+        assert not data(api.get(BASE))["items"]

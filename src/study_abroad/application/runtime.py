@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Literal
 
+from study_abroad.application.document_registration import recover_registrations
 from study_abroad.application.ports import ProgrammeSource
 from study_abroad.application.programme_inspection import LiveProgrammeInspectionService
 from study_abroad.application.workflow import WorkflowService
@@ -37,7 +38,7 @@ def open_workflow(
     initialize_database(path)
     engine = create_sqlite_engine(path)
     try:
-        yield WorkflowService(
+        service = WorkflowService(
             applications=SQLiteApplicationRepository(engine),
             workflow_repository=SQLiteWorkflowRepository(engine),
             catalogue=catalogue,
@@ -46,5 +47,7 @@ def open_workflow(
             submission_adapter=FixtureSubmissionAdapter(fixture_outcome),
             inspection_service=inspection_service,
         )
+        recover_registrations(service)
+        yield service
     finally:
         engine.dispose()

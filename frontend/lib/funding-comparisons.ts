@@ -1,7 +1,9 @@
 import {z} from 'zod/v4'
 import {emptyEstimate, estimateSchema} from './funding-costs'
-import {awardSchema, routeSchema, type Lead} from './funding-routes'
+import {awardSchema, closingSchema, routeSchema, type Lead} from './funding-routes'
 import {api, json} from './workspace-api'
+
+export {publicComparisonTiming} from './funding-routes'
 
 const path = '/funding-comparisons'
 const snapshotSchema = z.object({
@@ -38,8 +40,26 @@ export function readComparisons() {
   return api(path, z.array(comparisonSchema))
 }
 
-export function readComparisonCount() {
-  return api(path + '/count', z.int().nonnegative())
+const closeDate = z.union([z.literal(''), z.iso.date()])
+const homeDatesSchema = z.object({
+  comparison_id: comparisonSchema.shape.comparison_id,
+  university: z.string().min(1), title: z.string().min(1), intake: z.string(),
+  award: z.string().min(1).nullable(), admission: closeDate, funding: closeDate.nullable(),
+  admission_clock: closingSchema.optional(), funding_clock: closingSchema.optional(),
+  reviewed_award: z.boolean().optional(),
+  batches: z.array(z.iso.date()).max(24).nullable(), time_zone: z.literal('Asia/Shanghai').nullable(),
+}).refine(({admission, batches}) => !batches || batches.every((date, index) =>
+  date <= admission && (!index || batches[index-1] < date)
+)).transform(({comparison_id, university, title, intake, award, admission, funding, batches, time_zone, admission_clock, funding_clock, reviewed_award}) => ({
+  comparison_id, university, title, intake,
+  route: {deadline: admission, closing: admission_clock, review: batches ? {batches, timeZone: time_zone} : undefined},
+  award: award ? {title: award, deadline: funding ?? '', closing: funding_clock, reviewed: reviewed_award === true} : null,
+}))
+
+export type SavedComparisonDates = z.infer<typeof homeDatesSchema>
+
+export function readComparisonDates() {
+  return api(path + '/dates', z.array(homeDatesSchema))
 }
 
 export function reopenComparison({snapshot}: SavedComparison, currency: string): Lead {

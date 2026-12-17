@@ -1,3 +1,4 @@
+import {cataloguePassed, type SourceDate} from './catalogue-clock.ts'
 import type * as responses from './response-schemas'
 import {currentLanguage} from './language.ts'
 import type {Opportunity} from './catalogue'
@@ -43,9 +44,11 @@ export function readableLabel(value: string) {
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
 
-export function scholarshipCallState(status?: string, closesOn?: string | null, today = new Date().toISOString().slice(0, 10)): 'historical' | 'closed' | 'unverified' {
+export function scholarshipCallState(status?: string, closesOn?: string | null, when: Date | string = new Date(),
+  clock?: Pick<SourceDate, 'time' | 'timezone'>): 'historical' | 'closed' | 'unverified' {
   if (status?.includes('historical') || status?.includes('legacy')) return 'historical'
-  if (status?.includes('closed') || (closesOn && /^\d{4}-\d{2}-\d{2}$/.test(closesOn) && closesOn < today)) return 'closed'
+  if (status?.includes('closed') || (closesOn && /^\d{4}-\d{2}-\d{2}$/.test(closesOn) &&
+    cataloguePassed({date: closesOn, time: clock?.time ?? null, timezone: clock?.timezone ?? null}, when))) return 'closed'
   // A dated guide, annual window or published call is not proof the round is open now.
   return 'unverified'
 }

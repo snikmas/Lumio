@@ -11,24 +11,25 @@ import {currentLanguage} from '@/lib/language'
 import type {HomeJourney} from '@/lib/home-journey'
 import type {WorkspacePage} from '@/lib/use-workspace-navigation'
 import {startUniversityBrowse,type SavedKind} from '@/lib/catalogue-view-state'
-import {savedOpportunity,type Opportunity,type SavedItem} from '@/lib/catalogue'
+import {catalogueClosings,cataloguePassed,compareCatalogueDates,savedOpportunity,type SavedItem} from '@/lib/catalogue'
 import {SOURCE_STATUS_REFRESH_MS,useCatalogueRead,useSavedReads} from '@/lib/use-catalogue'
 import {confirmedDeadline,homeDates,homeNextAction,homeSubmission} from '@/lib/home-progress'
 import {localDay} from '@/lib/calendar-day'
 import {homeApplicationCounts,homeApplicationState,homeRecommendation} from '@/lib/home-application-progress'
 import type {Workspace} from '@/lib/use-workspace'
 import {api} from '@/lib/workspace-api'
-import {profileFactValues, profileCompleteness, type ProfileData} from '@/lib/profile-editor'
+import {profileFactValues, type ProfileData} from '@/lib/profile-editor'
 import {formatValue} from './profile-field-display'
 import {DeviceLeadChecks,useLeads} from './funding-leads'
-import {readComparisonCount} from '@/lib/funding-comparisons'
+import {readComparisonDates} from '@/lib/funding-comparisons'
+import {HomeComparisonChecks} from './comparison-check'
 import styles from './pen-home.module.css'
 
 const readPlans=()=>api('/plan',responses.PlanItemListSchema)
 const stageOrder=['choose','prepare','submit','waiting','result'] as const
 // The six drawn milestones collapse the five recorded stages; the index is where
 // the applicant's real stage lands, so the route points at the stage the record holds.
-const drawnIndex:Record<typeof stageOrder[number],number>={choose:0,prepare:1,submit:5,waiting:5,result:5}
+const drawnIndex:Record<typeof stageOrder[number],number>={choose:0,prepare:2,submit:5,waiting:5,result:5}
 
 type StopKey='choose'|'profile'|'plan'|'write'|'funding'|'submit'
 type StopState='done'|'active'|'upcoming'|'blocked'|'untracked'
@@ -62,32 +63,18 @@ const factLabels:[keyof ProfileData['fields'],string,string][]=[
   ['intended_subject','Subject','专业方向'],
 ]
 
-type DeadlineEvent={date:string;label:string|null;time:string|null;timezone:string|null}
-
-function verifiedDeadlines(opportunity:Opportunity):DeadlineEvent[] {
-  const evidence=new Set((opportunity.evidence??[]).map(source=>source.evidence_id))
-  return (opportunity.catalogue?.deadlines??[]).flatMap(deadline=>{
-    const date=deadline.date
-    if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)) return []
-    const parsed=new Date(`${date}T00:00:00Z`)
-    if(!Number.isFinite(parsed.valueOf())||parsed.toISOString().slice(0,10)!==date) return []
-    if(!deadline.evidence_ids.some(id=>evidence.has(id))) return []
-    return [{date,label:deadline.label||null,time:deadline.time,timezone:deadline.timezone}]
-  })
-}
-
 export default function PenHome({tourRequested,onTourOpened,introduction,workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
   tourRequested?:boolean;onTourOpened?:()=>void
   introduction?:ReactNode
   workspace:Workspace;journey:HomeJourney;selectedApplicationId:string|null
   onNavigate:(page:WorkspacePage)=>boolean;onSelectApplication:(id:string)=>void
   onOpenAction:(id?:string,requirementId?:string)=>boolean;onOpenDocuments:(id:string)=>void;onOpenSaved:(kind:SavedKind,id?:string)=>boolean
-  onOpenFunding:()=>boolean;onAsk:()=>void
+  onOpenFunding:()=>boolean;onAsk:(topic:string)=>void
 }) {
   const label=useAcademicLabel()
   const applicationLabel=useApplicationLabel()
   const {saved,universities}=useSavedReads(workspace)
-  const comparisons=useCatalogueRead(readComparisonCount)
+  const comparisons=useCatalogueRead(readComparisonDates)
   const plans=useCatalogueRead(readPlans,{refreshInterval:SOURCE_STATUS_REFRESH_MS,revisionKey:journey.applications.map(app=>`${app.application_id}:${app.version}`).join('|')})
   const en=currentLanguage()==='en'
   const [today,setToday]=useState<Date|null>(null)
@@ -148,11 +135,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
     const opportunity=savedOpportunity(item)
     if(!opportunity) return []
     const kind:SavedKind=item.snapshot.kind==='scholarship'?'scholarship':'programme'
-    return [{kind,name:opportunity.name,stale:item.stale,deadlines:verifiedDeadlines(opportunity)}]
+    return [{kind,name:opportunity.name,stale:item.stale,deadlines:item.current===null ? [] : catalogueClosings(opportunity)}]
   })
   const allEvents=savedRows.flatMap(row=>row.deadlines.map(event=>({...event,row})))
-    .filter(event=>daysUntil(event.date)>=0)
-    .sort((a,b)=>a.date.localeCompare(b.date)||a.row.name.localeCompare(b.row.name))
+    .filter(event=>!cataloguePassed(event,now))
+    .sort((a,b)=>compareCatalogueDates(a,b)||a.row.name.localeCompare(b.row.name))
   const nextEvent=allEvents[0]??null
   const personalDates=homeDates(journey.applications,plans.data??[],now)
   const upcomingPersonal=personalDates.filter(event=>event.confirmed&&!event.overdue)
@@ -174,7 +161,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const recommendedAction=recommended?homeNextAction(recommended,(plans.data??[]).find(item=>item.application_id===recommended.application_id),day):null
   const recommendedDate=personalDates.find(event=>event.applicationId===recommended?.application_id&&event.confirmed&&(recommended?.stage!=='waiting'||event.kind==='follow_up'))
   const counts=homeApplicationCounts(journey.applications)
-  const comparisonCount=comparisons.data??0
+  const comparisonCount=comparisons.data?.length??0
   const comparisonLabel=en?`${comparisonCount} saved funding ${comparisonCount===1?'comparison':'comparisons'}`:`已保存 ${comparisonCount} 份资助比较`
   const savedOptionCount=(saved.data?.length??0)+(universities.data?.length??0)+leads.saved.length+comparisonCount
   const overviewSavedPending=!leads.loaded||savedPending||(universities.loading&&universities.data===null)||(comparisons.loading&&comparisons.data===null)
@@ -192,7 +179,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const filledFacts=profileState==='ready'?factLabels.filter(([key])=>Boolean(values[key as keyof typeof values])):[]
   const factsDone=profileState==='ready'?filledFacts.length:0
   const factsMissing=profileState==='ready'?factLabels.length-filledFacts.length:null
-  const factsPct=profileState==='ready'?profileCompleteness(fields):null
   const evidence=profile?.documents?.length??0
   const missingFacts=factLabels.filter(item=>!filledFacts.includes(item)).map(([,textEn,textZh])=>en?textEn:textZh)
   const gapsPhrase=pending?(en?'Reading your profile…':'正在读取资料…')
@@ -206,7 +192,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
 
   const programmes=savedRows.filter(row=>row.kind==='programme')
   const savedProgrammeCount=programmes.length
-  const undatedProgrammes=programmes.filter(row=>!row.deadlines.length).length
+  const undatedProgrammes=programmes.filter(row=>!row.deadlines.some(event=>event.event!=='funding_application'&&!cataloguePassed(event,now))).length
   const scholarshipCount=savedRows.filter(row=>row.kind==='scholarship').length
   const fundingSummary=[
     scholarshipCount?(en?`${scholarshipCount} ${scholarshipCount===1?'award':'awards'} saved`:`已收藏 ${scholarshipCount} 个资助`):null,
@@ -225,7 +211,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const reportCount=submissionViews.filter(view=>view.reported).length
   const budgetText=fields?.budget?.amount.trim()?formatValue(fields.budget):null
 
-  const activeIndex=activeApp?drawnIndex[activeApp.stage]:savedProgrammeCount>0?(profileOpen?1:2):0
+  const activeIndex=activeApp?(activeApp.tasks[0]?.kind==='requirement' ? 2 : drawnIndex[activeApp.stage]):savedProgrammeCount>0?(profileOpen?1:2):0
 
   // Completion is read from each step's own values, never from route position.
   const complete:Record<StopKey,boolean>={
@@ -366,9 +352,13 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const dateLine=today?new Intl.DateTimeFormat(en?'en-GB':'zh-CN',{weekday:'long',day:'numeric',month:'long'}).format(today):''
   const applicationsRef=useRef<HTMLElement>(null)
   const datesRef=useRef<HTMLElement>(null)
+  const comparisonDatesRef = useRef<HTMLElement>(null)
+  const hasComparisonDate = comparisons.data?.some(item => item.route.deadline || item.award?.deadline)
+  const showComparisonDates = noDates && !comparisons.error && hasComparisonDate
   const dateSummary=overdueDates.length
     ? (en?`${overdueDates.length} overdue`:`${overdueDates.length} 项逾期`)
-    : noDates ? (en?'No dates recorded':'暂无日期')
+    : showComparisonDates ? (en?'Check comparison dates':'核对比较日期')
+    : noDates && !overviewSavedPending && !overviewSavedFailed ? (en?'No personal deadlines':'暂无个人截止日期')
     : nextPersonal ? (en?`Next date · ${longDate(nextPersonal.localDate)}`:`下一日期 · ${longDate(nextPersonal.localDate)}`)
     : (en?'Check dates':'查看日期')
   const showingAction=!picked&&recommended&&recommendedAction&&!journeyPending&&!journeyFailed
@@ -404,8 +394,9 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
             }}>{en?`${journey.applications.length} ${journey.applications.length===1?'application':'applications'}`:`${journey.applications.length} 份申请`}</button> ·{' '}
           </>}
           <button data-alert={overdueDates.length>0} onClick={()=>{
-            datesRef.current?.scrollIntoView({block:'center'})
-            datesRef.current?.focus({preventScroll:true})
+            const target = showComparisonDates ? comparisonDatesRef.current : datesRef.current
+            target?.scrollIntoView({block:'center'})
+            target?.focus({preventScroll:true})
           }}>{dateSummary} <ArrowRight size={12} aria-hidden="true"/></button>
           </>}
         </div>
@@ -485,16 +476,14 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               const current=key===displayKey
               const title=en?stopTitle[key][0]:stopTitle[key][1]
               return <li key={key} className={styles.stop} data-side={index%2===0?'right':'left'} data-state={state} aria-current={current?'step':undefined}>
-                <div className={styles.copy}>
-                  <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={()=>{setPicked(picked===key?null:key);setChecklistOpen(true)}}>
-                    <span className={state==='untracked'||state==='blocked'?'sr-only':styles.kicker}>{stateLabel(state)}</span>
-                    <span className={styles.stopTitle}>{title}</span>
-                    <span className={styles.status}><span className={styles.pip} aria-hidden="true"/>{stopStatus[key]}</span>
-                  </button>
-                </div>
-                <span className={styles.node} aria-hidden="true">
-                  {state==='done'?<Check size={14}/>:state==='blocked'?<Lock size={13}/>:state==='active'?<i/>:`0${index+1}`}
-                </span>
+                <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={()=>{setPicked(picked===key?null:key);setChecklistOpen(true)}}>
+                  <span className={styles.node} aria-hidden="true">
+                    {state==='done'?<Check size={14}/>:state==='blocked'?<Lock size={13}/>:state==='active'?<i/>:`0${index+1}`}
+                  </span>
+                  <span className={state==='untracked'||state==='blocked'?'sr-only':styles.kicker}>{stateLabel(state)}</span>
+                  <span className={styles.stopTitle}>{title}</span>
+                  <span className={styles.status}><span className={styles.pip} aria-hidden="true"/>{stopStatus[key]}</span>
+                </button>
               </li>
             })}
           </ol>
@@ -516,8 +505,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               <path d="M12 41h30" stroke="#B5BCA2" strokeWidth="1.4"/>
             </svg>
           </div>
-          <div className={styles.kNumber}><b>{factsPct===null?'—':factsPct}</b><span>% {en?'complete':'完整'}</span></div>
-          <div className={styles.kBar} role="img" aria-label={factsPct===null?(en?'Not read yet':'尚未读取'):`${factsPct}%`}><i style={{width:`${factsPct??0}%`}}/></div>
           <p className={styles.kFine}>
             {profileState!=='ready'?(en?'Profile not read yet':'资料尚未读取')
               :(en?`${factsDone} of ${factLabels.length} facts · ${evidence} ${evidence===1?'document':'documents'}`:`${factsDone}/${factLabels.length} 项资料 · 文档 ${evidence} 份`)}
@@ -557,7 +544,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
 
         <section className={styles.wren}>
           <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
-          <button className={styles.ask} onClick={onAsk}>{en?'Ask about this step':'问问这一步'}<ArrowRight size={14} aria-hidden="true"/></button>
+          <button className={styles.ask} onClick={()=>onAsk(en ? `What should I check next for “${stopTitle[displayKey][0]}”?` : `关于“${stopTitle[displayKey][1]}”，我下一步需要核对什么？`)}>{en?'Ask about this step':'问问这一步'}<ArrowRight size={14} aria-hidden="true"/></button>
         </section>
       </aside>
     </div>
@@ -582,6 +569,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
       })}</ul>
     </section>}
 
+    <HomeComparisonChecks sectionRef={comparisonDatesRef} items={comparisons.data??[]} when={now} onReview={()=>onOpenSaved('all')} className={styles.attention}/>
     <DeviceLeadChecks className={styles.attention} saved={leads.saved} today={now} onReview={()=>onOpenSaved('all')}/>
 
     <section ref={datesRef} tabIndex={-1} className={styles.attention} aria-label={en?'Application attention and dates':'申请提醒和日期'}>
@@ -603,7 +591,8 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
     </section>
 
     {(nextEvent||factsDone||scholarshipCount||staleCount)?<p className={styles.fine}>
-      {nextEvent&&(en?`Next catalogue date: ${label(nextEvent.row.name)} · ${longDate(nextEvent.date)}. `:`最近目录日期：${label(nextEvent.row.name)} · ${longDate(nextEvent.date)}。`)}
+      {nextEvent&&<>{nextEvent.event==='funding_application'||nextEvent.row.kind==='scholarship'?(en?'Funding deadline':'资助申请截止日'):(en?'Admission deadline':'入学申请截止日')}
+        {' · '}{label(nextEvent.row.name)} · {nextEvent.date} {nextEvent.time} {nextEvent.timezone||(en?'Time zone unverified':'时区未核实')}{nextEvent.row.stale&&(en?' · Recheck the source':' · 请重新核对来源')}{' '}</>}
       {scholarshipCount>0&&(en?'Saved awards do not confirm eligibility or funding. ':'收藏奖项不代表符合资格或已获得资助。')}
       {staleCount?(en?`${staleCount} saved ${staleCount===1?'record is':'records are'} stale.`:`${staleCount} 条收藏已过期。`):''}
     </p>:null}

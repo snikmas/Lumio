@@ -82,7 +82,7 @@ export function assistantReceiptPath(marker: AssistantReceiptMarker) {
 }
 
 const recoveryMessages: Record<string, string> = {
-  file_review_unsupported: '无法读取完整文本。请尝试较短的文字版 PDF 或 DOCX，或粘贴需要审阅的内容。',
+  file_review_unsupported: '无法读取完整文本。请尝试较短的文字版 PDF 或 DOCX。',
   file_review_unavailable: '当前模型无法审阅文档。请移除文件，或选择支持的模型并新建对话。',
   document_conflict: '文档版本已更改。请移除后重新选择。',
   subscription_quota_exceeded: '所选模型的额度已用完。额度恢复后，可在此对话中继续。',

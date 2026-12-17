@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from datetime import date, datetime, time
-from pathlib import Path
-from typing import TYPE_CHECKING, Literal
+from typing import TYPE_CHECKING
 from uuid import UUID
 
 from pydantic import JsonValue
 
-from study_abroad.application.errors import ApplicationStorageError, WorkflowConflict
+from study_abroad.application.errors import WorkflowConflict
+from study_abroad.application.hit_portal_route import deadline_sources, provisional_date
 from study_abroad.application.source_dates import source_timezone
 from study_abroad.application.workflow_policy import (
     ADMINISTRATIVE_FIELDS,
@@ -31,57 +31,6 @@ if TYPE_CHECKING:
     from study_abroad.application import workflow as _module
 
 
-def register_document(
-    self: _module.WorkflowService,
-    path: Path,
-    *,
-    kind: Literal["transcript", "language_test", "identity", "statement", "cv", "other"],
-    mode: Literal["fixture", "local"] = "local",
-) -> Document:
-    """Register an explicitly selected original without parsing or cloud processing."""
-    # Resolve earlier uncertain registrations before creating another copy.
-    for pending in self.documents.registrations_to_recover():
-        with self.records.transaction(write=False) as tx:
-            saved = tx.maybe("document", pending.document_id, Document)
-        if saved is None:
-            self.documents.discard(pending)
-        else:
-            # An alias can change after registration without invalidating the copy.
-            mutable = {"display_name", "metadata_version"}
-            if saved.model_dump(exclude=mutable) != pending.model_dump(exclude=mutable):
-                raise WorkflowConflict("Stored document and recovery metadata do not match.")
-        self.documents.clear_registration_recovery(pending)
-    document = self.documents.register(Path(path), kind=kind, mode=mode)
-    try:
-        with self.records.transaction() as tx:
-            tx.put("document", document.document_id, document)
-    except BaseException:
-        persisted = None
-        try:
-            with self.records.transaction(write=False) as tx:
-                persisted = tx.maybe("document", document.document_id, Document) is not None
-        except Exception:
-            # Keep a completed read even if closing that read transaction
-            # fails. If the read itself failed, the outcome remains unknown.
-            pass
-        needs_recovery = persisted is None
-        if persisted is False:
-            try:
-                self.documents.discard(document)
-            except (OSError, ValueError):
-                needs_recovery = True
-        if needs_recovery:
-            try:
-                self.documents.keep_registration_for_recovery(document)
-            except (OSError, ValueError):
-                raise ApplicationStorageError(
-                    "Document outcome could not be checked. Its copy was kept for recovery "
-                    f"with ID {document.document_id}; no new save was confirmed."
-                ) from None
-        raise
-    return document
-
-
 def confirm_application_deadline(
     self: _module.WorkflowService,
     application_id: UUID | str,
@@ -100,8 +49,11 @@ def confirm_application_deadline(
     evidence_id = UUID(str(evidence_id))
     with self.records.transaction() as tx:
         app, state = self._editable(tx, application_id, expected_version)
-        if evidence_id not in {e.evidence_id for e in app.draft.evidence}:
+        if evidence_id not in {e.evidence_id for e in deadline_sources(app)}:
             raise ValueError("The deadline must reference this target's source evidence.")
+        lead = provisional_date(app)
+        if lead and deadline.date().isoformat() != lead:
+            raise ValueError("The date does not match the selected application guide.")
         state.history.append(
             {
                 "kind": "deadline_confirmed",

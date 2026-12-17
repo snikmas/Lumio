@@ -165,6 +165,23 @@ export function PageSize({limit, choose}:{limit: number; choose: (size: number) 
   </div>
 }
 
+export function ResultsHeading({kind, className, offset, limit, total, busy, error, children}: {
+  kind: 'universities' | 'scholarships'; className: string; offset: number; limit: number; total: number
+  busy: boolean; error: boolean; children: ReactNode
+}) {
+  const schools = kind === 'universities'
+  const title = schools ? copy('University results', '大学搜索结果') : copy('Scholarship results', '奖学金搜索结果')
+  const noun = schools ? copy(total === 1 ? 'university' : 'universities', '所大学') : copy(total === 1 ? 'award' : 'awards', '项奖学金')
+  const last = Math.min(offset + limit, total)
+  const range = total > 0 && offset < total
+    ? copy(`Showing ${offset + 1}–${last} of ${total} ${noun}`, `第 ${offset + 1}–${last} 条，共 ${total} ${noun}`)
+    : copy('No results on this page', '本页无结果')
+  return <>
+    <h2 className={className} id={`explore-${kind}-results`} aria-label={title} tabIndex={-1}>{children}</h2>
+    <span className="sr-only" role="status" aria-atomic="true">{!busy && !error && range}</span>
+  </>
+}
+
 /** Numbered pages with a window around the current one, instead of bare prev/next. */
 export function Pager({offset, limit, total, go, noun}:{
   offset: number

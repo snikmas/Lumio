@@ -2,7 +2,7 @@
 
 import * as responses from '@/lib/response-schemas'
 
-import {useEffect,useLayoutEffect,useState,useCallback,useRef,type KeyboardEvent} from 'react'
+import {useEffect,useLayoutEffect,useState,useCallback,useRef,type KeyboardEvent,type ReactNode} from 'react'
 import {Activity,ArrowRight,History,UsersRound} from 'lucide-react'
 import {currentLanguage} from '@/lib/language'
 import {api} from '@/lib/workspace-api'
@@ -42,7 +42,7 @@ const readers = [
 
 type Assessment = responses.ResponseOf<typeof responses.AssessmentSchema>
 
-export default function PenReview({matches=false,onWriting,onAsk}:{matches?:boolean;onWriting:()=>void;onAsk?:(excerpt?:string)=>void}) {
+export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{matches?:boolean;comparisons?:ReactNode;onWriting:()=>void;onAsk?:(excerpt?:string)=>void}) {
   const en=currentLanguage()==='en'
   const [tab,setTab]=useState<'analysis'|'panel'|'history'>('panel')
   const [reader,setReader]=useState(0)
@@ -81,6 +81,7 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   if(matches) return <section className={`page-content ${styles.wrap}`}>
     <header className={styles.head}><h1>{en?'Matches':'项目匹配'}</h1></header>
     {readError&&<p role="alert">{en?'The current profile could not be read. Each assessment identifies its saved profile version below.':'无法读取当前资料。请核对每份评估标注的资料版本。'}</p>}
+    {comparisons}
     <AssessmentPanel key="matches" kind="matches" profileVersion={profile?.version}
       browse={<button className={styles.primary} onClick={onWriting}>{en?'Browse universities':'浏览大学'} <ArrowRight size={15}/></button>}/>
   </section>

@@ -1,9 +1,10 @@
 'use client'
 
 import type {Ref} from 'react'
+import {calendarDay} from '@/lib/calendar-day'
 import {countryLabel, degreeLabels} from '@/lib/catalogue'
 import {minorUnits, moneyText, type BudgetGroup, type Limit} from '@/lib/funding-costs'
-import {compareLeads, coverageCounts, leadKey, type Lead} from '@/lib/funding-routes'
+import {actionDate, sourceDeadline, compareLeads, coverageCounts, leadKey, type Lead} from '@/lib/funding-routes'
 import {expenseName, SourceLink} from './funding-editor'
 import {copy} from './pen-explore-controls'
 import {SaveComparison} from './workspace-funding'
@@ -25,6 +26,40 @@ function groupLabel(group: BudgetGroup) {
     now: copy('Within budget now', '目前预算内'), win: copy('Only if I win', '仅获奖后可负担'),
     unknown: copy('Cost still unclear', '费用仍不明确'), over: copy('Still over budget', '仍超出预算'),
   }[group]
+}
+
+export function WaiverTerms() {
+  return <p>{copy('Tuition only if awarded. Competitive, with annual review.', '仅获奖后免学费，需竞争评选和年度审核。')}</p>
+}
+
+const deposit = /\bdeposits?\b|押金|保证金|留位费/i
+const refund = /refund|退还|退款|不退/i
+const exclusivity = /simultaneous|concurrent|cannot be combined|mutually exclusive|other (?:awards?|scholarships?)|同时申请|重复申请|兼得|其他奖学金|叠加/i
+const renewal = /\brenew(?:al|able|ed)?\b|annual review|续期|续领|年度审核|年审/i
+
+function importantTerm(text: string) {
+  return deposit.test(text) || refund.test(text) || exclusivity.test(text) || renewal.test(text)
+}
+
+function ComparisonTerms({lead, waiver}: {lead: Lead; waiver: boolean}) {
+  const {route, award, estimate} = lead
+  const reviewed = route.review ? copy(route.review.terms, route.review.termsZh) : ''
+  // Keep the surrounding source text with any exception or refund condition.
+  const indexed = [...route.terms, ...(!waiver && award ? award.terms : [])]
+    .filter(term => importantTerm(term) && !reviewed.includes(term))
+  const terms = [...new Set([reviewed, ...indexed].filter(Boolean))]
+  if (!terms.length) return null
+  return <div className={styles.coverage}>
+    {terms.map(term => <p key={term}>{term.split(/(?<=[。！？!?])|(?<=\.)(?=\s)/).map((sentence, index) =>
+      importantTerm(sentence) ? <strong key={index}>{sentence}</strong> : sentence
+    )}</p>)}
+    {terms.some(term => deposit.test(term)) && <p>
+      {copy('Keep refundable deposits separate from annual costs.', '可退押金请与年度费用分开计算。')}{' '}
+      {!estimate.deposit && (deposit.test(reviewed)
+        ? copy('Confirm when the deposit is due.', '请核实押金支付日期。')
+        : copy('If you owe a deposit, check when it’s due.', '如需缴纳押金，请核实支付日期。'))}
+    </p>}
+  </div>
 }
 
 export function leadTitle(lead: Lead) {
@@ -71,14 +106,19 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const pending = result.missing[0] ?? result.unclear[0]
         const conflict = timing.elapsed.length > 0
         const check = timing.check
+        const clock = firstFunding ? award?.closing : firstAdmission ? route.closing : null
+        const timeHint = clock?.timezone ? (clock.time ? copy('Verify against the source', '请核对官方来源') : copy('Confirm closing hour', '请核实截止时刻'))
+          : beijing ? copy('Beijing time · confirm closing hour', '北京时间 · 请核实截止时刻') : copy('Time zone unverified', '时区未核实')
         const deadlineCheck = check?.kind === 'funding' ? copy('Confirm the funding deadline', '核实奖学金申请截止日期')
+          : check?.kind === 'admission' && timing.batch ? copy('Confirm the next admission batch', '核实下一批次的申请截止日期')
           : check?.kind === 'admission' ? copy('Confirm the admission deadline', '核实入学申请截止日期') : null
         const next = deadlineCheck || (check
           ? copy('Check ', '核实') + timingName(check.kind) + ' · ' + check.date
+          : conflict ? copy('Check the next intake and closing dates', '核实下一入学批次和截止日期')
           : pending ? copy('Verify ', '核实') + expenseName(pending)
           : limit.period === 'total' && result.fullBefore === null ? copy('Check later years', '核实后续学年')
           : copy('Confirm requirements and timing', '确认要求与时间'))
-        const reminder = !check ? next : deadlineCheck ? deadlineCheck + ' · ' + check.date
+        const reminder = !check ? next : deadlineCheck ? deadlineCheck + ' · ' + actionDate(lead, check)
           : copy('Check your planned date for ', '核实个人计划日期 · ') + timingName(check.kind)
         const nextCheck = action && scheduled ? action + ' ' + reminder : reminder
         const openQuestions = [
@@ -101,11 +141,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           <p>{leadTitle(lead)} · {countryLabel(route.country)}</p>
           {!route.campus && <p>{copy('Campus unverified', '校区未核实')}{route.location && ' · ' + copy('University city', '学校城市') + ' ' + route.location}</p>}
           <p>{waiver ? copy(award.title, review.awardZh) : award?.title || copy('No award selected', '未选择奖学金')}</p>
-          {waiver && <p>{copy('Tuition only if awarded. Competitive, with annual review.', '仅获奖后免学费，需竞争评选和年度审核。')}</p>}
-          {review && <details><summary>{copy('Fees, housing and conditions', '费用、住宿与申请条件')}</summary>
-            <p>{copy(review.terms, review.termsZh)}</p>
-            {review.batches.length > 0 && <p>{copy('Admission batches', '入学申请批次')} · {review.batches.join(' · ')}</p>}
-          </details>}
+          {waiver && <WaiverTerms/>}
           {award && !award.linked && <p className={styles.warning}>{copy('Programme eligibility unverified', '项目资助资格未核实')}</p>}
           <dl>
             <dt>{copy('Year 1 without award', '首年无资助')}</dt>
@@ -114,6 +150,10 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
             <dd>{result.knownAfter && (result.funded || result.after > 0)
               ? (result.funded ? '' : lower) + price(result.after) : unknown}</dd></>}
           </dl>
+          {result.missing.length > 0 && <p className={styles.warning}>
+            {copy('Add missing costs', '请补充费用')} · {result.missing.map(expenseName).join(copy(', ', '、'))}
+          </p>}
+          <ComparisonTerms lead={lead} waiver={Boolean(waiver)}/>
           {limit.period === 'total' && <p>{copy('Degree totals', '全学程总额')} · {result.fullBefore === null ? unknown : price(result.fullBefore)}{award && <> / {result.fullAfter === null ? unknown : price(result.fullAfter)}</>}</p>}
           {!hasMatch && closest?.index === index && <strong>{copy('Smallest confirmed gap in this comparison', '对比中已算出的最小差额')}</strong>}
           {result.unfundedGap !== null && result.unfundedGap > 0 && award && <p>{copy('Without award, short by ', '未获奖时差额 ')}{price(result.unfundedGap)}</p>}
@@ -121,11 +161,16 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           {result.minimumGap !== null && <p className={styles.warning}>{copy('Short by at least ', '至少还差 ')}{price(result.minimumGap)}</p>}
           {result.crossesRange && <p>{copy('Needs the upper end of your budget range.', '需要动用预算范围的较高部分。')}</p>}
           {limit.currency !== estimate.currency && <p className={styles.warning}>{copy('Different currencies. No conversion applied.', '币种不同，未换算。')}</p>}
-          {!firstAdmission && <p>{admissionLabel} · {route.deadline || unknown}</p>}
-          {!firstFunding && <p>{timingName('funding')} · {award?.deadline || unknown}</p>}
-          {first && <p><strong>{copy('First due', '最早到期')}</strong> · {firstLabel} {first.date}</p>}
-          {conflict && <p className={styles.warning}>{copy('Date passed. Check the next intake.', '日期已过，请核实下一批次。')} {timing.elapsed.map(item => timingName(item.kind)).join(', ')}</p>}
-          {timing.check && <p className={styles.warning}>{copy('Unconfirmed date', '日期未确认')} · {timingStatus(timing.check.date, timing.day)} · {beijing ? copy('Beijing time · confirm closing hour', '北京时间 · 请核实截止时刻') : copy('Time zone unverified', '时区未核实')}</p>}
+          {!firstAdmission && <p>{admissionLabel} · {sourceDeadline(route) || unknown}</p>}
+          {review && review.batches.length > 0 && <details>
+            <summary>{copy('Admission batches', '入学申请批次')}</summary>
+            {review.batches.map(date => <p key={date}>{date} · {timingStatus(date, calendarDay(today, review.timeZone))}</p>)}
+          </details>}
+          {!firstFunding && <p>{timingName('funding')} · {sourceDeadline(award) || unknown}</p>}
+          {first && <p><strong>{copy('First due', '最早到期')}</strong> · {firstLabel} {actionDate(lead, first)}</p>}
+          {conflict && <p className={styles.warning}>{copy('Date passed', '日期已过')} {timing.elapsed.map(item => timingName(item.kind)).join(', ')}</p>}
+          {timing.check && <p className={styles.warning}>{copy('Unconfirmed date', '日期未确认')}
+            {timing.day && <> · {timingStatus(timing.check.date, timing.day)}</>} · {timeHint}</p>}
           {timing.beforeDecision && <p className={styles.warning}>{copy('Deposit due before the award decision. Check refund terms.', '押金早于获奖结果，请核实退款条款。')}</p>}
           {timing.beforePayment && <p className={styles.warning}>{copy('Deposit due before funding arrives.', '押金须在资助到账前支付。')}</p>}
           {upfront !== null && <p>{copy('Upfront', '预付')} · {price(upfront)}</p>}

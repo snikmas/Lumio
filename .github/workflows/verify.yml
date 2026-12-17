@@ -71,15 +71,26 @@ jobs:
         run: node --test tests/runtime-proxy.integration.cjs
         working-directory: frontend
       - name: Verify served navigation and a fresh synthetic application
+        env:
+          JINGDONG_NAVIGATION_QA_URL: http://127.0.0.1:3000
+          JINGDONG_QA_URL: http://127.0.0.1:3000
+          JINGDONG_DOCUMENTS_QA_URL: http://127.0.0.1:3000
+          JINGDONG_DEADLINES_QA_URL: http://127.0.0.1:3000
         run: |
+          set -eo pipefail
           .venv/bin/python scripts/lumio.py run --workspace "$RUNNER_TEMP/fixture" --provider fixture --fixtures-dir tests/fixtures/programmes &
           server=$!
           trap 'kill -INT "$server" || true' EXIT
           curl -fsS --retry 30 --retry-delay 2 --retry-connrefused http://127.0.0.1:3000/ -o /dev/null
           cd frontend
-          JINGDONG_NAVIGATION_QA_URL=http://127.0.0.1:3000 node --test --test-concurrency=1 \
+          node --test --test-reporter=tap --test-concurrency=1 \
             tests/ui-audit.browser.cjs tests/first-visit.browser.cjs tests/home-layout.browser.cjs \
             tests/application-identity-journey.browser.cjs tests/profile-writing-journey.browser.cjs \
             tests/reader-guide-journey.browser.cjs tests/preparation-chat-recovery.browser.cjs \
-            tests/home-current-work.browser.cjs
+            tests/home-current-work.browser.cjs tests/application-context.browser.cjs \
+            tests/documents.browser.cjs tests/review-journeys.browser.cjs tests/saved-review.browser.cjs \
+            tests/deadline-notifications.browser.cjs \
+            | tee "$RUNNER_TEMP/browser.tap"
+          grep -Eq '^# tests [1-9][0-9]*$' "$RUNNER_TEMP/browser.tap"
+          grep -Fxq '# skipped 0' "$RUNNER_TEMP/browser.tap"
           node --test tests/empty-application.fixture.cjs

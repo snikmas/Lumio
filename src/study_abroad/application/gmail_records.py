@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, NotRequired, Protocol, TypedDict
+from typing import TYPE_CHECKING, Literal, NotRequired, Protocol, TypedDict
 
 from study_abroad.domain.json_data import JsonObject
 
@@ -113,7 +113,7 @@ class MailAttempt(TypedDict):
     draft_id: str
     application_id: str
     digest: str
-    state: str
+    state: Literal["sent", "not_sent", "outcome_unknown"]
     message_id: str
     signature: str
     account: str | None
@@ -153,7 +153,12 @@ class MailThread(TypedDict):
     application_label: NotRequired[str]
 
 
-class AssociationCorrection(TypedDict):
+class ConnectionScope(TypedDict):
+    account: str
+    generation: str
+
+
+class AssociationCorrection(ConnectionScope):
     confirmed: bool
     thread_id: str
     new_application_version: int

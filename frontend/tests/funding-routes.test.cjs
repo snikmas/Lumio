@@ -79,8 +79,9 @@ test('annualizes monthly budgets, checks range, exact decimals and refuses silen
 })
 
 test('uses only evidenced application closes and surfaces earlier prerequisites and payment risk', () => {
-  const event = (date,event,phase,evidence_ids=['verified']) => ({date,event,phase,evidence_ids})
-  const entry = {...F.degree,evidence:[{evidence_id:'verified'}],catalogue:{...F.degree.catalogue,deadlines:[
+  const event = (date,event,phase,evidence_ids=['verified']) => ({date,event,phase,evidence_ids,
+    applicable_scope:'Named intake',evidence_state:'supported'})
+  const entry = {...F.degree,evidence:[{evidence_id:'verified'}],catalogue:{...F.degree.catalogue,applicable_scope:'Named intake',deadlines:[
     event('2026-12-13','application','opening'),event('2026-12-14','decision'),event('2026-12-15','reference'),
     event('2026-12-16','funding_application','closing'),event('2026-12-17','application','closing',[]),
     event('2027-01-05','application','closing') ]}}
@@ -273,4 +274,66 @@ test('choosing a different award preserves the previous award and cost assumptio
   assert.deepEqual(next.sourceHistory[0].award,lead.award)
   assert.equal(next.sourceHistory[0].estimate.lines.tuition.coverage,'direct')
   assert.equal(next.estimate.lines.tuition.coverage,'unknown')
+})
+
+for(const lang of ['en','zh-CN'])test('saved indexed admission and funding retain their distinct source clocks in '+lang,t=>{
+  const {render}=require('./component-loader.cjs')
+  const {ComparisonCheck}=require('../components/comparison-check.tsx')
+  const {workspaceSnapshot,reopenComparison,publicComparisonTiming}=require('../lib/funding-comparisons.ts')
+  const {comparisonDates,savedCsv}=require('../lib/saved-export.ts')
+  const {opportunityDates}=require('../lib/opportunity-facts.ts')
+  global.document={documentElement:{lang}}
+  t.after(()=>{delete global.document})
+  const indexed=(entry,time,timezone)=>({...entry,catalogue:{...entry.catalogue,applicable_scope:'Named intake',deadlines:[
+    {date:'2027-01-01',phase:'closing',event:'application',time,timezone,evidence_ids:[entry.evidence[0].evidence_id],
+      applicable_scope:'Named intake',evidence_state:'supported'},
+  ]}})
+  const course=indexed(F.degree,'12:00:00','Asia/Shanghai')
+  const award=indexed(F.award,'04:03:00','UTC')
+  const entries=[course,award]
+  const cards=universityCards([match],entries)
+  const before=new Date('2027-01-01T03:59:00Z')
+  const between=new Date('2027-01-01T04:01:00Z')
+  const after=new Date('2027-01-01T04:04:00Z')
+  const [route]=routeChoices(cards,entries,[],before)
+  const lead=startLead(route,'GBP')
+  assert.equal(lead.award.closing.timezone,'UTC')
+  assert.equal(routeChoices(cards,entries,[],between).length,0)
+  assert.equal(opportunityDates(course,between)[0].countdown,null)
+  const snapshot=workspaceSnapshot(lead,{openQuestions:['Campus?'],nextCheck:'Check source'},false,false).data
+  const saved={snapshot,saved_at:'2027-01-01T03:59:00Z'}
+  const reopened=reopenComparison(saved,'GBP')
+  assert.deepEqual(reopened.route.closing,{time:'12:00:00',timezone:'Asia/Shanghai'})
+  assert.equal(publicComparisonTiming(snapshot,before).next.kind,'admission')
+  assert.equal(publicComparisonTiming(snapshot,between).next.kind,'funding')
+  assert.equal(leadTiming(reopened,between).check.kind,'funding')
+  assert.equal(leadTiming(reopened,between).elapsed[0].kind,'admission')
+  assert.equal(leadTiming(reopened,after).check,undefined)
+  assert.equal(leadTiming(reopened,after).elapsed.length,2)
+  assert.equal(publicComparisonTiming(snapshot,after).next,undefined)
+  const dates=comparisonDates(snapshot,between)
+  assert.equal(dates.funding,'2027-01-01 04:03:00 UTC')
+  assert.ok(dates.check.includes(dates.funding))
+  const passed=lang==='en'?'Date passed':'日期已过'
+  assert.equal(dates.admission,'2027-01-01 12:00:00 Asia/Shanghai · '+passed)
+  for(const text of [savedCsv([],[],[saved],[],between),render(ComparisonCheck,{snapshot,when:between})]){
+    assert.ok(text.includes(dates.admission))
+    assert.ok(text.includes(dates.check))
+  }
+  assert.ok(comparisonDates(snapshot,after).funding.includes(passed))
+})
+
+test('directory awards use their own cutoff even on a reviewed Beijing programme',()=>{
+  const listing={title:'Separate award',url:'https://example.invalid/grant',source_url:'https://example.invalid',
+    closes_on:'2027-01-15'}
+  const course={...route,review:{timeZone:'Asia/Shanghai',awardUrl:'https://example.invalid/waiver'},linked:[]}
+  const options=(when,change={})=>directoryAwards(course,{awards:[{...listing,...change}]},new Date(when),'2027')
+  assert.equal(options('2027-01-15T16:00Z').length,1)
+  assert.equal(options('2027-01-16T11:59:59Z').length,1)
+  assert.equal(options('2027-01-16T12:00Z').length,0)
+  for(const call_status of ['historical','closed'])assert.equal(options('2027-01-15T16:00Z',{call_status}).length,0)
+  course.linked=[{...listing,id:'linked',deadline:listing.closes_on,closing:{time:'11:00',timezone:'Europe/London'},
+    linked:true,terms:[]}]
+  assert.equal(options('2027-01-15T11:00:59Z').length,1)
+  assert.equal(options('2027-01-15T11:01Z').length,0)
 })

@@ -32,7 +32,8 @@ import { useCatalogueRead } from '@/lib/use-catalogue'
 
 
 
-import { api } from '@/lib/workspace-api'
+import { api, ApiError } from '@/lib/workspace-api'
+import {ComparisonPreparation} from './comparison-preparation'
 import { readUniversityResults } from '@/lib/read-university-results'
 
 import { profileIntent,type ProfileIntent } from '@/lib/profile-intent'
@@ -90,12 +91,25 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
   const filters = new URLSearchParams({tab: view.tab,
     offset: String(universityTab ? 0 : view.offset), limit: String(universityTab ? 100 : pageLimit)})
   const [awardParams, setAwardParams] = useState('')
-  const [intent, setIntent] = useState<ProfileIntent | null>(null)
+  const mode = workspace.connection?.mode
+  const [profile, setProfile] = useState<{mode: typeof mode; intent: ProfileIntent | null} | null>(null)
+  const intent = profile?.mode === mode ? profile?.intent ?? null : null
+  const [profileFailed, setProfileFailed] = useState(false)
+  const [profileRetry, retryProfile] = useState(0)
   useEffect(() => {
     let alive = true
-    void api('/profile', responses.ProfileDataSchema).then(value => {if (alive) setIntent(profileIntent(value.fields))}).catch(() => {})
+    setProfileFailed(false)
+    void api('/profile', responses.ProfileDataSchema).then(value => {
+      if (alive) setProfile({mode, intent: profileIntent(value.fields)})
+    }).catch(error => {
+      if (!(error instanceof ApiError)) throw error
+      if (alive) {
+        setProfile(null)
+        setProfileFailed(true)
+      }
+    })
     return () => {alive = false}
-  }, [workspace.connection?.mode])
+  }, [mode, profileRetry])
   if (query.trim()) filters.set('query', query.trim().slice(0, 200))
   if (countryList.length) filters.set('country', countryList.join(','))
   if (universityTab && degreeList.length) filters.set('degree', degreeList.join(','))
@@ -144,10 +158,14 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
 
   function goToPage(offset: number) {
     update({offset, scrollY: 0})
-    document.getElementById('explore-tab-panel')?.focus()
+    const heading = document.getElementById(`explore-${view.tab}-results`)
+    heading?.focus({preventScroll: true})
+    heading?.scrollIntoView({block: 'center', behavior: 'instant'})
   }
 
   return <div className={`page-content discovery-content ${styles.explorePage}`}>
+    {profileFailed && <p role="alert">{copy('Your profile preferences and budget could not be loaded.', '无法读取个人偏好和预算。')}{' '}
+      <button type="button" className="outline-button" onClick={() => retryProfile(value => value + 1)}>{copy('Retry profile', '重新读取个人资料')}</button></p>}
     <ReadStatus resource={context} label={t("大学目录")}/>
     {model.saved.error && <ReadStatus resource={model.saved} label={t("收藏")}/>}
     <MutationStatus model={model}/>
@@ -155,7 +173,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
     <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
       <div hidden={!listVisible} className={styles.catalogueLayout}>
-        <div role="tabpanel" tabIndex={-1} id="explore-tab-panel" aria-labelledby={`explore-tab-${view.tab}`}>
+        <div role="region" id="explore-tab-panel" aria-labelledby={`explore-${view.tab}-heading`}>
           {universityTab
             ? <PenUniversities
                 matches={universityMatches}
@@ -287,6 +305,7 @@ export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, 
   onPlan: () => void
 }) {
   const model = useDiscovery('saved', workspace, onBookmarkChange)
+  const today = useCatalogueDay()
   const label = useAcademicLabel()
   const en=currentLanguage()==='en'
   const {saved, schoolSaves, entries, universities, context, navigation} = model
@@ -298,14 +317,17 @@ export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, 
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId)
   const campusPage = currentUniversity && location === 'university'
   const total = savedEntries.length + savedSchools.length
-  const courses = sortByCatalogueDeadline(savedEntries.filter(item => item.kind === 'programme'))
-  const awards = sortByCatalogueDeadline(savedEntries.filter(item => item.kind === 'scholarship'))
+  const courses = sortByCatalogueDeadline(savedEntries.filter(item => item.kind === 'programme'), today)
+  const awards = sortByCatalogueDeadline(savedEntries.filter(item => item.kind === 'scholarship'), today)
   const schools = savedSchools.map(({university_id: id}) => {
     const university = universities.find(item => item.university_id === id)
     const name = university ? (en ? university.name : university.name_zh || label(university.name)) : t('目录中暂时找不到这所大学。')
     return {id, name, place: university ? universityLocation(university) : null}
   })
+  const needsContext = savedSchools.length > 0
   const listLoading = (!saved.data && saved.loading) || (!schoolSaves.resource.data && schoolSaves.resource.loading)
+    || (needsContext && !context.data && context.loading)
+  const listFailed = saved.error || schoolSaves.resource.error || (needsContext && context.error)
 
   return <div className={`page-content discovery-content ${styles.savedPage}`}>
     <ReadStatus resource={saved} label={t("收藏")}/>
@@ -323,7 +345,9 @@ export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, 
         <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} onOpenAssistant={onOpenAssistant}
           shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/></ScholarshipSheet>
       </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
-        : <PenSaved kind={savedKind}
+        : <PenSaved kind={savedKind} today={today} uncertain={workspace.uncertain}
+            hasApplications={!workspace.recordsLoaded || workspace.recordsReadError || Boolean(workspace.applications.length)}
+            renderPreparation={item => <ComparisonPreparation item={item} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant}/>}
             onKind={kind=>navigation.update({savedKind:kind,selected:null,selectedUniversityId:null,preparing:null,scrollY:0})}
             counts={{all:savedEntries.length,programme:courses.length,scholarship:awards.length,schools:savedSchools.length}}
             courses={courses} awards={awards} schools={schools}
@@ -335,7 +359,7 @@ export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, 
             onRemoveSchool={id=>void schoolSaves.toggle(id)}
             onExplore={onExplore} onPlan={onPlan}
             onPrepare={item=>navigation.openOpportunity(item.opportunity_id,body.current??document.body,true)}
-            blocked={model.blocked} loading={listLoading}/>}
+            blocked={model.blocked} loading={listLoading} readFailed={listFailed}/>}
     </div>
     {(location !== 'list' || total > 0) && <PhotoCredits/>}
   </div>

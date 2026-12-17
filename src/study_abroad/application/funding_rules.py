@@ -10,6 +10,7 @@ from pydantic import Field, HttpUrl
 
 from study_abroad.application import hit_portal_route as hit
 from study_abroad.application.errors import WorkflowConflict
+from study_abroad.application.preparation_contracts import intake_evidence_relation, intake_identity
 from study_abroad.domain.models import (
     Application,
     DomainModel,
@@ -29,6 +30,9 @@ class FundingConflict(DomainModel):
     institution: str | None
     phase: AwardPhase
     rule: str
+    rule_application_id: UUID
+    rule_award: str
+    rule_institution: str | None
     source_urls: list[HttpUrl]
 
 
@@ -146,33 +150,51 @@ def check_funding_rules(
                 ]
             )
         )
-    tokens = tx.preparation(application_id).reviewed_funding_rule_tokens
-    view.reviews = [
-        FundingRuleReview(
-            token=policy_token(app, rule),
-            reviewed=hit.matches_route(app) or policy_token(app, rule) in tokens,
+    state = tx.preparation(application_id)
+    view.reviews = _reviews(app, view.rules, state.reviewed_funding_rule_tokens)
+    applicable = _applicable(view, app, award, view.rules, view.reviews)
+    if not any(
+        rule.action == action and review.reviewed
+        for rule, review in zip(view.rules, view.reviews, strict=True)
+    ):
+        view.unknowns.append(
+            f"No official {action} restriction is recorded. This is not confirmation that "
+            "combining awards is allowed. Research the exact award/intake or prepare "
+            "an inquiry for your approval."
         )
-        for rule in view.rules
+    if not state.archived and state.lifecycle.award_phase != "inactive":
+        _check_other_awards(tx, view, app, award, applicable)
+    view.unknowns = list(dict.fromkeys(view.unknowns))
+    return view
+
+
+def _reviews(
+    app: Application, rules: list[FundingRestriction], tokens: list[str]
+) -> list[FundingRuleReview]:
+    trusted = hit.matches_route(app)
+    return [
+        FundingRuleReview(token=token, reviewed=trusted or token in tokens)
+        for token in (policy_token(app, rule) for rule in rules)
     ]
+
+
+def _applicable(
+    view: FundingRulesView,
+    app: Application,
+    award: ScholarshipOpportunity,
+    rules: list[FundingRestriction],
+    reviews: list[FundingRuleReview],
+) -> list[FundingRestriction]:
     applicable = []
-    for rule, review in zip(view.rules, view.reviews, strict=True):
-        if rule.action != action:
+    for rule, review in zip(rules, reviews, strict=True):
+        if rule.action != view.action:
             continue
         if not review.reviewed:
             view.unknowns.append(
                 "A candidate rule needs your official-source and scope review. "
                 "It is not an established restriction yet."
             )
-            continue
-        applicable.append(rule)
-    if not applicable:
-        view.unknowns.append(
-            f"No official {action} restriction is recorded. This is not confirmation that "
-            "combining awards is allowed. Research the exact award/intake or prepare "
-            "an inquiry for your approval."
-        )
-    for rule in applicable:
-        if rule.intake != app.draft.target.intake or (
+        elif intake_identity(rule.intake) != intake_identity(app.draft.target.intake) or (
             not hit.matches_route(app)
             and (
                 rule.award_key != award.award_key
@@ -183,72 +205,113 @@ def check_funding_rules(
                 "The recorded rule’s award, intake or applicant category is unconfirmed. "
                 "Check its official scope before acting."
             )
+        else:
+            applicable.append(rule)
+    return applicable
+
+
+def _covers(
+    view: FundingRulesView, rule: FundingRestriction, owner: Application, peer: Application
+) -> bool:
+    if rule.scope == "all_awards":
+        return True
+    award = selected_award(peer)
+    if award is None or award.award_key is None:
+        view.unknowns.append(
+            "Another scholarship’s award identity is unconfirmed; "
+            "verify whether the one-university rule covers it."
+        )
+        return False
+    if award.award_key != rule.award_key:
+        return False
+    if award.applicant_category is None:
+        view.unknowns.append(
+            "A related award has an unconfirmed applicant category; check its official scope."
+        )
+        return False
+    if award.applicant_category != rule.applicant_category:
+        return False
+    if not peer.draft.target.institution or not owner.draft.target.institution:
+        view.unknowns.append(
+            "A related award has an unknown university; check the one-university rule."
+        )
+        return False
+    return peer.draft.target.institution != owner.draft.target.institution
+
+
+def _check_other_awards(
+    tx: WorkflowTransaction,
+    view: FundingRulesView,
+    app: Application,
+    award: ScholarshipOpportunity,
+    applicable: list[FundingRestriction],
+) -> None:
+    for other in tx.applications():
+        if (
+            other.application_id == app.application_id
+            or other.draft.application_kind != "scholarship"
+        ):
             continue
-        for other in tx.applications():
+        state = tx.preparation(other.application_id)
+        phase = state.lifecycle.award_phase
+        if phase == "unknown" and state.lifecycle.applicant_reported_at:
+            phase = "applying"
+        if state.archived or phase not in {"unknown", view.action}:
+            continue
+        if not other.draft.target.intake or not app.draft.target.intake:
+            view.unknowns.append(
+                "Another scholarship has an unknown intake; verify its cycle before acting."
+            )
+            continue
+        cycle = intake_evidence_relation(other.draft.target.intake, app.draft.target.intake)
+        if cycle != "established":
             if (
-                other.application_id == application_id
-                or other.draft.application_kind != "scholarship"
+                cycle == "unestablished"
+                or intake_evidence_relation(app.draft.target.intake, other.draft.target.intake)
+                == "unestablished"
             ):
-                continue
-            state = tx.preparation(other.application_id)
-            if state.archived or state.lifecycle.award_phase == "inactive":
-                continue
-            other_award = selected_award(other)
-            if rule.scope == "single_university":
-                if other_award is None or other_award.award_key is None:
-                    view.unknowns.append(
-                        "Another scholarship’s award identity is unconfirmed; "
-                        "verify whether the one-university rule covers it."
-                    )
-                    continue
-                if other_award.award_key != rule.award_key:
-                    continue
-                if other_award.applicant_category is None:
-                    view.unknowns.append(
-                        "A related award has an unconfirmed applicant category; "
-                        "check its official scope."
-                    )
-                    continue
-                if other_award.applicant_category != rule.applicant_category:
-                    continue
-            if other.draft.target.intake != rule.intake:
-                if other.draft.target.intake is None:
-                    view.unknowns.append(
-                        "Another scholarship has an unknown intake; verify its cycle before acting."
-                    )
-                continue
-            if rule.scope == "single_university":
-                if not other.draft.target.institution or not app.draft.target.institution:
-                    view.unknowns.append(
-                        "A related award has an unknown university; check the one-university rule."
-                    )
-                    continue
-                if other.draft.target.institution == app.draft.target.institution:
-                    continue
-            phase = state.lifecycle.award_phase
-            if phase == "unknown" and state.lifecycle.applicant_reported_at:
-                phase = "applying"
-            if phase == "unknown":
                 view.unknowns.append(
-                    "A relevant scholarship phase is unknown. Confirm applying, accepting or "
-                    "holding before proceeding."
+                    "Check whether the scholarships cover the same intake. "
+                    "One record gives only the year."
                 )
-            elif phase == action:
+            continue
+
+        # The requested action is prospective for the open record. The other
+        # record must already be at that phase, regardless of who set the rule.
+        policies = [(app, award, other, applicable)]
+        other_award = selected_award(other)
+        if other_award is not None:
+            rules = source_rules(other, other_award)
+            reviews = _reviews(other, rules, state.reviewed_funding_rule_tokens)
+            policies.append(
+                (other, other_award, app, _applicable(view, other, other_award, rules, reviews))
+            )
+        for owner, owner_award, peer, restrictions in policies:
+            for rule in restrictions:
+                if not _covers(view, rule, owner, peer):
+                    continue
+                if phase == "unknown":
+                    view.unknowns.append(
+                        "A relevant scholarship phase is unknown. Confirm applying, accepting or "
+                        "holding before proceeding."
+                    )
+                    continue
                 view.conflicts.append(
                     FundingConflict(
                         application_id=other.application_id,
                         institution=other.draft.target.institution,
                         phase=phase,
                         rule=rule.text,
+                        rule_application_id=owner.application_id,
+                        rule_award=owner_award.name,
+                        rule_institution=owner.draft.target.institution,
                         source_urls=[
-                            evidence[key].url
-                            for key in rule.evidence_ids
-                            if public_link(evidence[key].url)
+                            row.url
+                            for row in owner.draft.evidence
+                            if row.evidence_id in rule.evidence_ids and public_link(row.url)
                         ],
                     )
                 )
-    view.unknowns = list(dict.fromkeys(view.unknowns))
-    return view
 
 
 def policy_token(app: Application, rule: FundingRestriction) -> str:

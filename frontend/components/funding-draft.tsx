@@ -5,11 +5,14 @@ import type {SavedComparison} from '@/lib/funding-comparisons'
 import type {Limit} from '@/lib/funding-costs'
 import type {Lead, Route} from '@/lib/funding-routes'
 
+type DraftLead = Lead & {awaitingProfileCurrency?: boolean}
+
 type Draft = {
   limit: Limit
+  budgetInitialized: boolean
   cities: string
   firm: boolean
-  leads: Lead[]
+  leads: DraftLead[]
   active: number
   school: string
   programme: string

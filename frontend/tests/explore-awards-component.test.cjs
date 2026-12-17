@@ -69,7 +69,9 @@ test('award defaults include all profile destinations and preserve leads until e
       const unknown = page.getByText('Degree level and application method are unverified unless listed.',{exact:true})
       assert.equal(await unknown.count(),1)
       assert.equal(await rows.getByText(/Level unconfirmed|Method unconfirmed/).count(),0)
-      assert.equal(await rows.getByRole('button',{name:'Details',exact:true}).count(),3)
+      for (const name of ['Travel award', 'Fee waiver', 'Visiting award']) {
+        assert.equal(await rows.getByRole('button',{name:'Details for '+name,exact:true}).count(),1)
+      }
       assert.match(await rows.nth(1).innerText(),/Separate application/)
       assert.match(await rows.nth(1).innerText(),/Bachelor/)
       assert.match(await rows.last().innerText(),/Title suggests Postgraduate/)
@@ -127,7 +129,9 @@ test('award defaults include all profile destinations and preserve leads until e
       })
       await page.getByText('未注明的学位层次和申请方式仍待核实。',{exact:true}).waitFor()
       assert.equal(await rows.getByText(/层次待核实|申请方式未确认/).count(),0)
-      assert.equal(await rows.getByRole('button',{name:'详情',exact:true}).count(),3)
+      for (const name of ['Travel award', 'Fee waiver', 'Visiting award']) {
+        assert.equal(await rows.getByRole('button',{name:name+'详情',exact:true}).count(),1)
+      }
       assert.match(await rows.nth(1).innerText(),/需单独申请/)
       assert.match(await rows.nth(1).innerText(),/本科/)
       assert.match(await rows.last().innerText(),/仅限交流或访学学生/)

@@ -57,6 +57,52 @@ const bundle=browserBundle(`
   window.mount=props=>root.render(React.createElement(FundingDraftProvider,null,React.createElement(FundingPlanner,props)))
 `,path.join(__dirname,'funding-source-review-entry.cjs'))
 
+for (const lang of ['en', 'zh-CN']) test('indexed deposits and award restrictions stay beside the correct totals in ' + lang, async () => {
+  const en = lang === 'en'
+  const deposit = en ? 'Deposit GBP 3,000.50 after admission. Refund requires registration.' : '录取后需付押金 3,000.50 英镑。注册后方可退还。'
+  const restriction = en ? 'No simultaneous scholarship applications.' : '不得同时申请其他奖学金。'
+  const renewal = en ? 'Renewal depends on grades.' : '续期取决于成绩。'
+  const course = structuredClone(F.degree)
+  course.catalogue.application_method = deposit
+  course.catalogue.costs[0].note = deposit
+  const award = structuredClone(F.award)
+  award.scholarship.conditions = [restriction, renewal]
+  const entries = [course, award]
+  const cards = universityCards([{university:F.institution, matching_programmes:[]}], entries)
+  const props = {cards, entries, searchParams:'', countries:[], degrees:['master'], today, budget:null, busy:false}
+  const browser = await chromium.launch({headless:true})
+  try {
+    const page = await browser.newPage({viewport:{width:320,height:850}})
+    page.setDefaultTimeout(5000)
+    await page.route('**/*', request => request.abort())
+    await page.setContent(`<!doctype html><html lang="${lang}"><style>*{box-sizing:border-box}</style><div id="root"></div></html>`)
+    await page.addStyleTag({content:bundle.css})
+    await page.addScriptTag({content:bundle.script})
+    await page.evaluate(props => window.mount(props),props)
+    await page.getByText(en ? 'Compare funding' : '比较资助',{exact:true}).click()
+    await page.getByLabel(en ? 'Subject or programme name' : '专业或项目名称').fill('Tidal')
+    await page.getByRole('button',{name:en ? 'Compare matching routes' : '对比匹配方案'}).click()
+    const card = page.locator('section[data-active]')
+    await page.getByLabel(en ? 'Tuition' : '学费',{exact:true}).fill('12000')
+    for (const width of [320,390,1440]) {
+      await page.setViewportSize({width, height:850})
+      const text = await card.innerText()
+      for (const term of [deposit,restriction,renewal]) {
+        assert.equal(text.split(term).length-1,1,term)
+        assert.ok(text.indexOf(term) > text.indexOf('GBP 12,000'))
+      }
+      assert.match(text,/GBP 12,000/)
+      assert.ok(text.includes(en ? 'If you owe a deposit, check when it’s due.' : '如需缴纳押金，请核实支付日期。'))
+      assert.doesNotMatch(text,/GBP 15,000|Synthetic application instructions/)
+      assert.ok(await card.evaluate(node => node.scrollWidth <= node.clientWidth))
+    }
+    await page.getByLabel(en ? 'Scholarship to check' : '待核实的奖学金').selectOption('')
+    const text = await card.innerText()
+    assert.ok(text.includes(deposit))
+    assert.ok(!text.includes(restriction) && !text.includes(renewal))
+  } finally {await browser.close()}
+})
+
 test('a stale saved lead refreshes only on acceptance, retains estimates and previous evidence after reload',
   {timeout:30000},async()=>{
   const browser=await chromium.launch({headless:true})
@@ -103,4 +149,28 @@ test('a stale saved lead refreshes only on acceptance, retains estimates and pre
     assert.equal(await page.getByText('Recheck estimates against refreshed sources',{exact:true}).count(),0)
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[])
   }finally{await browser.close()}
+})
+
+for (const lang of ['en','zh-CN'])test('an unzoned deadline never borrows a relative day on Home or Reopen in '+lang,t=>{
+  global.document={documentElement:{lang}}
+  t.after(()=>{delete global.document})
+  const first={...lead,route:{...route,deadline:'2027-01-01'},estimate:{...lead.estimate,prerequisite:''}}
+  const second={...first,route:{...first.route,deadline:'2027-04-01'},
+    award:{title:'Other',id:'other',url:'https://example.invalid/award',checked:'2026-12-12',
+      deadline:'2027-01-01',linked:false,terms:[]}}
+  for(const current of [first,second]){
+    for(const today of [new Date('2027-01-01T01:00Z'),new Date('2027-01-02T11:59:59Z')]){
+      const home=render(DeviceLeadChecks,{saved:[current],today,onReview(){}})
+      const reopen=render(FundingSummary,{leads:[current],limit,today,active:0,exclusions:[],select(){},remove(){}})
+      for(const view of [home,reopen]){
+        assert.ok(view.includes('2027-01-01'))
+        assert.doesNotMatch(view,/Due today|今日到期|Upcoming|即将到期|Overdue|已过期/)
+        assert.match(view,/Check time zone|请核实时区|Time zone unverified|时区未核实/)
+      }
+    }
+    const expired=render(DeviceLeadChecks,{saved:[current],today:new Date('2027-01-02T12:00Z'),onReview(){}})
+    assert.match(expired,/Overdue|已过期/)
+  }
+  const exact={...first,route:{...first.route,closing:{timezone:'Asia/Shanghai',time:null}}}
+  assert.match(render(DeviceLeadChecks,{saved:[exact],today:new Date('2027-01-01T04:00Z'),onReview(){}}),/Due today|今日到期/)
 })

@@ -1,5 +1,6 @@
 'use client'
 
+import {sameApprovalScope, useWorkspaceOperation, type OperationOwner} from './workspace-operation'
 import {assistantControlState, assistantFailureMessage} from './assistant-control-state'
 import { useWorkspacePolling } from './use-workspace-polling'
 import {assistantDispatch, useAssistantFiles} from './assistant-files'
@@ -42,8 +43,9 @@ export function useWorkspace() {
   const [error, setError] = useNotice()
   const [assistantError, setAssistantError] = useNotice()
   const [readError, setReadError] = useNotice()
-  const [busy, setBusy] = useState(false)
-  const [recoveryOwner, setRecoveryOwner] = useState<'assistant'|'workspace'|'assistant-upload'|null>(null)
+  const operation = useWorkspaceOperation()
+  const busy = operation.running
+  const recoveryOwner = operation.recovery?.owner ?? null
   const uncertain = recoveryOwner !== null
   const [assistantDrafts, setAssistantDrafts] = useState<Record<string, string>>({})
   const [draftChatDetails, setDraftChatDetails] = useState<Record<string, DraftChat>>({})
@@ -61,10 +63,7 @@ export function useWorkspace() {
   const restoredReceipt = useRef<AssistantReceiptMarker | null>(null)
   const readingReceipt = useRef(false)
   const temporarilyDenied = useRef(new Set<string>())
-  const pending = useRef<(() => Promise<unknown>) | null>(null)
-  const pendingOperation = useRef<{id: string; owner: 'assistant'|'workspace'|'assistant-upload'; label: string} | null>(null)
   const creationRun = useRef<(() => Promise<unknown>) | null>(null)
-  const running = useRef(false)
   const generation = useRef(0)
   const mounted = useRef(true)
   const identity = useRef({chatId, applicationId})
@@ -85,6 +84,7 @@ export function useWorkspace() {
     if (retainedCreation) {
       creation.current = retainedCreation
       setChatCreationPending(true)
+      if (retainedCreation.reviewOnly) files.retainReview(retainedCreation.origin)
       setAssistantDrafts(previous => ({...previous, [retainedCreation.origin ?? '']: retainedCreation.draft}))
     }
     const marker = restoredReceipt.current ?? restoreAssistantReceipt()
@@ -131,21 +131,18 @@ export function useWorkspace() {
       if (currentChat.status === 'fulfilled') {
         setChat(currentChat.value)
         const offered = approval.current?.snapshot
-        if (offered && (offered.session_id !== currentChat.value?.session_id ||
-            offered.route !== currentChat.value.route || offered.context_revision !== currentChat.value.context_revision ||
-            offered.consent_revision !== currentChat.value.consent_revision)) {
+        if (offered && !sameApprovalScope(offered, currentChat.value)) {
           cancelAssistantRequest()
           setAssistantError(assistantRecoveryMessage('context_conflict')!)
         }
         const attempt = assistantRequest.current
         // A retained receipt can settle a lost response without another write.
-        if (attempt?.dispatch && !running.current && pending.current === attempt.run && attempt.chatId === chatId) {
+        if (attempt?.dispatch && !operation.running && operation.pending === attempt.run && attempt.chatId === chatId) {
           const receipt = currentChat.value?.actions.find(item => item.id === attempt.dispatch?.id)
           if (receipt && receipt.state !== 'pending') {
-            pending.current = null
+            operation.acknowledge()
             assistantRequest.current = null
             rememberAssistantReceipt(null)
-            setRecoveryOwner(null)
             try {
               receiptResult(receipt)
               finishAssistantDraft(attempt)
@@ -219,20 +216,19 @@ export function useWorkspace() {
     setResearchFocus(current => current === request ? null : current)
   }, [])
 
-  async function execute(run: () => Promise<unknown>, owner: 'assistant'|'workspace'|'assistant-upload' = 'workspace', operationId?: string, label = 'Workspace operation') {
-    if (running.current || (pending.current && pending.current !== run)) return false
+  async function execute(run: () => Promise<unknown>, owner: OperationOwner = 'workspace', operationId?: string, label = 'Workspace operation') {
     const attempt = assistantRequest.current?.run === run ? assistantRequest.current : null
-    const recovering = pending.current === run
-    if (!recovering) pendingOperation.current = {id: operationId ?? crypto.randomUUID(), owner: attempt ? 'assistant' : owner, label}
-    running.current = true; pending.current = run; setBusy(true); setError('')
+    const recovering = operation.pending === run
+    if (!operation.begin(run, attempt ? 'assistant' : owner, label, operationId)) return false
+    setError('')
     if (attempt) setAssistantError('')
+    let unknown = false
     try {
-      await run(); pending.current = null; setRecoveryOwner(null)
-      await refresh(); return true
+      await run()
+      await refresh()
+      return true
     } catch (failure) {
-      const unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed', 'malformed_response'].includes(failure.code) || (recovering && failure.code === 'recovery_storage_unavailable'))
-      setRecoveryOwner(unknown ? (attempt ? 'assistant' : owner) : null)
-      if (!unknown) pending.current = null
+      unknown = !attempt?.cancelled && (!(failure instanceof ApiError) || ['outcome_unknown', 'connection_failed', 'malformed_response'].includes(failure.code) || (recovering && failure.code === 'recovery_storage_unavailable'))
       if (attempt) files.releaseTemporary(attempt)
       if (attempt?.dispatch && !unknown) clearAssistantReference(attempt)
       if (attempt && !attempt.cancelled) setAssistantError(assistantFailureMessage(failure))
@@ -240,12 +236,12 @@ export function useWorkspace() {
       await refresh()
       return false
     } finally {
-      running.current = false; setBusy(false)
-      if (attempt && pending.current !== run && !attempt.cancelled) rememberAssistantReceipt(null)
-      if (attempt && pending.current !== run && assistantRequest.current === attempt && approval.current !== attempt) {
+      operation.settle(run, unknown && !attempt?.cancelled)
+      if (attempt && operation.pending !== run && !attempt.cancelled) rememberAssistantReceipt(null)
+      if (attempt && operation.pending !== run && assistantRequest.current === attempt && approval.current !== attempt) {
         assistantRequest.current = null
       }
-      if (attempt && pending.current === run && attempt.dispatch) void refresh()
+      if (attempt && operation.pending === run && attempt.dispatch) void refresh()
     }
   }
 
@@ -263,8 +259,11 @@ export function useWorkspace() {
     if (retained && (retained.applicationId !== (target ?? null) || retained.origin !== origin)) {
       throw new ApiError('context_conflict', t("对话、工作目标或授权已变化。请核对当前对话后重新发送。"))
     }
-    const request = retained ?? {id: crypto.randomUUID(), origin, applicationId: target ?? null, draft: assistantDrafts[origin ?? ''] ?? '', title: t("新对话")}
-    creationRun.current = pending.current
+    const request = retained ?? {
+      id: crypto.randomUUID(), origin, applicationId: target ?? null, title: t("新对话"),
+      draft: assistantDrafts[origin ?? ''] ?? '', reviewOnly: Object.hasOwn(files.drafts, origin ?? ''),
+    }
+    creationRun.current = operation.pending
     creation.current = request
     setChatCreationPending(true)
     rememberChatCreation(request)
@@ -282,7 +281,7 @@ export function useWorkspace() {
   }
 
   async function newChat(targetApplicationId?: string, isStillViewing = () => true) {
-    if ((!canCreateChat && !creation.current) || !connection || running.current || pending.current || approval.current || chatControls.current ||
+    if ((!canCreateChat && !creation.current) || !connection || operation.running || operation.pending || approval.current || chatControls.current ||
         (targetApplicationId && !applications.some(app => app.application_id === targetApplicationId))) return false
     const origin = chatNavigation.current
     const viewed = applicationNavigation.current
@@ -308,7 +307,7 @@ export function useWorkspace() {
   async function recoverChatCreation() {
     const retained = creation.current
     if (!retained) return false
-    if (pending.current) return pending.current === creationRun.current && await execute(pending.current, 'assistant') && creation.current === null
+    if (operation.pending) return operation.pending === creationRun.current && await execute(operation.pending, 'assistant') && creation.current === null
     return newChat(retained.applicationId ?? undefined)
   }
 
@@ -565,10 +564,9 @@ export function useWorkspace() {
     files.releaseTemporary(attempt)
     if (attempt.dispatch) clearAssistantReference(attempt)
     if (!preserveConsent && attempt.granting && attempt.chatId) temporarilyDenied.current.add(attempt.chatId)
-    if (!running.current) {
-      if (pending.current === attempt.run) {
-        pending.current = null
-        setRecoveryOwner(null)
+    if (!operation.running) {
+      if (operation.pending === attempt.run) {
+        operation.acknowledge()
       }
       assistantRequest.current = null
     }
@@ -603,11 +601,11 @@ export function useWorkspace() {
   }
 
   function startAssistant(intent: AssistantIntent) {
-    if (running.current || pending.current || approval.current || chatControls.current || creation.current || !connection) return
+    if (operation.running || operation.pending || approval.current || chatControls.current || creation.current || !connection) return
     const selected = identity.current.chatId
     if (selected !== chatId || (selected !== null && chat?.session_id !== selected)) return
     if (intent.operation !== 'message' && !chat) return
-    if (intent.operation === 'message' && pendingTurn) return
+    if (intent.operation === 'message' && (pendingTurn || (!intent.review && files.reviewOnly))) return
     const restored = restoredReceipt.current
     if (restored && (restored.stage !== 'reservation' || chat)) return
 
@@ -658,9 +656,8 @@ export function useWorkspace() {
   function approveAssistant() {
     const attempt = approval.current
     const snapshot = attempt?.snapshot
-    if (!attempt || !snapshot || running.current || pending.current || chatControls.current) return
-    if (identity.current.chatId !== snapshot.session_id || chat?.route !== snapshot.route ||
-        chat.context_revision !== snapshot.context_revision || chat.consent_revision !== snapshot.consent_revision) {
+    if (!attempt || !snapshot || operation.running || operation.pending || chatControls.current) return
+    if (identity.current.chatId !== snapshot.session_id || !sameApprovalScope(snapshot, chat)) {
       cancelAssistantRequest()
       setAssistantError(assistantRecoveryMessage('context_conflict')!)
       return
@@ -727,25 +724,24 @@ export function useWorkspace() {
     return controlChat(target, 'revoke')
   }
   function acknowledge() {
-    if (running.current) return
-    if (!pending.current || recoveryOwner === 'assistant') {
+    if (operation.running) return
+    if (!operation.pending || recoveryOwner === 'assistant') {
       cancelAssistantRequest()
       clearRestoredAssistantReceipt()
     }
-    if (!pending.current || pending.current === creationRun.current) {
+    if (!operation.pending || operation.pending === creationRun.current) {
       creation.current = null
       setChatCreationPending(false)
       rememberChatCreation(null)
     }
-    pending.current = null
-    setRecoveryOwner(null)
+    operation.acknowledge()
     setError('')
     setAssistantError('')
     setAssistantStatus('')
   }
   const {pendingTurn, canCreateChat, canStopAssistant, assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent, visibleChat} = assistantControlState({
     chat, chatId, request: assistantRequest.current, readback: assistantReadback, denied: temporarilyDenied.current,
-    running: running.current, chatCreationPending, busy, creating: !!pending.current && pending.current === creationRun.current,
+    running: operation.running, chatCreationPending, busy, creating: !!operation.pending && operation.pending === creationRun.current,
     creationAllowed: Boolean(connection && !uncertain && !assistantApproval && !chatControlCount),
   })
   const {chats, assistantUnlistedDraftChats, hasDraft} = conversationHistory(
@@ -754,6 +750,8 @@ export function useWorkspace() {
   return {connection, aiSettings, saveAiSettings, applications, documents, recordsLoaded, recordsReadError, chats, chat: visibleChat, chatId, detail, applicationId, error: error || readError, backgroundReadFailed: Boolean(readError && !error && !uncertain), busy,
     research, researchSelection, selectResearchJob, focusResearchJob, clearResearchFocus, researchFocus, researchSaveReceipts, researchChatCurrent, researchConflict, researchAction, enqueueResearch,
     uncertain, assistantUncertain: recoveryOwner === 'assistant', pendingTurn, execute, refresh, selectChat, selectApplication, newChat, canCreateChat, continueWithApplication, action, stop, cancelWork, canStopAssistant, consent,
+    reviewOnly: files.reviewOnly, switchToChat: files.switchToChat,
+    approvingFileReview: assistantApproval?.intent.operation === 'message' && Boolean(assistantApproval.intent.review),
     assistantFiles: files.current, setAssistantFiles: files.set, hasDraft,
     sendFileReview: (message: string, route: string) => {
       if (!message.trim() || !files.current.length || assistantReference) return
@@ -779,14 +777,14 @@ export function useWorkspace() {
     declineAssistant: () => {if (approval.current) cancelAssistantRequest()},
     assistantConsentRecorded, assistantConsentNeedsReview, assistantMayHaveConsent,
     chatControlBusy: chatControlCount > 0,
-    retry: () => pending.current && execute(pending.current, recoveryOwner ?? 'workspace'),
+    retry: () => operation.pending && execute(operation.pending, recoveryOwner ?? 'workspace'),
     acknowledge,
-    acknowledgeOperation: (id: string, owner: 'assistant'|'workspace'|'assistant-upload') => {if (pendingOperation.current?.id === id && pendingOperation.current.owner === owner) acknowledge()},
-    recoveryOperation: uncertain ? pendingOperation.current : null,
-    retryOperation: (id: string, owner: 'assistant'|'workspace'|'assistant-upload') =>
-      pendingOperation.current?.id === id && pendingOperation.current.owner === owner && pending.current ? execute(pending.current, owner, id) : Promise.resolve(false),
-    chatCreationBlocked: Boolean(pending.current && pending.current !== creationRun.current),
-    acknowledgeChatCreation: () => {if (!pending.current || pending.current === creationRun.current) acknowledge()},
+    acknowledgeOperation: (id: string, owner: OperationOwner) => {if (operation.matches(id, owner)) acknowledge()},
+    recoveryOperation: operation.recovery,
+    retryOperation: (id: string, owner: OperationOwner) =>
+      operation.matches(id, owner) && operation.pending ? execute(operation.pending, owner, id) : Promise.resolve(false),
+    chatCreationBlocked: Boolean(operation.pending && operation.pending !== creationRun.current),
+    acknowledgeChatCreation: () => {if (!operation.pending || operation.pending === creationRun.current) acknowledge()},
     clearError: () => {if (!uncertain) setError(''); setReadError('')}}
 }
 

@@ -29,7 +29,10 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(p==='/')return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${lang}"><div id="root"></div></html>`})
       if(gates.has(p))await gates.get(p).promise
       if(failed.has(p))return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable',message:'Synthetic failure'}}})
-      if(p==='/api/funding-comparisons/count')return route.fulfill({json:{ok:true,data:comparisonCount}})
+      if(p==='/api/funding-comparisons/dates')return route.fulfill({json:{ok:true,data:Array.from({length:comparisonCount},(_,i)=>({
+        comparison_id:String(i).padStart(64,'0'),university:'Test College',title:'Science',intake:'2027',award:'Merit award',
+        admission:'2027-05-20',funding:'2027-05-20',batches:['2026-12-31','2027-02-28','2027-05-20'],time_zone:'Asia/Shanghai',
+      }))}})
       const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':{...profile,fields:{...profile.fields,budget}},'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
       if(data!==undefined)return route.fulfill({json:{ok:true,data}})
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
@@ -161,6 +164,10 @@ for (const lang of ['en','zh-CN']) test(`a workspace comparison alone restores t
       if(visit)await mount()
       await page.getByText(en?'6 milestones · 1 saved':'6 个里程碑 · 已收藏 1 个',{exact:true}).waitFor()
       assert.equal(await page.getByText('First visit starters').count(),0)
+      await page.getByRole('button',{name:en?'Check comparison dates':'核对比较日期'}).click()
+      const comparisonDates = page.getByRole('region',{name:en?'Saved comparison dates':'已保存的比较日期'})
+      assert.ok(await comparisonDates.evaluate(el=>el===document.activeElement))
+      assert.match(await comparisonDates.innerText(),/2026-12-31/)
       const funding=page.getByRole('region',{name:en?'Your route':'申请路线'}).getByRole('button',{name:en?/Funding/:/资助/})
       assert.match(await funding.innerText(),en?/1 saved funding comparison/:/已保存 1 份资助比较/)
       assert.doesNotMatch(await page.locator('body').innerText(),/1 award saved|Nothing saved yet|已收藏 1 个资助/)
@@ -182,7 +189,7 @@ test('a failed comparison count never implies an empty workspace and retry resto
     await page.getByRole('button',{name:'Try again'}).click()
     await page.getByText('6 milestones · 3 saved',{exact:true}).waitFor()
     await page.getByText(/1 award saved · 2 saved funding comparisons/).waitFor()
-  },{comparisonCount:2,introduction:true,saved,fail:['/api/funding-comparisons/count']})
+  },{comparisonCount:2,introduction:true,saved,fail:['/api/funding-comparisons/dates']})
 })
 
 test('Chinese Home translates system guidance and keeps official requirements and applicant notes verbatim',async()=>{
@@ -276,7 +283,9 @@ test('closed results stay visible while discovery remains the next step', {timeo
 
 test('undated awards do not change programme deadlines on the roadmap or checklist',async()=>{
   const dated=structuredClone(F.degree)
+  dated.catalogue.applicable_scope='All'
   dated.catalogue.deadlines=[{
+    event:'application',evidence_state:'supported',
     label:'Closing date',source_text:'31 December 2026',date:'2026-12-31',
     time:null,timezone:null,applicable_scope:'All',evidence_ids:[dated.evidence[0].evidence_id],
   }]

@@ -7,6 +7,53 @@ and writing revisions in one Linux workspace. The demo below uses synthetic
 application data and needs no model account. For your own programme, see
 “Prepare with live university sources” below.
 
+Two-minute walkthrough / 两分钟演示
+-----------------------------------
+
+After setup, try the offline example with fictional data. No mail or application
+is sent. 安装完成后，使用虚构资料体验离线示例。演示不会发送邮件或提交申请。
+
+1. In **Explore / 探索**, search for Manchester. Open **MSc Advanced Computer
+   Science**, check the intake and dated source, then save the programme.
+   搜索曼彻斯特大学，核对项目的入学时间和来源日期，再收藏项目。
+2. Open the **Alumni Loyalty Discount** conditions. In **Saved / 收藏** compare
+   the course fee and the conditional tuition discount. The discount depends
+   on the alumni rules. 打开奖学金条款，对照学费和校友优惠，核实适用条件。
+3. In **Applications / 申请**, follow the Manchester BSc example below to
+   save a separate preparation record. Reopen it to check the source.
+   按下方的本科示例保存独立的申请准备记录，重新打开并核对来源。
+4. To replay a lost response, run this isolated browser check from a configured
+   checkout with Playwright Chromium installed. The test simulates a lost
+   acknowledgement and checks the original receipt before creating any further
+   records. 以下测试模拟响应丢失，核对原操作回执，验证对话和申请关联均未重复创建。
+
+   .. code-block:: sh
+
+      cd frontend
+      JINGDONG_QA_ISOLATED_COMPONENTS=1 JINGDONG_QA_URL=http://127.0.0.1:3000 \
+        node --test --test-name-pattern='lost .* acknowledgement' tests/application-context.browser.cjs
+
+How a change is recovered / 如何恢复操作
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code-block:: text
+
+   Browser / 浏览器  -->  Local API / 本机服务  -->  SQLite record + receipt / 记录和回执
+         |                          |
+         +---- same action ID ------+---- lookup after interruption / 中断后核对原操作
+
+A timeout leaves the outcome uncertain. Reusing an action ID lets the app
+look up the result without duplicating work. A one-use file is released from
+the composer and its bytes are never replayed to recover a receipt.
+超时后，系统使用原操作编号核对结果。仅使用一次的文件不会为了查询回执而再次上传。
+
+For the offline comparison checks, run
+``.venv/bin/python -m pytest -q tests/test_eligibility_evaluation.py tests/test_reviewer_claim_boundaries.py``
+from the repository root. They check source references, abstention when
+evidence is missing and rejection of unsupported claims. They do not measure
+live model quality. 离线测试检查来源引用、证据不足时保留未知状态以及对无依据结论的拦截。
+线上模型的表现需要单独评估。
+
 Install and open the demo
 -------------------------
 
@@ -19,8 +66,7 @@ the repository root.
    python3 scripts/lumio.py setup
    python3 scripts/lumio.py run --workspace ./judge-demo --provider fixture --fixtures-dir tests/fixtures/programmes
 
-Open the printed URL (http://127.0.0.1:3000 by default). The 知渡 Home screen
-has a study-abroad journey map and a destination map. The API, browser app
+Open the printed URL (http://127.0.0.1:3000 by default). Home shows your next step and application roadmap. The API, browser app
 and background research worker run together on this computer. You can choose
 different loopback ports with ``--api-port`` and ``--web-port`` if either is
 occupied.
@@ -148,14 +194,14 @@ through the web and its separately launched worker.
 Explore and save maintained Manchester records
 ----------------------------------------------
 
-1. Open **探索**. Search for ``Manchester`` or ``曼彻斯特大学``, then select
+1. Open **Explore / 探索**. Search for ``Manchester`` or ``曼彻斯特大学``, then select
    the University of Manchester.
 2. Open **MSc Advanced Computer Science** (September 2027). Read its source
-   and intake details, then use **收藏**.
+   and intake details, then use **Saved / 收藏**.
 3. Find the separate **Alumni Loyalty Discount** in the university's funding
    records. Open the detail, review its conditions and save it. The 10%
    tuition fee discount depends on meeting the alumni scheme conditions.
-4. Open **收藏** from the workspace navigation and confirm both records appear.
+4. Open **Saved / 收藏** from the workspace navigation and confirm both records appear.
    The maintained records show retained sources and their check dates.
 
 Bilingual public catalogue names
@@ -213,22 +259,22 @@ Keep manifests and changing worker outputs in ``/tmp`` or the ignored
 Prepare a synthetic Manchester BSc application
 -----------------------------------------------
 
-1. Open **申请** and choose **已有官方项目链接？手动准备**. Choose
-   **创建准备对话** if the panel asks you to create one.
-2. Paste the following URL into **官方项目链接**. In fixture mode this acts
+1. Open **Applications / 申请** and choose **Prepare from an official link / 已有官方项目链接？手动准备**. Choose
+   **Create a preparation conversation / 创建准备对话** if the panel asks you to create one.
+2. Paste the following URL into **Official programme link / 官方项目链接**. In fixture mode this acts
    as the key for a shipped synthetic programme. The worker reads local evidence.
 
    .. code-block:: text
 
       https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/
 
-3. Enter ``September 2027`` in **入学时间** and click **研究项目要求**.
-   To try the clarification path, leave **入学时间** empty and answer the
+3. Enter ``September 2027`` in **Intake / 入学时间** and click **Research programme requirements / 研究项目要求**.
+   To try the clarification path, leave **Intake / 入学时间** empty and answer the
    resulting research question with ``September 2027``.
-4. In **项目研究**, open the job and review the **BSc Computer Science and
-   Mathematics** preview and its **样例来源**. Choose **确认保存申请**.
-5. Open **我的申请**, or click **查看已保存的申请**, and reopen the BSc
-   preparation. The MSc and the award are still in **收藏**.
+4. In **Programme research / 项目研究**, open the job and review the **BSc Computer Science and
+   Mathematics** preview and its **Sample source / 样例来源**. Choose **Confirm and save application / 确认保存申请**.
+5. Open **Applications / 申请**, or click **View saved applications / 查看已保存的申请**, and reopen the BSc
+   preparation. The MSc and the award are still in **Saved / 收藏**.
 
 Prepare with live university sources
 ------------------------------------
@@ -242,25 +288,25 @@ Open the printed local URL.
 
    python3 scripts/lumio.py run --workspace ./my-applications --provider codex-subscription-sol --source-host www.southampton.ac.uk
 
-1. In **探索**, open the university and programme. Check the degree, intake,
+1. In **Explore / 探索**, open the university and programme. Check the degree, intake,
    fees and funding conditions. The catalogue shows when its sources were
-   checked. **收藏** bookmarks the entry.
+   checked. **Saved / 收藏** bookmarks the entry.
 2. Open the preparation panel, create or select your chat, and review the
    cloud-context consent for that chat. Start research only after checking the
    programme URL and desired intake. Keep Lumio running while the job works.
-3. Open the result in **项目研究**. Check the official sources and any
-   unresolved requirements. **确认保存申请** creates a local preparation.
-   You can reopen it from **我的申请**, link a document and record a next action.
+3. Open the result in **Programme research / 项目研究**. Check the official sources and any
+   unresolved requirements. **Confirm and save application / 确认保存申请** creates a local preparation.
+   You can reopen it from **Applications / 申请**, link a document and record a next action.
    The university's own portal handles submission.
 4. If an official page blocks the research worker, open the blocked job in
-   **项目研究** and expand **自动研究受阻或范围不全？补充官方来源核对**. A saved
+   **Programme research / 项目研究** and expand **自动研究受阻或范围不全？补充官方来源核对**. A saved
    provisional result can also accept a review. Open the official source
    yourself and select how you checked it. For each finding, enter its URL,
    a short supporting excerpt, its scope and the date you checked it. Record
    any unresolved questions. Use an intake finding when the source identifies
    an intake or a window.
 5. Choose **预览这次来源核对**. Check the programme, destination and evidence,
-   then confirm the save. Reopen **我的申请** to see the source record, method
+   then confirm the save. Reopen **Applications / 申请** to see the source record, method
    and remaining questions. This saves a local preparation record. The
    original research attempt keeps its outcome.
 
@@ -298,7 +344,7 @@ if that environment is absent. Unsupported records or unreferenced originals
 stop recovery with the original files preserved for repair. Bounded terminal
 activity history is included with chat state.
 
-Reopen **收藏** and **我的申请** in the restored workspace. Backups can contain
+Reopen **Saved / 收藏** and **Applications / 申请** in the restored workspace. Backups can contain
 application data, chat and original documents. The ZIP is unencrypted. Store
 it in a private location, preferably on encrypted storage.
 

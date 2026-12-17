@@ -47,7 +47,7 @@ const realBundle=browserBundle(`
   }
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(root,'tests/writing-real-workspace-entry.cjs'))
-async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,realWorkspace=false}={}){
+async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,realWorkspace=false,language='en'}={}){
   const browser=await chromium.launch({headless:true})
   let enter,release
   const entered=new Promise(resolve=>{enter=resolve}),gate=new Promise(resolve=>{release=resolve})
@@ -61,7 +61,7 @@ async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,r
       const request=route.request(),url=new URL(request.url()),p=url.pathname
       assert.equal(url.origin,'https://writing-save-fixture.invalid')
       const ok=data=>route.fulfill({json:{ok:true,data}})
-      if(p==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><div id="root"></div>'})
+      if(p==='/')return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${language}"><div id="root"></div></html>`})
       if(p==='/illustrations/workspace-reading-room.webp'&&request.method()==='GET'){
         return route.fulfill({path:path.join(root,'public',p),contentType:'image/webp'})
       }
@@ -106,7 +106,7 @@ for(const failure of ['rejected','lost','conflict'])test(`failed ${failure} save
     const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
     await editor.fill('Important unsaved words')
     await button(page,'Drafts').click()
-    await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).waitFor()
+    await page.getByRole('alert').filter({hasText:failure==='lost'?'Your save was not confirmed':'This change was not saved'}).waitFor()
     assert.equal(await editor.textContent(),'Important unsaved words')
     assert.equal(await page.locator('[data-view=editor]').count(),1)
     assert.equal(state.writes.length,1)
@@ -154,7 +154,7 @@ test('outer Home and Profile navigation asks before unmounting a conflicted writ
     const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
     await editor.fill('Keep conflicted writing')
     await button(page,'Drafts').click()
-    await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).waitFor()
+    await page.getByRole('alert').filter({hasText:'This change was not saved'}).waitFor()
     const prompts=[]
     page.on('dialog',async dialog=>{prompts.push(dialog.message());await dialog.dismiss()})
     for(const destination of ['Home','Profile']){
@@ -352,7 +352,7 @@ test('real workspace defers autosave behind unrelated assistant work and saves t
     await editor.fill('First edit during unrelated work.')
     await page.waitForTimeout(1400)
     assert.equal(state.writes.length,0)
-    assert.equal(await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).count(),0)
+    assert.equal(await page.getByRole('alert').filter({hasText:/Your save was not confirmed|This change was not saved/}).count(),0)
     await editor.fill('Latest unsent edit during unrelated work.')
     await page.waitForTimeout(1400)
     assert.equal(state.writes.length,0)
@@ -360,7 +360,7 @@ test('real workspace defers autosave behind unrelated assistant work and saves t
     await page.getByTestId('writing-draft-meta').filter({hasText:'Version 2'}).waitFor()
     assert.equal(state.writes.length,1)
     assert.equal(state.draft.text,'Latest unsent edit during unrelated work.')
-    assert.equal(await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).count(),0)
+    assert.equal(await page.getByRole('alert').filter({hasText:/Your save was not confirmed|This change was not saved/}).count(),0)
     assert.equal(await page.getByText('Edits save automatically',{exact:true}).count(),0)
   },{realWorkspace:true})
 })
@@ -369,12 +369,12 @@ for(const failure of ['rejected','lost'])test(`real ${failure} save stays latche
   await scenario(async(page,state)=>{
     const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
     await editor.fill('A genuine save attempt.')
-    await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).waitFor()
+    await page.getByRole('alert').filter({hasText:failure==='lost'?'Your save was not confirmed':'This change was not saved'}).waitFor()
     await editor.fill('Keep newer edits without automatically repeating the failed save.')
     await page.waitForTimeout(1400)
     assert.equal(state.writes.length,1)
     assert.equal(await page.getByText('Edits save automatically',{exact:true}).count(),0)
-    assert.equal(await page.getByText('Save unconfirmed · retry manually',{exact:true}).count(),1)
+    assert.equal(await page.getByText(failure==='lost'?'Save unconfirmed':'Not saved',{exact:true}).count(),1)
     if(failure==='lost')assert.equal(await page.evaluate(()=>window.workspace.uncertain),true)
     else{
       state.failure=null
@@ -382,7 +382,7 @@ for(const failure of ['rejected','lost'])test(`real ${failure} save stays latche
       await page.getByTestId('writing-draft-meta').filter({hasText:'Version 2'}).waitFor()
       assert.equal(state.writes.length,2)
       assert.equal(state.draft.text,'Keep newer edits without automatically repeating the failed save.')
-      assert.equal(await page.getByRole('alert').filter({hasText:'Your save was not confirmed'}).count(),0)
+      assert.equal(await page.getByRole('alert').filter({hasText:/Your save was not confirmed|This change was not saved/}).count(),0)
     }
   },{failure,realWorkspace:true})
 })
@@ -403,4 +403,27 @@ test('A prompt link only appears when its editor exists and opens the collapsed 
     await page.waitForFunction(()=>document.activeElement?.id==='writing-mode-Prompt')
     await page.getByRole('textbox',{name:'Exact official prompt'}).waitFor()
   },{newDraft:true})
+})
+
+for (const language of ['en','zh-CN']) test(`body-only initial rejection retries with the generated title in ${language}`, async()=>{
+  const en=language==='en'
+  await scenario(async(page,state,{entered})=>{
+    await page.setViewportSize({width:en?1440:390,height:850})
+    const editor=page.getByRole('textbox',{name:en?'Draft content':'文稿内容',exact:true})
+    const body=en?'My fieldwork in coastal engineering':'我的海岸工程实习经历'
+    await editor.fill(body)
+    await entered
+    await page.getByRole('alert').filter({hasText:en?'This change was not saved':'本次修改未保存'}).waitFor()
+    assert.equal(await editor.textContent(),body)
+    assert.equal(state.writes.length,1)
+    const save=button(page,en?'Save original draft':'保存原稿')
+    assert.equal(await save.isEnabled(),true)
+    state.failure=null
+    await save.click()
+    await page.getByText(en?'Saved locally.':'已保存在本地。',{exact:true}).waitFor()
+    assert.deepEqual(state.writes.map(row=>row.body.title),[body,body])
+    assert.equal(state.draft.version,1)
+    assert.equal(state.draft.text,body)
+    assert.equal(state.draft.title,body)
+  },{language,newDraft:true,failure:'rejected'})
 })

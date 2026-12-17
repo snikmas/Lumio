@@ -20,6 +20,7 @@ export const BenefitSchema = z.object({
 })
 
 export const SourcedDeadlineSchema = z.object({
+  evidence_state: z.enum(['supported', 'uncertain', 'conflicting', 'unavailable']).optional(),
   event: z.enum(['application', 'funding_application', 'reference', 'document', 'decision']).optional(),
   phase: z.enum(['opening', 'closing']).nullable().optional(),
   label: z.string(),

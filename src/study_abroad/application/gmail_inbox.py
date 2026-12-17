@@ -8,7 +8,9 @@ from uuid import UUID
 
 from pydantic import TypeAdapter, ValidationError
 
+from study_abroad.application.gmail_connection import confirm_connection
 from study_abroad.application.gmail_records import (
+    ConnectionScope,
     MailAttachment,
     MailConnection,
     MailMessage,
@@ -49,7 +51,7 @@ def mark_read(self: _module.GmailPilot, identifier: str) -> list[MailMessage]:
     return self.notifications()
 
 
-def poll(self: _module.GmailPilot) -> None:
+def poll(self: _module.GmailPilot, scope: ConnectionScope | None) -> None:
     if not self.poll_lock.acquire(blocking=False):
         return
     try:
@@ -57,6 +59,8 @@ def poll(self: _module.GmailPilot) -> None:
             return
         with self.transaction(write=False) as (tx, _):
             meta = tx.record("connection", MailConnection, {})
+            if scope is not None:
+                confirm_connection(meta, scope)
             if meta.get("state") != "connected":
                 return
             rows = [

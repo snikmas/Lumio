@@ -3,7 +3,7 @@
 import {useCallback, useMemo, useState} from 'react'
 import {publicHttps} from '@/lib/catalogue-content'
 import {costs, moneyText, minorUnits, type CostResult, type Estimate, type Expense} from '@/lib/funding-costs'
-import {awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type Route} from '@/lib/funding-routes'
+import {sourceDeadline, awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type Route} from '@/lib/funding-routes'
 import {ScholarshipDirectorySchema} from '@/lib/response-schemas'
 import {api} from '@/lib/workspace-api'
 import {useCatalogueRead} from '@/lib/use-catalogue'
@@ -22,7 +22,7 @@ export function Amount({label, value, onChange}: {label: string; value: string; 
 
 export function SourceLink({url, checked, name}: {url: string; checked: string; name: string}) {
   const href = publicHttps(url)
-  return href ? <a href={href} rel="noreferrer" target="_blank">{name} ↗ {checked && <span>· {checked}</span>}</a>
+  return href ? <a href={href} rel="noreferrer" target="_blank">{name} ↗ {checked && <span>· {copy('Checked', '核实日期')} {checked}</span>}</a>
     : <span>{copy('Check source URL', '请核对来源链接')}</span>
 }
 
@@ -31,7 +31,7 @@ function sourceFacts(source: Route | Award): [string, string][] {
   const facts: [string, string][] = [
     [copy('Name', '名称'), source.title], [copy('Source', '来源'), source.url],
     [copy('Checked', '核实日期'), source.checked || unknown],
-    [copy('Deadline', '截止日期'), source.deadline || unknown],
+    [copy('Deadline', '截止日期'), sourceDeadline(source) || unknown],
     [copy('Requirements and terms', '要求与条款'), source.terms.join(' · ') || unknown],
   ]
   if ('universityId' in source) facts.push(
@@ -45,7 +45,7 @@ function sourceFacts(source: Route | Award): [string, string][] {
       ...source.review.batches, source.review.nextCheck, source.review.nextCheckZh,
       source.review.terms, source.review.termsZh].filter(Boolean).join(' · ')] satisfies [string, string]] : []),
     [copy('Linked awards', '关联奖项'), source.linked.map(item =>
-      `${item.title} · ${item.url} · ${item.checked} · ${item.deadline} · ${item.terms.join(' · ')}`).join('\n') || unknown],
+      `${item.title} · ${item.url} · ${item.checked} · ${sourceDeadline(item)} · ${item.terms.join(' · ')}`).join('\n') || unknown],
   )
   else facts.push([copy('Programme link verified', '项目关联已核实'), source.linked ? copy('Yes', '是') : copy('No', '否')])
   return facts
@@ -94,7 +94,7 @@ export function SourceHistory({lead}: {lead: Lead}) {
   </details>
 }
 
-export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, today: string) {
+export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, today: string | Date) {
   const key = route?.hasDirectory ? route.universityId : ''
   const read = useCallback(async () => key ? {
     key, rows: await api('/catalogue/universities/' + encodeURIComponent(key) + '/scholarship-directory', ScholarshipDirectorySchema),

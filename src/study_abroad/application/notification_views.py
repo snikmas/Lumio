@@ -21,6 +21,7 @@ class NotificationItem(TypedDict):
     title: str
     days_remaining: int | None
     presentation_allowed: bool
+    provisional: NotRequired[bool]
     read: NotRequired[bool]
 
 

@@ -108,8 +108,10 @@ test('keyword search combines country, subject aliases and university names acro
 test('shortlist date ordering uses sourced calendar dates and puts unknown dates last', () => {
   const {nextCatalogueDeadline, sortByCatalogueDeadline} = require('../lib/catalogue.ts')
   const evidence = [{evidence_id: 'date-source', mode: 'live'}]
-  const deadline = (date, evidence_ids = ['date-source']) => ({label: 'Application', date, evidence_ids})
-  const dated = (name, deadlines) => ({...programme, name, evidence, catalogue: {...programme.catalogue, deadlines}})
+  const deadline = (date, evidence_ids = ['date-source']) => ({label: 'Application', date, evidence_ids,
+    event: 'application', evidence_state: 'supported', applicable_scope: 'September 2027'})
+  const dated = (name, deadlines) => ({...programme, name, evidence,
+    catalogue: {...programme.catalogue, applicable_scope: 'September 2027', deadlines}})
   const earliest = dated('Earliest', [deadline('2027-01-01'), deadline('2026-10-01'), deadline('2027-09-01')])
   const next = dated('Next', [deadline('2027-02-01')])
   const invalid = dated('Unknown', [deadline('2027-02-30'), deadline('2026-12-01', []), deadline(null)])

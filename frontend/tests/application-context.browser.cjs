@@ -253,6 +253,8 @@ test('header binds a new chat, separate file and cloud approvals cover only the 
   await button('Send message').click()
   await button('Allow once').click()
   await button('Allow and send').waitFor()
+  await panel.getByText(/For this review, the provider receives only your question/).waitFor()
+  await panel.getByText(/This also allows later messages/).waitFor()
   assert.equal(writes.length,2)
   await button('Allow and send').click()
   await button('Remove Synthetic CV.pdf').waitFor({state:'detached'})

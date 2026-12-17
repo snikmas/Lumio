@@ -23,7 +23,7 @@ const bundle = browserBundle(`
     const component=kind==='university' ? React.createElement(UniversityDetail,{university:props.university,model,workspace:{connection:{mode:'fixture'}},onPrepare(){}})
       :kind==='cards' ? React.createElement(PenUniversities,{...props,update(){},onOpenUniversity(){},renderBookmark(){return null},onRetry(){},pagination:{offset:0,limit:24,go(){}}})
       :kind==='scope' ? React.createElement('div',null,React.createElement(DeadlineScope,{scope:props.scope}),additionalFundingNote(props.item))
-      :kind==='zh' ? React.createElement(ScholarshipContent,props)
+      :kind==='zh'||kind==='en' ? React.createElement(ScholarshipContent,props)
       :React.createElement(ScholarshipFundingDiscovery,props)
     root.render(React.createElement(FundingDraftProvider,null,props.translate
       ? React.createElement(ChineseDisplayProvider,{connection:{local_translation:true}},component)
@@ -143,4 +143,25 @@ test('award detail skips only repeated funding notes and preserves the complete 
   item.catalogue.funding_note+=' Separate nomination required.'
   await page.evaluate(props=>window.mount('scope',props),{item,scope})
   await page.getByText(/Separate nomination required/).waitFor()
+}))
+
+test('mobile award detail explains the listed amount and dates without audit notes in either language', {timeout:30000},async()=>scenario(async page=>{
+  const scope='Exact per-award URL and h1 title. Value comes only from the labelled Value field, never from donor/endowment amounts in background prose. Individual restrictions and published application dates retained.'
+  const call_status='published_deadline_not_passed_open_status_not_independently_confirmed'
+  const detail={...C.detail,title:'Southern Hearing Charitable Trust Scholarship',scope_note:scope,call_status,
+    reviewed_facts:{scope,call_status,application_open:'1 September 2026',application_open_iso:'2026-09-01',application_deadline:'20 December 2026',application_deadline_iso:'2026-12-20'}}
+  for(const lang of ['en','zh']){
+    await page.evaluate(({lang,detail})=>window.mount(lang,{detail}),{lang,detail})
+    await page.getByText(lang==='en'?/A donor’s total gift/:/捐赠总额/).waitFor()
+    const text=await page.locator('#root').textContent()
+    assert.match(text,lang==='en'?/Confirm that applications are open/:/是否开放申请仍待核实/)
+    assert.doesNotMatch(text,/per-award URL|h1 title|labelled Value field|Published deadline not passed|_confirmed|deadline iso|open iso/i)
+    await page.getByText(lang==='en'?'Benefits, eligibility and application details':'资助、资格与申请说明',{exact:true}).click()
+    await page.getByText(lang==='en'?'1 September 2026':'2026-09-01',{exact:true}).waitFor()
+    await page.getByText(lang==='en'?'20 December 2026':'2026-12-20',{exact:true}).waitFor()
+    await page.getByText(lang==='en'?'Benefits, eligibility and application details':'资助、资格与申请说明',{exact:true}).click()
+  }
+  await page.evaluate(detail=>window.mount('zh',{detail,closesOn:'2001-01-01'}),detail)
+  await page.getByText('来源状态: 已过所列截止日期。',{exact:true}).waitFor()
+  assert.equal(await page.getByText(/尚未到/).count(),0)
 }))

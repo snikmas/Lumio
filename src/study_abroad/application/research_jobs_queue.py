@@ -202,6 +202,7 @@ def _enqueue(
                 str(opportunity_id) if opportunity_id else None,
             ]
         )
+    opportunity = UUID(str(opportunity_id)) if opportunity_id is not None else None
     replay = self._action(tx, chat, action_id, payload)
     if replay:
         return self._status(tx, replay)
@@ -238,6 +239,22 @@ def _enqueue(
             raise PreparationWorkflowError(
                 "application_conflict", "Saved application changed before enqueueing."
             )
+        if parsed.source_url and parsed.application_id is None:
+            # Distinct browser actions can arrive before the first queued job is displayed.
+            active_ids = select(ResearchJobRow.job_id).where(
+                ResearchJobRow.chat_id == chat,
+                ResearchJobRow.state.in_(("queued", "running")),
+            )
+            for pending_id in tx.session.scalars(active_ids):
+                pending = self._load(tx, pending_id, chat)
+                if (
+                    pending.request == parsed
+                    and pending.configuration == configuration
+                    and pending.opportunity_id == opportunity
+                ):
+                    self._permission(pending)
+                    self._action(tx, chat, action_id, payload, pending)
+                    return self._status(tx, pending)
         workflow = PreparationWorkflow(
             workflow_id=self._new_id(),
             chat_id=chat,
@@ -260,7 +277,7 @@ def _enqueue(
         request=workflow.request,
         configuration=configuration,
         action_key=action_id,
-        opportunity_id=UUID(str(opportunity_id)) if opportunity_id is not None else None,
+        opportunity_id=opportunity,
     )
     info = self._session(chat)
     if info:

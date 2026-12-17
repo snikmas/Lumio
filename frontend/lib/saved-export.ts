@@ -1,8 +1,9 @@
+import type {SourceBookmark} from './source-bookmarks'
 import type {Opportunity, SavedItem} from './catalogue'
 import {publicComparisonTiming, type SavedComparison} from './funding-comparisons'
 import {sourceDeadline, type Lead} from './funding-routes'
 import {currentLanguage} from './language'
-import {lengthOf, opportunityDates, opportunityValue, savedSourceWarning} from './opportunity-facts'
+import {lengthOf, opportunityDates, opportunityValue, originalBenefit, savedSourceWarning} from './opportunity-facts'
 
 const copy = (english: string, chinese: string) => currentLanguage() === 'en' ? english : chinese
 export type SavedSchool = {id: string; name: string; place: string | null}
@@ -38,13 +39,13 @@ function csvValue(value: string) {
 }
 
 export function savedCsv(items: Opportunity[], schools: SavedSchool[], comparisons: SavedComparison[], leads: Lead[],
-  when: Date | string, bookmarks?: ReadonlyMap<string, SavedItem>) {
+  when: Date | string, bookmarks?: ReadonlyMap<string, SavedItem>, sources: SourceBookmark[] = []) {
   const rows = [currentLanguage() === 'en'
     ? ['Kind', 'Name', 'Institution', 'Dates', 'Tuition', 'Length', 'Intake', 'Source', 'Source checked', 'Award',
       'Award deadline', 'Award source', 'Award checked', 'Campus', 'Degree', 'Award benefit', 'Saved at',
-      'Next batch', 'Current check', 'Time zone', 'Course list', 'Source status']
+      'Next batch', 'Current check', 'Time zone', 'Course list', 'Source status', 'Original benefit wording', 'Listing source']
     : ['类型', '名称', '学校', '申请日期', '学费', '学制', '入学批次', '来源', '来源核对日期', '奖学金', '资助申请截止',
-      '奖学金来源', '奖学金核对日期', '校区', '学位', '资助内容', '保存时间', '下一批次', '当前需核实', '时区', '专业目录', '来源状态']]
+      '奖学金来源', '奖学金核对日期', '校区', '学位', '资助内容', '保存时间', '下一批次', '当前需核实', '时区', '专业目录', '来源状态', '资助说明原文', '目录来源']]
   for (const item of items) {
     const award = item.kind === 'scholarship'
     const value = opportunityValue(item)
@@ -53,7 +54,15 @@ export function savedCsv(items: Opportunity[], schools: SavedSchool[], compariso
     rows.push([copy(item.kind, award ? '奖学金' : '项目'), item.name, item.target.institution ?? '', dates,
       award ? '' : value, lengthOf(item) ?? '', item.target.intake ?? '', item.target.candidate_url,
       item.catalogue.checked_at.slice(0, 10), award ? item.name : '', '', '', '', item.target.campus ?? '',
-      item.target.qualification ?? '', award ? value : '', '', '', '', '', '', savedSourceWarning(saved)])
+      item.target.qualification ?? '', award ? value : '', '', '', '', '', '', savedSourceWarning(saved), originalBenefit(item)])
+  }
+  for (const {snapshot, saved_at} of sources) {
+    const {selection, institution, checked_on} = snapshot
+    const award = selection.kind === 'scholarship'
+    const kind = award ? copy('scholarship lead', '奖学金线索') : copy('programme lead', '项目线索')
+    rows.push([kind, selection.title, institution, '', '', '', '', selection.url, checked_on,
+      award ? selection.title : '', '', '', '', selection.campus ?? '', selection.levels.join(' / '),
+      '', saved_at, '', '', '', '', copy('Research lead', '待核实的线索'), '', selection.source_url])
   }
   for (const school of schools) rows.push([copy('university', '大学'), school.name, school.name])
   function addLead(kind: string, lead: PublicLead, savedAt = '') {

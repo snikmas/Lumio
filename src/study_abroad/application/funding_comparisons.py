@@ -63,6 +63,8 @@ class ComparisonDates(BaseModel):
     award: Name | None
     admission: CalendarDate
     funding: CalendarDate | None
+    prerequisite: CalendarDate | None = Field(exclude_if=lambda value: not value)
+    deposit: CalendarDate | None = Field(exclude_if=lambda value: not value)
     admission_clock: ClosingClock | None = Field(exclude_if=lambda value: value is None)
     funding_clock: ClosingClock | None = Field(exclude_if=lambda value: value is None)
     batches: list[CalendarDate] | None = Field(max_length=24)
@@ -71,7 +73,7 @@ class ComparisonDates(BaseModel):
 
 
 def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
-    """Read public dates for Home without loading notes, estimates or tuition."""
+    """Read deadlines and private tasks for Home without loading notes or amounts."""
     if not workspace.applications.path.exists():
         return []
     snapshot = FundingComparisonRow.snapshot
@@ -84,6 +86,8 @@ def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
         snapshot["award"]["title"].as_string().label("award"),
         route["deadline"].as_string().label("admission"),
         snapshot["award"]["deadline"].as_string().label("funding"),
+        snapshot["estimate"]["prerequisite"].as_string().label("prerequisite"),
+        snapshot["estimate"]["deposit"].as_string().label("deposit"),
         route["closing"].label("admission_clock"),
         snapshot["award"]["closing"].label("funding_clock"),
         route["review"]["batches"].label("batches"),

@@ -50,6 +50,7 @@ test('China funding comparison survives missing tuition, changing the award and 
         if(request.resourceType()==='document') return route.fulfill({contentType:'text/html',
           body:'<!doctype html><html lang="en"><style>*{box-sizing:border-box}#root{container:workspace / inline-size}</style><body><div id="root"></div></body></html>'})
         const ok=data=>route.fulfill({json:{ok:true,data}})
+        if(request.method()==='GET' && url.pathname==='/api/source-bookmarks') return ok([])
         if(request.method()==='GET' && url.pathname==='/api/funding-comparisons') return ok([])
         if(request.method()==='GET' && url.pathname==='/api/bootstrap') return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
         if(request.method()==='GET' && url.pathname.endsWith('/scholarship-directory')) return ok({awards,checked_on:'2026-12-01',sources:[]})
@@ -219,6 +220,7 @@ test('Workspace saves need a click, keep distinct copies, and reopen with only t
         const ok=data=>route.fulfill({json:{ok:true,data}})
         if(request.method()==='GET' && pathname==='/api/bootstrap') return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
         if(request.method()==='GET' && pathname.endsWith('/scholarship-directory')) return ok({awards,checked_on:'2026-12-01',sources:[]})
+        if(request.method()==='GET' && pathname==='/api/source-bookmarks') return ok([])
         if(pathname==='/api/funding-comparisons') {
           if(request.method()==='GET') return ok(saved)
           if(request.method()==='POST') {

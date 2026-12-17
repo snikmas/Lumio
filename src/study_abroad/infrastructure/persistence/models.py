@@ -139,6 +139,17 @@ class SavedPreparationActionRow(Base):
     payload: Mapped[JsonObject] = mapped_column(JSON)
 
 
+class SourceBookmarkRow(Base):
+    __tablename__ = "source_bookmarks"
+
+    bookmark_id: Mapped[UUID] = mapped_column(Uuid, primary_key=True)
+    source_id: Mapped[str] = mapped_column(String(64), unique=True)
+    saved_at: Mapped[datetime] = mapped_column(UTCDateTime)
+    snapshot: Mapped[JsonObject] = mapped_column(JSON)
+    revision: Mapped[int]
+    note: Mapped[str]
+
+
 class FundingComparisonRow(Base):
     __tablename__ = "funding_comparisons"
 

@@ -10,6 +10,8 @@ import {useCatalogueRead} from '@/lib/use-catalogue'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
 import {contentText} from '../lib/catalogue-content'
+import {programmeSource} from '@/lib/source-bookmarks'
+import {SaveSource} from './source-bookmarks'
 import styles from './university-programme-directory.module.css'
 import type {DirectoryPreparationSource} from './connected-workspace'
 
@@ -151,7 +153,7 @@ function indexedProgramme(opportunity: Opportunity): DirectoryProgramme & {oppor
   }
 }
 
-function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: {directory: Directory} & OpportunityLinks) {
+function DirectoryListings({universityId, directory, opportunities, onOpen, onPrepareSource}: {universityId: string; directory: Directory} & OpportunityLinks) {
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
   const queryInput = useRef<HTMLInputElement>(null)
@@ -275,6 +277,8 @@ function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: 
               {/* A lone card carries its own unit, since no heading introduces it. */}
               {rows.length === 1 && row.unit && <span>{row.unit}</span>}
               <span>{row.degreeLevels.map(level => levels[level]).join(' / ')}</span>
+              <span>{opportunity ? contentText('Programme record', '项目档案') : contentText('Directory listing', '目录条目')}
+                {' · '}{opportunity?.target.intake || contentText('Intake unconfirmed', '入学批次待核实')}</span>
               <span>{row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</span>
               {row.campus && <span>{t('校区 · {0}', row.campus)}</span>}
             </div>
@@ -284,6 +288,9 @@ function DirectoryListings({directory, opportunities, onOpen, onPrepareSource}: 
               <SourceList sources={[source]} labels={coverageLabels}/>
             </details>}
             {unverified && <p className={styles.programmeNote}>{t('国际申请资格待核实')}</p>}
+            {!opportunity && source && <SaveSource title={publicName(row)} source={programmeSource(universityId, {
+              ...row, levels: row.degreeLevels.filter(level => level !== unspecified), source_url: source.url,
+            })}/>}
             {!opportunity && onPrepareSource && preparationUrl && <button type="button" className="outline-button"
               aria-label={contentText(`Prepare from source: ${publicName(row, language)}`, `从来源开始准备：${publicName(row, language)}`)}
               onClick={event => onPrepareSource({title: row.name, url: preparationUrl,
@@ -324,7 +331,7 @@ export function UniversityProgrammeDirectory({universityId, opportunities, onOpe
         <a key={source.key} href={source.url} target="_blank" rel="noreferrer">{t('打开官方目录')} · {source.label} <ExternalLink aria-hidden size={14}/></a>,
       )}</div>
     </>}
-    {(data || opportunities.length > 0) && <DirectoryListings directory={data ?? {sources: [], programmes: []}} opportunities={opportunities} onOpen={onOpen} onPrepareSource={onPrepareSource}/>}
+    {(data || opportunities.length > 0) && <DirectoryListings universityId={universityId} directory={data ?? {sources: [], programmes: []}} opportunities={opportunities} onOpen={onOpen} onPrepareSource={onPrepareSource}/>}
     {data && <AdmissionsNotes sources={data.sources}/>}
   </section>
 }

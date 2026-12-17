@@ -52,11 +52,18 @@ def test_bilingual_degree_search_and_wren_share_exact_routes(tmp_path: Path, sub
         assert invalid["error"]["code"] == "opportunity_not_found"
     harbin = offers[hit]["tuition_waiver"]
     assert harbin["annual_tuition_cny"] == 26000
+    assert harbin["fees"]["annual_insurance_cny"] == [1000]
+    assert harbin["fees"]["monthly_room_cny"] == [800, 1000]
+    assert harbin["fees"]["self_funded_application_cny"] == 500
     assert harbin["award_close"] == "2027-04-20" < harbin["admission_close"] == "2027-05-31"
     assert "20 students" in harbin["next_check"] and harbin["time_zone"] is None
     assert offers[hit]["source_url"].endswith(".xls")
     xian = offers[npu]["tuition_waiver"]
     assert xian["annual_tuition_cny"] == 25000
+    assert xian["fees"]["annual_insurance_cny"] == [800, 1800]
+    assert xian["fees"]["annual_triple_room_cny"] == 5400
+    assert xian["fees"]["application_cny"] == 600
+    assert xian["fees"]["refundable_deposit_cny"] == 3000
     assert xian["admission_batches"][0] == "2026-12-31"
     assert xian["admission_batches"][-1] == xian["award_close"] == "2027-05-20"
     assert xian["time_zone"] == "Asia/Shanghai"

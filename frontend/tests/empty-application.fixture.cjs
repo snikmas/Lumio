@@ -2,15 +2,16 @@
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const {chromium} = require('playwright')
+const {checkApplicationQuestions} = require('./wren-questions.cjs')
 
-test('Explore opens HIT preparation, saves once and restores the application plan', {timeout:90000}, async () => {
+test('Explore opens HIT preparation, saves once and restores the application plan', {timeout:180000}, async t => {
   const origin='http://127.0.0.1:3000'
   const browser=await chromium.launch({headless:true})
   try {
     const context=await browser.newContext({viewport:{width:1440,height:960},serviceWorkers:'block'})
-    await context.addInitScript(()=>localStorage.setItem('lumio-language','en'))
     await context.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort())
     const page=await context.newPage()
+    await page.addInitScript(()=>{if(!localStorage.getItem('lumio-language'))localStorage.setItem('lumio-language','en')})
     const errors=[]
     page.on('pageerror',error=>errors.push(error.name))
     const boot=page.waitForResponse(origin+'/api/bootstrap')
@@ -68,6 +69,14 @@ test('Explore opens HIT preparation, saves once and restores the application pla
     await current.getByRole('heading',{name:'Harbin Institute of Technology'}).waitFor()
     await current.getByRole('button',{name:'Record application progress'}).click()
     await current.getByRole('form',{name:'Record application progress'}).waitFor()
+    assert.equal(await count(),1)
+    const id = await page.evaluate(async () => (await (await fetch('/api/applications')).json()).data[0].application_id)
+    for (const language of ['en', 'zh-CN']) {
+      for (const width of [1440, 390]) {
+        await t.test(`Wren opens the deadline and inquiry forms in ${language} at ${width}px`,
+          () => checkApplicationQuestions(page, origin, id, language, width))
+      }
+    }
     assert.equal(await count(),1)
     assert.deepEqual(errors,[])
   } finally {await browser.close()}

@@ -335,7 +335,10 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     return tracked
   }
 
-  const save = () => persistEditor('save')
+  function save() {
+    canvas.current?.querySelector<HTMLElement>('[contenteditable="true"]')?.focus({preventScroll:true})
+    void persistEditor('save')
+  }
   const autosave = () => persistEditor('autosave')
   autosaveLatest.current = autosave
 
@@ -508,7 +511,9 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         <div className={styles.canvas} ref={canvas}>
       <div className={styles.documentHeader}>
         <div className={styles.documentIdentity}>
-          <p className={styles.state} role="status">{briefEdit ? copy('Unsaved prompt changes','写作要求未保存') : status}</p>
+          <p className={styles.state} role="status">{briefEdit ? copy('Unsaved prompt changes','写作要求未保存') : status}
+            {draft && !briefEdit && !dirty && !saveFailed && <span className="sr-only">{copy(` · Version ${draft.version}`, ` · 版本 ${draft.version}`)}</span>}
+          </p>
         </div>
         <div className={styles.actions}>
           {draft && <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
@@ -568,7 +573,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             <span><b>{words}</b> {copy(words === 1 ? 'estimated word' : 'estimated words', '词（估算）')} · {characters} {copy(characters === 1 ? 'character' : 'characters', '字符')}</span>
             {wordLimit && limitUnit && <span className={styles.wordMeter} aria-hidden="true"><i style={{width:`${Math.min(100,limitCount/wordLimit*100)}%`}}/></span>}
             <span className={styles.footerSpacer}/>
-            <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={()=>void save()}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
+            <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={save}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
             <details className={styles.moreActions} ref={moreMenu}><summary>{copy('More', '更多')}</summary><div>
               {emptyLibrary && newDraftButton}
               <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>

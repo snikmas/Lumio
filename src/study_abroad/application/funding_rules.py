@@ -2,7 +2,6 @@
 
 import hashlib
 import json
-from ipaddress import ip_address
 from typing import Literal
 from uuid import UUID
 
@@ -19,6 +18,7 @@ from study_abroad.domain.models import (
     ScholarshipOpportunity,
 )
 from study_abroad.domain.portal_pilot import PortalPreparation
+from study_abroad.domain.public_link import public_link as public_link
 from study_abroad.domain.workflow import AwardPhase
 from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
 
@@ -80,18 +80,6 @@ def source_rules(app: Application, award: ScholarshipOpportunity) -> list[Fundin
             for phase, text in phases
         ]
     return award.funding_restrictions
-
-
-def public_link(url: HttpUrl) -> bool:
-    host = (url.host or "").rstrip(".")
-    if url.scheme != "https" or url.username or url.password:
-        return False
-    if host == "localhost" or host.endswith((".localhost", ".local")) or "." not in host:
-        return False
-    try:
-        return ip_address(host.strip("[]")).is_global
-    except ValueError:
-        return True
 
 
 def check_funding_rules(

@@ -50,7 +50,7 @@ def application_status(
         last_refresh_attempt_at=state.last_refresh_attempt_at,
         last_refresh_succeeded_at=state.last_refresh_succeeded_at,
         refresh_error=state.refresh_error,
-        deadline=state.deadline,
+        deadline=state.confirmed_deadline,
     )
     status.blockers = list(dict.fromkeys([*status.blockers, *readiness.blockers]))
     status.unknowns = list(dict.fromkeys([*status.unknowns, *readiness.unknowns]))

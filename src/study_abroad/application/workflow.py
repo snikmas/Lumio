@@ -76,6 +76,7 @@ from study_abroad.domain.models import (
     Requirement,
     SourceEvidence,
 )
+from study_abroad.domain.public_link import PublicSourceLink
 from study_abroad.domain.workflow import (
     AdministrativeAnswer,
     Approval,
@@ -361,9 +362,10 @@ class WorkflowService:
         self,
         application_id: UUID | str,
         deadline: datetime | str,
-        evidence_id: UUID | str,
+        evidence_id: UUID | str | None,
         *,
         applicant_confirmed: bool,
+        deadline_link: PublicSourceLink | None = None,
         expected_version: int | None = None,
         timezone_label: str | None = None,
     ) -> WorkflowStatus:
@@ -373,6 +375,7 @@ class WorkflowService:
             deadline,
             evidence_id,
             applicant_confirmed=applicant_confirmed,
+            deadline_link=deadline_link,
             expected_version=expected_version,
             timezone_label=timezone_label,
         )
@@ -384,8 +387,9 @@ class WorkflowService:
         date_text: str,
         time_text: str,
         timezone: str,
-        evidence_id: UUID | str,
+        evidence_id: UUID | str | None,
         applicant_confirmed: bool,
+        deadline_link: PublicSourceLink | None = None,
         expected_version: int,
     ) -> WorkflowStatus:
         return _facts.confirm_local_application_deadline(
@@ -396,6 +400,7 @@ class WorkflowService:
             timezone=timezone,
             evidence_id=evidence_id,
             applicant_confirmed=applicant_confirmed,
+            deadline_link=deadline_link,
             expected_version=expected_version,
         )
 

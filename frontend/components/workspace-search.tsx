@@ -2,6 +2,8 @@
 
 import {useEffect, useRef, useState} from 'react'
 import {ArrowRight, Search, X} from 'lucide-react'
+import {comparisonDetails, readComparisons} from '@/lib/funding-comparisons'
+import {ApiError} from '@/lib/workspace-api'
 import {currentLanguage} from '@/lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
@@ -33,7 +35,23 @@ const places: [SearchDestination,string,string,...string[]][] = [
   ['help','Help & feedback','帮助与反馈','Help','Feedback','帮助','反馈'],
 ]
 
+async function readComparisonIndex() {
+  const items = await readComparisons()
+  return items.map(item => {
+    const {route, award} = item.snapshot
+    const {title, awardTitle, version} = comparisonDetails(item)
+    const localAward = award?.linked && award.url === route.review?.awardUrl ? route.review.awardZh : undefined
+    return {
+      id: item.comparison_id,
+      label: [route.university, title, awardTitle, version].filter(Boolean).join(' · '),
+      names: [route.university, route.title, route.review?.alternateName, award?.title, localAward],
+    }
+  })
+}
+
+type ComparisonIndex = Awaited<ReturnType<typeof readComparisonIndex>>
 type Props = {
+  onComparison: (id:string)=>boolean
   onNavigate: (destination:SearchDestination)=>boolean
   onSearch: (query:string, tab:ExploreTab)=>boolean
   defaultTab: ExploreTab
@@ -41,10 +59,22 @@ type Props = {
   onApplication: (id:string)=>boolean
 }
 
-export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applications,onApplication}:Props) {
+export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applications,onApplication,onComparison}:Props) {
   const dialog=useRef<HTMLDialogElement>(null)
   const input=useRef<HTMLInputElement>(null)
   const [query,setQuery]=useState('')
+  const [comparisons,setComparisons]=useState<ComparisonIndex|'loading'|'failed'>([])
+  const request=useRef(0)
+  function loadComparisons(){
+    const current=++request.current
+    setComparisons('loading')
+    void readComparisonIndex().then(items=>{
+      if(current===request.current)setComparisons(items)
+    },error=>{
+      if(!(error instanceof ApiError))throw error
+      if(current===request.current)setComparisons('failed')
+    })
+  }
   const [mac,setMac]=useState(false)
   const en=currentLanguage()==='en'
   const applicationLabel=useApplicationLabel()
@@ -52,6 +82,7 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
     if(dialog.current?.open || document.querySelector('dialog[open], [aria-modal=true]'))return
     setQuery('')
     dialog.current?.showModal()
+    loadComparisons()
     dialog.current?.scrollTo(0,0)
     input.current?.focus()
   }
@@ -94,14 +125,24 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
     label:(tab==='universities'?(en?'Search the catalogue for':'搜索大学和项目'):(en?'Search scholarships for':'搜索奖学金'))+' “'+term+'”',
     go:()=>onSearch(term,tab),
   })):[]
-  const links=[...pages,...records]
+  const saved=term&&Array.isArray(comparisons)?comparisons.flatMap(({id,label,names})=>{
+    const matches=names.some(name=>name?.toLowerCase().includes(needle))
+    if(!matches)return []
+    return [{key:'comparison-'+id,label:(en?'Saved comparison · ':'已保存的比较 · ')+label,
+      exact:names.some(name=>name?.toLowerCase()===needle),go:()=>onComparison(id)}]
+  }):[]
+  const links=[...pages,...records,...saved]
   const results=[...links.filter(link=>link.exact),...searches,...links.filter(link=>!link.exact)]
   const title=en?'Search workspace':'搜索工作台'
   return <>
     <button className={styles.searchButton} onClick={open} aria-label={title} aria-haspopup="dialog">
       <Search size={15}/><span>{en?'Search':'搜索'}</span><kbd>{mac?'⌘ K':'Ctrl K'}</kbd>
     </button>
-    <dialog ref={dialog} className={styles.searchDialog} aria-label={title}
+    <dialog ref={dialog} onClose={()=>{
+      if(dialog.current?.open)return
+      ++request.current
+      setComparisons([])
+    }} className={styles.searchDialog} aria-label={title}
       onClick={event=>{if(event.target===event.currentTarget)close()}}
       onKeyDown={event=>{
         if(event.nativeEvent.isComposing||!['ArrowUp','ArrowDown'].includes(event.key))return
@@ -123,6 +164,11 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
         <button type="button" onClick={close} aria-label={en?'Close search':'关闭搜索'}><X size={18}/></button>
       </form>
       <nav aria-label={en?'Workspace destinations':'工作台页面'}>
+        {comparisons==='loading'&&<p role="status">{en?'Reading saved comparisons…':'正在读取已保存的比较…'}</p>}
+        {comparisons==='failed'&&<div role="alert">
+          {en?'Could not load saved comparisons.':'无法读取已保存的比较。'}
+          <button type="button" onClick={loadComparisons}>{en?'Retry':'重试'}</button>
+        </div>}
         {results.map(({key,label,go})=><button type="button" key={key} onClick={()=>{if(go())close()}}>
           <span>{label}</span><ArrowRight size={15} aria-hidden/>
         </button>)}

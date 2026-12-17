@@ -16,7 +16,7 @@ const bundle=browserBundle(`
 const profile={version:1,documents:[],fields:{education:'',background:'',degree_goal:null,subject_goal:'',destinations:[],intake_goal:'',study_preferences:'',budget:null}}
 function application(overrides={}){return {...F.journeyRecord(structuredClone(F.firstApplication)),...overrides}}
 function plan(app,overrides={}){return {application_id:app.application_id,version:app.version,target:app.target,deadline:null,deadline_needs_review:false,deadline_source_needs_review:false,deadline_source:null,next_action:{description:'Check the plan source requirements',reason:'The official source needs review',blocker:null},blocker_count:0,...overrides}}
-async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],comparisonCount=0,introduction=false,budget=null,lang='en'}={}){
+async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],comparisonCount=0,sourceCounts={programme:0,scholarship:0},introduction=false,budget=null,lang='en'}={}){
   const browser=await chromium.launch({headless:true}),errors=[],gates=new Map(),failed=new Set(fail)
   for(const endpoint of hold){let release;const promise=new Promise(resolve=>{release=resolve});gates.set(endpoint,{promise,release})}
   try{
@@ -33,7 +33,7 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
         comparison_id:String(i).padStart(64,'0'),university:'Test College',title:'Science',intake:'2027',award:'Merit award',
         admission:'2027-05-20',funding:'2027-05-20',batches:['2026-12-31','2027-02-28','2027-05-20'],time_zone:'Asia/Shanghai',
       }))}})
-      const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':{...profile,fields:{...profile.fields,budget}},'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
+      const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':{...profile,fields:{...profile.fields,budget}},'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[],'/api/source-bookmarks/counts':sourceCounts}[p]
       if(data!==undefined)return route.fulfill({json:{ok:true,data}})
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+p)
@@ -85,7 +85,7 @@ test('personal plan dates count without bookmarks; uncertain dates remain separa
   const app=application({tasks:[]}),other=application({application_id:'other',tasks:[],target:{...application().target,institution:'Other university'}})
   await inHome(async({page})=>{
     await page.getByText(/1 confirmed application deadline this week/).waitFor();const dates=page.getByRole('region',{name:'Application attention and dates'})
-    await dates.getByText(/Confirmed application deadline · December 13 \(Europe\/London\)/).waitFor();await dates.getByText(/Application date needs source review · December 14/).waitFor()
+    await dates.getByText(/Confirmed application deadline · December 13.*12:00 \(Europe\/London\)/).waitFor();await dates.getByText(/Application date needs source review · December 14/).waitFor()
     await page.getByText(/0 sourced catalogue dates this week/).waitFor();assert(!(await page.locator('body').innerText()).includes('No deadlines this week'))
     await page.getByRole('heading',{name:'Check the plan source requirements',exact:true}).waitFor()
   },{applications:[app,other],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z',deadline_timezone:'Europe/London'}),plan(other,{deadline:'2026-12-14T12:00:00Z',deadline_source_needs_review:true})]})
@@ -111,7 +111,7 @@ test('changed plan versions and past deadline instants cannot appear as upcoming
     await page.getByText(/0 confirmed application deadlines this week/).waitFor()
     const dates=page.getByRole('region',{name:'Application attention and dates'})
     await dates.getByText(/Application date needs source review · December 13/).waitFor()
-    await dates.getByText(/Confirmed application deadline · December 12.*Overdue.*Recorded deadline: 2026-12-12T00:00:00Z/).waitFor()
+    await dates.getByText(/Confirmed application deadline · December 12.*00:00 \(UTC\).*Overdue/).waitFor()
   },{applications:[app,other],plans:[plan(app,{version:app.version+1,deadline:'2026-12-13T12:00:00Z'}),plan(other,{deadline:'2026-12-12T00:00:00Z',deadline_passed:true})]})
 })
 
@@ -180,6 +180,19 @@ for (const lang of ['en','zh-CN']) test(`a workspace comparison alone restores t
   },{comparisonCount:1,introduction:true,lang,width:320})
 })
 
+test('Home counts research links without inventing verified dates or showing first-visit prompts',async()=>{
+  await inHome(async({page,failed})=>{
+    await page.getByRole('alert').getByText(/Part of your workspace/).waitFor()
+    assert.doesNotMatch(await page.locator('body').innerText(),/Nothing saved yet|First visit starters/)
+    failed.clear()
+    await page.getByRole('button',{name:'Try again'}).click()
+    await page.getByText('6 milestones · 3 saved',{exact:true}).waitFor()
+    await page.getByText('2 saved · 2 without a date',{exact:true}).waitFor()
+    await page.getByText('1 award saved',{exact:true}).waitFor()
+    assert.doesNotMatch(await page.locator('body').innerText(),/All saved programmes have verified deadlines/)
+  },{sourceCounts:{programme:2,scholarship:1},introduction:true,fail:['/api/source-bookmarks/counts']})
+})
+
 test('a failed comparison count never implies an empty workspace and retry restores the correct total',async()=>{
   const saved=[...F.workspaceFixture({bookmarks:[F.award]}).saved.values()]
   await inHome(async({page,failed})=>{
@@ -228,7 +241,7 @@ test('one application shows its action once above the roadmap and opens the exac
   const app=application({tasks:[{kind:'requirement',requirement_id:'transcript',text:'Supply your transcript'}]})
   await inHome(async({page})=>{
     const overview=page.getByRole('region',{name:'Application attention and dates'})
-    await overview.getByText('No personal deadlines or follow-ups recorded.').waitFor()
+    await overview.getByText('No application deadlines or follow-ups recorded.').waitFor()
     await page.getByRole('heading',{name:'Supply your transcript',exact:true}).waitFor()
     assert.equal(await overview.getByText(/Supply your transcript/).count(),0)
     assert.equal(await page.getByRole('combobox',{name:'Active application'}).count(),0)

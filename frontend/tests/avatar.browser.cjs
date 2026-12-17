@@ -66,7 +66,7 @@ async function api(page, path, method = 'GET', body) {
 }
 
 test('知渡 and 小渡 defaults, keyboard selection, current identity surfaces, persistence and restore', {timeout: 60000}, async () => run(async (page, context) => {
-  assert.equal(await page.title(), '知渡 · 留学申请工作台')
+  assert.equal(await page.title(), '首页 · 今天 · 知渡')
   await page.getByRole('button', {name: '知渡首页', exact: true}).waitFor()
   const launcher = page.getByRole('button', {name: '打开小渡', exact: true})
   assert.match(await launcher.innerText(), /小渡/)

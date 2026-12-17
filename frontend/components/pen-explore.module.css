@@ -283,6 +283,7 @@
 .headTools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .sort { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); }
 .page .results .sort select {
+  appearance: none;
   min-height: 32px;
   max-width: 170px;
   border: 0;
@@ -390,7 +391,8 @@
 .amount { font: 500 18px/1.2 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
 .due { font: 12px/1.4 var(--ui); color: var(--ink2); }
 .due[data-urgent=true] { color: var(--clay); }
-.awardActions { display: flex; align-items: center; gap: 16px; }
+.awardActions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.awardActions [role=alert] { max-width: 16ch; color: var(--danger); font: 13px/1.5 var(--ui); }
 .saveText,.openAward {
   min-height: 32px;
   padding: 3px 0;
@@ -564,12 +566,12 @@
 .pagerPage[data-current=true] { border-color: var(--olive-line); background: var(--brand-soft); color: var(--brand); }
 .pagerGap { padding: 0 2px; color: var(--ink2); }
 @container workspace (max-width:850px) {
-  .detail { display: none; }
+  .detail, .openAward { display: none; }
 }
 @container workspace (max-width:720px) {
   .filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .headTools { gap: 6px; }
-  .perPageLabel { display: none; }
+  .perPage { gap: 3px; }
   .sub { max-width: 450px; }
   .awardPick { font-size: 18px; }
 }

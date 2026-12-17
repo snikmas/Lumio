@@ -10,12 +10,19 @@ from uuid import UUID
 from pydantic import JsonValue
 
 from study_abroad.application.errors import WorkflowConflict
-from study_abroad.application.hit_portal_route import deadline_sources, provisional_date
+from study_abroad.application.hit_portal_route import (
+    deadline_sources,
+    matches_route,
+    provisional_date,
+)
 from study_abroad.application.source_dates import source_timezone
 from study_abroad.application.workflow_policy import (
     ADMINISTRATIVE_FIELDS,
+    deadline_day,
+    deadline_source_needs_review,
 )
 from study_abroad.domain.models import Application
+from study_abroad.domain.public_link import PublicSourceLink
 from study_abroad.domain.workflow import (
     AdministrativeAnswer,
     Confirmations,
@@ -35,9 +42,10 @@ def confirm_application_deadline(
     self: _module.WorkflowService,
     application_id: UUID | str,
     deadline: datetime | str,
-    evidence_id: UUID | str,
+    evidence_id: UUID | str | None,
     *,
     applicant_confirmed: bool,
+    deadline_link: PublicSourceLink | None = None,
     expected_version: int | None = None,
     timezone_label: str | None = None,
 ) -> WorkflowStatus:
@@ -46,24 +54,42 @@ def confirm_application_deadline(
     if applicant_confirmed is not True:
         raise ValueError("A consequential date/time zone needs explicit applicant confirmation.")
     deadline = TypeAdapter(AwareDatetime).validate_python(deadline)
-    evidence_id = UUID(str(evidence_id))
+    if (evidence_id is None) == (deadline_link is None):
+        raise ValueError("Provide one source for the deadline.")
+    if evidence_id is not None:
+        evidence_id = UUID(str(evidence_id))
+    if deadline_link is not None:
+        deadline_link = TypeAdapter(PublicSourceLink).validate_python(deadline_link)
     with self.records.transaction() as tx:
         app, state = self._editable(tx, application_id, expected_version)
-        if evidence_id not in {e.evidence_id for e in deadline_sources(app)}:
+        if deadline_link is not None and matches_route(app):
+            raise ValueError("This route requires its retained application guide.")
+        source = next(
+            (row for row in deadline_sources(app) if row.evidence_id == evidence_id), None
+        )
+        if evidence_id is not None and source is None:
             raise ValueError("The deadline must reference this target's source evidence.")
+        now = self.clock()
+        recorded_only = (
+            source is None
+            or deadline_day(source) != deadline.date()
+            or deadline_source_needs_review(state, source, now)
+        )
         lead = provisional_date(app)
         if lead and deadline.date().isoformat() != lead:
             raise ValueError("The date does not match the selected application guide.")
         state.history.append(
             {
-                "kind": "deadline_confirmed",
+                "kind": "deadline_recorded_for_review" if recorded_only else "deadline_confirmed",
                 "actor": self.actor,
-                "at": self.clock().isoformat(),
+                "at": now.isoformat(),
                 "previous_deadline": (state.deadline.isoformat() if state.deadline else None),
                 "previous_deadline_timezone": state.deadline_timezone,
             }
         )
         state.deadline, state.deadline_evidence_id = deadline, evidence_id
+        state.deadline_link = deadline_link
+        state.deadline_recorded_only = recorded_only
         state.deadline_timezone = timezone_label
         state.deadline_needs_review = False
         tx.save_preparation(state, app.version)
@@ -77,8 +103,9 @@ def confirm_local_application_deadline(
     date_text: str,
     time_text: str,
     timezone: str,
-    evidence_id: UUID | str,
+    evidence_id: UUID | str | None,
     applicant_confirmed: bool,
+    deadline_link: PublicSourceLink | None = None,
     expected_version: int,
 ) -> WorkflowStatus:
     zone = source_timezone(timezone)
@@ -95,6 +122,7 @@ def confirm_local_application_deadline(
         deadline,
         evidence_id,
         applicant_confirmed=applicant_confirmed,
+        deadline_link=deadline_link,
         expected_version=expected_version,
         timezone_label=timezone,
     )

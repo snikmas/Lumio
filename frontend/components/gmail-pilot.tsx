@@ -1,7 +1,7 @@
 'use client'
 
 import * as responses from '@/lib/response-schemas'
-import {useCallback, useEffect, useId, useState} from 'react'
+import {useCallback, useEffect, useId, useState, type RefObject} from 'react'
 import {api, ApiError, json, type Detail} from '@/lib/workspace-api'
 import {applicationLabel, selectedAwardName} from '@/lib/application-label'
 import {copy} from '../lib/preparation-labels'
@@ -229,7 +229,10 @@ function editableInquiry(draft: Draft): InquiryEdit {
   }
 }
 
-export function GmailApplication({detail}:{detail:Detail}) {
+export function GmailApplication({detail, questionRef}: {
+  detail: Detail
+  questionRef?: RefObject<HTMLTextAreaElement | null>
+}) {
   const app=detail.application
   const formId=useId()
   const path=`/applications/${app.application_id}/gmail`
@@ -434,7 +437,7 @@ export function GmailApplication({detail}:{detail:Detail}) {
     }}>
       <fieldset disabled={busy} className={styles.composer}>
         <label htmlFor={`${formId}-question`}>{copy("Your question", "你的问题")}</label>
-        <textarea id={`${formId}-question`} required maxLength={2000} value={question} onChange={event => changeInquiry({question: event.target.value})}/>
+        <textarea ref={questionRef} id={`${formId}-question`} required maxLength={2000} value={question} onChange={event => changeInquiry({question: event.target.value})}/>
         <label>{copy("Recipient email (one only)", "收件人邮箱（限一人）")}<input type="email" required value={recipient} onChange={event => changeInquiry({recipient: event.target.value})}/></label>
         <label>{copy("Subject", "主题")}<input required maxLength={200} value={subject} onChange={event => changeInquiry({subject: event.target.value})}/></label>
         <label htmlFor={`${formId}-body`}>{copy("Message", "邮件正文")}</label>

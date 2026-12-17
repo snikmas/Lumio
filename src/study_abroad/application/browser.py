@@ -131,9 +131,8 @@ class BrowserWorkspace:
         self.profile = BrowserProfile(self)
         try:
             needs_recovery = (
-                (self.workspace / ".registration-recovery").exists()
-                and self.applications.path.exists()
-            )
+                self.workspace / ".registration-recovery"
+            ).exists() and self.applications.path.exists()
         except OSError as error:
             raise ApplicationStorageError("Cannot check pending document uploads.") from error
         if needs_recovery:
@@ -252,9 +251,14 @@ class BrowserWorkspace:
                         "deadline_source_needs_review": lead is not None
                         or (
                             state.deadline is not None
-                            and deadline_source_needs_review(state, source, now)
+                            and (
+                                state.deadline_recorded_only
+                                or deadline_source_needs_review(state, source, now)
+                            )
                         ),
-                        "deadline_source": str(source.url) if source else None,
+                        "deadline_source": str(source.url)
+                        if source
+                        else (str(state.deadline_link) if state.deadline_link else None),
                         "next_action": status.next_action.model_dump(mode="json"),
                         "blocker_count": len(status.blockers),
                     }
@@ -440,6 +444,9 @@ class BrowserWorkspace:
                             item["display_text"] = display
                         if citations := meta.get("citations"):
                             item["citations"] = citations
+                        if view["route"] == "fixture" and (form := meta.get("application_form")):
+                            if form["application_id"] == view.get("selected_application_id"):
+                                item["application_form"] = form
                         if meta.get("portal_review_result") and (
                             reference := meta.get("portal_review")
                         ):

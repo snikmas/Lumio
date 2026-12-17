@@ -48,6 +48,19 @@ for (const language of ['en','zh-CN']) {
         const table = list.getByRole('table')
         await table.getByText('Travel grant',{exact:true}).waitFor()
         assert.equal(await table.getByRole('columnheader').count(),5)
+        if (width <= 390) {
+          const columnControls = list.getByRole('group', {name:en?'Show option':'查看选项'})
+          for (const index of [3, 1, 0, 2]) {
+            const target = table.getByRole('columnheader').nth(index + 1)
+            await columnControls.getByRole('button').nth(index).press('Enter')
+            await page.waitForFunction(el => {
+              const bounds = el.getBoundingClientRect()
+              const label = el.parentElement.cells[0].getBoundingClientRect()
+              const table = el.closest('[role=region]').getBoundingClientRect()
+              return document.activeElement === el && bounds.left >= label.right - 1 && bounds.right <= table.right + 1
+            }, await target.elementHandle())
+          }
+        }
         const terms = ['CAD 10949.25', en?'One-time':'一次性','20%', 'GBP 12345', en?'Per academic year':'每学年', 'GBP 2300', en?'Per semester':'每学期']
         const csv = await download(page,button(list,en?'Export list':'导出列表'))
         for (const text of [await table.innerText(),csv]) {

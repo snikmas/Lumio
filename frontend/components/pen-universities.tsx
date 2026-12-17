@@ -17,6 +17,7 @@ Check,ChevronDown,MapPin,
 Search,SlidersHorizontal
 } from 'lucide-react'
 import { lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
+import {useFundingDraft} from './funding-draft'
 import {FundingPlanner} from './funding-planner'
 import sheet from './explore-shelf.module.css'
 
@@ -44,6 +45,13 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   pagination: {offset: number; limit: number; go: (offset: number) => void}
   intent: ProfileIntent | null
 }) {
+  const funding = useFundingDraft()
+  const searchTerm = view.query.trim().normalize('NFKC').toLowerCase()
+  const computing = ['cs', 'computer science', '计算机科学'].includes(searchTerm)
+  function search(query: string) {
+    funding.setExpanded(false)
+    update({query, offset: 0, scrollY: 0})
+  }
   void onBookmarkChange
   void onAsk
   const label = useAcademicLabel()
@@ -176,7 +184,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
     <div className={sheet.searchTools}>
       <label className={sheet.search}>
         <Search size={14} aria-hidden="true"/>
-        <input data-catalogue-search data-paper-field maxLength={200} value={view.query} onChange={event => update({query: event.target.value, offset: 0, scrollY: 0})}
+        <input data-catalogue-search data-paper-field maxLength={200} value={view.query} onChange={event => search(event.target.value)}
           placeholder={copy('University, programme or city', '大学、项目或城市')}
           aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
       </label>
@@ -187,6 +195,12 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
         {filterCount ? <span className={sheet.drawerCount}>{filterCount}</span> : null}
       </button>
     </div>
+    {searchTerm === 'cs' && <div className={sheet.chips}>
+      <button type="button" className={sheet.chip} onClick={() => search(copy('Computer Science', '计算机科学'))}>
+        {copy('Search for Computer Science', '搜索计算机科学')}
+      </button>
+      <span className={sheet.help}>{copy('Showing CS as a word', '当前仅匹配独立词 CS')}</span>
+    </div>}
     <div className={sheet.layout}>
       <aside id="university-filters" className={sheet.filters} hidden={!panelOpen}
         aria-label={copy('Filters', '筛选')}>
@@ -311,7 +325,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           </label>
         </div>
 
-        <FundingPlanner subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
+        <FundingPlanner initialSubject={computing ? view.query : undefined} subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
           today={today} budget={budget} busy={Boolean(loading || updating || error)}/>
 
         {error && <div className={sheet.state} role="alert">
@@ -345,15 +359,18 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
         <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>
           {visible.map(({match, university, entries: owned, programmes}) => {
             const name = copy(university.name, university.name_zh || label(university.name))
-            const prices = listedTuition({match, university, entries: owned, programmes}, today)
+            const first = match.programme_contributed_match && (view.query || subjectValues.length || intakeValues.length)
+              ? programmes[0] : null
+            const shown = first ? {match, university, programmes: [first],
+              entries: owned.filter(entry => entry.opportunity_id === first.opportunity_id)}
+              : {match, university, entries: owned, programmes}
+            const prices = listedTuition(shown, today)
             const tuition = prices.find(price => price.currency === currency) ?? prices[0] ?? null
-            const deadline = universityDeadline({match, university, entries: owned, programmes}, today)
+            const deadline = universityDeadline(shown, today)
             const due = deadline ? rowDate(deadline) : null
             const placeLabel = [university.city, countryLabel(university.country)].filter(Boolean).join(', ')
             const programmeCount = match.programme_contributed_match ? match.matching_programme_count
               : Math.max(match.matching_programme_count, university.programme_directory_count ?? 0, university.programme_count ?? 0, programmes.length)
-            const first = match.programme_contributed_match && (view.query || subjectValues.length || intakeValues.length)
-              ? programmes[0] : null
             return <article className={sheet.card} key={university.university_id}
               data-clickable
               onClick={event => {

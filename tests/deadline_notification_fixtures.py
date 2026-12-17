@@ -34,9 +34,15 @@ def data(response):
     return response.json()["data"]
 
 
-def save_application(rt, *, checked_at=NOW, mode=SourceMode.LIVE):
+def save_application(rt, *, checked_at=NOW, mode=SourceMode.LIVE, closing="2026-11-20"):
     draft = preview_preparation(fixture_data("manchester"))
-    source = draft.evidence[0]
+    source = draft.evidence[0].model_copy(
+        update={
+            "evidence_id": uuid4(),
+            "excerpt": f"Application deadline: {closing}.",
+        }
+    )
+    draft.evidence.insert(0, source)
     source.checked_at = checked_at
     source.mode = mode
     return rt.applications.save(draft), source
@@ -59,6 +65,12 @@ def freshen_catalogue(item, checked_at):
 
 def confirm(workspace, application_id, source, deadline):
     with workspace.workflow() as workflow:
+        with workflow.records.transaction() as tx:
+            app = tx.application(application_id)
+            state = tx.preparation(application_id)
+            row = next(e for e in app.draft.evidence if e.evidence_id == source.evidence_id)
+            row.excerpt = f"Application deadline: {str(deadline)[:10]}."
+            tx.save_preparation(state, app.version, app.draft)
         workflow.confirm_application_deadline(
             application_id, deadline, source.evidence_id, applicant_confirmed=True
         )

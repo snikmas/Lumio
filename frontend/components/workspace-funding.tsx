@@ -3,9 +3,11 @@
 import {useState, type ReactNode} from 'react'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
 import {ComparisonCheck} from './comparison-check'
+import {ComparisonReminder} from './comparison-reminder'
 import {useCatalogueRead} from '@/lib/use-catalogue'
-import {readComparisons, saveComparison, workspaceSnapshot, type FundingChecks, type SavedComparison} from '@/lib/funding-comparisons'
-import type {Lead} from '@/lib/funding-routes'
+import {comparisonDetails, readComparisons, saveComparison, workspaceSnapshot, type FundingChecks, type SavedComparison} from '@/lib/funding-comparisons'
+import {linkedOpportunities, type Lead} from '@/lib/funding-routes'
+import type {DiscoveryModel} from './use-discovery'
 import {degreeLabels} from '@/lib/catalogue'
 import {ApiError} from '@/lib/workspace-api'
 import {useFundingDraft} from './funding-draft'
@@ -86,7 +88,27 @@ export function MatchComparisons({onCompare, renderPreparation}: {
   return <WorkspaceComparisons items={comparisons.data} onCompare={onCompare} placement="matches" renderPreparation={renderPreparation}/>
 }
 
-export function WorkspaceComparisons({items, onCompare, renderPreparation, reminders, placement = 'saved'}: {
+export type ComparisonBookmarks = Pick<DiscoveryModel, 'entries' | 'savedItem' | 'blocked' | 'saveBookmark' | 'context'>
+
+function LinkedBookmarks({item, model}: {item: SavedComparison; model: ComparisonBookmarks}) {
+  if (model.context.error) return null
+  const links = linkedOpportunities(item.snapshot, model.entries)
+  if (!links.length) return null
+  return <div className={styles.actions}>
+    {links.map(link => {
+      const programme = link.kind === 'programme'
+      const active = Boolean(model.savedItem(link.opportunity_id))
+      return <button type="button" className="outline-button" key={link.opportunity_id}
+        disabled={active || model.blocked} onClick={() => void model.saveBookmark(link)}>
+        {active ? programme ? copy('Programme bookmarked', '已收藏项目') : copy('Award bookmarked', '已收藏奖学金')
+          : programme ? copy('Bookmark programme', '收藏项目') : copy('Bookmark award', '收藏奖学金')}
+      </button>
+    })}
+  </div>
+}
+
+export function WorkspaceComparisons({items, bookmarks, onCompare, renderPreparation, reminders, placement = 'saved'}: {
+  bookmarks?: ComparisonBookmarks
   placement?: 'tracker' | 'matches' | 'saved'
   items: SavedComparison[]
   onCompare: () => void
@@ -105,19 +127,28 @@ export function WorkspaceComparisons({items, onCompare, renderPreparation, remin
       : copy('Recheck dates and eligibility before applying.', '申请前请再次核实日期和申请资格。')}</p>
     {full && <p>{copy('Three options are open. Remove one in Explore to reopen another.', '已有三个选项，请先在探索中移除一个。')}</p>}
     {items.map(item => {
-      const {route, award, intake, note, estimate, openQuestions, nextCheck} = item.snapshot
-      return <article key={item.comparison_id} className={styles.device}>
+      const {route, award, intake, note, openQuestions, nextCheck} = item.snapshot
+      const {title, awardTitle, version} = comparisonDetails(item)
+      return <article key={item.comparison_id} className={styles.device}
+        id={placement === 'saved' ? 'saved-comparison-' + item.comparison_id : undefined}
+        tabIndex={placement === 'saved' ? -1 : undefined} style={{scrollMarginTop: '6rem'}}>
         <div>
-          <h3>{route.university} · {route.title}</h3>
+          <h3>{route.university} · {title}</h3>
           <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
-          <p><strong>{award?.title || copy('No award selected', '未选择奖项')}</strong></p>
-          <p>{copy('Saved', '已保存')} · {new Date(item.saved_at).toLocaleString()} · {estimate ? copy('Costs included', '已含费用') : copy('Costs excluded', '未含费用')}</p>
+          <p><strong>{awardTitle || copy('No award selected', '未选择奖项')}</strong></p>
+          <p>{copy('Saved', '已保存')} · {version}</p>
+          {placement === 'saved' && item.snapshot.estimate?.lines.tuition.cost && <p>
+            {copy('Saved tuition', '已保存的学费')} · {item.snapshot.estimate.currency}{' '}
+            {Number(item.snapshot.estimate.lines.tuition.cost).toLocaleString('en-GB', {maximumFractionDigits: 2})}
+          </p>}
           {placement === 'saved' && note && <p>{copy('Note', '备注')} · {note}</p>}
           <div className={styles.sources}>
             <SourceLink name={copy('Programme source', '项目来源')} {...route}/>
             {award && <SourceLink name={copy('Award source', '奖项来源')} {...award}/>}
           </div>
           <ComparisonCheck snapshot={item.snapshot} when={today}/>
+          {bookmarks && <LinkedBookmarks item={item} model={bookmarks}/>}
+          <ComparisonReminder id={item.comparison_id} when={today}/>
           {reminders?.(item)}
           <details><summary>{copy('Original check and open questions', '保存时的核实计划和待核实问题')}</summary>
             <p>{nextCheck}</p>

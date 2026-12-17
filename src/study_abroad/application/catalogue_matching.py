@@ -44,7 +44,7 @@ SHORT_NAMES = frozenset(alias for group in UNIVERSITY_ALIASES.values() for alias
 def contains_search_terms(terms: Iterable[str], available: str) -> bool:
     return all(
         re.search(rf"(?<![a-z]){re.escape(term)}(?![a-z])", available) is not None
-        if term in SHORT_NAMES and term.isascii()
+        if term == "cs" or (term in SHORT_NAMES and term.isascii())
         else term in available
         for term in terms
     )

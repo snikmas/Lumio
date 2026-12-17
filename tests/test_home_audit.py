@@ -16,7 +16,7 @@ from study_abroad.application.home_journey import update_lifecycle
 def test_retire_filing_reminder_and_restore_only_when_filing_reopens(tmp_path):
     rt = runtime(tmp_path)
     workspace = BrowserWorkspace(rt)
-    app, source = save_application(rt, checked_at=NOW)
+    app, source = save_application(rt, checked_at=NOW, closing="2026-11-18")
     due = NOW + timedelta(hours=4)
     with workspace.workflow() as workflow:
         workflow.clock = lambda: NOW

@@ -34,6 +34,7 @@ const messages: Record<string, string> = {
   'Application preparation is paused; explicitly resume it to continue.': '这份申请已暂停，请在助手中继续准备。',
   'A consequential target choice is unresolved; select its resolution.': '申请项目或入学时间尚未确定，请先确认。',
   'The deadline source changed; confirm its date and time zone again.': '截止时间的来源已变化，请重新核对日期、时间和时区。',
+  'The recorded deadline has passed. Check the date before submission.': '记录的截止时间已过，提交前请先核实日期。',
   'The confirmed application deadline has passed; check the official route.': '已记录的截止时间已过，请到官网确认当前申请状态。',
   'No exact application deadline/time zone has been confirmed.': '尚未核对准确的申请截止时间和时区。',
   'Consequential target identity or intake is missing.': '申请项目或入学时间尚未填写完整。',

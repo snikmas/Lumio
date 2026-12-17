@@ -14,7 +14,7 @@
 .libraryRow[aria-current] { border-left-color: var(--olive); background: var(--olive-wash); }
 .workspace .libraryRow h2 { margin: 0; font: 500 14px/1.35 var(--display-font,Georgia,serif); letter-spacing: -.005em; }
 .draftMeta { display: block; margin-top: 3px; font: 400 12px/1.4 Inter,sans-serif; color: var(--ink3); }
-.library > :global(.primary-button) { display: flex; align-items: center; justify-content: flex-start; gap: 7px; width: 100%; margin-top: 10px; padding: 9px 10px; border: 1px dashed var(--line2); border-radius: 3px; font: 500 12px/1 Inter,sans-serif; color: var(--ink3); background: none; min-height: 0; box-shadow: none; }
+.workspace .library > :global(.primary-button) { display: flex; align-items: center; justify-content: flex-start; gap: 7px; width: 100%; margin-top: 10px; padding: 9px 10px; border: 1px dashed var(--line2); border-radius: 3px; font: 500 12px/1 Inter,sans-serif; color: var(--ink); background: var(--card); min-height: 44px; box-shadow: none; }
 .library > :global(.primary-button):hover { border-color: var(--olive); color: var(--olive-deep); background: var(--card); }
 .library > :global(.primary-button) svg { width: 12px; height: 12px; }
 .libraryNote { margin-top: 10px; font: 400 12px/1.5 Inter,sans-serif; color: var(--ink3); }
@@ -68,10 +68,10 @@
 }
 @container writing (max-width: 720px) {
   .writingBody { grid-template-columns: 1fr; }
-  .library { display: flex; flex-direction: row; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; align-items: stretch; }
-  .librarySearch,.libraryHeading,.libraryNote { display: none; }.libraryList { display: flex; gap: 10px; flex: none; }
+  .library { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+  .librarySearch,.libraryHeading,.libraryNote { display: none; }.libraryList { display: flex; gap: 10px; overflow-x: auto; padding: 3px; }
   .libraryRow { flex: none; width: 196px; border-left: 0; border-bottom: 2px solid transparent; padding: 10px 12px; background: var(--card); }.libraryRow[aria-current] { border-bottom-color: var(--olive); }
-  .library > :global(.primary-button) { flex: none; width: 132px; height: auto; margin-top: 0; align-self: stretch; justify-content: center; padding: 10px; }
+  .workspace .library > :global(.primary-button) { margin-top: 0; justify-content: center; }
   .canvas,.margin,.conflict,.document > :global(.connection-notice) { grid-column: 1; }.margin { grid-template-columns: 1fr; }
   .newFields { padding: 22px 20px 0; }.workspace .newFields input { font-size: 22px; }.paperBody { padding-inline: 20px; font-size: 14.5px; }.bodyPlaceholder { left: 20px; right: 20px; font-size: 14.5px; }.promptNote { padding: 11px 12px; }.toolbar { padding-inline: 16px; }.documentHeader { flex-wrap: wrap; }
   .writingBody:not(:has(.library)) .canvas { grid-column: 1 }

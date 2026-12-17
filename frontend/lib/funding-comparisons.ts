@@ -1,6 +1,7 @@
 import {z} from 'zod/v4'
 import {emptyEstimate, estimateSchema} from './funding-costs'
 import {awardSchema, closingSchema, routeSchema, type Lead} from './funding-routes'
+import {currentLanguage} from './language'
 import {api, json} from './workspace-api'
 
 export {publicComparisonTiming} from './funding-routes'
@@ -17,6 +18,21 @@ const comparisonSchema = z.object({
 })
 export type SavedComparison = z.infer<typeof comparisonSchema>
 export type FundingChecks = Pick<SavedComparison['snapshot'], 'openQuestions' | 'nextCheck'>
+
+export function comparisonDetails(item: SavedComparison) {
+  const {route, award, estimate, estimateNeedsReview} = item.snapshot
+  const language = currentLanguage()
+  const chinese = language === 'zh-CN'
+  const time = new Date(item.saved_at).toLocaleString(language, {dateStyle: 'medium', timeStyle: 'long'})
+  const estimates = estimateNeedsReview ? (chinese ? '估算待复核' : 'Estimates need review')
+    : estimate ? (chinese ? '含估算费用' : 'Includes estimates') : (chinese ? '未含估算费用' : 'No estimates')
+  return {
+    title: chinese && route.review ? route.review.alternateName : route.title,
+    awardTitle: chinese && award?.linked && route.review && award.url === route.review.awardUrl
+      ? route.review.awardZh : award?.title,
+    version: [time, estimates, item.comparison_id.slice(0, 10)].join(' · '),
+  }
+}
 
 export function workspaceSnapshot(lead: Lead, checks: FundingChecks, includeNote: boolean, includeCosts: boolean) {
   // Project the current selection only. Older source snapshots may contain
@@ -47,11 +63,13 @@ const homeDatesSchema = z.object({
   award: z.string().min(1).nullable(), admission: closeDate, funding: closeDate.nullable(),
   admission_clock: closingSchema.optional(), funding_clock: closingSchema.optional(),
   reviewed_award: z.boolean().optional(),
+  prerequisite: z.iso.date().optional(), deposit: z.iso.date().optional(),
   batches: z.array(z.iso.date()).max(24).nullable(), time_zone: z.literal('Asia/Shanghai').nullable(),
 }).refine(({admission, batches}) => !batches || batches.every((date, index) =>
   date <= admission && (!index || batches[index-1] < date)
-)).transform(({comparison_id, university, title, intake, award, admission, funding, batches, time_zone, admission_clock, funding_clock, reviewed_award}) => ({
+)).transform(({comparison_id, university, title, intake, award, admission, funding, batches, time_zone, admission_clock, funding_clock, reviewed_award, prerequisite, deposit}) => ({
   comparison_id, university, title, intake,
+  estimate: {prerequisite: prerequisite ?? '', deposit: deposit ?? ''},
   route: {deadline: admission, closing: admission_clock, review: batches ? {batches, timeZone: time_zone} : undefined},
   award: award ? {title: award, deadline: funding ?? '', closing: funding_clock, reviewed: reviewed_award === true} : null,
 }))

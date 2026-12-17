@@ -327,7 +327,20 @@ export const SavedUniversitySchema = z.object({
 
 export const UniversityRemovedSchema = z.object({university_id: z.string(), saved: z.literal(false)})
 
+const feeAmount = z.int().positive().max(9999999999)
+const feeRange = z.array(feeAmount).min(1).max(2).refine(values =>
+  values.length === 1 || values[0] < values[1])
+export const ReviewedFeesSchema = z.object({
+  annual_insurance_cny: feeRange,
+  application_cny: feeAmount,
+  self_funded_application_cny: feeAmount,
+  annual_triple_room_cny: feeAmount.optional(),
+  monthly_room_cny: feeRange.optional(),
+  refundable_deposit_cny: feeAmount.optional(),
+})
+
 const TuitionWaiverSchema = z.object({
+  fees: ReviewedFeesSchema.optional(),
   annual_tuition_cny: z.int().positive().max(9999999999),
   admission_close: z.iso.date(),
   admission_batches: z.array(z.iso.date()),
@@ -348,6 +361,8 @@ export const ExploreProgrammeSchema = z.object({
   intake: z.string().optional(),
   preparation_route: z.string().optional(),
   campus_aliases: z.array(z.string()).optional(),
+  unit: z.string().nullable().optional(),
+  languages: z.array(z.string()).optional(),
   campus: z.string().nullable().optional(),
   name: z.string(),
   name_en: z.string().nullable().optional(),
@@ -393,6 +408,7 @@ export const ExploreScholarshipSchema = z.object({
   not_expected_for_new_entrants_in: z.union([z.string(), z.number(), z.null()]),
   closes_on: z.string().nullable(),
   application_process: z.enum(['automatic','included','application','unknown']).optional(),
+  indexed_amount: z.boolean().optional(),
   award_level: z.enum(['bachelor','postgraduate']).nullable().optional(),
   scope_levels: z.array(z.enum(['bachelor','postgraduate'])).optional(),
   opportunity_id: z.string().nullable(),
@@ -413,6 +429,7 @@ export const ExploreResponseSchema = z.object({
   offset: z.number(),
   limit: z.number(),
   facets: z.object({
+    indexed_amount_count: z.number().int().nonnegative().optional(),
     degrees: z.array(z.string()),
     subjects: z.array(z.string()),
     languages: z.array(z.string()).default([]),

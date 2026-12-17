@@ -3,6 +3,7 @@
 import { PublicName,useAcademicLabel } from '@/lib/academic-names'
 import {publicName} from '@/lib/public-names'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
+import {catalogueText} from '@/lib/catalogue-display'
 import {calendarDay} from '@/lib/calendar-day'
 import type { SavedItem } from '@/lib/catalogue'
 import {
@@ -18,6 +19,8 @@ ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X
 } from 'lucide-react'
 import { useEffect,useMemo,useRef,useState } from 'react'
 import styles from './pen-explore.module.css'
+import {awardSource} from '@/lib/source-bookmarks'
+import {SaveSource} from './source-bookmarks'
 import { AwardDestination, exchangeOnlyNotice, savingAwardNotice } from './scholarship-content'
 import {ScholarshipFundingDiscovery} from './scholarship-funding-discovery'
 
@@ -49,11 +52,12 @@ const processes = {
   unknown: ['Method unconfirmed', '申请方式未确认'],
 } as const
 
-export function PenScholarships({onFilters,items,entries,total,view,update,countries,onOpen,saved,savedItems,onSaved,onTracker,onAsk,loading,updating,error,onRetry,pagination,intent}:{
+export function PenScholarships({onFilters,items,entries,total,amountCount,view,update,countries,onOpen,saved,savedItems,onSaved,onTracker,onAsk,loading,updating,error,onRetry,pagination,intent}:{
   onFilters: (params: string) => void
   items: ExploreScholarship[]
   entries: Opportunity[]
   total: number
+  amountCount?: number
   view: CatalogueViewState
   update: (patch: Partial<CatalogueViewState>) => void
   countries: string[]
@@ -75,7 +79,15 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   // Every group below is a set: two conditions widen the list, they never replace each other.
   const [considerations, setConsiderations] = useState<string[]>([])
   const [windows, setWindows] = useState<number[]>([])
-  const [levelValues, setLevelValues] = useState<string[]>([])
+  const degrees = listOf(view.degree)
+  const inheritedLevels = [...new Set(degrees.flatMap(degree => degree === 'bachelor' ? ['bachelor']
+    : degree === 'master' || degree === 'phd' ? ['postgraduate'] : []))]
+  const [chosenLevels, chooseLevels] = useState<string[] | null>(null)
+  const levelValues = chosenLevels ?? inheritedLevels
+  function setLevelValues(values: string[]) {
+    chooseLevels(values)
+    if (inheritedLevels.length) setIncludeProfileDegree(false)
+  }
   const [onlySaved, setOnlySaved] = useState(false)
   const destinations = intent?.countries?.length ? intent.countries : intent?.country ? [intent.country] : []
   const profileCountries = destinations.join(',')
@@ -123,6 +135,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   function chooseProfile(enabled: boolean) {
     setProfileEnabled(enabled)
     if (enabled) {
+      chooseLevels([])
       setIncludeProfileDegree(true)
       setIncludeInternationalFilter(true)
       customDestination.current = false
@@ -144,13 +157,15 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
   }, [profileCountries, view.country, update, relevant])
 
   const savedAwards = savedItems.filter(entry => entry.snapshot.kind === 'scholarship')
-  const params = new URLSearchParams({award_sort: sortMode})
+  const hasAmounts = amountCount !== undefined && amountCount > 0
+  const sort = !hasAmounts && sortMode === 'amount' ? 'deadline' : sortMode
+  const params = new URLSearchParams({award_sort: sort})
   if (amount === 'stated') params.set('award_amount', 'true')
   if (considerations.length) params.set('award_method', considerations.join(','))
   if (onlySaved) params.set('award_ids', savedAwards.map(entry => entry.snapshot.opportunity_id).join(',') || 'none')
   if (levelValues.length) {
     params.set('award_level', levelValues.join(','))
-    params.set('award_known_level', 'true')
+    if (chosenLevels) params.set('award_known_level', 'true')
   } else if (profileLevel) params.set('award_level', profileLevel)
   if (international) params.set('award_international', 'true')
   if (windowDays) params.set('award_days', String(windowDays))
@@ -166,7 +181,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
 
   const rows: ScholarshipRow[] = items.map(item => {
     const opportunity = item.opportunity_id ? byId.get(item.opportunity_id) : undefined
-    const benefit = opportunity?.scholarship?.benefits?.find(entry => entry.money?.amount)
+    const benefit = item.indexed_amount ? opportunity?.scholarship?.benefits[0] : undefined
     return {item, opportunity, amountLabel: benefit?.money ? formatMoney(benefit.money) : null,
       deadline: item.closes_on, awardLevel: item.award_level ?? null}
   })
@@ -199,7 +214,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     ...windows.map(days => ({key: `window-${days}`, label: copy(`Closing in ${days} days`, `${days} 天内截止`),
       remove: () => setWindows(windows.filter(value => value !== days))})),
     amount === 'stated' ? {key: 'amount', label: amountFilter, remove: () => setAmount('any')} : null,
-    onlySaved ? {key: 'saved', label: copy(`Saved (${savedAwards.length})`, `已收藏（${savedAwards.length}）`), remove: () => setOnlySaved(false)} : null,
+    onlySaved ? {key: 'saved', label: copy(`Tracked (${savedAwards.length})`, `已跟踪（${savedAwards.length}）`), remove: () => setOnlySaved(false)} : null,
     view.scholarshipQuery ? {key: 'query', label: `“${view.scholarshipQuery}”`,
       remove: () => update({scholarshipQuery: '', offset: 0, scrollY: 0})} : null,
   ].filter((chip): chip is Chip => Boolean(chip))
@@ -295,13 +310,13 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         {amountLabel !== null
           ? <span className={styles.amount}>{amountLabel}</span>
           : null}
-        {deadline
-          ? <span className={styles.due} data-urgent={urgent}>{rowDate(deadline)}{callState === 'closed' ? ` · ${copy('closed', '已截止')}` : ''}</span>
-          : source ? <a className={styles.sourceLink} href={source} target="_blank" rel="noreferrer">{copy('Check source', '核对来源')}<ExternalLink size={11} aria-hidden="true"/></a>
-          : <span className={styles.due}>{copy('No closing date', '未公布截止日期')}</span>}
+        {deadline && <span className={styles.due} data-urgent={urgent}>{rowDate(deadline)}{callState === 'closed' ? ` · ${copy('closed', '已截止')}` : ''}</span>}
+        {source && <a className={styles.sourceLink} href={source} target="_blank" rel="noreferrer">{copy('Check source', '核对来源')}<ExternalLink size={11} aria-hidden="true"/></a>}
+        {!deadline && !source && <span className={styles.due}>{copy('No closing date', '未公布截止日期')}</span>}
         <div className={styles.awardActions}>
           {opportunity ? <button className={styles.saveText} data-saved={Boolean(saved(opportunity.opportunity_id))}
-            onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Saved', '已收藏') : copy('Save', '收藏')}</button> : null}
+            onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Saved', '已收藏') : copy('Save', '收藏')}</button>
+            : !item.opportunity_id && <SaveSource title={publicName(item)} className={styles.saveText} source={awardSource(item)}/>}
           <button id={`open-award-${item.id}`} className={styles.openAward}
             aria-label={copy(`Details for ${publicName(item)}`, `${publicName(item)}详情`)} onClick={event => {
             setActiveId(id)
@@ -316,7 +331,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     const {item, opportunity, amountLabel} = activeRow
     const id = opportunity ? opportunity.opportunity_id : `directory-award-${item.id}`
     const scholarship = opportunity?.scholarship
-    const benefit = scholarship?.benefits?.find(entry => entry.money?.amount) ?? scholarship?.benefits?.[0]
+    const benefit = scholarship?.benefits?.length === 1 ? scholarship.benefits[0] : undefined
     const deadlines = opportunity?.catalogue?.deadlines ?? []
     const decision = deadlines.find(entry => /decision/i.test(entry.label))
     const method = processes[item.application_process ?? 'unknown']
@@ -328,7 +343,7 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
     const periodNote = Array.from(new Set([
       periodLabel,
       benefit?.tuition_percent ? copy(`${benefit.tuition_percent}% of tuition`, `学费的 ${benefit.tuition_percent}%`) : null,
-      benefit?.description || opportunity?.catalogue?.coverage_note || null,
+      catalogueText(benefit?.description || opportunity?.catalogue?.coverage_note),
     ].filter(Boolean))).join(' · ') || null
     const verify = verifyRows(activeRow)
     const callState = callFor(activeRow)
@@ -359,7 +374,8 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <div className={styles.detailActions}>
           <button id={`award-details-${item.id}`} className={styles.openApplication} onClick={event => onOpen(id, event.currentTarget, item)}>{copy('View award details', '查看奖学金详情')}<ArrowUpRight size={14} aria-hidden="true"/></button>
           {opportunity ? <button className={styles.trackAward} data-saved={Boolean(saved(opportunity.opportunity_id))}
-            onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Tracking', '已跟踪') : copy('Track this award', '跟踪此奖学金')}{saved(opportunity.opportunity_id) ? <Check size={14} aria-hidden="true"/> : <Plus size={14} aria-hidden="true"/>}</button> : null}
+            onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Tracking', '已跟踪') : copy('Track this award', '跟踪此奖学金')}{saved(opportunity.opportunity_id) ? <Check size={14} aria-hidden="true"/> : <Plus size={14} aria-hidden="true"/>}</button>
+            : !item.opportunity_id && <SaveSource key={item.id} title={publicName(item)} className={styles.trackAward} source={awardSource(item)}/>}
         </div>
         {opportunity && <p className={styles.detailFoot}>{savingAwardNotice()}</p>}
       </div>
@@ -393,7 +409,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
       <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
     </section>
 
-    <ScholarshipFundingDiscovery countries={countryValues} entries={entries} intent={intent}/>
+    <ScholarshipFundingDiscovery countries={countryValues} entries={entries} intent={intent}
+      initialDegree={degrees.length === 1 && inheritedLevels.length ? degrees[0] : undefined}
+      initialSubject={/^(?:cs|computer science|计算机科学)$/i.test(view.query.trim()) ? view.query : undefined}/>
 
     <div className={styles.searchTools}>
       <label className={styles.searchField}>
@@ -432,7 +450,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
         <ChoiceGroup legend={copy('Level', '层次')} values={levelValues} options={levelOptions}
           selected={levelValues.length} onToggle={value => setLevelValues(withValue(value, levelValues))}/>
         <p className={styles.help}>{levelValues.length
-          ? levelValues.includes('postgraduate')
+          ? !chosenLevels ? copy('From your university search. Awards with unknown degree requirements are included.',
+            '沿用大学搜索的学位筛选，包含学位要求尚未核实的奖项。')
+          : levelValues.includes('postgraduate')
             ? copy('Postgraduate includes master’s and PhD awards. Check the degree in each call.', '研究生奖项包括硕士和博士，请确认各项申请要求。')
             : copy('Matches use recorded degree scope or title clues. Check individual eligibility.', '按已记录的适用学位或名称提示筛选，请另行核实个人资格。')
           : copy('Unclear levels stay visible until you select a level.', '未选择层次时，层次待核实的奖学金也会显示。')}</p>
@@ -468,18 +488,20 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
               </div>
             </div>
 
-            <label className={styles.choice} data-checked={amount === 'stated'}>
+            {hasAmounts && <label className={styles.choice} data-checked={amount === 'stated'}>
               <input type="checkbox" checked={amount === 'stated'}
                 onChange={() => setAmount(value => value === 'stated' ? 'any' : 'stated')}/>
               <span className={styles.box} aria-hidden="true">{amount === 'stated' ? <Check size={10}/> : null}</span>
-              <span className={styles.choiceLabel}>{amountFilter}</span>
-            </label>
-            <p className={styles.help}>{copy('Excludes percentage-only awards and amounts listed only in source text.', '不包括仅列百分比或仅在原文中注明金额的奖学金。')}</p>
+              <span className={styles.choiceLabel}>{amountFilter} ({amountCount})</span>
+            </label>}
+            {amountCount !== undefined && <p className={styles.help}>{hasAmounts
+              ? copy('Only awards with a verified amount, currency and payment period are included.', '仅包括已核实金额、币种和发放周期的奖项。')
+              : copy('0 awards with comparable amounts. Check the descriptions for stipends and fee waivers.', '0 项奖学金可按金额比较。津贴和学费减免请查看奖项说明。')}</p>}
 
             <label className={styles.choice} data-checked={onlySaved}>
               <input type="checkbox" checked={onlySaved} onChange={() => setOnlySaved(value => !value)}/>
               <span className={styles.box} aria-hidden="true">{onlySaved ? <Check size={10}/> : null}</span>
-              <span className={styles.choiceLabel}>{copy(`Saved only (${savedAwards.length})`, `仅看已收藏（${savedAwards.length}）`)}</span>
+              <span className={styles.choiceLabel}>{copy(`Tracked awards only (${savedAwards.length})`, `仅看已跟踪的奖项（${savedAwards.length}）`)}</span>
             </label>
           </div>
         </details>
@@ -512,9 +534,9 @@ export function PenScholarships({onFilters,items,entries,total,view,update,count
           <div className={styles.headTools}>
             <PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>
             <label className={styles.sort}>
-              <select aria-label={copy('Sort awards', '奖学金排序')} value={sortMode} onChange={event => setSortMode(event.target.value as typeof sortMode)}>
+              <select aria-label={copy('Sort awards', '奖学金排序')} value={sort} onChange={event => setSortMode(event.target.value as typeof sortMode)}>
                 <option value="deadline">{copy('Deadline first', '按截止日期')}</option>
-                <option value="amount">{copy('Indexed amount by currency', '按币种和已收录金额')}</option>
+                {hasAmounts && <option value="amount">{copy('Amount by currency and period', '按币种、周期和金额')}</option>}
                 <option value="name">{copy('A – Z', '按名称')}</option>
               </select>
               <ChevronDown size={13} aria-hidden="true"/>

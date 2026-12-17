@@ -591,6 +591,19 @@ def test_agent_enqueue_checkpoint_replay_uses_one_job_without_source_dispatch(
     assert not rt.applications.list()
 
 
+def test_distinct_browser_clicks_share_only_identical_active_research(tmp_path):
+    with client(runtime(tmp_path)) as c:
+        chat = create(c)
+        _, first = enqueue(c, chat)
+        _, repeat = enqueue(c, chat)
+        assert first["state"] == "queued"
+        assert first["job_id"] == repeat["job_id"]
+        _, other = enqueue(c, chat, {**REQUEST, "intake": "September 2031"})
+        assert other["job_id"] != first["job_id"]
+        listing = c.get(f"/api/chats/{chat}/research-jobs").json()["data"]
+        assert len(listing["jobs"]) == 2
+
+
 def test_recent_job_listing_retains_newest_beyond_fifty_records(tmp_path, monkeypatch):
     from datetime import UTC, datetime
 

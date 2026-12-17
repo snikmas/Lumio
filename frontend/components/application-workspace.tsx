@@ -193,6 +193,8 @@ function WorkspaceShell() {
   const mainRef=useRef<HTMLElement>(null)
   const menuRef=useRef<HTMLButtonElement>(null)
   const returningToEditor=useRef(false)
+  const [savedComparison,setSavedComparison]=useState<string|null>(null)
+  useEffect(()=>{if(page!=='收藏')setSavedComparison(null)},[page])
   const [focusRequest,setFocusRequest]=useState<{target:'models'|'catalogue'}|null>(null)
   useEffect(()=>{
     if(!focusRequest)return
@@ -467,7 +469,7 @@ function WorkspaceShell() {
   const sidebarAction=navigationHidden
     ? (english?'Expand sidebar':'展开侧栏') : (english?'Collapse sidebar':'收起侧栏')
   return <CompanionAvatar.Provider value={appearance.avatar}><PreparationProvider timezone={deadlines.inbox?.settings.timezone}><ChineseDisplayProvider connection={w.connection}><div data-ember data-navigation-collapsed={navigationHidden||undefined} data-studio data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${focusMode?0:layout.sidebarWidth}px`} as CSSProperties}>
-    <title>{t('{0} · 留学申请工作台', t(BRAND_NAME))}</title>
+    <title>{[...new Set([pageTitle, section]), t(BRAND_NAME)].join(' · ')}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
     {layout.ready&&<aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen||(!drawerEnabled&&navigationHidden)} className={`sidebar ${mobileNavOpen?'mobile-open':''}`}>
@@ -513,8 +515,17 @@ function WorkspaceShell() {
           {compactRecovery&&<WorkspaceRecovery workspace={w} compact/>}
           <WorkspaceSearch onNavigate={navigateSearch} defaultTab={fundingView?'scholarships':'universities'}
             applications={journey.applications} onApplication={openApplicationRecord}
+            onComparison={id=>{
+              if(!openSaved('all'))return false
+              if(modalOpen)dismissAssistantForNavigation()
+              setSavedComparison(id)
+              return true
+            }}
             onSearch={(query,tab)=>{
               if(!changePage('探索'))return false
+              fundingDraft.setExpanded(false)
+              fundingDraft.setTarget(null)
+              setFamilyView('')
               startUniversityBrowse()
               updateExplore(tab==='scholarships'?{tab,scholarshipQuery:query}:{tab,query})
               return true
@@ -539,7 +550,7 @@ function WorkspaceShell() {
       </nav>}
       {w.error&&!compactRecovery&&!(assistantOpen&&w.assistantUncertain)&&<WorkspaceRecovery workspace={w}/>}
 
-      {page==='首页'?<PenHome tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
+      {page==='首页'?<PenHome tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
         <Activity mode={familyView==='tracker'||familyView==='matches'?'hidden':'visible'}>
           <Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
             onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
@@ -551,13 +562,14 @@ function WorkspaceShell() {
         {familyView==='matches'&&<PenReview matches onWriting={openExplore} onAsk={askAboutReview}
           comparisons={<MatchComparisons onCompare={openExplore} renderPreparation={renderPreparation}/>}/>}
       </>:
-       page==='收藏'?<Saved workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
+       page==='收藏'?<Saved workspace={w}
+         comparisonFocus={savedComparison?{id:savedComparison,done:()=>setSavedComparison(null)}:undefined} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
        page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange} leaveIntent={navigation.writingLeaveIntent}/>:
        page==='申请' && applicationTab==='plan' ? <Plan workspace={w}
          onJourneySaved={() => {journey.refresh(); void w.refresh()}}
-         onDeadlineConfirmed={refreshDeadlines} openApplication={openApplicationRecord} onExplore={openExplore}/> :
+         onDeadlineConfirmed={refreshDeadlines} openApplication={id=>openApplication('records',id,{kind:'requirements'})} onExplore={openExplore}/> :
        page==='申请'?<Applications workspace={w} journey={journey} focus={navigation.applicationFocus} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:
        page==='设置'?<div className={pen.settingsShell}>
          <nav className={pen.settingsNav} aria-label={language==='en'?'Settings sections':'设置分区'}>
@@ -577,6 +589,9 @@ function WorkspaceShell() {
         setAssistantOpen(open)
       }}
         layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue} onOpenRecovery={()=>{if(!changePage('文档'))return false;dismissAssistantForNavigation();return true}}
+        onOpenForm={(id,kind)=>{
+          if(w.chat?.selected_application_id===id && openApplication('records',id,{kind}))dismissAssistantForNavigation()
+        }}
         onOpenApplication={(applicationId,portalReview)=>{
           if(portalReview&&portalReview.application_id!==applicationId)return
           const opened=portalReview?openApplication('records',applicationId,{kind:'portal_review',reference:{...portalReview}}):openApplicationRecord(applicationId)

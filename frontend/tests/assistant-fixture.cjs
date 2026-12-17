@@ -33,6 +33,10 @@ async function withAssistant(run, {origin, marker} = assistantFixture) {
     }
     await context.route('**/*', route => new URL(route.request().url()).origin === origin
       ? route.continue() : route.abort('blockedbyclient'))
+    await context.addInitScript(() => {
+      localStorage.setItem('lumio-welcome', 'dismissed')
+      if (!localStorage.getItem('lumio-language')) localStorage.setItem('lumio-language', 'zh-CN')
+    })
     const page = await context.newPage()
     page.setDefaultTimeout(15000)
     const errors = []
@@ -49,7 +53,9 @@ function button(page, name) {
 }
 
 async function openAssistant(page) {
-  await button(page, '问小渡').click()
+  const launcher = button(page, '打开小渡')
+  await launcher.or(page.locator('#assistant-input')).filter({visible: true}).first().waitFor()
+  if (await launcher.isVisible()) await launcher.click()
   await page.locator('#assistant-input').waitFor()
 }
 

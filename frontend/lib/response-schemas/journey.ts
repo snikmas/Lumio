@@ -112,6 +112,10 @@ export const DeadlineConfirmationSchema = z.object({
   provisional_date: z.iso.date().nullish(),
   deadline_timezone: z.string().nullable(),
   deadline_evidence_id: z.string().nullable(),
+  deadline_link: z.url({protocol: /^https$/}).nullish(),
+  can_add_deadline_link: z.boolean().optional(),
+  source_dates: z.record(z.string(), z.iso.date()).optional(),
+  review_source_ids: z.array(z.string()).optional(),
   deadline_needs_review: z.boolean(),
   evidence: z.array(EvidenceSchema),
 })

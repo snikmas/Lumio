@@ -232,7 +232,8 @@ def test_unresolved_task_selection_still_allows_explicit_saved_document_associat
     done = rt.send(chat, "status")
     assert done["workflow_selection_required"]
     text = done["messages"][-1]["data"]["content"]
-    assert "Saved-record status and explicit document association remain available" in text
+    assert "task selection is unresolved" not in text
+    assert outcome(done)["data"]["application_id"] == app
     assert "viewing only" not in text
     assert rt.applications.get(UUID(app)).version == 2
     assert (

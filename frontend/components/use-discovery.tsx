@@ -100,7 +100,11 @@ export function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, on
       return
     }
     if (previous) {await removeBookmark(item, previous); return}
-    if (!await data.bookmark(item)) return
+    await saveBookmark(item)
+  }
+
+  async function saveBookmark(item: Opportunity) {
+    if (savedItem(item.opportunity_id) || !await data.bookmark(item)) return
     onBookmarkChange?.()
     setAnnouncement({key: "已收藏 {0}", values: [publicName(item)]})
   }
@@ -148,6 +152,7 @@ export function useDiscovery(name: 'explore' | 'saved', workspace: Workspace, on
     entries,
     universities,
     savedItem,
+    saveBookmark,
     bookmark,
     budget,
     capability: (item: Opportunity) => catalogue?.preparation_by_id?.[item.opportunity_id],

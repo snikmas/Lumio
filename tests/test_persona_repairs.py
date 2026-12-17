@@ -103,7 +103,8 @@ def test_unresolved_saved_selection_survives_restart_and_blocks_wrong_task_write
     forbid_source(rt)
     if via == "chat":
         chosen = rt.send(chat, f"get {app}")
-        assert "task selection is unresolved" in chosen["messages"][-1]["data"]["content"]
+        assert "task selection is unresolved" not in chosen["messages"][-1]["data"]["content"]
+        assert outcome(chosen)["data"]["application_id"] == app
     else:
         chosen = rt.select(chat, app)
     assert chosen["workflow_selection_required"] is True
@@ -114,7 +115,9 @@ def test_unresolved_saved_selection_survives_restart_and_blocks_wrong_task_write
     assert control(rt, chat, "save", identity(second))["error"]["code"] == (
         "workflow_selection_required"
     )
-    assert outcome(rt.send(chat, "save"))["error"]["code"] == "workflow_selection_required"
+    blocked = rt.send(chat, "save")
+    assert outcome(blocked)["error"]["code"] == "workflow_selection_required"
+    assert "请选择要更改的准备任务" in blocked["messages"][-1]["data"]["content"]
     for action in ("answer", "retry", "revise", "continue", "refresh"):
         assert control(rt, chat, action, identity(second))["error"]["code"] == (
             "workflow_selection_required"

@@ -16,7 +16,7 @@ import {chatDate, messageTime} from '@/lib/assistant-history'
 import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
-import type {WorkspacePage} from '@/lib/use-workspace-navigation'
+import type {ApplicationForm, WorkspacePage} from '@/lib/use-workspace-navigation'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
 import type {Workspace} from '@/lib/use-workspace'
@@ -38,6 +38,7 @@ type Props = {
   viewedApplicationKey?: string
   onOpenChange: (open: boolean) => void
   layout: AssistantLayout
+  onOpenForm: (applicationId: string, kind: ApplicationForm) => void
   onOpenApplication: (applicationId: string, portalReview?:PortalReviewReference) => void
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
@@ -63,7 +64,7 @@ function starterQuestion(page?: WorkspacePage, funding?: boolean) {
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
+export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenForm, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -92,8 +93,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
   const historyRows = ([...w.chats, ...w.assistantUnlistedDraftChats] as Pick<ChatSummary, 'session_id' | 'title' | 'selected_application_id' | 'updated_at' | 'created_at'>[])
     .filter((chat, i, rows) => rows.findIndex(item => item.session_id === chat.session_id) === i)
     .sort((a, b) => (b.updated_at || b.created_at || '').localeCompare(a.updated_at || a.created_at || ''))
-  const task = w.chat?.workflow_summary
-  const matchingJob = task && !w.chat?.workflow_selection_required ? w.research.jobs.find(job =>
+  const task = w.chat?.workflow_selection_required ? null : w.chat?.workflow_summary
+  const matchingJob = task ? w.research.jobs.find(job =>
     job.chat_id === w.chat?.session_id && job.workflow_id === task.workflow_id &&
     job.workflow_revision === job.current_workflow_revision && job.workflow_revision === task.workflow_revision &&
     (task.phase !== 'preview_ready' || job.state === 'completed')
@@ -112,12 +113,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
     job.chat_id === w.chatId && job.allowed_actions.includes('cancel')
   )))
   const showRevoke = (showCancelWork || w.uncertain) && w.assistantMayHaveConsent && route !== 'fixture'
-  const needsWorkflowChoice = Boolean(w.chat?.workflow_selection_required && w.chat.workflows.length)
-  const workflowTarget = needsWorkflowChoice
-    ? t("请明确选择准备任务")
-    : workflowLabel(task?.label)
-  const targetLabel = selectedLabel || workflowTarget
-  const savedId = task?.result_application_id || w.chat?.preparation?.data?.application_id
+  const targetLabel = selectedLabel || workflowLabel(task?.label)
+  const savedId = !w.chat?.workflow_selection_required && (task?.result_application_id || w.chat?.preparation?.data?.application_id)
   const chatFailure = w.chat?.error_code
   const error = w.assistantError || ((!w.uncertain || w.assistantUncertain) && !w.backgroundReadFailed && w.error) || t(assistantRecoveryMessage(chatFailure) || '')
   const approvalOpen = Boolean(w.assistantApproval)
@@ -239,8 +236,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
   }
 
   const language = currentLanguage()
-  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, copyMessage})
-  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, copyMessage}
+  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, onOpenForm, copyMessage})
+  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, onOpenForm, copyMessage}
   const messageList = useMemo(() => (
     w.chat?.messages.map((item, i, messages) => {
           if (item.role === 'ai' && item.local_change && item.local_change.proposal_message_id === item.id && i === messages.length - 1) {
@@ -273,6 +270,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
           )
           const messageKey = `${w.chatId}:${item.id || i}`
           const sentTime = messageTime(item.created_at)
+          const form = item.role === 'ai' && offline && selected && item.application_form?.application_id === selectedId
+            ? item.application_form : undefined
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             <div className="assistant-message-body">
@@ -285,7 +284,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
                   return <span key={document_id}>{label} · v{version}</span>
                 })}
                 <small>{item.file_review.route === 'fixture'
-                  ? (currentLanguage() === 'en' ? 'Local sample review. No file text was sent to a provider.' : '本地示例审阅，没有向服务商披露文字。')
+                  ? (currentLanguage() === 'en' ? 'Local text extraction test only. No file text went to a provider.' : '仅在本机测试文字提取，未向服务商发送文件文字。')
                   : item.file_review_reply_retained ? (currentLanguage() === 'en' ? 'Review reply retained in this chat.' : '审阅回复已保存在本对话中。')
                   : (currentLanguage() === 'en' ? 'Review delivery is unconfirmed. Text may have reached the provider; stopping cannot recall it.' : '审阅发送结果尚未确认。文字可能已到达服务商，停止无法收回。')}</small>
               </div>}
@@ -295,6 +294,10 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
               {item.role === 'ai' && <>
                 <AnswerCitations citations={item.citations}/>
                 {answerJobId && <button type="button" className="outline-button" onClick={() => messageHandlers.current.onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
+                {form && <button type="button" className="outline-button" disabled={targetBlocked}
+                  onClick={() => messageHandlers.current.onOpenForm(form.application_id, form.kind)}>
+                  {form.kind === 'deadline' ? t("核对申请截止时间") : language === 'en' ? 'Open inquiry form' : '打开咨询邮件表单'}
+                </button>}
                 {item.portal_review && <button type="button" className="outline-button"
                   disabled={targetBlocked || selectedId!==item.portal_review.application_id}
                   onClick={()=>messageHandlers.current.onOpenApplication(item.portal_review!.application_id,item.portal_review)}>
@@ -314,7 +317,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
             </div>
           </article>
         })
-  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, copyStatus, language])
+  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, Boolean(selected), offline, copyStatus, language])
 
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}
@@ -421,7 +424,6 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
           </div>
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
         </div>}
-        {needsWorkflowChoice && <p className="connection-notice" role="status">{currentLanguage()==='en'?'Choose a preparation task under Wren’s name to continue.':'请在小渡名称下方选择准备任务以继续。'}</p>}
         {messageList}
         {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">{t("预览尚未保存。")}{matchingJob ? t("请检查要求，再确认保存申请。") : t("请在探索页面检查要求后，确认保存申请。")}</p>}
         {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? t("查看这项研究预览") : t("查看这项研究")}</button></div>}

@@ -1,5 +1,7 @@
 'use client'
 
+import {useCatalogueDay} from '@/lib/use-catalogue-day'
+
 import * as responses from '@/lib/response-schemas'
 
 
@@ -56,7 +58,7 @@ import { PenScholarships,PenUniversities } from './pen-explore'
 
 import { PenSaved } from './pen-saved'
 import { useFundingDraft } from './funding-draft'
-import { universityCards } from '@/lib/explore-university-filters'
+import { filterUniversityCards, universityCards, type UniversityFilters } from '@/lib/explore-university-filters'
 import { routeChoices } from '@/lib/funding-routes'
 
 import PhotoCredits from './photo-credits'
@@ -119,12 +121,21 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
   const pageItems = page ? page.items : []
   const universityMatches = pageItems.filter(item => 'university' in item)
   const scholarshipMatches = pageItems.filter(item => 'title' in item)
-  const campusMatch = universityMatches.find(item => item.university?.university_id === view.selectedUniversityId)
-  const matchingResource = useProgrammePage(params, view.selectedUniversityId, view.programmeOffset)
+  const today = useCatalogueDay()
+  const [opened, setOpened] = useState<{id: string; params: string; filters: UniversityFilters} | null>(null)
+  const school = universityMatches.find(item => item.university?.university_id === view.selectedUniversityId)
+  const local = opened?.id === view.selectedUniversityId && opened.params === params ? opened.filters : null
+  const campusMatch = school && filterUniversityCards(universityCards([school], entries), {
+    intake: view.intake.split(',').filter(Boolean), today,
+    maxTuition: local?.maxTuition ?? null, currency: local?.currency ?? '', closing: local?.closing ?? 0,
+    withinBudget: local?.withinBudget ?? false, budget: intent?.budget ?? null, sort: 'az',
+  })[0]?.match
+  const programmeOffset = campusMatch === school ? view.programmeOffset : 0
+  const matchingResource = useProgrammePage(params, view.selectedUniversityId, programmeOffset)
   const matchingPage = matchingResource.listing
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId) ?? campusMatch?.university
   const selected = view.selected && (entries.find(item => item.opportunity_id === view.selected) ?? model.savedItem(view.selected)?.snapshot)
-  const matchedProgramme = (view.programmeOffset ? matchingPage : campusMatch)?.matching_programmes.find(
+  const matchedProgramme = (programmeOffset ? matchingPage : campusMatch)?.matching_programmes.find(
     programme => programme.opportunity_id === view.selected,
   )
   const directoryAward = scholarshipMatches.find(item => `directory-award-${item.id}` === view.selected)
@@ -155,7 +166,10 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
                 update={update}
                 countries={countries}
                 facets={page?.facets}
-                onOpenUniversity={(id, opener) => model.navigation.openUniversity(id, opener ?? document.body)}
+                onOpenUniversity={(id, opener, filters) => {
+                  setOpened({id, params, filters})
+                  model.navigation.openUniversity(id, opener ?? document.body)
+                }}
                 onAsk={onOpenAssistant}
                 onBookmarkChange={onBookmarkChange}
                 renderBookmark={(university, name) => <UniversityBookmark university={university} name={name} model={model}/>}
@@ -190,12 +204,12 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
       {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
         <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
         <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} active={Boolean(campusPage)} model={model} matching={campusMatch?.programme_contributed_match ? {
-          listing: view.programmeOffset ? matchingPage ?? null : campusMatch,
+          listing: programmeOffset ? matchingPage ?? null : campusMatch,
           count: campusMatch.matching_programme_count,
           degrees: degreeList,
           pageSize: campusMatch.matching_programmes.length,
-          offset: view.programmeOffset,
-          error: Boolean(view.programmeOffset && matchingResource.error),
+          offset: programmeOffset,
+          error: Boolean(programmeOffset && matchingResource.error),
           paginate: programmeOffset => {
             update({programmeOffset})
             document.getElementById('explore-matching-programmes')?.focus()
@@ -244,6 +258,10 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
     <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
     {scope && <p><strong>{scope}</strong></p>}
     {programme.intake && <span>{programme.intake}</span>}
+    {programme.tuition_waiver && <p>
+      {copy(programme.tuition_waiver.next_check, programme.tuition_waiver.next_check_zh)}
+      {' '}{copy('Preparation starts by checking the guide. Confirm the exact course and funding separately.', '准备工作从核实简章开始，专业和资助须分别确认。')}
+    </p>}
     {!indexed && !programme.preparation_route && source && onPrepareSource && <button type="button" className="outline-button"
       aria-label={copy(`Prepare from source: ${programme.name}`, `从来源开始准备：${programme.name}`)}
       onClick={event => onPrepareSource({title: programme.name, url: source,
@@ -450,7 +468,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
     const cards = universityCards([{...listing, programme_contributed_match: true,
       matching_programmes: [programme],
       matching_opportunity_ids: programme.opportunity_id ? [programme.opportunity_id] : []}], model.entries)
-    const options = routeChoices(cards, model.entries, degrees, new Date().toISOString().slice(0, 10))
+    const options = routeChoices(cards, model.entries, degrees, new Date())
     return options.map(route => {
       const full = draft && draft.leads.length >= 3 && !draft.leads.some(lead => lead.route.id === route.id)
       return full ? <p key={route.id}>{copy('Remove an option in Compare funding to add another.', '请先在比较资助中移除一个选项。')}</p>
@@ -508,6 +526,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
         <UniversityBookmark university={university} name={copy(university.name, university.name_zh || label(university.name))} model={model}/>
       </div>
       {active && university.university_id === hitUniversityId &&
+        (!matching || matching.listing?.matching_programmes.some(row => row.preparation_route)) &&
         <PortalPreparationLauncher showProgramme onCreated={id => {
           void workspace.refresh()
           onPrepare(id)

@@ -41,6 +41,9 @@ function sourceFacts(source: Route | Award): [string, string][] {
     [copy('Annual tuition', '年学费'), source.tuition.map(item => `${item.currency} ${item.amount}`).join(' / ') || unknown],
     [copy('Tuition evidence supported', '学费证据已支持'), source.supportedTuition ? copy('Yes', '是') : copy('No', '否')],
     [copy('Award directory available', '有奖学金目录'), source.hasDirectory ? copy('Yes', '是') : copy('No', '否')],
+    ...(source.review ? [[copy('Course and batches', '专业及批次'), [source.review.course, source.review.timeZone,
+      ...source.review.batches, source.review.nextCheck, source.review.nextCheckZh,
+      source.review.terms, source.review.termsZh].filter(Boolean).join(' · ')] satisfies [string, string]] : []),
     [copy('Linked awards', '关联奖项'), source.linked.map(item =>
       `${item.title} · ${item.url} · ${item.checked} · ${item.deadline} · ${item.terms.join(' · ')}`).join('\n') || unknown],
   )

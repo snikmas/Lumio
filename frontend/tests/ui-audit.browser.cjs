@@ -327,8 +327,18 @@ test('desktop navigation remembers both its width and visibility across pages, r
     await checkSidebar(238)
     await button(sidebar,'Profile').click()
     await page.getByRole('heading',{name:'Your profile',exact:true}).waitFor()
+    await page.addInitScript(()=>{
+      function measureFirstFrame(){
+        const sidebar=document.getElementById('workspace-navigation')
+        if(!sidebar)return requestAnimationFrame(measureFirstFrame)
+        window.firstSidebarWidth=sidebar.getBoundingClientRect().width
+      }
+      requestAnimationFrame(measureFirstFrame)
+    })
     await reload()
     await checkSidebar(238)
+    await page.waitForFunction(()=>window.firstSidebarWidth!==undefined)
+    assert.equal(await page.evaluate(()=>window.firstSidebarWidth),238)
     await page.setViewportSize({width:1024,height:900})
     await checkSidebar(238)
     await button(page,'Collapse sidebar').click()

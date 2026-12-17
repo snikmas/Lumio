@@ -217,7 +217,12 @@ function PreparationEditor({application,documents,onUpdated,reviewReference,draf
     } finally {lock.current=false;if(mounted.current)setBusy(false)}
   }
   if(!view)return <div><p role="status">{copy("Reading your saved preparation…", "正在读取已保存的准备记录…")}</p>{error&&<p role="alert">{error}</p>}<button type="button" className="outline-button" onClick={()=>void load(true).catch(error=>setError(message(error)))}>{copy("Read saved preparation", "读取已保存的准备记录")}</button></div>
-  if(!view.record)return <p>{view.reason}</p>
+  if (!view.record) {
+    const unbound = 'No named preparation is bound to this application. Use manual source checks and human handoff.'
+    return <p>{view.reason === unbound
+      ? copy(unbound, '此申请尚未关联哈工大申请系统的准备记录。请自行核对官方来源并手动完成后续步骤。')
+      : view.reason}</p>
+  }
   const fields: PortalEdit = edit ?? {
     revision: view.record.revision,
     registration: view.record.registration_mode ?? '',

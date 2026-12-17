@@ -141,6 +141,58 @@ for (const width of [390, 1440]) test('requirements shortcut puts the checklist 
   assert.ok(await heading.evaluate(el => document.activeElement.contains(el)))
 })
 
+for (const language of ['en', 'zh-CN']) test(`saved mail checks once and preserves keyboard focus in ${language}`, async t => {
+  const zh = language === 'zh-CN'
+  const {page, writes} = await visit(t, 'applications/records/' + appId, zh ? 390 : 1440, language)
+  const panel = page.getByRole('region', {name: zh ? '申请邮件咨询' : 'Application Gmail inquiry'})
+  const check = panel.getByRole('button', {name: zh ? '查看已保存的邮件' : 'Check saved mail'})
+  await panel.getByText(/No conversation is being checked|此申请尚未跟踪邮件回复/).waitFor()
+  const inbox = '/api/applications/' + appId + '/gmail'
+  const reads = []
+  let fail = true
+  await page.route('**' + inbox, async route => {
+    assert.equal(route.request().method(), 'GET')
+    reads.push(inbox)
+    if (fail) return route.fulfill({status: 503, json: {ok: false, error: {code: 'service_unavailable', message: 'Synthetic failure'}}})
+    return route.fallback()
+  })
+  await page.route('**/api/gmail', async route => {
+    assert.equal(route.request().method(), 'GET')
+    reads.push('/api/gmail')
+    return route.fallback()
+  })
+  await check.press('Enter')
+  await panel.getByRole('alert').waitFor()
+  assert.ok(await check.evaluate(n => n === document.activeElement))
+  assert.deepEqual(reads.sort(), [inbox, '/api/gmail'])
+  reads.length = 0
+  fail = false
+  await check.press('Enter')
+  await panel.getByRole('status').filter({hasText: zh ? '此申请暂无已保存的邮件' : 'No mail saved for this application'}).waitFor()
+  assert.equal(await panel.getByRole('alert').count(), 0)
+  assert.ok(await check.evaluate(n => n === document.activeElement))
+  assert.deepEqual(reads.sort(), [inbox, '/api/gmail'])
+  assert.deepEqual(writes, [])
+})
+
+test('Chinese disclosures explain conversation access and manual portal preparation', async t => {
+  const {page, writes} = await visit(t, 'applications/records/' + appId, 390, 'zh-CN')
+  await page.route('**/api/applications/' + appId + '/portal-preparation', route => {
+    assert.equal(route.request().method(), 'GET')
+    return route.fulfill({json: {ok: true, data: {
+      available: false,
+      reason: 'No named preparation is bound to this application. Use manual source checks and human handoff.',
+    }}})
+  })
+  await page.getByText('添加已有会话', {exact: true}).click()
+  await page.getByText(/知渡不会搜索你的收件箱/).waitFor()
+  const consent = page.getByRole('checkbox', {name: /我确认此会话属于.*MSc Tidal Engineering.*检查此会话的回复/})
+  assert.equal(await consent.isChecked(), false)
+  await page.getByText('哈工大申请系统准备', {exact: true}).click()
+  await page.getByText(/请自行核对官方来源并手动完成后续步骤/).waitFor()
+  assert.deepEqual(writes, [])
+})
+
 test('inquiry edits are scoped, reversible and never inherit changed attachment versions', async t => {
   const {page, writes, records} = await visit(t, 'applications/records/' + appId, 390)
   const message = page.getByLabel('Exact message', {exact: true})

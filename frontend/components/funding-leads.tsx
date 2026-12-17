@@ -1,5 +1,6 @@
 'use client'
 
+import {calendarDay} from '@/lib/calendar-day'
 import {useEffect, useState} from 'react'
 import {deviceLeadChecks, leadKey, savedLeads, storageKey, type Lead} from '@/lib/funding-routes'
 import {SourceLink} from './funding-editor'
@@ -58,7 +59,7 @@ export function useLeads() {
 }
 
 export function DeviceLeadChecks({saved, today, onReview, className}: {
-  saved: Lead[]; today: string; onReview: () => void; className?: string
+  saved: Lead[]; today: string | Date; onReview: () => void; className?: string
 }) {
   const checks = deviceLeadChecks(saved, today)
   if (!checks.length) return null
@@ -68,7 +69,7 @@ export function DeviceLeadChecks({saved, today, onReview, className}: {
     {checks.map(({lead, kind, date}) => <article key={leadKey(lead)}>
       <h3>{lead.route.university} · {leadTitle(lead)}</h3>
       {lead.award && <p>{lead.award.title}</p>}
-      <p><strong>{timingStatus(date, today)}</strong> · {timingName(kind)} · {date} · {copy('Unconfirmed', '未确认')}</p>
+      <p><strong>{timingStatus(date, calendarDay(today, kind === 'admission' || kind === 'funding' ? lead.route.review?.timeZone : null))}</strong> · {timingName(kind)} · {date} · {copy('Unconfirmed', '未确认')}</p>
       <SourceLink name={copy('Programme source', '项目来源')} {...lead.route}/>{' · '}
       {lead.award && <SourceLink name={copy('Award source', '奖项来源')} {...lead.award}/>}
       <p>{copy('Check this first to avoid closing off the option. Review this lead in Saved before starting preparation.', '请先核实此项，以免错过机会。开始准备前，请在收藏中查看此线索。')}</p>

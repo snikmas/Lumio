@@ -26,6 +26,19 @@ def test_all_scholarship_snapshots_match_university_profiles_and_counts():
         assert counts[profile.university_id] == len(directory.awards)
 
 
+def test_npu_exchange_award_keeps_its_restriction_in_discovery_and_funding(tmp_path):
+    university_id = identity("university:cn-northwestern-polytechnical")
+    title = "西北工业大学优秀国际交流生奖学金"
+    with client(runtime(tmp_path)) as c:
+        directory = c.get(f"/api/catalogue/universities/{university_id}/scholarship-directory")
+        listing = next(row for row in directory.json()["data"]["awards"] if row["title"] == title)
+        assert listing["applicant_scope"] == "exchange_only"
+        search = c.get("/api/catalogue/explore", params={"tab": "scholarships", "query": title})
+        award = next(row for row in search.json()["data"]["items"] if row["title"] == title)
+        assert award["university_id"] == str(university_id)
+        assert award["applicant_scope"] == "exchange_only"
+
+
 def test_reject_unattributed_award_and_cross_university_urls(tmp_path):
     profile = next(p for p in universities() if p.university_id == identity("university:anu"))
     snapshot = read_scholarship_directory(profile).model_dump(mode="json")

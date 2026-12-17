@@ -122,7 +122,13 @@ def city_terms(city: str | None) -> tuple[str, ...]:
 
 # Catalogue display labels and Profile's reviewed subject IDs/aliases.
 SUBJECTS = {
-    "Computer Science": ("计算机科学", "computing", "CS"),
+    "Computer Science": (
+        "计算机科学",
+        "computing",
+        "CS",
+        "Computer Science and Technology",
+        "计算机科学与技术",
+    ),
     "Artificial Intelligence": (
         "人工智能",
         "artificial-intelligence",

@@ -16,7 +16,11 @@ from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.catalogue_explore import explore
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.errors import ApplicationStorageError
-from study_abroad.application.funding_comparisons import list_comparisons, save_comparison
+from study_abroad.application.funding_comparisons import (
+    count_comparisons,
+    list_comparisons,
+    save_comparison,
+)
 from study_abroad.application.funding_preparation import (
     FundingPreparation,
     FundingPreparationService,
@@ -553,6 +557,10 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
             return {"university_id": str(university_id), "saved": False}
 
         return university_saved_response(execute)
+
+    @router.get("/api/funding-comparisons/count")
+    def saved_comparison_count() -> JSONResponse:
+        return JSONResponse({"ok": True, "data": count_comparisons(workspace)})
 
     @router.get("/api/funding-comparisons")
     def saved_comparisons() -> JSONResponse:

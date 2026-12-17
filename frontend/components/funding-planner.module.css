@@ -28,6 +28,7 @@
 .editor { border-top: 1px solid var(--line); padding: 16px 0 0 }
 .panel p { font: 400 13px/1.55 var(--ui); color: var(--inkB); margin: 0 }
 .panel h3 { font: 500 19px/1.25 var(--display); color: var(--inkA); margin: 0 }
+.panel h3[tabindex] { scroll-margin-top: 92px }
 .panel input:not([type=checkbox]), .panel select {
   min-width: 0;
   width: 100%;

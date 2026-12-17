@@ -162,3 +162,33 @@ for(const width of [390,1366]) {
     }})
   })
 }
+
+test('a reopened comparison keeps keyboard focus on the selected programme after page navigation',options, async()=>{
+  const school = 'Illustrative Institute'
+  const saved = {comparison_id:'a'.repeat(64),saved_at:'2026-12-17T01:00:00Z',snapshot:{
+    route:{id:'example',universityId:'example',university:school,title:'Science',country:'China',
+      aliases:[],level:'bachelor',campus:'',intake:'2027',location:'',tuition:[],supportedTuition:false,
+      hasDirectory:false,linked:[],url:'https://university.example.invalid/',deadline:'',checked:'',terms:[]},
+    intake:'2027',award:null,estimate:null,note:null,programmeOffset:0,openQuestions:['Campus?'],
+    nextCheck:'Verify the campus',estimateNeedsReview:false,
+  }}
+  await withReviewFixture(async page=>{
+    const reopen=button(page,'Reopen comparison')
+    await reopen.press('Enter')
+    const note=page.getByLabel('Why keep this lead?',{exact:true})
+    await note.waitFor()
+    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))))
+    const heading=page.getByRole('heading',{name:school,exact:true})
+    assert.ok(await heading.evaluate(node=>node===document.activeElement))
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    assert.ok(await note.evaluate(node=>node===document.activeElement))
+    await page.keyboard.press('Tab')
+    assert.ok(await button(page,'Save to workspace').evaluate(node=>node===document.activeElement))
+  },{hash:'saved',intercept:async(route,url)=>{
+    if(url.pathname!=='/api/funding-comparisons')return false
+    assert.equal(route.request().method(),'GET')
+    await route.fulfill({json:{ok:true,data:[saved]}})
+    return true
+  }})
+})

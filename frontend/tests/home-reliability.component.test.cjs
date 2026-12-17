@@ -10,17 +10,17 @@ const bundle=browserBundle(`
   function App(){const journey=useHomeJourney(),[selected,setSelected]=React.useState(null),[tourRequested,requestTour]=React.useState(false)
     return React.createElement(React.Fragment,{},React.createElement('nav',{'aria-label':'Sidebar'},React.createElement('button',{onClick:()=>requestTour(true)},'Quick tour')),React.createElement(Home,{tourRequested,onTourOpened:()=>requestTour(false),introduction:window.introductionFixture?React.createElement('p',{},'First visit starters'):undefined,workspace:{connection:{mode:'fixture'},chat:null},journey,selectedApplicationId:selected,
       onSelectApplication:setSelected,onOpenAction:(...args)=>{window.opened.push(args);return true},
-      onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:()=>true,onOpenFunding:()=>true,onAsk:()=>{}}))}
+      onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:kind=>{window.opened.push(kind);return true},onOpenFunding:()=>true,onAsk:()=>{}}))}
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(__dirname,'home-reliability-entry.cjs'))
 const profile={version:1,documents:[],fields:{education:'',background:'',degree_goal:null,subject_goal:'',destinations:[],intake_goal:'',study_preferences:'',budget:null}}
 function application(overrides={}){return {...F.journeyRecord(structuredClone(F.firstApplication)),...overrides}}
 function plan(app,overrides={}){return {application_id:app.application_id,version:app.version,target:app.target,deadline:null,deadline_needs_review:false,deadline_source_needs_review:false,deadline_source:null,next_action:{description:'Check the plan source requirements',reason:'The official source needs review',blocker:null},blocker_count:0,...overrides}}
-async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],introduction=false,budget=null,lang='en'}={}){
+async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,saved=[],comparisonCount=0,introduction=false,budget=null,lang='en'}={}){
   const browser=await chromium.launch({headless:true}),errors=[],gates=new Map(),failed=new Set(fail)
   for(const endpoint of hold){let release;const promise=new Promise(resolve=>{release=resolve});gates.set(endpoint,{promise,release})}
   try{
-    const page=await browser.newPage({viewport:{width,height:1000}});page.setDefaultTimeout(4000)
+    const page=await browser.newPage({viewport:{width,height:1000},timezoneId:'Asia/Shanghai'});page.setDefaultTimeout(4000)
     await page.clock.setFixedTime(new Date('2026-12-12T10:00:00+08:00'))
     page.on('pageerror',error=>errors.push(error.message))
     await page.route('**/*',async route=>{
@@ -29,6 +29,7 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(p==='/')return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${lang}"><div id="root"></div></html>`})
       if(gates.has(p))await gates.get(p).promise
       if(failed.has(p))return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable',message:'Synthetic failure'}}})
+      if(p==='/api/funding-comparisons/count')return route.fulfill({json:{ok:true,data:comparisonCount}})
       const data={'/api/bootstrap':{csrf:'synthetic-home',route:'fixture',mode:'fixture'},'/api/profile':{...profile,fields:{...profile.fields,budget}},'/api/home/journey':applications,'/api/plan':plans,'/api/saved':saved,'/api/saved/universities':[]}[p]
       if(data!==undefined)return route.fulfill({json:{ok:true,data}})
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
@@ -109,6 +110,108 @@ test('changed plan versions and past deadline instants cannot appear as upcoming
     await dates.getByText(/Application date needs source review · December 13/).waitFor()
     await dates.getByText(/Confirmed application deadline · December 12.*Overdue.*Recorded deadline: 2026-12-12T00:00:00Z/).waitFor()
   },{applications:[app,other],plans:[plan(app,{version:app.version+1,deadline:'2026-12-13T12:00:00Z'}),plan(other,{deadline:'2026-12-12T00:00:00Z',deadline_passed:true})]})
+})
+
+test('a revised plan cannot send the applicant to an outdated requirement or mark a stale deadline done',async()=>{
+  const stale=application({tasks:[{kind:'requirement',requirement_id:'removed',text:'Provide the old certificate'}]})
+  const plans=[plan(stale,{version:stale.version+1,deadline:'2027-01-01T12:00:00Z'})]
+  await inHome(async({page})=>{
+    await page.getByText(/Application date needs source review/).waitFor()
+    assert.equal(await page.locator('#home-hero-title').innerText(),'Review the changed application plan')
+    await page.getByRole('button',{name:'Continue my application'}).click()
+    await page.getByRole('region',{name:'Application overview'}).getByRole('listitem').getByRole('button').click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[stale.application_id,undefined],[stale.application_id,undefined]])
+  },{applications:[stale],plans,width:320})
+  await inHome(async({page})=>{
+    await page.getByText(/Application date needs source review/).waitFor()
+    await page.getByRole('button',{name:/Plan applications/}).click()
+    const item=page.getByRole('region',{name:'Current step checklist'}).getByRole('listitem').filter({hasText:'Record each deadline'})
+    assert.equal(await item.getAttribute('data-state'),'now')
+  },{applications:[{...stale,tasks:[],requirements:[]}],plans})
+})
+
+test('the source date can be yesterday while the application deadline is still ahead',async()=>{
+  const app=application({tasks:[]})
+  await inHome(async({page})=>{
+    const dates=page.getByRole('region',{name:'Application attention and dates'})
+    await dates.getByText(/Confirmed application deadline · December 11 \(America\/Los_Angeles\)/).waitFor()
+    assert.doesNotMatch(await dates.innerText(),/Overdue/)
+    assert.match(await dates.innerText(),/1 confirmed application deadline this week/)
+  },{applications:[app],plans:[plan(app,{deadline:'2026-12-11T19:00:00-08:00',deadline_timezone:'America/Los_Angeles',deadline_passed:false})]})
+})
+
+test('two deadlines in different zones are ordered by the actual cutoff',async()=>{
+  const later=application({tasks:[{kind:'requirement',requirement_id:'later',text:'Later requirement'}]})
+  const earlier=application({application_id:'urgent',tasks:[{kind:'requirement',requirement_id:'first',text:'Earlier requirement'}]})
+  await inHome(async({page})=>{
+    await page.getByText(/2 confirmed application deadlines this week/).waitFor()
+    assert.equal(await page.locator('#home-hero-title').innerText(),'Earlier requirement')
+    await page.getByRole('button',{name:'Continue my application'}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[['urgent','first']])
+  },{applications:[later,earlier],plans:[
+    plan(later,{deadline:'2026-12-12T20:00:00-08:00',deadline_timezone:'America/Los_Angeles'}),
+    plan(earlier,{deadline:'2026-12-13T00:30:00+08:00',deadline_timezone:'Asia/Shanghai'}),
+  ]})
+})
+
+for (const lang of ['en','zh-CN']) test(`a workspace comparison alone restores the shortlist after reload in ${lang}`,async()=>{
+  const en=lang==='en'
+  await inHome(async({page,mount})=>{
+    for(let visit=0;visit<2;visit++){
+      if(visit)await mount()
+      await page.getByText(en?'6 milestones · 1 saved':'6 个里程碑 · 已收藏 1 个',{exact:true}).waitFor()
+      assert.equal(await page.getByText('First visit starters').count(),0)
+      const funding=page.getByRole('region',{name:en?'Your route':'申请路线'}).getByRole('button',{name:en?/Funding/:/资助/})
+      assert.match(await funding.innerText(),en?/1 workspace comparison/:/1 份工作区比较/)
+      assert.doesNotMatch(await page.locator('body').innerText(),/1 award saved|Nothing saved yet|已收藏 1 个资助/)
+      await page.getByRole('button',{name:en?'Review your shortlist':'查看候选清单',exact:true}).first().click()
+      assert.deepEqual(await page.evaluate(()=>window.opened),['all'])
+    }
+  },{comparisonCount:1,introduction:true,lang,width:320})
+})
+
+test('a failed comparison count never implies an empty workspace and retry restores the correct total',async()=>{
+  const saved=[...F.workspaceFixture({bookmarks:[F.award]}).saved.values()]
+  await inHome(async({page,failed})=>{
+    await page.getByRole('alert').getByText(/Could not read workspace comparisons/).waitFor()
+    assert.doesNotMatch(await page.locator('body').innerText(),/6 milestones · 1 saved|Nothing saved yet|First visit starters/)
+    failed.clear()
+    await page.getByRole('button',{name:'Try again'}).click()
+    await page.getByText('6 milestones · 3 saved',{exact:true}).waitFor()
+    await page.getByText(/1 award saved · 2 workspace comparisons/).waitFor()
+  },{comparisonCount:2,introduction:true,saved,fail:['/api/funding-comparisons/count']})
+})
+
+test('Chinese Home translates system guidance and keeps official requirements and applicant notes verbatim',async()=>{
+  const text='Refresh the source requirements before continuing preparation.'
+  const app=application({tasks:[]})
+  const next_action={description:text,reason:'Check this route',blocker:'Required original is missing: Official transcript'}
+  await inHome(async({page})=>{
+    await page.getByRole('heading',{name:'核对官方申请要求'}).waitFor()
+    await page.getByText('以下要求缺少已关联的原件：Official transcript',{exact:true}).waitFor()
+    await page.getByRole('button',{name:/提交与跟进.*尚未提交/}).click()
+    await page.getByRole('button',{name:'提交前检查申请'}).first().waitFor()
+    assert.doesNotMatch(await page.locator('body').innerText(),/Not submitted|recorded|deadline|institution receipt|application before submitting/)
+  },{applications:[app],plans:[plan(app,{next_action})],lang:'zh-CN',width:320})
+  for(const task of [{kind:'requirement',requirement_id:'exact',text},{kind:'document_request',requirement_id:null,text}]){
+    await inHome(async({page})=>{
+      await page.getByRole('heading',{name:text,exact:true}).waitFor()
+      assert.equal(await page.getByText('核对官方申请要求',{exact:true}).count(),0)
+    },{applications:[{...app,tasks:[task]}],lang:'zh-CN'})
+  }
+})
+
+test('an uncertain attempt outranks a changed plan and a different application deadline in Chinese',async()=>{
+  const app=application({stage:'waiting',tasks:[],applicant_reported:true,submission:{
+    state:'outcome_unknown',provenance:'applicant_report',receipt:null,recorded_at:F.checkedAt,
+  }})
+  const other=application({application_id:'other',tasks:[]})
+  await inHome(async({page})=>{
+    await page.getByText(/本周有 1 项已确认的申请截止时间/).waitFor()
+    await page.getByRole('heading',{name:'重试前核对官方记录'}).waitFor()
+    await page.getByRole('button',{name:'继续申请'}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,undefined]])
+  },{applications:[other,app],plans:[plan(other,{deadline:'2026-12-12T04:00:00Z'}),plan(app,{version:app.version+1})],lang:'zh-CN'})
 })
 
 test('one application shows its action once above the roadmap and opens the exact requirement',async()=>{

@@ -117,16 +117,18 @@ export function costResult(plan: Estimate, limit: Limit, hasAward: boolean) {
 
 export type CostResult = ReturnType<typeof costResult>
 
-export function fundingTiming(admission: string, funding: string, plan: Estimate, today: string) {
+export function fundingTiming(admission: string, funding: string, plan: Estimate, today: string, sourceDay = today) {
   const actions = [
     {kind: 'prerequisite', date: plan.prerequisite},
     {kind: 'admission', date: admission},
     {kind: 'funding', date: funding},
     {kind: 'deposit', date: plan.deposit},
   ].filter(event => event.date).sort((a, b) => a.date.localeCompare(b.date))
+  const elapsed = (action: {date: string; kind: string}) =>
+    action.date < (['admission', 'funding'].includes(action.kind) ? sourceDay : today)
   return {
-    first: actions.find(action => action.date >= today),
-    elapsed: actions.filter(action => action.date < today),
+    first: actions.find(action => !elapsed(action)),
+    elapsed: actions.filter(elapsed),
     beforeDecision: Boolean(plan.deposit && plan.decision && plan.deposit < plan.decision),
     beforePayment: Boolean(plan.deposit && plan.payment && plan.deposit < plan.payment),
   }

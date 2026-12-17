@@ -2,7 +2,7 @@
 
 import * as responses from '@/lib/response-schemas'
 
-import {useEffect,useState,useCallback,useRef,type KeyboardEvent} from 'react'
+import {useEffect,useLayoutEffect,useState,useCallback,useRef,type KeyboardEvent} from 'react'
 import {Activity,ArrowRight,History,UsersRound} from 'lucide-react'
 import {currentLanguage} from '@/lib/language'
 import {api} from '@/lib/workspace-api'
@@ -62,13 +62,20 @@ export default function PenReview({matches=false,onWriting,onAsk}:{matches?:bool
   },[review])
 
   const results = useRef<HTMLDivElement>(null)
+  const [focusResult, setFocusResult] = useState(false)
   const showReview = useCallback(() => {
     setTab('panel')
-    requestAnimationFrame(() => {
-      results.current?.focus({preventScroll:true})
-      results.current?.scrollIntoView({block:'start'})
-    })
+    setFocusResult(true)
   }, [])
+  useLayoutEffect(() => {
+    if (!focusResult) return
+    const panel = results.current
+    if (panel && tab === 'panel' && review?.status === 'succeeded') {
+      panel.scrollIntoView({block:'start', behavior:'instant'})
+      panel.focus({preventScroll:true})
+    }
+    setFocusResult(false)
+  }, [focusResult, tab, review])
 
   if(matches) return <section className={`page-content ${styles.wrap}`}>
     <header className={styles.head}><h1>{en?'Matches':'项目匹配'}</h1><p>{en?'Compare course requirements with the facts you have confirmed.':'将项目要求与已确认的个人资料进行比较。'}</p></header>

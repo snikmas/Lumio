@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
+import {calendarDay} from '@/lib/calendar-day'
 import {reopenComparison} from '@/lib/funding-comparisons'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
@@ -23,7 +24,7 @@ type Props = {
   entries: Opportunity[]
   countries: string[]
   degrees: string[]
-  today: string
+  today: string | Date
   budget: ProfileIntent['budget']
   busy: boolean
   title?: string
@@ -96,7 +97,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const change = (patch: Partial<typeof state>) => setDraft({...state, ...patch})
   const editor = useRef<HTMLHeadingElement>(null)
   const savedPanel = useRef<HTMLDetailsElement>(null)
-  const [focusEditor, setFocusEditor] = useState(false)
+  const selectedCard = useRef<HTMLHeadingElement>(null)
+  const [focus, setFocus] = useState<'card' | 'editor' | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const {saved, loaded, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
@@ -110,10 +112,11 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const selectedLevel = degrees.length === 1 ? degrees[0] : level
   const subject = field.trim().normalize('NFKC').toLowerCase()
   const scoped = available.filter(route => route.level === selectedLevel &&
-    (subjectFiltered || (subject && route.title.normalize('NFKC').toLowerCase().includes(subject))))
+    (subjectFiltered || (subject && [route.title, route.review?.alternateName].some(
+      name => name?.normalize('NFKC').toLowerCase().includes(subject)))))
   const supported = scoped.filter(route => route.linked.length || route.supportedTuition)
   const picks = supported.length
-    ? suggestions(supported, limit, cities, firm, countries)
+    ? suggestions(supported, limit, cities, firm, countries, today)
     : scoped.slice(0, 3)
   const current = leads[active]
   const result = current && costResult(current.estimate, limit, Boolean(current.award))
@@ -122,6 +125,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     const existing = leads.findIndex(item => leadKey(item) === leadKey(next[0]))
     if (existing >= 0) return edit(existing)
     change({active: leads.length, leads: [...leads, ...next].slice(0, 3)})
+    setFocus('card')
   }
   function remove(slot: number) {
     change({leads: leads.filter((_, index) => index !== slot),
@@ -130,14 +134,16 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const makeLead = (route: Route) => startLead(route, limit.currency)
   function edit(index: number) {
     change({active: index})
-    setFocusEditor(true)
+    setFocus('editor')
   }
   useEffect(() => {
-    if (!focusEditor || !editor.current) return
-    editor.current.focus({preventScroll: true})
-    editor.current.scrollIntoView({block: 'start'})
-    setFocusEditor(false)
-  }, [focusEditor])
+    if (!focus) return
+    const heading = focus === 'card' ? selectedCard.current : editor.current
+    if (!heading) return
+    heading.focus({preventScroll: true})
+    heading.scrollIntoView({block: 'start'})
+    setFocus(null)
+  }, [focus])
   useEffect(() => {
     if (!target) return
     if (target === 'saved') {
@@ -151,17 +157,17 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
         // Reopen exactly this saved copy without changing any open draft.
         const restored = reopenComparison(target.comparison, limit.currency)
         change({active: leads.length, leads: [...leads, restored]})
-        setFocusEditor(true)
+        setFocus('card')
       }
     } else {
       const existing = leads.findIndex(lead => lead.route.id === target.route.id)
       if (existing >= 0) {
         change({active: existing, leads: leads.map((lead, index) => index === existing
           ? {...lead, programmeOffset: target.programmeOffset} : lead)})
-        setFocusEditor(true)
+        setFocus('card')
       } else if (leads.length < 3) {
         add([{...makeLead(target.route), programmeOffset: target.programmeOffset}])
-        setFocusEditor(true)
+        setFocus('card')
       }
     }
     setTarget(null)
@@ -178,9 +184,9 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     return route && (!firm || cityFit(route, cities) === 0) ? route : undefined
   })
   const directories = [
-    useLeadAwards(leads[0], live[0], today),
-    useLeadAwards(leads[1], live[1], today),
-    useLeadAwards(leads[2], live[2], today),
+    useLeadAwards(leads[0], live[0], calendarDay(today, live[0]?.review?.timeZone)),
+    useLeadAwards(leads[1], live[1], calendarDay(today, live[1]?.review?.timeZone)),
+    useLeadAwards(leads[2], live[2], calendarDay(today, live[2]?.review?.timeZone)),
   ]
   const snapshot = live[active]
   const sourceChanges = Boolean(current && ((snapshot && routeChanged(current.route, snapshot)) || directories[active].changed))
@@ -260,7 +266,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       {saved.map(item => <div key={leadKey(item)} className={styles.saved}>
         <span>{item.route.university} · {leadTitle(item)} · {item.award?.title || copy('No award', '无奖项')}</span>
         <button type="button" disabled={leads.length >= 3 && !leads.some(lead => leadKey(lead) === leadKey(item))}
-          onClick={() => {add([item]); setFocusEditor(true)}}>{copy('Reopen', '重新打开')}</button>
+          onClick={() => {add([item]); setFocus('card')}}>{copy('Reopen', '重新打开')}</button>
         <button type="button" onClick={() => persist(item, true)}>{copy('Forget', '删除线索')}</button>
       </div>)}
     </details>}
@@ -275,7 +281,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
         )}</p>}
       {!busy && live.some((route, index) => !route && !pages[index].uncheckedPages && !pages[index].error && !pages[index].loading) &&
         <p className={styles.warning}>{copy('Some choices are outside these filters or missing from the latest results. Saved figures stay separate from new searches.', '部分选项不在当前筛选或最新结果中。已保存的费用与新搜索分开保留。')}</p>}
-      <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}/>
+      <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
+        selectedCard={selectedCard} changeNote={note => update({...current, note})}/>
       <div className={styles.editor} key={active}>
         <h3 ref={editor} tabIndex={-1}>{current.route.university} · {current.route.title}</h3>
         {snapshot && routeChanged(current.route, snapshot) && <p className={styles.warning}>
@@ -296,8 +303,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
           <input maxLength={80} placeholder={copy('e.g. September 2027', '如 2027 年 9 月')} value={current.intake}
             onChange={event => update({...switchAward(current, null), intake: event.target.value})}/></label>}
         <FundingEditor lead={current} result={result} directory={directories[active]} update={update}/>
-        <label>{copy('Why keep this lead?', '收藏理由')}
-          <input maxLength={240} value={current.note} onChange={event => update({...current, note: event.target.value})}/></label>
+        <button type="button" onClick={() => setFocus('card')}>{copy('Back to comparison and save options', '返回比较和保存选项')}</button>
         <p>{copy('Saving keeps this option, sources, estimates and note in this browser. Anyone using it can see them. Your budget stays out of the saved lead. No application starts.', '仅在此浏览器保存选项、来源、估算和备注。使用此浏览器的人都可查看。不会保存预算或启动申请。')}</p>
         <button type="button" className={styles.primary} disabled={!writable || Boolean(result.invalid.length)}
           onClick={() => persist(current, false)}>{sourceChanges ? copy('Save edits with previous sources', '保留此前来源并保存编辑') : saved.some(item => leadKey(item) === leadKey(current))

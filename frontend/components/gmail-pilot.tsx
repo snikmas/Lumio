@@ -218,10 +218,11 @@ export function GmailApplication({detail}:{detail:Detail}) {
   const [status,setStatus]=useState<Status|null>(null)
   const [error,setError]=useState('')
   const [acting,setBusy]=useState(false)
+  const [mailCheck,setMailCheck]=useState<'idle'|'checking'|'checked'>('idle')
   const [selected,setSelected]=useState<Draft|null>(null)
   const {inquiries, inquirySaves} = usePreparationDrafts()
   const [saving, setSaving] = useState(() => inquirySaves.get(app.application_id))
-  const busy = acting || Boolean(saving)
+  const busy = acting || Boolean(saving) || mailCheck === 'checking'
   const [compose, setCompose] = useState(() => inquiries.get(app.application_id) ?? blankInquiry())
   const [dirty, setDirty] = useState(() => inquiries.has(app.application_id))
   const {question, recipient, subject, body, attachments, editing} = compose
@@ -251,7 +252,21 @@ export function GmailApplication({detail}:{detail:Detail}) {
     })
     return () => {current = false}
   }, [refresh, saving])
+  async function checkSavedMail() {
+    if (busy) return
+    setMailCheck('checking')
+    setError('')
+    try {
+      await refresh()
+      setMailCheck('checked')
+    } catch (error) {
+      if (!(error instanceof ApiError)) throw error
+      setMailCheck('idle')
+      setError(copy(errorText(error), '未能读取已保存的邮件，请检查连接后重试。'))
+    }
+  }
   async function act(run:()=>Promise<unknown>) {
+    setMailCheck('idle')
     setBusy(true);setError('')
     try {await run();await refresh()} catch(error) {setError(errorText(error))}
     finally {setBusy(false)}
@@ -291,6 +306,7 @@ export function GmailApplication({detail}:{detail:Detail}) {
   }
   function startInquirySave() {
     if (inquirySaves.has(app.application_id)) return
+    setMailCheck('idle')
     setError('')
     const pending = saveInquiry()
       .catch(error => ({draft: null, error: errorText(error)}))
@@ -326,7 +342,11 @@ export function GmailApplication({detail}:{detail:Detail}) {
     <h2>{copy("University inquiry & replies", "院校咨询与回复")}</h2><p>{identity}</p>
     <p>{connectionLabel(status)}{status?.account&&` · ${status.account}`}. <a href="#settings">{copy("Manage Gmail connection", "管理 Gmail 连接")}</a></p>
     <p>{copy("You can draft locally without Gmail. Sending requires a connected account and your approval. Emailing the university does not submit your application.", "无需连接 Gmail 即可在本机起草邮件。发送前须连接账号并由你批准。咨询院校不会提交申请。")}</p>
-    <button className="outline-button" disabled={busy} onClick={()=>void act(refresh)}>{copy("Check saved mail", "查看已保存的邮件")}</button>
+    <button className="outline-button" aria-disabled={busy} onClick={()=>void checkSavedMail()}>{copy("Check saved mail", "查看已保存的邮件")}</button>
+    {mailCheck==='checking' && <p role="status">{copy('Checking saved mail…', '正在读取已保存的邮件…')}</p>}
+    {mailCheck==='checked' && view && <p role="status">{view.drafts.length || view.threads.length || view.messages.length || view.attempts.length
+      ? copy('Saved mail refreshed for this application.', '已刷新此申请的邮件记录。')
+      : copy('No mail saved for this application yet.', '此申请暂无已保存的邮件。')}</p>}
     {error&&<p role="alert">{error}</p>}
     {saving && <p role="status">{copy("Saving inquiry…", "正在保存咨询邮件…")}</p>}
     {!saving && dirty && <p role="status">{copy("Unsaved inquiry for this application. It stays in this tab until you reload or close it. Review to save a local draft.", "此申请的咨询邮件尚未保存。刷新或关闭标签页后内容会丢失。点击“核对咨询邮件”即可在本机保存草稿。")}</p>}
@@ -379,9 +399,13 @@ export function GmailApplication({detail}:{detail:Detail}) {
       {(row.monitoring==='needs_reauthorization'||row.monitoring==='stopped')&&row.account===status?.account&&<button className="outline-button" disabled={busy||status?.state!=='connected'} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:row.thread_id,application_version:app.version,confirmed_application:true})))}>Confirm reply checks for this application</button>}
       <details><summary>{copy("Technical details", "技术详情")}</summary><p>Conversation {row.thread_id}</p></details>
     </article>)}
-    <details><summary>{copy("Add an existing conversation", "添加已有会话")}</summary><p>Only add a Gmail conversation you have explicitly identified for {identity}. Lumio does not search your inbox to find it.</p>
+    <details><summary>{copy("Add an existing conversation", "添加已有会话")}</summary>
+      <p>{copy(`Only add a Gmail conversation you have explicitly identified for ${identity}. Lumio does not search your inbox to find it.`,
+        `请仅添加你已确认属于「${identity}」的 Gmail 会话。知渡不会搜索你的收件箱。`)}</p>
       <label>{copy("Gmail conversation ID", "Gmail 会话编号")}<input value={thread} onChange={event=>{setThread(event.target.value);setConfirmed(false)}}/></label>
-      <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/>I confirm this conversation belongs to {identity}, and allow its replies to be checked using {status?.account||'my connected Gmail account'}.</label>
+      <label className={styles.check}><input type="checkbox" checked={confirmed} onChange={event=>setConfirmed(event.target.checked)}/>
+        {copy(`I confirm this conversation belongs to ${identity}, and allow its replies to be checked using ${status?.account||'my connected Gmail account'}.`,
+          `我确认此会话属于「${identity}」，并允许使用${status?.account||'我已连接的 Gmail 账号'}检查此会话的回复。`)}</label>
       <button className="outline-button" disabled={busy||!confirmed||!thread} onClick={()=>void act(()=>api(`${path}/threads`, responses.GmailMailViewSchema,json({thread_id:thread,application_version:app.version,confirmed_application:true})))}>{copy("Confirm conversation", "确认会话")}</button>
     </details>
     {!!view?.associations?.some(row=>row.application_id!==app.application_id)&&<details><summary>{copy("Correct a conversation match", "更正会话关联")}</summary>

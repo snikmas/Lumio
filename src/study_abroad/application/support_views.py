@@ -217,7 +217,25 @@ class PortalReviewData(TypedDict):
 type PortalReviewResult = OperationResult[PortalReviewData]
 
 
+class TuitionWaiverView(TypedDict):
+    """One published, conditional tuition tier for this four-year degree."""
+
+    annual_tuition_cny: int
+    admission_close: str
+    admission_batches: list[str]
+    time_zone: Literal["Asia/Shanghai"] | None
+    award: str
+    award_zh: str
+    award_url: str
+    award_close: str
+    next_check: str
+    next_check_zh: str
+    terms: str
+    terms_zh: str
+
+
 class ProgrammeView(TypedDict):
+    tuition_waiver: NotRequired[TuitionWaiverView]
     intake: NotRequired[str]
     preparation_route: NotRequired[str]
     name: str

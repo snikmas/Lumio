@@ -38,6 +38,10 @@ export function readComparisons() {
   return api(path, z.array(comparisonSchema))
 }
 
+export function readComparisonCount() {
+  return api(path + '/count', z.int().nonnegative())
+}
+
 export function reopenComparison({snapshot}: SavedComparison, currency: string): Lead {
   const {route, award, intake, programmeOffset, note, estimate, estimateNeedsReview} = snapshot
   return {

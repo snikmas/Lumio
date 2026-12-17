@@ -257,7 +257,10 @@ export default function ApplicationWorkspace() {
     setMobileOpen(false)
     const changingTab=next==='申请'&&destination?.applicationTab&&destination.applicationTab!==applicationTab
     const changingRecord=next==='申请'&&destination?.applicationId&&destination.applicationId!==w.applicationId
+    const previousFocus=document.activeElement
     if(focusMain&&(next!==page||changingTab||changingRecord))requestAnimationFrame(()=>{
+      // Preserve the destination's own focus, such as a reopened funding comparison.
+      if(document.activeElement!==previousFocus&&mainRef.current?.contains(document.activeElement))return
       if(next!=='探索'&&next!=='收藏')window.scrollTo(0,0)
       mainRef.current?.focus({preventScroll:true})
     })
@@ -407,7 +410,7 @@ export default function ApplicationWorkspace() {
     <title>{t('{0} · 留学申请工作台', t(BRAND_NAME))}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
-    <aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen||(!drawerEnabled&&navigationHidden)} className={`sidebar ${mobileNavOpen?'mobile-open':''}`}>
+    {layout.ready&&<aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen||(!drawerEnabled&&navigationHidden)} className={`sidebar ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label={t("关闭导航")}><X size={20}/></button>
       <div className="ember-brand-row"><button className="brand" onClick={()=>changePage('首页')} aria-label={t("{0}首页", t(BRAND_NAME))}>
         <BookOpen size={25} aria-hidden="true"/><span>{t(BRAND_NAME)}</span>
@@ -429,7 +432,7 @@ export default function ApplicationWorkspace() {
           onClick={()=>changePage('设置')}><Settings2 size={16}/>{english?'Settings':'设置'}</button>
       </div>
       {!drawerEnabled&&!navigationHidden&&<WorkspaceNavigationResize {...layout.navigation} english={english}/>}
-    </aside>
+    </aside>}
     <main data-page={page} ref={mainRef} tabIndex={-1} aria-label={t(page)} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={revealMainFocus} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
       <header className="topbar">
         {!layout.tablet&&navigationHidden&&<button className="ember-nav-reopen" aria-label={sidebarAction} title={sidebarAction}

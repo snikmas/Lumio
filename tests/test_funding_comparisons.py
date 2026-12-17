@@ -86,6 +86,7 @@ def test_explicit_save_reopens_on_another_client_in_restored_workspace_and_wren(
     rt = runtime(workspace)
     with client(rt) as browser:
         assert browser.get(PATH).json()["data"] == []
+        assert browser.get(PATH + "/count").json() == {"ok": True, "data": 0}
         payload = {"snapshot": comparison()}
         saved = browser.post(PATH, json=payload).json()["data"]
         assert browser.post(PATH, json=payload).json()["data"] == saved
@@ -100,6 +101,7 @@ def test_explicit_save_reopens_on_another_client_in_restored_workspace_and_wren(
         assert rt.applications.list() == []
     with client(runtime(workspace)) as second:
         assert second.get(PATH).json()["data"] == [saved]
+        assert second.get(PATH + "/count").json() == {"ok": True, "data": 1}
         for change in [comparison("Beijing"), comparison(award="Second Award")]:
             assert second.post(PATH, json={"snapshot": change}).status_code == 200
         assert len(second.get(PATH).json()["data"]) == 3
@@ -111,6 +113,7 @@ def test_explicit_save_reopens_on_another_client_in_restored_workspace_and_wren(
     with client(fresh) as browser:
         records = browser.get(PATH).json()["data"]
         assert saved in records
+        assert browser.get(PATH + "/count").json() == {"ok": True, "data": 3}
     chat = fresh.create()["session_id"]
     data = send(
         fresh, chat, "Find my comparison", "list_saved_catalogue", {"scope": "funding_comparisons"}
@@ -147,6 +150,7 @@ def test_each_private_field_requires_its_own_choice(
             PATH, json={"snapshot": snapshot, "includeCosts": costs, "includeNote": note}
         )
         assert response.status_code == 200, response.text
+        assert browser.get(PATH + "/count").json() == {"ok": True, "data": 1}
         saved = browser.get(PATH).json()["data"][0]["snapshot"]
         assert saved["estimate"] == snapshot.get("estimate")
         assert saved["note"] == snapshot.get("note")
@@ -241,3 +245,48 @@ def test_offline_comparison_recall(
         assert sample["nextCheck"] in answer
         assert "HIDDEN-DETAIL" not in str(messages) and "45000" not in answer
         assert '"45000"' not in messages[-2]["text"]
+
+
+def test_reviewed_batches_round_trip_without_estimates_or_changing_legacy_ids(
+    tmp_path: Path,
+) -> None:
+    from hashlib import sha256
+
+    from study_abroad.domain.funding_comparison import FundingSnapshot
+
+    older = FundingSnapshot.model_validate(comparison())
+    canonical = older.model_dump(mode="json")
+    assert "review" not in canonical["route"]
+    assert (
+        older.identity()
+        == sha256(json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    )
+
+    snapshot = comparison()
+    route = json_object(snapshot["route"])
+    route["intake"] = snapshot["intake"]
+    key = json.loads(str(route["id"]))
+    key[5] = snapshot["intake"]
+    route["id"] = json.dumps(key)
+    facts: JsonObject = {
+        "course": route["url"],
+        "awardUrl": "https://school.example.invalid/award",
+        "alternateName": "科学",
+        "awardZh": "奖学金",
+        "nextCheck": "Check places",
+        "nextCheckZh": "确认名额",
+        "terms": "Confirm the room type",
+        "termsZh": "核实房型",
+        "timeZone": "Asia/Shanghai",
+        "batches": ["2026-12-31", "2027-03-01"],
+    }
+    route["review"] = facts
+    snapshot["route"] = route
+    with client(runtime(tmp_path)) as browser:
+        saved = browser.post(PATH, json={"snapshot": snapshot})
+        assert saved.status_code == 200
+        assert browser.get(PATH).json()["data"][0]["snapshot"]["route"]["review"] == facts
+        for invalid in (["2026-12-31", "2026-12-31"], ["2027-03-02"], ["2026-02-29"], [""]):
+            facts["batches"] = invalid
+            assert browser.post(PATH, json={"snapshot": snapshot}).status_code == 422
+        assert len(browser.get(PATH).json()["data"]) == 1

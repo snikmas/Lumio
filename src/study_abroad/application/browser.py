@@ -42,11 +42,13 @@ from study_abroad.application.errors import (
     RecordNotFound,
     WorkflowConflict,
 )
+from study_abroad.application.hit_portal_route import matches_route as matches_hit_route
 from study_abroad.application.home_journey import application_journey
 from study_abroad.application.local_changes import LocalReview, review_card, review_local_change
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.profile import BrowserProfile, read_profile
 from study_abroad.application.workflow import deadline_source_needs_review
+from study_abroad.domain.portal_pilot import PortalPreparation
 from study_abroad.domain.workflow import Document, PreparationRecord, Submission
 from study_abroad.infrastructure.browser_actions import BrowserActions
 from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
@@ -299,6 +301,11 @@ class BrowserWorkspace:
 
                     manual_reviews = application_reviews(tx, app.application_id)
                     journey = application_journey(service, tx, app, state)
+                    # Even after a target change, retained handoffs may need reconciliation.
+                    show_hit_portal = matches_hit_route(app) or (
+                        tx.maybe("portal_preparation", app.application_id, PortalPreparation)
+                        is not None
+                    )
                     docs = [
                         self.document_view(tx.get("document", d, Document))
                         for d in state.document_ids
@@ -310,6 +317,7 @@ class BrowserWorkspace:
                         "journey": journey,
                         "documents": docs,
                         "manual_reviews": manual_reviews,
+                        "show_hit_portal": show_hit_portal,
                         "profile_snapshot": (
                             state.profile_snapshot.model_dump(mode="json")
                             if state.profile_snapshot

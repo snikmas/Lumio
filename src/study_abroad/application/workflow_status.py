@@ -56,7 +56,7 @@ def application_status(
     status.unknowns = list(dict.fromkeys([*status.unknowns, *readiness.unknowns]))
     next_action = app.draft.next_action
     owner = ActionOwner.APPLICANT
-    reason = "Derived from the durable preparation state."
+    reason = "Based on your saved progress."
     blocker = status.blockers[0] if status.blockers else None
     if journey.stage == "result":
         status.progress = "An application result is recorded."
@@ -86,21 +86,21 @@ def application_status(
         )
         blocker = None
     elif state.paused:
-        description = "Resume this paused application before starting preparation work."
+        description = "Resume your application."
     elif state.refresh_error:
-        description = "Recheck the official source or provide an allowed excerpt for human review."
+        description = "Recheck the official source or share an excerpt with permission."
     elif not unresolved_target and has_requested_intake_evidence_task(app.draft):
         description = next_action.description
         owner = next_action.owner
         reason = next_action.reason
     elif not app.draft.target.has_core_identity or unresolved_target:
-        description = "Resolve the consequential target choice before route-specific preparation."
+        description = "Confirm your programme and intake."
     elif self._sources_stale(app.draft):
-        description = "Refresh the source requirements before continuing preparation."
+        description = "Recheck the university’s requirements."
     elif status.blockers:
-        description = "Review the listed source gaps and missing evidence with the applicant."
+        description = "Check the missing requirements and evidence."
     else:
-        description = "Review the current application package and applicant-owned actions."
+        description = "Review your documents and remaining steps."
     status.next_action = NextAction(
         action_id=app.draft.next_action.action_id,
         description=description,

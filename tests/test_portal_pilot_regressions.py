@@ -248,6 +248,36 @@ def test_older_unknown_cannot_overwrite_newer_reported_submission(service):
         save(service, app)
 
 
+def test_detail_shows_hit_only_for_supported_routes_or_saved_portal_records(tmp_path, draft):
+    browser = BrowserWorkspace(runtime(tmp_path / "portal-visibility"))
+    with browser.workflow(initialize=True) as workflow:
+        workflow.clock = lambda: NOW
+        other = workflow.save_application(draft)
+        app, _ = start(PortalPilot(workflow))
+        unbound = workflow.save_application(hit.named_draft("admission"))
+        assert not PortalPilot(workflow).view(unbound)["available"]
+    assert browser.application_detail(str(other))["show_hit_portal"] is False
+    assert browser.application_detail(str(app))["show_hit_portal"] is True
+    assert browser.application_detail(str(unbound))["show_hit_portal"] is True
+
+    with browser.workflow() as workflow:
+        workflow.clock = lambda: NOW
+        service = PortalPilot(workflow)
+        approved(service, app)
+        review(service, app, "handoff")
+        report(service, app, "outcome_unknown")
+        with service.records.transaction() as tx:
+            current = tx.application(app)
+            updated = current.draft.model_copy(deep=True)
+            updated.target = ProgrammeTarget.model_validate(
+                {**updated.target.model_dump(), "intake": "2028"}
+            )
+            tx.save_preparation(tx.preparation(app), current.version, updated)
+        assert not hit.matches_route(workflow.get_application(app))
+        assert service.view(app)["pending_steps"]
+    assert browser.application_detail(str(app))["show_hit_portal"] is True
+
+
 def test_historical_operation_remains_reportable_after_target_edit_and_archive(service):
     app, _ = start(service)
     approved(service, app)

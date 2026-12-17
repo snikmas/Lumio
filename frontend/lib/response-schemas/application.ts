@@ -151,6 +151,7 @@ export const ManualReviewReceiptSchema = z.object({
 })
 
 export const DetailSchema = z.object({
+  show_hit_portal: z.boolean().optional(),
   journey: ApplicationJourneySchema.optional(),
   manual_reviews: z.array(ManualReviewReceiptSchema).optional(),
   application: ApplicationSchema,

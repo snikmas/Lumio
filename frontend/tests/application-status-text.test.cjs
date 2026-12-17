@@ -7,7 +7,7 @@ const {applicationStatusText, applicationIssues, preparationStateText} = require
 global.document = {documentElement: {lang: 'zh-CN'}}
 
 test('generated readiness messages are Chinese while requirement quotations and unknown text stay intact', () => {
-  assert.equal(applicationStatusText('Review the listed source gaps and missing evidence with the applicant.'), '请逐项核对下方待处理事项，补充缺少的来源或材料。')
+  assert.equal(applicationStatusText('Review the listed source gaps and missing evidence with the applicant.'), '请核对缺少的申请要求和证明材料。')
   assert.equal(applicationStatusText('Requirement evidence needs review: IELTS overall 7.0'), '以下要求的来源待核对：IELTS overall 7.0')
   assert.equal(applicationStatusText('Saved preparation; 1 of 2 supplied initial requirements have supported evidence. Applicant fulfilment and submission readiness are unassessed.'), '已保存准备记录，2 项初步要求中有 1 项具备来源支持。尚未确认材料是否满足要求，也未确认可以提交。')
   assert.equal(applicationStatusText('Applicants must provide an official transcript.'), 'Applicants must provide an official transcript.')
@@ -39,6 +39,32 @@ test('saved and new HIT records distinguish applying, holding and accepting awar
     assert.equal(applicationStatusText(legacy), current)
     assert.equal(applicationStatusText(current), current)
     assert.equal(applicationStatusText('Source says ' + legacy), 'Source says ' + legacy)
+  } finally {
+    global.document.documentElement.lang = 'zh-CN'
+  }
+})
+
+test('new and retained preparation messages agree in both languages', () => {
+  const cases = [
+    ['Resume this paused application before starting preparation work.', 'Resume your application.', '请先恢复已暂停的申请。'],
+    ['Recheck the official source or provide an allowed excerpt for human review.', 'Recheck the official source or share an excerpt with permission.', '请重新核对官网，或提供允许分享的原文。'],
+    ['Resolve the consequential target choice before route-specific preparation.', 'Confirm your programme and intake.', '请确认申请项目和入学时间。'],
+    ['Refresh the source requirements before continuing preparation.', 'Recheck the university’s requirements.', '请重新核对学校的申请要求。'],
+    ['Review the listed source gaps and missing evidence with the applicant.', 'Check the missing requirements and evidence.', '请核对缺少的申请要求和证明材料。'],
+    ['Review the current application package and applicant-owned actions.', 'Review your documents and remaining steps.', '请检查申请材料和待办事项。'],
+    ['The source checklist is partial; completeness has not been established.', 'This checklist may be incomplete.', '这份清单可能不完整。'],
+    ['Derived from the durable preparation state.', 'Based on your saved progress.', '根据已保存的申请进展。'],
+  ]
+  for (const [previous, current, chinese] of cases) {
+    assert.equal(applicationStatusText(previous), chinese)
+    assert.equal(applicationStatusText(current), chinese)
+  }
+  global.document.documentElement.lang = 'en'
+  try {
+    for (const [previous, current] of cases) {
+      assert.equal(applicationStatusText(previous), current)
+      assert.equal(applicationStatusText(current), current)
+    }
   } finally {
     global.document.documentElement.lang = 'zh-CN'
   }

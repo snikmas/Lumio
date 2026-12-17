@@ -2,7 +2,7 @@ import {localDay} from './calendar-day'
 import type {HomeJourneyApplication} from './home-journey'
 import type {ResponseOf, PlanItemSchema} from './response-schemas'
 import {z} from 'zod/v4'
-import {applicationStatusText} from './application-status-text'
+import {applicationStatusText, currentNotice} from './application-status-text'
 import {currentLanguage} from './language'
 
 export type HomePlan = ResponseOf<typeof PlanItemSchema>
@@ -65,11 +65,11 @@ export function homeSubmission(submission: HomeJourneyApplication['submission'])
 
 // Only shorten known plan prompts. Applicant tasks and official requirements keep their wording.
 const planTitles = new Map<string,LocalizedText>([
-  ['Refresh the source requirements before continuing preparation.', ['Check the official requirements','核对官方申请要求']],
-  ['Resolve the consequential target choice before route-specific preparation.', ['Confirm your application details','确认申请信息']],
-  ['Resume this paused application before starting preparation work.', ['Resume your application','恢复申请']],
-  ['Review the listed source gaps and missing evidence with the applicant.', ['Review missing sources and evidence','核对缺少的来源和材料']],
-  ['Review the current application package and applicant-owned actions.', ['Review your application and next steps','检查申请和后续步骤']],
+  ['Recheck the university’s requirements.', ['Check the official requirements','核对官方申请要求']],
+  ['Confirm your programme and intake.', ['Confirm your programme and intake','确认申请项目和入学时间']],
+  ['Resume your application.', ['Resume your application','恢复申请']],
+  ['Check the missing requirements and evidence.', ['Review missing sources and evidence','核对缺少的来源和材料']],
+  ['Review your documents and remaining steps.', ['Review your documents and remaining steps','检查申请材料和待办事项']],
   ['Follow up with the institution on the recorded date.', ['Follow up on the scheduled date','按计划联系学校']],
   ['Check the institution application portal for an update.', ['Check your application portal','查看学校申请系统的最新进展']],
 ])
@@ -102,9 +102,8 @@ export function homeNextAction(app: HomeJourneyApplication, plan: HomePlan | und
   if (plan) {
     const {description,blocker,reason} = plan.next_action
     const detail = blocker ?? reason
-    const title = planTitles.get(description)
+    const title = planTitles.get(currentNotice(description))
     const explanation = en && detail === 'Initial requirements have not been established.' ? 'No requirements confirmed yet.'
-      : !en && detail === 'Derived from the durable preparation state.' ? '根据已保存的申请进展生成。'
       : applicationStatusText(detail)
     return action(title ? title[en ? 0 : 1] : applicationStatusText(description), explanation)
   }

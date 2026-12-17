@@ -622,7 +622,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
                 profile.fields.destination_choices == null ? null : value)}/></div>
             <div data-profile-field="profile-intake">
               <IntakePicker previous={originalIntake || undefined} value={fields.intake_choice} onChange={value => updateDraft({
-                intake_choice: value, intake_goal: value.kind ? fields.intake_goal : '',
+                intake_choice: value, intake_goal: value.kind ? fields.intake_goal : originalIntake ?? '',
               })}
                 error={errors.intake_choice}/>
               {originalIntake && !fields.intake_choice.kind && <div className={styles.legacy}>

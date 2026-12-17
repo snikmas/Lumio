@@ -86,6 +86,7 @@ def test_explicit_save_reopens_on_another_client_in_restored_workspace_and_wren(
     rt = runtime(workspace)
     with client(rt) as browser:
         assert browser.get(PATH).json()["data"] == []
+        assert browser.get(PATH + "/dates").json()["data"] == []
         assert browser.get(PATH + "/count").json() == {"ok": True, "data": 0}
         payload = {"snapshot": comparison()}
         saved = browser.post(PATH, json=payload).json()["data"]
@@ -156,6 +157,53 @@ def test_each_private_field_requires_its_own_choice(
         assert saved["note"] == snapshot.get("note")
 
 
+def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path: Path) -> None:
+    snapshot = comparison()
+    route = json_object(snapshot["route"])
+    route["intake"] = snapshot["intake"]
+    route["id"] = json.dumps(
+        [
+            "college",
+            None,
+            "Science",
+            "bachelor",
+            "Shanghai",
+            route["intake"],
+            "directory",
+            route["url"],
+        ]
+    )
+    route["review"] = {
+        "course": route["url"],
+        "awardUrl": "https://school.example.invalid/award",
+        "alternateName": "理学",
+        "awardZh": "学费减免",
+        "nextCheck": "Check application dates",
+        "nextCheckZh": "核实申请日期",
+        "terms": "Competitive",
+        "termsZh": "竞争评选",
+        "timeZone": "Asia/Shanghai",
+        "batches": ["2026-12-31", "2027-02-28"],
+    }
+    snapshot["route"] = route
+    snapshot["award"] = None
+    with client(runtime(tmp_path)) as browser:
+        saved = browser.post(PATH, json={"snapshot": snapshot}).json()["data"]
+        assert browser.get(PATH + "/dates").json()["data"] == [
+            {
+                "comparison_id": saved["comparison_id"],
+                "university": "College A",
+                "title": "Science",
+                "intake": "September 2027",
+                "award": None,
+                "admission": "2027-03-01",
+                "funding": None,
+                "batches": ["2026-12-31", "2027-02-28"],
+                "time_zone": "Asia/Shanghai",
+            }
+        ]
+
+
 def test_wren_does_not_receive_private_workspace_fields(tmp_path: Path) -> None:
     rt = runtime(tmp_path)
     with client(rt) as browser:
@@ -168,6 +216,19 @@ def test_wren_does_not_receive_private_workspace_fields(tmp_path: Path) -> None:
             PATH, json={"snapshot": snapshot, "includeNote": True, "includeCosts": True}
         )
         assert saved.status_code == 200
+        assert browser.get(PATH + "/dates").json()["data"] == [
+            {
+                "comparison_id": saved.json()["data"]["comparison_id"],
+                "university": "College A",
+                "title": "Science",
+                "intake": "September 2027",
+                "award": "University Award",
+                "admission": "2027-03-01",
+                "funding": "2027-02-01",
+                "batches": None,
+                "time_zone": None,
+            }
+        ]
     chat = rt.create()["session_id"]
     result = send(
         rt,
@@ -290,3 +351,42 @@ def test_reviewed_batches_round_trip_without_estimates_or_changing_legacy_ids(
             facts["batches"] = invalid
             assert browser.post(PATH, json={"snapshot": snapshot}).status_code == 422
         assert len(browser.get(PATH).json()["data"]) == 1
+
+
+def test_comparison_source_clocks_survive_reload_and_home_projection(tmp_path: Path) -> None:
+    snapshot = comparison()
+    admission: JsonObject = {"time": "12:00:00", "timezone": "Asia/Shanghai"}
+    funding: JsonObject = {"time": "08:30", "timezone": "CET"}
+    snapshot["route"] = {**json_object(snapshot["route"]), "closing": admission}
+    snapshot["award"] = {**json_object(snapshot["award"]), "closing": funding}
+    snapshot["note"] = "Private note"
+    snapshot["estimate"] = estimate()
+    with client(runtime(tmp_path)) as browser:
+        saved = browser.post(
+            PATH, json={"snapshot": snapshot, "includeCosts": True, "includeNote": True}
+        )
+        assert saved.status_code == 200
+        for invalid in [
+            {"time": "24:00", "timezone": "UTC"},
+            {"time": "15:30:72", "timezone": "UTC"},
+            {"time": None, "timezone": None},
+            {"time": "11:30", "timezone": "UTC", "note": "private"},
+        ]:
+            bad = {**json_object(snapshot["route"]), "closing": invalid}
+            body = {**snapshot, "route": bad}
+            assert (
+                browser.post(
+                    PATH, json={"snapshot": body, "includeCosts": True, "includeNote": True}
+                ).status_code
+                == 422
+            )
+    with client(runtime(tmp_path)) as browser:
+        saved_item = browser.get(PATH).json()["data"][0]
+        assert saved_item == saved.json()["data"]
+        assert saved_item["snapshot"]["route"]["closing"] == admission
+        assert saved_item["snapshot"]["award"]["closing"] == funding
+        dates = browser.get(PATH + "/dates").json()["data"]
+        assert len(dates) == 1
+        assert dates[0]["admission_clock"] == admission
+        assert dates[0]["funding_clock"] == funding
+        assert "Private note" not in str(dates) and "45000" not in str(dates)

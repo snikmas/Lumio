@@ -67,6 +67,7 @@ class ApplicationPlan(TypedDict):
     scholarship_name: str | None
     journey: JsonObject
     deadline: str | None
+    provisional_date: str | None
     deadline_timezone: str | None
     deadline_passed: bool
     deadline_needs_review: bool
@@ -79,6 +80,8 @@ class ApplicationPlan(TypedDict):
 class ApplicationDetail(TypedDict):
     application: JsonObject
     show_hit_portal: bool
+    hit_admission_language: str | None
+    linked_application_id: str | None
     status: JsonObject
     journey: JsonObject
     documents: list[DocumentView]

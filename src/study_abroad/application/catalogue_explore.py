@@ -26,6 +26,7 @@ from study_abroad.application.catalogue_matching import (
     COUNTRIES,
     SUBJECTS,
     UNIVERSITY_ALIASES,
+    city_query,
     city_terms,
     contains_search_terms,
     country_key,
@@ -757,6 +758,7 @@ def explore(
     award_filters: AwardFilters | None = None,
 ) -> ExploreResult:
     destination = country or ""
+    query = city_query(query)
     failures: list[CatalogueSourceFailure] = []
     if tab == "universities":
         universities, facets = _university_results(

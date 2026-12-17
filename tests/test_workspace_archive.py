@@ -94,6 +94,19 @@ def rewrite(path, *, modify=None, extra=None):
             output.writestr(*extra)
 
 
+def replace_archive_database(archive, database, name="applications.sqlite3"):
+    """Preserve the manifest checksum when testing validation beyond the byte level."""
+
+    def replace(entries):
+        data = database.read_bytes()
+        entries[name] = data
+        manifest = json.loads(entries["manifest.json"])
+        manifest["files"][name].update(size=len(data), sha256=hashlib.sha256(data).hexdigest())
+        entries["manifest.json"] = json.dumps(manifest).encode()
+
+    rewrite(archive, modify=replace)
+
+
 def test_offline_acknowledgement_and_launcher_lock_are_required(tmp_path):
     source = workspace(tmp_path / "source")
     with pytest.raises(ArchiveError, match="ALL Lumio"):

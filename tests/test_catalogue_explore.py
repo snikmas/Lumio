@@ -312,6 +312,19 @@ def test_explore_route_uses_shipped_directories(tmp_path):
         found = read(tab="universities", query="Aalto University")["items"][0]["university"]
         assert found["scholarship_directory_count"] == aalto["scholarship_directory_count"] > 0
         assert found["programme_directory_count"] == aalto["programme_directory_count"] > 0
+        for city, alias in (("Espoo", "埃斯波"), ("Boston", "波士顿")):
+            for tab in ("universities", "scholarships"):
+                original = read(tab=tab, query=city, limit=100)
+                translated = read(tab=tab, query=alias, limit=100)
+                assert original["total"] == translated["total"] > 0
+                assert original["items"] == translated["items"]
+                if tab == "universities":
+                    assert any(row["university"]["city"] == city for row in translated["items"])
+                    assert any(
+                        not programme["campus"]
+                        for group in translated["items"]
+                        for programme in group["matching_programmes"]
+                    )
         uppsala = read(tab="universities", query="Palaeobiology PANGEA", degree="master")
         assert uppsala["total"] == 1
         university = uppsala["items"][0]

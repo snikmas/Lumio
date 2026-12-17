@@ -5,7 +5,7 @@ from threading import Barrier
 
 import httpx
 import pytest
-from test_gmail_pilot import approved, body, connected, grant, review
+from test_gmail_pilot import approved, body, connected, connection_scope, grant, review
 
 from study_abroad.application.gmail_records import MailAttempt, MailDraft
 from study_abroad.infrastructure.gmail_provider import GmailError, GoogleGmail
@@ -104,7 +104,10 @@ def test_real_adapter_never_retries_a_possible_send_and_absence_cannot_unlock_it
     assert pilot.send(app_id, row["draft_id"], review(row))["state"] == "outcome_unknown"
     assert calls == [("POST", "/gmail/v1/users/me/messages/send")]
     if failure != 401:
-        assert pilot.reconcile(app_id, row["draft_id"])["state"] == "outcome_unknown"
+        assert (
+            pilot.reconcile(app_id, row["draft_id"], connection_scope(pilot))["state"]
+            == "outcome_unknown"
+        )
     with pytest.raises(GmailError):
         pilot.approve(app_id, row["draft_id"], review(row))
     assert sum(method == "POST" for method, _ in calls) == 1

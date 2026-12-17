@@ -23,6 +23,10 @@ from study_abroad.infrastructure.private_files import (
 _receipt = TypeAdapter(ActionReceipt)
 
 
+def action_fingerprint(payload: JsonObject) -> str:
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
 class BrowserActions:
     def __init__(self, workspace: Path) -> None:
         self.path = workspace / "browser-actions.sqlite3"
@@ -55,12 +59,12 @@ class BrowserActions:
             return self._perform(action_id, scope, operation, payload, execute, recover_pending)
 
     @contextmanager
-    def claim(self, action_id: str) -> Iterator[None]:
+    def claim(self, action_id: str, *, wait: bool = False) -> Iterator[None]:
         directory = private_directory(self.path.parent / ".browser-action-locks")
         path = private_file(directory / (hashlib.sha256(action_id.encode()).hexdigest() + ".lock"))
         with path.open("r+b") as lock:
             try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                fcntl.flock(lock, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise ChatError(
                     "outcome_unknown", "This request is still executing; inspect its saved state."
@@ -113,7 +117,7 @@ class BrowserActions:
         execute: Callable[[], JsonObject],
         recover_pending: bool,
     ) -> JsonObject:
-        digest = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+        digest = action_fingerprint(payload)
         with self.connection() as db:
             db.execute("BEGIN IMMEDIATE")
             old = db.execute("SELECT * FROM actions WHERE id=?", (action_id,)).fetchone()

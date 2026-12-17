@@ -153,7 +153,12 @@ class MailThread(TypedDict):
     application_label: NotRequired[str]
 
 
-class AssociationCorrection(TypedDict):
+class ConnectionScope(TypedDict):
+    account: str
+    generation: str
+
+
+class AssociationCorrection(ConnectionScope):
     confirmed: bool
     thread_id: str
     new_application_version: int

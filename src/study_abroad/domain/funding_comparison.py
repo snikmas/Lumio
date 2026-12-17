@@ -60,13 +60,33 @@ def _public_source(value: str) -> str:
 type SourceURL = Annotated[str, Field(max_length=4096), AfterValidator(_public_source)]
 
 
+class ClosingClock(_Snapshot):
+    time: str | None = Field(
+        pattern=r"^(?:[01][0-9]|2[0-3]):[0-5][0-9](?::[0-5][0-9](?:\.[0-9]{1,6})?)?$"
+    )
+    timezone: str | None = Field(max_length=128, pattern=r"\S")
+
+    @model_validator(mode="after")
+    def has_source_detail(self) -> Self:
+        if self.time is None and self.timezone is None:
+            raise ValueError("A closing clock needs a published time or time zone.")
+        return self
+
+
 class _Source(_Snapshot):
     id: str = Field(min_length=1, max_length=16000)
     title: Name
     url: SourceURL
     checked: CalendarDate
     deadline: CalendarDate
+    closing: ClosingClock | None = Field(default=None, exclude_if=lambda value: value is None)
     terms: list[Annotated[str, Field(max_length=8000)]] = Field(max_length=150)
+
+    @model_validator(mode="after")
+    def dated_clock(self) -> Self:
+        if self.closing is not None and not self.deadline:
+            raise ValueError("Closing time requires a dated deadline.")
+        return self
 
 
 class AwardSnapshot(_Source):

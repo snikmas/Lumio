@@ -16,6 +16,7 @@ from study_abroad.application import gmail_inbox as _inbox
 from study_abroad.application import gmail_threads as _threads
 from study_abroad.application.gmail_records import (
     AssociationCorrection,
+    ConnectionScope,
     DispatchScope,
     DraftReview,
     InquiryBody,
@@ -257,15 +258,22 @@ class GmailPilot:
     def _raw(row: MailDraft, contents: list[bytes]) -> bytes:
         return _drafts._raw(row, contents)
 
-    def send(self, app_id: str, identifier: str, expected: DraftReview) -> MailAttempt:
-        return _delivery.send(self, app_id, identifier, expected)
+    def send(
+        self,
+        app_id: str,
+        identifier: str,
+        expected: DraftReview,
+        *,
+        acknowledged: tuple[str, ...] = (),
+    ) -> MailAttempt:
+        return _delivery.send(self, app_id, identifier, expected, acknowledged)
 
     @staticmethod
     def _signature(raw: bytes) -> str:
         return _delivery._signature(raw)
 
-    def reconcile(self, app_id: str, identifier: str) -> MailAttempt:
-        return _delivery.reconcile(self, app_id, identifier)
+    def reconcile(self, app_id: str, identifier: str, scope: ConnectionScope) -> MailAttempt:
+        return _delivery.reconcile(self, app_id, identifier, scope)
 
     @staticmethod
     def _label(tx: MailTx, app_id: str) -> str:
@@ -292,9 +300,9 @@ class GmailPilot:
         return _threads._current_thread(self, tx, key, row, meta)
 
     def authorize_thread(
-        self, app_id: str, thread_id: str, version: int | None, confirmed: bool
+        self, app_id: str, thread_id: str, version: int, confirmed: bool, scope: ConnectionScope
     ) -> JsonObject:
-        return _threads.authorize_thread(self, app_id, thread_id, version, confirmed)
+        return _threads.authorize_thread(self, app_id, thread_id, version, confirmed, scope)
 
     def correct_association(self, app_id: str, body: AssociationCorrection) -> JsonObject:
         return _threads.correct_association(self, app_id, body)
@@ -317,8 +325,8 @@ class GmailPilot:
     def mark_read(self, identifier: str) -> list[MailMessage]:
         return _inbox.mark_read(self, identifier)
 
-    def poll(self) -> None:
-        return _inbox.poll(self)
+    def poll(self, scope: ConnectionScope | None = None) -> None:
+        return _inbox.poll(self, scope)
 
     def _poll_thread(self, key: str, row: MailThread, meta: MailConnection) -> None:
         return _inbox._poll_thread(self, key, row, meta)

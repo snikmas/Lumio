@@ -4,7 +4,15 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
-from test_gmail_pilot import approved, body, connected, grant, review, synthetic_http
+from test_gmail_pilot import (
+    approved,
+    body,
+    connected,
+    connection_scope,
+    grant,
+    review,
+    synthetic_http,
+)
 
 from study_abroad.api.gmail import gmail_lifespan
 from study_abroad.application.gmail import GmailPilot
@@ -33,11 +41,11 @@ def test_revocable_approval_and_stopped_thread_require_explicit_resume(tmp_path)
     pilot.revoke_approval(app_id, row["draft_id"], review(row))
     with pytest.raises(GmailError):
         pilot.send(app_id, row["draft_id"], review(row))
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     pilot.stop_thread(app_id, "authorized")
     pilot.poll()
     assert provider.reads == []
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     pilot.poll()
     assert provider.reads == ["authorized"]
 
@@ -125,7 +133,7 @@ def test_interrupted_secure_store_provisioning_remains_disconnectable(tmp_path, 
 def test_fair_bounded_polling_does_not_depend_on_wall_clock_progress(tmp_path):
     _, app_id, pilot, provider, _, _ = connected(tmp_path)
     for index in range(6):
-        pilot.authorize_thread(app_id, f"thread{index}", 1, True)
+        pilot.authorize_thread(app_id, f"thread{index}", 1, True, connection_scope(pilot))
     for _ in range(3):
         pilot.poll()
     assert len(provider.reads) == 12

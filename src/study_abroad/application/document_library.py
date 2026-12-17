@@ -100,7 +100,7 @@ class DocumentLibrary:
             f"documents:{identifier}",
             "display_name",
             {"display_name": display_name, "expected_metadata_version": expected_version},
-            edit,
+            lambda: self._apply(str(action_id), edit),
         )
 
     def save_export(
@@ -112,7 +112,28 @@ class DocumentLibrary:
     ) -> DocumentMutation:
         identifier = export_document_id(draft_id, version, format)
 
-        def save(service: WorkflowService, tx: WorkflowTransaction) -> DocumentRow:
+        def prepare_and_save() -> DocumentMutation:
+            # Independent requests for the same immutable rendition share one render.
+            # The action lock stays nonblocking for duplicate requests from the same tab.
+            with self.workspace.actions.claim(f"export:{identifier}", wait=True):
+                with (
+                    self.workspace.workflow(initialize=True) as service,
+                    service.records.transaction(write=False) as tx,
+                ):
+                    existing = tx.maybe("document", identifier, Document)
+                content = None
+                if existing is None:
+                    if not self.writing.path.exists():
+                        raise ChatError("writing_not_found", "This saved draft was not found.")
+                    saved = self.writing.version(draft_id, version)
+                    content = render_revision(saved, format)
+                    if not isinstance(content, bytes) or not 0 < len(content) <= MAX_BYTES:
+                        raise ValueError("The generated export is empty or exceeds the file limit.")
+                return self._apply(str(action_id), lambda service, tx: save(service, tx, content))
+
+        def save(
+            service: WorkflowService, tx: WorkflowTransaction, content: bytes | None
+        ) -> DocumentRow:
             document = tx.maybe("document", identifier, Document)
             if document is not None:
                 if (document.draft_id, document.draft_version, document.format) != (
@@ -123,12 +144,8 @@ class DocumentLibrary:
                     raise ValueError("The fixed export identity does not match the saved record.")
                 service.documents.verify(document)
             else:
-                if not self.writing.path.exists():
-                    raise ChatError("writing_not_found", "This saved draft was not found.")
-                saved = self.writing.version(draft_id, version)
-                content = render_revision(saved, format)
-                if not isinstance(content, bytes) or not 0 < len(content) <= MAX_BYTES:
-                    raise ValueError("The generated export is empty or exceeds the file limit.")
+                if content is None:
+                    raise ApplicationStorageError("The saved export disappeared. Reload it first.")
                 document = Document(
                     document_id=identifier,
                     filename=export_filename(draft_id, version, format),
@@ -151,8 +168,7 @@ class DocumentLibrary:
             f"writing:{draft_id}",
             "save_export",
             {"version": version, "format": format},
-            save,
-            initialize=True,
+            prepare_and_save,
         )
 
     def _mutation(
@@ -161,18 +177,14 @@ class DocumentLibrary:
         scope: str,
         operation: str,
         payload: JsonObject,
-        execute: Callable[[WorkflowService, WorkflowTransaction], DocumentRow],
-        *,
-        initialize: bool = False,
+        execute: Callable[[], DocumentMutation],
     ) -> DocumentMutation:
         """Resume a pending browser action whose document write is safe to replay."""
         action_id = str(action_id)
 
         def run() -> JsonObject:
             try:
-                if not initialize and not self.workspace.applications.path.exists():
-                    raise RecordNotFound("The document was not found.")
-                return json_object(self._apply(action_id, execute, initialize=initialize))
+                return json_object(execute())
             except ChatError as error:
                 if error.code in {"writing_storage_error", "writing_export_unavailable"}:
                     raise  # The same intent can resume after the local failure is resolved.
@@ -193,11 +205,11 @@ class DocumentLibrary:
         self,
         action_id: str,
         execute: Callable[[WorkflowService, WorkflowTransaction], DocumentRow],
-        *,
-        initialize: bool,
     ) -> DocumentMutation:
+        if not self.workspace.applications.path.exists():
+            raise RecordNotFound("The document was not found.")
         with (
-            self.workspace.workflow(initialize=initialize) as service,
+            self.workspace.workflow() as service,
             service.records.transaction() as tx,
         ):
             db = tx.session.connection()

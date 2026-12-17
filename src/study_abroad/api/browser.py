@@ -203,7 +203,9 @@ class ApplyProfileSnapshot(ConfirmedInput):
 def response(result: Mapping[str, object]) -> JSONResponse:
     code = error_code(result)
     status = (
-        404
+        503
+        if code == "storage_busy"
+        else 404
         if code
         in {
             "action_not_found",

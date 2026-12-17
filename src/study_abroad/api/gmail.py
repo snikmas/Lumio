@@ -60,13 +60,22 @@ class Review(Input):
     revision: int = Field(ge=1, strict=True)
 
 
-class Association(Input):
+class SendRequest(Review):
+    acknowledged: list[UUID] = Field(default_factory=list)
+
+
+class ConnectionScope(Input):
+    account: str = Field(min_length=1, max_length=320)
+    generation: UUID
+
+
+class Association(ConnectionScope):
     thread_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,128}$")
     application_version: int = Field(ge=1, strict=True)
     confirmed_application: bool = Field(strict=True)
 
 
-class CorrectAssociation(Input):
+class CorrectAssociation(ConnectionScope):
     thread_id: str = Field(pattern=r"^[a-zA-Z0-9_-]{1,128}$")
     old_application_id: UUID
     old_application_version: int = Field(ge=1, strict=True)
@@ -233,8 +242,8 @@ def create_gmail_router(pilot: GmailPilot) -> APIRouter:
         return ok(pilot.mark_read(identifier))
 
     @router.post("/api/gmail/check")
-    def check() -> JSONResponse:
-        pilot.poll()
+    def check(body: ConnectionScope) -> JSONResponse:
+        pilot.poll({"account": body.account, "generation": str(body.generation)})
         return ok(pilot.status())
 
     @router.get("/api/applications/{app_id}/gmail")
@@ -291,24 +300,35 @@ def create_gmail_router(pilot: GmailPilot) -> APIRouter:
         )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/send")
-    def send(app_id: UUID, identifier: UUID, body: Review) -> JSONResponse:
+    def send(app_id: UUID, identifier: UUID, body: SendRequest) -> JSONResponse:
         return ok(
             pilot.send(
                 str(app_id),
                 str(identifier),
-                TypeAdapter(DraftReview).validate_python(body.model_dump()),
+                {"digest": body.digest, "revision": body.revision},
+                acknowledged=tuple(map(str, body.acknowledged)),
             )
         )
 
     @router.post("/api/applications/{app_id}/gmail/drafts/{identifier}/reconcile")
-    def reconcile(app_id: UUID, identifier: UUID) -> JSONResponse:
-        return ok(pilot.reconcile(str(app_id), str(identifier)))
+    def reconcile(app_id: UUID, identifier: UUID, body: ConnectionScope) -> JSONResponse:
+        return ok(
+            pilot.reconcile(
+                str(app_id),
+                str(identifier),
+                {"account": body.account, "generation": str(body.generation)},
+            )
+        )
 
     @router.post("/api/applications/{app_id}/gmail/threads")
     def associate(app_id: UUID, body: Association) -> JSONResponse:
         return ok(
             pilot.authorize_thread(
-                str(app_id), body.thread_id, body.application_version, body.confirmed_application
+                str(app_id),
+                body.thread_id,
+                body.application_version,
+                body.confirmed_application,
+                {"account": body.account, "generation": str(body.generation)},
             )
         )
 

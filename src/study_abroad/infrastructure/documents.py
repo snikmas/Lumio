@@ -1,8 +1,10 @@
 """Immutable local originals and fixed writing exports."""
 
 import hashlib
+import json
 import os
 import stat
+from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID, uuid4, uuid5
@@ -25,6 +27,57 @@ def export_filename(draft_id: UUID, version: int, format: str) -> str:
     return f"draft-{draft_id}-v{version}.{format}"
 
 
+@dataclass(frozen=True, repr=False)
+class Upload:
+    action_id: UUID
+    filename: str
+    content: bytes
+
+
+def _sync_directory(directory: Path) -> None:
+    descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+
+
+def _publish(temporary: Path, destination: Path, content: bytes) -> None:
+    """Publish a complete file without replacing an existing original or journal."""
+    fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
+    try:
+        with os.fdopen(fd, "wb", closefd=False) as stream:
+            os.fchmod(fd, 0o600)
+            stream.write(content)
+            stream.flush()
+            os.fsync(fd)
+        os.link(temporary, destination, follow_symlinks=False)
+        _sync_directory(destination.parent)
+    finally:
+        os.close(fd)
+        temporary.unlink(missing_ok=True)
+
+
+def registration_metadata(path: Path) -> tuple["Document", UUID | None]:
+    from study_abroad.domain.json_data import json_object
+    from study_abroad.domain.workflow import Document
+
+    payload = json_object(json.loads(path.read_bytes()))
+    action = payload.pop("upload_action_id", None)
+    if action is not None and not isinstance(action, str):
+        raise ValueError("Invalid upload action ID.")
+    document = Document.model_validate(payload)
+    expected = f"originals/{document.document_id}{Path(document.filename).suffix.lower()}"
+    if (
+        path.stem != str(document.document_id)
+        or document.relative_path != expected
+        or Path(expected).suffix not in ALLOWED_SUFFIXES
+        or document.format is not None
+    ):
+        raise ValueError("Recovery metadata does not match its original.")
+    return document, UUID(action) if action is not None else None
+
+
 class LocalDocumentStore:
     def __init__(self, workspace: Path) -> None:
         if workspace.is_symlink():
@@ -33,6 +86,7 @@ class LocalDocumentStore:
         self.inbox = self.workspace / "inbox"
         self.originals = self.workspace / "originals"
         self.exports = self.workspace / "exports"
+        self.recovery = self.workspace / ".registration-recovery"
 
     def _safe(self, path: Path, directory: Path) -> Path:
         if directory.is_symlink() or path.is_symlink():
@@ -49,7 +103,7 @@ class LocalDocumentStore:
 
     def register(
         self,
-        source: Path,
+        source: Path | Upload,
         *,
         kind: Literal["transcript", "language_test", "identity", "statement", "cv", "other"],
         mode: Literal["fixture", "local"],
@@ -59,20 +113,27 @@ class LocalDocumentStore:
         private_directory(self.workspace)
         if self.originals.is_symlink():
             raise ValueError("Symlink original directories are not accepted.")
-        source = self._safe(source, self.inbox)
-        if source.suffix.lower() not in ALLOWED_SUFFIXES or not source.is_file():
+        if isinstance(source, Upload):
+            filename, content, action = source.filename, source.content, source.action_id
+        else:
+            source = self._safe(source, self.inbox)
+            if not source.is_file():
+                raise ValueError("Select a PDF, DOCX, JPEG or PNG from the workspace inbox.")
+            filename, action = source.name, None
+            with source.open("rb") as stream:
+                content = stream.read(MAX_BYTES + 1)
+        suffix = Path(filename).suffix.lower()
+        if suffix not in ALLOWED_SUFFIXES or filename != Path(filename).name:
             raise ValueError("Select a PDF, DOCX, JPEG or PNG from the workspace inbox.")
         if self.originals.exists() and len(list(self.originals.iterdir())) >= 100:
             raise ValueError("This workspace has reached its 100-original limit.")
-        with source.open("rb") as stream:
-            content = stream.read(MAX_BYTES + 1)
         if not content or len(content) > MAX_BYTES:
             raise ValueError("Document must contain 1 byte to 20 MiB.")
         document_id = uuid4()
-        relative = f"originals/{document_id}{source.suffix.lower()}"
+        relative = f"originals/{document_id}{suffix}"
         document = Document(
             document_id=document_id,
-            filename=source.name,
+            filename=filename,
             relative_path=relative,
             sha256=hashlib.sha256(content).hexdigest(),
             size=len(content),
@@ -81,20 +142,8 @@ class LocalDocumentStore:
         )
         private_directory(self.originals)
         destination = self._safe(self.workspace / relative, self.originals)
-        flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
-        if hasattr(os, "O_NOFOLLOW"):
-            flags |= os.O_NOFOLLOW
-        descriptor = os.open(destination, flags, 0o600)
-        try:
-            os.fchmod(descriptor, 0o600)
-            with os.fdopen(descriptor, "wb") as stream:
-                descriptor = -1
-                stream.write(content)
-        except BaseException:
-            if descriptor != -1:
-                os.close(descriptor)
-            destination.unlink(missing_ok=True)
-            raise
+        self.keep_registration_for_recovery(document, action)
+        _publish(self._temporary(document), destination, content)
         return document
 
     def publish_export(self, document: "Document", content: bytes) -> None:
@@ -121,11 +170,7 @@ class LocalDocumentStore:
             # is checked by the caller before this method can ever replace it.
             os.replace(temporary, path)
             for directory in (self.exports, self.workspace):
-                descriptor = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
-                try:
-                    os.fsync(descriptor)
-                finally:
-                    os.close(descriptor)
+                _sync_directory(directory)
         finally:
             temporary.unlink(missing_ok=True)
 
@@ -137,37 +182,38 @@ class LocalDocumentStore:
             raise ValueError("Refusing to remove a document outside its registered copy.")
         destination.unlink(missing_ok=True)
 
-    def keep_registration_for_recovery(self, document: "Document") -> None:
-        """Keep metadata when the database cannot confirm a registration outcome."""
-        directory = private_directory(self.workspace / ".registration-recovery")
+    def _temporary(self, document: "Document") -> Path:
+        directory = private_directory(self.recovery / ".staging")
+        return self._safe(directory / str(document.document_id), directory)
+
+    def keep_registration_for_recovery(
+        self, document: "Document", action_id: UUID | None = None
+    ) -> None:
+        directory = private_directory(self.recovery)
         target = self._safe(directory / f"{document.document_id}.json", directory)
-        descriptor = os.open(
-            target, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o600
-        )
-        with os.fdopen(descriptor, "w", encoding="utf-8") as stream:
-            os.fchmod(stream.fileno(), 0o600)
-            stream.write(document.model_dump_json())
+        payload = document.model_dump(mode="json")
+        if action_id is not None:
+            payload["upload_action_id"] = str(action_id)
+        _publish(self._temporary(document), target, json.dumps(payload).encode())
+        _sync_directory(self.workspace)
+
+    def pending_registrations(self) -> list[tuple["Document", UUID | None]]:
+        if not self.recovery.exists():
+            return []
+        private_directory(self.recovery)
+        return [
+            registration_metadata(self._safe(path, self.recovery))
+            for path in sorted(self.recovery.glob("*.json"))
+        ]
 
     def registrations_to_recover(self) -> list["Document"]:
-        from study_abroad.domain.workflow import Document
-
-        directory = self.workspace / ".registration-recovery"
-        if not directory.exists():
-            return []
-        private_directory(directory)
-        documents = []
-        for path in sorted(directory.glob("*.json")):
-            path = self._safe(path, directory)
-            document = Document.model_validate_json(path.read_text(encoding="utf-8"))
-            if path.stem != str(document.document_id):
-                raise ValueError("Recovery metadata does not match its document ID.")
-            documents.append(document)
-        return documents
+        return [document for document, _ in self.pending_registrations()]
 
     def clear_registration_recovery(self, document: "Document") -> None:
-        directory = self.workspace / ".registration-recovery"
-        path = self._safe(directory / f"{document.document_id}.json", directory)
+        self._temporary(document).unlink(missing_ok=True)
+        path = self._safe(self.recovery / f"{document.document_id}.json", self.recovery)
         path.unlink(missing_ok=True)
+        _sync_directory(self.recovery)
 
     def path_for(self, document: "Document") -> Path:
         if document.format is not None:

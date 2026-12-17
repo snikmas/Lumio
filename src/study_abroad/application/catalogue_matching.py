@@ -53,6 +53,48 @@ def contains_search_terms(terms: Iterable[str], available: str) -> bool:
 # Alternative spellings for catalogue cities are search terms only. The university's
 # recorded location does not establish the campus where a particular course is taught.
 CITY_ALIASES = {
+    "Auckland": ("奥克兰",),
+    "Berkeley": ("伯克利",),
+    "Bloomington": ("布卢明顿",),
+    "Bologna": ("博洛尼亚",),
+    "Bonn": ("波恩",),
+    "Boston": ("波士顿",),
+    "Brisbane": ("布里斯班",),
+    "Bristol": ("布里斯托尔",),
+    "Cambridge": ("剑桥",),
+    "Canberra": ("堪培拉",),
+    "Delft": ("代尔夫特",),
+    "Dublin": ("都柏林",),
+    "Dunedin": ("达尼丁",),
+    "Edinburgh": ("爱丁堡",),
+    "Edmonton": ("埃德蒙顿",),
+    "Espoo": ("埃斯波",),
+    "Glasgow": ("格拉斯哥",),
+    "Helsinki": ("赫尔辛基",),
+    "Lausanne": ("洛桑",),
+    "Leeds": ("利兹",),
+    "Liverpool": ("利物浦",),
+    "London": ("伦敦",),
+    "Lund": ("隆德",),
+    "Madison": ("麦迪逊",),
+    "Manchester": ("曼彻斯特",),
+    "Melbourne": ("墨尔本",),
+    "Montreal": ("蒙特利尔",),
+    "Nagoya": ("名古屋",),
+    "Nottingham": ("诺丁汉",),
+    "Ottawa": ("渥太华",),
+    "Oxford": ("牛津",),
+    "Princeton": ("普林斯顿",),
+    "Sheffield": ("谢菲尔德",),
+    "Singapore": ("新加坡",),
+    "Southampton": ("南安普敦",),
+    "Stockholm": ("斯德哥尔摩",),
+    "Sydney": ("悉尼",),
+    "Toronto": ("多伦多",),
+    "Uppsala": ("乌普萨拉",),
+    "Vancouver": ("温哥华",),
+    "Waterloo": ("滑铁卢",),
+    "Zurich": ("苏黎世",),
     "Beijing": ("北京",),
     "Changchun": ("长春",),
     "Changsha": ("长沙",),
@@ -106,6 +148,11 @@ _CITY_NAMES = {
     for city, aliases in CITY_ALIASES.items()
     for spelling in (city, *aliases)
 }
+
+
+def city_query(value: str) -> str:
+    """Search a whole city name consistently, including mentions in award titles."""
+    return _CITY_NAMES.get(value.strip().casefold(), value)
 
 
 def city_terms(city: str | None) -> tuple[str, ...]:

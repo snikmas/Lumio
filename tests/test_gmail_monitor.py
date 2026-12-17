@@ -5,7 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from pytest import LogCaptureFixture, MonkeyPatch
-from test_gmail_pilot import connected
+from test_gmail_pilot import connected, connection_scope
 
 from study_abroad.api.gmail import gmail_lifespan
 from study_abroad.infrastructure.gmail_provider import GmailError
@@ -13,7 +13,7 @@ from study_abroad.infrastructure.gmail_provider import GmailError
 
 def test_delayed_thread_recovery_and_disconnect(tmp_path: Path) -> None:
     _, app_id, pilot, provider, _, now = connected(tmp_path)
-    pilot.authorize_thread(app_id, "monitored", 1, True)
+    pilot.authorize_thread(app_id, "monitored", 1, True, connection_scope(pilot))
     pilot.poll()
     last = now[0]
     now[0] += 60

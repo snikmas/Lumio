@@ -29,20 +29,21 @@ if TYPE_CHECKING:
     from study_abroad.application.sessions import ChatSessions
     from study_abroad.application.workflow import DocumentIntegrity, WorkflowService
 
-import hashlib
 from contextlib import contextmanager
 from pathlib import Path
-from uuid import UUID, uuid4
+from uuid import UUID
 
 from study_abroad.agent.chat import ChatError, preference_review_text
+from study_abroad.application import document_registration
+from study_abroad.application import hit_portal_route as hit
 from study_abroad.application.chat_display import chinese_readback
 from study_abroad.application.errors import (
     ApplicationNotFound,
+    ApplicationStorageBusy,
     ApplicationStorageError,
     RecordNotFound,
     WorkflowConflict,
 )
-from study_abroad.application.hit_portal_route import matches_route as matches_hit_route
 from study_abroad.application.home_journey import application_journey
 from study_abroad.application.local_changes import LocalReview, review_card, review_local_change
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
@@ -51,11 +52,18 @@ from study_abroad.application.workflow import deadline_source_needs_review
 from study_abroad.domain.portal_pilot import PortalPreparation
 from study_abroad.domain.workflow import Document, PreparationRecord, Submission
 from study_abroad.infrastructure.browser_actions import BrowserActions
-from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES
-from study_abroad.infrastructure.private_files import private_directory
+from study_abroad.infrastructure.documents import ALLOWED_SUFFIXES, MAX_BYTES, Upload
 
 
 def safe_failure(error: Exception) -> JsonObject:
+    if isinstance(error, ApplicationStorageBusy):
+        return {
+            "ok": False,
+            "error": {
+                "code": "storage_busy",
+                "message": "Another change is being saved. Wait a moment and try again.",
+            },
+        }
     code = getattr(error, "code", None) or {
         ApplicationNotFound: "application_not_found",
         RecordNotFound: "document_not_found",
@@ -121,6 +129,16 @@ class BrowserWorkspace:
         self.workspace = runtime.applications.path.parent
         self.actions = BrowserActions(self.workspace)
         self.profile = BrowserProfile(self)
+        try:
+            needs_recovery = (
+                (self.workspace / ".registration-recovery").exists()
+                and self.applications.path.exists()
+            )
+        except OSError as error:
+            raise ApplicationStorageError("Cannot check pending document uploads.") from error
+        if needs_recovery:
+            with self.workflow() as service:
+                document_registration.recover_registrations(service)
 
     @contextmanager
     def workflow(self, *, initialize: bool = False) -> Iterator[WorkflowService]:
@@ -191,9 +209,24 @@ class BrowserWorkspace:
             for app in tx.applications():
                 state = tx.preparation(app.application_id)
                 status = service.application_status(tx, app)
-                source = next(
-                    (e for e in app.draft.evidence if e.evidence_id == state.deadline_evidence_id),
-                    None,
+                if status.journey is None:
+                    raise ApplicationStorageError("Application journey is unavailable.")
+                sources = hit.deadline_sources(app)
+                lead = None
+                if (
+                    state.deadline is None
+                    and not state.archived
+                    and not status.journey.closed
+                    and status.journey.stage not in {"waiting", "result"}
+                    and state.lifecycle.award_phase != "inactive"
+                ):
+                    lead = hit.provisional_date(app)
+                source = (
+                    sources[0]
+                    if lead
+                    else next(
+                        (e for e in sources if e.evidence_id == state.deadline_evidence_id), None
+                    )
                 )
                 award_name = next(
                     (
@@ -203,8 +236,6 @@ class BrowserWorkspace:
                     ),
                     None,
                 )
-                if status.journey is None:
-                    raise ApplicationStorageError("Application journey is unavailable.")
                 result.append(
                     {
                         "application_id": str(app.application_id),
@@ -214,16 +245,22 @@ class BrowserWorkspace:
                         "scholarship_name": award_name,
                         "journey": status.journey.model_dump(mode="json"),
                         "deadline": state.deadline.isoformat() if state.deadline else None,
+                        "provisional_date": lead,
                         "deadline_timezone": state.deadline_timezone,
                         "deadline_passed": state.deadline is not None and state.deadline <= now,
                         "deadline_needs_review": state.deadline_needs_review,
-                        "deadline_source_needs_review": state.deadline is not None
-                        and deadline_source_needs_review(state, source, now),
+                        "deadline_source_needs_review": lead is not None
+                        or (
+                            state.deadline is not None
+                            and deadline_source_needs_review(state, source, now)
+                        ),
                         "deadline_source": str(source.url) if source else None,
                         "next_action": status.next_action.model_dump(mode="json"),
                         "blocker_count": len(status.blockers),
                     }
                 )
+        if any(row["provisional_date"] for row in result):
+            result.sort(key=lambda row: row["provisional_date"] or row["deadline"] or "z")
         return result
 
     def attach_document(
@@ -248,15 +285,7 @@ class BrowserWorkspace:
 
     @staticmethod
     def document_view(document: Document) -> DocumentView:
-        excluded = {"relative_path", "sha256"}
-        if document.format is None:
-            excluded.update({"draft_id", "draft_version", "format", "renderer_edition"})
-        return TypeAdapter(DocumentView).validate_python(
-            {
-                **document.model_dump(mode="json", exclude=excluded),
-                "display_name": document.display_name or document.filename,
-            }
-        )
+        return document_registration.document_view(document)
 
     def document_list(self, *, include_exports: bool = False) -> list[DocumentRow]:
         if not self.applications.path.exists():
@@ -302,10 +331,33 @@ class BrowserWorkspace:
                     manual_reviews = application_reviews(tx, app.application_id)
                     journey = application_journey(service, tx, app, state)
                     # Even after a target change, retained handoffs may need reconciliation.
-                    show_hit_portal = matches_hit_route(app) or (
-                        tx.maybe("portal_preparation", app.application_id, PortalPreparation)
-                        is not None
-                    )
+                    portal = tx.maybe("portal_preparation", app.application_id, PortalPreparation)
+                    named_route = hit.matches_route(app)
+                    admission_language = None
+                    linked = None
+                    if (
+                        portal
+                        and named_route
+                        and portal.route_id == hit.ROUTE_ID
+                        and portal.actor == service.actor
+                        and not state.archived
+                    ):
+                        if app.draft.application_kind == "admission":
+                            admission_language = portal.instruction_language
+                            awards = [
+                                item
+                                for item in tx.list("portal_preparation", PortalPreparation)
+                                if item.linked_admission_id == app.application_id
+                                and item.actor == portal.actor
+                                and item.route_id == portal.route_id
+                                and item.instruction_language == portal.instruction_language
+                                and not tx.preparation(item.application_id).archived
+                                and hit.matches_route(tx.application(item.application_id))
+                            ]
+                            if len(awards) == 1:
+                                linked = awards[0].application_id
+                        else:
+                            linked = portal.linked_admission_id
                     docs = [
                         self.document_view(tx.get("document", d, Document))
                         for d in state.document_ids
@@ -317,7 +369,9 @@ class BrowserWorkspace:
                         "journey": journey,
                         "documents": docs,
                         "manual_reviews": manual_reviews,
-                        "show_hit_portal": show_hit_portal,
+                        "show_hit_portal": named_route or portal is not None,
+                        "hit_admission_language": admission_language,
+                        "linked_application_id": str(linked) if linked else None,
                         "profile_snapshot": (
                             state.profile_snapshot.model_dump(mode="json")
                             if state.profile_snapshot
@@ -539,30 +593,10 @@ class BrowserWorkspace:
             raise ChatError(
                 "invalid_document", "Select a nonempty PDF, DOCX, JPEG or PNG up to 20 MiB."
             )
-        payload: JsonObject = {
-            "filename": filename,
-            "kind": kind,
-            "digest": hashlib.sha256(content).hexdigest(),
-        }
-
-        def save() -> DocumentView:
-            inbox = private_directory(self.workspace / "inbox")
-            # Never use a client filename as a path; each registration gets its
-            # own directory, and only this temporary upload is removed afterward.
-            staging = private_directory(inbox / str(uuid4()))
-            path = staging / filename
-            try:
-                with path.open("xb") as stream:
-                    path.chmod(0o600)
-                    stream.write(content)
-                with self.workflow(initialize=True) as service:
-                    document = service.register_document(path, kind=kind, mode="local")
-                return self.document_view(document)
-            finally:
-                path.unlink(missing_ok=True)
-                staging.rmdir()
-
-        return self.mutate(action_id, "documents", "upload", payload, save)
+        with self.workflow(initialize=True) as service:
+            return document_registration.register_upload(
+                service, Upload(UUID(action_id), filename, content), kind
+            )
 
     def download(self, identifier: str) -> tuple[Path, str]:
         document, store = self.local_document(UUID(identifier))

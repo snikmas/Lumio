@@ -156,6 +156,11 @@ def connected(tmp_path):
     return rt, app_id, pilot, provider, store, now
 
 
+def connection_scope(pilot):
+    status = pilot.status()
+    return {"account": status["account"], "generation": status["generation"]}
+
+
 def grant(pilot, account="applicant@example.invalid"):
     url = pilot.begin(account)["authorization_url"]
     values = parse_qs(urlsplit(url).query)
@@ -457,14 +462,20 @@ def test_uncertain_outcome_restart_absence_timeout_and_exact_positive_reconcilia
         BrowserWorkspace(runtime(tmp_path)), provider, store, clock=lambda: now[0]
     )
     assert restarted.send(app_id, row["draft_id"], review(row))["state"] == "outcome_unknown"
-    assert restarted.reconcile(app_id, row["draft_id"])["state"] == "outcome_unknown"
+    assert (
+        restarted.reconcile(app_id, row["draft_id"], connection_scope(restarted))["state"]
+        == "outcome_unknown"
+    )
     search = restarted.provider.sent_candidates
 
     def uncertain_search(*_, dispatch):
         raise GmailError()
 
     restarted.provider.sent_candidates = uncertain_search
-    assert restarted.reconcile(app_id, row["draft_id"])["state"] == "outcome_unknown"
+    assert (
+        restarted.reconcile(app_id, row["draft_id"], connection_scope(restarted))["state"]
+        == "outcome_unknown"
+    )
     restarted.provider.sent_candidates = search
     raw = provider.sent[0]
     provider.candidates = [
@@ -475,9 +486,14 @@ def test_uncertain_outcome_restart_absence_timeout_and_exact_positive_reconcilia
             "raw": base64.urlsafe_b64encode(raw.replace(b"admissions@", b"different@")).decode(),
         }
     ]
-    assert restarted.reconcile(app_id, row["draft_id"])["state"] == "outcome_unknown"
+    assert (
+        restarted.reconcile(app_id, row["draft_id"], connection_scope(restarted))["state"]
+        == "outcome_unknown"
+    )
     provider.candidates[0]["raw"] = base64.urlsafe_b64encode(raw).decode()
-    assert restarted.reconcile(app_id, row["draft_id"])["state"] == "sent"
+    assert (
+        restarted.reconcile(app_id, row["draft_id"], connection_scope(restarted))["state"] == "sent"
+    )
     assert provider.search_id == row["message_id"] and len(provider.sent) == 1
 
 
@@ -485,11 +501,11 @@ def test_durable_dedup_bounded_catchup_stale_cursor_and_adversarial_evidence(tmp
     rt, app_id, pilot, provider, store, now = connected(tmp_path)
     other = other_application(rt)
     with pytest.raises(GmailError):
-        pilot.authorize_thread(app_id, "authorized", 1, False)
+        pilot.authorize_thread(app_id, "authorized", 1, False, connection_scope(pilot))
     assert provider.reads == []
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     with pytest.raises(GmailError):
-        pilot.authorize_thread(other, "authorized", 1, True)
+        pilot.authorize_thread(other, "authorized", 1, True, connection_scope(pilot))
     with pilot.transaction() as (tx, _):
         key, record = tx.items("thread:")[0]
         tx.put(key, {**record, "cursor": "expired-synthetic-cursor"})
@@ -542,7 +558,7 @@ def test_durable_dedup_bounded_catchup_stale_cursor_and_adversarial_evidence(tmp
 def test_fair_polling_archive_offline_and_disconnect_in_flight(tmp_path):
     _, app_id, pilot, provider, _, now = connected(tmp_path)
     for i in range(6):
-        pilot.authorize_thread(app_id, f"t{i}", 1, True)
+        pilot.authorize_thread(app_id, f"t{i}", 1, True, connection_scope(pilot))
     provider.messages["t0"] = GmailError()
     pilot.poll()
     assert len(provider.reads) == 4
@@ -560,7 +576,7 @@ def test_fair_polling_archive_offline_and_disconnect_in_flight(tmp_path):
     assert len(provider.reads) == before
     provider.before_thread = None
     grant(pilot)
-    pilot.authorize_thread(app_id, "archive", 1, True)
+    pilot.authorize_thread(app_id, "archive", 1, True, connection_scope(pilot))
     with pilot.transaction() as (tx, _):
         state = tx.tx.preparation(UUID(app_id))
         state.archived = True
@@ -573,7 +589,7 @@ def test_fair_polling_archive_offline_and_disconnect_in_flight(tmp_path):
 def test_expired_revoked_or_locked_grants_stop_send_and_sync(tmp_path, failure):
     _, app_id, pilot, provider, store, now = connected(tmp_path)
     row = approved(pilot, app_id)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     if failure == "locked":
         store.locked = True
     else:

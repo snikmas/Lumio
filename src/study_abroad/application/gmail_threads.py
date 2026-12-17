@@ -5,8 +5,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
+from study_abroad.application.gmail_connection import confirm_connection
 from study_abroad.application.gmail_records import (
     AssociationCorrection,
+    ConnectionScope,
     MailAssociation,
     MailAttempt,
     MailConnection,
@@ -116,13 +118,19 @@ def _current_thread(
 
 
 def authorize_thread(
-    self: _module.GmailPilot, app_id: str, thread_id: str, version: int | None, confirmed: bool
+    self: _module.GmailPilot,
+    app_id: str,
+    thread_id: str,
+    version: int,
+    confirmed: bool,
+    scope: ConnectionScope,
 ) -> JsonObject:
     if not confirmed or not PROVIDER_ID.fullmatch(thread_id):
         raise GmailError("gmail_association_confirmation_required")
     with self.transaction() as (tx, _):
         self._application(tx, app_id, version)
         meta = tx.record("connection", MailConnection, {})
+        confirm_connection(meta, scope)
         self._grant(meta)
         association = tx.record(
             self._association_key(address(meta["account"]), thread_id), MailAssociation
@@ -147,6 +155,7 @@ def correct_association(
         raise GmailError("gmail_association_confirmation_required")
     with self.transaction(write=False) as (tx, _):
         meta = tx.record("connection", MailConnection, {})
+        confirm_connection(meta, body)
         self._grant(meta)
     with access_gate(
         self.workspace.workspace,

@@ -11,7 +11,9 @@ from uuid import UUID
 
 from pydantic import TypeAdapter, ValidationError
 
+from study_abroad.application.gmail_connection import confirm_connection
 from study_abroad.application.gmail_records import (
+    ConnectionScope,
     DraftReview,
     MailAttempt,
     MailConnection,
@@ -38,8 +40,34 @@ class _AlreadyClaimed(Exception):
         super().__init__("This draft already has a durable transport claim.")
 
 
+def _normalized_body(body: str) -> str:
+    return body.replace("\r\n", "\n").replace("\r", "\n").strip()
+
+
+def _check_replacement(tx: MailTx, draft: MailDraft, acknowledged: tuple[str, ...]) -> None:
+    """Check again inside the transport claim in case a second tab just sent."""
+    for _, attempt in tx.records("attempt:", MailAttempt):
+        if (
+            attempt["application_id"] != draft["application_id"]
+            or attempt["state"] != "outcome_unknown"
+            or attempt["draft_id"] in acknowledged
+        ):
+            continue
+        other = tx.record("draft:" + attempt["draft_id"], MailDraft)
+        if other and (
+            other["recipient"].lower() == draft["recipient"].lower()
+            and other["subject"].strip() == draft["subject"].strip()
+            and _normalized_body(other["body"]) == _normalized_body(draft["body"])
+        ):
+            raise GmailError("gmail_possible_duplicate")
+
+
 def send(
-    self: _module.GmailPilot, app_id: str, identifier: str, expected: DraftReview
+    self: _module.GmailPilot,
+    app_id: str,
+    identifier: str,
+    expected: DraftReview,
+    acknowledged: tuple[str, ...],
 ) -> MailAttempt:
     with self.transaction() as (tx, service):
         previous = tx.record("attempt:" + identifier, MailAttempt)
@@ -52,6 +80,7 @@ def send(
         assert row is not None
         if not row["approved_until"] or row["approved_until"] <= self.clock():
             raise GmailError("gmail_approval_required")
+        _check_replacement(tx, row, acknowledged)
         raw = self._raw(row, contents)
         attempt: MailAttempt = {
             "draft_id": identifier,
@@ -80,6 +109,7 @@ def send(
             or current["approved_until"] <= self.clock()
         ):
             raise GmailError("gmail_approval_required")
+        _check_replacement(tx, current, acknowledged)
         attempt = {**attempt, "state": "outcome_unknown", "at": self.clock()}
         tx.put("attempt:" + identifier, attempt)
         tx.put("draft:" + identifier, {**current, "approved_until": None})
@@ -160,13 +190,16 @@ def _signature(raw: bytes) -> str:
     return digest([[str(msg[k]) for k in ["From", "To", "Subject", "Message-ID"]], parts])
 
 
-def reconcile(self: _module.GmailPilot, app_id: str, identifier: str) -> MailAttempt:
+def reconcile(
+    self: _module.GmailPilot, app_id: str, identifier: str, scope: ConnectionScope
+) -> MailAttempt:
     with self.transaction(write=False) as (tx, _):
         attempt = tx.record("attempt:" + identifier, MailAttempt)
         if not attempt or attempt["application_id"] != app_id:
             raise GmailError("gmail_attempt_not_found")
         self._application(tx, app_id)
         meta = tx.record("connection", MailConnection, {})
+        confirm_connection(meta, scope)
         if attempt["account"] != meta.get("account"):
             raise GmailError("gmail_account_mismatch")
     if attempt["state"] == "sent":

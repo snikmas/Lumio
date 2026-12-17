@@ -14,6 +14,7 @@ from pydantic import StrictBool, StringConstraints, field_validator
 from study_abroad.agent.chat import ChatError
 from study_abroad.application.discovery import SNAPSHOT_MAX_AGE, DiscoveryService
 from study_abroad.application.funding_preparation import RECORD_KIND, FundingPreparation
+from study_abroad.application.hit_portal_route import deadline_sources, provisional_date
 from study_abroad.application.notification_views import NotificationInbox, NotificationItem
 from study_abroad.application.preparation_contracts import intake_identity
 from study_abroad.application.source_dates import ScheduleDate, catalogue_date
@@ -25,9 +26,10 @@ from study_abroad.domain.models import (
     DomainModel,
     EvidenceState,
     PreparationState,
+    SourceEvidence,
     SourceMode,
 )
-from study_abroad.domain.workflow import Opportunity, PreparationRecord, Submission, utcnow
+from study_abroad.domain.workflow import Opportunity, Submission, utcnow
 from study_abroad.infrastructure.persistence.workflow import WorkflowTransaction
 
 if TYPE_CHECKING:
@@ -187,6 +189,7 @@ class DeadlineNotifications:
             key=lambda item: (
                 item["days_remaining"] is None,
                 item["days_remaining"] or 0,
+                item["due_at"] if item.get("provisional") else "",
                 item["title"],
                 item["id"],
             )
@@ -251,8 +254,12 @@ class DeadlineNotifications:
             app.draft.preparation_state == PreparationState.NEEDS_TARGET_CLARIFICATION
         ):
             return
-        state = tx.maybe("preparation", app.application_id, PreparationRecord)
-        if state is None or state.archived or state.deadline is None or state.deadline_needs_review:
+        state = tx.preparation(app.application_id)
+        if (
+            state.archived
+            or state.deadline_needs_review
+            or state.lifecycle.award_phase == "inactive"
+        ):
             return
         lifecycle = state.lifecycle
         if (
@@ -262,8 +269,14 @@ class DeadlineNotifications:
             or lifecycle.submission_unknown_at
         ):
             return
-        source = next(
-            (e for e in app.draft.evidence if e.evidence_id == state.deadline_evidence_id), None
+        when = state.deadline or provisional_date(app)
+        if when is None:
+            return
+        sources = deadline_sources(app)
+        source: SourceEvidence | None = (
+            sources[0]
+            if isinstance(when, str)
+            else next((e for e in sources if e.evidence_id == state.deadline_evidence_id), None)
         )
         if source is None or any(
             attempt.state in {"simulated_success", "dispatching", "outcome_unknown"}
@@ -277,12 +290,34 @@ class DeadlineNotifications:
                 for s in app.draft.scholarships
                 if s.scholarship_id == app.draft.scholarship_target_id
             )
+        if isinstance(when, str):
+            key = str(
+                uuid5(app.application_id, f"verify-date:{when}:{source.url}:{source.excerpt}")
+            )
+            items[key] = {
+                "id": key,
+                "application_id": str(app.application_id),
+                "saved_id": None,
+                "funding_opportunity_id": None,
+                "kind": "source_review",
+                "provisional": True,
+                "event": "funding_application"
+                if app.draft.scholarship_target_id
+                else "application",
+                "due_at": when,
+                "source_calendar_timezone": None,
+                "source_url": str(source.url),
+                "title": title or "",
+                "days_remaining": None,
+                "presentation_allowed": not quiet,
+            }
+            return
         _add_item(
             items,
             settings,
             now,
             quiet,
-            ScheduleDate(state.deadline),
+            ScheduleDate(when),
             application_id=app.application_id,
             title=title or "",
             source_url=str(source.url),

@@ -242,3 +242,103 @@ def test_funding_review_preserves_preparation_ownership_and_normal_writes(tmp_pa
             assert state.reviewed_funding_rule_tokens
             state.pause_reason = "Synthetic normal write after rule review"
             tx.put("preparation", app.application_id, state, app.application_id)
+
+
+def exclusive_draft(action="applying"):
+    payload = synthetic_draft().model_dump(mode="json")
+    award = payload["scholarships"][0]
+    rule = award["funding_restrictions"][0]
+    award["name"] = "Exclusive award"
+    award["award_key"] = rule["award_key"] = "exclusive-award"
+    rule["action"] = action
+    rule["scope"] = "all_awards"
+    rule["text"] = f"No concurrent awards when {action}."
+    for evidence in payload["evidence"]:
+        evidence["url"] = "https://example.invalid/exclusive"
+        evidence["excerpt"] = rule["text"]
+    return ApplicationDraft.model_validate(payload)
+
+
+@pytest.mark.parametrize(
+    "action,phase,intake,reviewed,archived,expected",
+    [
+        ("applying", "unknown", "2027", True, False, True),
+        ("applying", "inactive", "2027", True, False, False),
+        ("applying", "applying", "2027", True, True, False),
+        ("applying", "applying", "2028", True, False, False),
+        ("applying", "applying", "2027", False, False, False),
+        ("holding", "applying", "2027", True, False, False),
+    ],
+)
+def test_reviewed_rules_are_checked_from_both_records_after_reopen(
+    tmp_path, action, phase, intake, reviewed, archived, expected
+):
+    from study_abroad.domain.workflow import utcnow
+
+    with open_workflow(tmp_path, FIXTURES) as service:
+        with service.records.transaction() as tx:
+            owner = tx.create_application(exclusive_draft(action))
+            peer = tx.create_application(synthetic_draft("University B", intake=intake))
+            for app in (owner, peer):
+                if reviewed or app == peer:
+                    rule = app.draft.scholarships[0].funding_restrictions[0]
+                    confirm_funding_policy(
+                        tx, app.application_id, app.version, policy_token(app, rule)
+                    )
+                state = tx.preparation(app.application_id)
+                state.lifecycle.applicant_reported_at = utcnow()
+                if app == owner:
+                    state.lifecycle.award_phase = phase
+                    state.archived = archived
+                tx.put("preparation", app.application_id, state, app.application_id)
+    with open_workflow(tmp_path, FIXTURES) as service:
+        with service.records.transaction(write=False) as tx:
+            for current, other in ((owner, peer), (peer, owner)):
+                result = check_funding_rules(tx, current.application_id, "applying")
+                assert len(result.conflicts) == int(expected)
+                if not reviewed:
+                    assert result.unknowns
+                if expected:
+                    conflict = result.conflicts[0]
+                    assert conflict.application_id == other.application_id
+                    assert conflict.rule_application_id == owner.application_id
+                    assert conflict.rule_award == "Exclusive award"
+                    assert conflict.rule_institution == "University A"
+                    assert conflict.rule == "No concurrent awards when applying."
+                    assert list(map(str, conflict.source_urls)) == [
+                        "https://example.invalid/exclusive"
+                    ]
+
+
+@pytest.mark.parametrize(
+    "owner_cycle,rule_cycle,peer_cycle,conflict,uncertain",
+    [
+        ("2027", "2027 entry", "2027 admission", True, False),
+        ("Sep 2027", "September 2027", "2027 September", True, False),
+        ("2027/28", "AY 2027/2028", "2027-2028", True, False),
+        ("2027", "2027", "September 2027", False, True),
+        ("May 2027", "May 2027", "September 2027", False, False),
+        ("2027", "2027", "2028", False, False),
+    ],
+)
+def test_reviewed_awards_compare_the_same_cycle_in_both_directions(
+    tmp_path, owner_cycle, rule_cycle, peer_cycle, conflict, uncertain
+):
+    owner, peer = exclusive_draft(), synthetic_draft("University B", intake=peer_cycle)
+    owner.target.intake = owner_cycle
+    owner.scholarships[0].funding_restrictions[0].intake = rule_cycle
+    peer.scholarships[0].funding_restrictions[0].intake = peer_cycle
+    with open_workflow(tmp_path, FIXTURES) as service, service.records.transaction() as tx:
+        pair = [tx.create_application(owner), tx.create_application(peer)]
+        for app in pair:
+            rule = app.draft.scholarships[0].funding_restrictions[0]
+            confirm_funding_policy(tx, app.application_id, app.version, policy_token(app, rule))
+            state = tx.preparation(app.application_id)
+            state.lifecycle.award_phase = "applying"
+            tx.put("preparation", app.application_id, state, app.application_id)
+        for app in pair:
+            view = check_funding_rules(tx, app.application_id, "applying")
+            assert len(view.conflicts) == int(conflict)
+            assert bool(view.unknowns) is uncertain
+            if conflict:
+                assert view.conflicts[0].rule_application_id == pair[0].application_id

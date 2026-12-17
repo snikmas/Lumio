@@ -14,6 +14,7 @@ from uuid import UUID, uuid4
 from pydantic import TypeAdapter, ValidationError
 
 from study_abroad.application.gmail_records import (
+    ConnectionScope,
     DispatchScope,
     MailConnection,
     MailGrant,
@@ -130,6 +131,15 @@ def _permission(
     return lambda: self._dispatch(meta, **scope)
 
 
+def confirm_connection(meta: MailConnection, scope: ConnectionScope) -> None:
+    if (
+        meta.get("account") != scope["account"]
+        or meta.get("generation") != scope["generation"]
+        or meta.get("state") != "connected"
+    ):
+        raise GmailError("gmail_connection_changed")
+
+
 def status(self: _module.GmailPilot) -> JsonObject:
     if not self.workspace.applications.path.exists():
         return json_object(
@@ -154,6 +164,7 @@ def status(self: _module.GmailPilot) -> JsonObject:
                 for key in (
                     "state",
                     "account",
+                    "generation",
                     "revocation",
                     "local_removal",
                     "restore_notice",

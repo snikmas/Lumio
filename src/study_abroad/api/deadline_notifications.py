@@ -16,6 +16,7 @@ from study_abroad.application.deadline_notifications import (
     NotificationSettings,
 )
 from study_abroad.application.errors import ApplicationNotFound, WorkflowConflict
+from study_abroad.application.hit_portal_route import deadline_sources, provisional_date
 from study_abroad.domain.models import DomainModel
 
 
@@ -68,7 +69,9 @@ def create_deadline_notifications_router(workspace: BrowserWorkspace) -> APIRout
                 "deadline_timezone": state.deadline_timezone,
                 "deadline_evidence_id": state.deadline_evidence_id,
                 "deadline_needs_review": state.deadline_needs_review,
-                "evidence": app.draft.evidence,
+                "evidence": deadline_sources(app),
+                "provisional_date": provisional_date(app) if state.deadline is None else None,
+                "application_kind": app.draft.application_kind,
             }
         return JSONResponse(jsonable_encoder({"ok": True, "data": jsonable_encoder(view)}))
 

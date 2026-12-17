@@ -11,7 +11,15 @@ from uuid import UUID
 import httpx
 import pytest
 from test_browser_workspace import runtime
-from test_gmail_pilot import approved, connected, grant, mail, other_application, review
+from test_gmail_pilot import (
+    approved,
+    connected,
+    connection_scope,
+    grant,
+    mail,
+    other_application,
+    review,
+)
 
 from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.errors import WorkflowConflict
@@ -108,7 +116,10 @@ def test_fresh_same_account_can_reconcile_but_never_replay(tmp_path, restore_fir
     pilot.disconnect()
     grant(pilot)
     provider.candidates = []
-    assert pilot.reconcile(app_id, row["draft_id"])["state"] == "outcome_unknown"
+    assert (
+        pilot.reconcile(app_id, row["draft_id"], connection_scope(pilot))["state"]
+        == "outcome_unknown"
+    )
     provider.candidates = [
         {
             "id": "exact1",
@@ -117,20 +128,20 @@ def test_fresh_same_account_can_reconcile_but_never_replay(tmp_path, restore_fir
             "raw": base64.urlsafe_b64encode(raw).decode(),
         }
     ]
-    assert pilot.reconcile(app_id, row["draft_id"])["state"] == "sent"
+    assert pilot.reconcile(app_id, row["draft_id"], connection_scope(pilot))["state"] == "sent"
     assert pilot.send(app_id, row["draft_id"], review(row))["state"] == "sent"
     assert len(provider.sent) == 1
     pilot.disconnect()
     provider.account = "second@example.invalid"
     grant(pilot, provider.account)
     with pytest.raises(GmailError) as error:
-        pilot.reconcile(app_id, row["draft_id"])
+        pilot.reconcile(app_id, row["draft_id"], connection_scope(pilot))
     assert error.value.code == "gmail_account_mismatch"
 
 
 def test_same_account_dedup_read_state_and_historical_coverage_survive_reconnect(tmp_path):
     _, app_id, pilot, provider, _, _ = connected(tmp_path)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     provider.messages["authorized"] = {
         "id": "authorized",
         "messages": [mail("reply1")],
@@ -149,7 +160,7 @@ def test_same_account_dedup_read_state_and_historical_coverage_survive_reconnect
     provider.reads.clear()
     pilot.poll()
     assert provider.reads == [] and pilot.status()["threads"] == []
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     pilot.poll()
     messages = pilot.application_view(app_id)["messages"]
     assert len(messages) == 1 and messages[0]["id"] == first["id"]
@@ -157,7 +168,7 @@ def test_same_account_dedup_read_state_and_historical_coverage_survive_reconnect
     pilot.disconnect()
     provider.account = "second@example.invalid"
     grant(pilot, provider.account)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     pilot.poll()
     assert len(pilot.application_view(app_id)["messages"]) == 2
     assert len(pilot.notifications()) == 1
@@ -171,6 +182,7 @@ def correction(pilot, old_app, new_app, **changes):
         "old_application_id": old_app,
         "old_application_version": row["application_version"],
         "new_application_version": 1,
+        **connection_scope(pilot),
         "association_revision": row["revision"],
         "confirmed": True,
         **changes,
@@ -180,7 +192,7 @@ def correction(pilot, old_app, new_app, **changes):
 def test_explicit_correction_preserves_messages_read_states_and_isolates_old_app(tmp_path):
     rt, old_app, pilot, provider, _, _ = connected(tmp_path)
     new_app = other_application(rt)
-    pilot.authorize_thread(old_app, "authorized", 1, True)
+    pilot.authorize_thread(old_app, "authorized", 1, True, connection_scope(pilot))
     provider.messages["authorized"] = {
         "id": "authorized",
         "messages": [mail("reply1")],
@@ -211,12 +223,12 @@ def test_explicit_correction_preserves_messages_read_states_and_isolates_old_app
     pilot.poll()
     assert provider.calls == before_reads
     assert pilot.application_view(new_app)["threads"][0]["monitoring"] == "stopped"
-    pilot.authorize_thread(new_app, "authorized", 1, True)
+    pilot.authorize_thread(new_app, "authorized", 1, True, connection_scope(pilot))
     assert pilot.application_view(new_app)["threads"][0]["monitoring"] == "monitoring"
     pilot.poll()
     assert pilot.notifications() == [] and len(pilot.application_view(new_app)["messages"]) == 1
     with pytest.raises(GmailError):
-        pilot.authorize_thread(old_app, "authorized", 1, True)
+        pilot.authorize_thread(old_app, "authorized", 1, True, connection_scope(pilot))
 
 
 def install_google(pilot, raw=b"", hook=None):
@@ -290,13 +302,15 @@ def operation(pilot, app_id, kind):
         )
         return lambda: pilot.complete(params["state"][0], "synthetic-code"), b""
     if kind in {"sync", "sync_refresh"}:
-        pilot.authorize_thread(app_id, "authorized", 1, True)
+        pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
         return pilot.poll, b""
     row = approved(pilot, app_id)
     if kind == "reconcile":
         pilot.provider.failure = True
         pilot.send(app_id, row["draft_id"], review(row))
-        return lambda: pilot.reconcile(app_id, row["draft_id"]), pilot.provider.sent[0]
+        return lambda: pilot.reconcile(
+            app_id, row["draft_id"], connection_scope(pilot)
+        ), pilot.provider.sent[0]
     return lambda: pilot.send(app_id, row["draft_id"], review(row)), b""
 
 
@@ -451,7 +465,7 @@ def test_stop_conversation_fences_each_background_http_step(tmp_path, step):
 
 def test_archive_during_admitted_request_is_nonwaiting_and_does_not_commit(tmp_path):
     _, app_id, pilot, _, _, _ = connected(tmp_path)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
 
     def hook(_):
         with pytest.raises(WorkflowConflict):
@@ -528,7 +542,7 @@ def test_disconnect_during_actual_http_response_fences_following_steps(tmp_path,
 
 def test_stop_during_http_discards_late_reply_and_finishes_without_waiting(tmp_path):
     _, app_id, pilot, _, _, _ = connected(tmp_path)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
     states = []
 
     def hook(_):
@@ -551,7 +565,7 @@ def test_rejected_archive_does_not_advance_revision_even_if_caller_catches_it(
     from study_abroad.infrastructure.persistence.preparation_workflows import PreparationTransaction
 
     _, app_id, pilot, _, _, _ = connected(tmp_path)
-    pilot.authorize_thread(app_id, "authorized", 1, True)
+    pilot.authorize_thread(app_id, "authorized", 1, True, connection_scope(pilot))
 
     def hook(_):
         with pilot.transaction() as (tx, _):
@@ -579,12 +593,12 @@ def test_conversation_limit_recovers_after_stopping_and_provider_size_is_bounded
 
     _, app_id, pilot, _, _, _ = connected(tmp_path)
     for index in range(32):
-        pilot.authorize_thread(app_id, f"t{index}", 1, True)
+        pilot.authorize_thread(app_id, f"t{index}", 1, True, connection_scope(pilot))
     with pytest.raises(GmailError) as error:
-        pilot.authorize_thread(app_id, "overflow", 1, True)
+        pilot.authorize_thread(app_id, "overflow", 1, True, connection_scope(pilot))
     assert error.value.code == "gmail_thread_limit"
     pilot.stop_thread(app_id, "t0")
-    pilot.authorize_thread(app_id, "overflow", 1, True)
+    pilot.authorize_thread(app_id, "overflow", 1, True, connection_scope(pilot))
     assert len(pilot.status()["threads"]) == 32
     provider = GoogleGmail(
         "synthetic",

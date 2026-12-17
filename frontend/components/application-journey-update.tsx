@@ -176,8 +176,8 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
         {en ? 'This decision is final. Close this application once any uncertain submission is resolved.' : '这是最终决定。核实所有待确认的提交后关闭此申请。'}
       </label>}
       {operation === 'applicant_reported' && <p>{en
-        ? 'This updates your own record. Only a receipt confirms the institution received your application.'
-        : '这里只记录你报告的提交情况。是否收件以学校回执为准。'}</p>}
+        ? 'Only a university receipt confirms delivery.'
+        : '是否收件以学校回执为准。'}</p>}
       {!row.applicant_reported && row.submission?.state !== 'institution_acknowledged' && !row.document_request && !row.follow_up_at &&
         <p>{en ? 'Record a submission or receipt first to add an interim update, follow-up date or document request.' : '先记录提交情况或学校回执，再添加阶段性进展、跟进日期或补充材料请求。'}</p>}
       {operation==='document_request'&&<p>{en?'Enter the request you received. Clear this field to mark it resolved or dismiss it. This does not submit a document.':'填写你收到的请求。清空此栏以标记已解决或关闭请求。本操作不会提交材料。'}</p>}

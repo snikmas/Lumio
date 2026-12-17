@@ -5,6 +5,7 @@ import {ArrowUp, Check, ChevronLeft, ChevronRight, FileText, FolderOpen, Plus, U
 import {currentLanguage} from '@/lib/language'
 import {api, ApiError, modelChoice} from '@/lib/workspace-api'
 import {useWrenUpload} from '@/lib/use-wren-upload'
+import {documentFormats, documentUploadError} from '@/lib/document-upload'
 import * as responses from '@/lib/response-schemas'
 import type {Workspace} from '@/lib/use-workspace'
 import type {AssistantFile as FileChoice} from '@/lib/workspace-assistant-types'
@@ -29,7 +30,6 @@ type Permission = {
   model: string
   local: boolean
 }
-const MAX_BYTES = 20 * 1024 * 1024
 
 function reviewable(file: LibraryFile) {
   return /\.(pdf|docx)$/i.test(file.filename)
@@ -195,21 +195,25 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
 
   function upload(file: File, save: boolean) {
     setKeep(false)
+    const error = documentUploadError(file)
+    if (error) {
+      setNotice(error)
+      return
+    }
     if (!save) {
-      if (locked || files.length >= 3 || !/\.(pdf|docx)$/i.test(file.name) || !file.size || file.size > MAX_BYTES) {
-        setNotice(copy('Choose up to 3 nonempty text PDFs or DOCX, each up to 20 MiB.',
-          '请选择最多 3 个非空的文字 PDF 或 DOCX，每个文件不超过 20 MiB。'))
+      if (locked) return
+      if (files.length >= 3) {
+        setNotice(copy('Choose up to 3 files for one message.', '每条消息最多选择 3 个文件。'))
+        return
+      }
+      if (!/\.(pdf|docx)$/i.test(file.name)) {
+        setNotice(copy('For review, choose a text PDF or DOCX.', '请选择文字 PDF 或 DOCX 进行审阅。'))
         return
       }
       w.setAssistantFiles([...files, {document_id: crypto.randomUUID(), version: 1, name: file.name, temporary: file}])
       setNotice('')
       setMenu(null)
       composer.current?.focus()
-      return
-    }
-    if (!/\.(pdf|docx|jpe?g|png)$/i.test(file.name) || !file.size || file.size > MAX_BYTES) {
-      setNotice(copy('Choose a nonempty PDF, DOCX, JPEG or PNG up to 20 MiB.',
-        '请选择非空的 PDF、DOCX、JPEG 或 PNG 文件，大小不超过 20 MiB。'))
       return
     }
     setMenu(null)
@@ -308,7 +312,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
         <button type="button" className={`${styles.circle} ${styles.plus}`} ref={plus} disabled={locked || Boolean(permission)}
           aria-label={copy('Add a file', '添加文件')} aria-expanded={Boolean(menu)} aria-controls="assistant-file-menu"
           onClick={() => {setKeep(false); setNotice(''); setMenu(menu ? null : 'main')}}><Plus size={21} aria-hidden/></button>
-        <input className={styles.fileInput} ref={uploadInput} type="file" accept={keep ? '.pdf,.docx,.jpg,.jpeg,.png' : '.pdf,.docx'} disabled={locked}
+        <input className={styles.fileInput} ref={uploadInput} type="file" accept={keep ? documentFormats : '.pdf,.docx'} disabled={locked}
           tabIndex={-1} aria-label={copy('Upload a file', '上传文件')} onChange={event => {
             const file = event.target.files?.[0]
             event.target.value = ''
@@ -325,7 +329,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       {w.error && <p role="alert">{w.error}</p>}
       <button type="button" className={styles.textButton} disabled={w.busy || uploading} onClick={()=>void w.refresh()}>{copy('Check saved documents', '检查已保存文档')}</button>
       {uploadRecovery.retryAvailable ? <button type="button" className={styles.textButton} disabled={w.busy || uploading} onClick={()=>void uploadRecovery.retry()}>{copy('Recover this upload', '恢复本次上传')}</button>
-        : <label>{copy('Reselect the same file to recover the same action', '重新选择同一文件以恢复同一操作')}<input type="file" accept=".pdf,.docx,.jpg,.jpeg,.png" disabled={w.busy || uploading || w.uncertain} onChange={event=>{
+        : <label>{copy('Reselect the same file to recover the same action', '重新选择同一文件以恢复同一操作')}<input type="file" accept={documentFormats} disabled={w.busy || uploading || w.uncertain} onChange={event=>{
           const file=event.target.files?.[0]
           event.target.value=''
           if(file)upload(file, true)
@@ -356,13 +360,14 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
         <dt>{copy('Model', '模型')}</dt><dd>{permission.model}</dd>
         <dt>{copy('Purpose', '用途')}</dt><dd>{permission.text.length <= 180 ? permission.text : <details className={styles.question}><summary>{copy('Review selected files · show full question', '审阅所选文件 · 查看完整问题')}</summary><p tabIndex={0}>{permission.text.trim() || copy('Review the selected files.', '审阅所选文件。')}</p></details>}</dd>
       </dl>
-      <p>{permission.local ? copy('This is a local sample. No file text is sent to a cloud provider.',
-        '这是本地示例，不会向云端服务商发送文件文字。') : copy(
-        'Only extracted text and this question are sent. Filenames and original files are not sent. Conversation cloud permission is separate.',
-        '仅发送提取的文字和本次问题，不发送文件名或原件。对话的云端授权单独处理。')}</p>
-      <p>{permission.local ? copy('One local review. No cloud request is made.', '仅进行一次本地示例审阅，不会发起云端请求。') : copy(
-        'One review. Lumio won’t retry. The provider may retry the connection during that request.',
-        '仅审阅一次。Lumio 不会重试，服务商可能在该次请求中重试连接。')}</p>
+      {permission.local
+        ? <p>{copy('One local sample review. Nothing goes to the cloud.', '仅进行一次本地示例审阅，不会向云端发送任何内容。')}</p>
+        : <>
+          <p>{copy('Only extracted text and this question are sent. Filenames and original files are not sent. Conversation cloud permission is separate.',
+            '仅发送提取的文字和本次问题，不发送文件名或原件。对话的云端授权单独处理。')}</p>
+          <p>{copy('One review. Lumio won’t retry. The provider may retry the connection during that request.',
+            '仅审阅一次。Lumio 不会重试，服务商可能在该次请求中重试连接。')}</p>
+        </>}
       {hasTemporary && <p>{copy('Going back drops one-use files. After approval, temporary copies are released when the request ends. If interrupted, check the receipt before attaching again.',
         '返回会移除一次性文件。授权后，请求结束时会释放临时副本。若中断，请在重新添加文件前核对回执。')}</p>}
       <p>{copy('Your question and reply stay in this chat. Saved originals and consent records stay local. Backups may retain copies. Closing or stopping cannot recall text already sent. This grants no access for later messages.',

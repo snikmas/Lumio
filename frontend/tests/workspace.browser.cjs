@@ -445,7 +445,7 @@ test('legacy retained task still requires explicit selection after browsing a sa
   await navigate(page, '申请')
   await page.locator('.task-selector select').selectOption({index: 1})
   await page.locator('.application-stats').waitFor()
-  await page.getByRole('button', {name: '用于当前助手对话', exact: true}).click()
+  await page.getByRole('button', {name: '在小渡当前对话中使用此申请', exact: true}).click()
   await page.getByText('请用上方「更换」明确选择准备任务，再继续准备或保存。已选申请的记录仍可查看。').waitFor()
   await navigate(page, '收起 小渡 助手')
   await navigate(page, '大学')

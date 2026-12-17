@@ -11,6 +11,19 @@ after(async()=>{await browser?.close()})
 async function run(fn){const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();page.setDefaultTimeout(15000);try{const b=(await(await context.request.get(`${origin}/api/bootstrap`)).json()).data;assert.equal(b.mode,'fixture');await page.goto(origin);await page.getByText('离线样例',{exact:true}).waitFor();await fn(page,context)}finally{await context.close()}}
 const nav=(p,name)=>p.getByRole('navigation',{name:'主导航'}).getByRole('button',{name,exact:true}).click()
 const noteToggle=row=>row.locator('summary').filter({hasText:/^个人备注/})
+async function selectFirstApplication(page) {
+  const selector = page.getByRole('combobox',{name:'选择申请',exact:true})
+  const clear = page.getByRole('button',{name:'取消选择',exact:true})
+  await selector.or(clear).first().waitFor()
+  if (await clear.isVisible()) await clear.click()
+  const expected = await selector.locator('option').nth(1).getAttribute('value')
+  await selector.selectOption({index:1})
+  await page.locator('.application-stats').waitFor()
+  const id = await page.evaluate(() => sessionStorage.getItem('jingdong-application-id'))
+  assert.ok(id)
+  assert.equal(id, expected)
+  return id
+}
 async function chooseChat(page,id){
  await page.getByRole('button',{name:'问小渡',exact:true}).click()
  const assistant=page.locator('#agent-chat-panel')
@@ -88,12 +101,12 @@ test('Profile reload freezes edits and application snapshot lists exact original
  await nav(page,'我的资料');await page.getByRole('textbox',{name:'教育背景',exact:true}).waitFor();let release;const gate=new Promise(r=>release=r);await page.route('**/api/profile',async route=>{if(route.request().method()==='GET'){await gate;await route.continue()}else await route.continue()});await page.getByRole('button',{name:'重新读取已保存版本'}).click();assert.equal(await page.getByRole('textbox',{name:'教育背景',exact:true}).isDisabled(),true);release();await page.getByRole('textbox',{name:'教育背景',exact:true}).waitFor();await page.unroute('**/api/profile');
  const applications=(await request(page,'/applications')).data
  if(!applications.length){const chat=(await request(page,'/chats','POST',{action_id:crypto.randomUUID(),title:'Synthetic snapshot regression'})).data;let view=(await request(page,`/chats/${chat.session_id}`)).data;await request(page,`/chats/${chat.session_id}/actions`,'POST',{action_id:crypto.randomUUID(),expected_context:view.context_revision,operation:'preparation',preparation_operation:'start',arguments:{source_url:'https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/',intake:'September 2027'}});view=(await request(page,`/chats/${chat.session_id}`)).data;const result=await request(page,`/chats/${chat.session_id}/actions`,'POST',{action_id:crypto.randomUUID(),expected_context:view.context_revision,operation:'preparation',preparation_operation:'save',arguments:{workflow_id:view.workflow_summary.workflow_id,workflow_revision:view.workflow_summary.workflow_revision}});assert.equal(result.ok,true);await page.reload()}
- await nav(page,'申请');await page.getByRole('combobox',{name:'选择申请',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'预览将用于本申请的资料'}).click();await page.getByRole('heading',{name:'将关联的资料原件'}).waitFor();const profile=(await request(page,'/profile')).data;assert(profile.documents.length>0);for(const doc of profile.documents)await page.locator('.snapshot-review').getByText(new RegExp(doc.filename.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).waitFor()
- await page.getByRole('button',{name:'确认使用这些资料'}).click();await page.waitForTimeout(500);const apps=(await request(page,'/applications')).data;const id=await page.getByRole('combobox',{name:'选择申请',exact:true}).inputValue();const detail=(await request(page,`/applications/${id}`)).data;assert(detail.profile_snapshot);assert.equal(detail.profile_snapshot.profile_version,profile.version);assert(apps.length>0)
+ await nav(page,'申请');const id=await selectFirstApplication(page);await page.getByRole('button',{name:'预览将用于本申请的资料'}).click();await page.getByRole('heading',{name:'将关联的资料原件'}).waitFor();const profile=(await request(page,'/profile')).data;assert(profile.documents.length>0);for(const doc of profile.documents)await page.locator('.snapshot-review').getByText(new RegExp(doc.filename.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))).waitFor()
+ await page.getByRole('button',{name:'确认使用这些资料'}).click();await page.waitForTimeout(500);const apps=(await request(page,'/applications')).data;const detail=(await request(page,`/applications/${id}`)).data;assert(detail.profile_snapshot);assert.equal(detail.profile_snapshot.profile_version,profile.version);assert(apps.length>0)
 }))
 
 test('delayed profile snapshot cannot be accepted after application version changes',{timeout:45000},async()=>run(async page=>{
- await nav(page,'申请');await page.getByRole('combobox',{name:'选择申请',exact:true}).selectOption({index:1});await page.getByRole('button',{name:'预览将用于本申请的资料'}).waitFor();const id=await page.getByRole('combobox',{name:'选择申请',exact:true}).inputValue();const before=(await request(page,`/applications/${id}`)).data;let release,intercepted;const gate=new Promise(r=>release=r),started=new Promise(r=>intercepted=r)
+ await nav(page,'申请');const id=await selectFirstApplication(page);await page.getByRole('button',{name:'预览将用于本申请的资料'}).waitFor();const before=(await request(page,`/applications/${id}`)).data;let release,intercepted;const gate=new Promise(r=>release=r),started=new Promise(r=>intercepted=r)
  await page.route(`**/api/applications/${id}/profile-snapshot`,async route=>{const response=await route.fetch();const body=await response.json();intercepted();await gate;await route.fulfill({json:body})})
  await page.getByRole('button',{name:'预览将用于本申请的资料'}).click();await started
  await page.route(`**/api/applications/${id}`,route=>route.fulfill({json:{ok:true,data:{...before,application:{...before.application,version:before.application.version+1}}}}));const polled=page.waitForResponse(r=>r.url().endsWith(`/api/applications/${id}`));await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await polled;await page.waitForTimeout(100);release();await page.waitForTimeout(300);assert.equal(await page.getByRole('button',{name:'确认使用这些资料'}).count(),0)

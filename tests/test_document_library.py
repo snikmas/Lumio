@@ -5,6 +5,7 @@ import json
 import sqlite3
 import struct
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from io import BytesIO
 from threading import Event
 from uuid import UUID, uuid4
@@ -80,6 +81,23 @@ def writing_fixture(saved, format):
 @pytest.fixture
 def renderer(monkeypatch):
     monkeypatch.setattr(document_library, "render_revision", writing_fixture)
+
+
+def test_duplicate_originals_keep_their_upload_times_on_retry_and_reload(tmp_path):
+    with client(runtime(tmp_path)) as browser:
+        action_id = str(uuid4())
+        first = upload(browser, "synthetic.png", PNG, action_id=action_id)
+        second = upload(browser, "synthetic.png", PNG)
+        assert first == upload(browser, "synthetic.png", PNG, action_id=action_id)
+        assert first["document_id"] != second["document_id"]
+        assert datetime.fromisoformat(first["uploaded_at"]) <= datetime.fromisoformat(
+            second["uploaded_at"]
+        )
+    with client(runtime(tmp_path)) as browser:
+        rows = browser.get("/api/library").json()["data"]["entries"]
+        assert {row["document_id"]: row["uploaded_at"] for row in rows} == {
+            original["document_id"]: original["uploaded_at"] for original in [first, second]
+        }
 
 
 def test_rename_legacy_metadata_preserves_bytes_versions_associations_and_restart(tmp_path):

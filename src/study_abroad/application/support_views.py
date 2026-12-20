@@ -20,6 +20,7 @@ type ExportFormat = Literal["docx", "pdf", "txt"]
 
 
 class DocumentView(TypedDict):
+    uploaded_at: NotRequired[str]
     document_id: str
     version: int
     filename: str

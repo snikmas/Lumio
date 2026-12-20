@@ -1,5 +1,6 @@
 'use client'
 
+import {engineeringProjectSource, requiresPhdProject} from '@/lib/programme-references'
 import { PublicName,useAcademicLabel } from '@/lib/academic-names'
 import {publicName} from '@/lib/public-names'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
@@ -246,13 +247,13 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     }
     const programme = row.opportunity?.target?.programme
     if (programme) result.push({kind: 'yes', text: copy(`Linked to ${label(programme)}`, `关联项目：${label(programme)}`)})
-    if (row.item.country && destinations.length) {
+    if (row.item.country && destinations.length && !requiresPhdProject(row.item.url)) {
       const destination = countryLabel(row.item.country)
       result.push(destinations.some(country => countryLabel(country) === destination)
         ? {kind: 'yes', text: copy(`${destination} matches your destination`, `${destination}与你的目的国家一致`)}
         : {kind: 'no', text: copy(`Award is in ${destination}, not your destination`, `奖项位于${destination}，并非你的目的国家`)})
     }
-    const qualification = row.opportunity?.target?.qualification
+    const qualification = requiresPhdProject(row.item.url) ? 'phd' : row.opportunity?.target?.qualification
     if (intent?.degree && (qualification === 'bachelor' || qualification === 'master' || qualification === 'phd')) {
       result.push(qualification === intent.degree
         ? {kind: 'yes', text: copy(`${degreeLabels[intent.degree]} level matches your goal`, `${degreeLabels[intent.degree]}层次与你的目标一致`)}
@@ -283,6 +284,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     const closed = callState === 'closed' ? copy('Closed call', '申请已截止')
       : callState === 'historical' ? copy('Historical listing', '往期资料') : null
     const tags = [
+      requiresPhdProject(item.url) && copy('Eligible PhD projects only', '仅限符合条件的博士项目'),
       item.applicant_scope === 'exchange_only' && copy('Exchange or visiting students only', '仅限交流或访学学生'),
       closed,
       process && process !== 'unknown' && copy(processes[process][0], processes[process][1]),
@@ -390,6 +392,11 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
             <span>{row.text}</span>
           </li>)}
         </ul>
+        {requiresPhdProject(item.url) && <p className={styles.detailFoot}>
+          <a href={engineeringProjectSource} target="_blank" rel="noreferrer">
+            {copy('For eligible PhD projects only', '仅限符合条件的博士研究项目')} ↗
+          </a> · {copy('Requirement checked', '资格要求核对日期')} 2026-12-20
+        </p>}
         {item.checked_on && staleDate(item.checked_on) && <p className={styles.detailFoot}>
           {copy('Source older than 30 days. Recheck the round and dates.', '来源已超过 30 天，请重新核对轮次与日期。')}
         </p>}

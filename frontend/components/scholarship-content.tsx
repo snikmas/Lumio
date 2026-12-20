@@ -1,5 +1,6 @@
 'use client'
 
+import {engineeringProjectSource, requiresPhdProject} from '@/lib/programme-references'
 import {contentText, publicHttps, readableLabel, scholarshipCallState, type ContentStatus, type ReviewedValue, type ScholarshipContext, type ScholarshipDetail} from '../lib/catalogue-content'
 import {scholarshipScopeCopy, scholarshipSourceState} from '../lib/scholarship-copy'
 import {AcademicName} from '@/lib/academic-names'
@@ -75,7 +76,7 @@ function ReviewedFact({value}: {value: ReviewedValue}) {
   return url ? <a href={url} target="_blank" rel="noreferrer">{url}</a> : typeof value === 'string' ? <SourceText value={value}/> : <>{value}</>
 }
 
-type ContentProps = {detail?: ScholarshipDetail | null; context?: ScholarshipContext; closesOn?: string | null; detailsStatus?: ContentStatus}
+type ContentProps = {detail?: ScholarshipDetail | null; context?: ScholarshipContext & {url?:string | null}; closesOn?: string | null; detailsStatus?: ContentStatus}
 
 /** Listing context survives missing rich details; a listing institution is not a destination. */
 export function AwardDestination({item}: {item: {
@@ -118,8 +119,15 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
     {url: detail.source_url, checked_on: detail.checked_on},
     ...detail.provenance.flatMap(source => [{url: source.url, checked_on: source.checked_on}, {url: source.source_url, checked_on: source.checked_on}]),
   ].map(source => [JSON.stringify([source.url, source.checked_on]), source])).values()] : []
+  const projectOnly = requiresPhdProject(context?.url ?? detail?.url)
   return <div className={styles.scholarship}>
     <ScholarshipSummary detail={detail} context={context} closesOn={closesOn}/>
+    {projectOnly && <p>
+      <strong>{contentText('Only for eligible PhD projects. Taught master’s courses are excluded.', '仅限符合条件的博士研究项目，授课型硕士不适用。')}</strong>{' '}
+      <a href={engineeringProjectSource} target="_blank" rel="noreferrer">
+        {contentText('Project eligibility', '项目资格要求')} ↗
+      </a> · {contentText('Checked', '核对日期')} 2026-12-20
+    </p>}
     {detail ? <>
       {detail.published_title_years.length > 0 && <p className={styles.note}>{contentText('Published title years', '标题所载年份')}: {detail.published_title_years.join(' / ')}</p>}
       {detail.scope_note !== (context?.scope_note ?? detail.scope_note) && <p>{contentText('Detail source scope', '详情来源范围')}: <SourceScope scope={detail.scope_note}/></p>}
@@ -135,8 +143,9 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
     </> : <p className={styles.note} role="status">
       {detailsStatus === 'unavailable'
         ? contentText('Award details temporarily unavailable.', '奖学金详情暂时无法加载。')
-        : contentText('Award details unverified.', '奖学金详情待核实。')}
-      {' '}{contentText('Funding may still be available. Check benefits, eligibility and dates at the official source.', '仍可能有资助，请在官网核实资助内容、资格和日期。')}
+        : !projectOnly && contentText('Award details unverified.', '奖学金详情待核实。')}
+      {' '}{projectOnly ? contentText('Check the project listing for funding amounts and dates.', '请在博士项目页面核实资助金额和日期。')
+        : contentText('Funding may still be available. Check benefits, eligibility and dates at the official source.', '仍可能有资助，请在官网核实资助内容、资格和日期。')}
     </p>}
   </div>
 }

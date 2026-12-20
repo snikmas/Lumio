@@ -97,6 +97,7 @@ class Comparison(DomainModel):
 
 
 class Document(DomainModel):
+    uploaded_at: AwareDatetime | None = Field(default=None, exclude_if=lambda value: value is None)
     document_id: UUID = Field(default_factory=uuid4)
     version: int = Field(default=1, ge=1, strict=True)
     filename: NonEmptyText

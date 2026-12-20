@@ -102,3 +102,14 @@ test('cover credits render every selected creator, source, licence and edit stat
     for (const field of ['sourceUrl', 'licenseUrl']) assert(html.includes(`href="${escape(credit[field])}"`), `${credit.key}: ${field}`)
   }
 })
+
+test('PhD-only project guidance survives opening a directory award without indexed detail',()=>{
+  const {engineeringProjectSource}=require('../lib/programme-references.ts')
+  const html=render(ScholarshipContent,{context:{url:engineeringProjectSource,checked_on:'2026-11-24'}})
+  assert.match(html,/Only for eligible PhD projects/)
+  assert.match(html,/Taught master’s courses are excluded/)
+  assert.match(html,/2026-11-24/)
+  assert.match(html,/2026-12-20/)
+  assert.ok(html.includes(engineeringProjectSource))
+  assert.doesNotMatch(html,/Funding may still be available/)
+})

@@ -1,9 +1,15 @@
 import {currentLanguage} from './language'
 
-export function fileDetails(file: {document_id:string;size:number}) {
+export function fileDetails(file: {document_id:string;size:number;uploaded_at?:string}) {
   const size = file.size.toLocaleString(currentLanguage() === 'en' ? 'en' : 'zh-CN')
   const bytes = currentLanguage() === 'en' ? (file.size === 1 ? 'byte' : 'bytes') : '字节'
-  return `${size} ${bytes} · #${file.document_id.slice(-8)}`
+  const identity = `${size} ${bytes} · #${file.document_id.slice(-8)}`
+  if (!file.uploaded_at) return identity
+  const english = currentLanguage() === 'en'
+  const timestamp = new Date(file.uploaded_at).toLocaleString(english ? 'en-GB' : 'zh-CN', {
+    dateStyle:'medium', timeStyle:'medium',
+  })
+  return `${identity} · ${english ? 'Uploaded' : '上传于'} ${timestamp}`
 }
 
 interface FileIdentity {

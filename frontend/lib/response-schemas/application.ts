@@ -94,6 +94,7 @@ export const DocumentSchema = z.object({
   mode: z.enum(['local', 'fixture']).optional(),
   format: z.enum(['docx', 'pdf', 'txt']).nullable().optional(),
   document_id: z.string(),
+  uploaded_at: z.iso.datetime({offset:true}).optional(),
   filename: z.string(),
   kind: z.string(),
   size: z.number(),

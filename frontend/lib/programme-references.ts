@@ -10,7 +10,7 @@ export function programmeReference(url: string | null | undefined, levels: strin
 const engineeringProject = '/study/postgraduate-research/fees-and-funding/search-for-funding/school-of-engineering-scholarship/'
 export const engineeringProjectSource = 'https://www.eps.manchester.ac.uk' + engineeringProject
 
-export function requiresPhdProject(url: string) {
+export function requiresPhdProject(url?: string | null) {
   return url === engineeringProjectSource || url === 'https://www.se.manchester.ac.uk' + engineeringProject
 }
 

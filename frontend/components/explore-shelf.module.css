@@ -84,14 +84,21 @@
 .filters {
   width: 100%;
   min-width: 0;
-  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  max-height: min(70dvh, 620px);
+  padding: 0;
   margin: 0 0 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
 }
 .filters[hidden] { display: none; }
-.filterBody { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 24px; }
+.filterBody { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 24px; overflow: auto; overscroll-behavior: contain; padding: 14px 16px; scroll-padding-block: 12px; }
+.filterAction { flex: none; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--surface); }
+.filterAction button { width: 100%; min-height: 44px; }
+.mapButton { margin-left: auto; min-height: 36px; padding: 5px 9px; border: 1px solid #8b7b6d; border-radius: 6px; background: none; color: var(--olive); font: 500 12px/1.3 var(--ui); }
+.filterBody :is(input,button,summary) { scroll-margin-block: 12px; }
 .filterHead {
   grid-column: 1/-1;
   display: flex;
@@ -118,11 +125,12 @@
   align-items: center;
   gap: 6px;
   padding: 0;
+  width: 100%;
   font: 600 12px/1.4 var(--ui);
   color: var(--inkB);
 }
 .options { margin-top: 6px; display: flex; flex-direction: column; min-width: 0; }
-.optionsScroll { max-height: 200px; overflow: auto; scrollbar-width: thin; }
+.optionsScroll { scrollbar-width: thin; }
 .option {
   position: relative;
   display: grid;
@@ -148,7 +156,7 @@
 .box {
   width: 15px;
   height: 15px;
-  border: 1px solid var(--line2);
+  border: 1px solid #8b7b6d;
   border-radius: 3px;
   background: var(--paper);
   display: grid;
@@ -424,10 +432,10 @@
   .shelfPage .search input:not([type=checkbox]) { font-size: 16px; min-height: 44px; }
   .drawer { min-height: 44px; }
   .filterBody,.advBody { grid-template-columns: minmax(0,1fr); }
-  .filters { padding: 12px; max-height: 60dvh; overflow: auto; }
+  .filterBody { padding: 12px; }
   .tools { gap: 5px 10px; }
   .count { flex: 1; min-width: 0; }
-  .order select { min-height: 40px; }
+  .order select { min-height: 44px; }
   .card { grid-template-columns: 64px minmax(0,1fr) 36px; gap: 8px 10px; }
   .plate { width: 64px; height: 58px; }
   .name { font-size: 17px; }
@@ -437,9 +445,6 @@
   .chip,.clearAll,.fold summary { min-height: 40px; }
 }
 
-.filters { max-height: min(48dvh, 430px); overflow: auto; overscroll-behavior: contain; }
-.filterHead { position: sticky; top: -14px; z-index: 2; background: var(--surface); padding-block: 8px; }
-.fold[open] > .options { max-height: 180px; overflow: auto; overscroll-behavior: contain; }
 
 .matchTitle {
   margin: 4px 0;

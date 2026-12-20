@@ -1,6 +1,6 @@
 'use client'
 
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useId, useRef, useState} from 'react'
 import {leadNames} from '@/lib/saved-search'
 import {ArrowRight, Search, X} from 'lucide-react'
 import {comparisonDetails, readComparisons} from '@/lib/funding-comparisons'
@@ -62,6 +62,11 @@ type Props = {
 export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applications,onApplication,onComparison}:Props) {
   const dialog=useRef<HTMLDialogElement>(null)
   const input=useRef<HTMLInputElement>(null)
+  const id=useId()
+  const composing=useRef(false)
+  const hintTimer=useRef<ReturnType<typeof setTimeout>|null>(null)
+  const [hint,setHint]=useState(false)
+  const [activeKey,setActiveKey]=useState<string|null>(null)
   const [query,setQuery]=useState('')
   const [comparisons,setComparisons]=useState<ComparisonIndex|'loading'|'failed'>([])
   const request=useRef(0)
@@ -78,9 +83,15 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
   const [mac,setMac]=useState(false)
   const en=currentLanguage()==='en'
   const applicationLabel=useApplicationLabel()
+  function hideHint(){
+    if(hintTimer.current)clearTimeout(hintTimer.current)
+    setHint(false)
+  }
   function open(){
+    hideHint()
     if(dialog.current?.open || document.querySelector('dialog[open], [aria-modal=true]'))return
     setQuery('')
+    setActiveKey(null)
     dialog.current?.showModal()
     loadComparisons()
     dialog.current?.scrollTo(0,0)
@@ -96,7 +107,10 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
       }
     }
     document.addEventListener('keydown',shortcut)
-    return()=>document.removeEventListener('keydown',shortcut)
+    return()=>{
+      document.removeEventListener('keydown',shortcut)
+      if(hintTimer.current)clearTimeout(hintTimer.current)
+    }
   },[])
 
   const term=query.trim()
@@ -133,11 +147,21 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
   }):[]
   const links=[...pages,...records,...saved]
   const results=[...links.filter(link=>link.exact),...searches,...links.filter(link=>!link.exact)]
+  const activeIndex=Math.max(0,results.findIndex(result=>result.key===activeKey))
+  const active=results[activeIndex]
   const title=en?'Search workspace':'搜索工作台'
   return <>
-    <button className={styles.searchButton} onClick={open} aria-label={title} aria-haspopup="dialog">
-      <Search size={15}/><span>{en?'Search':'搜索'}</span><kbd>{mac?'⌘ K':'Ctrl K'}</kbd>
-    </button>
+    <span className={styles.searchControl}
+      onPointerEnter={event=>{if(event.pointerType==='mouse')hintTimer.current=setTimeout(()=>setHint(true),450)}}
+      onPointerLeave={hideHint}>
+      <button className={styles.searchButton} onClick={open} aria-label={title} aria-haspopup="dialog"
+        aria-keyshortcuts="Control+K Meta+K" aria-describedby={hint?id+'-shortcut':undefined}
+        onFocus={()=>setHint(true)} onBlur={hideHint}
+        onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();hideHint()}}}>
+        <Search size={15} aria-hidden/><span>{en?'Search':'搜索'}</span><kbd>{mac?'⌘ K':'Ctrl K'}</kbd>
+      </button>
+      {hint&&<span className={styles.searchHint} role="tooltip" id={id+'-shortcut'}>{en?'Search':'搜索'} <kbd>{mac?'⌘ K':'Ctrl+K'}</kbd></span>}
+    </span>
     <dialog ref={dialog} onClose={()=>{
       if(dialog.current?.open)return
       ++request.current
@@ -145,10 +169,19 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
     }} className={styles.searchDialog} aria-label={title}
       onClick={event=>{if(event.target===event.currentTarget)close()}}
       onKeyDown={event=>{
-        if(event.nativeEvent.isComposing||!['ArrowUp','ArrowDown'].includes(event.key))return
+        if(composing.current||event.nativeEvent.isComposing||event.nativeEvent.keyCode===229||!['ArrowUp','ArrowDown'].includes(event.key))return
+        if(event.target===input.current){
+          event.preventDefault()
+          if(!results.length)return
+          const index=results.findIndex(result=>result.key===activeKey)
+          const next=event.key==='ArrowDown'?(index+1)%results.length:(index<0?results.length-1:(index-1+results.length)%results.length)
+          setActiveKey(results[next].key)
+          document.getElementById(id+'-result-'+next)?.scrollIntoView({block:'nearest'})
+          return
+        }
         const buttons=Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('nav button'))
         const index=buttons.findIndex(button=>button===event.target)
-        if(index<0&&event.target!==input.current)return
+        if(index<0)return
         event.preventDefault()
         const next=event.key==='ArrowDown'?index+1:index<0?buttons.length-1:index-1
         const target=buttons[next]??input.current
@@ -156,20 +189,25 @@ export default function WorkspaceSearch({onNavigate,onSearch,defaultTab,applicat
       }}>
       <form onSubmit={event=>{
         event.preventDefault()
-        if(term&&results[0]?.go())close()
+        if(!composing.current&&term&&active?.go())close()
       }}>
         <label><Search size={18}/><input data-paper-field ref={input} value={query} onChange={event=>setQuery(event.target.value)}
-          placeholder={en?'Page, application, university or scholarship':'页面、申请、大学或奖学金'}
+          onCompositionStart={()=>{composing.current=true}} onCompositionEnd={()=>{composing.current=false}}
+          placeholder={en?'Search Lumio':'搜索知渡'} aria-describedby={id+'-description'}
+          aria-controls={id+'-results'}
           aria-label={en?'Search':'搜索'} maxLength={200}/></label>
         <button type="button" onClick={close} aria-label={en?'Close search':'关闭搜索'}><X size={18}/></button>
       </form>
-      <nav aria-label={en?'Workspace destinations':'工作台页面'}>
+      <p className="sr-only" id={id+'-description'}>{en?'Find a page, application, university, programme, scholarship or saved comparison. Use the arrow keys to choose a result and Enter to open it.':'查找页面、申请、大学、项目、奖学金或已保存的比较。使用方向键选择结果，按回车打开。'}</p>
+      <p className="sr-only" role="status" aria-label={en?'Selected search result':'已选搜索结果'}>{activeKey?active?.label:''}</p>
+      <nav id={id+'-results'} aria-label={en?'Workspace destinations':'工作台页面'}>
         {comparisons==='loading'&&<p role="status">{en?'Reading saved comparisons…':'正在读取已保存的比较…'}</p>}
         {comparisons==='failed'&&<div role="alert">
           {en?'Could not load saved comparisons.':'无法读取已保存的比较。'}
           <button type="button" onClick={loadComparisons}>{en?'Retry':'重试'}</button>
         </div>}
-        {results.map(({key,label,go})=><button type="button" key={key} onClick={()=>{if(go())close()}}>
+        {results.map(({key,label,go},index)=><button type="button" key={key} id={id+'-result-'+index}
+          data-search-active={index===activeIndex||undefined} onClick={()=>{if(go())close()}}>
           <span>{label}</span><ArrowRight size={15} aria-hidden/>
         </button>)}
       </nav>

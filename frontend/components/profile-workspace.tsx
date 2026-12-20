@@ -69,14 +69,17 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const notesOnly = section === 'facts' && !changed.some(key => key !== 'background' && key !== 'experienceEdit') && (editSection === 'profile-tests' || editSection === 'profile-languages')
   const showFacts = !notesOnly && (pendingFacts || section === 'facts')
   const editorHeading = useRef<HTMLHeadingElement>(null)
+  const focusOnOpen = useRef<'heading' | 'section' | 'field'>('section')
   const notesInput = useRef<HTMLTextAreaElement>(null)
   const experienceInput = useRef<HTMLTextAreaElement>(null)
   const backgroundInput = useRef<HTMLTextAreaElement>(null)
   const editorForm = useRef<HTMLFormElement>(null)
   const budgetInput = useRef<HTMLInputElement>(null)
   const returnTo = useRef<HTMLButtonElement | null>(null)
-  function openEditor(id: string, button: HTMLButtonElement) {
+  function openEditor(id: string, button: HTMLButtonElement, keyboard: boolean, exactField = false) {
     returnTo.current = button
+    focusOnOpen.current = exactField ? 'field'
+      : !keyboard && window.matchMedia('(any-pointer: coarse)').matches ? 'heading' : 'section'
     const keepFullEditor = pendingFacts && (id === 'profile-tests' || id === 'profile-languages')
     setEditSection(keepFullEditor ? 'profile-background' : id)
     setEditingProfile(true)
@@ -89,13 +92,16 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
       returnTo.current = null
       return
     }
-    const target = notesOnly ? notesInput.current
+    const target = focusOnOpen.current === 'heading' ? editorHeading.current
+      : notesOnly ? notesInput.current
+      : editSection === 'profile-education' && focusOnOpen.current === 'section' ? editorForm.current?.querySelector<HTMLElement>('input')
       : editSection === 'profile-background' ? backgroundInput.current
       : editSection === 'profile-experience' ? experienceInput.current
       : editSection === 'profile-budget' ? budgetInput.current
       : editorForm.current?.querySelector<HTMLElement>(`[data-profile-field="${editSection}"] input, [data-profile-field="${editSection}"] select, [data-profile-field="${editSection}"] textarea`) ?? editorHeading.current
-    target?.focus()
-    target?.scrollIntoView({block: 'center'})
+    target?.focus({preventScroll: true})
+    if (focusOnOpen.current === 'field') target?.scrollIntoView({block: 'center'})
+    else editorHeading.current?.scrollIntoView({block: 'start'})
   }, [editSection, editingProfile, notesOnly])
   const [readError, setReadError] = useNotice()
   const [notice, setNotice] = useNotice()
@@ -346,15 +352,15 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     </div>)}</div>
   }
   function addNotes(id: string, label: string) {
-    return <button type="button" className={styles.emptyAction} onClick={event => openEditor(id, event.currentTarget)}>{label}</button>
+    return <button type="button" className={styles.emptyAction} onClick={event => openEditor(id, event.currentTarget, event.detail === 0)}>{label}</button>
   }
-  function sectionHead(id: string, title: string, action: 'edit' | 'addEducation' | 'none' = 'edit') {
-    const label = action === 'addEducation' ? (en ? 'Add education' : '添加教育背景') : (en ? 'Edit' : '编辑')
+  function sectionHead(id: string, title: string, action: 'edit' | 'none' = 'edit') {
+    const label = en ? 'Edit' : '编辑'
     return <div className={styles.cardHead}>
       <h2 className={styles.cardTitle} id={id}>{title}</h2>
       {action !== 'none' && <button type="button" className={styles.iconBtn}
         aria-label={action === 'edit' ? `${label} ${title}` : label}
-        onClick={event => openEditor(id, event.currentTarget)}>
+        onClick={event => openEditor(id, event.currentTarget, event.detail === 0)}>
         {label}{action === 'edit' && <Pencil size={11} aria-hidden="true"/>}
       </button>}
     </div>
@@ -426,8 +432,8 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
             {factsView?<>
               {showTargets && <ul className={styles.strip} aria-label={en?'Profile targets':'申请目标'}>{stripCells.map(cell=><li className={styles.stripCell} key={cell.label}><span className={styles.stripLabel}>{cell.label}</span><span className={styles.stripValue} data-empty={!cell.value}>{cell.value||'—'}</span>{cell.sub?<span className={styles.stripSub}>{cell.sub}</span>:null}</li>)}</ul>}
               <section className={styles.card} aria-labelledby="profile-education">
-                {sectionHead('profile-education',en?'Education':'教育背景',hasEducation?'edit':'addEducation')}
-                {hasEducation && renderRows(educationFacts)}
+                {sectionHead('profile-education',en?'Education':'教育背景',hasEducation?'edit':'none')}
+                {hasEducation ? renderRows(educationFacts) : addNotes('profile-education',en?'Add education':'添加教育背景')}
                 {savedForView?.education&&<details className={styles.notes}><summary>{en?'Education notes':'教育备注'}</summary><p>{savedForView.education}</p></details>}
                 {conflict&&!conflictDismissed?<div className={styles.conflict} role="alert"><b>{en?'Check':'请核对'}</b><div><p>{en?`You entered ${conflict.field}. Your notes mention ${conflict.text}. Which school is correct?`:`你填写了 ${conflict.field}，备注提到 ${conflict.text}。请确认学校。`}</p><div className={styles.conflictActions}><button onClick={()=>resolveConflict(conflict.text)}>{en?`Use ${conflict.text}`:`使用 ${conflict.text}`}</button><button onClick={()=>setConflictDismissed(true)}>{en?'Keep my field':'保留我的填写'}</button></div></div></div>:null}
               </section>
@@ -460,7 +466,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
                   {record.evidence && <span className={styles.experienceEvidence}>{record.evidence}</span>}
                   {!pendingExperience && <button type="button" className={styles.iconBtn} onClick={event => {
                     setExperienceId(record.id)
-                    openEditor('profile-experience', event.currentTarget)
+                    openEditor('profile-experience', event.currentTarget, event.detail === 0)
                   }}>{en ? 'Edit' : '编辑'} {record.role}</button>}
                 </div>
               </article>)}
@@ -470,7 +476,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               {canAddExperience || pendingExperience
                 ? <button className={styles.addExperience} onClick={event => {
                     setExperienceId(pendingExperience?.id)
-                    openEditor('profile-experience', event.currentTarget)
+                    openEditor('profile-experience', event.currentTarget, event.detail === 0)
                   }}>{pendingExperience ? (en ? 'Continue editing experience' : '继续编辑经历') : (en ? 'Add experience' : '添加经历')}</button>
                 : <p>{en ? 'You have saved the maximum of 30 experiences.' : '已达到 30 条经历的上限。'}</p>}
             </section>}
@@ -485,7 +491,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               </div>
               <div className={styles.track}><i style={{width:`${completeness}%`}}/></div>
               {factsView&&gaps.length>0&&<ul className={styles.gapList}>{gaps.map(({label:gap, section:id})=><li key={gap}>
-                <button onClick={event => openEditor(id, event.currentTarget)} aria-label={en?`Add ${gap}`:`添加${gap}`}>
+                <button onClick={event => openEditor(id, event.currentTarget, event.detail === 0, true)} aria-label={en?`Add ${gap}`:`添加${gap}`}>
                   <span>{gap}</span><Plus size={14} aria-hidden="true"/>
                 </button>
               </li>)}</ul>}

@@ -223,9 +223,12 @@ for (const viewport of [{width: 390, height: 780}, {width: 320, height: 640}]) {
       await page.setViewportSize(viewport)
       await nav(page, '文档').click()
       const trigger = button(page, '上传文档')
-      assert.equal(await page.locator('button[aria-controls="document-upload"]').count(), 1)
+      assert.equal(await trigger.count(), 1)
       for (const activate of [() => trigger.click(), () => trigger.press('Enter')]) {
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'false')
         await activate()
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'true')
+        assert.equal(await page.locator('button[aria-controls="document-upload"]').count(), 1)
         const input = uploadInput(page)
         await chooserIsVisible(page)
         assert.equal(await input.count(), 1)

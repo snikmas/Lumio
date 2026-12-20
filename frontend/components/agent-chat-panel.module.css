@@ -62,8 +62,8 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  min-height: 36px;
-  min-width: 30px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 0 5px;
   border: 0;
   border-radius: 8px;
@@ -80,8 +80,12 @@
   .newChat span { display: none; }
   .header .identity :global(.assistant-avatar) { width: 35px; height: 35px; min-width: 35px; }
 }
+@container (max-width: 285px) {
+  .header .identity .identityCopy > strong { font-size: 18px; }
+  .header .identity :global(.assistant-avatar) { width: 28px; height: 28px; min-width: 28px; }
+}
 @container (max-width: 255px) {
-  .toolbar .newChat, .toolbar details > summary, .toolbar .modelSettings, .toolbar .collapse { min-width: 26px; padding-inline: 3px; }
+  .toolbar { grid-area: 3 / 1 / 4 / -1; justify-content: flex-end; }
 }
 
 .historyPopover, .targetChoice {
@@ -136,6 +140,10 @@
 .welcomeArt svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); }
 .welcome h2 { margin: 0; font: 500 26px/1.15 var(--display-font); letter-spacing: -.035em; color: var(--ink); }
 .welcome p { margin: 0; max-width: 30ch; font-size: 12px; line-height: 1.5; color: var(--ink3); }
+.contextWelcome { display: grid; gap: 12px; margin-top: auto; padding: 12px 0 0; }
+.contextWelcome p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink3); }
+.contextWelcome .starters.starters { gap: 8px; }
+.contextWelcome .starters.starters button { min-height: 44px; }
 .welcome .starters.starters { flex-flow: row wrap; justify-content: center; gap: 7px; }
 .welcome .starters.starters button {
   min-height: 35px;
@@ -218,7 +226,8 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-.contextChat strong { color: var(--brand); font-size: 13px; }
+.contextChat strong { display: inline-flex; align-items: center; gap: 6px; color: var(--brand); font-size: 13px; }
+.contextChat strong svg { flex: none; }
 .contextChat button:hover strong { text-decoration: underline; }
 
 .turnControls {

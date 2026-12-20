@@ -69,7 +69,11 @@ export default function FundingTracker({workspace, journey, onOpenSaved, onExplo
           <h2><PublicName record={item}/></h2>
           <p>{en ? 'Check eligibility and intake.' : '请核实申请资格和入学批次。'}</p>
           {(bookmark.current===null||bookmark.stale)&&<p className={styles.retained}>{en?'Retained bookmark snapshot — current source information is unavailable or changed. Recheck the official source.':'已保留的收藏快照 — 最新来源不可用或已变化，请重新核对官网。'}</p>}
-          <p className={styles.date}>{date && <>{en ? 'Funding deadline' : '资助申请截止日'}{cataloguePassed(date, today) && (en ? ' · Passed' : ' · 已过期')}{' · '}</>}{date ? `${date.date}${date.time ? ` ${date.time}` : ''} · ${date.timezone || (en ? 'Source time zone unconfirmed' : '来源时区待核实')}` : en ? 'Date unknown — enabling a watch does not schedule a deadline.' : '日期未知 — 开启关注不代表已安排截止提醒。'}</p>
+          <p className={styles.date}>{date ? <>
+            {en ? 'Funding deadline' : '资助申请截止日'}{cataloguePassed(date, today) && (en ? ' · Passed' : ' · 已过期')}
+            {' '}<time dateTime={date.date}>{date.date}</time>{' '}
+            {date.time && <>{date.time} · </>}{date.timezone || (en ? 'Source time zone unconfirmed' : '来源时区待核实')}
+          </> : en ? 'Date unknown — enabling a watch does not schedule a deadline.' : '日期未知 — 开启关注不代表已安排截止提醒。'}</p>
           {date && <p className={styles.source}>{date.source_text}</p>}
           <div className={styles.watch} id={'watch-' + item.opportunity_id} tabIndex={-1}>{renderDeadlineWatch(item.opportunity_id)}</div>
           <div className={styles.actions}>

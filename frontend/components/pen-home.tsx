@@ -2,10 +2,10 @@
 
 import * as responses from '@/lib/response-schemas'
 
-import {ArrowRight,CalendarDays,Check,Lock} from 'lucide-react'
+import {ArrowRight,CalendarDays,Check,ChevronDown,Lock} from 'lucide-react'
 import CompanionArt from './companion-art'
 import {QuickTour,useQuickTour} from './first-visit-tour'
-import {useEffect,useRef,useState,type ReactNode} from 'react'
+import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react'
 import {useAcademicLabel,useApplicationLabel} from '@/lib/academic-names'
 import {sourceTime} from '@/lib/deadline-display'
 import {currentLanguage} from '@/lib/language'
@@ -95,6 +95,29 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const [expandedPlan,setExpandedPlan]=useState<string|null>(null)
   const phaseRef=useRef<HTMLElement|null>(null)
   const homeHeading=useRef<HTMLHeadingElement>(null)
+  const heroRef=useRef<HTMLElement>(null)
+  const selectedStopAnchor=useRef<{element:HTMLButtonElement;top:number}|null>(null)
+  useLayoutEffect(()=>{
+    const anchor=selectedStopAnchor.current
+    if(!anchor) return
+    selectedStopAnchor.current=null
+    const delta=anchor.element.getBoundingClientRect().top-anchor.top
+    window.scrollBy({top:delta,behavior:'instant'})
+    const hero=heroRef.current
+    if(!hero)return
+    // At the top of the page, scrolling cannot absorb a shorter summary.
+    const remaining=anchor.top-anchor.element.getBoundingClientRect().top
+    if(remaining<=1)return
+    const width=hero.offsetWidth
+    hero.style.minHeight=`${hero.getBoundingClientRect().height+remaining}px`
+    const resize=new ResizeObserver(()=>{
+      if(hero.offsetWidth===width)return
+      hero.style.minHeight=''
+      resize.disconnect()
+    })
+    resize.observe(hero)
+    return ()=>{resize.disconnect();hero.style.minHeight=''}
+  },[picked,selectedApplicationId])
   const tourReturnTo=useRef<HTMLElement|null>(null)
   useEffect(()=>{if(tourRequested&&document.activeElement instanceof HTMLElement)tourReturnTo.current=document.activeElement},[tourRequested])
 
@@ -425,16 +448,20 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
     <header className={styles.head}>
       <div className={styles.headCopy}>
         <h1 ref={homeHeading} tabIndex={-1}>{en?'My roadmap':'我的路线图'}</h1>
+      </div>
+      <div className={styles.date}><span>{dateLine}</span>
+        {staleCount>0?<button className={styles.refresh} onClick={refreshResults}>{en?`Refresh ${staleCount} ${staleCount===1?'result':'results'}`:`刷新 ${staleCount} 条结果`}</button>:null}
+      </div>
         <div className={styles.summary}>
-          <button className={styles.quiet} onClick={()=>{setChecklistOpen(true);phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
+          {!welcome&&<button className={styles.quiet} onClick={()=>{setChecklistOpen(true);phaseRef.current?.scrollIntoView({block:'center'});phaseRef.current?.focus({preventScroll:true})}}>
             {en?`${checklistLabels[displayKey][0]} checklist`:`${checklistLabels[displayKey][1]}清单`}
-          </button>
+          </button>}
           {!welcome&&<>
           {journey.status==='ready'&&journey.applications.length>0&&<>
             <button onClick={()=>{
               applicationsRef.current?.scrollIntoView({block:'start'})
               applicationsRef.current?.focus({preventScroll:true})
-            }}>{en?`${journey.applications.length} ${journey.applications.length===1?'application':'applications'}`:`${journey.applications.length} 份申请`}</button> ·{' '}
+            }}>{en?`${journey.applications.length} ${journey.applications.length===1?'application':'applications'}`:`${journey.applications.length} 份申请`}</button>
           </>}
           <button data-alert={overdueDates.length>0||nextPersonal?.confirmed===false} onClick={()=>{
             const target = showComparisonDates ? comparisonDatesRef.current : datesRef.current
@@ -443,10 +470,6 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
           }}>{dateSummary} <ArrowRight size={12} aria-hidden="true"/></button>
           </>}
         </div>
-      </div>
-      <div className={styles.date}><span>{dateLine}</span>
-        {staleCount>0?<button className={styles.refresh} onClick={refreshResults}>{en?`Refresh ${staleCount} ${staleCount===1?'result':'results'}`:`刷新 ${staleCount} 条结果`}</button>:null}
-      </div>
     </header>
 
     {tour.visible&&<QuickTour key={tour.revision} english={en} onClose={()=>{tour.dismiss();(tourReturnTo.current?.getClientRects().length?tourReturnTo.current:homeHeading.current)?.focus()}}/>}
@@ -466,7 +489,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
 
     <div className={styles.grid}>
       {welcome&&<div className={styles.starters}>{welcome}</div>}
-      {!welcome&&<section className={styles.hero} aria-labelledby="home-hero-title">
+      {!welcome&&<section ref={heroRef} className={styles.hero} aria-labelledby="home-hero-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&continueApp?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
           <h2 id="home-hero-title">{!picked&&journeyFailed?(en?'Your next step is unknown until progress can be read.':'读取申请进展后才能确定下一步。'):!picked&&journeyPending?(en?'Reading your application progress…':'正在读取申请进展…'):!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&continueAction?continueAction.text:headline[displayKey]}</h2>
@@ -476,13 +499,12 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               {continueDate.timezone&&` (${continueDate.timezone})`}
             </>}
           </p>}
+          {showingAction&&<p className={styles.context}>
+            {applicationLabel(continueApp.target,continueApp.application_kind,continueApp.scholarship_name)}
+          </p>}
           <div className={styles.heroActions}>
             <button className={styles.primary} onClick={()=>heroCta.run()}>{heroCta.label}<ArrowRight size={15} aria-hidden="true"/></button>
           </div>
-          {showingAction&&<p className={styles.context}>
-            <CompanionArt/>
-            {applicationLabel(continueApp.target,continueApp.application_kind,continueApp.scholarship_name)}
-          </p>}
           {other&&otherAction&&<button type="button" className={styles.quiet}
             onClick={()=>onOpenAction(other.application_id,otherAction.requirementId)}>
             {en?'Also check':'另需核对'} · {applicationLabel(other.target,other.application_kind,other.scholarship_name)} · {otherAction.text}
@@ -504,7 +526,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               <select aria-label={en?'Active application':'当前申请'} aria-describedby="roadmap-target" value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
                 {journey.applications.map(a=><option key={a.application_id} value={a.application_id}>{applicationLabel(a.target,a.application_kind,a.scholarship_name)}</option>)}
               </select>
-            </label>:<p>{overviewSavedPending||overviewSavedFailed?(en?'6 milestones':'6 个里程碑'):
+            </label>:<p>{welcome||overviewSavedPending||overviewSavedFailed?(en?'6 milestones':'6 个里程碑'):
               en?`6 milestones · ${savedOptionCount} saved`:`6 个里程碑 · 已收藏 ${savedOptionCount} 个`}</p>}
           </div>
         </div>
@@ -525,13 +547,16 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               const current=key===displayKey
               const title=en?stopTitle[key][0]:stopTitle[key][1]
               return <li key={key} className={styles.stop} data-side={index%2===0?'right':'left'} data-state={state} aria-current={current?'step':undefined}>
-                <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={()=>{setPicked(picked===key?null:key);setChecklistOpen(true)}}>
+                <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={event=>{
+                  selectedStopAnchor.current={element:event.currentTarget,top:event.currentTarget.getBoundingClientRect().top}
+                  setPicked(picked===key?null:key);setChecklistOpen(true)
+                }}>
                   <span className={styles.node} aria-hidden="true">
                     {state==='done'?<Check size={14}/>:state==='active'?<i/>:`0${index+1}`}
                   </span>
                   <span className={state==='untracked'?'sr-only':styles.kicker}>{stateLabel(state)}</span>
                   <span className={styles.stopTitle}>{title}</span>
-                  <span className={styles.status}><span className={styles.pip} aria-hidden="true"/>{stopStatus[key]}</span>
+                  {!welcome&&<span className={styles.status}><span className={styles.pip} aria-hidden="true"/>{stopStatus[key]}</span>}
                 </button>
               </li>
             })}
@@ -539,7 +564,41 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         </div>
       </section>
 
-      <aside className={styles.rail} aria-label={en?'Milestone detail':'里程碑详情'}>
+      {welcome?<p className={styles.welcomeHint}>{en?'Choose a starting point above, or open a milestone to see what is involved.':'选择上方的起点，或打开里程碑了解所需步骤。'}</p>:<aside className={styles.rail} aria-label={en?'Milestone detail':'里程碑详情'}>
+        <section ref={phaseRef} tabIndex={-1} className={styles.phase} aria-live="polite" aria-label={en?'Current step checklist':'当前步骤清单'}>
+          <details open={checklistOpen} onToggle={event=>setChecklistOpen(event.currentTarget.open)}>
+          <summary className={styles.phaseTop}>
+            <div>
+              <p className={styles.eyebrow}>{en?'Phase':'阶段'} 0{displayIndex+1}</p>
+              <h2 className={styles.phaseTitle}>{en?stopTitle[displayKey][0]:stopTitle[displayKey][1]}</h2>
+            </div>
+            <span className={styles.phaseDisclosure}>
+              <span className={styles.count}>{phase.count}</span>
+              <span className={styles.disclosureLabel}>{checklistOpen
+                ?(en?'Hide checklist':'收起清单')
+                :en?`Show ${phase.items.length} ${phase.items.length===1?'requirement':'requirements'}`:`查看 ${phase.items.length} 项要求`}
+                <ChevronDown size={16} aria-hidden="true"/>
+              </span>
+            </span>
+          </summary>
+          <div className={styles.track} role="img" aria-label={`${phase.bar}%`}><i style={{width:`${phase.bar}%`}}/></div>
+          <ul className={styles.phaseList} role="list">
+            {visibleItems.map((item,index)=><li key={`${index}:${item.label}`} data-state={item.state}>
+              <span className={styles.bx} aria-hidden="true">
+                {item.state==='done'?<Check size={10}/>:item.state==='now'?<i/>:item.state==='locked'?<Lock size={9}/>:null}
+              </span>
+              <span>{item.label}{item.hint?<><br/><span className={styles.hint}>{item.hint}</span></>:null}</span>
+            </li>)}
+          </ul>
+          {planKey&&<button type="button" className={styles.quiet} aria-expanded={expandedPlan===planKey}
+            onClick={()=>setExpandedPlan(expandedPlan===planKey?null:planKey)}>
+            {expandedPlan===planKey?(en?'Show fewer':'收起'):(en?`Show all ${phase.items.length} requirements`:`查看全部 ${phase.items.length} 项要求`)}
+          </button>}
+          <p className={styles.note}>{phase.note}</p>
+          <button className={styles.primaryWide} onClick={()=>phase.cta.run()}>{phase.cta.label}</button>
+          </details>
+        </section>
+
         <section className={styles.card} aria-labelledby="home-knowledge-title">
           <div className={styles.cardTop}>
             <h2 id="home-knowledge-title" className={styles.cardTitle}>{en?'Knowledge library':'资料库'}</h2>
@@ -566,38 +625,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
           </div>
         </section>
 
-        <section ref={phaseRef} tabIndex={-1} className={styles.phase} aria-live="polite" aria-label={en?'Current step checklist':'当前步骤清单'}>
-          <details open={checklistOpen} onToggle={event=>setChecklistOpen(event.currentTarget.open)}>
-          <summary className={styles.phaseTop}>
-            <div>
-              <p className={styles.eyebrow}>{en?'Phase':'阶段'} 0{displayIndex+1}</p>
-              <h2 className={styles.phaseTitle}>{en?stopTitle[displayKey][0]:stopTitle[displayKey][1]}</h2>
-            </div>
-            <span className={styles.count}>{phase.count}</span>
-          </summary>
-          <div className={styles.track} role="img" aria-label={`${phase.bar}%`}><i style={{width:`${phase.bar}%`}}/></div>
-          <ul className={styles.phaseList} role="list">
-            {visibleItems.map((item,index)=><li key={`${index}:${item.label}`} data-state={item.state}>
-              <span className={styles.bx} aria-hidden="true">
-                {item.state==='done'?<Check size={10}/>:item.state==='now'?<i/>:item.state==='locked'?<Lock size={9}/>:null}
-              </span>
-              <span>{item.label}{item.hint?<><br/><span className={styles.hint}>{item.hint}</span></>:null}</span>
-            </li>)}
-          </ul>
-          {planKey&&<button type="button" className={styles.quiet} aria-expanded={expandedPlan===planKey}
-            onClick={()=>setExpandedPlan(expandedPlan===planKey?null:planKey)}>
-            {expandedPlan===planKey?(en?'Show fewer':'收起'):(en?`Show all ${phase.items.length} requirements`:`查看全部 ${phase.items.length} 项要求`)}
-          </button>}
-          <p className={styles.note}>{phase.note}</p>
-          <button className={styles.primaryWide} onClick={()=>phase.cta.run()}>{phase.cta.label}</button>
-          </details>
-        </section>
-
         <section className={styles.wren}>
           <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
           <button className={styles.ask} onClick={()=>onAsk(en ? `What should I check next for “${stopTitle[displayKey][0]}”?` : `关于“${stopTitle[displayKey][1]}”，我下一步需要核对什么？`)}>{en?'Ask about this step':'问问这一步'}<ArrowRight size={14} aria-hidden="true"/></button>
         </section>
-      </aside>
+      </aside>}
     </div>
 
     {journey.status==='ready'&&journey.applications.length>0&&<section ref={applicationsRef} tabIndex={-1} className={styles.applications} aria-label={en?'Application overview':'申请概览'}>

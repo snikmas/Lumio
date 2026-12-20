@@ -58,6 +58,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const toolsPanel = useRef<HTMLDetailsElement>(null)
   const moreMenu = useRef<HTMLDetailsElement>(null)
   const [library,setLibrary]=useState(!draftId)
+  const initialDraftRail = useRef(Boolean(draftId))
+  const firstListing = useRef(true)
   const titleField = useRef<HTMLInputElement>(null)
   const focusNewTitle = useRef(false)
   const [search,setSearch]=useState('')
@@ -120,7 +122,10 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setListError('')
     try {
       const result = await api(`/writing?limit=${pageSize}&offset=${page}`, responses.WritingListingSchema)
-      if (current()) setListing(result)
+      if (current()) {
+        if (firstListing.current) {initialDraftRail.current = result.total_count > 0; firstListing.current = false}
+        setListing(result)
+      }
     } catch (error) {
       if (current()) setListError((error as Error).message)
     } finally {
@@ -170,12 +175,17 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     }
   }, [drawer, promptError, w.busy, w.uncertain, failedSave, editorLocked])
   useEffect(() => {
-    function outsideExportMenu(event: PointerEvent) {
-      const menu = exportMenu.current
-      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
+    function closeOutsideMenus(event: PointerEvent | FocusEvent) {
+      for (const menu of [exportMenu.current, moreMenu.current]) {
+        if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
+      }
     }
-    document.addEventListener('pointerdown', outsideExportMenu)
-    return () => document.removeEventListener('pointerdown', outsideExportMenu)
+    document.addEventListener('pointerdown', closeOutsideMenus)
+    document.addEventListener('focusin', closeOutsideMenus)
+    return () => {
+      document.removeEventListener('pointerdown', closeOutsideMenus)
+      document.removeEventListener('focusin', closeOutsideMenus)
+    }
   }, [])
 
   function clearHistory() {
@@ -484,7 +494,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       : copy('This change was not saved. Your edits are still here.', '本次修改未保存，已保留编辑内容。')}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     <div className={styles.writingBody} data-focus={focusMode}>
-    {!emptyLibrary && <section className={styles.library} aria-label={copy("Drafts", "文稿")}>
+    {!emptyLibrary && (library || initialDraftRail.current) && <section className={styles.library} aria-label={copy("Drafts", "文稿")}>
       <nav className={styles.libraryHeading} aria-label={copy('Writing sections', '写作栏目')}><button disabled={blocked} onClick={async()=>{if(await canSwitch()){fresh();setLibrary(true)}}}>{copy("Drafts", "文稿")}</button></nav>
       {showLibraryTools&&<label className={styles.librarySearch}><Search size={13} aria-hidden="true"/><span className={styles.titleLabel}>{copy("Search drafts", "搜索文稿")}</span><input data-paper-field type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={copy("Search drafts", "搜索文稿")}/></label>}
       <div className={styles.libraryList} aria-label={copy('Draft library', '文稿库')}>
@@ -517,14 +527,14 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           </p>
         </div>
         <div className={styles.actions}>
-          {draft && <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
+          <details className={styles.exports} ref={exportMenu} onKeyDown={event => {
             if (event.key !== 'Escape' || !event.currentTarget.open) return
             event.stopPropagation()
             event.currentTarget.open = false
             event.currentTarget.querySelector('summary')?.focus()
           }}>
-            <summary className="outline-button"><Download size={16} aria-hidden="true" />{t("导出")}<ChevronDown size={15} aria-hidden="true" /></summary>
-            <div className={styles.exportMenu}>
+            <summary className="outline-button" aria-disabled={!draft} onClick={event => {if (!draft) event.preventDefault()}}><Download size={16} aria-hidden="true" />{t("导出")}<ChevronDown size={15} aria-hidden="true" /></summary>
+            {draft && <div className={styles.exportMenu}>
               <label className={styles.field}>{t("导出保存版本")}<select value={exportVersion} disabled={exporting} onChange={event => setExportVersion(Number(event.target.value))}>
                 {draft.versions.map(item => <option key={item.version} value={item.version}>v{item.version} · {versionName(item.kind)}</option>)}
               </select></label>
@@ -541,8 +551,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
                 </select></label>
                 <button className="outline-button" type="button" disabled={blocked || exporting} onClick={() => void storeExport()}>{t("存入文档库")}</button>
               </div>
-            </div>
-          </details>}
+            </div>}
+          </details>
           <button type="button" className={styles.textButton} aria-pressed={focusMode} onClick={() => onFocusModeChange(!focusMode)}>
             {focusMode ? copy('Show tools','显示工具') : copy('Focus mode','专注写作')}
           </button>
@@ -552,22 +562,20 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
           <div className={styles.newFields}>
             <label className={styles.field}><span className={styles.titleLabel}>{t("文稿标题")}</span><input data-paper-field ref={titleField} value={title} maxLength={120} disabled={titleLocked} onCompositionStart={()=>setComposing(true)} onCompositionEnd={()=>setComposing(false)} onChange={event=>setTitle(event.target.value)} placeholder={copy('Untitled statement','未命名文稿')}/></label>
-            {draft&&<p className={styles.draftMeta} data-testid="writing-draft-meta">{copy('Version', '版本')} {draft.version}</p>}
-            <div className={styles.promptNote}>
-              {pendingPrompt ? <p>{copy('Retry the pending prompt before editing.', '请先重试保存写作要求，再编辑正文。')}</p> : draft?.brief?.prompt ? <>
-                <span className={styles.eyebrow}>{labels.Prompt}</span>
+            <p className={styles.draftMeta}>{draft && <span data-testid="writing-draft-meta">{copy('Version', '版本')} {draft.version}</span>}</p>
+            {pendingPrompt ? <p className={styles.promptNote}>{copy('Retry the pending prompt before editing.', '请先重试保存写作要求，再编辑正文。')}</p>
+              : draft?.brief?.prompt ? <details className={styles.promptNote}>
+                <summary>{labels.Prompt}<ChevronDown size={14} aria-hidden="true"/></summary>
                 <blockquote>{draft.brief.prompt}</blockquote>
                 {draft.brief.word_limit!==null&&<p>{copy('Limit', '字数上限')}: {draft.brief.word_limit} · {limitUnit === 'characters' ? copy('characters including spaces', '字符（含空格）') : limitUnit === 'words' ? copy('words', '词') : copy('counting unit unconfirmed', '计量单位待确认')}</p>}
-              </> : !draft && !editor.text.trim() ?
-                <button className={styles.startPrompt} disabled={blocked} onClick={() => {setPromptTitle(title); setDrawer('prompt')}}>
-                  <Plus size={15} aria-hidden="true"/>{addPrompt}
-                </button>
-                : !draft || dirty || conflict
-                  ? <p>{copy('Save to add a prompt.', '保存文稿后可添加写作要求。')}</p>
-                  : <button className={styles.startPrompt} disabled={blocked} onClick={editPrompt}>
-                      <Plus size={15} aria-hidden="true"/>{copy('Add prompt and limit', '添加写作要求与字数上限')}
-                    </button>}
-            </div>
+              </details> : <div className={styles.promptNote}>
+                <button className={styles.startPrompt} disabled={blocked || Boolean(conflict)} onClick={async () => {
+                  if (!draft && !editor.text.trim()) {setPromptTitle(title); setDrawer('prompt'); return}
+                  if (dirty && !await persistEditor('save')) return
+                  editPrompt()
+                }}><Plus size={15} aria-hidden="true"/>{addPrompt}</button>
+              </div>}
+
           </div>
           <WritingEditor key={editorSeed.key} initial={editorSeed.content} readOnly={editorLocked} onChange={editorChanged} onComposingChange={setComposing} />
           <div className={styles.documentFooter}>
@@ -575,12 +583,17 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             {wordLimit && limitUnit && <span className={styles.wordMeter} aria-hidden="true"><i style={{width:`${Math.min(100,limitCount/wordLimit*100)}%`}}/></span>}
             <span className={styles.footerSpacer}/>
             <button type="button" className={styles.textButton} title={saveHint} aria-describedby="writing-save-hint" disabled={saveDisabled} onClick={save}><Check size={11} aria-hidden="true"/>{draft?t('保存新修订'):t('保存原稿')}</button>
-            <details className={styles.moreActions} ref={moreMenu}><summary>{copy('More', '更多')}</summary><div>
-              {emptyLibrary && newDraftButton}
+            <details className={styles.moreActions} ref={moreMenu} onKeyDown={event => {
+              if (event.key !== 'Escape' || !event.currentTarget.open) return
+              event.stopPropagation()
+              event.currentTarget.open = false
+              event.currentTarget.querySelector('summary')?.focus()
+            }}><summary>{copy('More', '更多')}</summary><div>
+              {newDraftButton}
               <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>
-              <button type="button" className={styles.textButton} disabled={loading || pendingPrompt} onClick={()=>setDrawer('drafts')}>{copy('My drafts','我的文稿')}</button>
-              {dirty&&!conflict&&<button type="button" className={styles.textButton} disabled={blocked} onClick={()=>{if(draft){resetEditor(draft);setTitle(draft.title)}else fresh()}}>{t('放弃未保存编辑')}</button>}
-              {draft&&<button type="button" className={styles.textButton} onClick={()=>setDrawer('history')}><History size={12} aria-hidden="true"/>{t('历史版本')}</button>}
+              <button type="button" className={styles.textButton} disabled={loading || pendingPrompt} onClick={()=>{if(moreMenu.current)moreMenu.current.open=false;setDrawer('drafts')}}>{copy('My drafts','我的文稿')}</button>
+              <button type="button" className={styles.textButton} disabled={blocked || !dirty || Boolean(conflict)} onClick={()=>{if(moreMenu.current)moreMenu.current.open=false;if(draft){resetEditor(draft);setTitle(draft.title)}else fresh()}}>{t('放弃未保存编辑')}</button>
+              <button type="button" className={styles.textButton} disabled={!draft} onClick={()=>{if(moreMenu.current)moreMenu.current.open=false;setDrawer('history')}}><History size={12} aria-hidden="true"/>{t('历史版本')}</button>
             </div></details>
             <p id="writing-save-hint" className={styles.titleLabel} role="status">{saveHint}</p>
           </div>

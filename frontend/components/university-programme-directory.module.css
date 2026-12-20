@@ -102,7 +102,7 @@
 /* One quiet toolbar: the search grows, the three selects keep their own width. */
 .toolbar {
   display: grid;
-  grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   gap: 10px 12px;
   align-items: end;
   margin-block: 4px 18px;
@@ -113,6 +113,11 @@
   background: transparent;
 }
 
+.moreFilters { min-width: 0; }
+.moreFilters > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--primary); font-size: 13px; }
+.moreFilters > summary span { padding: 2px 6px; border-radius: 4px; background: var(--accent); font-variant-numeric: tabular-nums; }
+.filterFields { display: grid; gap: 10px 12px; grid-template-columns: repeat(3,minmax(0,1fr)); padding-top: 8px; }
+.toolbar:has(.moreFilters[open]) .moreFilters { grid-column: 1/-1; }
 .toolbar .field {
   display: grid;
   min-inline-size: 0;
@@ -262,7 +267,7 @@
 }
 
 @media (max-width: 760px) {
-  .toolbar {
+  .toolbar,.filterFields {
     grid-template-columns: minmax(0, 1fr);
   }
 }

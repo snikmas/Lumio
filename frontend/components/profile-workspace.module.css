@@ -725,3 +725,9 @@
 @media (max-width: 700px) {
   .form :is(input, select, textarea) { font-size: 16px }
 }
+
+.editHeading { scroll-margin-top: 90px; }
+.editTitle { scroll-margin-top: 90px; }
+@media (any-pointer: coarse) {
+  .emptyAction, .iconBtn { min-height: 44px; }
+}

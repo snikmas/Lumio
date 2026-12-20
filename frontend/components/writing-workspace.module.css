@@ -30,10 +30,13 @@
 .newFields { padding: 30px 40px 0; }.field { display: grid; gap: 4px; min-width: 0; font-size: 12px; color: var(--ink2); }
 .field :is(input,select,textarea) { width: 100%; min-width: 0; border: 1px solid var(--line2); border-radius: 3px; background: var(--surface); padding: 8px 10px; color: var(--ink); }
 .workspace .newFields input { border: 0; background: none; width: 100%; padding: 0; font: 450 30px/1.12 var(--display-font,Georgia,serif); letter-spacing: -.025em; color: var(--ink); }
-.newFields > .draftMeta { margin-top: 9px; }.promptNote { margin: 20px 0 4px; padding: 12px 14px; border: 1px dashed var(--line2); border-radius: 3px; background: var(--paper); }
+.newFields > .draftMeta { margin-top: 9px; min-height: 17px; }.promptNote { margin: 6px 0 8px; min-height: 44px; background: transparent; }
+.promptNote > summary { display: flex; align-items: center; gap: 6px; width: fit-content; min-height: 44px; cursor: pointer; color: var(--olive-deep); font: 550 14px/1.3 Inter,sans-serif; list-style: none; }
+.promptNote > summary::-webkit-details-marker { display:none; }
+.promptNote[open] > summary svg { transform: rotate(180deg); }
 .promptNote .eyebrow { display: block; color: var(--olive); margin-bottom: 6px; }.promptNote blockquote { margin: 0; font: 400 14px/1.55 var(--display-font,Georgia,serif); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
 .startPrompt {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px;
   padding: 0; background: none; border: none; color: var(--olive-deep);
   font: 550 14px/1.3 Inter, sans-serif;
 }
@@ -45,7 +48,7 @@
 .toolbar { display: flex; flex-wrap: wrap; gap: 2px; padding: 4px 36px; background: none; }.toolbar button { display: grid; place-items: center; width: 24px; min-height: 24px; border: 0; border-radius: 3px; background: none; color: var(--ink3); }.toolbar svg { width: 12px; height: 12px; }.toolbar button:hover,.toolbar button[aria-pressed=true] { background: var(--olive-wash); color: var(--olive-deep); }
 .editorBody { position: relative; flex: 1; }.paperBody { min-height: 380px; margin-top: 14px; padding: 0 40px 20px; font: 400 15px/1.92 var(--display-font,Georgia,serif); color: var(--ink); letter-spacing: .002em; white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
 .paperBody:focus-visible { outline-offset: -3px; }.paperBody p { margin: 0 0 1.92em; min-height: 1lh; }.paperBody :is(ul,ol) { padding-left: 1.55em; }.paperBody ul { list-style: disc; }.paperBody ol { list-style: decimal; }
-.bodyPlaceholder { position: absolute; top: 14px; left: 40px; right: 40px; color: var(--ink3); pointer-events: none; font: 400 15px/1.92 var(--display-font,Georgia,serif); }
+.bodyPlaceholder { position: absolute; top: 14px; left: 40px; right: 40px; color: var(--ink2); pointer-events: none; font: 400 15px/1.92 var(--display-font,Georgia,serif); }
 .bodyLabel,.titleLabel { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
 .documentFooter { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; padding: 12px 20px; border-top: 1px solid var(--line); font: 400 12px/1.3 Inter,sans-serif; color: var(--ink3); }
 .documentFooter b { font-weight: 600; color: var(--ink2); }.footerSpacer { flex: 1; }.wordMeter { width: 88px; height: 3px; background: var(--muted); border-radius: 2px; overflow: hidden; }.wordMeter i { display: block; height: 100%; background: var(--olive); transition: width .2s; }
@@ -68,12 +71,13 @@
 }
 @container writing (max-width: 720px) {
   .writingBody { grid-template-columns: 1fr; }
-  .library { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
+  .library { display: none; }
+  .workspace[data-view=library] .library { display: flex; flex-direction: column; gap: 8px; padding-bottom: 8px; }
   .librarySearch,.libraryHeading,.libraryNote { display: none; }.libraryList { display: flex; gap: 10px; overflow-x: auto; padding: 3px; }
   .libraryRow { flex: none; width: 196px; border-left: 0; border-bottom: 2px solid transparent; padding: 10px 12px; background: var(--card); }.libraryRow[aria-current] { border-bottom-color: var(--olive); }
   .workspace .library > :global(.primary-button) { margin-top: 0; justify-content: center; }
   .canvas,.margin,.conflict,.document > :global(.connection-notice) { grid-column: 1; }.margin { grid-template-columns: 1fr; }
-  .newFields { padding: 22px 20px 0; }.workspace .newFields input { font-size: 22px; }.paperBody { padding-inline: 20px; font-size: 14.5px; }.bodyPlaceholder { left: 20px; right: 20px; font-size: 14.5px; }.promptNote { padding: 11px 12px; }.toolbar { padding-inline: 16px; }.documentHeader { flex-wrap: wrap; }
+  .newFields { padding: 22px 20px 0; }.workspace .newFields input { font-size: 22px; }.paperBody { padding-inline: 20px; font-size: 14.5px; }.bodyPlaceholder { left: 20px; right: 20px; font-size: 14.5px; }.toolbar { padding-inline: 16px; }.documentHeader { flex-wrap: wrap; }
   .writingBody:not(:has(.library)) .canvas { grid-column: 1 }
 }
 @container writing (max-width: 640px) { .wordMeter { display: none; } }
@@ -230,7 +234,7 @@
 .workspace .toolBody > fieldset label { min-width: 0; overflow-wrap: anywhere }
 .workspace .toolBody .field :is(input,textarea) { font-size: 15px }
 .workspace .toolBody textarea { min-height: 10rem }
-.workspace .toolbar button { width: 32px; min-height: 34px }
+.workspace .toolbar button { width: 44px; min-height: 44px }
 .workspace .toolbar svg { width: 15px; height: 15px }
 .workspace .actions button { line-height: 1.35 }
 .workspace .documentHeader { flex-wrap: wrap }
@@ -243,7 +247,7 @@
   .margin > .railCard:nth-child(2) { max-height: 235px; overflow-y: auto }
 }
 @container writing (max-width: 720px) {
-  .workspace .toolbar button { min-height: 42px; width: 34px }
+  .workspace .toolbar button { min-height: 44px; width: 44px }
   .workspace .documentHeader { gap: 6px; padding: 10px 14px }
   .workspace .documentHeader .actions { width: 100%; gap: 4px }
   .workspace .documentHeader .textButton, .workspace .documentHeader summary { min-height: 40px }
@@ -258,3 +262,21 @@
   max-height: none;
 }
 .workspace .writingBody[data-focus=true] .document > * { grid-column: 1 }
+
+.workspace .documentHeader .actions { min-height: 40px; }
+.documentHeader summary[aria-disabled=true] { opacity: .55; cursor: default; }
+.workspace .documentIdentity { min-height: 2.8em; }
+.toolbar { gap: 6px; align-items: center; padding-block: 6px; }
+.formatGroup { display: inline-flex; flex: none; gap: 2px; }
+.formatControl { position: relative; display: inline-flex; }
+.formatHint { position: absolute; z-index: 4; inset-block-end: calc(100% + 5px); inset-inline-start: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; width: max-content; max-width: 220px; padding: 7px 9px; border: 1px solid var(--line2); border-radius: 4px; background: var(--surface); color: var(--ink); font: 500 12px/1.4 Inter,sans-serif; box-shadow: 0 4px 12px #33261a22; }
+.formatHint::after { content: ""; position: absolute; inset: 100% 0 auto; height: 7px; }
+.formatHint kbd { white-space: nowrap; font: inherit; }
+.paragraphStyle { min-width: 0; }
+.paragraphStyle select { min-height: 44px; width: 100px; padding: 6px; border: 1px solid #8b7b6d; border-radius: 4px; color: var(--ink2); background: var(--surface); font: 500 12px/1.3 Inter,sans-serif; }
+.toolBody .field :is(input,textarea,select), .drawer .field :is(input,textarea,select) { border-color: #8b7b6d; }
+@container writing (max-width: 720px) {
+  .canvas { grid-column: 1; }
+  .workspace .documentHeader .actions { flex-wrap: nowrap; justify-content: space-between; }
+  .workspace .documentHeader .actions > * { flex-shrink: 1; }
+}

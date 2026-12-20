@@ -24,9 +24,9 @@ export function Amount({label, value, onChange}: {label: string; value: string; 
     aria-invalid={Boolean(value && minorUnits(value) === null)} onChange={event => onChange(event.target.value.trim())}/>
 }
 
-export function SourceLink({url, checked, name}: {url: string; checked: string; name: string}) {
+export function SourceLink({url, checked, name, className}: {url: string; checked: string; name: string; className?: string}) {
   const href = publicHttps(url)
-  return href ? <a href={href} rel="noreferrer" target="_blank">{name} ↗ {checked && <span>· {copy('Checked', '核实日期')} {checked}</span>}</a>
+  return href ? <a className={className} href={href} rel="noreferrer" target="_blank">{name} ↗ {checked && <span>· {copy('Checked', '核实日期')} {checked}</span>}</a>
     : <span>{copy('Check source URL', '请核对来源链接')}</span>
 }
 

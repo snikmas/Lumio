@@ -15,6 +15,7 @@ import {useFundingDraft} from './funding-draft'
 import {SourceLink} from './funding-editor'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
+import savedStyles from './workspace-funding.module.css'
 
 function SavedCosts({estimate, hasAward}: {estimate: Estimate; hasAward:boolean}) {
   const {currency} = estimate
@@ -133,7 +134,7 @@ export function WorkspaceComparisons({items, bookmarks, onCompare, renderPrepara
   const {draft, setTarget} = useFundingDraft()
   const full = draft?.leads.length === 3
   if (!items.length) return null
-  return <section className={styles.comparisons}>
+  return <section className={savedStyles.comparisons}>
     <h2>{copy('Workspace funding comparisons', '工作区资助比较')} · {items.length}</h2>
     <p>{placement === 'matches'
       ? copy('Profile matching uses bookmarked courses or awards. A funding comparison alone cannot be assessed.',
@@ -142,32 +143,35 @@ export function WorkspaceComparisons({items, bookmarks, onCompare, renderPrepara
     {full && <p>{copy('Three options are open. Remove one in Explore to reopen another.', '已有三个选项，请先在探索中移除一个。')}</p>}
     {items.map(item => {
       const {route, award, intake, note, openQuestions, nextCheck} = item.snapshot
-      const {title, awardTitle, version} = comparisonDetails(item)
-      return <article key={item.comparison_id} className={styles.device}
+      const {title, awardTitle, version, estimates} = comparisonDetails(item)
+      return <article key={item.comparison_id} className={savedStyles.card}
         id={placement === 'saved' ? 'saved-comparison-' + item.comparison_id : undefined}
         tabIndex={placement === 'saved' ? -1 : undefined} style={{scrollMarginTop: '6rem'}}>
         <div>
           <h3>{route.university} · {title}</h3>
           <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
           <p><strong>{awardTitle || copy('No award selected', '未选择奖项')}</strong></p>
-          <p>{copy('Saved', '已保存')} · {version}</p>
+          <p className={savedStyles.estimateStatus}>{estimates}</p>
           {placement === 'saved' && item.snapshot.estimate && !item.snapshot.estimateNeedsReview &&
             <SavedCosts estimate={item.snapshot.estimate} hasAward={Boolean(award)}/>}
           {placement === 'saved' && note && <p>{copy('Note', '备注')} · {note}</p>}
-          <div className={styles.sources}>
-            <SourceLink name={copy('Programme source', '项目来源')} {...route}/>
-            {award && <SourceLink name={copy('Award source', '奖项来源')} {...award}/>}
+          <ComparisonCheck snapshot={item.snapshot} when={today} prominent/>
+          <div className={savedStyles.sources}>
+            <SourceLink className={savedStyles.source} name={copy('Programme source', '项目来源')} {...route}/>
+            {award && <SourceLink className={savedStyles.source} name={copy('Award source', '奖项来源')} {...award}/>}
           </div>
-          <ComparisonCheck snapshot={item.snapshot} when={today}/>
           {bookmarks && <LinkedBookmarks item={item} model={bookmarks}/>}
           <ComparisonReminder id={item.comparison_id} when={today}/>
           {reminders?.(item)}
+          <details><summary>{copy('Saved version details', '保存版本详情')}</summary>
+            <p>{copy('Saved', '已保存')} · {version}</p>
+          </details>
           <details><summary>{copy('Original check and open questions', '保存时的核实计划和待核实问题')}</summary>
             <p>{nextCheck}</p>
             <ul>{openQuestions.map(question => <li key={question}>{question}</li>)}</ul>
           </details>
         </div>
-        <button type="button" className="outline-button" disabled={full} onClick={() => {
+        <button type="button" className={`outline-button ${savedStyles.reopen}`} disabled={full} onClick={() => {
           setTarget({comparison: item})
           onCompare()
         }}>{copy('Reopen comparison', '重新打开比较')}</button>

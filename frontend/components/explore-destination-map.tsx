@@ -114,6 +114,7 @@ export default function ExploreDestinationMap({countries, country, onSelect, onC
       {chart(geometry.europe, europeLabels, true)}
     </section>}
     {unmapped.length > 0 && <div className={styles.additional}>
+      <h3>{currentLanguage() === 'en' ? 'More destinations' : '更多目的地'}</h3>
       {unmapped.map(({name, value}) => <button type="button" key={value} aria-pressed={country === value} onClick={() => onSelect(value)}>{name}</button>)}
     </div>}
     <small className={styles.credit}>{currentLanguage()==='en'?'Map data from Natural Earth.':'地图数据来自 Natural Earth。'}</small>

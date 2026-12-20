@@ -172,7 +172,11 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
   return <div className={`page-content discovery-content ${styles.explorePage}`}>
     {profileFailed && <p role="alert">{copy('Your profile preferences and budget could not be loaded.', '无法读取个人偏好和预算。')}{' '}
       <button type="button" className="outline-button" onClick={() => retryProfile(value => value + 1)}>{copy('Retry profile', '重新读取个人资料')}</button></p>}
-    <ReadStatus resource={context} label={t("大学目录")}/>
+    {context.error ? <div className="connection-notice" role="alert">
+      <p>{copy(context.data ? 'Could not refresh university details and indexed opportunities. Previously loaded details remain available.' : 'Could not load university details and indexed opportunities.', context.data ? '无法刷新大学详情和已索引机会，仍可使用此前读取的详情。' : '无法读取大学详情和已索引机会。')}{' '}
+        {page && page.items.length > 0 ? copy('The search results below loaded separately and remain available.', '下方搜索结果单独加载，仍可使用。') : copy('Retry these details separately from your search.', '可单独重新读取详情，无需重试搜索。')}</p>
+      <button type="button" className="outline-button" onClick={() => void context.load()}>{copy('Retry university details', '重新读取大学详情')}</button>
+    </div> : <ReadStatus resource={context} label={t("大学目录")}/>}
     {model.saved.error && <ReadStatus resource={model.saved} label={t("收藏")}/>}
     <MutationStatus model={model}/>
     <CatalogueCoverageNotice coverage={page?.coverage} loading={results.loading} retry={() => void results.load()}/>
@@ -545,7 +549,7 @@ export function UniversityDetail({university, model, matching, active = true, wo
         <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(true)}}>{copy('Browse all programmes', '浏览所有项目')}</button>
       </section>}
       <div className={styles.itemSection} hidden={!allProgrammes}>
-        {allProgrammes && <UniversityProgrammeDirectory key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>}
+        {allProgrammes && <UniversityProgrammeDirectory compact key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>}
       </div>
       {allProgrammes && Boolean(matching?.count) && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
     </div>

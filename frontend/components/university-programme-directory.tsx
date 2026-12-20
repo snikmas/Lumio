@@ -204,6 +204,7 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
     (!filters.language || (filters.language === unspecified ? row.languages.length === 0 : row.languages.includes(filters.language))) &&
     searchTerms.every(term => row.search.includes(term))
   ))
+  const additionalFilterCount = [filters.unit, filters.level, filters.language].filter(Boolean).length
   const displayed = results.slice(0, limit)
   const groups = new Map<string | null, typeof displayed>()
   for (const row of displayed) {
@@ -229,28 +230,33 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
         <label htmlFor="directory-query">{t('搜索项目')}</label>
         <input id="directory-query" ref={queryInput} type="search" value={filters.query} placeholder={t('项目或院系名称')} onChange={event => update('query', event.target.value)}/>
       </div>
-      <div className={styles.field}>
-        <label htmlFor="directory-unit">{t('院系')}</label>
-        <select id="directory-unit" value={filters.unit} onChange={event => update('unit', event.target.value)}>
-          <option value="">{t('全部院系')}</option>
-          {catalog.units.map(unit => <option value={unit} key={unit}>{unit === unspecified ? t(unitUnspecified) : unit}</option>)}
-        </select>
-      </div>
-      <div className={styles.field}>
-        <label htmlFor="directory-level">{t('学位')}</label>
-        <select id="directory-level" value={filters.level} onChange={event => update('level', event.target.value)}>
-          <option value="">{t('全部学位')}</option>
-          {catalog.degrees.map(level => <option value={level} key={level}>{levels[level]}</option>)}
-        </select>
-      </div>
-      <div className={styles.field}>
-        <label htmlFor="directory-language">{t('授课语言')}</label>
-        <select id="directory-language" value={filters.language} onChange={event => update('language', event.target.value)}>
-          <option value="">{t('全部语言')}</option>
-          {catalog.languages.map(language => <option value={language} key={language}>{teachingLanguageLabel(language)}</option>)}
-          {catalog.hasUnspecifiedLanguage && <option value={unspecified}>{t('语言待核实')}</option>}
-        </select>
-      </div>
+      <details className={styles.moreFilters}>
+        <summary>{contentText('Programme filters', '项目筛选')}{additionalFilterCount > 0 && <span>{additionalFilterCount}</span>}</summary>
+        <div className={styles.filterFields}>
+          <div className={styles.field}>
+            <label htmlFor="directory-unit">{t('院系')}</label>
+            <select id="directory-unit" value={filters.unit} onChange={event => update('unit', event.target.value)}>
+              <option value="">{t('全部院系')}</option>
+              {catalog.units.map(unit => <option value={unit} key={unit}>{unit === unspecified ? t(unitUnspecified) : unit}</option>)}
+            </select>
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="directory-level">{t('学位')}</label>
+            <select id="directory-level" value={filters.level} onChange={event => update('level', event.target.value)}>
+              <option value="">{t('全部学位')}</option>
+              {catalog.degrees.map(level => <option value={level} key={level}>{levels[level]}</option>)}
+            </select>
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="directory-language">{t('授课语言')}</label>
+            <select id="directory-language" value={filters.language} onChange={event => update('language', event.target.value)}>
+              <option value="">{t('全部语言')}</option>
+              {catalog.languages.map(language => <option value={language} key={language}>{teachingLanguageLabel(language)}</option>)}
+              {catalog.hasUnspecifiedLanguage && <option value={unspecified}>{t('语言待核实')}</option>}
+            </select>
+          </div>
+        </div>
+      </details>
       <div className={styles.toolbarFoot}>
         <p role="status">{results.length ? t('显示 {0} 个，共 {1} 个匹配项目', displayed.length, results.length) : t('没有符合当前筛选的项目。')}</p>
         {Object.values(filters).some(Boolean) && <button className={styles.clearFilters} onClick={() => {setFilters(emptyFilters); setLimit(pageSize)}}>{t('重置项目筛选')}</button>}
@@ -314,11 +320,11 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
   </>
 }
 
-export function UniversityProgrammeDirectory({universityId, opportunities, onOpen, onPrepareSource}: {universityId: string} & OpportunityLinks) {
+export function UniversityProgrammeDirectory({universityId, opportunities, onOpen, onPrepareSource, compact = false}: {universityId: string; compact?: boolean} & OpportunityLinks) {
   const read = useCallback(() => api(`/catalogue/universities/${universityId}/programme-directory`, responses.ProgrammeDirectorySchema), [universityId])
   const {data, loading, error, load} = useCatalogueRead(read)
   return <section className={styles.directory} aria-labelledby="university-programme-directory">
-    <h2 className="section-title" id="university-programme-directory" tabIndex={-1}>{t('专业与学位目录')}</h2>
+    <h2 className={compact ? 'sr-only' : 'section-title'} id="university-programme-directory" tabIndex={-1}>{t('专业与学位目录')}</h2>
     {error && <div className="connection-notice" role="alert">
       <p>{data ? t('暂时无法读取专业与学位目录。正在显示上次读取的内容。') : t('暂时无法读取专业与学位目录。')}</p>
       <button className="outline-button" onClick={() => void load()}>{t('重试')}</button>

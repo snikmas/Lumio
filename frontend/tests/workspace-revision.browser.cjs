@@ -114,7 +114,7 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     await dialog.getByRole('combobox',{name:'Subject',exact:true}).selectOption('Engineering')
     await button(dialog,'Show universities').click()
     await page.getByRole('button',{name:/Master’s.*remove filter/}).waitFor()
-    await button(page,'Map').click()
+    await button(page,'Open map').click()
     const map=page.getByRole('dialog',{name:'Study destinations map'})
     await button(map,'Canada').hover()
     assert(await map.locator('path[data-active]').count()>0)

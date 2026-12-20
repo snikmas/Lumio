@@ -141,6 +141,7 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
     {!setupOpen && <p className={styles.consentNote}>{en ? 'You approve what you share before each review.' : '每次审阅前，由你确认分享的内容。'}</p>}
     {readError&&!setupOpen&&<p role="alert">{en?'Your current profile could not be read. Open setup to check the saved inputs.':'暂时无法读取当前资料。请打开审阅设置，核对已保存的输入。'}</p>}
     {tab==='panel'&&<>
+      {!saved && <p className={styles.exampleNote}>{en ? 'Example guidance · these perspectives have not reviewed your profile.' : '示例建议 · 以下视角尚未审阅你的资料。'}</p>}
       <div className={styles.selectorHeading}><b>{independent
         ? review.fixture ? (en?'Sample reviewers':'示例审阅者') : (en?'Independent AI reviewers':'独立 AI 审阅者')
         : (en?'AI perspectives':'AI 审阅视角')}</b></div>
@@ -198,7 +199,7 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
                   :<p className={styles.muted}>{en?'None recorded.':'尚未记录疑问。'}</p>}
               </section>
             </>:<section className={styles.section}>
-              <span className={styles.k}>{saved?(en?'No saved result for this perspective':'此视角暂无已保存结果'):(en?'Example guidance · no review result':'示例建议 · 尚无审阅结果')}</span>
+              <span className={styles.k}>{saved?(en?'No saved result for this perspective':'此视角暂无已保存结果'):(en?'Try this in your draft':'可在文稿中尝试')}</span>
               <p>{en?readers[reader].tip:readers[reader].tipZh}</p>
             </section>}
             {saved && <div className={styles.readerEnd}>

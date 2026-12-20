@@ -111,12 +111,13 @@ export function ShelfChoice({legend, values, options, onToggle, scroll}:{
 }
 
 /** A long group keeps six rows and folds the rest behind one link. */
-export function ShelfLongChoice({legend, values, options, onToggle, folded = 6}:{
+export function ShelfLongChoice({legend, values, options, onToggle, folded = 6, action}:{
   legend: string
   values: string[]
   options: {value: string; label: string}[]
   onToggle: (value: string) => void
   folded?: number
+  action?: ReactNode
 }) {
   const [expanded, setExpanded] = useState(false)
   const row = (option: {value: string; label: string}) => {
@@ -132,7 +133,7 @@ export function ShelfLongChoice({legend, values, options, onToggle, folded = 6}:
   const shown = [...first, ...pinned]
   const rest = options.filter(option => !shown.some(rowShown => rowShown.value === option.value))
   return <fieldset className={sheet.group}>
-    <legend className={sheet.legend}>{legend}{values.length ? <i className={sheet.sel}>{values.length}</i> : null}</legend>
+    <legend className={sheet.legend}>{legend}{values.length ? <i className={sheet.sel}>{values.length}</i> : null}{action}</legend>
     <div className={sheet.options}>{shown.map(row)}</div>
     {rest.length ? <details className={sheet.fold} open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary>{copy(`Show ${rest.length} more`, `展开其余 ${rest.length} 项`)}</summary>
@@ -156,13 +157,12 @@ export function pageSlots(current: number, pages: number): (number | 'gap')[] {
 
 /** How many results a page holds: a view control, so it sits with the result count. */
 export function PageSize({limit, choose}:{limit: number; choose: (size: number) => void}) {
-  return <div className={styles.perPage}>
-    <span className={styles.perPageLabel} aria-hidden="true">{copy('Per page', '每页')}</span>
-    <div className={styles.perPageOptions} role="group" aria-label={copy('Results per page', '每页显示')}>
-      {RESULT_PAGE_SIZES.map(size => <button key={size} type="button" aria-pressed={limit === size}
-        onClick={() => choose(size)}>{size}</button>)}
-    </div>
-  </div>
+  return <label className={styles.perPage}>
+    <span className={styles.perPageLabel}>{copy('Per page', '每页')}</span>
+    <select aria-label={copy('Results per page', '每页显示')} value={limit} onChange={event => choose(Number(event.target.value))}>
+      {RESULT_PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
+    </select>
+  </label>
 }
 
 export function ResultsHeading({kind, className, offset, limit, total, busy, error, children}: {

@@ -69,6 +69,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
   const [storageBlocked,setStorageBlocked]=useState(false)
   const [contentsOpen,setContentsOpen]=useState(false)
   const listRef=useRef<HTMLDivElement>(null)
+  const guideRef=useRef<HTMLDivElement>(null)
   const headingRef=useRef<HTMLHeadingElement>(null)
   const headingAction=useRef<'focus'|'scroll'|null>(null)
   const [,updateExplore]=useCatalogueViewState('explore')
@@ -80,7 +81,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
     if(!headingAction.current)return
     if(headingAction.current==='focus')headingRef.current?.focus({preventScroll:true})
     headingAction.current=null
-    headingRef.current?.scrollIntoView({behavior:'auto',block:'start'})
+    guideRef.current?.scrollIntoView({behavior:'auto',block:'start'})
   },[selected])
   function select(id:ChapterId|null,action:'focus'|'scroll'='focus') {
     headingAction.current=action
@@ -126,7 +127,7 @@ export default function GuidePage({breadcrumb,allChapters,initialChapter,workspa
     after: en ? 'Open application plan' : '打开申请计划',
   }
   const indexLabel = en ? allChapters || 'All chapters' : '全部章节'
-  return <div className={`page-content ${styles.guide}`}>
+  return <div ref={guideRef} className={`page-content ${styles.guide}`}>
     {storageBlocked&&<p role="status">{en?'Your browser cannot remember this chapter between visits.':'浏览器无法保留你的阅读进度。'}</p>}
     {breadcrumb&&createPortal(<>
       <span aria-hidden="true" className={styles.sep}>/</span>

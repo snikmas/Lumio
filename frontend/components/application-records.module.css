@@ -37,6 +37,13 @@
   margin-block: 8px 12px;
 }
 
+.recordOverview :global(.status-badge) {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  white-space: normal;
+}
+
 .nextAction {
   border-inline-start: 1px solid var(--border);
   padding-inline-start: 28px;
@@ -87,7 +94,10 @@
   scroll-margin-block-start: 24px;
 }
 
-.requirements > a {
+.requirementActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-block-end: 16px;
 }
 
@@ -103,6 +113,7 @@
 
 .planRow:global(.plan-row) {
   grid-template-columns: minmax(148px, 18%) 28px minmax(0, 1fr);
+  align-items: start;
   overflow-wrap: anywhere;
 }
 
@@ -117,9 +128,8 @@
 }
 
 .planRow .openPlanRecord {
-  grid-column: 3;
-  justify-self: start;
   min-height: 44px;
+  height: auto;
   white-space: normal;
   max-width: 100%;
 }
@@ -137,7 +147,8 @@
   color: var(--foreground);
 }
 
-.planActions {
+.planActions,
+.planDateActions {
   display: flex;
   flex-wrap: wrap;
   align-items: start;
@@ -145,9 +156,25 @@
   margin-top: 12px;
 }
 
-.planActions form {
+.planActions form,
+.planDateActions form {
   flex: 1 0 100%;
   min-width: 0;
+}
+
+.planDateActions :global(.plan-source) {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
+.planRow .planActions > button,
+.planRow .planDateActions > button {
+  min-height: 44px;
+  height: auto;
+  max-width: 100%;
+  padding-block: 10px;
+  line-height: 1.4;
+  white-space: normal;
 }
 
 .planRow :global(.plan-date) {
@@ -177,12 +204,12 @@
     display: none;
   }
 
-  .planRow .openPlanRecord,
   .planTarget {
     grid-column: 1 / -1;
   }
 
-  .planActions > *, .planActions button {
+  .planActions > *, .planActions button,
+  .planDateActions > *, .planDateActions button {
     max-width: 100%;
     white-space: normal;
   }

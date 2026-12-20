@@ -26,6 +26,7 @@ test('Gmail failure ends loading and retry can recover inside its disclosure',op
 
 for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at ${width}px`,options,async()=>{
   await withReviewFixture(async page=>{
+    await button(page.getByRole('region',{name:'Where are you starting from?'}),'Skip').click()
     await page.getByRole('region',{name:'Current step checklist'}).waitFor()
     await page.waitForFunction(()=>performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/api/home/journey')&&entry.responseEnd>0))
     if(width<=768){
@@ -79,6 +80,8 @@ for(const width of [1440,768,390,320])test(`Audit navigation and controls fit at
     if(await chapter.isVisible()){
       await chapter.selectOption('programme')
       await page.getByRole('heading',{name:'Read requirements without filling the gaps yourself',exact:true}).waitFor()
+      const cover=page.locator('main header img').last()
+      assert.ok((await cover.boundingBox()).y>=(await page.locator('.topbar').boundingBox()).height,'The whole chapter cover clears the toolbar')
       await chapter.selectOption('')
       await page.getByRole('heading',{name:'The application guide',exact:true}).waitFor()
     }
@@ -193,6 +196,9 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     assert.ok(await main.getByRole('button',{name:/Choosing programmes/}).evaluate(node=>node===document.activeElement))
     await page.keyboard.press('Enter')
     await heading('Read requirements without filling the gaps yourself').waitFor()
+    assert.ok(await heading('Read requirements without filling the gaps yourself').evaluate(el=>el===document.activeElement))
+    const back=await button(main,'All chapters').boundingBox()
+    assert.ok(back.y>=(await page.locator('.topbar').boundingBox()).height,'The return button clears the sticky bar')
     await main.getByRole('link',{name:'Separate the deadlines'}).click()
     assert.ok(await page.locator('#guide-programme-2').evaluate(node=>node===document.activeElement))
     await button(main,'All chapters').click()
@@ -411,7 +417,10 @@ test('Workspace search routes page names, keeps the award scope and resets betwe
     await button(page,'Search workspace').click()
     await input.fill('Tideline')
     await input.press('ArrowDown')
-    assert.ok(await button(dialog,'Search the catalogue for “Tideline”').evaluate(node=>node===document.activeElement))
+    assert.ok(await input.evaluate(node=>node===document.activeElement))
+    assert.equal(await button(dialog,'Search the catalogue for “Tideline”').getAttribute('data-search-active'),'true')
+    await page.keyboard.type('s')
+    assert.equal(await input.inputValue(),'Tidelines')
     await page.keyboard.press('Escape')
     assert.ok(await button(page,'Search workspace').evaluate(node=>node===document.activeElement))
     assert.deepEqual(requests.filter(r=>r.method!=='GET'),[])
@@ -456,7 +465,7 @@ test('Selected portrait moves between launcher and Wren header beside one contex
       }
     }
     await checkPortrait(header)
-    await checkPortrait(page.locator('.assistant-messages').locator(portrait))
+    assert.equal(await page.locator('.assistant-messages').locator(portrait).count(),0,'Task views show the portrait only in the header')
     assert.equal(await page.locator('#agent-chat-panel img[src*="/ember/wren.svg"]').count(),0)
     await button(page,'Add a file').click()
     await button(page,'Upload a file').waitFor()

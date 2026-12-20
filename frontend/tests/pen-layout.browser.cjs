@@ -265,7 +265,8 @@ test('Review and Guide retain source composition without invented assessments or
     assert.equal(await tab.getAttribute('aria-selected'),'true')
     const reader=page.getByRole('tabpanel',{name,exact:true})
     await reader.getByRole('heading',{name:question,exact:true}).waitFor()
-    await reader.getByText('Example guidance · no review result',{exact:true}).waitFor()
+    await page.getByText('Example guidance · these perspectives have not reviewed your profile.',{exact:true}).waitFor()
+    await reader.getByText('Try this in your draft',{exact:true}).waitFor()
     assert.doesNotMatch(await reader.innerText(),/Takeaway|Impression|Evidence cited|Concerns/)
   }
   await sections.getByRole('button',{name:'History',exact:true}).click()

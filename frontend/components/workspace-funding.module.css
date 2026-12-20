@@ -1,0 +1,21 @@
+.comparisons{display:grid;gap:12px;min-width:0;color:var(--ink);font:400 14px/1.5 Inter,sans-serif;overflow-wrap:anywhere}
+.comparisons :is(h2,h3,p,ul){margin-block:0}
+.comparisons h2{font:500 21px/1.35 var(--display-font)}
+.card{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px;min-width:0;border:1px solid var(--line);background:var(--surface)}
+.card>div{display:grid;gap:6px;min-width:0;flex:1 1 250px}
+.card h3{margin:0;font:500 18px/1.35 var(--display-font);color:var(--ink)}
+.card p{color:var(--ink2);font:400 14px/1.5 Inter,sans-serif}
+.card .estimateStatus{font-size:12px;color:var(--ink2)}
+.card :is(summary,a){cursor:pointer}
+.card summary{color:var(--ink2);min-height:44px;align-content:center}
+.sources{display:grid;gap:4px;min-width:0}
+.sources .source{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;min-height:44px;padding:8px 0;box-sizing:border-box;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.source span{font-size:12px;color:var(--ink2);text-decoration:none}
+.reopen{font-weight:600}
+.dates{display:grid;gap:8px;padding-block:8px}
+.dates .published,.dates .fundingDate{color:var(--ink)}
+.published>span,.fundingDate>span{display:block;font-size:16px;font-weight:600;line-height:1.5}
+.published small{font-size:12px;color:var(--ink2)}
+.calendarDate{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+
+.published .calendarDate,.fundingDate .calendarDate{display:block}

@@ -121,18 +121,13 @@ export function PenSaved({query,onQuery,comparisonFocus,bookmarks,kind,onKind,co
       <div className={styles.headText}>
         <h1>{title}</h1>
         {picked > 0 && <p role="status">{copy(`${picked} selected for comparison`, `已选择 ${picked} 项进行对比`)}</p>}
-        {(links.length > 0 || leads.length > 0 || workspaceLeads.length > 0) && <p>{copy('Export includes sources and excludes private notes and estimates.',
-          '导出清单包含来源，不含个人备注和费用估算。')}</p>}
       </div>
-      <div className={styles.headActions}>
-        {picked >= 2 && <button type="button" className={styles.ghost} onClick={() => {
+      {picked >= 2 && <div className={styles.headActions}>
+        <button type="button" className={styles.ghost} onClick={() => {
           comparison.current?.focus()
           comparison.current?.scrollIntoView({block: 'start'})
-        }}>{copy('View comparison', '查看对比')}</button>}
-        {workspaceLeads.length > 0 && <FamilyPreview items={workspaceLeads} today={today}/>}
-        {total > 0 && <button type="button" className={styles.ghost} disabled={!complete} onClick={exportList}><Download size={13}/>{filtering ? copy('Export full list', '导出全部收藏') : copy('Export list', '导出列表')}</button>}
-        {(hasApplications !== false || !workspaceLeads.length) && <button type="button" className={total ? styles.primary : styles.ghost} onClick={onPlan}>{copy('View applications', '查看申请')} <ArrowRight size={13}/></button>}
-      </div>
+        }}>{copy('View comparison', '查看对比')}</button>
+      </div>}
     </header>
 
     <nav className={styles.kinds} aria-label={copy('Saved type', '收藏类型')}>
@@ -260,6 +255,25 @@ export function PenSaved({query,onQuery,comparisonFocus,bookmarks,kind,onKind,co
         </table>
       </div>
     </section>}
+
+    {(total > 0 || hasApplications !== false) && <footer className={styles.sharing}>
+      {total > 0 && <section aria-label={copy('Sharing and export', '分享与导出')}>
+        <h2>{copy('Sharing and export', '分享与导出')}</h2>
+        <div className={styles.shareOptions}>
+          {workspaceLeads.length > 0 && <div>
+            <p>{copy('Choose saved versions for a family preview. Add estimates and personal dates only if you choose; notes stay private.',
+              '选择保存版本生成家庭预览。可自选加入估算费用和个人日期，备注始终保密。')}</p>
+            <FamilyPreview items={workspaceLeads} today={today}/>
+          </div>}
+          <div>
+            <p>{copy('Export includes sources and excludes private notes and estimates.',
+              '导出清单包含来源，不含个人备注和费用估算。')}</p>
+            <button type="button" className={styles.ghost} disabled={!complete} onClick={exportList}><Download size={13}/>{filtering ? copy('Export full list', '导出全部收藏') : copy('Export list', '导出列表')}</button>
+          </div>
+        </div>
+      </section>}
+      {(hasApplications !== false || !workspaceLeads.length) && <button type="button" className={styles.ghost} onClick={onPlan}>{copy('View applications', '查看申请')} <ArrowRight size={13}/></button>}
+    </footer>}
   </section>
 }
 

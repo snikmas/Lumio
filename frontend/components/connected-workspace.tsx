@@ -25,7 +25,7 @@ import type { Workspace } from '@/lib/use-workspace'
 import type { ApplicationFocus } from '@/lib/use-workspace-navigation'
 import type {Workflow} from '@/lib/workspace-api'
 import { api } from '@/lib/workspace-api'
-import { ArrowRight,FileText,Plus } from 'lucide-react'
+import { ArrowRight,ExternalLink,FileText,Plus } from 'lucide-react'
 import { useCallback,useEffect,useId,useRef,useState,type FormEvent } from 'react'
 import { ApplicationDeadlineForm } from './application-deadline-form'
 import ApplicationJourneyUpdate from './application-journey-update'
@@ -387,11 +387,13 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       </div>
       <div className="application-layout">
         <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label={t("申请要求与来源")}>
-          <button type="button" className="outline-button" onClick={() => {
-            documentsPanel.current?.scrollIntoView({block: 'start'})
-            documentsPanel.current?.focus({preventScroll: true})
-          }}>{copy('Go to documents', '跳到关联文档')}</button>
-          <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>
+          <div className={styles.requirementActions}>
+            <button type="button" className="outline-button" onClick={() => {
+              documentsPanel.current?.scrollIntoView({block: 'start'})
+              documentsPanel.current?.focus({preventScroll: true})
+            }}>{copy('Go to documents', '跳到关联文档')}</button>
+            <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")} <ExternalLink size={15} aria-hidden="true" /></a>
+          </div>
           <DraftDetails draft={application.draft} savedRecord />
           <ManualReviewHistory reviews={detail.manual_reviews || []}/>
           <details className={styles.reviews}>
@@ -500,6 +502,9 @@ export function Plan({workspace: w, journey, openApplication, onExplore, onDeadl
       const selected = item.application_id === w.applicationId
       const progress = journey?.ongoing.find(app => app.application_id === item.application_id)
       const followUp = followUps.find(date => date.applicationId === item.application_id)
+      const preparing = !journey || Boolean(progress && progress.version === item.version &&
+        !progress.applicant_reported && progress.submission?.state !== 'outcome_unknown' &&
+        (progress.stage === 'choose' || progress.stage === 'prepare'))
       return <article className={`plan-row ${styles.planRow}`} key={item.application_id} data-selected={selected}
         aria-label={applicationLabel(item.target, item.application_kind, item.scholarship_name)}>
         <span className="plan-date">
@@ -515,17 +520,25 @@ export function Plan({workspace: w, journey, openApplication, onExplore, onDeadl
         </span>
         <span className="plan-marker" aria-hidden="true"><FileText size={14} /></span>
         <div className={styles.planTarget}>
-          {selected && <span className="status-badge">{t("当前申请")}</span>}
           <h2><AcademicName value={item.target.institution || t("院校待确认")}/></h2>
+          {selected && <span className="status-badge">{t("当前申请")}</span>}
           <p><AcademicName value={item.target.programme || t("项目待确认")}/> · {intakeLabel(item.target.intake)} · {applicationKindLabel(item.application_kind, label(item.scholarship_name))}</p>
           <p className={styles.planAction}>{label(applicationStatusText(item.next_action.description))}</p>
           {followUp && <p>{copy('Next follow-up', '下次跟进')} · <time dateTime={followUp.date}>{followUp.date}</time>
             {followUp.overdue && copy(' · Overdue', ' · 已逾期')}</p>}
           {item.blocker_count > 0 && <small className={styles.blockers}>{copy(item.blocker_count === 1 ? '1 blocker' : `${item.blocker_count} blockers`, `${item.blocker_count} 项待解决`)}</small>}
+          <div className={styles.planActions}>
+          <button type="button" className={`${preparing ? 'primary-button' : 'outline-button'} ${styles.openPlanRecord}`}
+            aria-label={t("查看申请要求与材料：{0}", applicationLabel(item.target, item.application_kind, item.scholarship_name))}
+            onClick={() => openApplication(item.application_id)}>
+            {t("查看申请要求与材料")} <ArrowRight size={16} aria-hidden="true"/>
+          </button>
+          <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>
+          </div>
+          <div className={styles.planDateActions}>
           {item.deadline_source
             ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">{t("查看日期来源")}</a>
             : <a className="plan-source" href={item.target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>}
-          <div className={styles.planActions}>
           <button type="button" className="outline-button" aria-expanded={editing === item.application_id}
             onClick={event => {
               if (editing === item.application_id) closeEditor(item.application_id)
@@ -534,7 +547,6 @@ export function Plan({workspace: w, journey, openApplication, onExplore, onDeadl
                 setEditing(item.application_id)
               }
             }}>{item.provisional_date ? copy('Check this date', '核对日期') : item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button>
-          <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>
           {w.connection && <PlanCheckDate key={w.connection.mode} mode={w.connection.mode} applicationId={item.application_id}
             today={today} preparing={!journey || Boolean(progress && progress.stage !== 'waiting' && !progress.applicant_reported)}/>}
           </div>
@@ -546,11 +558,6 @@ export function Plan({workspace: w, journey, openApplication, onExplore, onDeadl
               onDeadlineConfirmed?.()
             }}/>}
         </div>
-        <button type="button" className={`outline-button ${styles.openPlanRecord}`}
-          aria-label={t("查看申请要求与材料：{0}", applicationLabel(item.target, item.application_kind, item.scholarship_name))}
-          onClick={() => openApplication(item.application_id)}>
-          {t("查看申请要求与材料")} <ArrowRight size={16} aria-hidden="true"/>
-        </button>
       </article>
     })}</div>
     {!loading && !error && !items.length && <div className="empty-state">

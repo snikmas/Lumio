@@ -33,7 +33,7 @@ import {Documents, type DocumentAttachmentRequest} from './documents-workspace'
 import GuidePage, {type ChapterId} from './guide-page'
 import {Profile} from './profile-workspace'
 import {api} from '@/lib/workspace-api'
-import {profileCompleteness,type ProfileFields} from '@/lib/profile-editor'
+import {profileCompleteness,type ProfileData} from '@/lib/profile-editor'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceNavigationResize from './workspace-navigation-resize'
 import './ember-shell.css'
@@ -95,8 +95,10 @@ function WorkspaceShell() {
   const [rememberedHomeApplications,setRememberedHomeApplications]=useState<(string|null)[]>([])
   // Pen keeps a completeness ring at the foot of the rail; it reads the same figure as Home.
   const [completeness,setCompleteness]=useState<number|null>(null)
-  const receiveProfileFacts=useCallback((fields:ProfileFields)=>{
+  const [profileExperienceCount,setProfileExperienceCount]=useState<number>()
+  const receiveProfileFacts=useCallback((fields:ProfileData['fields'])=>{
     setCompleteness(profileCompleteness(fields))
+    setProfileExperienceCount(fields.experiences?.length??0)
   },[])
   useEffect(()=>{
     let alive=true
@@ -152,6 +154,7 @@ function WorkspaceShell() {
   const assistantLauncher=useRef<HTMLButtonElement>(null)
   const [stepTopic,setStepTopic]=useState<{text:string; chatId:string|null}|null>(null)
   const assistantOpener=useRef<HTMLElement|null>(null)
+  const [assistantFocusRequest,setAssistantFocusRequest]=useState<{target:'panel'|'composer'}>()
   const layout=useWorkspaceLayout()
   const [writingFocus,setWritingFocus]=useState(false)
   const [focusAssistant,setFocusAssistant]=useState(false)
@@ -382,7 +385,7 @@ function WorkspaceShell() {
     assistantOpener.current=opener??assistantLauncher.current
     w.declineAssistant()
     w.setAssistantReference(reference)
-    requestAnimationFrame(()=>document.getElementById('agent-chat-panel')?.focus())
+    setAssistantFocusRequest({target:page==='写作'||w.assistantDraft.trim()?'composer':'panel'})
     setAssistantOpen(true)
   }
   function askAboutStep(text: string) {
@@ -396,7 +399,7 @@ function WorkspaceShell() {
       setStepTopic({text, chatId: w.chatId})
     }
     setAssistantOpen(true)
-    requestAnimationFrame(()=>document.getElementById('assistant-input')?.focus())
+    setAssistantFocusRequest({target:'composer'})
   }
   useEffect(() => {
     if (!assistantOpen || page !== '首页' || stepTopic?.chatId !== w.chatId) setStepTopic(null)
@@ -404,6 +407,7 @@ function WorkspaceShell() {
   function askAboutReview(excerpt?: string) {
     if (excerpt) w.setAssistantDraft(w.assistantDraft ? `${w.assistantDraft}\n\n${excerpt}` : excerpt)
     openAssistant()
+    setAssistantFocusRequest({target:'composer'})
   }
   function openAssistant() {
     const active=document.activeElement
@@ -426,15 +430,19 @@ function WorkspaceShell() {
     })
   }
   const activeProfileTab=page==='文档'?'Documents':familyView==='experience'?'Experience':'Facts'
-  const profileTabs=(counts?:{Experience:number;Documents?:number})=><nav className={pen.tabs} aria-label={english?'Profile sections':'个人资料分区'}>
+  const profileTabs=(counts?:{Experience:number;Documents?:number})=>{
+    const tabCounts={Experience:counts?.Experience??profileExperienceCount,
+      Documents:w.recordsLoaded&&!w.recordsReadError?w.documents.length:counts?.Documents}
+    return <nav className={pen.tabs} aria-label={english?'Profile sections':'个人资料分区'}>
     {([['Facts','基本资料'],['Experience','经历'],['Documents','文档']] as const).map(([label,zh])=>
       <button key={label} aria-current={label===activeProfileTab?'page':undefined}
         onClick={()=>{
           if(changePage(label==='Documents'?'文档':'我的资料'))setFamilyView(label==='Experience'?'experience':'')
         }}>{english?label:zh}
-          {counts && label !== 'Facts' && counts[label] !== undefined && <span className={pen.tabCount} aria-hidden="true">{counts[label]}</span>}
+          {label !== 'Facts' && Boolean(tabCounts[label]) && <span className={pen.tabCount} aria-hidden="true">{tabCounts[label]}</span>}
         </button>)}
   </nav>
+  }
   const navigationPage = page === '文档' ? '我的资料' : page
   const pageTitle=navigationPage==='我的资料'?(english?'Profile':'个人资料'):
     page==='收藏'?(english?'Saved':'收藏'):page==='探索'?(english?'Explore':'探索'):t(page)
@@ -464,6 +472,7 @@ function WorkspaceShell() {
         }} onAsk={prompt=>{
           if(!w.chatId && !w.assistantDraft && !w.busy && !w.chatCreationPending)w.setAssistantDraft(prompt)
           openAssistant()
+          setAssistantFocusRequest({target:'composer'})
         }} onGuide={chapter=>{
           if(changePage('指南',undefined,false))setStarterChapter(chapter)
         }}/>
@@ -589,7 +598,7 @@ function WorkspaceShell() {
     </main>
     <div className="assistant-host" inert={mobileNavOpen}>
       <AgentChatPanel stepTopic={stepTopic?.chatId === w.chatId ? stepTopic.text : undefined}
-        onDismissTopic={()=>setStepTopic(null)} page={page==='探索'&&familyView==='matches'?'审阅':page} funding={fundingView} avatar={appearance.avatar} workspace={w} open={assistantOpen} onOpenChange={open=>{
+        onDismissTopic={()=>setStepTopic(null)} page={page==='探索'&&familyView==='matches'?'审阅':page} funding={fundingView} avatar={appearance.avatar} workspace={w} open={assistantOpen} focusRequest={assistantFocusRequest} onOpenChange={open=>{
         if(!open&&!assistantOpener.current)assistantOpener.current=assistantLauncher.current
         setAssistantOpen(open)
       }}

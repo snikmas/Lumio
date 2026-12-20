@@ -387,14 +387,14 @@ for(const failure of ['rejected','lost'])test(`real ${failure} save stays latche
   },{failure,realWorkspace:true})
 })
 
-test('A prompt link only appears when its editor exists and opens the collapsed tools', async()=>{
+test('The prompt action saves a typed draft and opens its collapsed tools', async()=>{
   await scenario(async page=>{
     const body=page.getByRole('textbox',{name:'Draft content',exact:true})
     await body.fill('One')
-    await page.getByText('Save to add a prompt.',{exact:true}).waitFor()
+    await button(page,'Add a prompt').waitFor()
     assert.equal(await page.getByRole('tab',{name:'Prompt',exact:true}).count(),0)
     await page.getByText('1 estimated word · 3 characters',{exact:true}).waitFor()
-    const add=button(page,'Add prompt and limit')
+    const add=button(page,'Add a prompt')
     await add.waitFor()
     await page.getByText('Prompt & feedback',{exact:true}).click()
     await add.press('Enter')

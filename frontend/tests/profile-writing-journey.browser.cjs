@@ -623,7 +623,7 @@ for(const language of ['en','zh-CN']) test(`A score stays under tests and a proj
     const tab=button(page,en?'Experience':'经历')
     await experience.waitFor()
     assert.doesNotMatch(await experience.innerText(),/IELTS/)
-    assert.match(await tab.textContent(),/0$/)
+    assert.equal(await tab.textContent(),en?'Experience':'经历','No badge appears until there is a project')
     await button(experience,en?'Add experience':'添加经历').click()
     const body=textbox(page,en?'Your experience':'个人经历')
     assert.equal(await body.inputValue(),'')

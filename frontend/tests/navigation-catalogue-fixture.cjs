@@ -247,6 +247,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
       if (path === '/saved') return ok([...saved.values()])
       if (path === '/funding-preparations') return ok([])
       if (path === '/documents') return ok([])
+      if (path === '/writing') return ok({entries: [], total_count: 0, next_offset: null})
       if (path === '/library') return ok({entries: [], total_count: 0})
       if (path === '/profile') return ok(emptyProfile)
       if (path === '/home/journey') return ok([...records.values()].map(journeyRecord))
@@ -257,7 +258,7 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
         next_action: application.draft.next_action, blocker_count: 0,
       })))
       if (path.startsWith('/applications/') && records.has(path.split('/').at(-1))) return ok(records.get(path.split('/').at(-1)))
-      if (path === '/chats') return ok(activeJob ? [chatSummary] : [])
+      if (path === '/chats') return ok(activeJob ? [{...chatSummary, selected_application_id: selectedApplicationId}] : [])
       if (activeJob && path === `/chats/${chatId}`) return ok({...chatSummary, ...researchChat(),
         reservation: false, error_code: null, pending: [], cloud_consent: false, consent_revision: 0,
         messages: [], preparation: null, actions: [],

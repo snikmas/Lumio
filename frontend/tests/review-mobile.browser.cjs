@@ -14,12 +14,12 @@ async function surface(run, language = 'en') {
     const context = await browser.newContext({viewport: {width: 1600, height: 1100}, serviceWorkers: 'block', reducedMotion: 'reduce'})
     await context.addInitScript(value => localStorage.setItem('lumio-language', value), language)
     const fixture = workspaceFixture({bookmarks: structuredClone([degree, award]), applications: structuredClone([firstApplication, secondApplication])})
-    for (const saved of fixture.saved.values()) saved.note = 'Synthetic retained note. '.repeat(24)
+    for (const saved of fixture.saved.values()) saved.note = `${saved.snapshot.name} ${'Synthetic retained note. '.repeat(24)}`
     const errors = []
     await context.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.origin !== origin) return route.abort()
-      if (url.pathname === '/api/writing') return route.fulfill({json: {ok: true, data: {entries: [], total_count: 0, next_offset: null}}})
+      if (url.pathname === '/api/writing' && route.request().method() === 'GET') return route.fulfill({json: {ok: true, data: {entries: [], total_count: 0, next_offset: null}}})
       if (url.pathname.startsWith('/api/')) return fixture.handle(route)
       return route.continue()
     })
@@ -28,6 +28,7 @@ async function surface(run, language = 'en') {
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(origin, {waitUntil: 'networkidle'})
     const copy = source => language === 'en' ? english[source] || source : source
+    await button(page.locator('#agent-chat-panel'), copy('收起 {0} 助手').replace('{0}', copy('小渡'))).click()
     await run(page, fixture, copy)
     assert.deepEqual(fixture.unexpected, [])
     assert.deepEqual(errors, [])
@@ -70,66 +71,91 @@ async function assertClearFocus(page, target) {
   return geometry
 }
 
+async function navigate(page, copy, name) {
+  const nav = page.getByRole('navigation', {name: copy('主导航')})
+  if (page.viewportSize().width <= 960) await button(page, copy('切换侧栏')).click()
+  await button(nav, name).click()
+}
+
+function savedControls(page, item, en) {
+  const list = page.getByRole('region', {name: en ? 'Saved list' : '收藏列表', exact: true})
+  return {
+    title: button(list, item.name),
+    textarea: list.getByRole('textbox', {name: en ? `Note for ${item.name}` : `备注：${item.name}`, exact: true}),
+    compare: button(list, en ? `Add ${item.name} to comparison` : `加入对比：${item.name}`),
+    remove: button(list, en ? `Remove ${item.name} from saved` : `取消收藏：${item.name}`),
+  }
+}
+
+async function reachNote(page, controls, savedNote, alreadyOpen) {
+  const {title, textarea} = controls
+  await title.focus()
+  if (alreadyOpen) {
+    await tabTo(page, textarea)
+  } else {
+    const opener = button(page, savedNote.trim())
+    await tabTo(page, opener)
+    await assertClearFocus(page, opener)
+    await page.keyboard.press('Enter')
+    await textarea.waitFor()
+  }
+  await assertClearFocus(page, textarea)
+}
+
 for (const language of ['en', 'zh-CN']) {
   test(`Saved keyboard focus clears both bars, preserves notes and returns from dialogs (${language})`, options, async t => surface(async (page, fixture, copy) => {
-    const nav = page.getByRole('navigation', {name: copy('主导航')})
-    await button(nav, language === 'en' ? 'Plan' : '收藏').click()
-    await page.locator('.opportunity-row').filter({hasText: degree.name}).waitFor()
-    for (const viewport of [{width: 390, height: 740}, {width: 320, height: 640}, {width: 700, height: 740}, {width: 701, height: 900}, {width: 1600, height: 1100}]) {
+    const en = language === 'en'
+    await navigate(page, copy, en ? 'Open saved' : '打开收藏')
+    await savedControls(page, degree, en).title.waitFor()
+    const panel = page.locator('#agent-chat-panel')
+    const launcher = button(page, en ? 'Open Wren' : '打开小渡')
+    const viewports = [{width: 390, height: 740}, {width: 320, height: 640}, {width: 700, height: 740}, {width: 701, height: 900}, {width: 1600, height: 1100}]
+    for (const [index, viewport] of viewports.entries()) {
       await page.setViewportSize(viewport)
       for (const item of [degree, award]) {
-        const card = page.locator('article.opportunity-row').filter({hasText: item.name})
-        // Anchor at the card title only. All covered controls are reached by real Tab/Shift+Tab.
-        await button(card, item.name).focus()
-        const remove = button(card, copy('取消收藏'))
-        const compare = button(card, copy('加入对比'))
-        const note = card.locator('summary').filter({hasText: copy('个人备注')})
-        await tabTo(page, remove)
-        await assertClearFocus(page, remove)
-        await tabTo(page, compare)
-        await assertClearFocus(page, compare)
-        await tabTo(page, note)
-        await assertClearFocus(page, note)
-        if (await note.evaluate(node => !node.parentElement.open)) await note.press('Enter')
-        const textarea = card.getByRole('textbox', {name: copy('个人备注'), exact: true})
-        await tabTo(page, textarea)
-        await assertClearFocus(page, textarea)
+        const controls = savedControls(page, item, en)
+        const {remove, compare, textarea} = controls
         const savedNote = fixture.saved.get(item.opportunity_id).note
         const draft = `${savedNote}Synthetic unsaved mobile note.`
-        if (await textarea.inputValue() === savedNote) {
+        // After editing, the inline field stays mounted across viewport changes.
+        await reachNote(page, controls, savedNote, index > 0)
+        if (index === 0) {
+          assert.equal(await textarea.inputValue(), savedNote)
           await page.keyboard.press('Control+End')
           await page.keyboard.type('Synthetic unsaved mobile note.')
         }
         assert.equal(await textarea.inputValue(), draft)
         const caret = await textarea.evaluate(node => [node.selectionStart, node.selectionEnd])
-        await tabTo(page, compare, 'Shift+Tab')
+        await tabTo(page, compare)
         await assertClearFocus(page, compare)
-        await tabTo(page, remove, 'Shift+Tab')
+        await tabTo(page, remove)
         await assertClearFocus(page, remove)
-        await remove.press('Enter')
+        await page.keyboard.press('Enter')
         const dialog = page.getByRole('dialog', {name: copy('取消收藏？'), exact: true})
         await dialog.waitFor()
+        assert.equal(await dialog.getByText(savedNote.trim(), {exact: true}).count(), 1)
         assert.equal(await dialog.getByText(draft, {exact: true}).count(), 1)
         await button(dialog, copy('保留收藏')).press('Enter')
         await dialog.waitFor({state: 'hidden'})
         await assertClearFocus(page, remove)
-        await tabTo(page, textarea)
+        await tabTo(page, compare, 'Shift+Tab')
+        await assertClearFocus(page, compare)
+        await tabTo(page, textarea, 'Shift+Tab')
         await assertClearFocus(page, textarea)
         assert.equal(await textarea.inputValue(), draft)
         assert.deepEqual(await textarea.evaluate(node => [node.selectionStart, node.selectionEnd]), caret)
       }
-      const launcher = button(page, language === 'en' ? 'Ask Wren' : '问小渡')
       await launcher.click()
-      const panel = page.locator('#agent-chat-panel')
-      await page.waitForFunction(() => document.querySelector('#agent-chat-panel')?.getAttribute('aria-hidden') === 'false')
-      if (viewport.width <= 700) {
+      await page.locator('#agent-chat-panel[aria-hidden=false]').waitFor()
+      if (viewport.width <= 960) {
         assert.equal(await panel.getAttribute('aria-modal'), 'true')
         assert.equal(await panel.evaluate(node => node.contains(document.activeElement)), true)
-        await panel.press('Escape')
+        await page.keyboard.press('Escape')
       } else {
-        await panel.getByRole('button', {name: copy('收起 {0} 助手').replace('{0}', copy('小渡')), exact: true}).click()
+        await button(panel, copy('收起 {0} 助手').replace('{0}', copy('小渡'))).click()
       }
-      await page.waitForFunction(() => document.querySelector('#agent-chat-panel')?.getAttribute('aria-hidden') === 'true')
+      await launcher.waitFor()
+      assert.equal(await panel.getAttribute('aria-hidden'), 'true')
       assert.equal(await launcher.evaluate(node => node === document.activeElement), true)
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
       if (viewport.width > 700) assert.ok(['auto', '0px'].includes(await page.evaluate(() => getComputedStyle(document.documentElement).scrollPaddingBottom)))
@@ -149,9 +175,10 @@ function luminance(rgb) {
 }
 
 async function contrast(button) {
+  assert.equal(await button.isEnabled(), true)
   const colors = await button.evaluate(node => {
     const style = getComputedStyle(node)
-    return {foreground: style.color, gradient: style.backgroundImage, opacity: style.opacity,
+    return {foreground: style.color, background: style.backgroundColor, gradient: style.backgroundImage, opacity: style.opacity,
       ancestorsOpaque: [...(function* () {for (let parent = node.parentElement; parent; parent = parent.parentElement) yield parent})()].every(parent => getComputedStyle(parent).opacity === '1')}
   })
   assert.equal(colors.opacity, '1')
@@ -159,57 +186,69 @@ async function contrast(button) {
   const parse = color => color.match(/[\d.]+/g).map(Number)
   const foreground = parse(colors.foreground)
   assert.ok(foreground.length === 3 || foreground[3] === 1, colors.foreground)
-  const stops = colors.gradient.match(/rgba?\([^)]+\)/g)?.map(parse)
-  assert.ok(stops?.length >= 2, colors.gradient)
   const text = luminance(foreground)
-  let minimum = Infinity
+  const ratio = rgb => {
+    const background = luminance(rgb)
+    return (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)
+  }
+  const solid = colors.gradient === 'none'
+  const stops = solid ? [parse(colors.background)] : colors.gradient.match(/rgba?\([^)]+\)/g)?.map(parse)
+  assert.ok(stops?.length >= (solid ? 1 : 2), colors.gradient)
+  for (const stop of stops) assert.ok(stop.length === 3 || stop[3] === 1, JSON.stringify(colors))
+  let minimum = Math.min(...stops.map(ratio))
   for (let segment = 1; segment < stops.length; segment++) {
-    assert.ok(stops[segment - 1].length === 3 || stops[segment - 1][3] === 1, colors.gradient)
-    assert.ok(stops[segment].length === 3 || stops[segment][3] === 1, colors.gradient)
-    for (let sample = 0; sample <= 100; sample++) {
+    for (let sample = 1; sample < 100; sample++) {
       const rgb = stops[segment - 1].slice(0, 3).map((channel, index) => channel + (stops[segment][index] - channel) * sample / 100)
-      const background = luminance(rgb)
-      minimum = Math.min(minimum, (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05))
+      minimum = Math.min(minimum, ratio(rgb))
     }
   }
   assert.ok(minimum >= 4.5, `${await button.innerText()}: ${minimum.toFixed(3)}:1 ${JSON.stringify(colors)}`)
   return minimum
 }
 
+async function checkContrast(page, target, t, language, previous) {
+  await target.waitFor()
+  for (const state of ['normal', 'hover', 'focus']) {
+    if (state === 'hover') {
+      await target.hover()
+    } else {
+      await page.mouse.move(0, 0)
+      if (state === 'focus') {
+        if (previous) await previous.focus()
+        else {
+          await target.focus()
+          await page.keyboard.press('Shift+Tab')
+        }
+        await page.keyboard.press('Tab')
+      }
+    }
+    await settle(page)
+    assert.equal(await target.evaluate(node => node.matches(':hover')), state === 'hover')
+    assert.equal(await target.evaluate(node => node === document.activeElement && node.matches(':focus-visible')), state === 'focus')
+    t.diagnostic(`${language} ${page.viewportSize().width}px ${state} ${await target.innerText()}: ${(await contrast(target)).toFixed(3)}:1`)
+  }
+}
+
 for (const language of ['en', 'zh-CN']) {
   test(`enabled short and long primary labels retain normal-text contrast across hover and keyboard focus (${language})`, options, async t => surface(async (page, fixture, copy) => {
-    for (const width of [320, 1600]) {
+    for (const [index, width] of [320, 1600].entries()) {
       await page.setViewportSize({width, height: 900})
-      await button(page.getByRole('navigation', {name: copy('主导航')}), language === 'en' ? 'Today' : '首页').click()
-      const long = page.locator('main .primary-button:enabled').first()
-      await long.waitFor()
-      for (const state of ['normal', 'hover', 'focus']) {
-        if (state === 'hover') await long.hover()
-        if (state === 'focus') {await long.focus(); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab')}
-        await settle(page)
-        if (state === 'focus') assert.equal(await long.evaluate(node => node === document.activeElement && node.matches(':focus-visible')), true)
-        t.diagnostic(`${language} ${width}px ${state} ${await long.innerText()}: ${(await contrast(long)).toFixed(3)}:1`)
-      }
-      await button(page.getByRole('navigation', {name: copy('主导航')}), language === 'en' ? 'Plan' : '收藏').click()
-      const card = page.locator('article.opportunity-row').filter({hasText: degree.name})
-      const note = card.locator('summary').filter({hasText: copy('个人备注')})
-      await note.focus()
-      if (await note.evaluate(node => !node.parentElement.open)) await page.keyboard.press('Enter')
-      const textarea = card.getByRole('textbox', {name: copy('个人备注'), exact: true})
-      await tabTo(page, textarea)
-      const draft = `${fixture.saved.get(degree.opportunity_id).note}Synthetic unsaved contrast note.`
-      await textarea.fill(draft)
-      await button(card, copy('取消收藏')).click()
+      const en = language === 'en'
+      await navigate(page, copy, en ? 'Home' : '首页')
+      const long = button(page.getByRole('main'), en ? 'Continue my application' : '继续申请')
+      await checkContrast(page, long, t, language)
+      await navigate(page, copy, en ? 'Open saved' : '打开收藏')
+      const controls = savedControls(page, degree, en)
+      const {textarea, remove} = controls
+      const savedNote = fixture.saved.get(degree.opportunity_id).note
+      await reachNote(page, controls, savedNote, index > 0)
+      const draft = `${savedNote}Synthetic unsaved contrast note.`
+      if (index === 0) await textarea.fill(draft)
+      assert.equal(await textarea.inputValue(), draft)
+      await remove.click()
       const dialog = page.getByRole('dialog', {name: copy('取消收藏？'), exact: true})
       const short = button(dialog, copy('确认取消收藏'))
-      await short.waitFor()
-      for (const state of ['normal', 'hover', 'focus']) {
-        if (state === 'hover') await short.hover()
-        if (state === 'focus') {await button(dialog, copy('保留收藏')).focus(); await page.keyboard.press('Tab')}
-        await settle(page)
-        if (state === 'focus') assert.equal(await short.evaluate(node => node === document.activeElement && node.matches(':focus-visible')), true)
-        t.diagnostic(`${language} ${width}px ${state} ${await short.innerText()}: ${(await contrast(short)).toFixed(3)}:1`)
-      }
+      await checkContrast(page, short, t, language, button(dialog, copy('保留收藏')))
       if (process.env.JINGDONG_MOBILE_EVIDENCE_DIR) await page.screenshot({path: `${process.env.JINGDONG_MOBILE_EVIDENCE_DIR}/primary-${language}-${width}.png`})
       await button(dialog, copy('保留收藏')).click()
       assert.equal(await textarea.inputValue(), draft)
@@ -221,8 +260,19 @@ for (const language of ['en', 'zh-CN']) {
     const nav = page.getByRole('navigation', {name: copy('主导航')})
     for (const width of [1600, 768, 390, 320]) {
       await page.setViewportSize({width, height: 640})
+      const drawer = page.getByRole('dialog', {name: copy('工作台导航'), exact: true})
+      const menu = button(page, copy('切换侧栏'))
+      if (width <= 960) {
+        await menu.press('Enter')
+        await drawer.waitFor()
+        await tabTo(page, button(nav, language === 'en' ? 'Profile' : '我的资料'))
+      }
       const labels = nav.locator('.nav-item:visible')
-      assert.equal(await labels.count(), width <= 700 ? 4 : 9)
+      const expected = language === 'en'
+        ? ['Home', 'Explore', 'Profile', 'Writing', 'Saved', 'Applications', 'Review', 'Guide']
+        : ['首页', '探索', '我的资料', '写作', '收藏', '申请', '审阅', '指南']
+      assert.deepEqual(await labels.locator('span').allInnerTexts(), expected)
+      assert.equal((await page.locator('.sidebar').boundingBox()).width, width <= 960 ? 280 : 178)
       for (const item of await labels.all()) {
         await item.focus()
         await settle(page)
@@ -237,19 +287,16 @@ for (const language of ['en', 'zh-CN']) {
         assert.equal(geometry.focused, true)
         assert.ok(geometry.button.top >= Math.max(0, geometry.rail.top) - 1, JSON.stringify(geometry))
         assert.ok(geometry.button.bottom <= Math.min(geometry.viewport, geometry.rail.bottom) + 1, JSON.stringify(geometry))
+        assert.ok(geometry.text.length > 0, JSON.stringify(geometry))
         for (const text of geometry.text) {
           assert.ok(text.left >= geometry.button.left - 1 && text.right <= geometry.button.right + 1, JSON.stringify(geometry))
           assert.ok(text.top >= geometry.button.top - 1 && text.bottom <= geometry.button.bottom + 1, JSON.stringify(geometry))
         }
       }
-      if (width <= 700) {
-        const more = nav.locator('summary').filter({hasText: language === 'en' ? 'More' : '更多'})
-        await more.focus(); await page.keyboard.press('Enter')
-        const about = button(nav, language === 'en' ? 'About you' : '个人资料')
-        await tabTo(page, about)
-        assert.equal(await about.evaluate(node => node === document.activeElement), true)
+      if (width <= 960) {
         await page.keyboard.press('Escape')
-        assert.equal(await more.evaluate(node => node === document.activeElement), true)
+        await drawer.waitFor({state: 'hidden'})
+        assert.equal(await menu.evaluate(node => node === document.activeElement), true)
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false)
     }

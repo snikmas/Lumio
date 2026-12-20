@@ -77,32 +77,59 @@ test('writing family tabs cannot abandon a pending draft load or discard an unsa
     await context.addInitScript(()=>localStorage.setItem('lumio-language','en'))
     const fixture=workspaceFixture()
     const id='00000000-0000-4000-8000-000000000091'
+    const attempts=[], errors=[]
     await context.route('**/*',async route=>{
       const url=new URL(route.request().url())
       if(url.origin!==origin)return route.abort()
       const ok=data=>route.fulfill({contentType:'application/json',body:JSON.stringify({ok:true,data})})
-      if(url.pathname==='/api/writing')return ok({entries:[{draft_id:id,title:'Synthetic delayed draft',version:1}],total_count:1,next_offset:null})
-      if(url.pathname===`/api/writing/${id}`){loaded();await gate;return ok({draft_id:id,title:'Synthetic delayed draft',version:1,text:'Synthetic saved text.',versions:[],proposal:null})}
+      if(url.pathname==='/api/assessments'&&route.request().method()==='GET'){
+        return ok({entries:[],total_count:0,next_offset:null})
+      }
+      if(url.pathname==='/api/writing'&&route.request().method()==='POST'){
+        attempts.push(route.request().postDataJSON())
+        return route.fulfill({status:422,json:{ok:false,error:{code:'validation_error',message:'Check the synthetic draft.'}}})
+      }
+      if(url.pathname==='/api/writing'&&route.request().method()==='GET')return ok({entries:[{draft_id:id,title:'Synthetic delayed draft',version:1}],total_count:1,next_offset:null})
+      if(url.pathname===`/api/writing/${id}`&&route.request().method()==='GET'){loaded();await gate;return ok({draft_id:id,title:'Synthetic delayed draft',version:1,text:'Synthetic saved text.',versions:[],proposal:null})}
       if(url.pathname.startsWith('/api/'))return fixture.handle(route)
       return route.continue()
     })
     const page=await context.newPage()
+    page.on('pageerror',error=>errors.push(error.message))
     await page.goto(`${origin}/#writing/${id}`,{waitUntil:'domcontentloaded'})
     await requested
-    const tabs=page.getByRole('navigation',{name:'Writing sections'})
-    assert.equal(await tabs.getByRole('button',{name:'New draft',exact:true}).isDisabled(),true)
-    assert.equal(await tabs.getByRole('button',{name:'Drafts',exact:true}).isDisabled(),true)
+    const library=page.getByRole('region',{name:'Drafts',exact:true})
+    const create=library.getByRole('button',{name:'New draft',exact:true})
+    const drafts=library.getByRole('navigation',{name:'Writing sections'}).getByRole('button',{name:'Drafts',exact:true})
+    const existing=library.getByRole('button',{name:'Open draft: Synthetic delayed draft',exact:true})
+    for(const control of [create,drafts,existing])assert.equal(await control.isDisabled(),true)
     release()
-    await page.getByRole('heading',{name:'Synthetic delayed draft · v1'}).waitFor()
-    await tabs.getByRole('button',{name:'New draft',exact:true}).click()
+    await page.getByTestId('writing-draft-meta').waitFor()
+    assert.equal(await page.getByTestId('writing-draft-meta').innerText(),'Version 1')
     const title=page.getByRole('textbox',{name:'Draft title',exact:true})
+    const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
+    assert.equal(await title.inputValue(),'Synthetic delayed draft')
+    assert.equal(await editor.innerText(),'Synthetic saved text.')
+    await create.click()
     await title.fill('Unsaved synthetic title')
-    const editor=page.locator('[contenteditable=true]')
-    await editor.fill('Keep this unsaved synthetic draft.')
-    page.once('dialog',dialog=>dialog.dismiss())
-    await tabs.getByRole('button',{name:'Drafts',exact:true}).click()
+    let warning
+    page.once('dialog',dialog=>{warning=dialog.message();return dialog.dismiss()})
+    await drafts.click()
+    assert.equal(warning,'Discard the unsaved draft title?')
     assert.equal(await title.inputValue(),'Unsaved synthetic title')
-    assert.equal(await editor.innerText(),'Keep this unsaved synthetic draft.')
+    assert.deepEqual(attempts,[])
+
+    // Switching with a body now saves first. A rejected save must leave the editor intact.
+    await editor.fill('Keep this unsaved synthetic draft.')
+    await drafts.click()
+    await page.getByRole('alert').filter({hasText:'This change was not saved. Your edits are still here.'}).waitFor()
+    assert.equal(attempts.length,1)
+    assert.equal(attempts[0].title,'Unsaved synthetic title')
+    assert.equal(attempts[0].text,'Keep this unsaved synthetic draft.')
+    assert.equal(await title.inputValue(),attempts[0].title)
+    assert.equal(await editor.innerText(),attempts[0].text)
     assert.equal(await editor.getAttribute('contenteditable'),'true')
+    assert.deepEqual(errors,[])
+    assert.deepEqual(fixture.unexpected,[])
   }finally{release();await browser.close()}
 })

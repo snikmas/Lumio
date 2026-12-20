@@ -19,6 +19,7 @@ const bundle = browserBundle(`
   const h = React.createElement
   const root = createRoot(document.getElementById('root'))
   function App({listing, award, view}) {
+    const [query,onQuery] = React.useState('')
     const [kind, onKind] = React.useState('all')
     const campus = {universityId:listing.university_id,opportunities:[]}
     const scholarships = {
@@ -27,7 +28,7 @@ const bundle = browserBundle(`
       update(){},onFilters(){},onOpen:id=>window.opened=id,countries:[],pagination:{limit:24,offset:0},
     }
     if (view === 'saved') return h(PenSaved, {
-      kind,onKind,counts:{all:0,programme:0,scholarship:0,schools:0},
+      query,onQuery,kind,onKind,counts:{all:0,programme:0,scholarship:0,schools:0},
       courses:[],awards:[],schools:[],savedItems:[],compare:{entries:[]},loading:false,
     })
     return h(SourceBookmarks, {blocked:false}, view==='campus'

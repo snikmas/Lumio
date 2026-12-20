@@ -13,10 +13,11 @@ const bundle = browserBundle(
   "const {PenSaved} = require('../components/pen-saved.tsx');" +
   `function Session(props) {
     const [saved,setSaved] = React.useState(false)
+    const [query,onQuery] = React.useState('')
     const [kind,setKind] = React.useState('all')
     window.showSaved = () => setSaved(true)
     return React.createElement(FundingDraftProvider, null, saved ?
-      React.createElement(PenSaved, {kind,onKind:setKind, counts:{all:0,programme:0,scholarship:0,schools:0},
+      React.createElement(PenSaved, {query,onQuery,kind,onKind:setKind, counts:{all:0,programme:0,scholarship:0,schools:0},
         courses:[],awards:[],schools:[],savedItems:[],compare:{entries:[]},onExplore:()=>setSaved(false)}) :
       React.createElement(PenUniversities, {...props, update(){},onOpenUniversity(){},
         renderBookmark(){return null},onRetry(){},pagination:{offset:0,limit:24,go(){}}}))

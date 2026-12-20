@@ -1,13 +1,14 @@
 const test = require('node:test')
 const assert = require('node:assert/strict')
 const {chromium} = require('playwright')
+const {assertPreviewReady} = require('./review-preview.cjs')
 const {createFixture, exercise, viewStorage} = require('./scholarship-handoff-fixture.cjs')
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
 
 // Parent-run only, after applying the reviewed source to the existing instance.
 for (const scenario of [{entry: 'explore', action: 'panel', notes: true}, {entry: 'explore', action: 'row'}, {entry: 'institution'}]) {
   test(`served indexed scholarship keeps reviewed context (${scenario.entry}/${scenario.action ?? 'directory'})`, {skip: !origin, timeout: 45000}, async () => {
-    assert.equal(new URL(origin).origin, 'http://127.0.0.1:13788', 'Use the existing reviewed preview; never start another server')
+    assertPreviewReady(origin)
     const browser = await chromium.launch({headless: true})
     const {fixture, intercept} = createFixture()
     const errors = []
@@ -15,6 +16,7 @@ for (const scenario of [{entry: 'explore', action: 'panel', notes: true}, {entry
       const context = await browser.newContext({viewport: {width: 1600, height: 1000}, serviceWorkers: 'block', reducedMotion: 'reduce'})
       await context.addInitScript(value => {
         localStorage.setItem('lumio-language', 'en')
+        localStorage.setItem('lumio-welcome', 'dismissed')
         sessionStorage.setItem('lumio-catalogue-view:explore', value)
       }, viewStorage)
       await context.route('**/*', async route => {
@@ -27,7 +29,7 @@ for (const scenario of [{entry: 'explore', action: 'panel', notes: true}, {entry
       const page = await context.newPage()
       page.setDefaultTimeout(8000)
       page.on('pageerror', error => errors.push(error.message))
-      await page.goto(origin + '/#explore', {waitUntil: 'domcontentloaded'})
+      await page.goto(origin + '/#explore/scholarships', {waitUntil: 'domcontentloaded'})
       await exercise(page, {...scenario, fixture})
       assert.deepEqual(errors, [])
       assert.deepEqual(fixture.unexpected, [])

@@ -313,6 +313,7 @@ export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssis
   onPlan: () => void
 }) {
   const model = useDiscovery('saved', workspace, onBookmarkChange)
+  const [query, setQuery] = useState('')
   const today = useCatalogueDay()
   const label = useAcademicLabel()
   const en=currentLanguage()==='en'
@@ -355,20 +356,20 @@ export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssis
         <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} onOpenAssistant={onOpenAssistant}
           shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/></ScholarshipSheet>
       </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
-        : <PenSaved comparisonFocus={comparisonFocus} bookmarks={model} kind={savedKind} today={today} uncertain={workspace.uncertain}
+        : <PenSaved query={query} onQuery={setQuery} comparisonFocus={comparisonFocus} bookmarks={model} kind={savedKind} today={today} uncertain={workspace.uncertain}
             hasApplications={!workspace.recordsLoaded || workspace.recordsReadError || Boolean(workspace.applications.length)}
             renderPreparation={item => <ComparisonPreparation item={item} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant}/>}
             onKind={kind=>navigation.update({savedKind:kind,selected:null,selectedUniversityId:null,preparing:null,scrollY:0})}
             counts={{all:savedEntries.length,programme:courses.length,scholarship:awards.length,schools:savedSchools.length}}
             courses={courses} awards={awards} schools={schools}
             compare={model.comparison} savedItems={saved.data ?? []}
-            onOpen={item=>navigation.openOpportunity(item.opportunity_id, body.current ?? document.body)}
+            onOpen={(item, target) => navigation.openOpportunity(item.opportunity_id, target)}
             onRemove={item=>void model.bookmark(item)}
             onNote={(item,value,revision)=>model.note(item,value,revision)}
-            onOpenUniversity={id=>openUniversity(id, body.current ?? document.body)}
+            onOpenUniversity={openUniversity}
             onRemoveSchool={id=>void schoolSaves.toggle(id)}
             onExplore={onExplore} onPlan={onPlan}
-            onPrepare={item=>navigation.openOpportunity(item.opportunity_id,body.current??document.body,true)}
+            onPrepare={(item, target) => navigation.openOpportunity(item.opportunity_id, target, true)}
             blocked={model.blocked} loading={listLoading} readFailed={listFailed}/>}
     </div>
     {(location !== 'list' || total > 0) && <PhotoCredits/>}

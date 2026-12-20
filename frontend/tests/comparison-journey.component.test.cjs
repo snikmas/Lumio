@@ -144,7 +144,7 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
       const results=dialog.getByRole('button',{name:en?/^Saved comparison ·/:/^已保存的比较 ·/})
       await page.keyboard.press('Control+k')
       await search.fill('East College')
-      await dialog.getByRole('status').waitFor()
+      await dialog.getByRole('status').filter({hasText:en?'Reading saved comparisons…':'正在读取已保存的比较…'}).waitFor()
       fail(true)
       release()
       await dialog.getByRole('alert').waitFor()
@@ -241,7 +241,8 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
           await input(en?'Search scholarships':'搜索奖学金').fill('single')
           await status(en?'Showing 1–1 of 1 award':'第 1–1 条，共 1 项奖学金').waitFor()
           assert.equal(await page.locator('#explore-scholarships-results').innerText(),en?'1 award found':'找到 1 项奖学金')
-          await button(en?'Filters (1)':'筛选 (1)').click()
+          assert.equal(await button(en?'Filters (1)':'筛选 (1)').count(),0,'A typed query is separate from the filter count')
+          await button(en?'Filters':'筛选').click()
           await button(en?'Show 1 result':'显示 1 个结果').waitFor()
         }
       }

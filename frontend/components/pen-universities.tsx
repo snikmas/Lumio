@@ -129,8 +129,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
 
   const advancedCount = intakeValues.length + (maxTuition !== null ? 1 : 0) + (closing ? 1 : 0) + (withinBudget ? 1 : 0)
   const filterCount = degreeValues.length + countryValues.length + subjectValues.length
-    + languageValues.length + advancedCount + (view.query ? 1 : 0)
-  const cleared = filterCount === 0
+    + languageValues.length + advancedCount
+  const cleared = filterCount === 0 && !view.query
   const activeFilters = [
     ...degreeValues.map(value => ({label: degreeLabels[value] || value, remove: () => setDegree(withValue(value,degreeValues))})),
     ...countryValues.map(value => ({label: countryLabel(value), remove: () => setCountry(withValue(value,countryValues))})),
@@ -171,9 +171,9 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   // Keep the count paired with the visible results while the next page loads.
   const settledLabel = (() => {
     if (loading && !shownTotal) return copy('Searching…', '搜索中…')
-    if (error) return copy('Results unavailable', '结果暂不可用')
+    if (error && !shownTotal) return copy('Results unavailable', '结果暂不可用')
     const count = `${totalLabel} ${shownTotal === 1 ? 'university' : 'universities'}`
-    return filterCount ? copy(`${count} found`, `找到 ${totalLabel} 所大学`) : copy(count, `${totalLabel} 所大学`)
+    return !cleared ? copy(`${count} found`, `找到 ${totalLabel} 所大学`) : copy(count, `${totalLabel} 所大学`)
   })()
   const [heldLabel, setHeldLabel] = useState(settledLabel)
   useEffect(() => {
@@ -186,7 +186,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
       <label className={sheet.search}>
         <Search size={14} aria-hidden="true"/>
         <input data-catalogue-search data-paper-field maxLength={200} value={view.query} onChange={event => search(event.target.value)}
-          placeholder={copy('University, programme or city', '大学、项目或城市')}
+          placeholder={copy('Find a university', '查找大学')} aria-describedby="university-search-help"
           aria-label={copy('Search universities, programmes or cities', '搜索大学、项目或城市')}/>
       </label>
       <button type="button" className={sheet.drawer} aria-expanded={panelOpen} aria-controls="university-filters"
@@ -196,11 +196,26 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
         {filterCount ? <span className={sheet.drawerCount}>{filterCount}</span> : null}
       </button>
     </div>
+    <span id="university-search-help" className="sr-only">{copy('Search university names, programme titles and cities.', '可搜索大学名称、项目名称和城市。')}</span>
     {searchTerm === 'cs' && <div className={sheet.chips}>
       <button type="button" className={sheet.chip} onClick={() => search(copy('Computer Science', '计算机科学'))}>
         {copy('Search for Computer Science', '搜索计算机科学')}
       </button>
       <span className={sheet.help}>{copy('Showing CS as a word', '当前仅匹配独立词 CS')}</span>
+    </div>}
+    {!loading && !error && !visible.length && <div className={sheet.state}>
+      <p>{copy('No university matches these filters yet.', '还没有符合这些筛选条件的大学。')}</p>
+      {subjectValues.length===1&&!view.query&&<div>
+        <p>{copy('Some programmes have a title but no subject tag. Search names and titles instead, keeping your other filters.', '部分项目只有名称，未标注学科。可保留其他筛选条件，改用名称搜索。')}</p>
+        <button type="button" onClick={()=>update({subject:'',query:subjectValues[0],offset:0,scrollY:0})}>
+          {copy('Search by name instead','改用名称搜索')} · {subjectLabel(subjectValues[0])}
+        </button>
+      </div>}
+      {intakeValues.length>0&&cards.length>0&&<>
+        <p>{copy('Programmes without a recorded intake are excluded. A missing year does not mean applications are closed.', '未记录入学年份的项目不会显示。缺少年份不代表已截止申请。')}</p>
+        <button type="button" onClick={()=>setIntake([])}>{copy('Remove intake filter', '仅移除入学年份')}</button>
+      </>}
+      <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
     </div>}
     <div className={sheet.layout}>
       <aside id="university-filters" className={sheet.filters} hidden={!panelOpen}
@@ -209,14 +224,13 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           <div className={sheet.filterHead}>
             <span>{copy('Filters', '筛选')}</span>
             <button className={sheet.clearAll} onClick={clear} disabled={cleared}>{copy('Clear all', '清除全部')}</button>
-            <button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('university-results')?.focus()}}>{copy(`Show ${totalLabel} ${shownTotal === 1 ? 'result' : 'results'}`, `显示 ${shownTotal} 个结果`)}</button>
           </div>
 
           <ShelfLongChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} folded={6}
+            action={countries.length > 0 ? <button ref={mapButton} type="button" className={sheet.mapButton} aria-haspopup="dialog"
+              onClick={() => setMapOpen(true)}>{copy('Open map', '打开地图')}</button> : null}
             onToggle={value => setCountry(withValue(value, countryValues))}/>
 
-          {countries.length>0&&<button ref={mapButton} type="button" className={sheet.chip} aria-haspopup="dialog"
-            onClick={()=>setMapOpen(true)}>{copy('Map','地图')}</button>}
           {mapOpen&&<Suspense fallback={<p role="status">{copy('Loading map…','加载地图中…')}</p>}>
             <DestinationMap countries={countries} country={countryValues.length===1?countryValues[0]:''}
               onClose={closeMap} onSelect={value=>{setCountry(Array.from(new Set([...countryValues,value])));closeMap()}}/>
@@ -296,6 +310,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           <p className={sheet.note}>{copy('Choose China and Finland to see both. Add Bachelor’s to narrow the results.',
             '同时选择中国和芬兰，可查看两国的项目。再选“本科”，就只显示两国的本科项目。')}</p>
         </div>
+        <div className={sheet.filterAction}><button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('university-results')?.focus()}}>{copy(`Show ${totalLabel} ${shownTotal === 1 ? 'result' : 'results'}`, `显示 ${shownTotal} 个结果`)}</button></div>
       </aside>
 
       <div className={sheet.main} id="university-results" tabIndex={-1}>
@@ -303,10 +318,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           {activeFilters.map(({label,remove},index)=><button key={index} type="button" className={sheet.chip}
             aria-label={copy(`Remove filter ${label}`, `移除筛选 ${label}`)} onClick={remove}>{label} ×</button>)}
         </div>}
-        <div className={sheet.tools}>
-          <ResultsHeading kind="universities" className={sheet.count} offset={offset} limit={pagination.limit}
+        <div className={shownTotal || loading || error ? sheet.tools : undefined}>
+          <ResultsHeading kind="universities" className={!shownTotal && !loading && !error ? 'sr-only' : sheet.count} offset={offset} limit={pagination.limit}
             total={shownTotal} busy={Boolean(loading || updating)} error={error}>{countLabel}</ResultsHeading>
-          <label className={sheet.order}>
+          {shownTotal > 0 && <><label className={sheet.order}>
             <span>{copy('Order', '排序')}</span>
             <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => {
               const value = event.target.value
@@ -324,14 +339,14 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
               onChange={event => setPageSize(Number(event.target.value))}>
               {RESULT_PAGE_SIZES.map(size => <option key={size} value={size}>{size}</option>)}
             </select>
-          </label>
+          </label></>}
         </div>
 
-        <FundingPlanner listVisible={!view.selected && !view.selectedUniversityId} initialSubject={computing ? view.query : undefined} subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
-          today={today} budget={budget} busy={Boolean(loading || updating || error)}/>
+        {shownTotal > 0 && <FundingPlanner listVisible={!view.selected && !view.selectedUniversityId} initialSubject={computing ? view.query : undefined} subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
+          today={today} budget={budget} busy={Boolean(loading || updating || error)}/>}
 
         {error && <div className={sheet.state} role="alert">
-          <p>{copy('Could not load the search results.', '无法加载搜索结果。')}</p>
+          <p>{copy(visible.length ? 'Could not refresh university results. The previous results remain visible and may not match your latest search.' : 'Could not load university results.', visible.length ? '无法刷新大学搜索结果。当前仍显示此前结果，可能不符合最新搜索条件。' : '无法读取大学搜索结果。')}</p>
           <button onClick={onRetry}>{copy('Retry', '重试')}</button>
         </div>}
 
@@ -342,20 +357,6 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           </div>)}
         </div>}
 
-        {!loading && !error && !visible.length && <div className={sheet.state}>
-          <p>{copy('No university matches these filters yet.', '还没有符合这些筛选条件的大学。')}</p>
-          {subjectValues.length===1&&!view.query&&<div>
-            <p>{copy('Some programmes have a title but no subject tag. Search names and titles instead, keeping your other filters.', '部分项目只有名称，未标注学科。可保留其他筛选条件，改用名称搜索。')}</p>
-            <button type="button" onClick={()=>update({subject:'',query:subjectValues[0],offset:0,scrollY:0})}>
-              {copy('Search by name instead','改用名称搜索')} · {subjectLabel(subjectValues[0])}
-            </button>
-          </div>}
-          {intakeValues.length>0&&cards.length>0&&<>
-            <p>{copy('Programmes without a recorded intake are excluded. A missing year does not mean applications are closed.', '未记录入学年份的项目不会显示。缺少年份不代表已截止申请。')}</p>
-            <button type="button" onClick={()=>setIntake([])}>{copy('Remove intake filter', '仅移除入学年份')}</button>
-          </>}
-          <button onClick={clear}>{copy('Show all universities', '显示全部大学')}</button>
-        </div>}
 
         {!loading && visible.some(card => listedTuition(card, today).length || universityDeadline(card,today)) && <p className={sheet.dateNote}>{copy('Deadlines and annual tuition vary by programme. Only recorded amounts and dates are shown.', '各项目截止日期与年学费不同，仅显示已有记录的金额和日期。')}</p>}
         <div className={sheet.shelf} data-updating={Boolean(updating)} aria-busy={updating ? true : undefined}>

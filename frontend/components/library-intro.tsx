@@ -15,7 +15,7 @@ type LibraryIntroProps = {
 }
 
 export function LibraryIntro({library, title, description, children}: LibraryIntroProps) {
-  return <div className={styles.intro}>
+  return <div className={styles.intro} data-library={library}>
     <div className={styles.copy}>
       <h2>{title}</h2>
       <p>{description}</p>

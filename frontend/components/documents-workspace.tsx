@@ -12,6 +12,7 @@ import {selectedAwardName} from '@/lib/application-label'
 import {api, ApiError, json, type Application} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import {LibraryIntro} from './library-intro'
+import {StudioHeading} from './studio-heading'
 import styles from './documents-workspace.module.css'
 import {DocumentDownload} from './document-download'
 
@@ -174,12 +175,16 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
   const emptyLibrary = entries?.length === 0 && !search && !readError
   const en = currentLanguage() === 'en'
   const storageNote = en ? 'Files stay on this device. You choose which applications use them.' : '文件保存在本机。由你选择哪些申请可以使用这些文件。'
+  const linkingNote = en ? 'Linking a file won’t verify it or change your profile. AI review needs separate permission.' : '关联文件不会验证内容，也不会修改你的个人资料。AI 审阅需要单独授权。'
+  const uploadButton = <button ref={uploadHeadingTrigger} className="primary-button" aria-expanded={uploadOpen}
+    aria-controls={uploadOpen ? 'document-upload' : undefined} aria-describedby="document-handling"
+    disabled={uploadOpen && blocked} onClick={event => openUpload(event.currentTarget)}>
+    <Upload size={16} aria-hidden="true"/>{t("上传文档")}
+  </button>
   return <div className={`page-content ${styles.workspace}`}>
-    <header className={`page-heading ${styles.heading}`}>
-      <h1>{t("文档库")}</h1>
-      <button ref={uploadHeadingTrigger} className="primary-button" aria-expanded={uploadOpen} aria-controls="document-upload" disabled={uploadOpen && blocked}
-        onClick={event => openUpload(event.currentTarget)}><Upload size={16} aria-hidden="true"/>{t("上传文档")}</button>
-    </header>
+    <StudioHeading title={t("文档库")} metric={entries?.length ?? null}
+      detail={en ? (entries?.length === 1 ? 'saved item' : 'saved items') : '项已保存'}/>
+
     {tabs}
     {attachmentTargetId && <section className={styles.attachmentTarget} aria-label={t("材料关联目标")}>
       <div><strong>{attachmentTarget ? applicationLabel(attachmentTarget.draft.target, attachmentTarget.draft.application_kind,
@@ -187,15 +192,17 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
         <p>{t("选择已有文件，或上传新原件后确认关联。保存文件不会自动关联申请。")}</p></div>
       <button type="button" className="outline-button" disabled={blocked} onClick={() => {setAttachmentTargetId(null); setSelection(null)}}>{t("取消关联目标")}</button>
     </section>}
+    {!emptyLibrary && <div className={styles.uploadActions}>
+      {uploadButton}
+      <div id="document-handling"><p>{storageNote}</p><p>{linkingNote}</p></div>
+    </div>}
     <div className={styles.columns}>
-    <aside className={styles.sourceSidebar}>
-      {uploadOpen && <UploadForm workspace={w} input={uploadInput} onCancel={cancelUpload} onStored={file => {
+    {uploadOpen && <aside className={styles.sourceSidebar}>
+      <UploadForm workspace={w} input={uploadInput} onCancel={cancelUpload} onStored={file => {
         refreshLibrary()
         if (attachmentTargetId) setSelection({file, action: 'attach', applicationId: attachmentTargetId})
-      }}/>}
-      {!emptyLibrary && !uploadOpen && <p>{storageNote}</p>}
-      <p>{en ? 'Linking a file won’t verify it or change your profile.' : '关联文件不会验证内容，也不会修改你的个人资料。'}</p>
-    </aside>
+      }}/>
+    </aside>}
     <div className={styles.libraryColumn}>
     {(entries?.length || query) ? <div className="document-toolbar">
       <label className="search-box">
@@ -227,7 +234,11 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
     {emptyLibrary && <LibraryIntro library="documents"
       title={currentLanguage() === 'en' ? 'Your library is empty' : '文档库为空'}
       description={storageNote}>
-      {onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
+      <div id="document-handling" className={styles.handlingNote}><p>{linkingNote}</p></div>
+      <div className={styles.uploadChoices}>
+        {uploadButton}
+        {onStartWriting && <button type="button" className="outline-button" onClick={onStartWriting}>{t("开始写作")}</button>}
+      </div>
     </LibraryIntro>}
     {pageCount > 1 && <nav className={`action-row ${styles.pagination}`} aria-label={t("文档库分页")}>
       <button className="outline-button" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>{t("上一页")}</button>

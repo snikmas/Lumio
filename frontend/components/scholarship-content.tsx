@@ -79,14 +79,14 @@ function ReviewedFact({value}: {value: ReviewedValue}) {
 type ContentProps = {detail?: ScholarshipDetail | null; context?: ScholarshipContext & {url?:string | null}; closesOn?: string | null; detailsStatus?: ContentStatus}
 
 /** Listing context survives missing rich details; a listing institution is not a destination. */
-export function AwardDestination({item}: {item: {
+export function AwardDestination({item, countryClassName}: {countryClassName?: string; item: {
   university_name?: string | null; listing_country?: string | null; country?: string | null; destination_is_external?: boolean
 }}) {
   const listingCountry = item.listing_country ?? (item.destination_is_external ? null : item.country)
   return <>
-    {item.destination_is_external && <p>{contentText('External study destination', '校外就读目的地')}: {item.country ? countryLabel(item.country) : contentText('Not verified', '尚未核实')}</p>}
+    {item.destination_is_external && <p>{contentText('External study destination', '校外就读目的地')}: {item.country ? <span className={countryClassName}>{countryLabel(item.country)}</span> : contentText('Not verified', '尚未核实')}</p>}
     {(item.university_name || listingCountry) && <p>{contentText('Listed by', '发布院校')}: {item.university_name && <AcademicName value={item.university_name}/>}
-      {item.university_name && listingCountry && ' · '}{listingCountry && countryLabel(listingCountry)}</p>}
+      {item.university_name && listingCountry && ' · '}{listingCountry && <span className={countryClassName}>{countryLabel(listingCountry)}</span>}</p>}
   </>
 }
 

@@ -387,7 +387,7 @@ test('Chromium desktop zoom at 200% preserves keyboard access after reflow', opt
 test('Explore destination and Home stage choices work with artwork blocked and reduced motion', options, async () => fixturePage(async page => {
   assert.equal(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches), true)
   await openPage(page, '探索')
-  const map = button(main(page), '地图')
+  const map = button(main(page), '打开地图')
   await tabTo(page, map)
   await page.keyboard.press('Enter')
   const destinations = page.getByRole('dialog', {name: '留学目的地地图', exact: true})

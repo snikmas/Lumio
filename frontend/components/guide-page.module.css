@@ -1,4 +1,4 @@
-.guide.guide{max-width:1132px;overflow-wrap:anywhere}
+.guide.guide{max-width:1132px;scroll-margin-top:90px;overflow-wrap:anywhere}
 .guide :where(h1,h2,p,ol,blockquote){margin:0}
 .guide ol{list-style:none;padding:0}
 .guide :is(h1,section,button){scroll-margin-top:90px}

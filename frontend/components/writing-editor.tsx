@@ -1,7 +1,7 @@
 'use client'
 
-import {t} from '../lib/language'
-import {useLayoutEffect, useRef, useState, type ClipboardEvent} from 'react'
+import {currentLanguage, t} from '../lib/language'
+import {useEffect, useId, useLayoutEffect, useRef, useState, type ClipboardEvent} from 'react'
 import {Bold, Heading1, Heading2, Italic, List, ListOrdered, Pilcrow, Redo2, Undo2} from 'lucide-react'
 import {
   pastedWritingHtml, readWritingEditor, renderWriting, writingContent,
@@ -23,6 +23,38 @@ const commands = [
 type Command = typeof commands[number]
 type Toolbar = {active: string[]; canUndo: boolean; canRedo: boolean}
 
+function FormatButton({item, pressed, disabled, onFormat, hoverUntil}: {
+  item: Command; pressed: boolean | undefined; disabled: boolean
+  onFormat: (item: Command) => void; hoverUntil: {current: number}
+}) {
+  const id = useId()
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const [visible, setVisible] = useState(false)
+  const [mac, setMac] = useState(false)
+  useEffect(() => {
+    setMac(/Mac|iPhone|iPad/.test(navigator.platform))
+    return () => {if (timer.current) clearTimeout(timer.current)}
+  }, [])
+  function hide() {
+    if(timer.current)clearTimeout(timer.current)
+    if(visible)hoverUntil.current=Date.now()+800
+    setVisible(false)
+  }
+  const key = 'shortcut' in item ? `${mac ? '⌘' : 'Ctrl+'}${item.id === 'redo' ? 'Shift+' : ''}${item.id === 'bold' ? 'B' : item.id === 'italic' ? 'I' : 'Z'}` : ''
+  return <span className={styles.formatControl}
+    onPointerEnter={event => {if(!disabled && event.pointerType==='mouse')timer.current=setTimeout(()=>setVisible(true),Date.now()<hoverUntil.current?0:450)}}
+    onPointerLeave={hide}>
+    <button type="button" aria-label={t(item.title)} aria-describedby={visible ? id : undefined}
+      aria-keyshortcuts={'shortcut' in item ? item.shortcut : undefined} aria-pressed={pressed} disabled={disabled}
+      onFocus={()=>setVisible(true)} onBlur={hide}
+      onKeyDown={event=>{if(event.key==='Escape'){event.stopPropagation();hide()}}}
+      onMouseDown={event=>event.preventDefault()} onClick={()=>{hide();onFormat(item)}}>
+      <item.icon size={18} aria-hidden="true"/>
+    </button>
+    {visible && <span className={styles.formatHint} role="tooltip" id={id}>{t(item.title)}{key && <kbd>{key}</kbd>}</span>}
+  </span>
+}
+
 export function WritingEditor({initial, readOnly, onChange, onComposingChange}: {
   initial: WritingContent
   readOnly: boolean
@@ -30,6 +62,7 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
   onComposingChange: (composing: boolean) => void
 }) {
   const editor = useRef<HTMLDivElement>(null)
+  const hoverUntil = useRef(0)
   const selection = useRef<Range | null>(null)
   const composing = useRef(false)
   const [toolbar, setToolbar] = useState<Toolbar>({active: [], canUndo: false, canRedo: false})
@@ -106,20 +139,24 @@ export function WritingEditor({initial, readOnly, onChange, onComposingChange}: 
 
   return <>
     <div className={styles.toolbar} role="group" aria-label={t("文稿格式")}>
-      {commands.map(item => {
-        const isHistory = item.id === 'undo' || item.id === 'redo'
-        return <button type="button" key={item.id} aria-label={t(item.title)} title={t(item.title)}
-          aria-keyshortcuts={'shortcut' in item ? item.shortcut : undefined}
-          aria-pressed={isHistory ? undefined : toolbar.active.includes(item.id)}
-          disabled={readOnly || (item.id === 'undo' && !toolbar.canUndo) || (item.id === 'redo' && !toolbar.canRedo)}
-          onMouseDown={event => event.preventDefault()} onClick={() => format(item)}>
-          <item.icon size={18} aria-hidden="true" />
-        </button>
-      })}
+      <label className={styles.paragraphStyle}>
+        <span className={styles.titleLabel}>{currentLanguage()==='en' ? 'Paragraph style' : '段落样式'}</span>
+        <select aria-label={currentLanguage()==='en' ? 'Paragraph style' : '段落样式'} disabled={readOnly}
+          value={toolbar.active.includes('heading1') ? 'heading1' : toolbar.active.includes('heading2') ? 'heading2' : 'paragraph'}
+          onChange={event => {const command=commands.find(item=>item.id===event.target.value);if(command)format(command)}}>
+          {commands.slice(0,3).map(item=><option key={item.id} value={item.id}>{t(item.title)}</option>)}
+        </select>
+      </label>
+      {[commands.slice(3,5), commands.slice(5,7), commands.slice(7)].map((group,index)=><span key={index} className={styles.formatGroup}
+        role="group" aria-label={currentLanguage()==='en' ? ['Text emphasis','Lists','Edit history'][index] : ['文字强调','列表','编辑历史'][index]}>
+        {group.map(item => <FormatButton key={item.id} item={item} hoverUntil={hoverUntil} onFormat={format}
+          pressed={item.id==='undo'||item.id==='redo' ? undefined : toolbar.active.includes(item.id)}
+          disabled={readOnly || (item.id==='undo'&&!toolbar.canUndo) || (item.id==='redo'&&!toolbar.canRedo)}/>)}
+      </span>)}
     </div>
     <div className={styles.bodyLabel} id="writing-body-label">{t("正文")}</div>
     <div className={styles.editorBody}>
-    {emptyBody && <span className={styles.bodyPlaceholder} aria-hidden="true">{t("点击这里开始写作，或粘贴已有正文…")}</span>}
+    {emptyBody && <span className={styles.bodyPlaceholder} aria-hidden="true">{currentLanguage()==='en' ? 'Write your first sentence, or paste a draft…' : '写下第一句话，或粘贴已有文稿…'}</span>}
     <div className={styles.paperBody} ref={editor}
       role="textbox" aria-label={t("文稿内容")} aria-describedby="writing-body-label" aria-multiline="true" aria-readonly={readOnly}
       contentEditable={!readOnly} suppressContentEditableWarning tabIndex={0} spellCheck={false}

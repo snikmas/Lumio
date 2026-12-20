@@ -34,6 +34,7 @@ type Props = {
   workspace: Workspace
   journeyApplications: readonly HomeJourneyApplication[]
   open: boolean
+  focusRequest?: {target: 'panel' | 'composer'}
   viewedApplicationId?: string | null
   viewedApplicationKey?: string
   onOpenChange: (open: boolean) => void
@@ -64,7 +65,7 @@ function starterQuestion(page?: WorkspacePage, funding?: boolean) {
 
 const preferenceReplies = localizedLabels({cancelled: '已取消偏好变更。', forgotten: '已忘记选中的偏好。', saved: '偏好已保存。'})
 
-export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,avatar, workspace: w, open, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenForm, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
+export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,avatar, workspace: w, open, focusRequest, onOpenChange, layout, viewedApplicationId, viewedApplicationKey, onOpenForm, onOpenApplication, onOpenResearch, onOpenSettings, onOpenCatalogue, onOpenRecovery}: Props) {
   const applicationLabel = useApplicationLabel()
   const workflowLabel = useWorkflowLabel()
   const {width, compact, resizable, maxWidth, setWidth} = layout
@@ -138,13 +139,23 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
 
   useEffect(() => {
     if (!open) return
-    function dismissMenus(event: PointerEvent) {
+    function dismissMenus(event: Event) {
       const menu = historyMenu.current
-      if (menu?.open && !menu.contains(event.target as Node)) menu.open = false
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false
     }
     document.addEventListener('pointerdown', dismissMenus)
-    return () => document.removeEventListener('pointerdown', dismissMenus)
+    document.addEventListener('focusin', dismissMenus)
+    return () => {
+      document.removeEventListener('pointerdown', dismissMenus)
+      document.removeEventListener('focusin', dismissMenus)
+    }
   }, [open])
+
+  useLayoutEffect(() => {
+    if (!open || (!focusRequest && !compact)) return
+    const target = focusRequest?.target === 'composer' ? composer.current : panel.current
+    target?.focus({preventScroll: true})
+  }, [open, compact, focusRequest])
 
   useEffect(() => {
     followMessages.current = true
@@ -159,7 +170,6 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
     if (!open || !compact) return
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    if (!panel.current?.contains(document.activeElement)) panel.current?.focus()
     return () => {document.body.style.overflow = previousOverflow}
   }, [open, compact])
   useEffect(() => {
@@ -321,10 +331,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}
     <aside id="agent-chat-panel" className={`assistant-panel ${open ? 'assistant-panel-open' : ''} ${resizing ? 'assistant-panel-resizing' : ''}`}
       ref={panel} tabIndex={-1} role={compact ? 'dialog' : 'complementary'} aria-modal={open && compact ? true : undefined}
-      aria-label={t(ASSISTANT_NAME)} aria-hidden={!open} inert={!open} onKeyDown={panelKeyDown}
-      onTransitionEnd={event => {
-        if (open && compact && event.target === event.currentTarget && event.propertyName === 'transform' && !event.currentTarget.contains(document.activeElement)) event.currentTarget.focus()
-      }}>
+      aria-label={t(ASSISTANT_NAME)} aria-hidden={!open} inert={!open} onKeyDown={panelKeyDown}>
       {open && resizable && <div className="assistant-resize-handle" role="separator"
         aria-label={t("调整 {0} 对话宽度；方向键调整，Home 最窄，End 最宽", t(ASSISTANT_NAME))}
         aria-orientation="vertical" aria-controls="agent-chat-panel" aria-valuemin={ASSISTANT_MIN_WIDTH} aria-valuemax={maxWidth} aria-valuenow={width} tabIndex={0}
@@ -400,15 +407,15 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
         const el = event.currentTarget
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
-        {!w.chat?.messages.length&&!w.busy&&<div className={styles.welcome}>
-          <div className={styles.welcomeArt} aria-hidden="true">
+        {!w.chat?.messages.length&&!w.busy&&<div className={page && page !== '首页' ? styles.contextWelcome : styles.welcome}>
+          {(!page || page === '首页') && <><div className={styles.welcomeArt} aria-hidden="true">
             <CompanionArt avatar={avatar} className={styles.portrait}/>
             <svg viewBox="0 0 200 120" fill="currentColor">
               <path d="M23 32q1 9 8 10-7 1-8 10-1-9-8-10 7-1 8-10M167 14q1 12 10 13-9 1-10 13-1-12-10-13 9-1 10-13M175 80q1 7 6 8-5 1-6 8-1-7-6-8 5-1 6-8"/>
               <circle cx="33" cy="79" r="2.5"/><circle cx="184" cy="50" r="2"/><circle cx="40" cy="18" r="1.6"/>
             </svg>
           </div>
-          <h2>{currentLanguage()==='en'?'How can I help?':'有什么可以帮你？'}</h2>
+          <h2>{currentLanguage()==='en'?'How can I help?':'有什么可以帮你？'}</h2></>}
           <div className={`assistant-suggestions ${styles.starters}`} role="group" aria-label={currentLanguage()==='en'?'Starter questions':'可以这样开始'}>
             {w.assistantFiles.length > 0 && <button type="button" disabled={blocked || Boolean(w.assistantDraft.trim())}
               onClick={() => {

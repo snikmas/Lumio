@@ -75,7 +75,7 @@ export default function PenHelp({feedback, onFeedback, onGuide, onSettings}: {
       <label>
         <Search size={18} aria-hidden="true"/>
         <span className="sr-only">{searchLabel}</span>
-        <input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder={searchLabel}/>
+        <input data-paper-field type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder={searchLabel}/>
       </label>
     </header>
     <div className={styles.helpColumns}>

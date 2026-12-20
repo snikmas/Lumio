@@ -526,3 +526,5 @@
 
 .wren label {display:grid;gap:8px;min-width:0;font-size:12px}
 .wren select {width:100%;min-width:0;max-width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;color:inherit;background:var(--surface)}
+
+.wrap .exampleNote { margin: 18px 0 0; padding: 12px 14px; border-inline-start: 3px solid var(--olive); background: var(--paper-2); font-size: 14px; color: var(--ink); }

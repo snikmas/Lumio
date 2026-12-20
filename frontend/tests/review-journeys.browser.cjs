@@ -202,9 +202,12 @@ test('held shortlist reads remain loading rather than known-empty until both col
       await assertNoEmptyShortlistPrompt(page)
       release()
       await firstVisit(page).waitFor()
+      await page.getByText('6 milestones',{exact:true}).waitFor()
+      assert.equal(await shortlistStep(page).getByText('Reading saved options…',{exact:true}).count(),0)
+      assert.equal(await shortlistStep(page).getByText('Nothing saved yet',{exact:true}).count(),0)
+      await button(firstVisit(page),'Skip').click()
       await page.getByText('6 milestones · 0 saved',{exact:true}).waitFor()
       await shortlistStep(page).getByText('Nothing saved yet',{exact:true}).waitFor()
-      await button(firstVisit(page),'Skip').click()
       await button(page.locator('section[aria-labelledby="home-hero-title"]'),'Explore programmes').waitFor()
       assert.deepEqual(mutations(requests),[])
     },{intercept:async(route,url)=>{
@@ -505,7 +508,7 @@ for(const language of ['en','zh-CN'])for(const width of [700,701,768,855,856])te
 })
 
 for(const width of [320,390,1600]) test(`Review exposes setup before sample guidance and opens Writing from History at ${width}px`,options,async()=>withReviewFixture(async(page,{requests})=>{
-  await page.getByText('Example guidance · no review result',{exact:true}).waitFor()
+  await page.getByText('Example guidance · these perspectives have not reviewed your profile.',{exact:true}).waitFor()
   const setup=page.locator('#review-assessment-controls > summary')
   await setup.getByText('Set up review',{exact:true}).waitFor()
   const bounds=await setup.boundingBox(),readers=await page.getByRole('tablist',{name:'Review perspectives'}).boundingBox()
@@ -649,7 +652,8 @@ for(const language of ['en','zh-CN'])test(`funding matrix separates sourced date
     const card=item=>leads.getByRole('article').filter({has:page.getByRole('heading',{name:item.name,exact:true})})
     await leads.getByText(en?'Automatic reminders need a published deadline. Saving an award doesn’t submit an application.':'公布截止日期后才能收到自动提醒。收藏奖学金不会提交申请。',{exact:true}).waitFor()
     await card(dated).getByText(en?'Check eligibility and intake.':'请核实申请资格和入学批次。',{exact:true}).waitFor()
-    const prefix=en?'Funding deadline · ':'资助申请截止日 · '
+    const prefix=en?'Funding deadline ':'资助申请截止日 '
+    assert.equal(await card(dated).locator('time[datetime="2099-06-15"]').innerText(),'2099-06-15')
     await card(dated).getByText(prefix+'2099-06-15 17:00 · Europe/London',{exact:true}).waitFor()
     await card(dated).getByText(dated.catalogue.deadlines[0].source_text,{exact:true}).waitFor()
     await card(undated).getByText(en?'Date unknown — enabling a watch does not schedule a deadline.':'日期未知 — 开启关注不代表已安排截止提醒。',{exact:true}).waitFor()

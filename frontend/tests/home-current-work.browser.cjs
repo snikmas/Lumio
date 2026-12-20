@@ -88,7 +88,7 @@ test('fresh Home discovery opens the destination map without creating an applica
   await browse.press('Enter')
   await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
   await button(page,'Filters').click()
-  await button(page,'Map').click()
+  await button(page,'Open map').click()
   const map = page.getByRole('dialog',{name:'Study destinations map',exact:true})
   await button(map,'Canada').press('Enter')
   await map.waitFor({state:'hidden'})

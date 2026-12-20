@@ -190,6 +190,9 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 .light-button,.primary-button,.outline-button { display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:8px;padding:9px 16px;text-decoration:none;font-size:14px; }
 .primary-button { background:var(--primary);color:var(--on-primary);border:1px solid var(--primary); }
 .primary-button:hover { background:var(--olive-deep);border-color:var(--primary); }
+.primary-button:enabled:active { filter:brightness(.88); }
+.topbar-actions button:enabled:active,
+.assistant-header :is(button:enabled,summary):active { background-color:rgb(239 186 121 / 20%); }
 .outline-button,.light-button { background:var(--card);border:1px solid var(--input); }
 .outline-button:hover,.light-button:hover { background:var(--muted);border-color:var(--primary); }
 .home-dashboard {
@@ -428,7 +431,7 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 .assistant-panel-resizing,.assistant-panel-resizing * { user-select:none; }
 .assistant-host { display:contents; }
 .assistant-backdrop { position:fixed;inset:0;z-index:17;border:0;background:#1e30254d; }
-.assistant-panel { position:fixed;z-index:18;inset:0 0 0 auto;width:min(440px,100%);height:100dvh;display:flex;flex-direction:column;background:var(--card);border-left:1px solid var(--border);box-shadow:-8px 0 32px #25312d13;transform:translateX(104%);visibility:hidden;transition:transform .2s ease,visibility .2s; }
+.assistant-panel { position:fixed;z-index:18;inset:0 0 0 auto;width:min(440px,100%);height:100dvh;display:flex;flex-direction:column;background:var(--card);border-left:1px solid var(--border);box-shadow:-8px 0 32px #25312d13;transform:translateX(104%);visibility:hidden; }
 .assistant-panel-open { transform:translateX(0);visibility:visible; }
 .workspace-shell.assistant-docked .assistant-panel { width:var(--assistant-width,380px);box-shadow:none; }
 .assistant-header { min-height:84px;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border); }

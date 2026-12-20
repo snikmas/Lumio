@@ -48,7 +48,7 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
     await withReviewFixture(async (page, {requests, reload}) => {
       await button(page, 'Edit Education').press('Enter')
       await heading(page, 'Edit profile facts').waitFor()
-      assert.ok(await page.locator('[data-profile-field="profile-education"] textarea')
+      assert.ok(await page.locator('form.profile-form input').first()
         .evaluate(node => node === document.activeElement))
       const intake = page.locator('[data-profile-field="profile-intake"] select').first()
       const savedIntake = intake.locator('option:checked')

@@ -30,6 +30,7 @@ export function comparisonDetails(item: SavedComparison) {
     title: chinese && (route.review?.alternateName || route.titleZh) || route.title,
     awardTitle: chinese && award?.linked && route.review && award.url === route.review.awardUrl
       ? route.review.awardZh : (chinese ? award?.titleZh : award?.titleEn) || award?.title,
+    estimates,
     version: [time, estimates, item.comparison_id.slice(0, 10)].join(' · '),
   }
 }

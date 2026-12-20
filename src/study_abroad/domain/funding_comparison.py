@@ -91,6 +91,8 @@ class _Source(_Snapshot):
 
 class AwardSnapshot(_Source):
     linked: bool
+    title_zh: Name | None = Field(default=None, exclude_if=lambda value: value is None)
+    title_en: Name | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class TuitionQuote(_Snapshot):
@@ -114,6 +116,14 @@ class TuitionWaiverReview(_Snapshot):
 class ProgrammeSnapshot(_Source):
     # Omit absent evidence so snapshots saved before this field retain their identity.
     review: TuitionWaiverReview | None = Field(default=None, exclude_if=lambda value: value is None)
+    university_zh: Name | None = Field(default=None, exclude_if=lambda value: value is None)
+    title_zh: Name | None = Field(default=None, exclude_if=lambda value: value is None)
+    languages: list[Name] = Field(
+        default_factory=list, max_length=64, exclude_if=lambda value: not value
+    )
+    reference_date: Annotated[CalendarDate, Field(min_length=10)] | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     university: Name
     university_id: Name
     country: Label

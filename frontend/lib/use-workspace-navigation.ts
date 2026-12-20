@@ -86,6 +86,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   const [applicationTab, setApplicationTab] = useState<ApplicationTab>('records')
   const [applicationFocus, setApplicationFocus] = useState<ApplicationFocus>()
   const [writingDraftId, setWritingDraftId] = useState<string | null>(null)
+  const lastWritingDraft = useRef<string | null>(null)
   const [writingEntry, setWritingEntry] = useState(0)
   const writingLeaveIntent = useRef<WritingLeaveIntent>({discardUnsent: false})
   const location = useRef<Location>(home)
@@ -171,6 +172,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
       if (initial || next.record !== applicationId) selectApplication(next.record)
     }
     if (next.page === '写作') {
+      lastWritingDraft.current = next.record
       if (previous.page !== '写作' || previous.record !== next.record) writingLeaveIntent.current = {discardUnsent: false}
       setWritingDraftId(next.record)
       if (previous.page === '写作' && previous.record !== next.record) setWritingEntry(value => value + 1)
@@ -190,6 +192,8 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   const handlers = useRef({applyLocation, canNavigate})
   handlers.current = {applyLocation, canNavigate}
   useEffect(() => {
+    const draft: unknown = window.history.state?.lumioDraft
+    if (typeof draft === 'string' && recordId.test(draft)) lastWritingDraft.current = draft
     index.current = window.history.state?.lumioIndex ?? 0
     window.history.replaceState({...window.history.state, lumioIndex: index.current}, '')
     handlers.current.applyLocation(readLocation(), true)
@@ -225,7 +229,8 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     if (window.location.pathname + window.location.search + window.location.hash === url) return
     // Opening catalogue details also advances the shared browser history.
     index.current = (window.history.state?.lumioIndex ?? index.current) + (replace ? 0 : 1)
-    const state = {...window.history.state, lumioIndex: index.current, catalogueParent: null, cataloguePreparing: null}
+    const state = {...window.history.state, lumioIndex: index.current,
+      lumioDraft: next.page === '写作' ? next.record : lastWritingDraft.current, catalogueParent: null, cataloguePreparing: null}
     if (replace) window.history.replaceState(state, '', url)
     else window.history.pushState(state, '', url)
   }
@@ -247,7 +252,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   function navigate(next: WorkspacePage, destination?: WorkspaceDestination) {
     const record = next === '申请'
       ? destination?.applicationId === undefined ? applicationId : destination.applicationId
-      : next === '写作' ? destination?.draftId ?? (location.current.page === '写作' ? location.current.record : null) : null
+      : next === '写作' ? destination?.draftId === undefined ? lastWritingDraft.current : destination.draftId : null
     const target: Location = {page: next, tab: next === '申请' ? destination?.applicationTab ?? applicationTab : 'records', record, focus: next === '申请' ? destination?.applicationFocus : undefined}
     if (!canNavigate(target)) return false
     writeHistory(target, false)
@@ -259,6 +264,7 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   // not reopen the editor and overwrite text typed during a pending save.
   function rememberWritingDraft(record: string | null, replace = false) {
     if (location.current.page !== '写作' || location.current.record === record) return
+    lastWritingDraft.current = record
     const next = {...location.current, record}
     writeHistory(next, replace)
     location.current = next

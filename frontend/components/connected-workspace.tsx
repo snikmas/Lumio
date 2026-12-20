@@ -1,5 +1,7 @@
 'use client'
 
+import {duplicateFileName, fileDetails} from '@/lib/file-reference'
+
 import {copy} from '../lib/preparation-labels'
 import {reminderTime, sourceTime} from '../lib/deadline-display'
 import {useReminderTimezone} from './preparation-provider'
@@ -14,7 +16,10 @@ import { GmailApplication } from './gmail-pilot'
 import { ManualReviewHistory } from './manual-source-review'
 import { applicationKindLabel,selectedAwardName } from '@/lib/application-label'
 import { applicationIssues,applicationStatusText,preparationStateText } from '@/lib/application-status-text'
-import type { useHomeJourney } from '@/lib/home-journey'
+import type { HomeJourney, useHomeJourney } from '@/lib/home-journey'
+import {localDay} from '@/lib/calendar-day'
+import {useCatalogueDay} from '@/lib/use-catalogue-day'
+import {homeDates} from '@/lib/home-progress'
 import { SOURCE_STATUS_REFRESH_MS,useCatalogueRead } from '@/lib/use-catalogue'
 import type { Workspace } from '@/lib/use-workspace'
 import type { ApplicationFocus } from '@/lib/use-workspace-navigation'
@@ -24,6 +29,7 @@ import { ArrowRight,FileText,Plus } from 'lucide-react'
 import { useCallback,useEffect,useId,useRef,useState,type FormEvent } from 'react'
 import { ApplicationDeadlineForm } from './application-deadline-form'
 import ApplicationJourneyUpdate from './application-journey-update'
+import {PlanCheckDate} from './plan-check-date'
 import styles from './application-records.module.css'
 import { DocumentDownload } from './document-download'
 import { DraftDetails,useProgrammeTitle } from './draft-details'
@@ -251,7 +257,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const [deadlineApplicationId, setDeadlineApplicationId] = useState<string | null>(null)
   useEffect(() => {setDeadlineApplicationId(null)}, [w.applicationId])
   const destination = useRef<HTMLElement>(null)
-  const receipt = journey.applications.find(app => app.application_id === w.applicationId)?.submission
+  const progress = journey.applications.find(app => app.application_id === w.applicationId)
+  const receipt = progress?.submission
   const acknowledgement = receipt?.state === 'institution_acknowledged' ? receipt : null
   const emptyLibrary = w.recordsLoaded && !w.recordsReadError && !w.documents.length
   const requirementAvailable = focus?.kind === 'requirement' && application?.draft.requirements.some(item => item.requirement_id === focus.id)
@@ -341,6 +348,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
         <div className={styles.nextAction}>
           <h2 className="section-title">{t("下一步")}</h2>
           <p>{label(applicationStatusText(detail.status.next_action.description))}</p>
+          {progress && !progress.closed && progress.version === application.version && progress.follow_up_at &&
+            <p>{copy('Next follow-up', '下次跟进')} · <time dateTime={progress.follow_up_at}>{progress.follow_up_at}</time></p>}
           {detail.status.next_action.blocker && <p className="section-description">{label(applicationStatusText(detail.status.next_action.blocker))}</p>}
           <div className="action-row">
             <button type="button" className="primary-button" onClick={() => {requirements.current?.scrollIntoView({block: 'start'}); requirements.current?.focus({preventScroll: true})}}>{t("核对要求与来源")} <ArrowRight size={16} aria-hidden="true" /></button>
@@ -408,6 +417,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
             <span>{doc.display_name || doc.filename}<small>
               {doc.display_name && doc.display_name !== doc.filename && t("原文件：{0} · ", doc.filename)}
               {t("版本")} {doc.version}
+              {duplicateFileName(doc, detail.documents) && ' · ' + fileDetails(doc)}
             </small></span>
           </DocumentDownload>)}
           <p className="section-description">{t("关联文档后，仍需核对它是否满足项目要求。")}</p>
@@ -426,7 +436,8 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   </div>
 }
 
-export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved, scholarships=false, emptyContent}: {
+export function Plan({workspace: w, journey, openApplication, onExplore, onDeadlineConfirmed, onJourneySaved, scholarships=false, emptyContent}: {
+  journey?: HomeJourney
   scholarships?:boolean
   emptyContent?:React.ReactNode
   workspace: Workspace
@@ -443,6 +454,9 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
     refreshInterval: SOURCE_STATUS_REFRESH_MS, revisionKey: revisions,
   })
   const items = (data ?? []).filter(item=>!scholarships||item.application_kind==='scholarship')
+  const now = useCatalogueDay()
+  const today = localDay(now)
+  const followUps = homeDates(journey?.ongoing ?? [], [], now)
   const [editing, setEditing] = useState<string | null>(null)
   const opener = useRef<{applicationId: string; button: HTMLButtonElement} | null>(null)
 
@@ -478,8 +492,14 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
       <button type="button" className="outline-button" onClick={() => void load()}>{t("重新读取计划")}</button>
     </div>}
     {loading && data === null && <p role="status">{t("正在读取计划…")}</p>}
+    {journey?.status === 'error' && <p role="alert">
+      {copy('Could not load follow-ups.', '无法读取跟进日期。')}{' '}
+      <button type="button" className="outline-button" onClick={journey.refresh}>{copy('Try again', '重试')}</button>
+    </p>}
     <div className="plan-list">{ordered.map(item => {
       const selected = item.application_id === w.applicationId
+      const progress = journey?.ongoing.find(app => app.application_id === item.application_id)
+      const followUp = followUps.find(date => date.applicationId === item.application_id)
       return <article className={`plan-row ${styles.planRow}`} key={item.application_id} data-selected={selected}
         aria-label={applicationLabel(item.target, item.application_kind, item.scholarship_name)}>
         <span className="plan-date">
@@ -499,6 +519,8 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
           <h2><AcademicName value={item.target.institution || t("院校待确认")}/></h2>
           <p><AcademicName value={item.target.programme || t("项目待确认")}/> · {intakeLabel(item.target.intake)} · {applicationKindLabel(item.application_kind, label(item.scholarship_name))}</p>
           <p className={styles.planAction}>{label(applicationStatusText(item.next_action.description))}</p>
+          {followUp && <p>{copy('Next follow-up', '下次跟进')} · <time dateTime={followUp.date}>{followUp.date}</time>
+            {followUp.overdue && copy(' · Overdue', ' · 已逾期')}</p>}
           {item.blocker_count > 0 && <small className={styles.blockers}>{copy(item.blocker_count === 1 ? '1 blocker' : `${item.blocker_count} blockers`, `${item.blocker_count} 项待解决`)}</small>}
           {item.deadline_source
             ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">{t("查看日期来源")}</a>
@@ -513,6 +535,8 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
               }
             }}>{item.provisional_date ? copy('Check this date', '核对日期') : item.deadline ? t("重新核对截止时间") : t("确认截止时间")}</button>
           <ApplicationJourneyUpdate key={item.application_id} applicationId={item.application_id} onSaved={onJourneySaved}/>
+          {w.connection && <PlanCheckDate key={w.connection.mode} mode={w.connection.mode} applicationId={item.application_id}
+            today={today} preparing={!journey || Boolean(progress && progress.stage !== 'waiting' && !progress.applicant_reported)}/>}
           </div>
           {editing === item.application_id && <ApplicationDeadlineForm applicationId={item.application_id} close={() => closeEditor(item.application_id)}
             confirmed={() => {

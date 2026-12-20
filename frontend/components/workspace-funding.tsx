@@ -16,13 +16,17 @@ import {SourceLink} from './funding-editor'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
-function SavedCosts({estimate}: {estimate: Estimate}) {
+function SavedCosts({estimate, hasAward}: {estimate: Estimate; hasAward:boolean}) {
   const {currency} = estimate
-  const result = costResult(estimate, {amount: '', minimum: '', currency, period: 'year'}, false)
+  const result = costResult(estimate, {amount: '', minimum: '', currency, period: 'year'}, hasAward)
   if (!result.knownBefore || result.invalid.length) return null
   const label = result.complete ? copy('First year without funding', '无资助首年费用')
     : copy('First year without funding, at least', '无资助首年费用至少')
-  return <p>{label} · {moneyText(result.before, currency)}</p>
+  return <>
+    <p>{label} · {moneyText(result.before, currency)}</p>
+    {hasAward && <p>{copy('First year if awarded', '获奖后首年费用')} · {result.funded
+      ? moneyText(result.after, currency) : copy('Coverage incomplete', '资助范围待核实')}</p>}
+  </>
 }
 
 export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: FundingChecks; invalid: boolean}) {
@@ -148,7 +152,7 @@ export function WorkspaceComparisons({items, bookmarks, onCompare, renderPrepara
           <p><strong>{awardTitle || copy('No award selected', '未选择奖项')}</strong></p>
           <p>{copy('Saved', '已保存')} · {version}</p>
           {placement === 'saved' && item.snapshot.estimate && !item.snapshot.estimateNeedsReview &&
-            <SavedCosts estimate={item.snapshot.estimate}/>}
+            <SavedCosts estimate={item.snapshot.estimate} hasAward={Boolean(award)}/>}
           {placement === 'saved' && note && <p>{copy('Note', '备注')} · {note}</p>}
           <div className={styles.sources}>
             <SourceLink name={copy('Programme source', '项目来源')} {...route}/>

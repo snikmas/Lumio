@@ -1,6 +1,7 @@
 'use client'
 
 import {useCallback, useMemo, useState} from 'react'
+import {engineeringProjectSource, requiresPhdProject} from '@/lib/programme-references'
 import {publicHttps} from '@/lib/catalogue-content'
 import {costs, moneyText, minorUnits, type CostResult, type Estimate, type Expense} from '@/lib/funding-costs'
 import {sourceDeadline, awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type ReviewedFees, type Route} from '@/lib/funding-routes'
@@ -9,6 +10,7 @@ import {api} from '@/lib/workspace-api'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {copy} from './pen-explore-controls'
 import {catalogueText} from '@/lib/catalogue-display'
+import {fundingTerm} from '@/lib/funding-terms'
 import {ReviewedFeeChoices} from './reviewed-fees'
 import styles from './funding-planner.module.css'
 
@@ -40,6 +42,8 @@ function sourceFacts(source: Route | Award): [string, string][] {
     [copy('University and degree', '学校与学位'), `${source.university} · ${source.level} · ${source.country}`],
     [copy('Campus and intake', '校区与批次'), `${source.campus || unknown} · ${source.intake || unknown}`],
     [copy('University city and campus names', '学校城市与校区名称'), `${source.location || unknown} · ${source.aliases.join(' / ') || unknown}`],
+    [copy('Teaching languages', '授课语言'), source.languages?.join(' / ') || unknown],
+    [copy('University guidance checked', '学校说明核对日期'), source.referenceDate || unknown],
     [copy('Annual tuition', '年学费'), source.tuition.map(item => `${item.currency} ${item.amount}`).join(' / ') || unknown],
     [copy('Tuition evidence supported', '学费证据已支持'), source.supportedTuition ? copy('Yes', '是') : copy('No', '否')],
     [copy('Award directory available', '有奖学金目录'), source.hasDirectory ? copy('Yes', '是') : copy('No', '否')],
@@ -108,9 +112,12 @@ export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, 
   const intake = lead?.intake ?? ''
   const options = useMemo(() => route && data ? directoryAwards(route, data, today, intake)
     : key ? [] : route?.linked ?? [], [route, data, today, intake, key])
+  const restrictedProject = data?.awards.find(row => requiresPhdProject(row.url))
   const recent = options.find(item => item.id === lead?.award?.id)
-  const changed = Boolean(lead?.award && !loading && !error && (!recent || awardChanged(lead.award, recent)))
-  return {options, recent, changed, loading, error, reload: directory.load}
+  const checked = Boolean(route && !loading && !error)
+  const missing = checked && Boolean(lead?.award && !recent)
+  const changed = checked && Boolean(lead?.award && recent && awardChanged(lead.award, recent))
+  return {options, restrictedProject, recent, checked, missing, changed, loading, error, reload: directory.load}
 }
 
 type AwardOptions = ReturnType<typeof useLeadAwards>
@@ -118,28 +125,51 @@ type AwardOptions = ReturnType<typeof useLeadAwards>
 function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOptions; update: (lead: Lead) => void}) {
   const {route, award} = lead
   const {options, recent, changed} = directory
+  const {review} = route
+  const title = (item: Award) => {
+    if (review && item.linked && item.url === review.awardUrl) return copy(item.title, review.awardZh)
+    return copy(item.titleEn || item.title, item.titleZh || item.title)
+  }
+  const admission = review ? copy(review.nextCheck, review.nextCheckZh) : route.terms.map(catalogueText).join(' ')
+  const waiver = review && award?.linked && award.url === review.awardUrl
+  const benefit = waiver
+    ? copy('Tuition only. Competitive, with annual review.', '仅免学费，需竞争评选并通过年度审核。')
+    : award?.terms.map(fundingTerm).join(' ')
   const [query, setQuery] = useState('')
-  const filtered = options.length > 50 && query ? options.filter(item =>
-    item.title.toLowerCase().includes(query.trim().toLowerCase())) : options
+  const normalize = (text: string) => text.normalize('NFKC').trim().toLowerCase()
+  const term = normalize(query)
+  const matches = (...values: (string | null | undefined)[]) =>
+    values.some(value => value && normalize(value).includes(term))
+  const filtered = options.length > 10 && term
+    ? options.filter(item => matches(item.title, item.titleEn, item.titleZh, title(item))) : options
+  const project = directory.restrictedProject
+  const excluded = project && route.level !== 'phd' && term &&
+    matches(project.title, project.title_en, project.title_zh) ? project : null
   const visible = filtered.slice(0, 50)
   if (recent && !visible.includes(recent)) visible.unshift(recent)
   return <>
-    {options.length > 50 && <label>{copy('Search award titles', '查找奖项名称')}
+    {options.length > 10 && <label>{copy('Search award titles', '查找奖项名称')}
       <input type="search" value={query} onChange={event => setQuery(event.target.value)}/>
-      {copy('Showing up to 50 of ', '最多显示 50 条，共 ')}{filtered.length}
+      {filtered.length > 50 ? copy(`Showing 50 of ${filtered.length}`, `共 ${filtered.length} 项，显示前 50 项`)
+        : copy(`${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`, `匹配 ${filtered.length} 项`)}
     </label>}
+    {excluded && <p role="status">
+      <SourceLink url={engineeringProjectSource} checked="2026-12-20"
+        name={copy(excluded.title_en || excluded.title, excluded.title_zh || excluded.title)}/>{' · '}
+      {copy('Only for eligible PhD projects. Excluded from this comparison.', '仅限符合条件的博士研究项目，不计入本次比较。')}
+    </p>}
     <label>{copy('Scholarship to check', '待核实的奖学金')}
       <select value={award?.id ?? ''} onChange={event => update(switchAward(lead,
         options.find(item => item.id === event.target.value) ?? null))}>
         <option value="">{copy('No award selected', '未选择奖学金')}</option>
-        {award && !recent && <option value={award.id} disabled>{award.title}</option>}
+        {award && !recent && <option value={award.id} disabled>{title(award)}</option>}
         {[true, false].map(linked => {
           const group = visible.filter(item => item.linked === linked)
           if (!group.length) return null
           const label = linked ? copy('Linked to this programme', '已关联此项目')
             : copy('University listings · eligibility unverified', '学校目录 · 申请资格待核实')
           return <optgroup key={label} label={label}>
-            {group.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+            {group.map(item => <option key={item.id} value={item.id}>{title(item)}</option>)}
           </optgroup>
         })}
       </select>
@@ -147,18 +177,24 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
     {directory.loading && route.hasDirectory && <p role="status">{copy('Checking award listings…', '正在查找奖学金…')}</p>}
     {directory.error && <p role="alert">{copy('Award directory unavailable.', '奖学金目录加载失败。')}
       {' '}<button type="button" onClick={directory.reload}>{copy('Retry', '重试')}</button></p>}
-    {!directory.loading && !directory.error && !options.length &&
+    {directory.checked && !options.length && !award &&
       <p>{copy('No matching award in this university list. Check country-wide funding in Scholarships.', '该校目录中暂无匹配奖项，请在奖学金页查看全国性资助。')}</p>}
-    {changed && <p className={styles.warning}>{copy('The listing changed or is missing. Recheck the terms before using these figures.', '奖项信息已变化或缺失。使用金额前请重新核实条件。')}</p>}
+    {changed && <p className={styles.warning}>{copy('The current award details differ from your saved copy. Check the differences before using these figures.', '当前奖项信息与保存的版本不同。使用估算前，请先核对差异。')}</p>}
     {changed && award && recent && <SourceReview before={award} current={recent}
       accept={() => update(refreshLead(lead, lead.route, recent))}/>}
-    {changed && !recent && <p>{copy('The previous award is not available under the same identity. Keep its evidence here; choose another award explicitly after checking its source. A changed source URL may be a different award.', '当前没有相同身份的奖项。此前证据保留在此，请核对来源后明确选择其他奖项。来源链接变化可能代表不同奖项。')}</p>}
-    {award && <p>{award.linked ? copy('Linked programme. Confirm personal eligibility and intake.', '已关联项目。请核实个人资格和入学批次。')
-      : copy('University listing only. Check the degree, campus and intake before counting on it.', '仅为学校目录信息。请先核实学位、校区和入学批次。')}
+    {directory.missing && <p className={styles.warning}>{copy(
+      'The current list has no match for your saved award. Check the original terms for your degree and intake before using the estimate.',
+      '当前目录中未找到与所保存奖项匹配的记录。使用估算前，请核对原条款是否适用于你的学位和入学批次。')}</p>}
+    {award && <p>{award.linked ? copy('Linked to this programme. Check citizenship, intake and eligibility before relying on this award.', '已关联该项目。请核实国籍、入学批次和其他申请条件。')
+      : copy('University listing only. Check citizenship, degree, campus and intake before counting on it.', '仅为学校目录信息。请先核实国籍、学位、校区和入学批次。')}
       {' '}<SourceLink name={copy('Award terms', '奖项条款')} {...award}/></p>}
     <details><summary>{copy('Requirements and application steps', '要求与申请步骤')}</summary>
-      <p><strong>{copy('Admission', '入学')}</strong> · {route.terms.map(catalogueText).join(' ') || copy('Check entry requirements and language tests.', '请核实入学和语言要求。')}</p>
-      {award && <p><strong>{copy('Funding', '资助')}</strong> · {award.terms.map(catalogueText).join(' ') || copy('Check whether a separate form or nomination is required.', '请核实是否需单独申请或提名。')}</p>}
+      <p><strong>{copy('Admission', '入学')}</strong> · {admission || copy('Check entry requirements and language tests.', '请核实入学和语言要求。')}</p>
+      {award && <p><strong>{copy('Funding', '资助')}</strong> · {benefit || copy('Check whether a separate form or nomination is required.', '请核实是否需单独申请或提名。')}</p>}
+      {award && benefit && benefit !== award.terms.join(' ') && <details>
+        <summary>{copy('Original award notes', '奖项记录原文')}</summary>
+        {award.terms.map((term, index) => <p key={index}>{term}</p>)}
+      </details>}
       <p>{copy('Selection odds are unknown. Check eligibility separately from tests, essays and reference deadlines.', '录取概率未知。请分别核实申请资格和考试、文书及推荐信截止日期。')}</p>
     </details>
   </>

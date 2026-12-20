@@ -35,6 +35,18 @@ class LifecycleAction(DomainModel):
     result: JsonObject
 
 
+def next_follow_up(state: PreparationRecord) -> date | None:
+    lifecycle = state.lifecycle
+    dates = [
+        event.follow_up_at
+        for event in lifecycle.interim_events
+        if event.follow_up_at and not event.followed_up_at
+    ]
+    if lifecycle.follow_up_at:
+        dates.append(lifecycle.follow_up_at)
+    return min(dates, default=None)
+
+
 def journey_status(
     tx: WorkflowTransaction,
     app: Application,
@@ -98,13 +110,6 @@ def journey_status(
     else:
         stage = "submit" if ready_for_review else "prepare"
 
-    dates = [
-        event.follow_up_at
-        for event in lifecycle.interim_events
-        if event.follow_up_at and not event.followed_up_at
-    ]
-    if lifecycle.follow_up_at:
-        dates.append(lifecycle.follow_up_at)
     return ApplicationJourneyStatus(
         stage=stage,
         closed=state.archived or stage == "result",
@@ -112,7 +117,7 @@ def journey_status(
         submission=submission,
         interim_events=lifecycle.interim_events,
         general_follow_up_at=lifecycle.follow_up_at,
-        follow_up_at=min(dates, default=None),
+        follow_up_at=next_follow_up(state),
         result=lifecycle.result,
         document_request=lifecycle.document_request,
         award_phase=lifecycle.award_phase,

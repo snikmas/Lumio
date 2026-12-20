@@ -35,12 +35,22 @@ def normalization(text: str) -> str:
     return re.sub(r"\n{3,}", "\n\n", "\n".join(line.rstrip() for line in lines)).strip()
 
 
-def local_feedback(text: str) -> WritingFeedback:
+def local_feedback(text: str, title: str = "") -> WritingFeedback:
     paragraphs = [part for part in re.split(r"\n\s*\n", text.strip()) if part.strip()]
     words = len(re.findall(r"\b[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*\b", text))
     han = len(re.findall(r"[\u3400-\u9fff]", text))
     checks = []
-    if len(paragraphs) < 2:
+    inquiry = bool(
+        re.search(
+            r"\b(?:enquir(?:y|ies)|inquir(?:y|ies)|e-?mail)\b|咨询|询问|邮件|套磁", title, re.I
+        )
+        or re.match(
+            r"\s*(?:dear\s+(?:professor|dr\.?|admissions)\b|[^，。\n]{1,12}(?:老师|教授)您好)",
+            text,
+            re.I,
+        )
+    )
+    if len(paragraphs) < 2 and not inquiry:
         checks.append(
             "目前只识别到一个段落。可考虑用段落区分动机、经历与项目契合；不会自动拆分句子。"
         )
@@ -57,6 +67,12 @@ def local_feedback(text: str) -> WritingFeedback:
         "counts": {"paragraphs": len(paragraphs), "english_words": words, "han_characters": han},
         "checks": checks,
         "review_prompts": [
+            "收件人能否看出你想申请哪个项目、研究方向和入学批次？",
+            "是否用一项具体经历说明你为什么联系这位老师或招生部门？",
+            "对方能否直接回答你的问题，例如是否有名额、可申请哪些资助？",
+        ]
+        if inquiry
+        else [
             "动机：读者能否理解你为什么选择这条学习路径？这是一条自查问题，不是语义评分。",
             "经历：是否用具体行动、自己的贡献和可核实结果支持主要观点？请自行补充真实事例。",
             "契合与目标：是否解释这个项目与你的目标如何相连，以及你希望下一步做什么？",
@@ -435,7 +451,7 @@ class Writing:
                     str(identifier),
                     draft["version"],
                     normalization(text),
-                    json.dumps(local_feedback(text), ensure_ascii=False),
+                    json.dumps(local_feedback(text, draft["title"]), ensure_ascii=False),
                     self.now(),
                 ),
             )

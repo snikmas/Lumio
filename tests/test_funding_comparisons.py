@@ -199,6 +199,7 @@ def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path:
                 "comparison_id": saved["comparison_id"],
                 "university": "College A",
                 "title": "Science",
+                "title_zh": "理学",
                 "intake": "September 2027",
                 "award": None,
                 "admission": "2027-03-01",
@@ -225,6 +226,8 @@ def test_home_clock_is_scoped_to_the_reviewed_award(
         [dates] = browser.get(PATH + "/dates").json()["data"]
         assert dates["time_zone"] == "Asia/Shanghai"
         assert dates.get("reviewed_award", False) is (linked and same_url)
+        assert dates["title_zh"] == "理学"
+        assert dates.get("award_zh") == ("学费减免" if linked and same_url else None)
         assert "url" not in dates
 
 
@@ -441,3 +444,33 @@ def test_comparison_source_clocks_survive_reload_and_home_projection(tmp_path: P
         assert dates[0]["admission_clock"] == admission
         assert dates[0]["funding_clock"] == funding
         assert "Private note" not in str(dates) and "45000" not in str(dates)
+
+
+def test_comparison_retains_course_context_and_validates_edition(tmp_path: Path) -> None:
+    snapshot = comparison()
+    route = json_object(snapshot["route"])
+    route.update(
+        {
+            "titleZh": "科学",
+            "universityZh": "甲大学",
+            "languages": ["Dutch", "English"],
+            "referenceDate": "2026-12-20",
+        }
+    )
+    snapshot["route"] = route
+    award = json_object(snapshot["award"])
+    award["titleZh"] = "工程学院奖学金"
+    snapshot["award"] = award
+    with client(runtime(tmp_path)) as browser:
+        result = browser.post(PATH, json={"snapshot": snapshot})
+        assert result.status_code == 200
+        saved = browser.get(PATH).json()["data"][0]["snapshot"]
+        assert saved["route"] == route
+        assert saved["award"] == award
+        dates = browser.get(PATH + "/dates").json()["data"][0]
+        assert dates["title_zh"] == "科学"
+        assert dates["award_zh"] == "工程学院奖学金"
+        for invalid in ("", "2026-02-31", "today"):
+            route["referenceDate"] = invalid
+            assert browser.post(PATH, json={"snapshot": snapshot}).status_code == 422
+        assert len(browser.get(PATH).json()["data"]) == 1

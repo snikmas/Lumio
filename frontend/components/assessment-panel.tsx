@@ -1,5 +1,7 @@
 'use client'
 
+import {assessmentText} from '@/lib/sample-assessment'
+
 import {type ReactNode, useEffect, useRef, useState} from 'react'
 import {currentLanguage} from '@/lib/language'
 import {useAssessments, type Assessment, type AssessmentKind} from '@/lib/use-assessments'
@@ -30,13 +32,14 @@ export function AssessmentResult({record}: {record: Assessment}) {
   const result = record.result
   if (!result) return null
   const en = currentLanguage() === 'en'
+  const display = (value: string) => assessmentText(record.fixture, value)
   const states = {aligned: '符合', needs_review: '待核对', unknown: '未知', supported: '有证据支持', gap: '尚有差距'}
   return <article className={styles.result} aria-label={en ? 'Saved assessment result' : '已保存的评估结果'}>
     <h3>{en ? 'Saved assessment' : '已保存的评估'}</h3>
-    <p>{result.summary}</p>
+    <p>{display(result.summary)}</p>
     {result.actions.length > 0 && <>
       <h4>{en ? 'Next actions' : '下一步'}</h4>
-      <ol>{result.actions.map((item, i) => <li key={i}>{item}</li>)}</ol>
+      <ol>{result.actions.map((item, i) => <li key={i}>{display(item)}</li>)}</ol>
     </>}
     {result.concerns.length > 0 && <><h4>{en ? 'Concerns' : '疑问'}</h4>
       <ul>{result.concerns.map((item, i) => <li key={i}>{item.text}<small>{item.source_refs.join(' · ')}</small></li>)}</ul></>}
@@ -44,14 +47,14 @@ export function AssessmentResult({record}: {record: Assessment}) {
       <ul>{result.evidence.map((item, i) => <li key={i}>{item.text}<small>{item.source_refs.join(' · ')}</small></li>)}</ul></>}
     {result.matches.map(item => <section key={item.opportunity_id}>
       <h4>{assessmentTarget(record, item.opportunity_id)} · {en ? item.status.replaceAll('_', ' ') : states[item.status]}</h4>
-      <p>{item.rationale}</p>
+      <p>{display(item.rationale)}</p>
       <ul>{item.requirements.map((requirement, i) => <li key={i}>
-        <b>{en ? requirement.status : states[requirement.status]}</b> · {requirement.text}
+        <b>{en ? requirement.status : states[requirement.status]}</b> · {display(requirement.text)}
         <small>{requirement.source_refs.join(' · ')}</small></li>)}</ul>
     </section>)}
-    {result.outline.map((item, i) => <section key={i}><h4>{item.heading}</h4>
-      <ul>{item.points.map((point, j) => <li key={j}>{point}</li>)}</ul></section>)}
-    {result.rubric.map((item, i) => <section key={i}><h4>{item.criterion}</h4><p>{item.assessment}</p></section>)}
+    {result.outline.map((item, i) => <section key={i}><h4>{display(item.heading)}</h4>
+      <ul>{item.points.map((point, j) => <li key={j}>{display(point)}</li>)}</ul></section>)}
+    {result.rubric.map((item, i) => <section key={i}><h4>{display(item.criterion)}</h4><p>{display(item.assessment)}</p></section>)}
     {result.suggestions.map((item, i) => <section key={i}>
       <h4>{en ? 'Suggested revision' : '修改建议'}</h4>
       <p>{en ? 'Original' : '原文'} · {item.before}</p><p>{en ? 'Suggestion' : '建议'} · {item.after}</p><p>{item.reason}</p>

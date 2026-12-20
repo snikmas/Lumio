@@ -1,5 +1,7 @@
 'use client'
 
+import {CourseContext} from './programme-reference'
+
 import {useRef, useState} from 'react'
 import {degreeLabels} from '@/lib/catalogue'
 import {publicHttps} from '@/lib/catalogue-content'
@@ -13,7 +15,9 @@ import {copy} from './pen-explore-controls'
 import styles from './pen-saved.module.css'
 
 function version(item: SavedComparison) {
-  return [item.saved_at, item.comparison_id.slice(0, 10)].join(' · ')
+  const date = new Date(item.saved_at)
+  const display = date.toLocaleString(copy('en', 'zh-CN'), {dateStyle: 'medium', timeStyle: 'long'})
+  return display + ' · ' + copy('Ref. ', '编号 ') + item.comparison_id.slice(0, 10)
 }
 
 function Source({name, url, checked}: {name: string; url: string; checked: string}) {
@@ -76,10 +80,14 @@ function VersionPreview({item, includeEstimates, includeTiming, today}: {
     <h3>{route.university} · {review ? copy(route.title, review.alternateName) : route.title}</h3>
     <p>{copy('Saved version', '保存版本')} · {version(item)}</p>
     <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
-    <p><strong>{waiver ? copy(award.title, review.awardZh) : award?.title || copy('No award selected', '未选择奖学金')}</strong></p>
+    <p><strong>{waiver ? copy(award.title, review.awardZh) : award ? copy(award.titleEn || award.title, award.titleZh || award.title) : copy('No award selected', '未选择奖学金')}</strong></p>
     {award && <p>{award.linked ? copy('The award is not guaranteed.', '奖学金尚未确定。')
       : copy('Programme eligibility is unverified.', '此项目是否符合资助条件仍待核实。')}</p>}
     {waiver && <WaiverTerms/>}
+    {review && route.country === 'China' && <p>{copy(
+      'International admissions. Confirm citizenship requirements with the university.',
+      '国际学生招生项目，请向学校核实国籍要求。')}</p>}
+    <CourseContext route={route} family/>
     {terms.map((term, index) => <p key={index}>{term}</p>)}
     {includeEstimates && estimate && !estimateNeedsReview
       ? <FirstYear estimate={estimate} award={Boolean(award)}/>

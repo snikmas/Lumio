@@ -1,3 +1,4 @@
+import {registrationGuidance} from './programme-references'
 import type {SourceBookmark} from './source-bookmarks'
 import type {Opportunity, SavedItem} from './catalogue'
 import {publicComparisonTiming, type SavedComparison} from './funding-comparisons'
@@ -12,9 +13,10 @@ type PublicLead = Pick<Lead, 'route' | 'award' | 'intake'>
 
 export function comparisonDates(lead: Parameters<typeof publicComparisonTiming>[0], when: Date | string) {
   const {batch, admission, funding, next, nextDate, admissionPassed, fundingPassed} = publicComparisonTiming(lead, when)
+  const registration = registrationGuidance(lead.route) && !admission
   const labels = {
     batch: copy('Next batch', '下一批次'),
-    admission: lead.route.review ? copy('Final admission deadline', '最终申请截止日') : copy('Admission closes', '入学申请截止'),
+    admission: lead.route.review || registration ? copy('Final admission deadline', '最终申请截止日') : copy('Admission closes', '入学申请截止'),
     funding: copy('Funding closes', '资助申请截止'),
   }
   const passed = copy(' · Date passed', ' · 日期已过')
@@ -24,6 +26,7 @@ export function comparisonDates(lead: Parameters<typeof publicComparisonTiming>[
     funding: funding ? sourceDeadline(lead.award) + (fundingPassed ? passed : '') : lead.award ? unknown : '',
   }
   const check = next ? labels[next.kind] + ' · ' + dates[next.kind]
+    : registration ? copy('Check for a separate deadline after registration', '请核实注册后是否另有材料或申请截止日')
     : copy('Check the next intake and closing dates', '核实下一入学批次和截止日期')
   const clock = next?.kind === 'admission' ? lead.route.closing : next?.kind === 'funding' ? lead.award?.closing : null
   const zone = clock?.timezone ? (clock.time ? copy('Verify against the source', '请核对官方来源') : copy('Confirm closing hour', '请核实截止时刻'))

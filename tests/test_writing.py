@@ -193,3 +193,21 @@ def test_normalization_only_changes_whitespace_and_feedback_remains_local(text):
     feedback = local_feedback(text)
     assert feedback["method"] == "local_structure_checks"
     assert not feedback["model_used"] and not feedback["cloud_processing"]
+
+
+@pytest.mark.parametrize(
+    ("title", "text"),
+    [
+        ("PhD openings and funding enquiry", "Could I ask about TODO?"),
+        ("博士名额与资助咨询", "请问是否有名额？待填写"),
+        ("Draft", "Dear Professor Smith, could you discuss TODO?"),
+        ("草稿", "林老师您好！请问是否有名额？待补充"),
+    ],
+)
+def test_inquiry_prompts_preserve_placeholder_checks(title: str, text: str) -> None:
+    feedback = local_feedback(text, title)
+    assert len(feedback["review_prompts"]) == 3
+    assert "收件人" in feedback["review_prompts"][0]
+    assert len(feedback["checks"]) == 1
+    assert "待补充" in feedback["checks"][0]
+    assert "动机" in local_feedback("My application", "Personal statement")["review_prompts"][0]

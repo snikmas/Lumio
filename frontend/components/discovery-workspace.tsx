@@ -1,5 +1,8 @@
 'use client'
 
+import {programmeReference} from '@/lib/programme-references'
+import {CourseFacts} from './programme-reference'
+import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
 
 import * as responses from '@/lib/response-schemas'
@@ -283,9 +286,12 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
       : <PublicName record={programme}/>
   return <>{link}<OriginalPublicName record={programme}/>
     <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
+    {Boolean(programme.languages?.length) && <span>{copy('Teaching languages', '授课语言')} · {programme.languages?.map(teachingLanguageLabel).join(' / ')}</span>}
+    <CourseFacts url={programme.url} levels={programme.levels}/>
     {scope && <p><strong>{scope}</strong></p>}
     <span>{indexed ? copy('Programme record', '项目档案') : copy('Directory listing', '目录条目')}
-      {' · '}{programme.intake || copy('Intake unconfirmed', '入学批次待核实')}</span>
+      {' · '}{programme.intake || (programmeReference(programme.url, programme.levels)
+        ? copy('Confirm availability for your intake', '请确认你计划入学的批次是否开放') : copy('Intake unconfirmed', '入学批次待核实'))}</span>
     {waiver && <p>
       {copy(waiver.next_check, waiver.next_check_zh)}
       {' '}{copy('Check admission and funding separately.', '请分别核实录取和资助条件。')}
@@ -313,6 +319,7 @@ export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssis
   onPlan: () => void
 }) {
   const model = useDiscovery('saved', workspace, onBookmarkChange)
+  const [query, setQuery] = useState('')
   const today = useCatalogueDay()
   const label = useAcademicLabel()
   const en=currentLanguage()==='en'
@@ -355,20 +362,20 @@ export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssis
         <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} onOpenAssistant={onOpenAssistant}
           shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/></ScholarshipSheet>
       </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
-        : <PenSaved comparisonFocus={comparisonFocus} bookmarks={model} kind={savedKind} today={today} uncertain={workspace.uncertain}
+        : <PenSaved query={query} onQuery={setQuery} comparisonFocus={comparisonFocus} bookmarks={model} kind={savedKind} today={today} uncertain={workspace.uncertain}
             hasApplications={!workspace.recordsLoaded || workspace.recordsReadError || Boolean(workspace.applications.length)}
             renderPreparation={item => <ComparisonPreparation item={item} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant}/>}
             onKind={kind=>navigation.update({savedKind:kind,selected:null,selectedUniversityId:null,preparing:null,scrollY:0})}
             counts={{all:savedEntries.length,programme:courses.length,scholarship:awards.length,schools:savedSchools.length}}
             courses={courses} awards={awards} schools={schools}
             compare={model.comparison} savedItems={saved.data ?? []}
-            onOpen={item=>navigation.openOpportunity(item.opportunity_id, body.current ?? document.body)}
+            onOpen={(item, target) => navigation.openOpportunity(item.opportunity_id, target)}
             onRemove={item=>void model.bookmark(item)}
             onNote={(item,value,revision)=>model.note(item,value,revision)}
-            onOpenUniversity={id=>openUniversity(id, body.current ?? document.body)}
+            onOpenUniversity={openUniversity}
             onRemoveSchool={id=>void schoolSaves.toggle(id)}
             onExplore={onExplore} onPlan={onPlan}
-            onPrepare={item=>navigation.openOpportunity(item.opportunity_id,body.current??document.body,true)}
+            onPrepare={(item, target) => navigation.openOpportunity(item.opportunity_id, target, true)}
             blocked={model.blocked} loading={listLoading} readFailed={listFailed}/>}
     </div>
     {(location !== 'list' || total > 0) && <PhotoCredits/>}

@@ -12,6 +12,11 @@ const source = {key: 'courses', label: 'Synthetic programme source', url: 'https
 const programme = {name: 'Restricted Tides', level: 'master', unit: null, languages: [], url: source.url, source_key: source.key,
   admissions_note: '2026 listing; intake suspended in 2027.', applicant_scope: 'not_listed_for_international'}
 
+async function openBackground(page, name) {
+  await page.getByRole('button', {name, exact: true}).click()
+  await page.locator('summary').filter({hasText: 'About the university, photos and sources'}).press('Enter')
+}
+
 async function withContent(run, {width = 1440, brokenPhoto = false} = {}) {
   assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/)
   const browser = await chromium.launch({headless: true})
@@ -53,9 +58,8 @@ async function withContent(run, {width = 1440, brokenPhoto = false} = {}) {
     page.setDefaultTimeout(10_000)
     page.on('pageerror', error => errors.push(error.message))
     const bootstrapped = page.waitForResponse(response => new URL(response.url()).pathname === '/api/bootstrap')
-    await page.goto(origin)
+    await page.goto(origin + '/#explore/universities')
     await bootstrapped
-    await page.getByRole('navigation', {name: 'Main navigation'}).getByRole('button', {name: 'Explore', exact: true}).click()
     await page.getByRole('button', {name: institution.name, exact: true}).waitFor()
     await run({page, state, details})
     assert.deepEqual(errors, [])
@@ -66,7 +70,7 @@ async function withContent(run, {width = 1440, brokenPhoto = false} = {}) {
 
 for (const width of [1440, 390]) test(`sourced campus gallery, award details and programme caveats at ${width}px`, options, async () => {
   await withContent(async ({page, details}) => {
-    await page.getByRole('button', {name: institution.name, exact: true}).click()
+    await openBackground(page, institution.name)
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
     assert(details.includes(institution.university_id))
     const profile = page.locator('.university-profile')
@@ -113,7 +117,8 @@ for (const width of [1440, 390]) test(`sourced campus gallery, award details and
     await page.getByRole('navigation', {name: 'Explore sections', exact: true}).getByRole('button', {name: 'Scholarships', exact: true}).click()
     const awardTitle = page.getByRole('button', {name: award.title, exact: true})
     await awardTitle.waitFor()
-    await awardTitle.click()
+    if (width === 390) await awardTitle.click()
+    else await page.getByRole('button', {name: 'Details for ' + award.title, exact: true}).click()
     const sheet = page.getByRole('dialog', {name: 'Scholarship details', exact: true})
     await sheet.getByText('External study destination: China', {exact: true}).waitFor()
     await sheet.getByText(listingAward.scope_note, {exact: true}).waitFor()
@@ -129,7 +134,7 @@ test('optional background loading, unavailable response, retry, not-indexed and 
     state.gate = new Promise(resolve => {release = resolve})
     state.unavailable = true
     state.fail = true
-    await page.getByRole('button', {name: institution.name, exact: true}).click()
+    await openBackground(page, institution.name)
     await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
     await page.getByRole('heading', {name: 'Programmes', exact: true}).waitFor()
     release(); state.gate = null
@@ -143,7 +148,7 @@ test('optional background loading, unavailable response, retry, not-indexed and 
     await page.getByText('Photo unavailable. Open photo credit and licence for source details.', {exact: true}).waitFor()
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     state.notIndexed = true
-    await page.getByRole('button', {name: 'Evergreen College', exact: true}).click()
+    await openBackground(page, 'Evergreen College')
     await page.getByText(/University background and photos have not yet been added/).waitFor()
     assert.equal(await page.getByText('原文の学校紹介。', {exact: true}).count(), 0)
     await page.getByRole('heading', {name: 'Programmes', exact: true}).waitFor()
@@ -156,11 +161,11 @@ test('a delayed previous university response cannot populate the next university
     const started = new Promise(resolve => {requested = resolve})
     state.requested = requested
     state.gate = new Promise(resolve => {release = resolve})
-    await page.getByRole('button', {name: institution.name, exact: true}).click()
+    await openBackground(page, institution.name)
     await started
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     state.requested = null; state.gate = null; state.notIndexed = true
-    await page.getByRole('button', {name: 'Evergreen College', exact: true}).click()
+    await openBackground(page, 'Evergreen College')
     await page.getByText(/University background and photos have not yet been added/).waitFor()
     const oldResponse = page.waitForResponse(response => response.url().endsWith(`/universities/${institution.university_id}`))
     release()

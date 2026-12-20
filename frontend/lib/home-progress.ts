@@ -1,3 +1,4 @@
+import {catalogueText, intakeLabel} from './catalogue-display'
 import {localDay} from './calendar-day'
 import type {HomeJourneyApplication} from './home-journey'
 import type {ResponseOf, PlanItemSchema} from './response-schemas'
@@ -104,7 +105,7 @@ export function homeNextAction(app: HomeJourneyApplication, plan: HomePlan | und
     const detail = blocker ?? reason
     const title = planTitles.get(currentNotice(description))
     const explanation = en && detail === 'Initial requirements have not been established.' ? 'No requirements confirmed yet.'
-      : applicationStatusText(detail)
+      : catalogueText(applicationStatusText(detail))
     return action(title ? title[en ? 0 : 1] : applicationStatusText(description), explanation)
   }
   if (!app.submission && app.stage === 'prepare') return action(
@@ -144,7 +145,7 @@ export function homeDates(applications: HomeJourneyApplication[], plans: HomePla
   const today = localDay(now)
   return applications.filter(app => !app.closed).flatMap(app => {
     const plan = plans.find(item => item.application_id === app.application_id)
-    const name = [app.target.institution, app.target.programme, app.target.intake].filter(Boolean).join(' · ')
+    const name = [app.target.institution, app.target.programme, intakeLabel(app.target.intake)].filter(Boolean).join(' · ')
     const dates: HomeDate[] = []
     if (plan?.deadline && app.stage !== 'waiting' && calendarDay.safeParse(plan.deadline.slice(0,10)).success) {
       // Keep the source's calendar label, but compare cutoffs as instants across time zones.

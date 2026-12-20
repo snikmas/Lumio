@@ -5,6 +5,7 @@ import json
 import os
 import stat
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import TYPE_CHECKING, Literal
 from uuid import UUID, uuid4, uuid5
@@ -132,6 +133,7 @@ class LocalDocumentStore:
         document_id = uuid4()
         relative = f"originals/{document_id}{suffix}"
         document = Document(
+            uploaded_at=datetime.now(UTC),
             document_id=document_id,
             filename=filename,
             relative_path=relative,

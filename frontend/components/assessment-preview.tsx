@@ -44,13 +44,13 @@ export function AssessmentPreview({record}: {record: Assessment}) {
       <h3>{en ? 'What will be reviewed' : '将用于评估的资料'}</h3>
       <p>{record.fixture
         ? (en ? 'This sample runs locally. No information goes to an AI provider.' : '本次为本地演示，不会向 AI 服务提供方发送资料。')
-        : (en ? 'AI provider and model route' : 'AI 服务及模型路线')} <strong>{record.route}</strong></p>
+        : <>{en ? 'AI provider and model route' : 'AI 服务及模型路线'} <strong>{record.route}</strong></>}</p>
       {record.review_mode === 'independent_v1' && <p>{record.fixture
         ? en ? 'Four sample reviews run locally. No model requests.' : '四份示例审阅均在本地生成，不调用模型。'
         : en ? 'Lin, Eli, Noor and Finn each receive the same preview in four separate AI requests. They cannot see each other’s reviews.'
           : 'Lin、Eli、Noor 和 Finn 将分别收到相同的预览资料，共发出四次独立的 AI 请求。各位审阅者看不到其他人的意见。'}</p>}
       <details>
-        <summary>{en ? 'Confirmed profile' : '已确认的个人资料'} v{profile.version} · {en ? `${facts.length} fields` : `${facts.length} 项`}</summary>
+        <summary>{en ? 'Confirmed profile' : '已确认的个人资料'} v{profile.version} · {en ? `${facts.length} ${facts.length === 1 ? 'field' : 'fields'} in this preview` : `本次预览包含 ${facts.length} 个字段`}</summary>
         <dl>{facts.map(({key, label, text}) => <div key={key}><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
       </details>
       {record.inputs.opportunities.length > 0 && <>

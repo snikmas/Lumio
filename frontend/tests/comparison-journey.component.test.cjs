@@ -65,7 +65,7 @@ function pagedResponse(params){
 }
 
 async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,profileData=profile,
-  copies=saved?[item]:[],listings=options,expectedWrites=[],delayComparisons=false,retained=false,failedBookmarks=false},run) {
+  copies=saved?[item]:[],listings=options,expectedWrites=[],delayComparisons=false,retained=false,sources=[],failedBookmarks=false},run) {
   const browser=await chromium.launch({headless:true})
   let release
   const gate=new Promise(resolve=>{release=resolve})
@@ -84,6 +84,8 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
       const ok=data=>route.fulfill({json:{ok:true,data}})
       if(request.method()!=='GET')writes.push(p)
       if(p==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html lang="en"><body><div id="root"></div></body></html>'})
+      if(p==='/api/source-bookmarks')return ok(sources)
+      if(p==='/api/source-bookmarks/counts')return ok({programme:0,scholarship:sources.length})
       if(p==='/api/saved'&&failedBookmarks)return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable'}}})
       if(p==='/api/saved'&&retained){
         const snapshot=structuredClone(F.award)
@@ -175,6 +177,8 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
         const target=page.locator('#saved-comparison-'+copy.comparison_id+':focus')
         await target.waitFor()
         assert.ok(await target.evaluate(node=>node.getBoundingClientRect().top<window.innerHeight))
+        assert.match(await target.innerText(),en?/First year without funding · CNY 59,600/:/无资助首年费用 · CNY 59,600/)
+        assert.match(await target.innerText(),en?/First year if awarded · CNY 33,600/:/获奖后首年费用 · CNY 33,600/)
         await page.keyboard.press('Control+k')
         await search.fill('East College')
       }
@@ -241,6 +245,26 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
           await button(en?'Show 1 result':'显示 1 个结果').waitFor()
         }
       }
+    })
+  })
+
+  test('an international admissions offer can be replaced by another destination in '+lang,async()=>{
+    const alternate=structuredClone(options[0])
+    alternate.university={...alternate.university,country:'Netherlands',name:'Coastal University',university_id:F.institution.university_id}
+    delete alternate.matching_programmes[1].tuition_waiver
+    await scenario({lang,width,listings:[...options,alternate]},async({page,button,input})=>{
+      await button(en?'I need a scholarship':'我需要奖学金').click()
+      await input(en?'Degree for funding comparison':'资助比较的学位').selectOption('bachelor')
+      await input(en?'Subject or programme name':'专业或项目名称').fill('Computer Science')
+      const notice=page.getByText(en?/Check citizenship requirements/:/请先核实国籍要求/)
+      await notice.waitFor()
+      await page.getByRole('combobox',{name:en?'Study destination':'留学目的地',exact:true}).selectOption('Netherlands')
+      await notice.waitFor({state:'hidden'})
+      await button(en?'Compare research leads':'对比待核实线索').click()
+      const cards=page.locator('section[data-active]')
+      await cards.getByText('Coastal University',{exact:true}).waitFor()
+      assert.equal(await cards.count(),1)
+      assert.doesNotMatch(await cards.innerText(),/East College|West College|Full tuition|全免学费/)
     })
   })
 
@@ -418,6 +442,8 @@ for(const [lang,width] of [['en',1440],['zh-CN',320]]){
         await button(en?'Preview two versions':'预览两个版本').click()
         const text=await download(button(en?'Download this comparison':'下载此对比'))
         assert.match(text,en?/Competitive, with annual review/:/需竞争评选和年度审核/)
+        assert.match(text,en?/Confirm citizenship requirements/:/向学校核实国籍要求/)
+        assert.doesNotMatch(text,/T10:00:00Z/)
         assert.match(text,en?/Self-funded students deposit full tuition/:/自费生押金为全额学费/)
         assert.doesNotMatch(text,/Local only|33,600/)
       })
@@ -639,6 +665,14 @@ for (const [lang,width] of [['en',320],['zh-CN',1440]]) {
       await input(en?'Travel':'交通').fill('3000')
       assert.deepEqual(await card.locator('dd').allTextContents(),['CNY 52,800','CNY 27,800'])
       assert.match(await card.innerText(),en?/Upfront · CNY 3,000/:/预付 · CNY 3,000/)
+      const insurance=input(en?'Insurance':'保险')
+      assert.equal(await insurance.inputValue(),'800')
+      await button(en?'Replace CNY 800 with · Annual insurance · CNY 1,800':'将 CNY 800 改为 · 年度保险费 · CNY 1,800').click()
+      assert.equal(await insurance.inputValue(),'1800')
+      assert.deepEqual(await card.locator('dd').allTextContents(),['CNY 53,800','CNY 28,800'])
+      await insurance.fill('1650')
+      assert.equal(await choose('Annual insurance · CNY 800','年度保险费 · CNY 800').isDisabled(),true)
+      assert.equal(await insurance.inputValue(),'1650')
       const other=page.locator('section[data-active=false]')
       await other.getByRole('button',{name:en?'Edit costs':'编辑费用'}).click()
       await shortcuts.click()
@@ -652,6 +686,40 @@ for (const [lang,width] of [['en',320],['zh-CN',1440]]) {
       assert.equal(await housing.inputValue(),'9600')
       assert.equal(await input(en?'Insurance':'保险').inputValue(),'1000')
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    })
+  })
+}
+
+for(const [lang,width] of [['en',1440],['zh-CN',390]]){
+  const en=lang==='en'
+  test('Tracker and Home retain a personal date for a link-only award in '+lang,async()=>{
+    const source={bookmark_id:'a01b0f08-dc72-48dd-aeaf-e7543ea71970',revision:1,saved_at:'2026-12-28T10:00:00Z',
+      snapshot:{institution:'East College',institution_zh:'东学院',title_en:'Exchange Award',title_zh:'交流奖学金',
+        checked_on:'2026-12-22',selection:{kind:'scholarship',university_id:'17d010cb-9883-4600-a88f-d07057ba3870',
+          title:'Exchange Award',url:'https://example.edu/award',source_url:'https://example.edu/awards',
+          campus:null,unit:null,source_key:null,levels:[],languages:[]}}}
+    await scenario({lang,width,hash:'#explore/tracker',sources:[source],copies:[item]},async({page,mount,button,input})=>{
+      const name=en?'Exchange Award':'交流奖学金'
+      const link=page.getByRole('link',{name:new RegExp(name)})
+      await link.waitFor()
+      assert.equal(await link.getAttribute('href'),source.snapshot.selection.url)
+      await button(en?'Set a personal check date':'设置个人核对日期').click()
+      await input(en?'Personal check date':'个人核对日期').fill('2027-02-12')
+      await button(en?'Save check date':'保存核对日期').click()
+      await page.evaluate(id=>localStorage.setItem('lumio.batch-check.v1.'+id,'2027-01-02'),item.comparison_id)
+      await mount('#home')
+      const awardCheck=page.getByRole('button',{name:new RegExp(name+'.*2027-02-12')})
+      await awardCheck.waitFor()
+      const earlier=page.getByRole('button',{name:/2027-01-02/})
+      await earlier.waitFor()
+      assert.ok((await earlier.boundingBox()).y < (await awardCheck.boundingBox()).y)
+      await button(en?'Open tracker':'打开跟踪').click()
+      await button(en?'Remove check date':'移除核对日期').click()
+      await mount('#home')
+      await page.locator('main').waitFor()
+      await earlier.waitFor()
+      assert.equal(await awardCheck.count(),0)
+      assert.equal(await page.getByText(/2027-02-12/).count(),0)
     })
   })
 }

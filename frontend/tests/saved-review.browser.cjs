@@ -164,6 +164,10 @@ for (const language of ['en','zh-CN']) {
       const consent = dialog.getByRole('checkbox',{name:en?/Include my first-year/:/加入我的首年/})
       assert.equal(await consent.isChecked(),false)
       await preview.click()
+      const references = await page.evaluate(({versions, language}) => versions.map(({saved_at,comparison_id}) =>
+        new Date(saved_at).toLocaleString(language, {dateStyle:'medium', timeStyle:'long'})
+          + (language === 'en' ? ' · Ref. ' : ' · 编号 ') + comparison_id.slice(0,10)
+      ), {versions,language})
       for (const withCosts of [false,true]) {
         if(withCosts) {
           await button(dialog,en?'Edit selection':'更改选择').click()
@@ -172,9 +176,10 @@ for (const language of ['en','zh-CN']) {
         }
         const file = await download(page,button(dialog,en?'Download this comparison':'下载此对比'))
         for (const text of [file,await dialog.innerText()]) {
-          for (const term of ['University a','University b','2026-12-17T09:00:00Z','2026-12-18T09:00:00Z',
+          for (const term of ['University a','University b',references[0],references[1],
             '2026-12-16','2026-12-11','Check housing','course-list','2027-02-28','2027-05-20']) assert.ok(text.includes(term),term)
-          assert.doesNotMatch(text,/Private note|University c|2026-12-19|2026-12-31/)
+          assert.ok(!text.includes(references[2]))
+          assert.doesNotMatch(text,/Private note|University c|2026-12-19|2026-12-31|T09:00:00Z/)
           assert.equal(text.includes('CNY 12,567.25'),withCosts)
         }
         assert.ok(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth+1))

@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from study_abroad.application.errors import ApplicationStorageError
@@ -59,6 +59,8 @@ class ComparisonDates(BaseModel):
     comparison_id: str = Field(pattern=r"^[a-f0-9]{64}$")
     university: Name
     title: Name
+    title_zh: Name | None = Field(exclude_if=lambda value: not value)
+    award_zh: Name | None = Field(exclude_if=lambda value: not value)
     intake: str = Field(max_length=80)
     award: Name | None
     admission: CalendarDate
@@ -78,8 +80,18 @@ def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
         return []
     snapshot = FundingComparisonRow.snapshot
     route = snapshot["route"]
+    reviewed_award = snapshot["award"]["linked"].as_boolean() & (
+        snapshot["award"]["url"].as_string() == route["review"]["awardUrl"].as_string()
+    )
     query = select(
         FundingComparisonRow.comparison_id,
+        func.coalesce(
+            route["review"]["alternateName"].as_string(), route["titleZh"].as_string()
+        ).label("title_zh"),
+        case(
+            (reviewed_award, route["review"]["awardZh"].as_string()),
+            else_=snapshot["award"]["titleZh"].as_string(),
+        ).label("award_zh"),
         route["university"].as_string().label("university"),
         route["title"].as_string().label("title"),
         snapshot["intake"].as_string().label("intake"),
@@ -92,10 +104,7 @@ def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
         snapshot["award"]["closing"].label("funding_clock"),
         route["review"]["batches"].label("batches"),
         route["review"]["timeZone"].as_string().label("time_zone"),
-        (
-            snapshot["award"]["linked"].as_boolean()
-            & (snapshot["award"]["url"].as_string() == route["review"]["awardUrl"].as_string())
-        ).label("reviewed_award"),
+        reviewed_award.label("reviewed_award"),
     ).order_by(FundingComparisonRow.saved_at.desc(), FundingComparisonRow.comparison_id)
     with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
         try:

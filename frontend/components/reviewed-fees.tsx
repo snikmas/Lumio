@@ -26,19 +26,22 @@ export function ReviewedFeeChoices({fees, lead, setPlan}: {
     if (!moneyPattern.test(String(amount))) return null
     const current = key === 'upfront' ? estimate.upfront : estimate.lines[key].cost
     const selected = current !== '' && Number(current) === amount
+    const replace = key === 'insurance' && !selected && current !== '' &&
+      fees.annual_insurance_cny.includes(Number(current))
     const apply = () => {
-      if (current) return
+      if (current && !replace) return
       if (key === 'upfront') setPlan({upfront: String(amount)})
       else setPlan({lines: {...estimate.lines, [key]: {...estimate.lines[key], cost: String(amount)}}})
     }
-    return <button key={key + amount} type="button" disabled={Boolean(current)} onClick={apply}>
-      {selected ? copy('Applied', '已采用') : copy('Use', '采用')} · {label} · {cny(amount)}
+    return <button key={key + amount} type="button" disabled={Boolean(current) && !replace} onClick={apply}>
+      {replace ? copy(`Replace ${cny(Number(current))} with`, `将 ${cny(Number(current))} 改为`)
+        : selected ? copy('Applied', '已采用') : copy('Use', '采用')} · {label} · {cny(amount)}
     </button>
   }
   if (estimate.currency !== 'CNY') return null
   return <details className={styles.coverage}>
     <summary>{copy('Use listed fees', '采用已公布的费用')}</summary>
-    <p>{copy('Confirm each estimate. These choices fill blank fields only.', '请逐项确认估算金额。仅填入空白项。')}</p>
+    <p>{copy('Confirm each amount. You can switch between listed insurance rates.', '请逐项确认金额。可切换已列出的保险费率。')}</p>
     <div className={styles.fields}>
       <label>{copy('Accommodation', '住宿选择')}
         <select value={choice} onChange={event => {setChoice(event.target.value); setMonths('')}}>

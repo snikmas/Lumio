@@ -34,13 +34,6 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
       if (url.origin !== origin) return route.abort()
       const ok = data => route.fulfill({json: {ok: true, data}})
       if (url.pathname === '/api/catalogue') return ok({entries: [programme, scholarship], next_offset: null, coverage: 'Synthetic names', preparation_by_id: {}})
-      if (url.pathname === '/api/catalogue/explore') {
-        const isAward = url.searchParams.get('tab') === 'scholarships'
-        const items = isAward ? [{...directoryAward, id: 'synthetic-award', opportunity_id: null, university_id: institution.university_id,
-          university_name: institution.name, country: institution.country}] : [{university: institution, programme_contributed_match: true,
-          matching_programme_count: 1, matching_programmes: [{...directoryProgramme, levels: ['master'], source_url: programmes.sources[0].url, opportunity_id: null}]}]
-        return ok({items, total: items.length, offset: 0, limit: 25, facets: {degrees: ['master'], subjects: []}})
-      }
       if (url.pathname.startsWith('/api/')) return fixture.handle(route)
       return route.continue()
     })
@@ -48,13 +41,14 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     page.setDefaultTimeout(12_000)
     page.on('pageerror', error => errors.push(error.message))
     await page.goto(origin + '/#saved')
-    await page.getByRole('heading', {name: programme.name_en, exact: true}).waitFor()
-    const rows = page.locator('.opportunity-row')
-    await rows.filter({has: page.getByRole('heading', {name: programme.name_en, exact: true})}).getByRole('button', {name: 'Add to comparison', exact: true}).click()
-    await rows.filter({has: page.getByRole('heading', {name: scholarship.name_en, exact: true})}).getByRole('button', {name: 'Add to comparison', exact: true}).click()
-    const comparison = page.getByRole('region', {name: 'Programme comparison', exact: true})
+    const button = name => page.getByRole('button', {name, exact: true})
+    for (const item of [programme, scholarship]) {
+      await button(item.name_en).waitFor()
+      await button(`Add ${item.name_en} to comparison`).click()
+    }
+    const comparison = page.getByRole('region', {name: 'Side by side', exact: true})
     await comparison.getByText(programme.name_en, {exact: true}).first().waitFor()
-    await page.locator('#title-' + programme.opportunity_id).click()
+    await button(programme.name_en).click()
     await page.locator('h1[data-catalogue-title]').getByText(programme.name_en, {exact: true}).waitFor()
     const original = page.locator('.opportunity-detail details.academic-originals').first()
     await original.locator('summary').click()
@@ -66,16 +60,24 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     assert.equal(await page.locator('html').getAttribute('lang'), 'zh-CN')
     assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('lumio-catalogue-comparison'))), [programme.opportunity_id, scholarship.opportunity_id])
     await page.getByRole('button', {name: '返回列表', exact: true}).click()
-    const savedSearch = page.getByRole('textbox', {name: '搜索大学、项目、学科或资助', exact: true})
+    const savedSearch = page.getByRole('searchbox', {name: '搜索收藏', exact: true})
     for (const query of [programme.name, programme.name_en, programme.name_zh]) {
       await savedSearch.fill(query)
-      await page.getByRole('heading', {name: programme.name_zh, exact: true}).waitFor()
-      assert.equal(await page.getByRole('heading', {name: scholarship.name_zh, exact: true}).count(), 0)
+      await button(programme.name_zh).waitFor()
+      assert.equal(await button(scholarship.name_zh).count(), 0)
     }
-    await page.goto(origin + '/#explore')
-    await page.locator('#university-' + institution.university_id).click()
-    await page.getByRole('button', {name: '浏览所有项目', exact: true}).click()
-    const programmeSearch = page.locator('#directory-query')
+    await savedSearch.fill('Unlisted synthetic programme')
+    await page.getByText('无匹配的收藏', {exact: true}).waitFor()
+    await button('清除搜索').click()
+    assert.equal(await savedSearch.evaluate(el => document.activeElement === el), true)
+    await button(scholarship.name_zh).waitFor()
+    await button(programme.name_zh).click()
+    await button('返回列表').click()
+    assert.equal(await button(programme.name_zh).evaluate(el => document.activeElement === el), true)
+    await page.goto(origin + '/#explore/universities')
+    await button(institution.name_zh).click()
+    await page.getByRole('region', {name: '专业与学位目录', exact: true}).waitFor()
+    const programmeSearch = page.getByRole('searchbox', {name: '搜索项目', exact: true}).or(page.getByRole('searchbox', {name: 'Search programmes', exact: true}))
     for (const query of [directoryProgramme.name, directoryProgramme.name_en, directoryProgramme.name_zh]) {
       await programmeSearch.fill(query)
       await page.getByRole('link', {name: directoryProgramme.name_zh, exact: true}).waitFor()
@@ -94,7 +96,7 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     }
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     await page.getByRole('navigation', {name: 'Explore sections'}).getByRole('button', {name: 'Scholarships', exact: true}).click()
-    await page.getByRole('button', {name: directoryAward.title_en, exact: true}).click()
+    await button('Details for ' + directoryAward.title_en).click()
     await page.locator('h1[data-catalogue-title]').getByText(directoryAward.title_en, {exact: true}).waitFor()
     await page.locator('.opportunity-detail details.academic-originals summary').click()
     await page.locator('.opportunity-detail').getByText(directoryAward.title, {exact: true}).waitFor()

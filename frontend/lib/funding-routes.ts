@@ -1,3 +1,4 @@
+import {programmeReference, requiresPhdProject} from './programme-references'
 import {calendarDay} from './calendar-day'
 import {sourceCalendarDay, cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock'
 import {z} from 'zod/v4'
@@ -20,9 +21,15 @@ const sourceSchema = z.object({
   title: z.string().min(1), url: z.string(), checked: z.string(), deadline: z.string(),
   terms: z.array(z.string()), id: z.string(),
 })
-export const awardSchema = sourceSchema.extend({linked: z.boolean()})
+const displayName = z.string().min(1).max(1000).regex(/\S/).optional()
+const awardEvidence = sourceSchema.extend({linked: z.boolean()})
+export const awardSchema = awardEvidence.extend({titleZh:displayName, titleEn:displayName})
 export type Award = z.infer<typeof awardSchema>
 export const routeSchema = sourceSchema.extend({
+  universityZh:displayName,
+  titleZh:displayName,
+  languages:z.array(z.string().min(1).max(1000).regex(/\S/)).min(1).max(64).optional(),
+  referenceDate:calendarDate.optional(),
   university: z.string(), universityId: z.string().min(1), country: z.string(),
   aliases: z.array(z.string()), level: z.string(), campus: z.string(), intake: z.string(), location: z.string(),
   tuition: z.array(z.object({amount: z.string(), currency: z.string()})),
@@ -138,7 +145,13 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
             nextCheck: offer.next_check, nextCheckZh: offer.next_check_zh,
             terms: offer.terms, termsZh: offer.terms_zh,
             timeZone: offer.time_zone, batches: offer.admission_batches} : undefined
-        result.push({id, ...(review ? {review, fees: offer?.fees} : {}), universityId: university.university_id, university: university.name,
+        const reference = programmeReference(url, [level])
+        result.push({id,
+          ...(university.name_zh && {universityZh:university.name_zh}),
+          ...(row.name_zh && {titleZh:row.name_zh}),
+          ...(row.languages?.length && {languages:row.languages}),
+          ...(reference && {referenceDate:reference.checked}),
+          ...(review ? {review, fees: offer?.fees} : {}), universityId: university.university_id, university: university.name,
           country: university.country, supportedTuition, aliases: row.campus_aliases ?? [], location: university.city ?? '', campus, title, level, intake, url,
           checked: indexedRow?.catalogue.checked_at.slice(0, 10) || row.checked_on || '',
           deadline: deadline || '', ...(close?.closing && {closing: close.closing}), linked, hasDirectory: Boolean(university.scholarship_directory_count),
@@ -149,6 +162,21 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
     }
   }
   return [...new Map(result.map(item => [item.id, item])).values()]
+}
+
+function degreeConflict(title: string, degree: string) {
+  const master = /\b(?:master(?:['’]?s)?|msc|mres|mphil|mba)\b|硕士/i.test(title)
+  const doctorate = /\b(?:ph\.?\s?d|doctoral|doctorate)\b|博士(?:生|研究生|项目|学位|奖学金)/i.test(title)
+  const bachelor = /\b(?:bachelor(?:['’]?s)?|undergraduate|bsc|beng)\b|本科/i.test(title)
+  if (master || doctorate || bachelor) {
+    if (degree === 'master') return !master && (doctorate || !/\b(?:post)?graduate\b/i.test(title))
+    if (degree === 'phd') return !doctorate && (master || !/\b(?:post)?graduate\b/i.test(title))
+    if (degree === 'bachelor') return !bachelor
+    return false
+  }
+  const level = awardLevel(title)
+  return (level === 'bachelor' && ['master', 'phd'].includes(degree)) ||
+    (level === 'postgraduate' && degree === 'bachelor')
 }
 
 export function directoryAwards(route: Route, directory: Directory, today: string | Date, intake: string) {
@@ -182,23 +210,25 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
     }
     const close = Array.from(dates)[0]
     const excludedYear = row.not_expected_for_new_entrants_in?.match(/20\d{2}/)?.[0]
-    const level = awardLevel(row.title + ' ' + (row.title_en ?? ''))
     if (row.applicant_scope || row.destination_is_external || detail?.destination_is_external || !publicHttps(row.url)
       || scholarshipCallState(row.call_status ?? undefined, close, today, linked?.closing) !== 'unverified'
       || scholarshipCallState(detail?.call_status, null, today) !== 'unverified'
       || (excludedYear && intake.includes(excludedYear))
-      || (level === 'bachelor' && ['master', 'phd'].includes(route.level))
-      || (level === 'postgraduate' && route.level === 'bachelor')) {
+      || (requiresPhdProject(row.url) && route.level !== 'phd')
+      || degreeConflict(row.title + ' ' + (row.title_en ?? ''), route.level)) {
       blocked.add(id)
       continue
     }
     const terms = [...(linked?.terms ?? []), row.scope_note, detail?.scope_note,
-      ...[facts?.benefit, facts?.eligibility, facts?.application_route, facts?.selection_basis]
+      ...[facts?.benefit, facts?.eligibility, facts?.application_route, facts?.selection_basis,
+        facts?.application_window, facts?.route]
         .filter((text): text is string => typeof text === 'string'),
       row.not_expected_for_new_entrants_in ? 'Not expected for new entrants in ' + row.not_expected_for_new_entrants_in : '']
       .filter((term): term is string => Boolean(term))
     const key = linked?.id ?? JSON.stringify([row.title, row.url, row.source_url])
     options.set(key, {id: key, title: row.title, url: row.url, linked: Boolean(linked),
+      ...(row.title_en && row.title_en !== row.title && {titleEn:row.title_en}),
+      ...(row.title_zh && row.title_zh !== row.title && {titleZh:row.title_zh}),
       checked: row.checked_on || detail?.checked_on || directory.checked_on || linked?.checked || '',
       ...(linked?.closing && {closing: linked.closing}),
       deadline: close || linked?.deadline || '', terms: Array.from(new Set(terms))})
@@ -208,7 +238,7 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
 }
 
 export function awardChanged(before: Award, current: Award) {
-  return JSON.stringify(awardSchema.parse(before)) !== JSON.stringify(awardSchema.parse(current))
+  return JSON.stringify(awardEvidence.parse(before)) !== JSON.stringify(awardEvidence.parse(current))
 }
 
 export function startLead(route: Route, currency: string): Lead {
@@ -227,6 +257,16 @@ function applyWaiver(estimate: Estimate, route: Route, award: Award | null) {
   for (const key of costs) estimate.lines[key].coverage = key === 'tuition' ? 'direct' : 'excluded'
 }
 
+export function changeIntake(lead: Lead, intake: string): Lead {
+  const {lines, years, later, renewed, upfront, prerequisite, deposit, decision, payment} = lead.estimate
+  const entered = [years, later, renewed, upfront, prerequisite, deposit, decision, payment].some(Boolean) || costs.some(key => {
+    const line = lines[key]
+    return line.cost || line.benefit || line.coverage !== 'unknown'
+  })
+  return entered && lead.intake.trim() !== intake.trim()
+    ? {...lead, intake, estimateNeedsReview:true} : {...lead, intake}
+}
+
 export function switchAward(lead: Lead, award: Award | null): Lead {
   const clean = emptyEstimate(lead.estimate.currency)
   for (const key of costs) clean.lines[key].cost = lead.estimate.lines[key].cost
@@ -238,8 +278,9 @@ export function switchAward(lead: Lead, award: Award | null): Lead {
 }
 
 export function routeChanged(previous: Route, current: Route) {
-  const candidate = previous.tuitionWithheld ? {...current, tuition: [], tuitionWithheld: true} : current
-  return JSON.stringify(routeSchema.parse(previous)) !== JSON.stringify(routeSchema.parse(candidate))
+  const candidate: Route = previous.tuitionWithheld ? {...current, tuition: [], tuitionWithheld: true} : current
+  const substantive = (route: Route) => JSON.stringify(routeSchema.omit({universityZh:true, titleZh:true}).parse(route))
+  return substantive(previous) !== substantive(candidate)
 }
 
 export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead {
@@ -251,7 +292,7 @@ export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead
 
 type DatedSource = Pick<Award, 'deadline' | 'closing'>
 type ComparisonDates = {
-  route: DatedSource & {review?: (Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> & {awardUrl?: string}) | null}
+  route: DatedSource & Partial<Pick<Route, 'referenceDate' | 'url' | 'level'>> & {review?: (Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> & {awardUrl?: string}) | null}
   award: DatedSource & (Pick<Award, 'linked' | 'url'> | {reviewed: boolean}) | null
 }
 

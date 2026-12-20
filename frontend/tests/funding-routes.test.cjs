@@ -385,3 +385,99 @@ test('equally supported research leads use distinct institutions before course v
   assert.deepEqual(suggestions(rows,limit,'',false,[],today).map(item=>item.id),['0','3','4'])
   assert.deepEqual(suggestions(rows.slice(0,3),limit,'',false,[],today).map(item=>item.universityId),['A'])
 })
+
+test('directory awards exclude explicit mismatches without treating broad postgraduate titles as proof', () => {
+  const masters = ['Masters only', 'Master’s awards', 'Software MSc bursary', '硕士生奖学金']
+  const doctoral = ['Doctoral Training Partnership', 'Ph.D. studentship', '博士生奖学金']
+  const general = ['Postgraduate fund', 'Research award', 'PhD or MPhil', '硕士、博士研究生奖学金']
+  const awards = [...masters, ...doctoral, ...general].map(title => ({
+    title, url:'https://test.invalid/fund', source_url:'https://test.invalid/list',
+  }))
+  const options = level => directoryAwards({...route, linked:[], level}, {awards}, today, '2027')
+  assert.deepEqual(options('master').map(item => item.title), [...masters, ...general])
+  assert.deepEqual(options('phd').map(item => item.title), [...doctoral, ...general])
+  assert.deepEqual(options('bachelor').map(item => item.title), ['Research award'])
+  assert.ok(options('master').every(item => !item.linked))
+  assert.equal(options('').length, awards.length)
+})
+
+test('saved course context stays searchable and cannot silently change an estimate', () => {
+  const {leadNames,savedSearch}=require('../lib/saved-search.ts')
+  const {programmeReference}=require('../lib/programme-references.ts')
+  const url='https://www.manchester.ac.uk/study/masters/courses/list/04342/msc-mechanical-engineering-design/'
+  const row={url,source_key:'listing',levels:['master'],name:'Design',name_zh:'设计',languages:['English']}
+  const school={...match,university:{...match.university,name_zh:'曼彻斯特大学'},matching_programmes:[row]}
+  const [listing]=routeChoices(universityCards([school],[]),[],['master'],today)
+  const [lead]=savedLeads.parse([startLead(listing,'GBP')])
+  assert.equal(lead.route.referenceDate,'2026-12-20')
+  assert.equal(lead.estimate.lines.tuition.cost,'')
+  assert.deepEqual(lead.route.languages,['English'])
+  assert.ok(savedSearch('曼彻斯特 设计').matches(...leadNames(lead)))
+  assert.equal(routeChanged(lead.route,{...listing,universityZh:undefined,titleZh:undefined}),false)
+  assert.equal(routeChanged(lead.route,{...listing,languages:['Dutch']}),true)
+  assert.equal(programmeReference(url,['master'],lead.route.referenceDate).intake,'2027')
+  assert.equal(programmeReference(url,['bachelor']),undefined)
+  assert.equal(programmeReference(url,['master'],'2025-11-01'),undefined)
+  assert.equal(programmeReference(url+'another',['master']),undefined)
+})
+
+test('changing a planned intake retains the award but requires review of existing figures', () => {
+  const {changeIntake}=require('../lib/funding-routes.ts')
+  const lead={...startLead(route,'GBP'),intake:'',estimate:emptyEstimate('GBP')}
+  assert.ok(lead.award)
+  const initial=changeIntake(lead,'2027')
+  assert.equal(initial.award,lead.award)
+  assert.ok(!initial.estimateNeedsReview)
+  initial.estimate.lines.tuition.coverage='direct'
+  assert.ok(!changeIntake(initial,'2027 ').estimateNeedsReview)
+  const changed=changeIntake(initial,'2028')
+  assert.equal(changed.award,lead.award)
+  assert.equal(changed.estimate.lines.tuition.coverage,'direct')
+  assert.equal(changed.estimateNeedsReview,true)
+  lead.estimate=emptyEstimate('GBP')
+  lead.estimate.deposit='2027-01-01'
+  assert.equal(changeIntake(lead,'2027').estimateNeedsReview,true)
+})
+
+test('Manchester engineering project award stays available only to doctoral candidates',()=>{
+  const {engineeringProjectSource}=require('../lib/programme-references.ts')
+  for (const url of [engineeringProjectSource,engineeringProjectSource.replace('www.eps.','www.se.')]) {
+    const row={title:'School of Engineering Scholarship (SoE)',url,source_url:url}
+    const choices=level=>directoryAwards({...route,linked:[],level},{awards:[row]},today,'')
+    assert.equal(choices('phd').length,1)
+    assert.deepEqual(choices('master'),[])
+    assert.deepEqual(choices('bachelor'),[])
+  }
+})
+
+test('name or city matches lead a search unless an explicit sort was chosen',()=>{
+  const list=['Monash','University of Hong Kong'].map(name=>({university:{...F.institution,name}}))
+  const filters={today,query:'Hong Kong',sort:'match',intake:[],maxTuition:null,closing:0}
+  assert.equal(filterUniversityCards(list,filters)[0].university.name,'University of Hong Kong')
+  assert.equal(filterUniversityCards(list,{...filters,sort:'az'})[0].university.name,'Monash')
+})
+
+test('both localized award names survive a browser reload without changing source identity',()=>{
+  const {leadNames,savedSearch}=require('../lib/saved-search.ts')
+  const {awardChanged}=require('../lib/funding-routes.ts')
+  const url='https://example.edu/awa'
+  const row={title:'Bourse',title_en:'Engineering award',title_zh:'工程奖学金（SoE）',url,source_url:url}
+  const [award]=directoryAwards({...route,linked:[]},{awards:[row]},today,'')
+  const [saved]=savedLeads.parse(JSON.parse(JSON.stringify([{...startLead(route,'GBP'),award}])))
+  for(const term of ['工程奖学金(SoE)','Engineering award','Bourse']) {
+    assert.ok(savedSearch(term).matches(...leadNames(saved)))
+  }
+  assert.equal(awardChanged(saved.award,{...award,titleZh:undefined,titleEn:undefined}),false)
+  assert.equal(awardChanged(saved.award,{...award,terms:['Only for new entrants']}),true)
+})
+
+test('registration milestones remain separate from a final admission deadline',()=>{
+  const {comparisonDates}=require('../lib/saved-export.ts')
+  const url='https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering'
+  const listed={...route,url,level:'bachelor',referenceDate:'2026-12-20',deadline:'',closing:undefined}
+  const dates=comparisonDates({route:listed,award:null},today)
+  assert.match(dates.check,/registration|注册/)
+  assert.match(dates.labels.admission,/Final admission|最终申请/)
+  assert.equal(dates.next,undefined)
+  assert.doesNotMatch(comparisonDates({route:{...listed,referenceDate:undefined},award:null},today).check,/registration|注册/)
+})

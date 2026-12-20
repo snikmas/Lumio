@@ -10,6 +10,7 @@ export const LibraryDraftEntrySchema = z.object({
 
 export const LibraryFileEntrySchema = z.object({
   document_id: z.string(),
+  uploaded_at: z.iso.datetime({offset:true}).optional(),
   filename: z.string(),
   kind: z.string(),
   size: z.number(),

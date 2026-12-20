@@ -150,12 +150,10 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
     followMessages.current = true
   }, [w.chatId])
   useEffect(() => {
-    const frame = open ? requestAnimationFrame(() => panel.current?.focus()) : null
     if (!open) {
       setResizing(false)
       if (historyMenu.current) historyMenu.current.open = false
     }
-    return () => {if (frame !== null) cancelAnimationFrame(frame)}
   }, [open])
   useEffect(() => {
     if (!open || !compact) return
@@ -417,10 +415,22 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
                 w.setAssistantDraft(currentLanguage()==='en'?'Please review the attached documents.':'请帮我审阅附上的文档。')
                 composer.current?.focus()
               }}>{currentLanguage()==='en'?(w.assistantFiles.length === 1?'Review this file':'Review these files'):'审阅文档'}</button>}
-            <button type="button" disabled={blocked || Boolean(w.assistantDraft.trim())} onClick={() => {
+            {page === '申请' && !selectedId ? <p>{w.applications.length
+              ? (language === 'en' ? 'Choose an application under Wren’s name to check its deadline.' : '在小渡名称下方选择一份申请，即可核对截止时间。')
+              : (language === 'en' ? 'Save an application to check its deadline here.' : '保存申请后，即可在这里核对截止时间。')}</p>
+              : <button type="button" disabled={blocked || Boolean(w.assistantDraft.trim())} onClick={() => {
               w.setAssistantDraft(prompt)
               composer.current?.focus()
-            }}>{prompt}</button>
+            }}>{prompt}</button>}
+            {page === '写作' && (selectedId
+              ? <button type="button" disabled={targetBlocked} onClick={()=>onOpenForm(selectedId, 'inquiry')}>
+                {language === 'en' ? 'Draft an inquiry' : '起草咨询邮件'}</button>
+              : <button type="button" disabled={blocked || Boolean(w.assistantDraft.trim())} onClick={()=>{
+                w.setAssistantDraft(language === 'en'
+                  ? 'How can I ask a potential supervisor about places and funding? Draft only.'
+                  : '如何向意向导师询问招生名额和经费？仅需草稿。')
+                composer.current?.focus()
+              }}>{language === 'en' ? 'Ask about a supervisor inquiry' : '询问如何联系导师'}</button>)}
           </div>
           <p>{offline?(currentLanguage()==='en'?'Offline sample workspace. Replies are not live advice.':'当前为离线样例，回复不是实时建议。'):(currentLanguage()==='en'?'Cloud messages need your approval. Original documents stay on this device.':'云端消息需要你的授权，文档原件保留在本机。')}</p>
         </div>}

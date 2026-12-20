@@ -2,6 +2,7 @@
 
 import type {z} from 'zod/v4'
 import * as responses from '@/lib/response-schemas'
+import {fileDetails} from '@/lib/file-reference'
 import {documentFormats, documentUploadError, uploadOriginal} from '@/lib/document-upload'
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
@@ -16,7 +17,7 @@ import {DocumentDownload} from './document-download'
 
 
 
-type LibraryFile = responses.ResponseOf<typeof responses.LibraryFileSchema>
+type LibraryFile = responses.ResponseOf<typeof responses.LibraryFileSchema> & {duplicateName?: boolean}
 type LibraryEntry = responses.ResponseOf<typeof responses.LibraryEntrySchema>
 type FileAction = 'preview' | 'rename' | 'attach' | 'links'
 type Selection = {action: FileAction; file: LibraryFile; applicationId?: string}
@@ -47,6 +48,7 @@ function fileName(file: LibraryFile) {
 
 function fileLabel(file: LibraryFile) {
   const name = fileName(file)
+  if (file.duplicateName) return `${name} · ${fileDetails(file)}`
   return file.entry_type === 'export' ? `${name} · v${file.draft_version} · ${file.format.toUpperCase()}` : name
 }
 
@@ -148,6 +150,15 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
   }, [revision, reload])
 
   const search = query.trim().toLocaleLowerCase()
+  const nameCounts = new Map<string, number>()
+  for (const entry of entries || []) {
+    if (entry.entry_type === 'draft') continue
+    const name = fileLabel(entry)
+    nameCounts.set(name, (nameCounts.get(name) ?? 0) + 1)
+  }
+  function distinct(file: LibraryFile) {
+    return (nameCounts.get(fileLabel(file)) ?? 0) > 1 ? {...file, duplicateName:true} : file
+  }
   const matches = (entries || []).filter(entry => {
     const labels = entry.entry_type === 'draft' ? [entry.title]
       : [fileName(entry), entry.filename, CATEGORIES[entry.kind] || CATEGORIES.other]
@@ -206,8 +217,8 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
           <span className="document-title"><strong>{entry.title}</strong><small>{t("可编辑文稿 · v")}{entry.version}</small></span>
           <button className="outline-button" onClick={() => openDraft(entry.draft_id)}>{t("继续写作")}</button>
         </li>
-        : <FileRow key={entry.document_id} file={entry} attachmentTargetId={attachmentTargetId}
-          show={action => setSelection({file: entry, action, applicationId: action === 'attach' ? attachmentTargetId || undefined : undefined})}/>)}
+        : <FileRow key={entry.document_id} file={distinct(entry)} attachmentTargetId={attachmentTargetId}
+          show={action => setSelection({file: distinct(entry), action, applicationId: action === 'attach' ? attachmentTargetId || undefined : undefined})}/>)}
     </ul>
     {entries && !shown.length && search && <div className="empty-state">
       <h2>{currentLanguage() === 'en' ? 'No matching documents' : '没有匹配的文档'}</h2>
@@ -225,7 +236,7 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
     </nav>}
     </div>
     </div>
-    {selection && <FileDialog selection={selection} latestFile={selectedFile || selection.file}
+    {selection && <FileDialog selection={selection} latestFile={selectedFile ? distinct(selectedFile) : selection.file}
       workspace={w} blocked={blocked} readError={readError} refresh={refreshLibrary}
       close={() => setSelection(current => current === selection ? null : current)} onUpdated={updateFile}/>}
   </div>
@@ -309,7 +320,7 @@ function FileRow({file, show, attachmentTargetId}: {file: LibraryFile; show: (ac
         aria-haspopup="dialog" aria-label={fileLabel(file)}>{fileName(file)}</button>
       <small>
         {file.entry_type === 'export' ? t("导出文件 · v{0} · {1}", file.draft_version, file.format.toUpperCase()) : t("上传原件 · {0}", CATEGORIES[file.kind] || CATEGORIES.other)}
-        {' · '}{Math.ceil(file.size / 1024)} KB · {file.application_ids?.length || 0} {currentLanguage() === 'en' && file.application_ids?.length === 1 ? 'linked application' : t("个关联申请（项目）")}
+        {' · '}{file.duplicateName ? fileDetails(file) : `${Math.ceil(file.size / 1024)} KB`} · {file.application_ids?.length || 0} {currentLanguage() === 'en' && file.application_ids?.length === 1 ? 'linked application' : t("个关联申请（项目）")}
         {file.profile_associated && t(" · 已关联我的资料")}
       </small>
     </span>

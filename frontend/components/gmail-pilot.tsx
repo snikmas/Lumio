@@ -1,5 +1,7 @@
 'use client'
 
+import {duplicateFileName, fileDetails} from '@/lib/file-reference'
+
 import * as responses from '@/lib/response-schemas'
 import {useCallback, useEffect, useId, useState, type RefObject} from 'react'
 import {api, ApiError, json, type Detail} from '@/lib/workspace-api'
@@ -448,7 +450,7 @@ export function GmailApplication({detail, questionRef}: {
               onChange={event => changeInquiry({attachments: event.target.checked
                 ? [...attachments, {document_id: file.document_id, version: file.version}]
                 : attachments.filter(choice => choice.document_id !== file.document_id)})}/>
-            {file.filename} · {copy("version", "版本")} {file.version} · {mailSize(file.size)}
+            {file.filename} · {copy("version", "版本")} {file.version} · {duplicateFileName(file, detail.documents) ? fileDetails(file) : mailSize(file.size)}
           </label>)}
           {detail.documents.length === 0 && <p>{copy("No files linked to this application. Link a document in Documents first.", "此申请尚未关联文件。请先在文档库中关联文件。")}</p>}
           {missingAttachments && <div role="alert">
@@ -462,7 +464,8 @@ export function GmailApplication({detail, questionRef}: {
     {view?.drafts.map(row=><button className="outline-button" disabled={busy || dirty} key={row.draft_id} onClick={()=>void openReview(row)}>{copy("Review saved inquiry:", "核对已保存的邮件")} {row.subject}</button>)}
     {selected && <section className={styles.evidence} aria-label={copy("Exact email review", "核对待发邮件")}>
       <h3>{copy("Review this email", "核对这封邮件")}</h3>
-      <p>{selected.application_label || identity}</p>
+      <p>{selected.application_id === app.application_id && selected.application_version === app.version
+        ? identity : selected.application_label || identity}</p>
       <p>{selected.account
         ? copy(`From: ${selected.account}`, `发件人：${selected.account}`)
         : copy("Connect Gmail and reopen this saved inquiry to verify the sender before approval.", "请先连接 Gmail，再打开已保存的邮件，核实发件账号后批准发送。")}</p>
@@ -470,7 +473,7 @@ export function GmailApplication({detail, questionRef}: {
       <p>{copy(`Subject: ${selected.subject}`, `主题：${selected.subject}`)}</p>
       <pre>{selected.body}</pre>
       {selected.attachments.length > 0 && <ul>{selected.attachments.map(file=>
-        <li key={file.document_id}>{file.filename} · {copy("version", "版本")} {file.version} · {mailSize(file.size)}</li>
+        <li key={file.document_id}>{file.filename} · {copy("version", "版本")} {file.version} · {duplicateFileName(file, detail.documents) ? fileDetails(file) : mailSize(file.size)}</li>
       )}</ul>}
       {!attempt && <div className={styles.actions}>
         <button className="outline-button" disabled={busy} onClick={()=>changeInquiry(editableInquiry(selected))}>

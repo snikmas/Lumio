@@ -27,7 +27,7 @@ const copy = (english: string, chinese: string) => currentLanguage() === 'en' ? 
 const pageSize = 20
 const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
 const drawerTitles: Record<Exclude<Drawer, 'prompt'>, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
-const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : t("手动修订")
+const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : copy('Revision', '修订稿')
 
 export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk, focusMode, onFocusModeChange, leaveIntent}: {
   leaveIntent?: WritingLeaveIntent
@@ -436,7 +436,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : conflict ? t("请先对照并处理下方保存冲突。")
     : characters > 20000 ? t("正文超出 20000 字符，请至少减少 {0} 个字符。", characters - 20000)
     : needsTitle ? t("请填写文稿标题后保存。")
-    : needsBody ? t("请在下方输入正文后保存。")
+    : needsBody ? copy('Add body text before saving.', '请先输入正文再保存。')
     : !dirty ? t("当前版本已保存；修改正文后可保存新修订。")
     : !draft && !title.trim() ? copy('The first line will become your title when you save.', '保存时会用首行文字作为标题。')
     : saveFailed ? copy('Choose Save to retry.', '点击保存以重试。')
@@ -444,6 +444,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
 
   const emptyLibrary = !listLoading && !listError && listing.total_count === 0
   const showLibraryTools = listing.total_count > 0
+  const counts = proposal?.feedback.counts
   const {words} = writingCounts(editor.text, currentLanguage())
   const paragraphs = editor.rich_text.blocks.filter(block =>
     block.type==='paragraph' && block.runs.some(run=>run.text.trim())
@@ -587,7 +588,8 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         <section className={styles.margin} aria-label={copy('Checks and versions', '检查与版本')}>
           {showChecks && <section className={styles.railCard}><div className={styles.railHeading}><h2>{copy('Local checks', '本地检查')}</h2></div>
             {wordLimit != null && <div className={styles.check} data-state={overLimit?"warn":"empty"}><span className={styles.checkMark}>{overLimit?'!':'–'}</span><div>
-              <small className={overLimit?styles.limitExceeded:undefined}>{!limitUnit ? copy('Counting unit unconfirmed. Check the official rule.', '计量单位待确认，请核实官方规则。') :
+              <small className={overLimit?styles.limitExceeded:undefined}>{!editor.text.trim() ? copy('Write a first paragraph to check the limit.', '写下第一段后即可检查字数。') :
+                !limitUnit ? copy('Counting unit unconfirmed. Check the official rule.', '计量单位待确认，请核实官方规则。') :
                 overLimit ? copy(`${excess} ${excessUnit} over the limit`, `超出上限 ${excess} ${limitUnit === 'characters' ? '字符' : '词（估算）'}`) :
                 copy('Within the estimated limit.', '按估算未超出上限。')}</small></div></div>}
             {paragraphs > 0 && <div className={styles.check} data-state="ok"><span className={styles.checkMark}>✓</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b></div></div>}
@@ -639,7 +641,11 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
                 <p className={styles.localLimit}>{copy('This separate local check does not share text with an AI provider.', '本地检查不会向 AI 服务提供方发送任何文字。')}</p>
                 {proposal&&<section className={styles.review} aria-label={t("本地反馈与建议预览")}>
                   <h3>{t("基于 v")}{proposal.base_version} {t("的检查")}</h3>
-                  <div className={styles.counts}><span><strong>{proposal.feedback.counts.paragraphs}</strong>{t("段落")}</span><span><strong>{proposal.feedback.counts.english_words}</strong>{t("英文词（近似）")}</span><span><strong>{proposal.feedback.counts.han_characters}</strong>{t("汉字")}</span></div>
+                  {counts && <div className={styles.counts}>
+                    <span><strong>{counts.paragraphs}</strong> {copy(counts.paragraphs === 1 ? 'paragraph' : 'paragraphs', '段落')}</span>
+                    <span><strong>{counts.english_words}</strong> {copy(counts.english_words === 1 ? 'English word (approx.)' : 'English words (approx.)', '英文词（近似）')}</span>
+                    <span><strong>{counts.han_characters}</strong> {copy(counts.han_characters === 1 ? 'Chinese character' : 'Chinese characters', '汉字')}</span>
+                  </div>}
                   {proposal.feedback.checks.length>0&&<ul>{proposal.feedback.checks.map(item=><li key={item}>{t(item)}</li>)}</ul>}
                   <h3>{t("结构自查问题")}</h3><ul>{proposal.feedback.review_prompts.map(item=><li key={item}>{t(item)}</li>)}</ul><p className={styles.muted}>{t(proposal.feedback.limitations)}</p>
                   <h3>{t("格式整理预览")}</h3><p>{t("整理行尾空格、首尾空白和多余空行，保留正文与样式。")}</p>

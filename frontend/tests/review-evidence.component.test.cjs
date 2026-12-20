@@ -46,7 +46,7 @@ test('Review attributes observations independently of reader order and shares on
     await page.evaluate(fixture=>{localStorage.setItem('lumio-language','en');window.syntheticReview=fixture},fixture)
     await page.addStyleTag({content:bundle.css})
     await page.addScriptTag({content:bundle.script})
-    await page.getByText('1 fact · 0 documents',{exact:true}).waitFor()
+    await page.getByText('1 of 8 core facts · Original files excluded',{exact:true}).waitFor()
     assert.equal(await page.getByText('Lin · Evidence · AI perspective',{exact:true}).count(),0)
     await page.getByRole('button',{name:'Analysis',exact:true}).click()
     const evidence=page.getByText('ONE OBSERVATION PER READER',{exact:true}).locator('..').locator('ul').first()

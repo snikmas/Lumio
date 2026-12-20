@@ -90,6 +90,7 @@ function WorkspaceShell() {
   const refreshDeadlines=deadlines.refresh
   const applicationRevisions=w.applications.map(app=>`${app.application_id}:${app.version}`).join('|')
   const journey=useHomeJourney(applicationRevisions)
+  const [activeHomeId,setActiveHomeId]=useState<string|null>(null)
   const [chosenHomeApplication,setChosenHomeApplication]=useState<string|null>(null)
   const [rememberedHomeApplications,setRememberedHomeApplications]=useState<(string|null)[]>([])
   // Pen keeps a completeness ring at the foot of the rail; it reads the same figure as Home.
@@ -111,9 +112,9 @@ function WorkspaceShell() {
       ])
     } catch {}
   },[])
-  const homeApplication=journey.applications.find(app=>app.application_id===chosenHomeApplication)
+  const activeHomeApplication=journey.applications.find(app=>app.application_id===chosenHomeApplication)
     ?? rememberedHomeApplications.map(id=>journey.ongoing.find(app=>app.application_id===id)).find(Boolean)
-    ?? journey.actionable[0] ?? journey.ongoing[0] ?? journey.applications[0]
+  const homeApplication=activeHomeApplication ?? journey.ongoing.find(app=>app.application_id===activeHomeId) ?? journey.actionable[0] ?? journey.ongoing[0] ?? journey.applications[0]
   function chooseHomeApplication(id:string) {
     setChosenHomeApplication(id)
     setRememberedHomeApplications([id])
@@ -381,7 +382,7 @@ function WorkspaceShell() {
     assistantOpener.current=opener??assistantLauncher.current
     w.declineAssistant()
     w.setAssistantReference(reference)
-    if(assistantOpen)document.getElementById('agent-chat-panel')?.focus()
+    requestAnimationFrame(()=>document.getElementById('agent-chat-panel')?.focus())
     setAssistantOpen(true)
   }
   function askAboutStep(text: string) {
@@ -395,7 +396,7 @@ function WorkspaceShell() {
       setStepTopic({text, chatId: w.chatId})
     }
     setAssistantOpen(true)
-    if (assistantOpen) document.getElementById('assistant-input')?.focus()
+    requestAnimationFrame(()=>document.getElementById('assistant-input')?.focus())
   }
   useEffect(() => {
     if (!assistantOpen || page !== '首页' || stepTopic?.chatId !== w.chatId) setStepTopic(null)
@@ -425,13 +426,13 @@ function WorkspaceShell() {
     })
   }
   const activeProfileTab=page==='文档'?'Documents':familyView==='experience'?'Experience':'Facts'
-  const profileTabs=(counts?:{Experience:number;Documents:number})=><nav className={pen.tabs} aria-label={english?'Profile sections':'个人资料分区'}>
+  const profileTabs=(counts?:{Experience:number;Documents?:number})=><nav className={pen.tabs} aria-label={english?'Profile sections':'个人资料分区'}>
     {([['Facts','基本资料'],['Experience','经历'],['Documents','文档']] as const).map(([label,zh])=>
       <button key={label} aria-current={label===activeProfileTab?'page':undefined}
         onClick={()=>{
           if(changePage(label==='Documents'?'文档':'我的资料'))setFamilyView(label==='Experience'?'experience':'')
         }}>{english?label:zh}
-          {counts&&label!=='Facts'&&<span className={pen.tabCount} aria-hidden="true">{counts[label]}</span>}
+          {counts && label !== 'Facts' && counts[label] !== undefined && <span className={pen.tabCount} aria-hidden="true">{counts[label]}</span>}
         </button>)}
   </nav>
   const navigationPage = page === '文档' ? '我的资料' : page
@@ -471,6 +472,10 @@ function WorkspaceShell() {
   return <CompanionAvatar.Provider value={appearance.avatar}><PreparationProvider timezone={deadlines.inbox?.settings.timezone}><ChineseDisplayProvider connection={w.connection}><div data-ember data-navigation-collapsed={navigationHidden||undefined} data-studio data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${focusMode?0:layout.sidebarWidth}px`} as CSSProperties}>
     <title>{[...new Set([pageTitle, section]), t(BRAND_NAME)].join(' · ')}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
+    {!modalOpen && !mobileNavOpen && <a className="skip-to-workspace" href="#workspace-main"
+      onClick={event=>{event.preventDefault();mainRef.current?.focus()}}>
+      {english?'Skip to main content':'跳到主要内容'}
+    </a>}
     {mobileNavOpen&&<button className="mobile-nav-backdrop" tabIndex={-1} aria-label={t("关闭导航")} onClick={()=>setMobileOpen(false)}/>}
     {layout.ready&&<aside ref={sidebarRef} id="workspace-navigation" role={mobileNavOpen?'dialog':undefined} aria-modal={mobileNavOpen?true:undefined} aria-label={t("工作台导航")} inert={modalOpen||(!drawerEnabled&&navigationHidden)} className={`sidebar ${mobileNavOpen?'mobile-open':''}`}>
       <button className="mobile-nav-close" onClick={()=>setMobileOpen(false)} aria-label={t("关闭导航")}><X size={20}/></button>
@@ -495,7 +500,7 @@ function WorkspaceShell() {
       </div>
       {!drawerEnabled&&!navigationHidden&&<WorkspaceNavigationResize {...layout.navigation} english={english}/>}
     </aside>}
-    <main data-page={page} ref={mainRef} tabIndex={-1} aria-label={t(page)} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={revealMainFocus} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
+    <main id="workspace-main" data-page={page} ref={mainRef} tabIndex={-1} aria-label={t(page)} inert={modalOpen||mobileNavOpen} className="main-area" onFocusCapture={revealMainFocus} onBlurCapture={navigation.rememberEditorSelection} onSelectCapture={navigation.rememberEditorSelection}>
       <header className="topbar">
         {!layout.tablet&&navigationHidden&&<button className="ember-nav-reopen" aria-label={sidebarAction} title={sidebarAction}
           aria-controls="workspace-navigation" aria-expanded="false" onClick={toggleNavigation}>
@@ -550,13 +555,13 @@ function WorkspaceShell() {
       </nav>}
       {w.error&&!compactRecovery&&!(assistantOpen&&w.assistantUncertain)&&<WorkspaceRecovery workspace={w}/>}
 
-      {page==='首页'?<PenHome tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} selectedApplicationId={homeApplication?.application_id??null} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
+      {page==='首页'?<PenHome onTracker={()=>openExploreSection('tracker')} tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} onActiveApplicationChange={setActiveHomeId} selectedApplicationId={activeHomeApplication?.application_id??null} onPlan={id=>openApplication('plan',id)} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
         <Activity mode={familyView==='tracker'||familyView==='matches'?'hidden':'visible'}>
           <Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
             onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
             renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>
         </Activity>
-        {familyView==='tracker'&&<FundingTracker onCompare={openExplore} workspace={w} onOpenSaved={id=>openSaved('scholarship',id)}
+        {familyView==='tracker'&&<FundingTracker journey={journey} onCompare={openExplore} workspace={w} onOpenSaved={id=>openSaved('scholarship',id)}
           onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={()=>openCatalogue('scholarships')}
           renderPreparation={renderPreparation} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>}
         {familyView==='matches'&&<PenReview matches onWriting={openExplore} onAsk={askAboutReview}
@@ -565,9 +570,9 @@ function WorkspaceShell() {
        page==='收藏'?<Saved workspace={w}
          comparisonFocus={savedComparison?{id:savedComparison,done:()=>setSavedComparison(null)}:undefined} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
-       page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
+       page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作',{draftId:null})} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange} leaveIntent={navigation.writingLeaveIntent}/>:
-       page==='申请' && applicationTab==='plan' ? <Plan workspace={w}
+       page==='申请' && applicationTab==='plan' ? <Plan workspace={w} journey={journey}
          onJourneySaved={() => {journey.refresh(); void w.refresh()}}
          onDeadlineConfirmed={refreshDeadlines} openApplication={id=>openApplication('records',id,{kind:'requirements'})} onExplore={openExplore}/> :
        page==='申请'?<Applications workspace={w} journey={journey} focus={navigation.applicationFocus} openDocuments={openDocuments} onSelectApplication={id=>changePage('申请',{applicationId:id,applicationTab:'records'})} openAssistant={openAssistant} openPlan={id=>openApplication('plan',id)} onExplore={openExplore}/>:

@@ -90,6 +90,9 @@ jobs:
             tests/home-current-work.browser.cjs tests/application-context.browser.cjs \
             tests/documents.browser.cjs tests/review-journeys.browser.cjs tests/saved-review.browser.cjs \
             tests/deadline-notifications.browser.cjs \
+            tests/catalogue-content.browser.cjs tests/navigation-catalogue.browser.cjs tests/public-names.browser.cjs \
+            tests/pen-layout.browser.cjs tests/pen-navigation.browser.cjs tests/review-mobile.browser.cjs \
+            tests/scholarship-handoff.browser.cjs tests/university-saves.browser.cjs \
             | tee "$RUNNER_TEMP/browser.tap"
           grep -Eq '^# tests [1-9][0-9]*$' "$RUNNER_TEMP/browser.tap"
           grep -Fxq '# skipped 0' "$RUNNER_TEMP/browser.tap"

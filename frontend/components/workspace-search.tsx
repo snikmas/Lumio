@@ -1,6 +1,7 @@
 'use client'
 
 import {useEffect, useRef, useState} from 'react'
+import {leadNames} from '@/lib/saved-search'
 import {ArrowRight, Search, X} from 'lucide-react'
 import {comparisonDetails, readComparisons} from '@/lib/funding-comparisons'
 import {ApiError} from '@/lib/workspace-api'
@@ -38,13 +39,12 @@ const places: [SearchDestination,string,string,...string[]][] = [
 async function readComparisonIndex() {
   const items = await readComparisons()
   return items.map(item => {
-    const {route, award} = item.snapshot
+    const {route} = item.snapshot
     const {title, awardTitle, version} = comparisonDetails(item)
-    const localAward = award?.linked && award.url === route.review?.awardUrl ? route.review.awardZh : undefined
     return {
       id: item.comparison_id,
       label: [route.university, title, awardTitle, version].filter(Boolean).join(' · '),
-      names: [item.comparison_id.slice(0,10), route.university, route.title, route.review?.alternateName, award?.title, localAward],
+      names: [item.comparison_id.slice(0,10), ...leadNames(item.snapshot)],
     }
   })
 }

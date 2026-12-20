@@ -27,9 +27,9 @@ export function comparisonDetails(item: SavedComparison) {
   const estimates = estimateNeedsReview ? (chinese ? '估算待复核' : 'Estimates need review')
     : estimate ? (chinese ? '含估算费用' : 'Includes estimates') : (chinese ? '未含估算费用' : 'No estimates')
   return {
-    title: chinese && route.review ? route.review.alternateName : route.title,
+    title: chinese && (route.review?.alternateName || route.titleZh) || route.title,
     awardTitle: chinese && award?.linked && route.review && award.url === route.review.awardUrl
-      ? route.review.awardZh : award?.title,
+      ? route.review.awardZh : (chinese ? award?.titleZh : award?.titleEn) || award?.title,
     version: [time, estimates, item.comparison_id.slice(0, 10)].join(' · '),
   }
 }
@@ -63,12 +63,13 @@ const homeDatesSchema = z.object({
   award: z.string().min(1).nullable(), admission: closeDate, funding: closeDate.nullable(),
   admission_clock: closingSchema.optional(), funding_clock: closingSchema.optional(),
   reviewed_award: z.boolean().optional(),
+  title_zh: z.string().min(1).optional(), award_zh: z.string().min(1).optional(),
   prerequisite: z.iso.date().optional(), deposit: z.iso.date().optional(),
   batches: z.array(z.iso.date()).max(24).nullable(), time_zone: z.literal('Asia/Shanghai').nullable(),
 }).refine(({admission, batches}) => !batches || batches.every((date, index) =>
   date <= admission && (!index || batches[index-1] < date)
-)).transform(({comparison_id, university, title, intake, award, admission, funding, batches, time_zone, admission_clock, funding_clock, reviewed_award, prerequisite, deposit}) => ({
-  comparison_id, university, title, intake,
+)).transform(({comparison_id, university, title, intake, title_zh, award_zh, award, admission, funding, batches, time_zone, admission_clock, funding_clock, reviewed_award, prerequisite, deposit}) => ({
+  comparison_id, university, title, intake, title_zh, award_zh,
   estimate: {prerequisite: prerequisite ?? '', deposit: deposit ?? ''},
   route: {deadline: admission, closing: admission_clock, review: batches ? {batches, timeZone: time_zone} : undefined},
   award: award ? {title: award, deadline: funding ?? '', closing: funding_clock, reviewed: reviewed_award === true} : null,
@@ -86,4 +87,11 @@ export function reopenComparison({snapshot}: SavedComparison, currency: string):
     route: estimate ? route : {...route, tuitionWithheld: true}, award, intake, programmeOffset,
     note: note ?? '', estimate: estimate ?? emptyEstimate(currency), estimateNeedsReview,
   }
+}
+
+export function comparisonDateLabel(item: SavedComparisonDates) {
+  const zh = currentLanguage() !== 'en'
+  const title = zh && item.title_zh || item.title
+  const award = zh && item.award_zh || item.award?.title
+  return [item.university, title, item.intake, award].filter(Boolean).join(' · ')
 }

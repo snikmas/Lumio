@@ -232,7 +232,9 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     setMenu(null)
     permissionTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : composer.current
     setPermission({key: contextKey, files: files.map(file => ({...file})),
-      text: w.assistantDraft.trim() ? w.assistantDraft : copy('Review the selected files.', '审阅所选文件。'),
+      text: w.assistantDraft.trim() ? w.assistantDraft : local
+        ? copy('Check whether text can be extracted.', '检查能否提取文字。')
+        : copy('Review the selected files.', '审阅所选文件。'),
       route, provider: local ? copy('Local sample', '本地示例') : model?.provider ?? '',
       model: local ? 'fixture' : model?.model ?? '', local})
   }
@@ -357,19 +359,28 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
       '请先读取确切的服务商和模型，再授权文件处理。已保留所选文件。')}</p>}
     {permission && <dialog ref={dialog} className={styles.permission} aria-labelledby="assistant-file-permission-title"
       onCancel={event => {event.preventDefault(); cancelPermission()}} onKeyDown={event => event.stopPropagation()}>
-      <h3 ref={permissionHeading} tabIndex={-1} id="assistant-file-permission-title">{copy('Let Wren read these files?', '允许小渡读取这些文件？')}</h3>
+      <h3 ref={permissionHeading} tabIndex={-1} id="assistant-file-permission-title">{permission.local
+        ? copy('Test text extraction on this device?', '允许在本机测试文字提取吗？')
+        : copy('Let Wren read these files?', '允许小渡读取这些文件？')}</h3>
+      {permission.local && <p>{copy(
+        'The offline demo only checks whether it can extract text. It cannot review the content or answer your question. Nothing goes to the cloud.',
+        '离线体验只能检查能否提取文字，无法审阅内容或回答你的问题。不会向云端发送任何内容。')}</p>}
       <p>{copy('Only for this message. Your application documents stay unchanged.', '仅用于本条消息。申请中的文档保持不变。')}</p>
       <ul className={styles.receipt}>{permission.files.map(file => <li key={`${file.document_id}:${file.version}`}>
         <FileText size={16} aria-hidden/><span>{file.name} · v{file.version}{file.temporary && copy(' · Use once', ' · 仅使用一次')}</span>
       </li>)}</ul>
       <dl className={styles.details}>
-        <dt>{copy('Provider', '服务商')}</dt><dd>{permission.provider}</dd>
-        <dt>{copy('Model', '模型')}</dt><dd>{permission.model}</dd>
-        <dt>{copy('Purpose', '用途')}</dt><dd>{permission.text.length <= 180 ? permission.text : <details className={styles.question}><summary>{copy('Review selected files · show full question', '审阅所选文件 · 查看完整问题')}</summary><p tabIndex={0}>{permission.text.trim() || copy('Review the selected files.', '审阅所选文件。')}</p></details>}</dd>
+        {!permission.local && <>
+          <dt>{copy('Provider', '服务商')}</dt><dd>{permission.provider}</dd>
+          <dt>{copy('Model', '模型')}</dt><dd>{permission.model}</dd>
+        </>}
+        <dt>{permission.local ? copy('Message', '消息') : copy('Purpose', '用途')}</dt>
+        <dd>{permission.text.length <= 180 ? permission.text : <details className={styles.question}>
+          <summary>{permission.local ? copy('Show full message', '查看完整消息') : copy('Review selected files · show full question', '审阅所选文件 · 查看完整问题')}</summary>
+          <p tabIndex={0}>{permission.text.trim()}</p>
+        </details>}</dd>
       </dl>
-      {permission.local
-        ? <p>{copy('One local sample review. Nothing goes to the cloud.', '仅进行一次本地示例审阅，不会向云端发送任何内容。')}</p>
-        : <>
+      {!permission.local && <>
           <p>{copy('Only extracted text and this question are sent. Filenames and original files are not sent. Conversation cloud permission is separate.',
             '仅发送提取的文字和本次问题，不发送文件名或原件。对话的云端授权单独处理。')}</p>
           <p>{copy('One review. Lumio won’t retry. The provider may retry the connection during that request.',
@@ -377,10 +388,14 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
         </>}
       {hasTemporary && <p>{copy('Going back drops one-use files. After approval, temporary copies are released when the request ends. If interrupted, check the receipt before attaching again.',
         '返回会移除一次性文件。授权后，请求结束时会释放临时副本。若中断，请在重新添加文件前核对回执。')}</p>}
+      {permission.local ? <p>{copy(
+        'Your message and the result stay in this chat. Saved originals and your permission record stay on this device. Backups may retain copies.',
+        '消息和检查结果保留在本对话中。已保存的原件和授权记录保留在本机，备份也可能保留副本。')}</p> : <>
       <p>{copy('Your question and reply stay in this chat. Saved originals and consent records stay local. Backups may retain copies. Closing or stopping cannot recall text already sent. This grants no access for later messages.',
         '问题和回复保存在本对话中。已保存的原件和授权记录保留在本机，备份也可能保留副本。关闭或停止无法收回已经发送的文字。此授权不适用于后续消息。')}</p>
       <p>{copy('This review uses only your current question and the selected file text. Earlier messages and the selected application are not included.',
         '此次审阅仅使用当前问题和所选文件的文字，不包含历史消息或已选申请的信息。')}</p>
+      </>}
       <div className={styles.confirmActions}>
         <button type="button" className={styles.textButton} onClick={cancelPermission}>{copy('Go back', '返回')}</button>
         <button type="button" className={styles.allow} disabled={locked || !permissionCurrent} onClick={() => {

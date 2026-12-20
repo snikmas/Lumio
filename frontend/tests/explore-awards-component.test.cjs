@@ -10,14 +10,14 @@ const bundle = browserBundle(`
   const {PenScholarships} = require('../components/pen-scholarships.tsx')
   const {useCatalogueLocation} = require('../lib/use-catalogue-location.ts')
   const root = createRoot(document.getElementById('root'))
-  function App({items, entries}) {
-    const [view, setView] = React.useState({country:'', scholarshipQuery:'', offset:0})
+  function App({items, entries, amountCount}) {
+    const [view, setView] = React.useState({country:'', degree:'', query:'', scholarshipQuery:'', offset:0})
     window.view = view
     return React.createElement(PenScholarships, {
       view, update: patch => setView(previous => ({...previous,...patch})),
       onFilters: params => {window.params = Object.fromEntries(new URLSearchParams(params))},
       onOpen: id => {window.opened = id},
-      items, entries, total: items.length,
+      items, entries, amountCount, total: items.length,
       countries: ['Canada', 'China', 'Germany'],
       intent: {degree: 'bachelor', country: 'China', countries: ['China','Canada']},
       saved: () => undefined, savedItems: [], loading: false, error: false,
@@ -51,13 +51,14 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.goto('https://award-test.example.invalid/')
       await page.addScriptTag({content:bundle.script})
       await page.evaluate(() => window.mount({
+        amountCount: 1,
         items: [
-          {id:'one', title:'Travel award', country:'Canada', opportunity_id:'travel'},
+          {id:'one', title:'Travel award', country:'Canada', opportunity_id:'travel', indexed_amount:true},
           {id:'two', title:'Fee waiver', country:'China', opportunity_id:'waiver', application_process:'application', scope_levels:['bachelor']},
           {id:'three', title:'Visiting award', country:'China', applicant_scope:'exchange_only',award_level:'postgraduate'},
         ],
         entries: [
-          {opportunity_id:'travel', scholarship:{benefits:[{money:{amount:'10949.25',currency:'CAD'}}]}},
+          {opportunity_id:'travel', scholarship:{benefits:[{period:'once',money:{amount:'10949.25',currency:'CAD'}}]}},
           {opportunity_id:'waiver', scholarship:{benefits:[{tuition_percent:'45'}]}},
         ],
       }))
@@ -98,13 +99,16 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.waitForFunction(() => window.view.country === 'Canada')
       await page.getByRole('searchbox',{name:'Search scholarships'}).fill('Vancouver')
       await page.getByText('Advanced filters',{exact:true}).click()
-      await page.getByRole('checkbox',{name:'Indexed amount with currency'}).check()
+      await page.getByRole('checkbox',{name:'Indexed amount with currency (1)'}).check()
       await page.waitForFunction(() => window.params.award_amount === 'true')
-      await page.evaluate(() => window.mount({items:[], entries:[]}))
+      await page.evaluate(() => window.mount({items:[], entries:[], amountCount:0}))
       await page.getByText(/search programmes first/).waitFor()
       assert.equal(await unknown.count(),0)
       await page.getByRole('button',{name:'Include awards without an indexed amount'}).click()
       await page.waitForFunction(() => !window.params.award_amount)
+      await page.getByText(/0 awards with comparable amounts/).waitFor()
+      assert.equal(await page.getByRole('checkbox',{name:/Indexed amount/}).count(),0)
+      assert.equal(await page.locator('option[value="amount"]').count(),0)
       assert.equal(await page.evaluate(() => window.view.country), 'Canada')
       assert.equal(await page.evaluate(() => window.view.scholarshipQuery), 'Vancouver')
       await page.setViewportSize({width:390,height:844})
@@ -130,7 +134,8 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.getByText('未注明的学位层次和申请方式仍待核实。',{exact:true}).waitFor()
       assert.equal(await rows.getByText(/层次待核实|申请方式未确认/).count(),0)
       for (const name of ['Travel award', 'Fee waiver', 'Visiting award']) {
-        assert.equal(await rows.getByRole('button',{name:name+'详情',exact:true}).count(),1)
+        assert.equal(await rows.getByRole('button',{name,exact:true}).count(),1)
+        assert.equal(await rows.getByRole('button',{name:name+'详情',exact:true}).count(),0)
       }
       assert.match(await rows.nth(1).innerText(),/需单独申请/)
       assert.match(await rows.nth(1).innerText(),/本科/)

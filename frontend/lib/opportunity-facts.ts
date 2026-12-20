@@ -32,6 +32,12 @@ export function opportunityValue(item: Opportunity) {
   return [...new Set(fees)].join(' / ') || copy('Tuition unverified', '学费待核实')
 }
 
+export function originalBenefit(item: Opportunity) {
+  if (item.kind !== 'scholarship') return ''
+  const original = item.scholarship?.benefits.map(benefit => benefit.description).join(' / ') ?? ''
+  return original === opportunityValue(item) ? '' : original
+}
+
 export function savedSourceWarning(saved?: SavedItem) {
   if (saved?.current === null) return copy('Saved copy only. Check the official source for current terms and dates.',
     '仅显示收藏时的记录。请查看官网，核实最新条款和日期。')

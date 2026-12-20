@@ -65,7 +65,7 @@ function pagedResponse(params){
 }
 
 async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,profileData=profile,
-  copies=saved?[item]:[],delayComparisons=false,retained=false,failedBookmarks=false},run) {
+  copies=saved?[item]:[],listings=options,expectedWrites=[],delayComparisons=false,retained=false,failedBookmarks=false},run) {
   const browser=await chromium.launch({headless:true})
   let release
   const gate=new Promise(resolve=>{release=resolve})
@@ -78,7 +78,7 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
     await page.addInitScript(value=>{
       if(location.origin==='https://example.invalid')localStorage.setItem('lumio-language',value)
     },lang)
-    let unavailable=false
+    let unavailable=false,comparisonReads=0
     await page.route('**/*',async route=>{
       const request=route.request(),url=new URL(request.url()),p=url.pathname
       const ok=data=>route.fulfill({json:{ok:true,data}})
@@ -93,6 +93,7 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
         return ok([{opportunity_id:snapshot.opportunity_id,snapshot,current:null,note:'',revision:1,status:'unavailable',stale:true}])
       }
       if(p==='/api/funding-comparisons'){
+        comparisonReads++
         if(delayComparisons)await gate
         if(unavailable)return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable'}}})
         return ok(copies)
@@ -102,11 +103,12 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
         award:snapshot.award?.title??null,admission:snapshot.route.deadline,funding:snapshot.award?.deadline??null,
         batches:snapshot.route.review?.batches??null,time_zone:snapshot.route.review?.timeZone??null,
         admission_clock:snapshot.route.closing,funding_clock:snapshot.award?.closing,
+        prerequisite:snapshot.estimate?.prerequisite||undefined,deposit:snapshot.estimate?.deposit||undefined,
       })))
       if(paged&&p==='/api/catalogue/explore')return ok(pagedResponse(url.searchParams))
       if(paged&&p==='/api/profile')return ok({...profile,fields:{...profile.fields,degree_goal:'bachelor'}})
       if(p==='/api/catalogue/explore'&&url.searchParams.get('tab')==='universities')return ok({
-        items:options,total:2,offset:0,limit:100,facets:{degrees:['bachelor'],subjects:[]}})
+        items:listings,total:listings.length,offset:0,limit:100,facets:{degrees:['bachelor'],subjects:[]}})
       if(p==='/api/profile'&&saved){if(delay)await gate;return ok(profileData)}
       if(p==='/api/assessments')return ok({entries:[],total_count:0,next_offset:null})
       if(p.startsWith('/api/'))return fixture.handle(route)
@@ -121,15 +123,71 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
     await mount(hash)
     const button=name=>page.getByRole('button',{name,exact:true})
     const input=name=>page.getByLabel(name,{exact:true})
-    await run({page,button,input,mount,release,fail:value=>{unavailable=value}})
+    await run({page,button,input,mount,release,fail:value=>{unavailable=value},comparisonReads:()=>comparisonReads})
     assert.deepEqual(fixture.unexpected,[])
     assert.deepEqual(errors,[])
-    assert.deepEqual(writes,[])
+    assert.deepEqual(writes,expectedWrites)
   } finally {release();await browser.close()}
 }
 
 for(const [lang,width] of [['en',1440],['zh-CN',390]]){
   const en=lang==='en'
+  test('Workspace search opens each saved comparison without indexing costs or notes in '+lang,async()=>{
+    const copies=[item,{...item,comparison_id:'b'.repeat(64)}]
+    await scenario({lang,width,hash:'#home',copies,delayComparisons:true},async({page,release,fail,comparisonReads,mount})=>{
+      await page.locator('#workspace-navigation').waitFor({state:'attached'})
+      assert.equal(comparisonReads(),0)
+      const dialog=page.getByRole('dialog',{name:en?'Search workspace':'搜索工作台'})
+      const search=dialog.getByRole('textbox')
+      const results=dialog.getByRole('button',{name:en?/^Saved comparison ·/:/^已保存的比较 ·/})
+      await page.keyboard.press('Control+k')
+      await search.fill('East College')
+      await dialog.getByRole('status').waitFor()
+      fail(true)
+      release()
+      await dialog.getByRole('alert').waitFor()
+      fail(false)
+      await dialog.getByRole('button',{name:en?'Retry':'重试'}).click()
+      await results.first().waitFor()
+      assert.equal(comparisonReads(),2)
+      assert.equal(await results.count(),2)
+      assert.doesNotMatch(await dialog.innerText(),/Local only|33,?600|26,?000/)
+      for(const width of [320,1440]){
+        await page.setViewportSize({width,height:820})
+        assert.ok(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth+1))
+      }
+      await page.setViewportSize({width,height:820})
+      await search.fill(copies[1].comparison_id.slice(0,10))
+      assert.equal(await results.count(),1)
+      assert.match(await results.first().innerText(),/bbbbbbbbbb/)
+      for(const term of ['Local only','33600','26000']){
+        await search.fill(term)
+        assert.equal(await results.count(),0)
+      }
+      for(const term of ['sCiEnCe','计算机科学','Full tuition','全免学费']){
+        await search.fill(term)
+        assert.equal(await results.count(),2)
+      }
+      assert.equal(comparisonReads(),2)
+      for(const copy of copies.toReversed()){
+        await results.filter({hasText:copy.comparison_id.slice(0,10)}).click()
+        await dialog.waitFor({state:'hidden'})
+        const target=page.locator('#saved-comparison-'+copy.comparison_id+':focus')
+        await target.waitFor()
+        assert.ok(await target.evaluate(node=>node.getBoundingClientRect().top<window.innerHeight))
+        await page.keyboard.press('Control+k')
+        await search.fill('East College')
+      }
+      await page.keyboard.press('Escape')
+      await mount('#saved')
+      await page.locator('#saved-comparison-'+item.comparison_id).waitFor()
+      await page.keyboard.press('Control+k')
+      await search.fill('East College')
+      await results.nth(1).waitFor()
+      await search.press('Enter')
+      await page.locator('#saved-comparison-'+item.comparison_id+':focus').waitFor()
+    })
+  })
   test('Explore announces settled pages and removes profile filters in '+lang,async()=>{
     await scenario({lang,width:en?320:390,hash:'#explore/scholarships',paged:true},async({page,button,input,mount})=>{
       const panel=page.locator('#explore-tab-panel')
@@ -384,7 +442,7 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]])test('Home and Saved agree
   const en=lang==='en'
   await scenario({lang,width,saved:true,copies:[copy]},async({page,button})=>{
     const expired=en?/07:59 Asia\/Shanghai · Date passed/:/07:59 Asia\/Shanghai · 日期已过/
-    const future=en?/Next.*Funding closes.*08:30 Asia\/Shanghai/:/下一步.*资助申请截止.*08:30 Asia\/Shanghai/
+    const future=en?/Next.*Funding closes.*08:30 Asia\/Shanghai/:/下一个已公布的截止日期.*资助申请截止.*08:30 Asia\/Shanghai/
     for(const target of ['home','saved']){
       if(target==='saved')await button(en?'Check sources in Saved':'在收藏中核实来源').click()
       await page.getByText(expired).waitFor()
@@ -420,3 +478,180 @@ for (const lang of ['en','zh-CN'])test('a separate award cannot inherit the revi
   const timing=leadTiming({...saved,estimate:{...saved.estimate,deposit:'2027-01-15'}},local)
   assert.ok(timing.elapsed.some(event=>event.kind==='deposit'))
 })
+
+for (const [lang,width] of [['en',1440],['zh-CN',320]]) {
+  const en=lang==='en'
+  const personal=structuredClone(item)
+  const plan=personal.snapshot.estimate
+  Object.assign(plan,{prerequisite:'2027-01-10',deposit:'2027-01-12',decision:'2027-03-10',payment:'2027-04-10',upfront:'3000'})
+  personal.snapshot.award.deadline='2027-02-01'
+  personal.snapshot.route.review.terms='Refund requires registration.'
+  personal.snapshot.route.review.termsZh='报到后方可退还。'
+  const first=en?/Next personal task.*Test or nomination due.*2027-01-10/:/下一项个人任务.*考试或提名截止日.*2027-01-10/
+  const published=en?/Next published deadline.*Funding closes.*2027-02-01/:/下一个已公布的截止日期.*资助申请截止.*2027-02-01/
+  test('personal tasks take priority across Home, Saved and Reopen in '+lang,async()=>{
+    const other=structuredClone(item)
+    other.comparison_id='b'.repeat(64)
+    other.snapshot.award.deadline='2027-01-15'
+    await scenario({lang,width,saved:true,copies:[other,personal]},async({page,button})=>{
+      await page.getByText(first).waitFor()
+      await page.getByText(published).waitFor()
+      assert.doesNotMatch(await page.locator('main').innerText(),/Local only|CNY 3,000/)
+      await button(en?'Check sources in Saved':'在收藏中核实来源').click()
+      await page.getByText(first).waitFor()
+      await page.getByText(published).waitFor()
+      await button(en?'Reopen comparison':'重新打开比较').nth(1).click()
+      await page.getByText(en?/First due.*Test or nomination.*2027-01-10/:/最早到期.*考试或提名.*2027-01-10/).waitFor()
+      await page.getByText(en?/Upfront.*CNY 3,000/:/预付.*CNY 3,000/).waitFor()
+    })
+  })
+
+  test('one version can share dates separately from estimates and private notes in '+lang,async()=>{
+    await scenario({lang,width,hash:'#saved',copies:[personal]},async({page,button})=>{
+      const dialog=page.getByRole('dialog')
+      const download=async trigger=>{
+        const [file]=await Promise.all([page.waitForEvent('download'),trigger.click()])
+        return readFile(await file.path(),'utf8')
+      }
+      const privateFields=[plan.prerequisite,plan.deposit,plan.decision,plan.payment,'CNY 3,000']
+      const csv=await download(button(en?'Export list':'导出列表'))
+      for(const field of [...privateFields,'Local only','33,600'])assert.ok(!csv.includes(field),field)
+      await button(en?'Family preview':'家庭对比预览').click()
+      const version=dialog.getByRole('checkbox',{name:/East College/})
+      await version.check()
+      assert.match(await dialog.innerText(),en?/2027\/2028.*\n.*Includes estimates/:/2027\/2028.*\n.*含估算费用/)
+      const timing=dialog.getByRole('checkbox',{name:en?/personal dates/:/个人计划日期/})
+      const costs=dialog.getByRole('checkbox',{name:en?/Include my first-year/:/加入我的首年/})
+      for(const [withTiming,withCosts] of [[false,false],[true,false],[false,true],[true,true]]){
+        assert.equal(await timing.isChecked(),false)
+        assert.equal(await costs.isChecked(),false)
+        if(withTiming)await timing.check()
+        if(withCosts)await costs.check()
+        await button(en?'Preview one version':'预览一个版本').click()
+        const file=await download(button(en?'Download this comparison':'下载此对比'))
+        assert.equal(file,await dialog.locator('article').innerText())
+        assert.ok(file.includes('2027-02-01'))
+        assert.doesNotMatch(file,/Local only/)
+        for(const field of privateFields)assert.equal(file.split(field).length-1,Number(withTiming),field)
+        assert.equal(file.includes('33,600'),withCosts)
+        assert.ok(await dialog.evaluate(node=>node.scrollWidth<=node.clientWidth+1))
+        await button(en?'Edit selection':'更改选择').click()
+        await version.uncheck()
+        await version.check()
+      }
+    })
+  })
+
+  test('explicit programme and award bookmarks remain active without automatic watches in '+lang,async()=>{
+    const card={university:F.institution,programme_contributed_match:false,matching_programmes:[],matching_programme_count:0}
+    const entries=[F.degree,F.award]
+    const [route]=routeChoices(universityCards([card],entries),entries,['master'],'2027-01-01')
+    const lead=startLead(route,'GBP')
+    const linked=workspaceSnapshot(lead,{openQuestions:['Eligibility?'],nextCheck:'Check admission'},false,false).data
+    assert.equal(linked.award.id,F.award.opportunity_id)
+    const copies=['a','b'].map(id=>({...item,snapshot:linked,comparison_id:id.repeat(64)}))
+    const expectedWrites=entries.map(entry=>'/api/saved/'+entry.opportunity_id)
+    await scenario({lang,width,hash:'#saved',copies,expectedWrites},async({page,button,mount})=>{
+      for(const [action,active] of [[en?'Bookmark programme':'收藏项目',en?'Programme bookmarked':'已收藏项目'],
+        [en?'Bookmark award':'收藏奖学金',en?'Award bookmarked':'已收藏奖学金']]){
+        await button(action).first().click()
+        await button(active).nth(1).waitFor()
+        assert.equal(await button(action).count(),0)
+        assert.equal(await button(active).first().isDisabled(),true)
+        await mount('#saved')
+        await button(active).nth(1).waitFor()
+      }
+      assert.equal(await page.getByText(en?/Personal reminder ·/:/个人提醒 ·/).count(),0)
+    })
+  })
+
+  test('batch reminder is private, persists on Home and can be removed in '+lang,async()=>{
+    await scenario({lang,width,hash:'#saved',copies:[item]},async({page,button,input,mount})=>{
+      const active=page.getByText(en?/Personal reminder · Today · 2027-01-01/:/个人提醒 · 今天 · 2027-01-01/)
+      await page.getByText(en?'Remind me to verify the batch':'提醒我核实申请批次').click()
+      const date=input(en?'Personal reminder date':'个人提醒日期')
+      await date.fill('2026-12-30')
+      const save=button(en?'Set reminder':'设置提醒')
+      assert.ok(await save.isDisabled())
+      await date.fill('2027-01-01')
+      await page.evaluate(()=>{
+        const put=Storage.prototype.setItem
+        Storage.prototype.setItem=function(key,value){
+          if(!key.startsWith('lumio.batch-check.'))return put.call(this,key,value)
+          Storage.prototype.setItem=put
+          throw new DOMException('No space','QuotaExceededError')
+        }
+      })
+      await save.click()
+      await page.getByRole('alert').filter({hasText:en?/Could not update the reminder/:/提醒更新失败/}).waitFor()
+      assert.equal(await date.inputValue(),'2027-01-01')
+      assert.equal(await active.count(),0)
+      await save.click()
+      await active.waitFor()
+      await mount('')
+      await active.waitFor()
+      await page.getByText(en?'No application deadlines or follow-ups recorded.':'暂无申请截止日期或跟进记录。',{exact:true}).waitFor()
+      await page.getByText(en?/Next published deadline.*2027-02-28/:/下一个已公布的截止日期.*2027-02-28/).waitFor()
+      await button(en?'Review reminders in Saved':'在收藏中查看提醒').click()
+      await active.waitFor()
+      await button(en?'Remove reminder':'移除提醒').click()
+      await active.waitFor({state:'detached'})
+      await mount('')
+      await button(en?'Check sources in Saved':'在收藏中核实来源').waitFor()
+      assert.equal(await active.count(),0)
+    })
+  })
+}
+
+for (const [lang,width] of [['en',320],['zh-CN',1440]]) {
+  const en=lang==='en'
+  test('listed fees require confirmation and split annual costs from cash upfront in '+lang,async()=>{
+    const listings=structuredClone(options)
+    const annual=listings[0].matching_programmes[1].tuition_waiver
+    annual.annual_tuition_cny=25000
+    annual.fees={annual_insurance_cny:[800,1800],annual_triple_room_cny:5400,
+      application_cny:600,self_funded_application_cny:600,refundable_deposit_cny:3000}
+    listings[1].matching_programmes[1].tuition_waiver.fees={
+      annual_insurance_cny:[1000],monthly_room_cny:[800,1000],application_cny:600,self_funded_application_cny:500}
+    await scenario({lang,width,listings},async({page,button,input})=>{
+      await button(en?'I need a scholarship':'我需要奖学金').click()
+      await input(en?'Degree for funding comparison':'资助比较的学位').selectOption('bachelor')
+      await input(en?'Subject or programme name':'专业或项目名称').fill('computer science')
+      await input(en?'Maximum out of pocket':'自付上限').fill('30000')
+      await button(en?'Compare matching routes':'对比匹配方案').click()
+      const shortcuts=page.getByText(en?'Use listed fees':'采用已公布的费用',{exact:true})
+      const room=page.getByRole('combobox',{name:en?'Accommodation':'住宿选择'})
+      const housing=input(en?'Housing':'住宿')
+      const choose=(english,chinese)=>button(en?'Use · '+english:'采用 · '+chinese)
+      await shortcuts.click()
+      assert.equal(await housing.inputValue(),'')
+      await room.selectOption('triple')
+      assert.equal(await housing.inputValue(),'')
+      await choose('Housing · CNY 5,400','住宿费 · CNY 5,400').click()
+      await choose('Annual insurance · CNY 800','年度保险费 · CNY 800').click()
+      await choose('Application fee · CNY 600','申请费 · CNY 600').click()
+      await choose('Deposit as upfront cash · CNY 3,000','押金计入预付款 · CNY 3,000').click()
+      const card=page.locator('section[data-active=true]')
+      assert.match(await card.innerText(),en?/At least CNY 1,800 over without funding/:/无资助时至少超出预算 CNY 1,800/)
+      assert.match(await card.innerText(),en?/Cost if awarded still unclear/:/获奖后费用仍待核实/)
+      assert.match(await card.innerText(),en?/At least CNY 6,800/:/至少 CNY 6,800/)
+      await input(en?'Food':'餐费').fill('18000')
+      await input(en?'Travel':'交通').fill('3000')
+      assert.deepEqual(await card.locator('dd').allTextContents(),['CNY 52,800','CNY 27,800'])
+      assert.match(await card.innerText(),en?/Upfront · CNY 3,000/:/预付 · CNY 3,000/)
+      const other=page.locator('section[data-active=false]')
+      await other.getByRole('button',{name:en?'Edit costs':'编辑费用'}).click()
+      await shortcuts.click()
+      await room.selectOption('800')
+      const monthly=choose('Housing · CNY 9,600','住宿费 · CNY 9,600')
+      assert.equal(await monthly.count(),0)
+      await page.getByRole('combobox',{name:en?'Billable months':'收费月数'}).selectOption('12')
+      assert.equal(await housing.inputValue(),'')
+      await monthly.click()
+      await choose('Annual insurance · CNY 1,000','年度保险费 · CNY 1,000').click()
+      assert.equal(await housing.inputValue(),'9600')
+      assert.equal(await input(en?'Insurance':'保险').inputValue(),'1000')
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    })
+  })
+}

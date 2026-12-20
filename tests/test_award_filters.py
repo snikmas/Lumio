@@ -169,3 +169,43 @@ def test_institution_alias_does_not_match_architecture() -> None:
         assert result["items"][0]["university"]["name"] == "Harbin Institute of Technology"
         assert result["items"][0]["programme_contributed_match"] is False
     assert explore(service, tab="universities", query="architecture")["total"] > 1
+
+
+def test_amount_count_covers_all_matches_without_guessing_partial_or_tiered_awards() -> None:
+    from study_abroad.domain.models import EvidenceState, Money, ScholarshipBenefit
+
+    awards = [item for item in entries() if item.kind == "scholarship"]
+    assert len(awards) == 25
+    catalogue = DiscoveryService(None, catalogue=awards, university_profiles=[])
+    result = explore(catalogue, tab="scholarships", limit=1)
+    assert result["total"] == 25
+    assert result["facets"]["indexed_amount_count"] == 0
+    cash = ScholarshipBenefit(
+        description="Fixed grant", money=Money(amount="250", currency="GBP"), period="once"
+    )
+    for index, item in enumerate(awards[:5]):
+        item = item.model_copy(deep=True)
+        award = item.scholarship
+        assert award
+        award.benefits = [cash]
+        if index == 0:
+            award.benefits = [cash, cash.model_copy(update={"description": "Second tier"})]
+        elif index == 1:
+            award.benefits = [cash.model_copy(update={"period": None})]
+        elif index == 2:
+            award.evidence_state = EvidenceState.UNCERTAIN
+        else:
+            award.evidence_state = EvidenceState.SUPPORTED
+        awards[index] = item
+    catalogue = DiscoveryService(None, catalogue=awards, university_profiles=[])
+    page = explore(catalogue, tab="scholarships", limit=1)
+    assert page["facets"]["indexed_amount_count"] == 2
+    assert page["total"] == 25
+    filtered = explore(
+        catalogue, tab="scholarships", award_filters=AwardFilters(stated_amount=True, sort="amount")
+    )
+    assert filtered["total"] == 2
+    assert all(item["indexed_amount"] for item in filtered["items"])
+    assert {row["opportunity_id"] for row in filtered["items"]} == {
+        str(item.opportunity_id) for item in awards[3:5]
+    }

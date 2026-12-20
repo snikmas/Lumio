@@ -1,6 +1,7 @@
 'use client'
 
 import {contentText, publicHttps, readableLabel, scholarshipCallState, type ContentStatus, type ReviewedValue, type ScholarshipContext, type ScholarshipDetail} from '../lib/catalogue-content'
+import {scholarshipScopeCopy, scholarshipSourceState} from '../lib/scholarship-copy'
 import {AcademicName} from '@/lib/academic-names'
 import {currentLanguage} from '@/lib/language'
 import {useChineseText} from '@/lib/chinese-display'
@@ -18,6 +19,8 @@ export function exchangeOnlyNotice() {
 }
 
 const factLabels: Record<string, string> = {
+  application_open: '开放申请日期', application_deadline: '申请截止日期',
+  application_open_iso: '开放申请日期', application_deadline_iso: '申请截止日期',
   eligibility: '申请资格', nationality: '国籍要求', age: '年龄要求', requirements: '申请要求', route: '申请途径',
   routes: '申请途径', applicant_scope: '申请人范围', excluded_applicants: '不适用申请人', benefit: '资助内容',
   benefits: '资助内容', amount: '金额', currency: '币种', period: '周期', caveat: '限制说明', scope: '适用范围',
@@ -41,16 +44,26 @@ export function SourceText({value}: {value: string}) {
   </>
 }
 
-function SourceStatus({status}: {status: string}) {
-  const label = readableLabel(status)
-  if (currentLanguage() === 'en') return label
-  const known: Record<string, string> = {
-    'Published deadline not passed open status not independently confirmed': '公布的截止日期尚未到，是否开放申请仍待核实',
-    'Historical closed call': '往期申请已截止',
-    'Past call': '往期申请',
-    'Overview': '概览，尚未核实本轮申请状态',
+function SourceScope({scope}: {scope: string}) {
+  return scholarshipScopeCopy(scope) ?? <SourceText value={scope}/>
+}
+
+const publishedDate = new Intl.DateTimeFormat('en-GB', {dateStyle: 'long', timeZone: 'UTC'})
+
+function reviewedFacts(detail: ScholarshipDetail | null | undefined, scope: string | null | undefined) {
+  const facts = {...detail?.reviewed_facts}
+  delete facts.call_status
+  if (facts.scope === scope || facts.scope === detail?.scope_note) delete facts.scope
+  else if (typeof facts.scope === 'string') facts.scope = scholarshipScopeCopy(facts.scope) ?? facts.scope
+  for (const field of ['application_open', 'application_deadline']) {
+    const iso = facts[field + '_iso']
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) continue
+    const date = Date.parse(iso)
+    if (facts[field] && (!Number.isFinite(date) || publishedDate.format(date) !== facts[field])) continue
+    if (currentLanguage() !== 'en' || !facts[field]) facts[field] = iso
+    delete facts[field + '_iso']
   }
-  return known[label] ?? <SourceText value={label}/>
+  return Object.entries(facts)
 }
 
 function ReviewedFact({value}: {value: ReviewedValue}) {
@@ -81,22 +94,25 @@ export function ScholarshipSummary({detail, context, closesOn}: ContentProps) {
   const scope = context?.scope_note ?? detail?.scope_note
   const checked = context?.checked_on ?? detail?.checked_on
   const state = scholarshipCallState(status ?? undefined, closesOn)
+  const scopeText = scope && scholarshipScopeCopy(scope)
   const label = state === 'closed' ? contentText('Closed call', '申请已截止') : state === 'historical' ? contentText('Historical information · not a current open call', '往期资料 · 非当前开放申请') : contentText('Current application round not verified', '当前申请轮次待核实')
   return <div>
-    <p><strong>{label}</strong></p>
-    {scope && (/agent source-reader|985\/211|positive funding-detail|calendar contents hierarchy/i.test(scope)
+    {status !== 'published_deadline_not_passed_open_status_not_independently_confirmed' &&
+      <p><strong>{label}</strong></p>}
+    {scopeText ? <p>{scopeText}</p> : scope && (/agent source-reader|985\/211|positive funding-detail|calendar contents hierarchy/i.test(scope)
       ? <details><summary>{contentText('Source scope', '来源范围')}</summary><p><SourceText value={scope}/></p></details>
       : <p><SourceText value={scope}/></p>)}
-    {status && <p className={styles.note}>{contentText('Source status', '来源状态')}: <SourceStatus status={status}/></p>}
+    {status && <p className={styles.note}>{contentText('Source status', '来源状态')}: {scholarshipSourceState(status, state === 'closed')}</p>}
     {checked && <p className={styles.note}>{contentText('Listing checked', '奖项条目核对日期')}: {checked}</p>}
   </div>
 }
 
 export function ScholarshipContent({detail, context, closesOn, detailsStatus}: ContentProps) {
   const scope = context?.scope_note ?? detail?.scope_note
-  const facts = Object.entries(detail?.reviewed_facts ?? {}).filter(([key, value]) => key !== 'call_status' && !(key === 'scope' && value === scope))
+  const facts = reviewedFacts(detail, scope)
   const prominent = facts.filter(([key]) => /^(eligibility|nationality|age|requirements|route|applicant_scope|excluded_applicants)$/.test(key))
   const remaining = facts.filter(([key]) => !prominent.some(([primary]) => primary === key))
+  const datesOnly = facts.length > 0 && facts.every(([key]) => /^application_(open|deadline)(_iso)?$/.test(key))
   const sources = detail ? [...new Map([
     {url: detail.url, checked_on: detail.checked_on},
     {url: detail.source_url, checked_on: detail.checked_on},
@@ -106,10 +122,11 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
     <ScholarshipSummary detail={detail} context={context} closesOn={closesOn}/>
     {detail ? <>
       {detail.published_title_years.length > 0 && <p className={styles.note}>{contentText('Published title years', '标题所载年份')}: {detail.published_title_years.join(' / ')}</p>}
-      {detail.scope_note !== (context?.scope_note ?? detail.scope_note) && <p>{contentText('Detail source scope', '详情来源范围')}: <SourceText value={detail.scope_note}/></p>}
-      {detail.call_status !== (context?.call_status ?? detail.call_status) && <p className={styles.note}>{contentText('Detail source status', '详情来源状态')}: <SourceStatus status={detail.call_status}/></p>}
+      {detail.scope_note !== (context?.scope_note ?? detail.scope_note) && <p>{contentText('Detail source scope', '详情来源范围')}: <SourceScope scope={detail.scope_note}/></p>}
+      {detail.call_status !== (context?.call_status ?? detail.call_status) && <p className={styles.note}>{contentText('Detail source status', '详情来源状态')}: {scholarshipSourceState(detail.call_status, scholarshipCallState(detail.call_status, closesOn) === 'closed')}</p>}
       {prominent.length > 0 && <dl className={styles.reviewed}>{prominent.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value}/></dd></div>)}</dl>}
-      {remaining.length > 0 ? <details><summary>{contentText('Benefits, eligibility and application details', '资助、资格与申请说明')}</summary>
+      {remaining.length > 0 ? <details><summary>{datesOnly ? contentText('Application dates', '申请日期')
+        : contentText('Benefits, eligibility and application details', '资助、资格与申请说明')}</summary>
         <dl className={styles.reviewed}>{remaining.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value}/></dd></div>)}</dl>
       </details> : !prominent.length && <p>{contentText('Benefits and eligibility have not yet been verified. This does not mean no award is available.', '资助与资格尚待核实，不代表没有奖学金。')}</p>}
       <details className={styles.sources}><summary>{contentText('Award sources and checked dates', '奖项来源与核对日期')}</summary>

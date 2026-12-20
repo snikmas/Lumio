@@ -271,7 +271,7 @@ export function DestinationPicker({value, legacy, onChange}: {
   </div>
 }
 
-export function IntakePicker({value, onChange, error}: {value: IntakeEdit; onChange: (value: IntakeEdit) => void; error?: string}) {
+export function IntakePicker({value, onChange, error, previous}: {value: IntakeEdit; previous?: string; onChange: (value: IntakeEdit) => void; error?: string}) {
   const id = useId()
   const withYear = value.kind !== '' && value.kind !== 'undecided'
   const preview = intakePreview(value)
@@ -282,7 +282,9 @@ export function IntakePicker({value, onChange, error}: {value: IntakeEdit; onCha
         ? {...emptyIntake, kind, year: value.year, term: kind === 'term' ? value.term : emptyIntake.term, month: kind === 'month' ? value.month : emptyIntake.month}
         : {...emptyIntake, kind})
     }}>
-      <option value="">{t("未填写")}</option><option value="undecided">{t("尚未确定")}</option><option value="year">{t("年份")}</option>
+      <option value="">{previous
+        ? currentLanguage() === 'en' ? `Keep saved intake · ${previous}` : `保留已保存的入学时间 · ${previous}`
+        : t("未填写")}</option><option value="undecided">{t("尚未确定")}</option><option value="year">{t("年份")}</option>
       <option value="term">{t("季节")}</option><option value="month">{t("月份")}</option><option value="academic_year">{t("学年")}</option>
     </select></label>
     {withYear && <div className={styles.intakeParts}>

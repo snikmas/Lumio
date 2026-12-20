@@ -7,11 +7,13 @@ import CompanionArt from './companion-art'
 import {QuickTour,useQuickTour} from './first-visit-tour'
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {useAcademicLabel,useApplicationLabel} from '@/lib/academic-names'
+import {sourceTime} from '@/lib/deadline-display'
 import {currentLanguage} from '@/lib/language'
 import type {HomeJourney} from '@/lib/home-journey'
 import type {WorkspacePage} from '@/lib/use-workspace-navigation'
 import {startUniversityBrowse,type SavedKind} from '@/lib/catalogue-view-state'
 import {catalogueClosings,cataloguePassed,compareCatalogueDates,savedOpportunity,type SavedItem} from '@/lib/catalogue'
+import {readSourceCounts} from '@/lib/source-bookmarks'
 import {SOURCE_STATUS_REFRESH_MS,useCatalogueRead,useSavedReads} from '@/lib/use-catalogue'
 import {confirmedDeadline,homeDates,homeNextAction,homeSubmission} from '@/lib/home-progress'
 import {localDay} from '@/lib/calendar-day'
@@ -23,6 +25,7 @@ import {formatValue} from './profile-field-display'
 import {DeviceLeadChecks,useLeads} from './funding-leads'
 import {readComparisonDates} from '@/lib/funding-comparisons'
 import {HomeComparisonChecks} from './comparison-check'
+import {HomeReminders} from './comparison-reminder'
 import styles from './pen-home.module.css'
 
 const readPlans=()=>api('/plan',responses.PlanItemListSchema)
@@ -63,17 +66,21 @@ const factLabels:[keyof ProfileData['fields'],string,string][]=[
   ['intended_subject','Subject','专业方向'],
 ]
 
-export default function PenHome({tourRequested,onTourOpened,introduction,workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
+export default function PenHome({tourRequested,onTourOpened,introduction,workspace,journey,selectedApplicationId,onNavigate,onSelectApplication,onOpenAction,onDeadline,onOpenDocuments,onOpenSaved,onOpenFunding,onAsk}:{
   tourRequested?:boolean;onTourOpened?:()=>void
   introduction?:ReactNode
   workspace:Workspace;journey:HomeJourney;selectedApplicationId:string|null
   onNavigate:(page:WorkspacePage)=>boolean;onSelectApplication:(id:string)=>void
+  onDeadline:(id:string)=>boolean
   onOpenAction:(id?:string,requirementId?:string)=>boolean;onOpenDocuments:(id:string)=>void;onOpenSaved:(kind:SavedKind,id?:string)=>boolean
   onOpenFunding:()=>boolean;onAsk:(topic:string)=>void
 }) {
   const label=useAcademicLabel()
   const applicationLabel=useApplicationLabel()
   const {saved,universities}=useSavedReads(workspace)
+  const sourceCounts=useCatalogueRead(readSourceCounts)
+  const programmeLinks=sourceCounts.data?.programme??0
+  const scholarshipLinks=sourceCounts.data?.scholarship??0
   const comparisons=useCatalogueRead(readComparisonDates)
   const plans=useCatalogueRead(readPlans,{refreshInterval:SOURCE_STATUS_REFRESH_MS,revisionKey:journey.applications.map(app=>`${app.application_id}:${app.version}`).join('|')})
   const en=currentLanguage()==='en'
@@ -163,14 +170,14 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const counts=homeApplicationCounts(journey.applications)
   const comparisonCount=comparisons.data?.length??0
   const comparisonLabel=en?`${comparisonCount} saved funding ${comparisonCount===1?'comparison':'comparisons'}`:`已保存 ${comparisonCount} 份资助比较`
-  const savedOptionCount=(saved.data?.length??0)+(universities.data?.length??0)+leads.saved.length+comparisonCount
-  const overviewSavedPending=!leads.loaded||savedPending||(universities.loading&&universities.data===null)||(comparisons.loading&&comparisons.data===null)
-  const overviewSavedFailed=(leads.loaded&&!leads.writable)||savedFailed||universities.error||comparisons.error
+  const savedOptionCount=(saved.data?.length??0)+(universities.data?.length??0)+leads.saved.length+comparisonCount+programmeLinks+scholarshipLinks
+  const overviewSavedPending=(sourceCounts.loading&&sourceCounts.data===null)||!leads.loaded||savedPending||(universities.loading&&universities.data===null)||(comparisons.loading&&comparisons.data===null)
+  const overviewSavedFailed=sourceCounts.error||(leads.loaded&&!leads.writable)||savedFailed||universities.error||comparisons.error
   const savedNote=overviewSavedPending?(en?'Reading saved options…':'正在读取收藏…')
     :overviewSavedFailed?(en?'Saved options unavailable':'收藏未能读取'):null
   const readError=journeyFailed?(en?'Could not load your application progress.':'无法读取申请进展。')
     :comparisons.error?(en?'Could not read workspace comparisons.':'无法读取工作区比较。')
-    :plans.error||savedFailed||universities.error?(en?'Part of your workspace could not be read.':'部分工作区内容未能读取。'):null
+    :plans.error||savedFailed||universities.error||sourceCounts.error?(en?'Part of your workspace could not be read.':'部分工作区内容未能读取。'):null
   const staleCount=savedRows.filter(row=>row.stale).length
 
   // Facts come from the profile's own field list; evidence is counted separately.
@@ -191,9 +198,9 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   function refreshResults(){void saved.load();void universities.load()}
 
   const programmes=savedRows.filter(row=>row.kind==='programme')
-  const savedProgrammeCount=programmes.length
-  const undatedProgrammes=programmes.filter(row=>!row.deadlines.some(event=>event.event!=='funding_application'&&!cataloguePassed(event,now))).length
-  const scholarshipCount=savedRows.filter(row=>row.kind==='scholarship').length
+  const savedProgrammeCount=programmes.length+programmeLinks
+  const undatedProgrammes=programmeLinks+programmes.filter(row=>!row.deadlines.some(event=>event.event!=='funding_application'&&!cataloguePassed(event,now))).length
+  const scholarshipCount=scholarshipLinks+savedRows.filter(row=>row.kind==='scholarship').length
   const fundingSummary=[
     scholarshipCount?(en?`${scholarshipCount} ${scholarshipCount===1?'award':'awards'} saved`:`已收藏 ${scholarshipCount} 个资助`):null,
     comparisonCount?comparisonLabel:null,
@@ -353,12 +360,13 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const applicationsRef=useRef<HTMLElement>(null)
   const datesRef=useRef<HTMLElement>(null)
   const comparisonDatesRef = useRef<HTMLElement>(null)
-  const hasComparisonDate = comparisons.data?.some(item => item.route.deadline || item.award?.deadline)
+  const hasComparisonDate = comparisons.data?.some(item => item.route.deadline || item.award?.deadline
+    || item.estimate.prerequisite || item.estimate.deposit)
   const showComparisonDates = noDates && !comparisons.error && hasComparisonDate
   const dateSummary=overdueDates.length
     ? (en?`${overdueDates.length} overdue`:`${overdueDates.length} 项逾期`)
     : showComparisonDates ? (en?'Check comparison dates':'核对比较日期')
-    : noDates && !overviewSavedPending && !overviewSavedFailed ? (en?'No personal deadlines':'暂无个人截止日期')
+    : noDates && !overviewSavedPending && !overviewSavedFailed ? (en?'No application deadlines':'暂无申请截止日期')
     : nextPersonal ? (en?`Next date · ${longDate(nextPersonal.localDate)}`:`下一日期 · ${longDate(nextPersonal.localDate)}`)
     : (en?'Check dates':'查看日期')
   const showingAction=!picked&&recommended&&recommendedAction&&!journeyPending&&!journeyFailed
@@ -416,6 +424,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         if(savedFailed)void saved.load()
         if(universities.error)void universities.load()
         if(comparisons.error)void comparisons.load()
+        if(sourceCounts.error)void sourceCounts.load()
       }}>{en?'Try again':'重试'}</button>
     </div>}
 
@@ -569,21 +578,23 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
       })}</ul>
     </section>}
 
+    <HomeReminders items={comparisons.data??[]} when={now} onReview={()=>onOpenSaved('all')} className={styles.attention}/>
     <HomeComparisonChecks sectionRef={comparisonDatesRef} items={comparisons.data??[]} when={now} onReview={()=>onOpenSaved('all')} className={styles.attention}/>
     <DeviceLeadChecks className={styles.attention} saved={leads.saved} today={now} onReview={()=>onOpenSaved('all')}/>
 
     <section ref={datesRef} tabIndex={-1} className={styles.attention} aria-label={en?'Application attention and dates':'申请提醒和日期'}>
       <div>
         <h2><CalendarDays size={18} aria-hidden="true"/>{en?'Deadlines and follow-ups':'截止日期与跟进'}</h2>
-        {noDates?<p>{en?'No personal deadlines or follow-ups recorded.':'暂无个人截止日期或跟进记录。'}</p>
+        {noDates?<p>{en?'No application deadlines or follow-ups recorded.':'暂无申请截止日期或跟进记录。'}</p>
           :<p>{deadlineSummary} {catalogueSummary}</p>}
         {personalDates.length>0&&<ul className={styles.attentionList}>{personalDates.map(event=>{
           const title=event.kind==='follow_up'?(en?'Personal follow-up':'个人跟进')
             :event.confirmed?(en?'Confirmed application deadline':'已确认的申请截止时间'):(en?'Application date needs source review':'需核对申请日期来源')
+          const recorded = event.recordedAt && sourceTime(event.recordedAt, event.timezone)
           return <li key={`${event.applicationId}:${event.kind}`}>
-            <button onClick={()=>onOpenAction(event.applicationId)}>{event.name}<ArrowRight size={16} aria-hidden="true"/></button>
-            <p data-alert={event.overdue||!event.confirmed}>{title} · {longDate(event.date)}{event.timezone?` (${event.timezone})`:''}
-              {event.overdue&&(en?' · Overdue':' · 已逾期')}{event.recordedAt&&(en?` · Recorded deadline: ${event.recordedAt}`:` · 已记录的截止时间：${event.recordedAt}`)}</p>
+            <button onClick={()=>event.kind==='follow_up'?onOpenAction(event.applicationId):onDeadline(event.applicationId)}>{event.name}<ArrowRight size={16} aria-hidden="true"/></button>
+            <p data-alert={event.overdue||!event.confirmed}>{title} · {longDate(event.date)}{recorded && <time dateTime={recorded.date + 'T' + recorded.time}> · {recorded.time} ({recorded.zone})</time>}
+              {event.overdue&&(en?' · Overdue':' · 已逾期')}</p>
           </li>
         })}</ul>}
         {nextEvent&&<p>{en?'Catalogue dates are separate from your application deadlines.':'目录日期和个人申请截止日期分开显示。'}</p>}

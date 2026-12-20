@@ -144,7 +144,7 @@ test('route and context changes invalidate open file permission', async () => {
     await page.getByRole('dialog').waitFor({state:'detached'})
     await page.getByRole('button',{name:'Send message',exact:true}).click()
     const dialog = page.getByRole('dialog')
-    await dialog.getByText('One local sample review. Nothing goes to the cloud.', {exact: true}).waitFor()
+    await dialog.getByText('The offline demo only checks whether it can extract text. It cannot review the content or answer your question. Nothing goes to the cloud.', {exact: true}).waitFor()
     assert.doesNotMatch(await dialog.innerText(), /No cloud request|provider may retry/)
     await page.keyboard.press('Escape')
     assert.deepEqual(await page.evaluate(()=>window.sends),[])
@@ -338,3 +338,23 @@ for(const [width,height,text] of [[320,560,'Long English question '.repeat(26)],
     assert.deepEqual(await page.evaluate(()=>window.sends),[])
   })
 })
+
+for (const language of ['en', 'zh-CN']) {
+  test(`offline approval discloses the extraction limit before access and cancellation writes nothing in ${language}`, async () => {
+    const en = language === 'en'
+    await scenario(async (page, writes) => {
+      await page.evaluate(() => window.changeRoute('fixture'))
+      const file = {name:'example.docx', mimeType:'application/octet-stream', buffer:Buffer.from('synthetic')}
+      await page.locator('input[type=file]').setInputFiles(file)
+      await page.locator('#assistant-input').fill(en ? 'Check my statement.' : '请检查我的个人陈述。')
+      await page.locator('#assistant-input').press('Enter')
+      const dialog = page.getByRole('dialog', {name:en ? 'Test text extraction on this device?' : '允许在本机测试文字提取吗？'})
+      await dialog.getByText(en ? /cannot review the content or answer your question/ : /无法审阅内容或回答你的问题/).waitFor()
+      assert.doesNotMatch(await dialog.innerText(), /fixture|subscription|提供商|服务商/)
+      await dialog.getByRole('button', {name:en ? 'Go back' : '返回'}).click()
+      assert.deepEqual(await page.evaluate(() => [...window.sends, ...window.messages]), [])
+      assert.deepEqual(writes, [])
+      assert.equal(await page.locator('[data-document-id]').count(), 0)
+    }, {language})
+  })
+}

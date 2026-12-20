@@ -9,7 +9,8 @@ export type ApplicationTab = 'records' | 'plan'
 export type WritingLeaveIntent = {discardUnsent: boolean}
 export type OpenApplication = (tab: ApplicationTab, applicationId?: string) => void
 
-export type ApplicationFocus = {kind: 'ongoing'} | {kind: 'acknowledgement'} | {kind: 'requirement'; id: string} | {kind:'portal_review'; reference:PortalReviewReference}
+export type ApplicationForm = 'deadline' | 'inquiry'
+export type ApplicationFocus = {kind: ApplicationForm} | {kind: 'requirements'} | {kind: 'ongoing'} | {kind: 'acknowledgement'} | {kind: 'requirement'; id: string} | {kind:'portal_review'; reference:PortalReviewReference}
 type EditablePage = '我的资料' | '写作' | '设置'
 export type WorkspaceDestination = {applicationTab?: ApplicationTab; applicationId?: string | null; draftId?: string | null; applicationFocus?: ApplicationFocus}
 type EditorSelection =
@@ -46,7 +47,7 @@ function readLocation(): Location {
     const tab = section === 'plan' ? 'plan' : 'records'
     const record = recordId.test(id || '') ? id.toLowerCase() : null
     if (tab === 'records' && !record && id === 'ongoing') return {page, tab, record, focus: {kind: 'ongoing'}}
-    if (tab === 'records' && record && focus === 'acknowledgement') return {page, tab, record, focus: {kind: focus}}
+    if (tab === 'records' && record && (focus === 'acknowledgement' || focus === 'requirements' || focus === 'deadline' || focus === 'inquiry')) return {page, tab, record, focus: {kind: focus}}
     if (tab === 'records' && record && focus === 'requirement' && requirement) {
       try { return {page, tab, record, focus: {kind: focus, id: decodeURIComponent(requirement)}} } catch {}
     }

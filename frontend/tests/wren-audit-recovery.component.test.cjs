@@ -78,7 +78,9 @@ async function scenario(run,{lostChat=false,lostReview=false,rejected=false,lang
       await page.getByRole('heading',{name:language==='en'?'Document library':'文档库',exact:true}).waitFor()
     }
     const open=async()=>{
-      if(!await page.locator('#assistant-input').isVisible())await page.getByRole('button',{name:language==='en'?'Open Wren':'打开小渡',exact:true}).click()
+      const launcher=page.getByRole('button',{name:language==='en'?'Open Wren':'打开小渡',exact:true})
+      await launcher.or(page.locator('#assistant-input')).filter({visible:true}).first().waitFor()
+      if(await launcher.isVisible())await launcher.click()
       await page.locator('#assistant-input').waitFor({state:'visible'})
     }
     await mount()

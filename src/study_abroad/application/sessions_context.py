@@ -6,6 +6,7 @@ import hashlib
 import json
 import sqlite3
 from collections.abc import Callable, Iterator, Sequence
+from functools import partial
 from typing import TYPE_CHECKING
 
 from langchain_core.messages import (
@@ -24,6 +25,7 @@ from langsmith import tracing_context
 from pydantic import TypeAdapter
 
 from study_abroad.agent.chat import ChatContext, ChatError, ChatState, build_chat_graph
+from study_abroad.application.fixture_questions import application_reply
 from study_abroad.application.preparation_views import PreparationContextView
 from study_abroad.application.session_views import (
     ChatView,
@@ -107,6 +109,9 @@ def compile_graph(
         stop_requested=stop_requested,
         on_model_start=on_model_start,
         fixture_commands=self.route == "fixture",
+        fixture_reply=partial(application_reply, self.applications)
+        if self.route == "fixture"
+        else None,
         interrupt_after=self.interrupt_after,
         select_application=(select_application if tasks else None),
         workflow_context=(

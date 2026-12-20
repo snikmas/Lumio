@@ -140,6 +140,7 @@ def build_chat_graph(
     preference_context: Callable[[], JsonObject] | None = None,
     on_model_start: Callable[[list[AnyMessage]], None] | None = None,
     fixture_commands: bool = False,
+    fixture_reply: Callable[[str, str | None, bool], AIMessage | None] | None = None,
 ) -> CompiledStateGraph[ChatState, None, ChatState, ChatState]:
     """Persist each node synchronously through the caller's invocation settings.
 
@@ -170,6 +171,19 @@ def build_chat_graph(
             raise ChatError(
                 "turn_limit", "Turn reached its step limit; stop it before a new request."
             )
+        latest = messages[-1]
+        if (
+            fixture_reply
+            and isinstance(latest, HumanMessage)
+            and not latest.additional_kwargs.get("catalogue_reference")
+        ):
+            guidance = fixture_reply(
+                message_text(latest),
+                state.get("selected_application_id"),
+                latest.additional_kwargs.get("reply_language") == "en",
+            )
+            if guidance:
+                return {**context, "messages": [guidance], "model_steps": steps + 1}
         current_preferences = preference_context() if preference_context else {}
         # Retain original history in checkpoints, but do not re-export obsolete retrieved
         # preference values as current facts. New reads consult the shared profile.
@@ -319,15 +333,6 @@ def build_chat_graph(
             reply = reply.model_copy(
                 update={
                     "tool_calls": [{**call, "args": safe_arguments(call["name"], call["args"])}]
-                }
-            )
-        if not reply.tool_calls and state.get("workflow_selection_required"):
-            reply = reply.model_copy(
-                update={
-                    "content": str(reply.content)
-                    + "\n\nPreparation task selection is unresolved. Saved-record status and "
-                    "explicit document association remain available. Select an exact retained "
-                    "task or explicitly start a new task before changing preparation."
                 }
             )
         if not reply.tool_calls:
@@ -596,6 +601,8 @@ def build_chat_graph(
         response = state["messages"][-1]
         assert isinstance(response, ToolMessage)
         result = json.loads(message_text(response))
+        if (result.get("error") or {}).get("code") == "workflow_selection_required":
+            return "report_failure"
         if response.name == PORTAL_REVIEW_TOOL:
             return "report_workspace_result"
         if (result.get("error") or {}).get("code") in {
@@ -697,10 +704,12 @@ def build_chat_graph(
             message += (
                 " Permitted actions: " + ", ".join(summary["progress"]["allowed_actions"]) + "."
             )
-        if state.get("workflow_selection_required"):
-            message += (
-                " Preparation task selection is unresolved; select an exact task first. "
-                "Saved-record status and explicit document association remain available."
+        if error.get("code") == "workflow_selection_required":
+            human = current_human_message(state["messages"])
+            message = (
+                "Choose the preparation task to change, or start a new one."
+                if human and human.additional_kwargs.get("reply_language") == "en"
+                else "请选择要更改的准备任务，或开始新任务。"
             )
         return {"messages": [AIMessage(content=message)]}
 

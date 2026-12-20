@@ -56,6 +56,7 @@ def chinese_readback(text: str, previous: SerializedMessage, *, fixture: bool) -
                     "context_conflict": "所选申请已变化。请重新选择申请并读取最新版本。",
                     "application_conflict": "申请记录已更新。请重新读取后核对本次操作。",
                     "outcome_unknown": "操作结果尚未确定。请先查看申请记录和操作回执。",
+                    "workflow_selection_required": "请选择要更改的准备任务，或开始新任务。",
                     "target_choice_required": "请先选择要处理的具体申请或准备任务。",
                     "catalogue_reference_read_only": "目录参考仅供查阅。请先选择要更改的申请。",
                     "preparation_review_required": "请先核对研究预览，再确认是否保存申请。",

@@ -5,7 +5,7 @@ import type {Opportunity} from './catalogue'
 import {publicHttps, scholarshipCallState, type ScholarshipDetail} from './catalogue-content'
 import {additionalProgrammes, annualTuition, applicationWindow, type UniversityCard} from './explore-university-filters'
 import {awardLevel} from './profile-intent'
-import type {ResponseOf, ScholarshipDirectorySchema} from './response-schemas'
+import type {ResponseOf, ReviewedFeesSchema, ScholarshipDirectorySchema} from './response-schemas'
 import {budgetMaximum, costResult, costs, emptyEstimate, estimateSchema, fundingTiming, minorUnits,
   type Estimate, type Limit} from './funding-costs'
 
@@ -38,6 +38,10 @@ export const routeSchema = sourceSchema.extend({
   supportedTuition: z.boolean(), hasDirectory: z.boolean(), linked: z.array(awardSchema),
 })
 export type Route = z.infer<typeof routeSchema>
+export type ReviewedFees = ResponseOf<typeof ReviewedFeesSchema>
+// Only current listings can offer fee shortcuts. A saved version keeps the
+// original source text and the amounts the applicant explicitly included.
+type ListedRoute = Route & {fees?: ReviewedFees}
 const leadSnapshotSchema = z.object({
   route: routeSchema, award: awardSchema.nullable(), estimate: estimateSchema,
   intake: z.string().max(80), note: z.string().max(240),
@@ -63,9 +67,30 @@ function awardFor(entry: Opportunity, when: string | Date): Award[] {
   }]
 }
 
+type RouteIdentity = Pick<Route, 'universityId' | 'title' | 'level' | 'campus' | 'intake' | 'url'>
+
+function routeIdentity(route: RouteIdentity, id?: string | null, source?: string | null) {
+  return JSON.stringify([route.universityId, id, route.title, route.level, route.campus, route.intake, source, route.url])
+}
+
+export function linkedOpportunities({route, award}: Pick<Lead, 'route' | 'award'>, entries: Opportunity[]) {
+  const programme = entries.find(entry => entry.kind === 'programme' && entry.university_id === route.universityId &&
+    entry.target.candidate_url === route.url && entry.name === route.title &&
+    (!entry.target.campus || entry.target.campus === route.campus) &&
+    (!entry.target.intake || entry.target.intake === route.intake) &&
+    routeIdentity(route, entry.opportunity_id) === route.id)
+  if (!programme) return []
+  const scholarship = award?.linked && route.linked.some(link => link.id === award.id && link.url === award.url)
+    && entries.find(entry => entry.kind === 'scholarship' && entry.opportunity_id === award.id &&
+      entry.target.candidate_url === award.url &&
+      (programme.catalogue.funding_ids.includes(entry.opportunity_id) ||
+        entry.catalogue.programme_ids.includes(programme.opportunity_id)))
+  return scholarship ? [programme, scholarship] : [programme]
+}
+
 export function routeChoices(cards: UniversityCard[], entries: Opportunity[], degrees: string[], when: string | Date) {
   const awards = entries.filter(entry => entry.kind === 'scholarship')
-  const result: Route[] = []
+  const result: ListedRoute[] = []
   for (const {university, programmes, entries: indexed, match} of cards) {
     const restricted = new Set(match.restricted_opportunity_ids)
     for (const row of [...programmes, ...additionalProgrammes(programmes, indexed, match)]) {
@@ -105,15 +130,15 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
         if (degrees.length && !degrees.includes(level)) continue
         const intake = indexedRow?.target.intake || row.intake || ''
         const title = indexedRow?.name || row.name
-        const id = JSON.stringify([university.university_id, row.opportunity_id, title, level, campus, intake,
-          indexedRow ? null : row.source_key, url])
+        const id = routeIdentity({universityId: university.university_id, title, level, campus, intake, url},
+          row.opportunity_id, indexedRow ? null : row.source_key)
         const review = offer && row.source_url
           ? {course: row.source_url, alternateName: row.name_zh ?? title,
             awardUrl: offer.award_url, awardZh: offer.award_zh,
             nextCheck: offer.next_check, nextCheckZh: offer.next_check_zh,
             terms: offer.terms, termsZh: offer.terms_zh,
             timeZone: offer.time_zone, batches: offer.admission_batches} : undefined
-        result.push({id, ...(review ? {review} : {}), universityId: university.university_id, university: university.name,
+        result.push({id, ...(review ? {review, fees: offer?.fees} : {}), universityId: university.university_id, university: university.name,
           country: university.country, supportedTuition, aliases: row.campus_aliases ?? [], location: university.city ?? '', campus, title, level, intake, url,
           checked: indexedRow?.catalogue.checked_at.slice(0, 10) || row.checked_on || '',
           deadline: deadline || '', ...(close?.closing && {closing: close.closing}), linked, hasDirectory: Boolean(university.scholarship_directory_count),

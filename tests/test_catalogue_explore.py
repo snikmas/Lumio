@@ -108,6 +108,8 @@ def test_university_query_degree_and_subject_match_one_programme(monkeypatch):
             "levels": ["bachelor"],
             "campus": "Southbank",
             "campus_aliases": [],
+            "unit": None,
+            "languages": [],
             "url": "https://example.edu/science",
             "source_url": "https://example.edu/programmes",
             "source_key": "courses",

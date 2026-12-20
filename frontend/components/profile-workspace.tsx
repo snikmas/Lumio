@@ -114,6 +114,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const [notice, setNotice] = useNotice()
   const [reportedErrors, setErrors] = useState<ProfileErrors>({})
   const [reloading, setReloading] = useState(false)
+  const conflictDetails = useRef<HTMLDetailsElement>(null)
   const saving = useRef(false)
   const manualReload = useRef(false)
   const loadSequence = useRef(0)
@@ -214,7 +215,11 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           setNotice("资料已保存。已有申请不会自动改写。")
         }
       } catch (failure) {
-        if (failure instanceof ApiError && failure.code === 'profile_conflict' && mounted.current) await load()
+        if (failure instanceof ApiError && failure.code === 'profile_conflict' && mounted.current) {
+          setNotice(en ? 'Your changes weren’t saved. Review the latest version.' : '修改未保存，请核对最新版本。')
+          await load()
+          return
+        }
         throw failure
       } finally {
         saving.current = false
@@ -228,6 +233,10 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const currentErrors = fields ? validateProfileDraft(fields) : {}
   const errors = Object.fromEntries(Object.keys(reportedErrors).map(key => [key, currentErrors[key as keyof ProfileErrors]]))
   const external = editor?.external
+  const pendingValues = external && fields ? savedFields({
+    ...external.fields, ...saveProfileFields(fields), intake_goal: fields.intake_goal,
+    destinations: fields.destinations, subject_goal: fields.subject_goal,
+  }, chinese) : []
   const blocked = w.busy || w.uncertain || reloading
   const inputsBlocked = saving.current || w.uncertain || reloading
   const originalSubject = profile && !profile.fields.intended_subject ? fields?.subject_goal : ''
@@ -394,8 +403,11 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
       {incomingExperience?.kind === 'full' && <p>{en
         ? 'The latest profile already has 30 experiences. Copy your unsaved experience before accepting the latest records.'
         : '最新资料已有 30 条经历。采用最新记录前，请先复制未保存的经历。'}</p>}
-      <details><summary>{t("查看最新保存的资料")}</summary><dl className={styles.changedFields}>
-        {savedFields(external.fields, chinese).map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+      <details ref={conflictDetails}><summary>{t("查看最新保存的资料")}</summary><dl className={styles.changedFields}>
+        {savedFields(external.fields, chinese).map(({label, value}, index) => <div key={label}>
+          <dt>{label}</dt><dd>{value}</dd>
+          {pendingValues[index]?.value !== value && <dd>{en ? 'In your draft' : '当前草稿'} · {pendingValues[index]?.value}</dd>}
+        </div>)}
       </dl></details>
       <div className="action-row">
         <button className="outline-button" disabled={blocked} onClick={() => adopt(false)}>{t("采用最新资料，替换未保存修改")}</button>
@@ -609,12 +621,11 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               onChange={value => edit('destination_choices', !value.length && !fields.destinations.length &&
                 profile.fields.destination_choices == null ? null : value)}/></div>
             <div data-profile-field="profile-intake">
-              <IntakePicker value={fields.intake_choice} onChange={value => updateDraft({
-                intake_choice: value, intake_goal: value.kind ? fields.intake_goal : '',
+              <IntakePicker previous={originalIntake || undefined} value={fields.intake_choice} onChange={value => updateDraft({
+                intake_choice: value, intake_goal: value.kind ? fields.intake_goal : originalIntake ?? '',
               })}
                 error={errors.intake_choice}/>
               {originalIntake && !fields.intake_choice.kind && <div className={styles.legacy}>
-                <small>{t("已保存的入学时间 ·")} {originalIntake}</small>
                 <button type="button" className="outline-button" onClick={() => edit('intake_goal', '')}>{t("清除原有入学时间")}</button>
               </div>}
             </div>
@@ -640,8 +651,16 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           <div className={`action-row ${styles.actions}`}>
             <button className="primary-button" disabled={blocked || !dirty || Boolean(external)}>{t("确认并保存资料")}</button>
             <button type="button" className="outline-button" disabled={blocked} onClick={() => void reset()}>{t("重新读取已保存版本")}</button>
+            {external && <button type="button" className="outline-button" onClick={() => {
+              const details = conflictDetails.current
+              if (details) {
+                details.open = true
+                details.querySelector('summary')?.focus()
+                details.scrollIntoView({block:'center'})
+              }
+            }}>{en ? 'Review changes' : '对比修改'}</button>}
             {!dirty && notice && <button type="button" className="outline-button" onClick={() => setEditingProfile(false)}>{en ? 'Return to profile' : '返回个人资料'}</button>}
-            <span role="status">{reloading ? t("正在读取已保存资料…") : external ? t("资料有更新，请先核对上方的最新资料") : notice || (dirty ? t("有未保存的修改") : t("所有修改已保存"))}</span>
+            <span role="status">{reloading ? t("正在读取已保存资料…") : external ? (en ? 'Your changes weren’t saved. Another version is available.' : '修改未保存，已有更新版本。') : notice || (dirty ? t("有未保存的修改") : t("所有修改已保存"))}</span>
           </div>
         </div>
       </form>

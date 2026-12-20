@@ -1,14 +1,16 @@
 'use client'
 
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react'
+import type {PublicName} from '@/lib/public-names'
 import type {SavedItem} from '@/lib/catalogue'
 import {currentLanguage, t} from '@/lib/language'
 import styles from './discovery-styles'
 import savedStyles from './pen-saved.module.css'
 
-export type NoteDraft = {value: string; baseline: string; revision: number}
+export type NoteDraft = {value: string; baseline: string; revision: number; sourceName?: PublicName}
 
-export const noteDrafts = new Map<string, NoteDraft>()
+const emptyDrafts = new Map<string, NoteDraft>()
+export let noteDrafts: ReadonlyMap<string, NoteDraft> = emptyDrafts
 const noteListeners = new Set<() => void>()
 
 function subscribeNoteDrafts(listener: () => void) {
@@ -16,21 +18,28 @@ function subscribeNoteDrafts(listener: () => void) {
   return () => {noteListeners.delete(listener)}
 }
 
+export function useNoteDrafts() {
+  return useSyncExternalStore(subscribeNoteDrafts, () => noteDrafts, () => emptyDrafts)
+}
+
 export function updateNoteDraft(id: string, draft?: NoteDraft) {
-  if (draft) noteDrafts.set(id, draft)
-  else noteDrafts.delete(id)
+  const next = new Map(noteDrafts)
+  if (draft) next.set(id, draft)
+  else next.delete(id)
+  noteDrafts = next
   noteListeners.forEach(listener => listener())
 }
 
 type NoteProps = {
-  item: SavedItem
+  item: Pick<SavedItem, 'opportunity_id' | 'note' | 'revision'>
   blocked: boolean
   uncertain?: boolean
   inlineFor?: string
+  sourceName?: PublicName
   onSave: (value: string, revision: number) => Promise<boolean>
 }
 
-export function NoteEditor({item, blocked, uncertain, inlineFor, onSave}: NoteProps) {
+export function NoteEditor({item, blocked, uncertain, inlineFor, sourceName, onSave}: NoteProps) {
   const en = currentLanguage() === 'en'
   const id = item.opportunity_id
   const draft = useSyncExternalStore(subscribeNoteDrafts, () => noteDrafts.get(id), () => undefined)
@@ -50,7 +59,7 @@ export function NoteEditor({item, blocked, uncertain, inlineFor, onSave}: NotePr
   function edit(next: string) {
     setStatus('idle')
     updateNoteDraft(id, next === savedNote ? undefined : {
-      value: next,
+      value: next, sourceName,
       baseline: draft?.baseline ?? savedNote,
       revision: draft?.revision ?? item.revision,
     })
@@ -89,7 +98,7 @@ export function NoteEditor({item, blocked, uncertain, inlineFor, onSave}: NotePr
       <button type="button" className="outline-button" disabled={busy || uncertain}
         onClick={() => {setStatus('idle'); updateNoteDraft(id)}}>{t("采用最新备注")}</button>
       <button type="button" className="outline-button" disabled={busy || uncertain}
-        onClick={() => {setStatus('idle'); updateNoteDraft(id, {value, baseline: savedNote, revision: item.revision})}}>
+        onClick={() => {setStatus('idle'); updateNoteDraft(id, {value, sourceName, baseline: savedNote, revision: item.revision})}}>
         {t("保留我的文字，确认覆盖")}
       </button>
     </div>}

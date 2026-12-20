@@ -19,6 +19,7 @@ import styles from './funding-planner.module.css'
 type Props = {
   searchParams: string
   subjectFiltered?: boolean
+  initialSubject?: string
   degreePicker?: boolean
   cards: UniversityCard[]
   entries: Opportunity[]
@@ -95,7 +96,7 @@ function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entr
   return {...page, route, uncheckedPages}
 }
 
-function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, degreePicker}: Props & {
+function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, initialSubject = '', degreePicker}: Props & {
   session: ReturnType<typeof useFundingDraft>
 }) {
   const {draft, setDraft, target, setTarget} = session
@@ -120,7 +121,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const editor = useRef<HTMLHeadingElement>(null)
   const savedPanel = useRef<HTMLDetailsElement>(null)
   const selectedCard = useRef<HTMLHeadingElement>(null)
-  const [focus, setFocus] = useState<'card' | 'editor' | null>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const [focus, setFocus] = useState<'card' | 'editor' | 'panel' | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const {saved, loaded, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
@@ -129,7 +131,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const chosenSchool = available.filter(item => item.universityId === school)
   const candidate = chosenSchool.find(item => item.id === programme)
   const [level, setLevel] = useState('')
-  const [field, setField] = useState('')
+  const [field, setField] = useState(initialSubject)
   const [literalCS, setLiteralCS] = useState(false)
   const levels = Array.from(new Set(available.map(route => route.level).filter(Boolean)))
   const selectedLevel = degrees.length === 1 ? degrees[0] : level
@@ -138,9 +140,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const scoped = available.filter(route => route.level === selectedLevel &&
     (subjectFiltered || (!ambiguous && subject && matchesSubject(route, subject))))
   const supported = scoped.filter(route => route.linked.length || route.supportedTuition)
-  const picks = supported.length
-    ? suggestions(supported, limit, cities, firm, countries, today)
-    : scoped.slice(0, 3)
+  const picks = suggestions(supported.length ? supported : scoped, limit, cities, firm, countries, today)
   const current = leads[active]
   const result = current && costResult(current.estimate, limit, Boolean(current.award))
   const update = (lead: Lead) => change({leads: leads.map((item, index) => index === active
@@ -153,6 +153,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     setFocus('card')
   }
   function remove(slot: number) {
+    setFocus(leads.length > 1 ? 'card' : 'panel')
     change({leads: leads.filter((_, index) => index !== slot),
       active: active === slot ? 0 : active > slot ? active - 1 : active})
   }
@@ -163,7 +164,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   }
   useEffect(() => {
     if (!focus) return
-    const heading = focus === 'card' ? selectedCard.current : editor.current
+    const heading = focus === 'panel' ? panel.current?.parentElement?.querySelector('summary')
+      : focus === 'card' ? selectedCard.current : editor.current
     if (!heading) return
     heading.focus({preventScroll: true})
     heading.scrollIntoView({block: 'start'})
@@ -229,7 +231,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
     return ''
   })
-  return <div className={styles.panel}>
+  return <div ref={panel} className={styles.panel}>
     <BudgetFields limit={limit} update={limit => change({limit, budgetInitialized: true})}/>
     {draft && <div className={styles.actions}>
       <span>{copy('Draft kept while you navigate. Save each lead before reloading.', '切换页面时保留草稿。刷新前请分别保存线索。')}</span>
@@ -273,7 +275,7 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
             </button>
             <span>{supported.length
               ? copy('These programmes have a tuition source or a linked award. Verify all costs and eligibility.', '这些项目有学费来源或关联奖项。请核实全部费用和资格。')
-              : copy('No verified tuition or linked award here. These are the first matching listings in catalogue order. Check official tuition first.', '缺少已核实的学费或关联奖项。以下按目录顺序列出匹配线索，请先核实官方学费。')}</span>
+              : copy('No verified tuition or linked award here. Different universities are shown first. Check official tuition before deciding.', '缺少已核实的学费或关联奖项。优先展示不同学校的项目，请先核实官方学费。')}</span>
           </> : <p role="status">{copy('No matching programme in the loaded listings. Search by subject in Explore or choose a route below.', '已加载的列表中暂无匹配项目。可在探索页搜索专业，或在下方自行选择。')}</p>}
         </div>}
       </>}
@@ -334,7 +336,8 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
         {!current.route.intake && <label>{copy('Planned intake, unverified', '计划入学批次，未核实')}
           <input maxLength={80} placeholder={copy('e.g. September 2027', '如 2027 年 9 月')} value={current.intake}
             onChange={event => update({...switchAward(current, null), intake: event.target.value})}/></label>}
-        <FundingEditor lead={current} result={result} directory={directories[active]} update={update}/>
+        <FundingEditor lead={current} result={result} directory={directories[active]} update={update}
+          fees={!exclusions[active] ? snapshot?.fees : undefined}/>
         <button type="button" onClick={() => setFocus('card')}>{copy('Back to comparison and save options', '返回比较和保存选项')}</button>
         <p>{copy('Saving keeps this option, sources, estimates and note in this browser. Anyone using it can see them. Your budget stays out of the saved lead. No application starts.', '仅在此浏览器保存选项、来源、估算和备注。使用此浏览器的人都可查看。不会保存预算或启动申请。')}</p>
         <button type="button" className={styles.primary} disabled={!writable || Boolean(result.invalid.length)}
@@ -354,7 +357,7 @@ export function FundingPlanner(props: Props) {
   useEffect(() => {props.onExpanded?.(visible)}, [visible, props.onExpanded])
   return <details className={styles.planner} open={visible} onToggle={event => setExpanded(event.currentTarget.open)}>
     <summary>
-      <span>{props.title || copy('Compare funding', '比较资助')}</span>
+      <span>{!visible && session.draft?.leads.length ? copy('Resume comparison', '继续对比') : props.title || copy('Compare funding', '比较资助')}</span>
       <span>{copy('Check what you would pay with and without a scholarship', '比较获得与未获得奖学金的自付费用')}</span>
     </summary>
     {visible && <>{props.introduction}<ComparisonPanel {...props} session={session}/></>}

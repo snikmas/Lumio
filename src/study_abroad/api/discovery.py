@@ -15,7 +15,11 @@ from study_abroad.application.award_filters import AwardFilters
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
 from study_abroad.application.catalogue_explore import explore
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
-from study_abroad.application.errors import ApplicationStorageError
+from study_abroad.application.errors import (
+    ApplicationStorageError,
+    SourceNotFound,
+    WorkflowConflict,
+)
 from study_abroad.application.funding_comparisons import (
     comparison_dates,
     count_comparisons,
@@ -27,6 +31,14 @@ from study_abroad.application.funding_preparation import (
     FundingPreparationService,
 )
 from study_abroad.application.sessions import ChatSessions
+from study_abroad.application.source_bookmarks import (
+    SourceNote,
+    SourceSelection,
+    change_source,
+    keep_source,
+    list_bookmarks,
+    source_counts,
+)
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
 from study_abroad.domain.funding_comparison import SaveFundingComparison
 from study_abroad.domain.json_data import model_json
@@ -558,6 +570,49 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
             return {"university_id": str(university_id), "saved": False}
 
         return university_saved_response(execute)
+
+    def source_response[T](execute: Callable[[], T]) -> JSONResponse:
+        try:
+            return result_response({"ok": True, "data": execute()})
+        except SourceNotFound:
+            error = ChatError("source_not_found", "The original directory entry has changed.")
+            return JSONResponse(safe_failure(error), status_code=404)
+        except WorkflowConflict:
+            conflict = ChatError("source_conflict", "This saved link changed in another window.")
+            return JSONResponse(safe_failure(conflict), status_code=409)
+        except ApplicationStorageError as error:
+            return JSONResponse(safe_failure(error), status_code=503)
+
+    @router.get("/api/source-bookmarks")
+    def source_bookmarks(include_notes: bool = False) -> JSONResponse:
+        return source_response(
+            lambda: [
+                item.model_dump(mode="json", exclude=set() if include_notes else {"note"})
+                for item in list_bookmarks(workspace)
+            ]
+        )
+
+    @router.get("/api/source-bookmarks/counts")
+    def source_bookmark_counts() -> JSONResponse:
+        return source_response(lambda: source_counts(workspace))
+
+    @router.post("/api/source-bookmarks")
+    def bookmark_source(data: SourceSelection) -> JSONResponse:
+        return source_response(
+            lambda: keep_source(service, data).model_dump(mode="json", exclude={"note"})
+        )
+
+    @router.put("/api/source-bookmarks/{bookmark_id}/note")
+    def write_source_note(bookmark_id: UUID, data: SourceNote) -> JSONResponse:
+        return source_response(
+            lambda: change_source(workspace, bookmark_id, data.expected_revision, note=data.note)
+        )
+
+    @router.delete("/api/source-bookmarks/{bookmark_id}")
+    def remove_source(bookmark_id: UUID, expected_revision: int = Query(ge=1)) -> JSONResponse:
+        return source_response(
+            lambda: change_source(workspace, bookmark_id, expected_revision, note=None)
+        )
 
     @router.get("/api/funding-comparisons/count")
     def saved_comparison_count() -> JSONResponse:

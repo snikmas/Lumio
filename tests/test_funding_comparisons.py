@@ -228,6 +228,33 @@ def test_home_clock_is_scoped_to_the_reviewed_award(
         assert "url" not in dates
 
 
+def test_home_receives_only_private_tasks_and_wren_cannot_read_them(tmp_path: Path) -> None:
+    rt = runtime(tmp_path)
+    dates = {"prerequisite": "2027-01-10", "deposit": "2027-01-12"}
+    costs = {
+        **estimate(),
+        **dates,
+        "upfront": "3000",
+        "decision": "2027-03-10",
+        "payment": "2027-04-10",
+    }
+    with client(rt) as browser:
+        payload = {"snapshot": {**comparison(), "estimate": costs}, "includeCosts": True}
+        assert browser.post(PATH, json=payload).status_code == 200
+        [home] = browser.get(PATH + "/dates").json()["data"]
+        assert {key: home[key] for key in dates} == dates
+        assert {"estimate", "upfront", "decision", "payment", "note"}.isdisjoint(home)
+    result = send(
+        rt,
+        rt.create()["session_id"],
+        "Compare",
+        "list_saved_catalogue",
+        {"scope": "funding_comparisons"},
+    )
+    assert result["data"]["total_count"] == 1
+    assert all(value not in str(result) for value in dates.values())
+
+
 def test_wren_does_not_receive_private_workspace_fields(tmp_path: Path) -> None:
     rt = runtime(tmp_path)
     with client(rt) as browser:

@@ -3,11 +3,13 @@
 import {useCallback, useMemo, useState} from 'react'
 import {publicHttps} from '@/lib/catalogue-content'
 import {costs, moneyText, minorUnits, type CostResult, type Estimate, type Expense} from '@/lib/funding-costs'
-import {sourceDeadline, awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type Route} from '@/lib/funding-routes'
+import {sourceDeadline, awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type ReviewedFees, type Route} from '@/lib/funding-routes'
 import {ScholarshipDirectorySchema} from '@/lib/response-schemas'
 import {api} from '@/lib/workspace-api'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {copy} from './pen-explore-controls'
+import {catalogueText} from '@/lib/catalogue-display'
+import {ReviewedFeeChoices} from './reviewed-fees'
 import styles from './funding-planner.module.css'
 
 export const expenseName = (key: Expense) => ({
@@ -131,7 +133,15 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
         options.find(item => item.id === event.target.value) ?? null))}>
         <option value="">{copy('No award selected', '未选择奖学金')}</option>
         {award && !recent && <option value={award.id} disabled>{award.title}</option>}
-        {visible.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+        {[true, false].map(linked => {
+          const group = visible.filter(item => item.linked === linked)
+          if (!group.length) return null
+          const label = linked ? copy('Linked to this programme', '已关联此项目')
+            : copy('University listings · eligibility unverified', '学校目录 · 申请资格待核实')
+          return <optgroup key={label} label={label}>
+            {group.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
+          </optgroup>
+        })}
       </select>
     </label>
     {directory.loading && route.hasDirectory && <p role="status">{copy('Checking award listings…', '正在查找奖学金…')}</p>}
@@ -147,8 +157,8 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
       : copy('University listing only. Check the degree, campus and intake before counting on it.', '仅为学校目录信息。请先核实学位、校区和入学批次。')}
       {' '}<SourceLink name={copy('Award terms', '奖项条款')} {...award}/></p>}
     <details><summary>{copy('Requirements and application steps', '要求与申请步骤')}</summary>
-      <p><strong>{copy('Admission', '入学')}</strong> · {route.terms.join(' ') || copy('Check entry requirements and language tests.', '请核实入学和语言要求。')}</p>
-      {award && <p><strong>{copy('Funding', '资助')}</strong> · {award.terms.join(' ') || copy('Check whether a separate form or nomination is required.', '请核实是否需单独申请或提名。')}</p>}
+      <p><strong>{copy('Admission', '入学')}</strong> · {route.terms.map(catalogueText).join(' ') || copy('Check entry requirements and language tests.', '请核实入学和语言要求。')}</p>
+      {award && <p><strong>{copy('Funding', '资助')}</strong> · {award.terms.map(catalogueText).join(' ') || copy('Check whether a separate form or nomination is required.', '请核实是否需单独申请或提名。')}</p>}
       <p>{copy('Selection odds are unknown. Check eligibility separately from tests, essays and reference deadlines.', '录取概率未知。请分别核实申请资格和考试、文书及推荐信截止日期。')}</p>
     </details>
   </>
@@ -186,7 +196,8 @@ function CostFields({lead, setPlan}: {lead: Lead; setPlan: (patch: Partial<Estim
   </div>
 }
 
-export function FundingEditor({lead, directory, result, update}: {
+export function FundingEditor({lead, directory, result, update, fees}: {
+  fees?: ReviewedFees
   lead: Lead; directory: AwardOptions; result: CostResult; update: (lead: Lead) => void
 }) {
   const {estimate, award, route} = lead
@@ -205,6 +216,7 @@ export function FundingEditor({lead, directory, result, update}: {
         onChange={event => setPlan({currency: event.target.value.toUpperCase().replace(/[^A-Z]/g, '')})}/>
     </label>
     <p>{copy('Changing the currency label does not convert amounts. Check every figure in the same currency.', '修改币种不会换算金额。请确保所有金额使用同一币种。')}</p>
+    {fees && <ReviewedFeeChoices key={route.id} fees={fees} lead={lead} setPlan={setPlan}/>}
     <CostFields lead={lead} setPlan={setPlan}/>
     {result.invalid.length > 0 && <p role="alert">{copy('Check these costs and benefits', '请核实费用和资助金额')} · {result.invalid.map(expenseName).join(', ')}</p>}
     <details><summary>{copy('Timing, cash upfront and renewal', '关键时间、垫付款与续期')}</summary>
@@ -225,7 +237,7 @@ export function FundingEditor({lead, directory, result, update}: {
             <Amount label={copy('Later years with renewal', '后续学年续期')} value={estimate.renewed} onChange={renewed => setPlan({renewed})}/></label>}
         </>}
       </div>
-      <p>{copy('Include deposits once in your costs. Check the required grades and renewal dates each year.', '押金只计一次。每年请核实续期成绩要求和日期。')}</p>
+      <p>{copy('Keep refundable deposits under upfront cash. Count non-refundable fees once. Check grades and renewal dates each year.', '可退押金只填在预付款中。不可退的费用只计一次。每年请核实续期成绩要求和日期。')}</p>
     </details>
     {result.fullBefore !== null && <p>{copy('Whole degree without award', '无资助全学程')} · {moneyText(result.fullBefore, estimate.currency)}</p>}
     {result.fullAfter !== null && <p>{copy('If funded throughout', '全程获资助')} · {moneyText(result.fullAfter, estimate.currency)}</p>}

@@ -22,6 +22,7 @@ from study_abroad.domain.models import (
     SourceEvidence,
 )
 from study_abroad.domain.profile import ApplicationProfileSnapshot
+from study_abroad.domain.public_link import PublicSourceLink
 
 
 def utcnow() -> datetime:
@@ -250,9 +251,17 @@ class PreparationRecord(DomainModel):
     deadline: AwareDatetime | None = None
     deadline_timezone: NonEmptyText | None = None
     deadline_evidence_id: UUID | None = None
+    deadline_link: PublicSourceLink | None = None
+    deadline_recorded_only: bool = False
     deadline_needs_review: bool = False
     archived: bool = False
     lifecycle: ApplicationLifecycle = Field(default_factory=ApplicationLifecycle)
+
+    @property
+    def confirmed_deadline(self) -> datetime | None:
+        if self.deadline_recorded_only or self.deadline_link or self.deadline_needs_review:
+            return None
+        return self.deadline
 
 
 class TargetMatch(DomainModel):

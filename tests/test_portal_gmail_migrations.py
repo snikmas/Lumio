@@ -62,7 +62,7 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
     database = source / "applications.sqlite3"
     config = Config(str(Path(__file__).parents[1] / "alembic.ini"))
     config.set_main_option("sqlalchemy.url", f"sqlite:///{database}")
-    assert ScriptDirectory.from_config(config).get_heads() == ["0021_funding_comparisons"]
+    assert ScriptDirectory.from_config(config).get_heads() == ["0022_source_bookmarks"]
     command.upgrade(config, previous_revision)
     settings = NotificationSettings(timezone="Asia/Shanghai", urgent_override=True)
     portal = seed_prior_records(database, previous_revision, settings)
@@ -80,7 +80,7 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
     initialize_database(database, require_existing=True)
     with sqlite3.connect(database) as db:
         assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (
-            "0021_funding_comparisons",
+            "0022_source_bookmarks",
         )
         assert sorted(db.execute("SELECT kind, record_id, payload FROM workflow_records")) == (
             sorted(records)
@@ -109,7 +109,7 @@ def test_combined_pilots_keep_prior_records_and_restored_evidence(tmp_path, prev
             ).fetchone()[0]
         ) == {"outcome": "unknown", "version": 2}
         assert db.execute("SELECT version_num FROM alembic_version").fetchone() == (
-            "0021_funding_comparisons",
+            "0022_source_bookmarks",
         )
     with open_workflow(destination, Path(__file__).parent / "fixtures/programmes") as workflow:
         with workflow.records.transaction(write=False) as tx:

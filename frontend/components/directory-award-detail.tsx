@@ -3,6 +3,9 @@ import {OriginalPublicName, PublicName} from '@/lib/academic-names'
 import {t} from '@/lib/language'
 import {contentText, scholarshipDetail} from '../lib/catalogue-content'
 import type {ExploreScholarship} from '../lib/explore-catalogue'
+import {publicName} from '@/lib/public-names'
+import {awardSource} from '@/lib/source-bookmarks'
+import {SaveSource} from './source-bookmarks'
 import {AwardDestination, exchangeOnlyNotice, ScholarshipContent} from './scholarship-content'
 
 /** Shared rich detail surface for scholarship discovery adapters. */
@@ -10,6 +13,7 @@ export function DirectoryAwardDetail({item}: {item: ExploreScholarship}) {
   return <article className="opportunity-detail">
     <h1 data-catalogue-title tabIndex={-1}><PublicName record={item}/></h1>
     <OriginalPublicName record={item}/>
+    <SaveSource title={publicName(item)} source={awardSource(item)}/>
     <ScholarshipListingContent item={item}/>
   </article>
 }

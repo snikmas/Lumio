@@ -94,3 +94,36 @@ jobs:
           grep -Eq '^# tests [1-9][0-9]*$' "$RUNNER_TEMP/browser.tap"
           grep -Fxq '# skipped 0' "$RUNNER_TEMP/browser.tap"
           node --test tests/empty-application.fixture.cjs
+  assistant-recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.1
+      - run: uv sync --frozen
+      - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium && pnpm build
+        working-directory: frontend
+      - name: Verify first send, approval, recovery and revocation with synthetic inference
+        env:
+          JINGDONG_ASSISTANT_QA_URL: http://127.0.0.1:3058
+          JINGDONG_BACKEND_PORT: '8798'
+        run: |
+          set -eo pipefail
+          dir=$(mktemp -d /tmp/lumio-assistant.XXXXXXXX)
+          .venv/bin/python tests/browser_assistant_fixture.py --synthetic-translation --workspace "$dir/workspace" &
+          api=$!
+          cd frontend
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3058 &
+          web=$!
+          trap 'kill "$web" "$api" || true' EXIT
+          curl -fsS --retry 30 --retry-delay 2 --retry-connrefused "$JINGDONG_ASSISTANT_QA_URL/api/bootstrap" -D "$dir/headers" -o /dev/null
+          grep -Eiq '^x-lumio-test-fixture: assistant-synthetic-model-only[[:space:]]*$' "$dir/headers"
+          node --test --test-reporter=tap tests/assistant-first-send.browser.cjs | tee "$dir/assistant.tap"
+          grep -Eq '^# tests [1-9][0-9]*$' "$dir/assistant.tap"
+          grep -Fxq '# skipped 0' "$dir/assistant.tap"

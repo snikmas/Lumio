@@ -171,6 +171,8 @@ def _programme_rows(snapshot: _SnapshotKey[ProgrammeDirectory]) -> tuple[Program
                     "name_zh": row.name_zh,
                     "name": row.name,
                     "campus": row.campus,
+                    "unit": row.unit,
+                    "languages": row.languages,
                     "campus_aliases": list(campuses[1:]),
                     "levels": list(
                         dict.fromkeys(
@@ -480,7 +482,7 @@ class _AwardMatch(NamedTuple):
 
     method: str | None = None
     deadline: date | None = None
-    benefit: tuple[str, Decimal] | None = None
+    benefit: tuple[str, str, Decimal] | None = None
     scope_levels: frozenset[str] = frozenset()
 
     @property
@@ -570,6 +572,7 @@ class _AwardMatch(NamedTuple):
             ),
             "closes_on": self.closing.isoformat() if self.closing else None,
             "application_process": self.application_process,
+            "indexed_amount": self.benefit is not None,
             "award_level": next(iter(levels)) if len(levels) == 1 else None,
             "scope_levels": sorted(self.scope_levels),
             "opportunity_id": self.opportunity_id,
@@ -732,10 +735,10 @@ def _scholarship_results(
     if filters.sort == "deadline":
         results.sort(key=lambda pair: pair[1].closing or date.max)
     elif filters.sort == "amount":
-        # Keep unlike currencies separate. The secondary key is descending original value.
-        def amount_key(pair: tuple[AwardKey, _AwardMatch]) -> tuple[str, Decimal]:
+        # Compare only within a currency and period.
+        def amount_key(pair: tuple[AwardKey, _AwardMatch]) -> tuple[str, str, Decimal]:
             benefit = pair[1].benefit
-            return (benefit[0], -benefit[1]) if benefit else ("~", Decimal(0))
+            return (benefit[0], benefit[1], -benefit[2]) if benefit else ("~", "", Decimal(0))
 
         results.sort(key=amount_key)
     results.sort(key=lambda pair: pair[1].past(today))
@@ -781,6 +784,7 @@ def explore(
         page = [row.result(key, award_filters) for key, row in awards[offset : offset + limit]]
         total = len(awards)
         facets = {"degrees": [], "subjects": [], "languages": []}
+        facets["indexed_amount_count"] = sum(row.benefit is not None for _, row in awards)
     return {
         "items": page,
         "total": total,

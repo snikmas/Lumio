@@ -46,6 +46,7 @@ from study_abroad.application.preparation_workflows import PreparationArtifact
 from study_abroad.application.profile import read_profile
 from study_abroad.application.research_jobs import ResearchJobs
 from study_abroad.application.saved_preparation import SavedPreparationAction
+from study_abroad.application.source_bookmarks import read_bookmarks
 from study_abroad.application.support_views import DocumentMutation, InquiryAction
 from study_abroad.domain.portal_execution import PortalExecution
 from study_abroad.domain.portal_pilot import (
@@ -225,6 +226,7 @@ def _workflow_records(tx: WorkflowTransaction, owners: set[UUID]) -> None:
 
 def _support_records(tx: WorkflowTransaction) -> None:
     read_comparisons(tx.session)
+    read_bookmarks(tx.session)
     if inspect(tx.session.connection()).has_table("document_action_receipts"):
         receipts = table("document_action_receipts", column("id", String), column("result", String))
         adapter = TypeAdapter(DocumentMutation)

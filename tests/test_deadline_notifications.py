@@ -111,7 +111,7 @@ def test_browser_can_confirm_reopen_and_repair_exact_sourced_deadline(tmp_path, 
         refreshed_source = refreshed_draft.evidence[0]
         refreshed_source.checked_at = clock[0]
         refreshed_source.mode = SourceMode.LIVE
-        refreshed_source.excerpt = "Synthetic revised source deadline: November 21 at 21:30 UTC+8."
+        refreshed_source.excerpt = "Revised deadline: November 21, 2026 at 21:30 UTC+8."
         with BrowserWorkspace(rt).workflow() as workflow:
             monkeypatch.setattr(
                 workflow, "_inspect_programme_draft", lambda *a, **kw: refreshed_draft
@@ -455,3 +455,109 @@ def test_hit_provisional_dates_require_retained_support_and_correct_intake(tmp_p
     with client(rt) as api:
         assert not any(row["provisional_date"] for row in data(api.get("/api/plan")))
         assert not data(api.get(BASE))["items"]
+
+
+@pytest.mark.parametrize("day", ["2020-01-01", "2026-11-20"])
+def test_deadline_review_is_preserved_for_unrelated_evidence_and_manual_links(tmp_path, clock, day):
+    rt = runtime(tmp_path)
+    draft = preview_preparation(fixture_data("manchester"))
+    for item in draft.evidence:
+        item.checked_at = NOW
+        item.mode = SourceMode.LIVE
+    application_id = rt.applications.save(draft)
+    path = f"{BASE}/applications/{application_id}"
+    link = "https://admissions.example.edu/courses/closing-dates"
+
+    def check_review(api):
+        status = data(api.get(f"/api/applications/{application_id}"))["status"]
+        assert status["deadline"] is None
+        assert "No exact application deadline/time zone has been confirmed." in status["unknowns"]
+        assert all("confirmed application deadline" not in reason for reason in status["blockers"])
+        assert status["changes"][-1]["kind"] == "deadline_recorded_for_review"
+
+    with client(rt) as api:
+        view = data(api.get(path))
+        assert view["can_add_deadline_link"]
+        assert view["review_source_ids"] == [str(row.evidence_id) for row in draft.evidence]
+        body = {
+            "expected_version": view["version"],
+            "date": day,
+            "time": "11:00",
+            "timezone": "Europe/London",
+            "applicant_confirmed": True,
+        }
+        evidence_id = view["evidence"][0]["evidence_id"]
+        for invalid in [
+            {},
+            {"deadline_link": "file:///bad"},
+            {"deadline_link": "https://localhost/"},
+            {"deadline_link": "https://127.0.0.1/"},
+            {"deadline_link": "https://example.edu@local.test"},
+            {"deadline_link": link, "evidence_id": evidence_id},
+        ]:
+            assert api.put(path, json={**body, **invalid}).status_code == 422
+        data(api.put(path, json={**body, "evidence_id": evidence_id}))
+        check_review(api)
+        assert data(api.get("/api/plan"))[0]["deadline_source_needs_review"]
+        assert data(api.get(BASE))["items"][0]["kind"] == "source_review"
+        body["expected_version"] = data(api.get(path))["version"]
+        data(api.put(path, json={**body, "deadline_link": link}))
+        assert api.put(path, json={**body, "evidence_id": evidence_id}).status_code == 409
+    with client(runtime(tmp_path)) as reopened:
+        check_review(reopened)
+        view = data(reopened.get(path))
+        assert view["deadline_link"] == link and view["deadline_evidence_id"] is None
+        (plan,) = data(reopened.get("/api/plan"))
+        (notice,) = data(reopened.get(BASE))["items"]
+        assert plan["deadline_source_needs_review"] and notice["kind"] == "source_review"
+        assert plan["deadline_source"] == notice["source_url"] == link
+        body["expected_version"] = view["version"]
+        data(reopened.put(path, json={**body, "evidence_id": evidence_id}))
+        assert data(reopened.get(path))["deadline_link"] is None
+
+
+@pytest.mark.parametrize(
+    "excerpt",
+    [
+        "Application deadline for 2027 has not been announced.",
+        "Application deadline: 2026-11-21.",
+        "截止日期：2026年11月21日。",
+        "Apply by 21 November 2026.",
+        "Application deadline: TBD. Last checked 2026-11-20.",
+        "There is no deadline. Applications open on 2026-11-20.",
+        "申请没有截止日期。开放申请日期为2026年11月20日。",
+        "No application deadline. Last updated 2026-11-20.",
+        "Applications open 2026-11-20. Check the deadline elsewhere.",
+    ],
+)
+def test_different_or_missing_day_cannot_confirm_the_entered_deadline(tmp_path, clock, excerpt):
+    rt = runtime(tmp_path)
+    draft = preview_preparation(fixture_data("manchester"))
+    row = draft.evidence[0]
+    row.excerpt, row.mode, row.checked_at = excerpt, SourceMode.LIVE, NOW
+    app = rt.applications.save(draft)
+    path = f"{BASE}/applications/{app}"
+    with client(rt) as api:
+        body = {
+            "expected_version": data(api.get(path))["version"],
+            "evidence_id": str(row.evidence_id),
+            "date": "2026-11-20",
+            "time": "23:15:30",
+            "timezone": "Asia/Shanghai",
+            "applicant_confirmed": True,
+        }
+        data(api.put(path, json=body))
+        assert data(api.get("/api/plan"))[0]["deadline_source_needs_review"]
+        assert data(api.get(f"/api/applications/{app}"))["status"]["deadline"] is None
+
+
+@pytest.mark.parametrize(
+    "excerpt",
+    ["Apply by 20 November 2026.", "申请截止日期为2026年11月20日。", "Deadline: November 20, 2026"],
+)
+def test_explicit_closing_day_in_retained_excerpt(excerpt):
+    from study_abroad.application.workflow_policy import deadline_day
+
+    evidence = preview_preparation(fixture_data("manchester")).evidence[0]
+    evidence.excerpt = excerpt
+    assert deadline_day(evidence) == (NOW + timedelta(days=2)).date()

@@ -12,12 +12,13 @@ import {FundingPlanner} from './funding-planner'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
-export function ScholarshipFundingDiscovery({countries, entries, intent}: {
+export function ScholarshipFundingDiscovery({countries, entries, intent, initialDegree, initialSubject}: {
+  initialDegree?: string; initialSubject?: string
   countries: string[]; entries: Opportunity[]; intent: ProfileIntent | null
 }) {
   const today = useCatalogueDay()
   const [selectedDegree, setDegree] = useState<string | null>(null)
-  const degree = selectedDegree ?? intent?.degree ?? ''
+  const degree = selectedDegree ?? initialDegree ?? intent?.degree ?? ''
   const [expanded, setExpanded] = useState(false)
   const params = new URLSearchParams({tab: 'universities', limit: '100', offset: '0'})
   if (countries.length) params.set('country', countries.join(','))
@@ -28,7 +29,7 @@ export function ScholarshipFundingDiscovery({countries, entries, intent}: {
   const page = results.data?.query === query ? results.data.page : null
   const cards = universityCards(page?.items.filter(item => 'university' in item) ?? [], entries)
   return <section className={styles.fundingDiscovery} aria-label={copy('Find an affordable route', '寻找负担得起的方案')}>
-    <FundingPlanner searchParams={query} cards={cards} entries={entries} countries={countries}
+    <FundingPlanner initialSubject={initialSubject} searchParams={query} cards={cards} entries={entries} countries={countries}
       degreePicker degrees={degree ? [degree] : []} today={today}
       title={copy('Find an affordable route', '寻找负担得起的方案')} onExpanded={setExpanded}
       introduction={<div className={styles.discoveryHeading}>

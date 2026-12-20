@@ -132,6 +132,10 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
   const preview = w.chat?.preparation?.data
   const savedApplicationId = current?.phase === 'completed' ? current.result_application_id : null
   const blocked = w.busy || w.uncertain || w.pendingTurn || w.chatControlBusy || Boolean(w.assistantApproval) || w.assistantReadbackRequired || !w.chat || (w.chat.route !== 'fixture' && !w.chat.cloud_consent)
+  const activeResearch = w.research.jobs.find(job =>
+    job.chat_id === w.chat?.session_id && (job.state === 'queued' || job.state === 'running')
+    && job.request.source_url === url.trim() && (job.request.intake ?? '') === intake.trim()
+    && Boolean(job.request.allow_provisional) === (directorySource ? false : provisional))
   const taskBlocked = blocked || w.chat?.workflow_selection_required
   const jobOwnsCurrent = w.research.jobs.some(job => job.workflow_id === current?.workflow_id)
   function control(action: string, task: Workflow, extra: object = {}) {
@@ -149,7 +153,8 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
   }
   function startResearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (blocked || !url.trim() || (directorySource && (!intake.trim() || !sourceConfirmed)) || !event.currentTarget.reportValidity()) return
+    if (blocked || activeResearch || !url.trim() || (directorySource && (!intake.trim() || !sourceConfirmed)) || !event.currentTarget.reportValidity()) return
+    setChatCreationResult(null)
     void w.enqueueResearch({source_url: url.trim(), intake: intake.trim() || null,
       allow_provisional: directorySource ? false : provisional}, preset?.opportunity_id)
   }
@@ -190,10 +195,16 @@ export function PreparationPanel({workspace: w, openApplication, preset, directo
         onChange={event => setSourceConfirmed(event.target.checked)}/>{en
           ? 'I checked that this link is the exact official programme page and that it matches my requested intake.'
           : '我已核对该链接为准确的官方项目页面，且对应我希望申请的入学时间。'}</label>}
-      <button className="primary-button" disabled={blocked || Boolean(directorySource && !sourceConfirmed)}>{t("研究项目要求")} <ArrowRight size={15}/></button>
+      {activeResearch ? <p role="status">
+        {activeResearch.state === 'queued' ? (en?'Research queued.':'研究已排队。') : (en?'Research in progress.':'正在研究。')}{' '}
+        <button type="button" className="outline-button" onClick={()=>w.focusResearchJob(activeResearch.job_id)}>
+          {en?'View research':'查看研究任务'}
+        </button>
+      </p> : <button className="primary-button" disabled={blocked || Boolean(directorySource && !sourceConfirmed)}>{t("研究项目要求")} <ArrowRight size={15}/></button>}
     </form>
     {!w.chat&&w.canCreateChat&&<p className="section-description">{t("先创建或在助手中选择一个对话。")}</p>}
-    {w.connection?.mode === 'fixture' && <p className="section-description">{t("离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/")}</p>}
+    {w.connection?.mode === 'fixture' && (directorySource || preset) && <p className="section-description">{en?'Offline samples only. No websites will be visited.':'仅使用离线样例，不会访问网站。'}</p>}
+    {w.connection?.mode === 'fixture' && !directorySource && !preset && <p className="section-description">{t("离线验收模式使用项目内的四所大学样例，不会访问网络。可试用：https://www.manchester.ac.uk/study/undergraduate/courses/2027/00558/bsc-computer-science-and-mathematics/")}</p>}
     {w.chat && w.chat.route !== 'fixture' && !w.chat.cloud_consent && <p className="connection-notice">{t("请在助手面板查看模型说明并允许此对话使用云端模型。")}{onOpenAssistant&&<button className="outline-button" disabled={w.busy||w.uncertain||w.pendingTurn||w.chatControlBusy||w.assistantReadbackRequired} onClick={()=>{onOpenAssistant();void w.consent(true)}}>{en?'Open Wren for consent':'打开助手查看授权'}</button>}</p>}
     {w.chat && w.chat.workflows.length > 0 && <label className="task-selector">{t("继续准备的项目")}<select value={w.chat.workflow_selection_required ? '' : current?.workflow_id || ''} disabled={w.busy || w.uncertain || w.pendingTurn} onChange={e => void w.action('preparation', {preparation_operation:'activate', arguments:{selector:e.target.value}})}>{w.chat.workflow_selection_required && <option value="" disabled>{t("请选择要继续准备的项目")}</option>}{w.chat.workflows.map(task => <option key={task.workflow_id} value={task.workflow_id}>{workflowLabel(task.label)} · {preparationStateText(task.phase)}</option>)}</select></label>}
     {w.chat?.workflow_selection_required && <p className="connection-notice" role="status">{t("准备任务尚未确认，任务操作已暂停。已选保存记录仍可查看状态并明确关联文档。请选择已保留的任务，或开始新任务，再继续准备或保存。")}</p>}
@@ -228,8 +239,11 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const target = application?.draft.target
   const label = useAcademicLabel()
   const issues = detail ? applicationIssues(detail.status) : []
+  const blockers = new Set(detail?.status.blockers.map(applicationStatusText))
   const requirements = useRef<HTMLDivElement>(null)
+  const documentsPanel = useRef<HTMLElement>(null)
   const deadlineButton = useRef<HTMLButtonElement>(null)
+  const inquiryQuestion = useRef<HTMLTextAreaElement>(null)
   const [preparing, setPreparing] = useState(false)
   const [startedPreparation, setStartedPreparation] = useState(false)
   const [creationOpen, setCreationOpen] = useState(!w.applicationId)
@@ -239,9 +253,26 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
   const destination = useRef<HTMLElement>(null)
   const receipt = journey.applications.find(app => app.application_id === w.applicationId)?.submission
   const acknowledgement = receipt?.state === 'institution_acknowledged' ? receipt : null
+  const emptyLibrary = w.recordsLoaded && !w.recordsReadError && !w.documents.length
   const requirementAvailable = focus?.kind === 'requirement' && application?.draft.requirements.some(item => item.requirement_id === focus.id)
   useEffect(() => {
     if (!focus) return
+    if (focus.kind === 'requirements') {
+      requirements.current?.scrollIntoView({block: 'start'})
+      requirements.current?.focus({preventScroll: true})
+      return
+    }
+    if (focus.kind === 'deadline' || focus.kind === 'inquiry') {
+      if (!application) return
+      if (focus.kind === 'deadline') {
+        setDeadlineApplicationId(application.application_id)
+        deadlineButton.current?.focus()
+      } else {
+        inquiryQuestion.current?.scrollIntoView({block: 'center'})
+        inquiryQuestion.current?.focus({preventScroll: true})
+      }
+      return
+    }
     const target = focus.kind === 'requirement' && requirementAvailable
       ? Array.from(requirements.current?.querySelectorAll<HTMLElement>('[data-requirement-id]') ?? [])
         .find(row => row.dataset.requirementId === focus.id)
@@ -250,7 +281,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       target.scrollIntoView({block: 'nearest'})
       target.focus({preventScroll: true})
     }
-  }, [focus, requirementAvailable, Boolean(acknowledgement)])
+  }, [focus, application?.application_id, requirementAvailable, Boolean(acknowledgement)])
   function closeDeadline() {
     setDeadlineApplicationId(null)
     deadlineButton.current?.focus()
@@ -342,24 +373,33 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
       <div className="application-stats">
         <div className="stat"><strong>{application.draft.requirements.length}</strong><span>{t("已收集要求")}</span></div>
         <div className="stat"><strong>{detail.documents.length}</strong><span>{t("已关联文档")}</span></div>
-        <div className="stat"><strong>{issues.length}</strong><span>{t("待处理事项")}</span></div>
+        <div className="stat"><strong>{issues.length}</strong><span>{t("待处理事项")}</span>
+          {blockers.size > 0 && <small>{copy(`Including ${blockers.size} ${blockers.size === 1 ? 'blocker' : 'blockers'}`, `其中 ${blockers.size} 项待解决`)}</small>}</div>
       </div>
       <div className="application-layout">
         <div ref={requirements} tabIndex={-1} className={styles.requirements} aria-label={t("申请要求与来源")}>
+          <button type="button" className="outline-button" onClick={() => {
+            documentsPanel.current?.scrollIntoView({block: 'start'})
+            documentsPanel.current?.focus({preventScroll: true})
+          }}>{copy('Go to documents', '跳到关联文档')}</button>
           <a className="outline-button" href={target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>
           <DraftDetails draft={application.draft} savedRecord />
           <ManualReviewHistory reviews={detail.manual_reviews || []}/>
           <details className={styles.reviews}>
             <summary>{t("人工核对与待处理事项")}</summary>
             <p>{label(applicationStatusText(detail.status.progress))}</p>
-            {issues.length > 0 ? <ul>{issues.map(message => <li key={message}>{label(message)}</li>)}</ul> : <p>{t("当前记录没有列出待处理事项，仍需你核对官网要求和申请材料。")}</p>}
+            {issues.length > 0 ? <ul>{issues.map(message => <li key={message}>
+              {blockers.has(message) && <strong>{copy('Blocker', '待解决')} · </strong>}
+              {label(message)}
+            </li>)}</ul> : <p>{t("当前记录没有列出待处理事项，仍需你核对官网要求和申请材料。")}</p>}
           </details>
         </div>
-        <aside className="related-docs">
+        <aside ref={documentsPanel} tabIndex={-1} className="related-docs">
           <h2 className="section-title">{t("关联文档")}</h2>
-          {detail.documents.length === 0 && <p className="section-description">{t("尚未关联文档。")}</p>}
+          {detail.documents.length === 0 && <p className="section-description">{emptyLibrary
+            ? copy('Upload a file, then confirm the link.', '上传文件后，再确认关联。') : t("尚未关联文档。")}</p>}
           <div className={`action-row ${styles.documentActions}`}>
-            <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'associate')}>{t("关联已有文档")}</button>
+            {!emptyLibrary && <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'associate')}>{t("关联已有文档")}</button>}
             <button type="button" className="outline-button" onClick={() => openDocuments(application.application_id, 'upload')}>{t("上传文档并关联")}</button>
           </div>
           {detail.documents.map(doc => <DocumentDownload className={`document-download ${styles.documentLink}`} key={doc.document_id}
@@ -376,7 +416,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
             : <button type="button" className="outline-button" onClick={openAssistant}>{t("打开小渡选择申请")}</button>}
         </aside>
       </div>
-      <GmailApplication key={application.application_id} detail={detail}/>
+      <GmailApplication key={application.application_id} detail={detail} questionRef={inquiryQuestion}/>
       <ProfileSnapshot workspace={w} />
       {application.draft.application_kind === 'scholarship' && <FundingRulesPanel key={application.application_id} applicationId={application.application_id} revision={application.version}/>}
       {(detail.show_hit_portal !== false || focus?.kind === 'portal_review') &&
@@ -429,7 +469,10 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
       : selectedItem ? t('当前申请置顶，其余按截止日期排序。') : t('按截止日期排序。')
     : undefined
   return <div className="page-content">
-    <Heading title={scholarships?(currentLanguage()==='en'?'Scholarship applications':'奖学金申请'):(currentLanguage()==='en'?'Application plan':'申请计划')} description={sortDescription} />
+    {scholarships ? <Heading title={copy('Scholarship applications','奖学金申请')} description={sortDescription} /> : <>
+      <h1 className="sr-only">{copy('Application plan','申请计划')}</h1>
+      {sortDescription && <p className="section-description">{sortDescription}</p>}
+    </>}
     {error && <div className="connection-notice" role="alert">
       <p>{t("暂时无法读取最新计划。")}{items.length > 0 && t(" 下方仍显示上次读取的计划。")}</p>
       <button type="button" className="outline-button" onClick={() => void load()}>{t("重新读取计划")}</button>
@@ -456,7 +499,7 @@ export function Plan({workspace: w, openApplication, onExplore, onDeadlineConfir
           <h2><AcademicName value={item.target.institution || t("院校待确认")}/></h2>
           <p><AcademicName value={item.target.programme || t("项目待确认")}/> · {intakeLabel(item.target.intake)} · {applicationKindLabel(item.application_kind, label(item.scholarship_name))}</p>
           <p className={styles.planAction}>{label(applicationStatusText(item.next_action.description))}</p>
-          {item.blocker_count > 0 && <small>{item.blocker_count} {t("项阻碍继续准备")}</small>}
+          {item.blocker_count > 0 && <small className={styles.blockers}>{copy(item.blocker_count === 1 ? '1 blocker' : `${item.blocker_count} blockers`, `${item.blocker_count} 项待解决`)}</small>}
           {item.deadline_source
             ? <a className="plan-source" href={item.deadline_source} target="_blank" rel="noreferrer">{t("查看日期来源")}</a>
             : <a className="plan-source" href={item.target.candidate_url} target="_blank" rel="noreferrer">{t("核对官方项目页面")}</a>}

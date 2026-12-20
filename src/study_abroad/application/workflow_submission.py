@@ -66,7 +66,7 @@ def prepare_submission_review(
             answers=state.answers,
             readiness=readiness,
             human_steps=HUMAN_STEPS,
-            deadline=deadline or state.deadline,
+            deadline=deadline or state.confirmed_deadline,
         )
         package.digest = package_digest(package)
         tx.put("package", package.package_id, package, app.application_id)

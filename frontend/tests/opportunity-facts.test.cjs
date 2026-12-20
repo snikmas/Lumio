@@ -174,3 +174,40 @@ test('an unzoned Manchester stage stays actionable until its last possible calen
   }
   assert.equal(nextCatalogueDeadline(course,after).date,'2027-02-26')
 })
+
+test('all 25 bundled award benefits retain the original wording and localize the saved value and CSV', t=>{
+  const independent = require('../../src/study_abroad/infrastructure/sources/data/awards.json')
+  const china = require('../../src/study_abroad/infrastructure/sources/data/china_scholarships.json')
+  const items = [
+    ...independent,
+    ...china.map(row=>({...award, name:row.name,
+      scholarship:{benefits:[{description:row.benefit,period:row.benefit_period}]}})),
+    {...award, name:'Manchester Alumni Loyalty Discount', scholarship:{benefits:[
+      {description:'Tuition discount only',tuition_percent:'10',period:'programme'},
+    ]}},
+  ]
+  assert.equal(items.length,25)
+  t.after(()=>{delete global.document})
+  global.document={documentElement:{lang:'en'}}
+  const english=items.map(opportunityValue)
+  const enRows=savedCsv(items,[],[],[],'2026-12-17').split('\r\n')
+  global.document.documentElement.lang='zh-CN'
+  const translated=items.map(opportunityValue)
+  const zhRows=savedCsv(items,[],[],[],'2026-12-17').split('\r\n')
+  items.forEach((item,index)=>{
+    assert.match(translated[index],/\p{Script=Han}/u,item.name)
+    assert.notEqual(translated[index],english[index],item.name)
+    assert.ok(enRows[index+1].includes(english[index]))
+    assert.ok(zhRows[index+1].includes(translated[index]))
+    assert.ok(zhRows[index+1].includes(item.scholarship.benefits[0].description))
+    const amounts=value=>value.match(/[0-9][0-9,]*[0-9]%?|[0-9]%?/g)?.sort()
+    assert.deepEqual(amounts(translated[index]),amounts(english[index]),item.name)
+  })
+  const term=title=>translated[items.findIndex(item=>item.name.startsWith(title))]
+  assert.match(term('HIT International'),/100%.*50%.*30%.*20%.*生活费仍待核实/)
+  assert.match(term('DAAD'),/学费自理/)
+  assert.match(term('Copernicus'),/每月 1,400 欧元，最长 24 个月/)
+  assert.match(term('Fujian'),/一个学年.*续领须通过评审并获提名/)
+  assert.match(term('Shandong'),/全额奖学金.*生活津贴.*部分奖学金涵盖学费和保险费/)
+  assert.match(term('Manchester'),/10%/)
+})

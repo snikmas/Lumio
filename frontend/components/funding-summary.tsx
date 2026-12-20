@@ -1,6 +1,7 @@
 'use client'
 
 import type {Ref} from 'react'
+import {catalogueText} from '@/lib/catalogue-display'
 import {calendarDay} from '@/lib/calendar-day'
 import {countryLabel, degreeLabels} from '@/lib/catalogue'
 import {minorUnits, moneyText, type BudgetGroup, type Limit} from '@/lib/funding-costs'
@@ -46,7 +47,7 @@ function ComparisonTerms({lead, waiver}: {lead: Lead; waiver: boolean}) {
   const reviewed = route.review ? copy(route.review.terms, route.review.termsZh) : ''
   // Keep the surrounding source text with any exception or refund condition.
   const indexed = [...route.terms, ...(!waiver && award ? award.terms : [])]
-    .filter(term => importantTerm(term) && !reviewed.includes(term))
+    .filter(term => importantTerm(term) && !reviewed.includes(term)).map(catalogueText)
   const terms = [...new Set([reviewed, ...indexed].filter(Boolean))]
   if (!terms.length) return null
   return <div className={styles.coverage}>
@@ -77,15 +78,21 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
   const inScope = ranked.filter(row => !exclusions[row.index] && !row.timing.elapsed.length)
   const plans = inScope.filter(row => row.lead.award).map(row => row.lead.estimate)
   const unknown = copy('Unknown', '未知')
+  const maximum = minorUnits(limit.amount)
   const closest = inScope.find(row => row.result.group === 'over')
   const hasMatch = inScope.some(row => ['now', 'win'].includes(row.result.group))
   return <>
-    {inScope.length > 0 && inScope.every(row => row.result.group === 'unknown')
+    {!limit.amount && inScope.some(row => row.lead.estimate.lines.tuition.cost)
+      ? <p>{copy('Enter your budget to check the gap. Saved versions leave it out.', '请填写预算以查看差额。保存的版本不含个人预算。')}</p>
+      : inScope.length > 0 && inScope.every(row => row.result.group === 'unknown')
       ? <p className={styles.warning}>{copy(
         'Check your budget, currencies and missing costs.',
         '请核对预算、币种和缺失的费用。'
       )}</p>
       : <p>{copy('These are estimates. Check the intake and award terms.', '以下为估算费用，请核实入学批次和资助条件。')}</p>}
+    {maximum !== null && <p>{limit.period === 'total' ? copy('Degree budget', '全学程预算')
+      : limit.period === 'month' ? copy('Monthly budget', '每月预算') : copy('Annual budget', '年度预算')}
+      {' · '}{moneyText(maximum, limit.currency)}</p>}
     <div className={styles.results}>
       {ranked.map(({lead, index, result, timing}) => {
         const {route, award, estimate} = lead
@@ -105,6 +112,9 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const upfront = minorUnits(estimate.upfront)
         const pending = result.missing[0] ?? result.unclear[0]
         const conflict = timing.elapsed.length > 0
+        const lowerBound = result.minimumUnfundedGap === null ? null
+          : copy(`At least ${price(result.minimumUnfundedGap)} over without funding`,
+            `无资助时至少超出预算 ${price(result.minimumUnfundedGap)}`)
         const check = timing.check
         const clock = firstFunding ? award?.closing : firstAdmission ? route.closing : null
         const timeHint = clock?.timezone ? (clock.time ? copy('Verify against the source', '请核对官方来源') : copy('Confirm closing hour', '请核实截止时刻'))
@@ -121,6 +131,8 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const reminder = !check ? next : deadlineCheck ? deadlineCheck + ' · ' + actionDate(lead, check)
           : copy('Check your planned date for ', '核实个人计划日期 · ') + timingName(check.kind)
         const nextCheck = action && scheduled ? action + ' ' + reminder : reminder
+        const budgetStatus = maximum === null && result.complete && (!award || result.funded)
+          ? copy('Enter a budget to compare', '填写预算后比较') : groupLabel(result.group)
         const openQuestions = [
           exclusions[index],
           !route.level && copy('Which degree level is offered?', '提供哪个学位层次？'),
@@ -134,9 +146,14 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           ...result.unclear.map(key => copy('What coverage applies to ', '待核实资助范围 · ') + expenseName(key) + '?'),
         ].filter((value): value is string => Boolean(value))
         return <section key={index} className={styles.option} data-active={active === index}>
-          <div className={styles.status} data-group={conflict || exclusions[index] ? 'over' : result.group}>
-            {exclusions[index] || (conflict ? copy('Recheck dates', '请核实日期') : groupLabel(result.group))}
+          <div className={styles.status} data-group={conflict || exclusions[index] || lowerBound ? 'over' : result.group}>
+            {exclusions[index] || (conflict ? copy('Recheck dates', '请核实日期') : lowerBound ?? budgetStatus)}
           </div>
+          {(conflict || exclusions[index]) && lowerBound && <p className={styles.warning}>{lowerBound}</p>}
+          {award && lowerBound && result.minimumGap === null && <p>{copy('Cost if awarded still unclear', '获奖后费用仍待核实')}</p>}
+          {award && result.minimumGap !== null && <p className={styles.warning}>
+            {copy(`At least ${price(result.minimumGap)} over if awarded`, `获奖后仍至少超出预算 ${price(result.minimumGap)}`)}
+          </p>}
           <h3 tabIndex={-1} ref={active === index ? selectedCard : undefined}>{route.university}</h3>
           <p>{leadTitle(lead)} · {countryLabel(route.country)}</p>
           {!route.campus && <p>{copy('Campus unverified', '校区未核实')}{route.location && ' · ' + copy('University city', '学校城市') + ' ' + route.location}</p>}
@@ -145,7 +162,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           {award && !award.linked && <p className={styles.warning}>{copy('Programme eligibility unverified', '项目资助资格未核实')}</p>}
           <dl>
             <dt>{copy('Year 1 without award', '首年无资助')}</dt>
-            <dd>{result.knownBefore ? (result.complete ? '' : lower) + price(result.before) : unknown}</dd>
+            <dd>{result.knownBefore && (result.complete || result.before > 0) ? (result.complete ? '' : lower) + price(result.before) : unknown}</dd>
             {award && <><dt>{copy('Year 1 if I win', '首年获奖后')}</dt>
             <dd>{result.knownAfter && (result.funded || result.after > 0)
               ? (result.funded ? '' : lower) + price(result.after) : unknown}</dd></>}
@@ -158,7 +175,6 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           {!hasMatch && closest?.index === index && <strong>{copy('Smallest confirmed gap in this comparison', '对比中已算出的最小差额')}</strong>}
           {result.unfundedGap !== null && result.unfundedGap > 0 && award && <p>{copy('Without award, short by ', '未获奖时差额 ')}{price(result.unfundedGap)}</p>}
           {result.gap !== null && result.gap > 0 && <p className={styles.warning}>{copy('Still needed ', '仍需 ')}{price(result.gap)}</p>}
-          {result.minimumGap !== null && <p className={styles.warning}>{copy('Short by at least ', '至少还差 ')}{price(result.minimumGap)}</p>}
           {result.crossesRange && <p>{copy('Needs the upper end of your budget range.', '需要动用预算范围的较高部分。')}</p>}
           {limit.currency !== estimate.currency && <p className={styles.warning}>{copy('Different currencies. No conversion applied.', '币种不同，未换算。')}</p>}
           {!firstAdmission && <p>{admissionLabel} · {sourceDeadline(route) || unknown}</p>}
@@ -173,7 +189,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
             {timing.day && <> · {timingStatus(timing.check.date, timing.day)}</>} · {timeHint}</p>}
           {timing.beforeDecision && <p className={styles.warning}>{copy('Deposit due before the award decision. Check refund terms.', '押金早于获奖结果，请核实退款条款。')}</p>}
           {timing.beforePayment && <p className={styles.warning}>{copy('Deposit due before funding arrives.', '押金须在资助到账前支付。')}</p>}
-          {upfront !== null && <p>{copy('Upfront', '预付')} · {price(upfront)}</p>}
+          {upfront !== null && <p>{copy('Upfront', '预付')} · {price(upfront)} · {copy('Separate from first-year costs', '与首年费用分开列示')}</p>}
           {result.reimbursed > 0 && <p>{copy('Pay first, claim later', '先支付后报销')} · {price(result.reimbursed)}</p>}
           <p><strong>{copy('Next', '下一步')}</strong> · {action && scheduled ? action : next}</p>
           <div className={styles.sources}>

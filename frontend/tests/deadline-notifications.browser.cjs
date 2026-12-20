@@ -192,6 +192,8 @@ async function serveApi(route, state) {
       items: [], total: 0, offset: 0, limit: 25, facets: {degrees: [], subjects: []},
     })
     if (path === '/api/catalogue') return success({entries: [state.award], coverage: 'Synthetic award', preparation_by_id: {}, next_offset: null})
+    if (path === '/api/source-bookmarks/counts') return success({programme:0,scholarship:0})
+    if (path === '/api/source-bookmarks') return success([])
     if (path === '/api/saved/universities') return success([])
     if (path === '/api/funding-comparisons' || path === '/api/funding-comparisons/dates') return success([])
     if (path === '/api/saved') return success(state.awardSaved ? [{

@@ -102,9 +102,11 @@ def curated_deadline(item: Opportunity, today: date) -> date | None:
     return min((d for d in dates if d >= today), default=max(dates, default=None))
 
 
-def stated_benefit(item: Opportunity) -> tuple[str, Decimal] | None:
-    if item.scholarship:
-        for benefit in item.scholarship.benefits:
-            if benefit.money and benefit.money.amount is not None:
-                return benefit.money.currency, benefit.money.amount
+def stated_benefit(item: Opportunity) -> tuple[str, str, Decimal] | None:
+    award = item.scholarship
+    if not award or award.evidence_state != EvidenceState.SUPPORTED or len(award.benefits) != 1:
+        return None
+    benefit = award.benefits[0]
+    if benefit.money and benefit.money.amount is not None and benefit.period:
+        return benefit.money.currency, benefit.period, benefit.money.amount
     return None

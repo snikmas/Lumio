@@ -55,6 +55,7 @@ export const ChatMessageSchema = z.object({
   preference_reply: z.enum(['proposal', 'cancelled', 'forgotten', 'saved']).optional(),
   preference_review_status: z.enum(['pending', 'confirmed', 'dismissed', 'expired']).optional(),
   research_job_id: z.string().optional(),
+  application_form: z.object({application_id: z.uuid(), kind: z.enum(['deadline', 'inquiry'])}).optional(),
   portal_review: PortalReviewReferenceSchema.optional(),
 })
 

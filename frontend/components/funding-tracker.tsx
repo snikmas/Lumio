@@ -33,7 +33,7 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
     <section className={`page-content ${styles.tracker}`} aria-label={en ? 'Saved funding leads' : '已收藏的资助线索'}>
       <header className="page-heading">
         <h1>{en ? 'Saved funding leads' : '已收藏的资助线索'}</h1>
-        <p>{en ? 'Reminders need a published deadline. Saving an award doesn’t submit an application.' : '公布截止日期后才能收到提醒。收藏奖学金不会提交申请。'}</p>
+        <p>{en ? 'Automatic reminders need a published deadline. Saving an award doesn’t submit an application.' : '公布截止日期后才能收到自动提醒。收藏奖学金不会提交申请。'}</p>
       </header>
       {comparisons.error && <p role="alert">{en ? 'Could not read workspace comparisons.' : '无法读取工作区比较。'}{' '}
         <button className="outline-button" onClick={() => void comparisons.load()}>{en ? 'Retry' : '重试'}</button>

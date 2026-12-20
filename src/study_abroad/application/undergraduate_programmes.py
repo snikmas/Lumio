@@ -21,6 +21,12 @@ def reviewed_bachelor(university_id: UUID) -> ProgrammeView | None:
         scope = "2027/28 international bachelor's list, English row 93. CSCA subjects in F76–F93."
         offer = {
             "annual_tuition_cny": 26000,
+            "fees": {
+                "annual_insurance_cny": [1000],
+                "application_cny": 600,
+                "self_funded_application_cny": 500,
+                "monthly_room_cny": [800, 1000],
+            },
             "admission_close": "2027-05-31",
             "award": "HIT International Students Scholarship · Elite",
             "award_zh": "哈尔滨工业大学国际学生奖学金 · Elite",
@@ -48,6 +54,13 @@ def reviewed_bachelor(university_id: UUID) -> ProgrammeView | None:
         scope = "2027 international undergraduate guide, School of Computer Science, English."
         offer = {
             "annual_tuition_cny": 25000,
+            "fees": {
+                "annual_insurance_cny": [800, 1800],
+                "application_cny": 600,
+                "self_funded_application_cny": 600,
+                "annual_triple_room_cny": 5400,
+                "refundable_deposit_cny": 3000,
+            },
             "admission_close": "2027-05-20",
             "award": "NPU President Scholarship · First Prize",
             "award_zh": "西北工业大学校长奖学金 · 一等奖",

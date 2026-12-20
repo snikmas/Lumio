@@ -211,6 +211,10 @@
 .helpColumns>section,.helpColumns>form{min-width:0;padding:0;background:transparent;border-radius:0;box-shadow:none}
 .helpColumns h2{font:450 21px/1.2 var(--display-font);letter-spacing:-.018em;margin:0 0 12px}
 .helpColumns>section>button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.recovery { padding: 16px 0; overflow-wrap: anywhere; }
+.recovery summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.recovery p { margin: 12px 0; }
+.recovery code { display: block; background: var(--paper); padding: 10px; font-size: 13px; }
 .helpColumns h3{font-size:14px;font-weight:600;margin:0}
 .helpColumns form>label{display:grid;gap:8px;margin:18px 0;font-size:13px}
 .helpColumns select,.helpColumns textarea{padding:10px 12px;border:1px solid var(--line2);border-radius:var(--r-s);width:100%;background:var(--paper)}

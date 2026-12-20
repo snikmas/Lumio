@@ -1,28 +1,33 @@
 'use client'
 
-import {useRef, type ReactNode} from 'react'
+import {useEffect, useRef, type ReactNode} from 'react'
 import {ArrowRight,Check,Download,X} from 'lucide-react'
 import {PublicName} from '@/lib/academic-names'
 import type {Opportunity,SavedItem} from '@/lib/catalogue'
 import {readComparisons, type SavedComparison} from '@/lib/funding-comparisons'
 import {useCatalogueRead} from '@/lib/use-catalogue'
-import {lengthOf, opportunityDates, opportunityValue, savedSourceWarning} from '@/lib/opportunity-facts'
+import {lengthOf, opportunityDates, opportunityValue, originalBenefit, savedSourceWarning} from '@/lib/opportunity-facts'
 import {downloadText, savedCsv, type SavedSchool} from '@/lib/saved-export'
 import {publicName} from '@/lib/public-names'
+import {ResearchLeads, useSavedSources} from './source-bookmarks'
 import {NoteEditor} from './discovery-notes'
 import {FamilyPreview} from './saved-family-preview'
 import {copy} from './pen-explore-controls'
 import {DeviceLeads, useLeads} from './funding-leads'
 import {LibraryIntro} from './library-intro'
-import {WorkspaceComparisons} from './workspace-funding'
+import {WorkspaceComparisons, type ComparisonBookmarks} from './workspace-funding'
 import styles from './pen-saved.module.css'
 
 export type SavedKind = 'all' | 'programme' | 'scholarship'
 type Compare = {entries: Opportunity[]; selected: string[]; toggle: (id: string) => void; clear: () => void; full: boolean}
 type SaveNote = (item: SavedItem, value: string, revision: number) => Promise<boolean>
 
-export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,savedItems,onOpen,onRemove,onNote,onOpenUniversity,onRemoveSchool,onExplore,onPlan,onPrepare,onExport,blocked=false,loading,readFailed=false,
+export type ComparisonFocus = {id: string; done: () => void}
+
+export function PenSaved({comparisonFocus,bookmarks,kind,onKind,counts,courses,awards,schools,compare,savedItems,onOpen,onRemove,onNote,onOpenUniversity,onRemoveSchool,onExplore,onPlan,onPrepare,onExport,blocked=false,loading,readFailed=false,
   uncertain=false, today=new Date(), renderPreparation, hasApplications}:{
+  comparisonFocus?: ComparisonFocus
+  bookmarks?: ComparisonBookmarks
   kind: SavedKind
   onKind: (kind: SavedKind) => void
   counts: {all: number; programme: number; scholarship: number; schools: number}
@@ -52,17 +57,40 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
   const {saved: leads, loaded, writable, message} = useLeads()
   const comparisons = useCatalogueRead(readComparisons)
   const workspaceLeads = comparisons.data ?? []
-  const reading = loading || !loaded || (comparisons.data === null && comparisons.loading)
-  const complete = !reading && !readFailed && writable && !comparisons.error && comparisons.data !== null
-  const total = counts.all + counts.schools + leads.length + workspaceLeads.length
+  useEffect(() => {
+    if (!comparisonFocus || comparisons.loading || comparisons.error) return
+    const card = document.getElementById('saved-comparison-' + comparisonFocus.id)
+    if (card) {
+      card.focus({preventScroll: true})
+      card.scrollIntoView({block: 'start'})
+    }
+    comparisonFocus.done()
+  }, [comparisonFocus, comparisons.loading, comparisons.error])
+  const sources = useSavedSources()
+  const links = sources.data ?? []
+  const visibleLinks = links.filter(({snapshot}) => kind === 'all' || snapshot.selection.kind === kind)
+  const programmeLinks = links.filter(({snapshot}) => snapshot.selection.kind === 'programme').length
+  const courseCount = counts.programme + programmeLinks
+  const awardCount = counts.scholarship + links.length - programmeLinks
+  const reading = loading || !loaded || (!sources.data && sources.loading) || (comparisons.data === null && comparisons.loading)
+  const complete = !reading && !readFailed && !sources.error && sources.data !== null && writable && !comparisons.error && comparisons.data !== null
+  const total = counts.all + counts.schools + leads.length + workspaceLeads.length + links.length
   const title = kind === 'scholarship' ? copy('Saved scholarships', '收藏的奖学金')
     : kind === 'programme' ? copy('Saved courses', '收藏的项目') : copy('Your shortlist', '收藏')
   const picked = compare.entries.length
 
+  const activeTab = useRef<HTMLButtonElement>(null)
   const comparison = useRef<HTMLElement>(null)
+  const comparisonTable = useRef<HTMLTableElement>(null)
+  function showColumn(index: number) {
+    const heading = comparisonTable.current?.tHead?.rows[0]?.cells[index + 1]
+    if (!heading) return
+    heading.focus({preventScroll:true})
+    heading.scrollIntoView({block:'nearest', inline:'end'})
+  }
   function exportList() {
     if (!complete) return
-    const csv = savedCsv([...courses, ...awards], schools, workspaceLeads, leads, today, byId)
+    const csv = savedCsv([...courses, ...awards], schools, workspaceLeads, leads, today, byId, links)
     downloadText(csv, 'lumio-saved-list.csv', 'text/csv')
     onExport?.()
   }
@@ -72,7 +100,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
       <div className={styles.headText}>
         <h1>{title}</h1>
         {picked > 0 && <p role="status">{copy(`${picked} selected for comparison`, `已选择 ${picked} 项进行对比`)}</p>}
-        {(leads.length > 0 || workspaceLeads.length > 0) && <p>{copy('Export includes sources and excludes private notes and estimates.',
+        {(links.length > 0 || leads.length > 0 || workspaceLeads.length > 0) && <p>{copy('Export includes sources and excludes private notes and estimates.',
           '导出清单包含来源，不含个人备注和费用估算。')}</p>}
       </div>
       <div className={styles.headActions}>
@@ -80,7 +108,7 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
           comparison.current?.focus()
           comparison.current?.scrollIntoView({block: 'start'})
         }}>{copy('View comparison', '查看对比')}</button>}
-        {workspaceLeads.length >= 2 && <FamilyPreview items={workspaceLeads} today={today}/>}
+        {workspaceLeads.length > 0 && <FamilyPreview items={workspaceLeads} today={today}/>}
         {total > 0 && <button type="button" className={styles.ghost} disabled={!complete} onClick={exportList}><Download size={13}/>{copy('Export list', '导出列表')}</button>}
         {(hasApplications !== false || !workspaceLeads.length) && <button type="button" className={total ? styles.primary : styles.ghost} onClick={onPlan}>{copy('View applications', '查看申请')} <ArrowRight size={13}/></button>}
       </div>
@@ -88,9 +116,9 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
 
     <nav className={styles.kinds} aria-label={copy('Saved type', '收藏类型')}>
       {([['all', copy('All saved', '全部'), total],
-        ['programme', copy('Courses', '项目'), counts.programme],
-        ['scholarship', copy('Scholarships', '奖学金'), counts.scholarship]] as const).map(([value, label, count]) =>
-        <button key={value} type="button" aria-pressed={kind === value} className={styles.kind} onClick={() => onKind(value)}>
+        ['programme', copy('Courses', '项目'), courseCount],
+        ['scholarship', copy('Scholarships', '奖学金'), awardCount]] as const).map(([value, label, count]) =>
+        <button key={value} ref={kind === value ? activeTab : undefined} type="button" aria-pressed={kind === value} className={styles.kind} onClick={() => onKind(value)}>
           {label} {(complete || count > 0) && <span className={styles.kindCount}>{count}</span>}
         </button>)}
     </nav>
@@ -100,9 +128,11 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
     {message && <p role="status">{message}</p>}
     {comparisons.error && <p role="alert">{copy('Could not read workspace comparisons.', '无法读取工作区比较。')}{' '}
       <button type="button" className={styles.ghost} onClick={() => void comparisons.load()}>{copy('Retry', '重试')}</button></p>}
-    {kind === 'all' && <WorkspaceComparisons renderPreparation={renderPreparation} items={workspaceLeads} onCompare={onExplore}/>}
+    {kind === 'all' && <WorkspaceComparisons bookmarks={bookmarks} renderPreparation={renderPreparation} items={workspaceLeads} onCompare={onExplore}/>}
     {kind === 'all' && <DeviceLeads saved={leads} onCompare={onExplore}/>}
-    {complete && (total > 0) && kind !== 'all' && !counts[kind] && <div className={styles.status}>
+    <ResearchLeads resource={sources} items={visibleLinks} blocked={uncertain || blocked}
+      onRemoved={() => activeTab.current?.focus()}/>
+    {complete && (total > 0) && kind !== 'all' && !counts[kind] && !visibleLinks.length && <div className={styles.status}>
       <p>{kind === 'programme' ? copy('No courses saved yet.', '尚未收藏项目。') : copy('No scholarships saved yet.', '尚未收藏奖学金。')}</p>
       <button type="button" className={styles.ghost} onClick={() => onKind('all')}>{copy('View all saved options', '查看全部收藏')}</button>
     </div>}
@@ -154,11 +184,17 @@ export function PenSaved({kind,onKind,counts,courses,awards,schools,compare,save
         <button type="button" className={styles.clear} onClick={compare.clear}>{copy('Clear selection', '清空对比')}</button>
       </header>
       {picked === 1 && <p>{copy('Choose another option to compare.', '再选择一项进行对比。')}</p>}
+      {picked > 1 && <div className={styles.columns} role="group" aria-label={copy('Show option', '查看选项')}>
+        <span>{copy('Show option', '查看选项')}</span>
+        {compare.entries.map((item, index) => <button type="button" className="outline-button" key={item.opportunity_id}
+          aria-label={copy(`Show option ${index + 1} · ${publicName(item)}`, `查看第 ${index + 1} 项 · ${publicName(item)}`)}
+          onClick={() => showColumn(index)}>{index + 1}</button>)}
+      </div>}
       <div className={styles.scroll} role="region" aria-label={copy('Comparison table', '对比表格')} tabIndex={0}>
-        <table>
+        <table ref={comparisonTable}>
           <thead><tr>
             <th scope="col">{copy('Option', '选项')}</th>
-            {compare.entries.map(item => <th key={item.opportunity_id} scope="col">
+            {compare.entries.map(item => <th key={item.opportunity_id} scope="col" tabIndex={-1}>
               <div className={styles.compareCol}>
                 <span><PublicName record={item}/></span>
                 <button type="button" aria-label={copy(`Remove ${publicName(item)} from comparison`, `移出对比：${publicName(item)}`)}
@@ -217,6 +253,7 @@ function SavedRow({item, compare, saved, blocked, uncertain, today, onNote, onOp
 }) {
   const selected = compare.selected.includes(item.opportunity_id)
   const name = publicName(item)
+  const original = originalBenefit(item)
   const place = [item.target.institution, item.target.country].filter(Boolean).join(' · ')
   return <div className={styles.row}>
     <div className={styles.nameBlock}>
@@ -229,7 +266,9 @@ function SavedRow({item, compare, saved, blocked, uncertain, today, onNote, onOp
         onSave={(value, revision) => onNote(saved, value, revision)}/>}
     </div>
     <div className={styles.cell}><SavedDates item={item} today={today} saved={saved}/></div>
-    <div className={styles.cell}><strong className={styles.mobile}>{valueLabel(item)}</strong>{opportunityValue(item)}</div>
+    <div className={styles.cell}><strong className={styles.mobile}>{valueLabel(item)}</strong>{opportunityValue(item)}
+      {original && <details><summary>{copy('Original benefit wording', '资助说明原文')}</summary>{original}</details>}
+    </div>
     <div className={styles.length}>{lengthOf(item) ?? '—'}</div>
     <button type="button" className={styles.check} aria-pressed={selected} disabled={!selected && compare.full}
       aria-label={selected ? copy(`Remove ${name} from comparison`, `移出对比：${name}`) : copy(`Add ${name} to comparison`, `加入对比：${name}`)}

@@ -278,7 +278,7 @@ class DeadlineNotifications:
             if isinstance(when, str)
             else next((e for e in sources if e.evidence_id == state.deadline_evidence_id), None)
         )
-        if source is None or any(
+        if (source is None and state.deadline_link is None) or any(
             attempt.state in {"simulated_success", "dispatching", "outcome_unknown"}
             for attempt in tx.list("submission", Submission, app.application_id)
         ):
@@ -291,6 +291,8 @@ class DeadlineNotifications:
                 if s.scholarship_id == app.draft.scholarship_target_id
             )
         if isinstance(when, str):
+            if source is None:
+                return
             key = str(
                 uuid5(app.application_id, f"verify-date:{when}:{source.url}:{source.excerpt}")
             )
@@ -320,10 +322,13 @@ class DeadlineNotifications:
             ScheduleDate(when),
             application_id=app.application_id,
             title=title or "",
-            source_url=str(source.url),
-            source_identity=(str(target.target_id), source.excerpt, source.applicable_scope),
+            source_url=str(source.url if source else state.deadline_link),
+            source_identity=(str(target.target_id), source.excerpt, source.applicable_scope)
+            if source
+            else (str(target.target_id), "applicant", str(state.deadline_link)),
             event="funding_application" if app.draft.scholarship_target_id else "application",
-            source_needs_review=deadline_source_needs_review(state, source, now),
+            source_needs_review=state.deadline_recorded_only
+            or deadline_source_needs_review(state, source, now),
         )
 
     def _matching_opportunity(self, snapshot: Opportunity) -> Opportunity | None:

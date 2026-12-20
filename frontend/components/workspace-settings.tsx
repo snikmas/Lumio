@@ -146,7 +146,7 @@ export default function WorkspaceSettings({appearance, workspace: w, motion, onM
         </section>
         <section>
           <h2>{en?'Privacy & data':'隐私与数据'}</h2>
-          <p>{en?'Download individual files from Documents and saved drafts from Writing. Full workspace export is unavailable.':'可在文档库下载单个文件，在写作页导出已保存的草稿。暂不支持导出整个工作区。'}</p>
+          <p>{en?'Download individual files from Documents and saved drafts from Writing. For a full offline backup, open Help & feedback → Back up and restore.':'可在文档库下载单个文件，在写作页导出已保存的草稿。如需离线备份整个工作区，请查看「帮助与反馈」中的「备份与恢复」。'}</p>
           <p>{en?'Stopping a review or deselecting a file keeps your originals, drafts, chats and consent records. Backups and providers may retain copies. You can’t clear all local data here. There’s no online account to delete.':'上传原件、草稿、对话和授权记录保留在本机工作区。停止审阅或移除对话中的文件选择不会删除这些记录。此处无法清除所有本地数据。备份和服务商可能保留副本。本工作区没有可注销的托管账户。'}</p>
         </section>
       </div>

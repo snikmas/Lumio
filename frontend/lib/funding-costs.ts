@@ -110,29 +110,44 @@ export function costResult(plan: Estimate, limit: Limit, hasAward: boolean) {
   const minimum = minorUnits(limit.minimum)
   const crossesRange = comparable && best !== null && minimum !== null && best <= ceiling
     && best > minimum * (limit.period === 'month' ? 12 : 1)
-  const floor = hasAward ? after : before
-  const minimumGap = gap === null && ceiling !== null && floor > ceiling ? floor - ceiling : null
+  function shortfall(firstYear: number, remaining: number | null, total: number | null) {
+    if (total !== null || invalid.length || ceiling === null || (degree && remaining === null)) return null
+    const floor = degree && remaining !== null ? firstYear + remaining : firstYear
+    return floor > ceiling ? floor - ceiling : null
+  }
+  const minimumUnfundedGap = shortfall(before, later, compareBefore)
+  const minimumGap = hasAward ? shortfall(after, renewed, compareAfter) : minimumUnfundedGap
   return {group, before, after, complete, funded, knownBefore, knownAfter, missing, unclear, invalid,
-    fullBefore, fullAfter, notRenewed, reimbursed, gap, minimumGap, crossesRange, ceiling, best,
+    fullBefore, fullAfter, notRenewed, reimbursed, gap, minimumUnfundedGap, minimumGap, crossesRange, ceiling, best,
     unfundedGap: comparable ? Math.max(0, compareBefore - ceiling) : null}
 }
 
 export type CostResult = ReturnType<typeof costResult>
 
+export type PersonalTasks = Pick<Estimate, 'prerequisite' | 'deposit'>
+
+export function personalTasks(plan: PersonalTasks | null | undefined, when: string | Date) {
+  const today = calendarDay(when)
+  return (['prerequisite', 'deposit'] as const).flatMap(kind => {
+    const date = plan?.[kind]
+    return date ? [{kind, source: {date, time: null, timezone: null}, passed: date < today}] : []
+  }).sort((a,b) => compareCatalogueDates(a.source, b.source))
+}
+
 export function fundingTiming(admission: string | SourceDate, funding: string | SourceDate, plan: Estimate, when: string | Date) {
-  const at = (value: string | SourceDate) => typeof value === 'string' ? {date: value, time: null, timezone: null} : value
+  const published = (kind: 'admission' | 'funding', value: string | SourceDate) => {
+    const source = typeof value === 'string' ? {date: value, time: null, timezone: null} : value
+    return {kind, source, passed: cataloguePassed(source, when)}
+  }
   const actions = [
-    {kind: 'prerequisite', source: at(plan.prerequisite)},
-    {kind: 'admission', source: at(admission)},
-    {kind: 'funding', source: at(funding)},
-    {kind: 'deposit', source: at(plan.deposit)},
+    ...personalTasks(plan, when),
+    published('admission', admission),
+    published('funding', funding),
   ].filter(event => event.source.date).sort((a, b) => compareCatalogueDates(a.source, b.source))
   const elapsed = []
   let first
-  for (const {kind, source} of actions) {
+  for (const {kind, source, passed} of actions) {
     const action = {kind, date: source.date}
-    const personal = kind === 'prerequisite' || kind === 'deposit'
-    const passed = personal ? source.date < calendarDay(when) : cataloguePassed(source, when)
     if (passed) elapsed.push(action)
     else first ??= action
   }

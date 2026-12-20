@@ -3,7 +3,7 @@ const assert = require('node:assert/strict')
 require('./component-loader.cjs')
 const F = require('./navigation-catalogue-fixture.cjs')
 const {emptyEstimate, costResult, costs, fundingTiming, minorUnits, budgetMaximum} = require('../lib/funding-costs.ts')
-const {startLead, directoryAwards, routeChoices, compareLeads, suggestions, leadKey, savedLeads, switchAward,
+const {startLead, directoryAwards, routeChoices, linkedOpportunities, compareLeads, suggestions, leadKey, savedLeads, switchAward,
   coverageCounts, routeChanged, refreshLead, leadTiming, deviceLeadChecks} = require('../lib/funding-routes.ts')
 const {profileIntent} = require('../lib/profile-intent.ts')
 const {universityCards, filterUniversityCards, applicationClose} = require('../lib/explore-university-filters.ts')
@@ -18,6 +18,22 @@ function plan(tuition, housing) {
 }
 const match = {university:F.institution,programme_contributed_match:false,matching_programmes:[],matching_programme_count:0}
 const [route] = routeChoices(universityCards([match],[F.degree,F.award]),[F.degree,F.award],['master'],today)
+
+test('comparison actions require the exact indexed programme and a current linked award', () => {
+  const lead=startLead(route,'GBP')
+  const both=[F.degree,F.award]
+  assert.deepEqual(linkedOpportunities(lead,both),both)
+  const another={...F.degree,opportunity_id:F.second.opportunity_id}
+  assert.deepEqual(linkedOpportunities(lead,[another,F.award]),[])
+  for(const change of [{candidate_url:'https://elsewhere.invalid/'},{intake:'2028'},{campus:'elsewhere'}]){
+    const changed={...F.degree,target:{...F.degree.target,...change}}
+    assert.deepEqual(linkedOpportunities(lead,[changed,F.award]),[])
+  }
+  assert.deepEqual(linkedOpportunities({...lead,award:{...lead.award,linked:false}},both),[F.degree])
+  const removed={...F.award,catalogue:{...F.award.catalogue,programme_ids:[]}}
+  const course={...F.degree,catalogue:{...F.degree.catalogue,funding_ids:[]}}
+  assert.deepEqual(linkedOpportunities(lead,[course,removed]),[course])
+})
 
 test('classifies all four budget cases without counting unknowns as zero or assuming awards', () => {
   const cases = [['6000','22000','now'], ['45000','20000','win'], ['24000','','unknown'], ['34000','38000','over']]
@@ -35,6 +51,31 @@ test('classifies all four budget cases without counting unknowns as zero or assu
   missing.lines.tuition.coverage = 'unknown'
   assert.equal(costResult(missing,limit,true).group,'unknown')
   assert.equal(costResult(missing,limit,false).group,'over')
+})
+
+test('private advances are separate from comparable minimum and complete budget gaps', () => {
+  const value = plan('25000','5400')
+  Object.assign(value, {upfront:'3000'})
+  Object.assign(value.lines.insurance, {cost:'800'})
+  Object.assign(value.lines.other, {cost:'600'})
+  value.lines.food.cost = value.lines.travel.cost = ''
+  const partial = costResult(value,limit,true)
+  assert.equal(partial.minimumUnfundedGap,180000)
+  assert.equal(partial.minimumGap,null)
+  assert.equal(partial.group,'unknown')
+  assert.deepEqual([partial.before,partial.after],[3180000,680000])
+  assert.deepEqual(partial.missing,['food','travel'])
+  for(const patch of [{currency:'GBP'},{period:'total'},{amount:''}]){
+    const result = costResult(value,{...limit,...patch},true)
+    assert.equal(result.minimumGap,null)
+    assert.equal(result.minimumUnfundedGap,null)
+  }
+  assert.equal(costResult(value,{...limit,period:'month',amount:'2500'},true).minimumUnfundedGap,180000)
+  value.lines.food.cost='18000'
+  value.lines.travel.cost='3000'
+  const full = costResult(value,limit,true)
+  assert.deepEqual([full.before,full.after,full.group],[5280000,2780000,'win'])
+  assert.deepEqual([full.unfundedGap,full.minimumUnfundedGap,full.minimumGap],[2280000,null,null])
 })
 
 test('a partial award can leave a minimum gap with insurance still unconfirmed', () => {
@@ -336,4 +377,11 @@ test('directory awards use their own cutoff even on a reviewed Beijing programme
     linked:true,terms:[]}]
   assert.equal(options('2027-01-15T11:00:59Z').length,1)
   assert.equal(options('2027-01-15T11:01Z').length,0)
+})
+
+test('equally supported research leads use distinct institutions before course variants', () => {
+  const rows = ['A','A','A','B','C'].map((universityId,i)=>({...route, universityId, id:String(i),
+    linked:[], supportedTuition:false, tuition:[], deadline:'', hasDirectory:true}))
+  assert.deepEqual(suggestions(rows,limit,'',false,[],today).map(item=>item.id),['0','3','4'])
+  assert.deepEqual(suggestions(rows.slice(0,3),limit,'',false,[],today).map(item=>item.universityId),['A'])
 })

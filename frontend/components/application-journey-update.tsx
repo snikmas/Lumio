@@ -1,7 +1,7 @@
 'use client'
 
 import * as responses from '@/lib/response-schemas'
-import {useId, useState} from 'react'
+import {useEffect, useId, useRef, useState} from 'react'
 import {api, ApiError, json} from '../lib/workspace-api'
 import type {HomeJourneyApplication} from '../lib/home-journey'
 import {t,currentLanguage} from '../lib/language'
@@ -48,6 +48,14 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
   const en=currentLanguage()==='en'
   const [row, setRow] = useState<HomeJourneyApplication | null>(null)
   const [open, setOpen] = useState(false)
+  const title = useRef<HTMLHeadingElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const opened = useRef(false)
+  useEffect(() => {
+    if (open) title.current?.focus()
+    else if (opened.current) trigger.current?.focus()
+    opened.current = open
+  }, [open])
   const [busy, setBusy] = useState(false)
   const [finalConfirmed, setFinalConfirmed] = useState(false)
   const [message, setMessage] = useState('')
@@ -118,12 +126,12 @@ export default function ApplicationJourneyUpdate({applicationId, onSaved}: {
   }
 
   if (!open) return <div>
-    <button type="button" className="outline-button" onClick={() => void load()}>{t('记录申请进展')}</button>
+    <button ref={trigger} type="button" className="outline-button" onClick={() => void load()}>{t('记录申请进展')}</button>
     {message && <p role="status">{t(message)}</p>}
   </div>
 
   return <form className={styles.deadlineForm} aria-labelledby={heading} onSubmit={event => {event.preventDefault(); void save()}}>
-    <h3 id={heading}>{t('记录申请进展')}</h3>
+    <h3 id={heading} ref={title} tabIndex={-1}>{t('记录申请进展')}</h3>
     {busy && !row && <p role="status">{en ? 'Loading progress…' : '正在读取申请进展…'}</p>}
     {row && <fieldset disabled={busy}>
       {!!row.interim_events?.length && <section>

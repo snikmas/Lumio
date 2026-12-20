@@ -65,6 +65,9 @@ export default function PenHelp({feedback, onFeedback, onGuide, onSettings}: {
     }
   }
 
+  const recovery = en ? 'Back up and restore' : '备份与恢复'
+  const showRecovery = (en ? 'Back up and restore backup recovery archive ZIP workspace data' : '备份与恢复 还原 迁移 导出 工作区 数据 ZIP')
+    .toLowerCase().includes(query.trim().toLowerCase())
   const searchLabel = en ? 'Search help articles' : '搜索帮助文章'
   return <section className={styles.helpPage}>
     <header>
@@ -82,7 +85,15 @@ export default function PenHelp({feedback, onFeedback, onGuide, onSettings}: {
           <div><h3>{title}</h3><p>{body}</p></div>
           <ArrowRight size={18} aria-hidden="true"/>
         </button>)}
-        {!filtered.length&&<p role="status">{en?'No matching articles. Try “profile”, “course” or “Wren”.':'没有匹配的文章。试试“资料”“项目”或“小渡”。'}</p>}
+        {showRecovery && <details className={styles.recovery}>
+          <summary>{recovery}</summary>
+          <p>{en ? 'Stop Lumio and its workers first. Run these commands from the project folder using your own paths.' : '先停止知渡及所有后台任务。请在项目目录运行以下命令，并替换为自己的路径。'}</p>
+          <p>{en ? 'Keep the unencrypted ZIP private and outside the workspace. It can include original files, conversations and applications.' : 'ZIP 压缩包未加密，可能包含原件、对话及申请记录。请将其保存在工作区外的私密位置。'}</p>
+          <code>python3 scripts/lumio.py backup --workspace ./workspace --archive ./backup.zip --stopped</code>
+          <p>{en ? 'Restore to a new location. Check Saved and Applications before switching workspaces.' : '请恢复到新目录，核对收藏和申请记录后再切换工作区。'}</p>
+          <code>python3 scripts/lumio.py restore --archive ./backup.zip --destination ./restored</code>
+        </details>}
+        {!filtered.length && !showRecovery && <p role="status">{en?'No matching articles. Try “profile”, “course” or “Wren”.':'没有匹配的文章。试试“资料”“项目”或“小渡”。'}</p>}
       </section>
       <form onSubmit={event=>{event.preventDefault();void copy()}}>
         <h2>{en?'Feedback':'反馈'}</h2>

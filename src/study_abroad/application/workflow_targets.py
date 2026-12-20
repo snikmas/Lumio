@@ -202,6 +202,9 @@ def confirm_target_choice(
             state.preparation_started = False
             state.deadline = None
             state.deadline_evidence_id = None
+            state.deadline_timezone = None
+            state.deadline_link = None
+            state.deadline_recorded_only = False
             state.deadline_needs_review = False
             tx.save_preparation(state, app.version, replacement)
         else:

@@ -101,6 +101,11 @@ class PortalReference(TypedDict):
     package_id: str | None
 
 
+class ApplicationForm(TypedDict):
+    application_id: str
+    kind: Literal["deadline", "inquiry"]
+
+
 class BrowserMessageMetadata(TypedDict, total=False):
     local_change_readback: str
     preference_review: PreferenceReview
@@ -111,6 +116,7 @@ class BrowserMessageMetadata(TypedDict, total=False):
     file_review_question_id: str
     created_at: str
     citations: JsonValue
+    application_form: ApplicationForm
     portal_review_result: bool
     portal_review: PortalReference
     research_job_id: str
@@ -136,6 +142,7 @@ class BrowserChatMessage(TypedDict):
     created_at: NotRequired[str]
     display_text: NotRequired[str]
     citations: NotRequired[JsonValue]
+    application_form: NotRequired[ApplicationForm]
     portal_review: NotRequired[PortalReference]
     research_job_id: NotRequired[str]
     preference_reply: NotRequired[str]
@@ -221,10 +228,20 @@ class PortalReviewData(TypedDict):
 type PortalReviewResult = OperationResult[PortalReviewData]
 
 
+class ReviewedFeesView(TypedDict):
+    annual_insurance_cny: list[int]
+    application_cny: int
+    self_funded_application_cny: int
+    annual_triple_room_cny: NotRequired[int]
+    monthly_room_cny: NotRequired[list[int]]
+    refundable_deposit_cny: NotRequired[int]
+
+
 class TuitionWaiverView(TypedDict):
     """One published, conditional tuition tier for this four-year degree."""
 
     annual_tuition_cny: int
+    fees: ReviewedFeesView
     admission_close: str
     admission_batches: list[str]
     time_zone: Literal["Asia/Shanghai"] | None
@@ -248,6 +265,8 @@ class ProgrammeView(TypedDict):
     levels: list[str]
     campus: NotRequired[str | None]
     campus_aliases: NotRequired[list[str]]
+    unit: NotRequired[str | None]
+    languages: NotRequired[list[str]]
     url: str | None
     source_key: str | None
     source_url: str
@@ -288,6 +307,7 @@ class ExploreAward(TypedDict):
     not_expected_for_new_entrants_in: str | None
     closes_on: str | None
     application_process: str
+    indexed_amount: bool
     award_level: str | None
     scope_levels: list[str]
     opportunity_id: str | None
@@ -297,6 +317,7 @@ class ExploreAward(TypedDict):
 
 
 class ExploreFacets(TypedDict):
+    indexed_amount_count: NotRequired[int]
     degrees: list[str]
     subjects: list[str]
     languages: list[str]

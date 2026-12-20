@@ -57,7 +57,7 @@ import { exploreText } from './explore-controls'
 
 import { PenScholarships,PenUniversities } from './pen-explore'
 
-import { PenSaved } from './pen-saved'
+import { PenSaved, type ComparisonFocus } from './pen-saved'
 import { useFundingDraft } from './funding-draft'
 import { filterUniversityCards, universityCards, type UniversityFilters } from '@/lib/explore-university-filters'
 import { routeChoices } from '@/lib/funding-routes'
@@ -76,6 +76,9 @@ import { BackButton,cdeAwardId,programmeRestriction,ReadStatus } from './discove
 import { Comparison,OpportunityList,OpportunityView } from './discovery-opportunities'
 
 import { UniversityVisual } from './discovery-visual'
+import {publicName} from '@/lib/public-names'
+import {programmeSource} from '@/lib/source-bookmarks'
+import {SaveSource, SourceBookmarks} from './source-bookmarks'
 import {CatalogueCoverageNotice} from './catalogue-coverage-notice'
 
 export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTracker, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
@@ -171,6 +174,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
     <MutationStatus model={model}/>
     <CatalogueCoverageNotice coverage={page?.coverage} loading={results.loading} retry={() => void results.load()}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
+    <SourceBookmarks blocked={workspace.busy || workspace.uncertain}>
     <div ref={body} tabIndex={-1} className="catalogue-results" aria-label={t("探索内容")}>
       <div hidden={!listVisible} className={styles.catalogueLayout}>
         <div role="region" id="explore-tab-panel" aria-labelledby={`explore-${view.tab}-heading`}>
@@ -200,6 +204,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
             : <PenScholarships
                 onFilters={setAwardParams}
                 items={scholarshipMatches}
+                amountCount={page?.facets.indexed_amount_count}
                 entries={entries}
                 total={page?.total ?? 0}
                 view={view}
@@ -247,6 +252,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
           {view.selected === cdeAwardId && <FundingPreparationPanel opportunityId={view.selected} workspace={workspace} openDetails/>}
         </>}
     </div>
+    </SourceBookmarks>
     {(!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
   </div>
 }
@@ -278,7 +284,8 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
   return <>{link}<OriginalPublicName record={programme}/>
     <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
     {scope && <p><strong>{scope}</strong></p>}
-    {programme.intake && <span>{programme.intake}</span>}
+    <span>{indexed ? copy('Programme record', '项目档案') : copy('Directory listing', '目录条目')}
+      {' · '}{programme.intake || copy('Intake unconfirmed', '入学批次待核实')}</span>
     {waiver && <p>
       {copy(waiver.next_check, waiver.next_check_zh)}
       {' '}{copy('Check admission and funding separately.', '请分别核实录取和资助条件。')}
@@ -300,7 +307,8 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
   </>
 }
 
-export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, onPlan, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener & {
+export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssistant, onExplore, onPlan, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener & {
+  comparisonFocus?: ComparisonFocus
   onExplore: () => void
   onPlan: () => void
 }) {
@@ -338,14 +346,16 @@ export function Saved({workspace, onPrepare, onAsk, onOpenAssistant, onExplore, 
     <div className="catalogue-results" ref={body} tabIndex={-1} aria-label={t("收藏内容")}>
       {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
         <BackButton onClick={back}>{t("返回列表")}</BackButton>
-        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} model={model} active={Boolean(campusPage)}/>
+        <SourceBookmarks blocked={workspace.busy || workspace.uncertain}>
+          <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} model={model} active={Boolean(campusPage)}/>
+        </SourceBookmarks>
       </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : view.selectedUniversityId ? t("返回大学") : t("返回列表")}</BackButton>
         <ScholarshipSheet active={selected.kind==='scholarship'} onClose={back}><OpportunityView item={selected} model={model} workspace={workspace} onPrepare={onPrepare} onAsk={onAsk} onOpenAssistant={onOpenAssistant}
           shortlisted={!view.selectedUniversityId} renderDeadlineWatch={renderDeadlineWatch}/></ScholarshipSheet>
       </> : campusPage ? null : location !== 'list' ? (context.data || context.error) && <UnavailableSelection model={model}/>
-        : <PenSaved kind={savedKind} today={today} uncertain={workspace.uncertain}
+        : <PenSaved comparisonFocus={comparisonFocus} bookmarks={model} kind={savedKind} today={today} uncertain={workspace.uncertain}
             hasApplications={!workspace.recordsLoaded || workspace.recordsReadError || Boolean(workspace.applications.length)}
             renderPreparation={item => <ComparisonPreparation item={item} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant}/>}
             onKind={kind=>navigation.update({savedKind:kind,selected:null,selectedUniversityId:null,preparing:null,scrollY:0})}
@@ -513,9 +523,10 @@ export function UniversityDetail({university, model, matching, active = true, wo
           <p>{exploreText('Could not load matching programmes.', '无法加载匹配项目。')}</p>
           <button type="button" className="outline-button" onClick={() => void matching.retry()}>{t("重试")}</button>
         </div> : matching.listing ? <ul>{matching.listing.matching_programmes.map(programme =>
-          <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels, programme.campus])}>
+          <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels, programme.campus, programme.unit, programme.languages])}>
             <ExploreProgrammeLink programme={programme} hasOpportunity={id => model.entries.some(item => item.opportunity_id === id)}
               openOpportunity={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>
+            {!programme.opportunity_id && <SaveSource title={publicName(programme)} source={programmeSource(university.university_id, programme)}/>}
             {compareProgramme(programme)}
           </li>)}</ul> : <p role="status">{exploreText('Loading matching programmes…', '正在读取匹配项目…')}</p>}
         {matching.pageSize < matching.count && <div className={styles.exploreToolbarRow}>

@@ -106,8 +106,13 @@ def _readiness(
     if state.deadline_needs_review:
         blockers.append("The deadline source changed; confirm its date and time zone again.")
     if state.deadline and state.deadline <= self.clock():
-        blockers.append("The confirmed application deadline has passed; check the official route.")
-    if state.deadline is None:
+        if state.confirmed_deadline is None:
+            blockers.append("The recorded deadline has passed. Check the date before submission.")
+        else:
+            blockers.append(
+                "The confirmed application deadline has passed; check the official route."
+            )
+    if state.confirmed_deadline is None:
         unknowns.append("No exact application deadline/time zone has been confirmed.")
     if not app.draft.target.has_core_identity:
         blockers.append("Consequential target identity or intake is missing.")

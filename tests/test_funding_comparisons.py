@@ -444,3 +444,25 @@ def test_comparison_source_clocks_survive_reload_and_home_projection(tmp_path: P
         assert dates[0]["admission_clock"] == admission
         assert dates[0]["funding_clock"] == funding
         assert "Private note" not in str(dates) and "45000" not in str(dates)
+
+
+def test_comparison_retains_course_context_and_validates_edition(tmp_path: Path) -> None:
+    snapshot = comparison()
+    route = json_object(snapshot["route"])
+    route.update(
+        {
+            "titleZh": "科学",
+            "universityZh": "甲大学",
+            "languages": ["Dutch", "English"],
+            "referenceDate": "2026-12-20",
+        }
+    )
+    snapshot["route"] = route
+    with client(runtime(tmp_path)) as browser:
+        result = browser.post(PATH, json={"snapshot": snapshot})
+        assert result.status_code == 200
+        assert browser.get(PATH).json()["data"][0]["snapshot"]["route"] == route
+        for invalid in ("", "2026-02-31", "today"):
+            route["referenceDate"] = invalid
+            assert browser.post(PATH, json={"snapshot": snapshot}).status_code == 422
+        assert len(browser.get(PATH).json()["data"]) == 1

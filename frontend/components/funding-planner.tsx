@@ -9,7 +9,7 @@ import {useProgrammePage} from '@/lib/use-programme-page'
 import {universityCards, type UniversityCard} from '@/lib/explore-university-filters'
 import type {ProfileIntent} from '@/lib/profile-intent'
 import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
-import {cityFit, leadKey, refreshLead, routeChanged, routeChoices, startLead, suggestions, switchAward,
+import {changeIntake, cityFit, leadKey, refreshLead, routeChanged, routeChoices, startLead, suggestions, switchAward,
   type Lead, type Route} from '@/lib/funding-routes'
 import {Amount, FundingEditor, SourceHistory, SourceLink, SourceReview, useLeadAwards} from './funding-editor'
 import {FundingSummary, leadTitle} from './funding-summary'
@@ -246,7 +246,7 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
     if (lead.award && directory.loading) return copy('Checking award listings…', '正在查找奖学金…')
     if (lead.award && (directory.error || directory.changed || directory.missing)) return copy('Recheck award terms', '请核实资助条款')
-    if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
+    if (lead.estimateNeedsReview) return copy('Recheck estimates for this intake and source', '请根据入学批次与来源核实估算')
     return ''
   })
   return <div ref={panel} className={styles.panel}>
@@ -346,8 +346,8 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
       </button>)}
       {!busy && pages.some(page => page.uncheckedPages && !page.error && !page.loading) &&
         <p className={styles.warning}>{copy(
-          'A programme may have moved to another page. Search for the university, open its matching programmes, then choose Compare funding again. Your edits will stay.',
-          '项目可能已移至其他页。请搜索并打开该大学，找到匹配项目后再次选择“比较资助”。已编辑的内容会保留。'
+          'A programme may have moved to another page. Search for the subject in Universities. Open the matching university and choose Compare funding beside your programme. Your edits will stay.',
+          '项目可能已移至其他页。请在大学页搜索专业，打开匹配的大学，在目标项目旁选择“比较资助”。已编辑的内容会保留。'
         )}</p>}
       <FundingSummary leads={leads} directories={directories} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
         selectedCard={selectedCard} changeNote={note => update({...current, note})}/>
@@ -366,7 +366,7 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
           {' '}<SourceLink name={copy('Programme source', '项目来源')} {...current.route}/>
         </p>}
         {current.estimateNeedsReview && <p className={styles.warning}>
-          {copy('Your estimates were preserved. Review costs, coverage and timing against the refreshed sources.', '个人估算已保留。请根据更新来源核实费用、资助范围与时间。')}{' '}
+          {copy('Your estimates were preserved. Review costs, coverage and timing for this intake against the current sources.', '个人估算已保留。请对照当前来源核实该批次的费用、资助范围与时间。')}{' '}
           <button type="button" onClick={() => update({...current, estimateNeedsReview: false})}>
             {copy('I checked my estimates and timing', '已核实估算与时间')}
           </button>
@@ -374,7 +374,7 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
         <SourceHistory lead={current}/>
         {!current.route.intake && <label>{copy('Planned intake, unverified', '计划入学批次，未核实')}
           <input maxLength={80} placeholder={copy('e.g. September 2027', '如 2027 年 9 月')} value={current.intake}
-            onChange={event => update({...switchAward(current, null), intake: event.target.value})}/></label>}
+            onChange={event => update(changeIntake(current, event.target.value))}/></label>}
         <FundingEditor lead={current} result={result} directory={directories[active]} update={update}
           fees={!exclusions[active] ? snapshot?.fees : undefined}/>
         <button type="button" onClick={() => setFocus('card')}>{copy('Back to comparison and save options', '返回比较和保存选项')}</button>

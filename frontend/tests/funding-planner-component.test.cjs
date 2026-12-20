@@ -31,7 +31,8 @@ const school = (name, campus) => ({
     source_key:'school',checked_on:'2026-10-01',applicant_scope:null,opportunity_id:null}],
   matching_programme_count:1,programme_contributed_match:true,
 })
-const awards=['University Award','Local Award'].map(title=>({title,url:'https://school.example.invalid/scholarships',
+const awards=['University Award','Local Award',...Array.from({length:10},(_,i)=>'Award '+i)].map(title=>({
+  title, title_zh:title==='University Award'?'工程学院奖学金（SoE）':null,url:'https://school.example.invalid/scholarships',
   source_url:'https://school.example.invalid/sources',checked_on:'2026-12-01'}))
 
 test('China funding comparison survives missing tuition, changing the award and reloading a saved lead',
@@ -108,8 +109,16 @@ test('China funding comparison survives missing tuition, changing the award and 
         await page.locator('select option').filter({hasText:name}).first().waitFor({state:'attached'})
         await page.getByLabel('Scholarship to check').selectOption({label:name})
       }
-      await page.getByLabel('Planned intake').fill('September 2027')
+      const search = page.getByRole('searchbox',{name:/Search award titles/})
+      await search.fill('工程学院奖学金(SoE)')
       await selectAward('University Award')
+      const award = page.getByLabel('Scholarship to check')
+      assert.equal(await award.locator('optgroup option').count(),1)
+      const selected = await award.inputValue()
+      assert.ok(selected)
+      await page.getByLabel('Planned intake').pressSequentially('September 2027')
+      assert.equal(await award.inputValue(),selected)
+      await search.fill('')
       const fill=async(name,value)=>input(name).fill(String(value))
       for (const [name,value] of Object.entries({Tuition:45000,Housing:18000,Food:2000,Insurance:0,Travel:0,'Fees & other costs':0})) {
         await fill(name,value)

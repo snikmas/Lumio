@@ -8,7 +8,9 @@ const labels: Record<string, readonly [string, string]> = {
 }
 
 export function teachingLanguageLabel(value: string): string {
-  const key = value.trim().toLowerCase()
+  const normalized = value.trim().toLowerCase()
+  const key = ['英文', '英语'].includes(normalized) ? 'english'
+    : ['中文', '汉语'].includes(normalized) ? 'chinese' : normalized
   const translated = Object.hasOwn(labels, key) ? labels[key] : undefined
   return translated ? translated[currentLanguage() === 'en' ? 0 : 1] : value
 }

@@ -59,7 +59,8 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const [closing, setClosing] = useState(0)
   const [preferredCurrency, setCurrency] = useState('GBP')
   const [maxTuition, setMaxTuition] = useState<number | null>(null)
-  const [sort, setSort] = useState<'close' | 'az' | 'country'>('az')
+  const [order, setSort] = useState<UniversityFilters['sort']>('match')
+  const sort = order === 'match' && !searchTerm ? 'az' : order
   const [tuitionFilter, setTuitionFilter] = useState(false)
   // Keep the catalogue in view until filters are requested.
   const [mapOpen, setMapOpen] = useState(false)
@@ -102,7 +103,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
   const setPageSize = (limit: number) => update({limit, offset: 0, scrollY: 0})
 
   const filters: UniversityFilters = {
-    intake: intakeValues, maxTuition, currency, closing, withinBudget, budget, sort, today,
+    intake: intakeValues, maxTuition, currency, closing, withinBudget, budget, sort, today, query:view.query,
   }
   const filtered = filterUniversityCards(cards, filters, label)
   const shownTotal = filtered.length
@@ -309,8 +310,9 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
             <span>{copy('Order', '排序')}</span>
             <select aria-label={copy('Sort results', '排序')} value={sort} onChange={event => {
               const value = event.target.value
-              if (value === 'az' || value === 'close' || value === 'country') changeLocalFilter(() => setSort(value))
+              if (value === 'match' || value === 'az' || value === 'close' || value === 'country') changeLocalFilter(() => setSort(value))
             }}>
+              {searchTerm&&<option value="match">{copy('University matches first', '优先显示校名或城市匹配')}</option>}
               <option value="close">{copy('Closing soon', '最近截止')}</option>
               <option value="az">{copy('A – Z', '按名称')}</option>
               <option value="country">{copy('Country', '按国家')}</option>

@@ -400,3 +400,59 @@ test('directory awards exclude explicit mismatches without treating broad postgr
   assert.ok(options('master').every(item => !item.linked))
   assert.equal(options('').length, awards.length)
 })
+
+test('saved course context stays searchable and cannot silently change an estimate', () => {
+  const {leadNames,savedSearch}=require('../lib/saved-search.ts')
+  const {programmeReference}=require('../lib/programme-references.ts')
+  const url='https://www.manchester.ac.uk/study/masters/courses/list/04342/msc-mechanical-engineering-design/'
+  const row={url,source_key:'listing',levels:['master'],name:'Design',name_zh:'设计',languages:['English']}
+  const school={...match,university:{...match.university,name_zh:'曼彻斯特大学'},matching_programmes:[row]}
+  const [listing]=routeChoices(universityCards([school],[]),[],['master'],today)
+  const [lead]=savedLeads.parse([startLead(listing,'GBP')])
+  assert.equal(lead.route.referenceDate,'2026-12-20')
+  assert.equal(lead.estimate.lines.tuition.cost,'')
+  assert.deepEqual(lead.route.languages,['English'])
+  assert.ok(savedSearch('曼彻斯特 设计').matches(...leadNames(lead)))
+  assert.equal(routeChanged(lead.route,{...listing,universityZh:undefined,titleZh:undefined}),false)
+  assert.equal(routeChanged(lead.route,{...listing,languages:['Dutch']}),true)
+  assert.equal(programmeReference(url,['master'],lead.route.referenceDate).intake,'2027')
+  assert.equal(programmeReference(url,['bachelor']),undefined)
+  assert.equal(programmeReference(url,['master'],'2025-11-01'),undefined)
+  assert.equal(programmeReference(url+'another',['master']),undefined)
+})
+
+test('changing a planned intake retains the award but requires review of existing figures', () => {
+  const {changeIntake}=require('../lib/funding-routes.ts')
+  const lead={...startLead(route,'GBP'),intake:'',estimate:emptyEstimate('GBP')}
+  assert.ok(lead.award)
+  const initial=changeIntake(lead,'2027')
+  assert.equal(initial.award,lead.award)
+  assert.ok(!initial.estimateNeedsReview)
+  initial.estimate.lines.tuition.coverage='direct'
+  assert.ok(!changeIntake(initial,'2027 ').estimateNeedsReview)
+  const changed=changeIntake(initial,'2028')
+  assert.equal(changed.award,lead.award)
+  assert.equal(changed.estimate.lines.tuition.coverage,'direct')
+  assert.equal(changed.estimateNeedsReview,true)
+  lead.estimate=emptyEstimate('GBP')
+  lead.estimate.deposit='2027-01-01'
+  assert.equal(changeIntake(lead,'2027').estimateNeedsReview,true)
+})
+
+test('Manchester engineering project award stays available only to doctoral candidates',()=>{
+  const {engineeringProjectSource}=require('../lib/programme-references.ts')
+  for (const url of [engineeringProjectSource,engineeringProjectSource.replace('www.eps.','www.se.')]) {
+    const row={title:'School of Engineering Scholarship (SoE)',url,source_url:url}
+    const choices=level=>directoryAwards({...route,linked:[],level},{awards:[row]},today,'')
+    assert.equal(choices('phd').length,1)
+    assert.deepEqual(choices('master'),[])
+    assert.deepEqual(choices('bachelor'),[])
+  }
+})
+
+test('name or city matches lead a search unless an explicit sort was chosen',()=>{
+  const list=['Monash','University of Hong Kong'].map(name=>({university:{...F.institution,name}}))
+  const filters={today,query:'Hong Kong',sort:'match',intake:[],maxTuition:null,closing:0}
+  assert.equal(filterUniversityCards(list,filters)[0].university.name,'University of Hong Kong')
+  assert.equal(filterUniversityCards(list,{...filters,sort:'az'})[0].university.name,'Monash')
+})

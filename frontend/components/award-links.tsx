@@ -3,7 +3,8 @@
 import {readAwardLinks} from '@/lib/source-bookmarks'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {calendarDay} from '@/lib/calendar-day'
-import {checkDateStatus, useCheckDates} from '@/lib/plan-check-dates'
+import {useCallback} from 'react'
+import {useCheckDates} from '@/lib/plan-check-dates'
 import {publicName} from '@/lib/public-names'
 import {copy} from '@/lib/preparation-labels'
 import {PersonalCheckDate} from './plan-check-date'
@@ -38,17 +39,13 @@ export function AwardLinks({items, mode, when}: Context & {items: Links}) {
   </section>
 }
 
-export function AwardLinkChecks({mode, when, onReview, className}: Context & {onReview:()=>void; className:string}) {
-  const links = useCatalogueRead(readAwardLinks)
-  const checks = useCheckDates(links.data ?? [], item => keyFor(mode, item))
-  if (links.error) return <p role="alert">{copy('Could not load award checks.', '无法读取奖学金核对日期。')}{' '}
-    <button type="button" onClick={()=>void links.load()}>{copy('Retry', '重试')}</button></p>
-  if (!checks.length) return null
-  return <section className={className}>
-    <h2>{copy('Personal award checks', '奖学金核对提醒')}</h2>
-    {checks.map(({item, date})=><p key={item.bookmark_id}>
-      {checkDateStatus(date, calendarDay(when))} · <time dateTime={date}>{date}</time> · {awardName(item)}
-    </p>)}
-    <button type="button" onClick={onReview}>{copy('Open tracker', '打开跟踪')}</button>
-  </section>
+export function useAwardChecks(enabled: boolean, mode: string) {
+  const read = useCallback(async () => enabled ? readAwardLinks() : [], [enabled])
+  const links = useCatalogueRead(read)
+  const checks = useCheckDates(enabled ? links.data ?? [] : [], item => keyFor(mode, item))
+  return {
+    items: checks.map(({item, date}) => ({id:item.bookmark_id, date, title:awardName(item)})),
+    error: enabled && links.error,
+    retry: links.load,
+  }
 }

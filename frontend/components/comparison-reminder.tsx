@@ -44,17 +44,10 @@ export function ComparisonReminder({id, when}: {id: string; when: Date}) {
   </div>
 }
 
-export function HomeReminders({items, when, className, onReview}: {
-  items: SavedComparisonDates[]; when: Date; className: string; onReview: () => void
-}) {
+export function useComparisonReminders(items: SavedComparisonDates[], when: Date) {
   const reminders = useCheckDates(items, item => keyFor(item.comparison_id))
-  if (!reminders.length) return null
-  return <section className={className}><div>
-    <h2>{copy('Batch checks in this browser', '本浏览器中的批次提醒')}</h2>
-    {reminders.map(({item, date}) => <p key={item.comparison_id}>
-      <strong>{reminderLabel(date, calendarDay(when))}</strong><br/>
-      {comparisonDateLabel(item)}
-    </p>)}
-    <button type="button" className="outline-button" onClick={onReview}>{copy('Review reminders in Saved', '在收藏中查看提醒')}</button>
-  </div></section>
+  return reminders.map(({item, date}) => ({
+    id:item.comparison_id, title:comparisonDateLabel(item), date,
+    label:reminderLabel(date, calendarDay(when)),
+  }))
 }

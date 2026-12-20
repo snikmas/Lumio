@@ -6,6 +6,7 @@ import {ExternalLink} from 'lucide-react'
 import {currentLanguage, localizedLabels, t} from '@/lib/language'
 import {PublicName, OriginalPublicName} from '@/lib/academic-names'
 import {publicName, publicNameSearch} from '@/lib/public-names'
+import {CourseFacts} from './programme-reference'
 import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
@@ -284,6 +285,7 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
               {row.campus && <span>{t('校区 · {0}', row.campus)}</span>}
             </div>
             {row.applicant_scope && <p className={styles.programmeFlag}>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</p>}
+            <CourseFacts url={row.url} levels={row.degreeLevels}/>
             {row.admissions_note && <p className={styles.programmeNote}>{row.admissions_note}</p>}
             {source && <details><summary>{contentText('Programme source and coverage', '项目来源与范围')}</summary>
               <SourceList sources={[source]} labels={coverageLabels}/>

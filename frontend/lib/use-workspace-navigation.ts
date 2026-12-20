@@ -192,6 +192,8 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
   const handlers = useRef({applyLocation, canNavigate})
   handlers.current = {applyLocation, canNavigate}
   useEffect(() => {
+    const draft: unknown = window.history.state?.lumioDraft
+    if (typeof draft === 'string' && recordId.test(draft)) lastWritingDraft.current = draft
     index.current = window.history.state?.lumioIndex ?? 0
     window.history.replaceState({...window.history.state, lumioIndex: index.current}, '')
     handlers.current.applyLocation(readLocation(), true)
@@ -227,7 +229,8 @@ export function useWorkspaceNavigation(applicationId: string | null, selectAppli
     if (window.location.pathname + window.location.search + window.location.hash === url) return
     // Opening catalogue details also advances the shared browser history.
     index.current = (window.history.state?.lumioIndex ?? index.current) + (replace ? 0 : 1)
-    const state = {...window.history.state, lumioIndex: index.current, catalogueParent: null, cataloguePreparing: null}
+    const state = {...window.history.state, lumioIndex: index.current,
+      lumioDraft: next.page === '写作' ? next.record : lastWritingDraft.current, catalogueParent: null, cataloguePreparing: null}
     if (replace) window.history.replaceState(state, '', url)
     else window.history.pushState(state, '', url)
   }

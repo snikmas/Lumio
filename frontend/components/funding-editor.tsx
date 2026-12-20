@@ -1,6 +1,7 @@
 'use client'
 
 import {useCallback, useMemo, useState} from 'react'
+import {engineeringProjectSource, requiresPhdProject} from '@/lib/programme-references'
 import {publicHttps} from '@/lib/catalogue-content'
 import {costs, moneyText, minorUnits, type CostResult, type Estimate, type Expense} from '@/lib/funding-costs'
 import {sourceDeadline, awardChanged, directoryAwards, refreshLead, switchAward, type Award, type Lead, type ReviewedFees, type Route} from '@/lib/funding-routes'
@@ -41,6 +42,8 @@ function sourceFacts(source: Route | Award): [string, string][] {
     [copy('University and degree', '学校与学位'), `${source.university} · ${source.level} · ${source.country}`],
     [copy('Campus and intake', '校区与批次'), `${source.campus || unknown} · ${source.intake || unknown}`],
     [copy('University city and campus names', '学校城市与校区名称'), `${source.location || unknown} · ${source.aliases.join(' / ') || unknown}`],
+    [copy('Teaching languages', '授课语言'), source.languages?.join(' / ') || unknown],
+    [copy('University guidance checked', '学校说明核对日期'), source.referenceDate || unknown],
     [copy('Annual tuition', '年学费'), source.tuition.map(item => `${item.currency} ${item.amount}`).join(' / ') || unknown],
     [copy('Tuition evidence supported', '学费证据已支持'), source.supportedTuition ? copy('Yes', '是') : copy('No', '否')],
     [copy('Award directory available', '有奖学金目录'), source.hasDirectory ? copy('Yes', '是') : copy('No', '否')],
@@ -109,11 +112,12 @@ export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, 
   const intake = lead?.intake ?? ''
   const options = useMemo(() => route && data ? directoryAwards(route, data, today, intake)
     : key ? [] : route?.linked ?? [], [route, data, today, intake, key])
+  const names = useMemo(() => new Map(data?.awards.map(row => [JSON.stringify([row.title, row.url]), row])), [data])
   const recent = options.find(item => item.id === lead?.award?.id)
   const checked = Boolean(route && !loading && !error)
   const missing = checked && Boolean(lead?.award && !recent)
   const changed = checked && Boolean(lead?.award && recent && awardChanged(lead.award, recent))
-  return {options, recent, checked, missing, changed, loading, error, reload: directory.load}
+  return {options, names, recent, checked, missing, changed, loading, error, reload: directory.load}
 }
 
 type AwardOptions = ReturnType<typeof useLeadAwards>
@@ -122,16 +126,26 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
   const {route, award} = lead
   const {options, recent, changed} = directory
   const {review} = route
-  const title = (item: Award) => review && item.linked && item.url === review.awardUrl
-    ? copy(item.title, review.awardZh) : item.title
+  const names = (item: Award) => directory.names.get(JSON.stringify([item.title, item.url]))
+  const title = (item: Award) => {
+    if (review && item.linked && item.url === review.awardUrl) return copy(item.title, review.awardZh)
+    const row = names(item)
+    return copy(row?.title_en || item.title, row?.title_zh || item.title)
+  }
   const admission = review ? copy(review.nextCheck, review.nextCheckZh) : route.terms.map(catalogueText).join(' ')
   const waiver = review && award?.linked && award.url === review.awardUrl
   const benefit = waiver
     ? copy('Tuition only. Competitive, with annual review.', '仅免学费，需竞争评选并通过年度审核。')
     : award?.terms.map(fundingTerm).join(' ')
   const [query, setQuery] = useState('')
-  const filtered = options.length > 10 && query ? options.filter(item =>
-    [item.title, title(item)].some(value => value.toLowerCase().includes(query.trim().toLowerCase()))) : options
+  const normalize = (text: string) => text.normalize('NFKC').trim().toLowerCase()
+  const term = normalize(query)
+  const filtered = options.length > 10 && term ? options.filter(item => {
+    const row = names(item)
+    return [item.title, row?.title_en, row?.title_zh, title(item)].some(value => value && normalize(value).includes(term))
+  }) : options
+  const excluded = route.level !== 'phd' && term && Array.from(directory.names.values()).find(row =>
+    requiresPhdProject(row.url) && [row.title, row.title_en, row.title_zh].some(value => value && normalize(value).includes(term)))
   const visible = filtered.slice(0, 50)
   if (recent && !visible.includes(recent)) visible.unshift(recent)
   return <>
@@ -140,6 +154,11 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
       {filtered.length > 50 ? copy(`Showing 50 of ${filtered.length}`, `共 ${filtered.length} 项，显示前 50 项`)
         : copy(`${filtered.length} ${filtered.length === 1 ? 'match' : 'matches'}`, `匹配 ${filtered.length} 项`)}
     </label>}
+    {excluded && <p role="status">
+      <SourceLink url={engineeringProjectSource} checked="2026-12-20"
+        name={copy(excluded.title_en || excluded.title, excluded.title_zh || excluded.title)}/>{' · '}
+      {copy('Only for eligible PhD projects. Excluded from this comparison.', '仅限符合条件的博士研究项目，不计入本次比较。')}
+    </p>}
     <label>{copy('Scholarship to check', '待核实的奖学金')}
       <select value={award?.id ?? ''} onChange={event => update(switchAward(lead,
         options.find(item => item.id === event.target.value) ?? null))}>

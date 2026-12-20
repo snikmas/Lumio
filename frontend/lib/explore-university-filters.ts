@@ -88,7 +88,8 @@ export type UniversityFilters = {
   closing: number
   withinBudget: boolean
   budget: ProfileIntent['budget']
-  sort: 'az' | 'close' | 'country'
+  sort: 'az' | 'close' | 'country' | 'match'
+  query?: string
   today: string | Date
 }
 
@@ -125,8 +126,17 @@ export function filterUniversityCards(cards: UniversityCard[], filters: Universi
     return [{...card, entries, programmes, match: {...card.match, programme_contributed_match: true,
       matching_programmes: programmes, matching_programme_count: count, matching_opportunity_ids: [...ids]}}]
   }) : [...cards]
+  const query = filters.query?.normalize('NFKC').trim().toLowerCase()
+  function rank({university}: UniversityCard) {
+    if (!query) return 0
+    const names = [university.name, university.name_zh, university.city, ...university.aliases ?? []]
+      .map(value => value?.normalize('NFKC').toLowerCase())
+    if (names.includes(query)) return 0
+    return names.some(value => value?.includes(query)) ? 1 : 2
+  }
   return rows.sort((a, b) => {
     const name = () => label(a.university.name).localeCompare(label(b.university.name))
+    if (sort === 'match') return rank(a) - rank(b) || name()
     if (sort === 'country') return a.university.country.localeCompare(b.university.country) || name()
     if (sort === 'close') return (universityDeadline(a, today) ?? '9999')
       .localeCompare(universityDeadline(b, today) ?? '9999') || name()

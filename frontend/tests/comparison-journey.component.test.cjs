@@ -688,7 +688,7 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
         checked_on:'2026-12-22',selection:{kind:'scholarship',university_id:'17d010cb-9883-4600-a88f-d07057ba3870',
           title:'Exchange Award',url:'https://example.edu/award',source_url:'https://example.edu/awards',
           campus:null,unit:null,source_key:null,levels:[],languages:[]}}}
-    await scenario({lang,width,hash:'#explore/tracker',sources:[source]},async({page,mount,button,input})=>{
+    await scenario({lang,width,hash:'#explore/tracker',sources:[source],copies:[item]},async({page,mount,button,input})=>{
       const name=en?'Exchange Award':'交流奖学金'
       const link=page.getByRole('link',{name:new RegExp(name)})
       await link.waitFor()
@@ -696,13 +696,20 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
       await button(en?'Set a personal check date':'设置个人核对日期').click()
       await input(en?'Personal check date':'个人核对日期').fill('2027-02-12')
       await button(en?'Save check date':'保存核对日期').click()
+      await page.evaluate(id=>localStorage.setItem('lumio.batch-check.v1.'+id,'2027-01-02'),item.comparison_id)
       await mount('#home')
-      await page.getByText(new RegExp('2027-02-12.*'+name)).waitFor()
+      const awardCheck=page.getByRole('button',{name:new RegExp(name+'.*2027-02-12')})
+      await awardCheck.waitFor()
+      const earlier=page.getByRole('button',{name:/2027-01-02/})
+      await earlier.waitFor()
+      assert.ok((await earlier.boundingBox()).y < (await awardCheck.boundingBox()).y)
       await button(en?'Open tracker':'打开跟踪').click()
       await button(en?'Remove check date':'移除核对日期').click()
       await mount('#home')
       await page.locator('main').waitFor()
-      assert.equal(await page.getByText(new RegExp('2027-02-12.*'+name)).count(),0)
+      await earlier.waitFor()
+      assert.equal(await awardCheck.count(),0)
+      assert.equal(await page.getByText(/2027-02-12/).count(),0)
     })
   })
 }

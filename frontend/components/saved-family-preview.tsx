@@ -1,5 +1,7 @@
 'use client'
 
+import {CourseContext} from './programme-reference'
+
 import {useRef, useState} from 'react'
 import {degreeLabels} from '@/lib/catalogue'
 import {publicHttps} from '@/lib/catalogue-content'
@@ -85,6 +87,7 @@ function VersionPreview({item, includeEstimates, includeTiming, today}: {
     {review && route.country === 'China' && <p>{copy(
       'International admissions. Confirm citizenship requirements with the university.',
       '国际学生招生项目，请向学校核实国籍要求。')}</p>}
+    <CourseContext route={route} family/>
     {terms.map((term, index) => <p key={index}>{term}</p>)}
     {includeEstimates && estimate && !estimateNeedsReview
       ? <FirstYear estimate={estimate} award={Boolean(award)}/>

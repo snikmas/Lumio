@@ -1,5 +1,7 @@
 'use client'
 
+import {CourseContext} from './programme-reference'
+
 import type {Ref} from 'react'
 import {fundingTerm} from '@/lib/funding-terms'
 import {calendarDay} from '@/lib/calendar-day'
@@ -163,6 +165,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           </p>}
           <h3 tabIndex={-1} ref={active === index ? selectedCard : undefined}>{route.university}</h3>
           <p>{leadTitle(lead)} · {countryLabel(route.country)}</p>
+          <CourseContext route={route}/>
           {!route.campus && <p>{copy('Campus unverified', '校区未核实')}{route.location && ' · ' + copy('University city', '学校城市') + ' ' + route.location}</p>}
           <p>{waiver ? copy(award.title, review.awardZh) : award?.title || copy('No award selected', '未选择奖学金')}</p>
           {!award && choices.length > 0 && <>

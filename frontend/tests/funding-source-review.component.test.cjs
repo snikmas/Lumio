@@ -137,7 +137,7 @@ test('a stale saved lead refreshes only on acceptance, retains estimates and pre
     const stored=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),storageKey)
     assert.equal((await stored())[0].route.checked,'2026-12-01')
     await page.getByRole('button',{name:'Accept refreshed source',exact:true}).click()
-    await page.getByText('Recheck estimates against refreshed sources',{exact:true}).waitFor()
+    await page.getByText('Recheck estimates for this intake and source',{exact:true}).waitFor()
     assert.equal(await page.getByLabel('Housing',{exact:true}).inputValue(),'8000')
     assert.equal((await stored())[0].route.checked,'2026-12-01','accepting a draft does not save automatically')
     await page.getByRole('button',{name:'Update saved lead',exact:true}).click()
@@ -151,7 +151,7 @@ test('a stale saved lead refreshes only on acceptance, retains estimates and pre
     await page.getByText(/Previous evidence and estimates/).waitFor()
     assert.equal(await page.getByRole('button',{name:'Accept refreshed source',exact:true}).count(),0)
     await page.getByRole('button',{name:'I checked my estimates and timing',exact:true}).click()
-    assert.equal(await page.getByText('Recheck estimates against refreshed sources',{exact:true}).count(),0)
+    assert.equal(await page.getByText('Recheck estimates for this intake and source',{exact:true}).count(),0)
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[])
   }finally{await browser.close()}
 })

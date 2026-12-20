@@ -112,11 +112,12 @@ def _study_guidance(text: str, english: bool) -> str | None:
     ) and re.search(r"course|program|prerequisite|teaching|项目|课程|先修|授课", question):
         return (
             "Check each course page for compulsory modules, teaching language and entry "
-            "requirements. Match each prerequisite to your transcript. Ask admissions if your "
+            "requirements. Match each prerequisite to your transcript. Compare lab hours, project "
+            "supervision and how exams and coursework are weighted. Ask admissions if your "
             "degree meets any unclear requirement. This sample cannot verify the course pages."
             if english
             else "分别查看两个项目官网的必修课、授课语言和入学要求，逐项对照成绩单与先修课要求。"
-            "如不确定学位是否符合条件，请向招生办确认。离线样例无法核实课程网页。"
+            "再比较实验课时、项目指导方式、考试和课程作业的成绩占比。如不确定学位是否符合条件，请向招生办确认。离线样例无法核实课程网页。"
         )
     return None
 

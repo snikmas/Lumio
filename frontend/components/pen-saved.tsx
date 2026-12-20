@@ -89,9 +89,12 @@ export function PenSaved({query,onQuery,comparisonFocus,bookmarks,kind,onKind,co
   const visibleCourses = filtering ? courses.filter(search.opportunity) : courses
   const visibleAwards = filtering ? awards.filter(search.opportunity) : awards
   const visibleSchools = filtering ? schools.filter(school => search.matches(school.name, school.place)) : schools
-  const visibleLeads = filtering ? leads.filter(lead => search.matches(...leadNames(lead))) : leads
+  const schoolNames = new Map(links.filter(({snapshot}) => snapshot.institution_zh)
+    .map(({snapshot}) => [snapshot.selection.university_id, snapshot.institution_zh]))
+  const visibleLeads = filtering ? leads.filter(lead =>
+    search.matches(schoolNames.get(lead.route.universityId), ...leadNames(lead))) : leads
   const visibleVersions = filtering ? workspaceLeads.filter(item =>
-    search.matches(item.comparison_id.slice(0, 10), ...leadNames(item.snapshot))) : workspaceLeads
+    search.matches(item.comparison_id.slice(0, 10), schoolNames.get(item.snapshot.route.universityId), ...leadNames(item.snapshot))) : workspaceLeads
   const matchCount = visibleLinks.length + (kind === 'scholarship' ? 0 : visibleCourses.length)
     + (kind === 'programme' ? 0 : visibleAwards.length)
     + (kind === 'all' ? visibleSchools.length + visibleLeads.length + visibleVersions.length : 0)

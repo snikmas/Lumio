@@ -1,5 +1,6 @@
 'use client'
 
+import {CourseFacts} from './programme-reference'
 import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
 
@@ -285,6 +286,7 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
   return <>{link}<OriginalPublicName record={programme}/>
     <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
     {Boolean(programme.languages?.length) && <span>{copy('Teaching languages', '授课语言')} · {programme.languages?.map(teachingLanguageLabel).join(' / ')}</span>}
+    <CourseFacts url={programme.url} levels={programme.levels}/>
     {scope && <p><strong>{scope}</strong></p>}
     <span>{indexed ? copy('Programme record', '项目档案') : copy('Directory listing', '目录条目')}
       {' · '}{programme.intake || copy('Intake unconfirmed', '入学批次待核实')}</span>

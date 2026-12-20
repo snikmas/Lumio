@@ -25,8 +25,8 @@ import {formatValue} from './profile-field-display'
 import {DeviceLeadChecks,useLeads} from './funding-leads'
 import {readComparisonDates} from '@/lib/funding-comparisons'
 import {HomeComparisonChecks} from './comparison-check'
-import {AwardLinkChecks} from './award-links'
-import {HomeReminders} from './comparison-reminder'
+import {useAwardChecks} from './award-links'
+import {useComparisonReminders} from './comparison-reminder'
 import {checkDateStatus, planCheckKey, useCheckDates} from '@/lib/plan-check-dates'
 import styles from './pen-home.module.css'
 
@@ -147,7 +147,21 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const personalDates=homeDates(journey.applications,plans.data??[],now)
   const datedItems=[...personalDates].sort((a,b)=>a.sortTime-b.sortTime)
   const mode=workspace.connection?.mode
-  const checks=useCheckDates(mode?journey.ongoing:[],app=>planCheckKey(mode??'',app.application_id))
+  const appChecks=useCheckDates(mode?journey.ongoing:[],app=>planCheckKey(mode??'',app.application_id))
+  const awardChecks=useAwardChecks(scholarshipLinks>0, mode??'local')
+  const reminders=useComparisonReminders(comparisons.data??[], now)
+  const checks=[
+    ...appChecks.map(({item,date})=>({
+      key:'app-'+item.application_id, date, title:applicationLabel(item.target,item.application_kind,item.scholarship_name),
+      open:()=>onPlan(item.application_id), label:null,
+    })),
+    ...awardChecks.items.map(({id,date,title})=>({
+      key:'award-'+id, date, title, open:onTracker, label:null,
+    })),
+    ...reminders.map(({id,date,title,label})=>({
+      key:'batch-'+id, date, title, open:()=>onOpenSaved('all'), label,
+    })),
+  ].sort((a,b)=>a.date.localeCompare(b.date))
   const upcomingPersonal=personalDates.filter(event=>event.confirmed&&!event.overdue)
   const weekDeadlineCount=upcomingPersonal.filter(event=>event.kind==='application'&&daysUntil(event.localDate)<=7).length
   const catalogueWeekCount=allEvents.filter(event=>daysUntil(event.date)<=7).length
@@ -256,7 +270,8 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const stateLabel=(state:StopState)=>state==='untracked'?(en?'Not assessed here':'此处未评估'):state==='done'?(en?'Complete':'已完成'):state==='active'?(en?'In progress':'进行中'):(en?'Upcoming':'待开始')
 
   const stopStatus:Record<StopKey,string>={
-    choose:savedNote??readNote??(savedProgrammeCount?(en?`${savedProgrammeCount} saved${undatedProgrammes?` · ${undatedProgrammes} without a date`:''}`:`已收藏 ${savedProgrammeCount} 个${undatedProgrammes?` · ${undatedProgrammes} 个无日期`:''}`):(savedOptionCount?(en?'No programmes bookmarked':'暂无收藏项目'):(en?'Nothing saved yet':'尚未收藏'))),
+    choose:savedNote??readNote??(journey.ongoing.length&&!savedProgrammeCount
+      ? (en?'Application started':'已开始申请') : savedProgrammeCount?(en?`${savedProgrammeCount} saved${undatedProgrammes?` · ${undatedProgrammes} without a date`:''}`:`已收藏 ${savedProgrammeCount} 个${undatedProgrammes?` · ${undatedProgrammes} 个无日期`:''}`):(savedOptionCount?(en?'No programmes bookmarked':'暂无收藏项目'):(en?'Nothing saved yet':'尚未收藏'))),
     profile:readNote??(factsMissing
       ?(en?`${factsMissing} ${factsMissing===1?'fact':'facts'} missing`:`还差 ${factsMissing} 项资料`)
       :evidence?(en?'Complete':'已完成'):(en?'Add evidence':'添加佐证材料')),
@@ -613,9 +628,11 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
             :event.confirmed?(en?'Confirmed application deadline':'已确认的申请截止时间'):(en?'Application date needs source review':'需核对申请日期来源')
           const recorded = event.recordedAt && sourceTime(event.recordedAt, event.timezone)
           return <li key={`${event.applicationId}:${event.kind}`}>
-            <button onClick={()=>event.kind==='follow_up'?onOpenAction(event.applicationId):onDeadline(event.applicationId)}>{event.name}<ArrowRight size={16} aria-hidden="true"/></button>
-            <p data-alert={event.overdue||!event.confirmed}>{title} · {longDate(event.date)}{recorded && <time dateTime={recorded.date + 'T' + recorded.time}> · {recorded.time} ({recorded.zone})</time>}
-              {event.overdue&&(en?' · Overdue':' · 已逾期')}</p>
+            <button onClick={()=>event.kind==='follow_up'?onOpenAction(event.applicationId):onDeadline(event.applicationId)}>
+              <span>{event.name}<span className={styles.detail} data-alert={event.overdue||!event.confirmed}>{title} · {longDate(event.date)}{recorded && <time dateTime={recorded.date + 'T' + recorded.time}> · {recorded.time} ({recorded.zone})</time>}
+              {event.overdue&&(en?' · Overdue':' · 已逾期')}</span></span>
+              <ArrowRight size={16} aria-hidden="true"/>
+            </button>
           </li>
         })}</ul>}
         {noDates?<p>{en?'No application deadlines or follow-ups recorded.':'暂无申请截止日期或跟进记录。'}</p>
@@ -623,20 +640,22 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
             ||datedItems.some(event=>event.kind==='application'&&event.confirmed)||catalogueWeekCount>0)&&<p>{deadlineSummary} {catalogueSummary}</p>}
         {nextEvent&&<p>{en?'Catalogue dates are separate from your application deadlines.':'目录日期和个人申请截止日期分开显示。'}</p>}
       </div>
+      {awardChecks.error&&<p role="alert">{en?'Could not load award checks.':'无法读取奖学金核对日期。'}{' '}
+        <button type="button" onClick={()=>void awardChecks.retry()}>{en?'Retry':'重试'}</button></p>}
       {checks.length>0&&<div>
         <h2>{en?'Personal checks in this browser':'本浏览器中的个人核对日期'}</h2>
-        <ul className={styles.attentionList}>{checks.map(({item,date})=><li key={item.application_id}>
-          <button type="button" onClick={()=>onPlan(item.application_id)}>
-            {applicationLabel(item.target,item.application_kind,item.scholarship_name)}<ArrowRight size={16} aria-hidden="true"/>
+        <ul className={styles.attentionList}>{checks.map(({key, title, date, open, label})=><li key={key}>
+          <button type="button" onClick={open}>
+            <span>{title}<span className={styles.detail} data-alert={date<=day}>
+              {label ?? <>{checkDateStatus(date,day)} · <time dateTime={date}>{date}</time></>}
+            </span></span><ArrowRight size={16} aria-hidden="true"/>
           </button>
-          <p data-alert={date<=day}>{checkDateStatus(date,day)} · <time dateTime={date}>{date}</time></p>
         </li>)}</ul>
+        {awardChecks.items.length>0&&<button type="button" className="outline-button" onClick={onTracker}>{en?'Open tracker':'打开跟踪'}</button>}
+        {reminders.length>0&&<button type="button" className="outline-button" onClick={()=>onOpenSaved('all')}>{en?'Review reminders in Saved':'在收藏中查看提醒'}</button>}
       </div>}
     </section>
 
-    {scholarshipLinks>0 && <AwardLinkChecks mode={workspace.connection?.mode??'local'} when={now}
-      onReview={onTracker} className={styles.attention}/>}
-    <HomeReminders items={comparisons.data??[]} when={now} onReview={()=>onOpenSaved('all')} className={styles.attention}/>
     <HomeComparisonChecks sectionRef={comparisonDatesRef} items={comparisons.data??[]} when={now} onReview={()=>onOpenSaved('all')} className={styles.attention}/>
     <DeviceLeadChecks className={styles.attention} saved={leads.saved} today={now} onReview={()=>onOpenSaved('all')}/>
 

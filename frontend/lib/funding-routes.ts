@@ -1,3 +1,4 @@
+import {programmeReference, requiresPhdProject} from './programme-references'
 import {calendarDay} from './calendar-day'
 import {sourceCalendarDay, cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock'
 import {z} from 'zod/v4'
@@ -23,6 +24,10 @@ const sourceSchema = z.object({
 export const awardSchema = sourceSchema.extend({linked: z.boolean()})
 export type Award = z.infer<typeof awardSchema>
 export const routeSchema = sourceSchema.extend({
+  universityZh:z.string().min(1).max(1000).regex(/\S/).optional(),
+  titleZh:z.string().min(1).max(1000).regex(/\S/).optional(),
+  languages:z.array(z.string().min(1).max(1000).regex(/\S/)).min(1).max(64).optional(),
+  referenceDate:calendarDate.optional(),
   university: z.string(), universityId: z.string().min(1), country: z.string(),
   aliases: z.array(z.string()), level: z.string(), campus: z.string(), intake: z.string(), location: z.string(),
   tuition: z.array(z.object({amount: z.string(), currency: z.string()})),
@@ -138,7 +143,13 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
             nextCheck: offer.next_check, nextCheckZh: offer.next_check_zh,
             terms: offer.terms, termsZh: offer.terms_zh,
             timeZone: offer.time_zone, batches: offer.admission_batches} : undefined
-        result.push({id, ...(review ? {review, fees: offer?.fees} : {}), universityId: university.university_id, university: university.name,
+        const reference = programmeReference(url, [level])
+        result.push({id,
+          ...(university.name_zh && {universityZh:university.name_zh}),
+          ...(row.name_zh && {titleZh:row.name_zh}),
+          ...(row.languages?.length && {languages:row.languages}),
+          ...(reference && {referenceDate:reference.checked}),
+          ...(review ? {review, fees: offer?.fees} : {}), universityId: university.university_id, university: university.name,
           country: university.country, supportedTuition, aliases: row.campus_aliases ?? [], location: university.city ?? '', campus, title, level, intake, url,
           checked: indexedRow?.catalogue.checked_at.slice(0, 10) || row.checked_on || '',
           deadline: deadline || '', ...(close?.closing && {closing: close.closing}), linked, hasDirectory: Boolean(university.scholarship_directory_count),
@@ -201,6 +212,7 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
       || scholarshipCallState(row.call_status ?? undefined, close, today, linked?.closing) !== 'unverified'
       || scholarshipCallState(detail?.call_status, null, today) !== 'unverified'
       || (excludedYear && intake.includes(excludedYear))
+      || (requiresPhdProject(row.url) && route.level !== 'phd')
       || degreeConflict(row.title + ' ' + (row.title_en ?? ''), route.level)) {
       blocked.add(id)
       continue
@@ -241,6 +253,16 @@ function applyWaiver(estimate: Estimate, route: Route, award: Award | null) {
   for (const key of costs) estimate.lines[key].coverage = key === 'tuition' ? 'direct' : 'excluded'
 }
 
+export function changeIntake(lead: Lead, intake: string): Lead {
+  const {lines, years, later, renewed, upfront, prerequisite, deposit, decision, payment} = lead.estimate
+  const entered = [years, later, renewed, upfront, prerequisite, deposit, decision, payment].some(Boolean) || costs.some(key => {
+    const line = lines[key]
+    return line.cost || line.benefit || line.coverage !== 'unknown'
+  })
+  return entered && lead.intake.trim() !== intake.trim()
+    ? {...lead, intake, estimateNeedsReview:true} : {...lead, intake}
+}
+
 export function switchAward(lead: Lead, award: Award | null): Lead {
   const clean = emptyEstimate(lead.estimate.currency)
   for (const key of costs) clean.lines[key].cost = lead.estimate.lines[key].cost
@@ -252,8 +274,9 @@ export function switchAward(lead: Lead, award: Award | null): Lead {
 }
 
 export function routeChanged(previous: Route, current: Route) {
-  const candidate = previous.tuitionWithheld ? {...current, tuition: [], tuitionWithheld: true} : current
-  return JSON.stringify(routeSchema.parse(previous)) !== JSON.stringify(routeSchema.parse(candidate))
+  const candidate: Route = previous.tuitionWithheld ? {...current, tuition: [], tuitionWithheld: true} : current
+  const substantive = (route: Route) => JSON.stringify(routeSchema.omit({universityZh:true, titleZh:true}).parse(route))
+  return substantive(previous) !== substantive(candidate)
 }
 
 export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead {

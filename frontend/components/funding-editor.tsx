@@ -112,12 +112,12 @@ export function useLeadAwards(lead: Lead | undefined, route: Route | undefined, 
   const intake = lead?.intake ?? ''
   const options = useMemo(() => route && data ? directoryAwards(route, data, today, intake)
     : key ? [] : route?.linked ?? [], [route, data, today, intake, key])
-  const names = useMemo(() => new Map(data?.awards.map(row => [JSON.stringify([row.title, row.url]), row])), [data])
+  const restrictedProject = data?.awards.find(row => requiresPhdProject(row.url))
   const recent = options.find(item => item.id === lead?.award?.id)
   const checked = Boolean(route && !loading && !error)
   const missing = checked && Boolean(lead?.award && !recent)
   const changed = checked && Boolean(lead?.award && recent && awardChanged(lead.award, recent))
-  return {options, names, recent, checked, missing, changed, loading, error, reload: directory.load}
+  return {options, restrictedProject, recent, checked, missing, changed, loading, error, reload: directory.load}
 }
 
 type AwardOptions = ReturnType<typeof useLeadAwards>
@@ -126,11 +126,9 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
   const {route, award} = lead
   const {options, recent, changed} = directory
   const {review} = route
-  const names = (item: Award) => directory.names.get(JSON.stringify([item.title, item.url]))
   const title = (item: Award) => {
     if (review && item.linked && item.url === review.awardUrl) return copy(item.title, review.awardZh)
-    const row = names(item)
-    return copy(row?.title_en || item.title, row?.title_zh || item.title)
+    return copy(item.titleEn || item.title, item.titleZh || item.title)
   }
   const admission = review ? copy(review.nextCheck, review.nextCheckZh) : route.terms.map(catalogueText).join(' ')
   const waiver = review && award?.linked && award.url === review.awardUrl
@@ -140,12 +138,13 @@ function AwardChoice({lead, directory, update}: {lead: Lead; directory: AwardOpt
   const [query, setQuery] = useState('')
   const normalize = (text: string) => text.normalize('NFKC').trim().toLowerCase()
   const term = normalize(query)
-  const filtered = options.length > 10 && term ? options.filter(item => {
-    const row = names(item)
-    return [item.title, row?.title_en, row?.title_zh, title(item)].some(value => value && normalize(value).includes(term))
-  }) : options
-  const excluded = route.level !== 'phd' && term && Array.from(directory.names.values()).find(row =>
-    requiresPhdProject(row.url) && [row.title, row.title_en, row.title_zh].some(value => value && normalize(value).includes(term)))
+  const matches = (...values: (string | null | undefined)[]) =>
+    values.some(value => value && normalize(value).includes(term))
+  const filtered = options.length > 10 && term
+    ? options.filter(item => matches(item.title, item.titleEn, item.titleZh, title(item))) : options
+  const project = directory.restrictedProject
+  const excluded = project && route.level !== 'phd' && term &&
+    matches(project.title, project.title_en, project.title_zh) ? project : null
   const visible = filtered.slice(0, 50)
   if (recent && !visible.includes(recent)) visible.unshift(recent)
   return <>

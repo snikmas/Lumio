@@ -21,11 +21,13 @@ const sourceSchema = z.object({
   title: z.string().min(1), url: z.string(), checked: z.string(), deadline: z.string(),
   terms: z.array(z.string()), id: z.string(),
 })
-export const awardSchema = sourceSchema.extend({linked: z.boolean()})
+const displayName = z.string().min(1).max(1000).regex(/\S/).optional()
+const awardEvidence = sourceSchema.extend({linked: z.boolean()})
+export const awardSchema = awardEvidence.extend({titleZh:displayName, titleEn:displayName})
 export type Award = z.infer<typeof awardSchema>
 export const routeSchema = sourceSchema.extend({
-  universityZh:z.string().min(1).max(1000).regex(/\S/).optional(),
-  titleZh:z.string().min(1).max(1000).regex(/\S/).optional(),
+  universityZh:displayName,
+  titleZh:displayName,
   languages:z.array(z.string().min(1).max(1000).regex(/\S/)).min(1).max(64).optional(),
   referenceDate:calendarDate.optional(),
   university: z.string(), universityId: z.string().min(1), country: z.string(),
@@ -225,6 +227,8 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
       .filter((term): term is string => Boolean(term))
     const key = linked?.id ?? JSON.stringify([row.title, row.url, row.source_url])
     options.set(key, {id: key, title: row.title, url: row.url, linked: Boolean(linked),
+      ...(row.title_en && row.title_en !== row.title && {titleEn:row.title_en}),
+      ...(row.title_zh && row.title_zh !== row.title && {titleZh:row.title_zh}),
       checked: row.checked_on || detail?.checked_on || directory.checked_on || linked?.checked || '',
       ...(linked?.closing && {closing: linked.closing}),
       deadline: close || linked?.deadline || '', terms: Array.from(new Set(terms))})
@@ -234,7 +238,7 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
 }
 
 export function awardChanged(before: Award, current: Award) {
-  return JSON.stringify(awardSchema.parse(before)) !== JSON.stringify(awardSchema.parse(current))
+  return JSON.stringify(awardEvidence.parse(before)) !== JSON.stringify(awardEvidence.parse(current))
 }
 
 export function startLead(route: Route, currency: string): Lead {
@@ -288,7 +292,7 @@ export function refreshLead(lead: Lead, route: Route, award: Award | null): Lead
 
 type DatedSource = Pick<Award, 'deadline' | 'closing'>
 type ComparisonDates = {
-  route: DatedSource & {review?: (Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> & {awardUrl?: string}) | null}
+  route: DatedSource & Partial<Pick<Route, 'referenceDate' | 'url' | 'level'>> & {review?: (Pick<NonNullable<Route['review']>, 'timeZone' | 'batches'> & {awardUrl?: string}) | null}
   award: DatedSource & (Pick<Award, 'linked' | 'url'> | {reviewed: boolean}) | null
 }
 

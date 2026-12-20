@@ -292,6 +292,7 @@ test('Workspace saves need a click, keep distinct copies, and reopen with only t
       assert.equal(snapshot.route.checked,'2026-10-01')
       assert.equal(snapshot.award.checked,'2026-12-01')
       assert.equal(snapshot.award.title,'University Award')
+      assert.equal(snapshot.award.titleZh,'工程学院奖学金（SoE）')
       assert.ok(snapshot.openQuestions.length && snapshot.nextCheck)
       await button('Save to workspace').click()
       await input('Include my note').check()

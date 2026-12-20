@@ -91,6 +91,8 @@ class _Source(_Snapshot):
 
 class AwardSnapshot(_Source):
     linked: bool
+    title_zh: Name | None = Field(default=None, exclude_if=lambda value: value is None)
+    title_en: Name | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class TuitionQuote(_Snapshot):

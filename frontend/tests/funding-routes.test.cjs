@@ -456,3 +456,28 @@ test('name or city matches lead a search unless an explicit sort was chosen',()=
   assert.equal(filterUniversityCards(list,filters)[0].university.name,'University of Hong Kong')
   assert.equal(filterUniversityCards(list,{...filters,sort:'az'})[0].university.name,'Monash')
 })
+
+test('both localized award names survive a browser reload without changing source identity',()=>{
+  const {leadNames,savedSearch}=require('../lib/saved-search.ts')
+  const {awardChanged}=require('../lib/funding-routes.ts')
+  const url='https://example.edu/awa'
+  const row={title:'Bourse',title_en:'Engineering award',title_zh:'工程奖学金（SoE）',url,source_url:url}
+  const [award]=directoryAwards({...route,linked:[]},{awards:[row]},today,'')
+  const [saved]=savedLeads.parse(JSON.parse(JSON.stringify([{...startLead(route,'GBP'),award}])))
+  for(const term of ['工程奖学金(SoE)','Engineering award','Bourse']) {
+    assert.ok(savedSearch(term).matches(...leadNames(saved)))
+  }
+  assert.equal(awardChanged(saved.award,{...award,titleZh:undefined,titleEn:undefined}),false)
+  assert.equal(awardChanged(saved.award,{...award,terms:['Only for new entrants']}),true)
+})
+
+test('registration milestones remain separate from a final admission deadline',()=>{
+  const {comparisonDates}=require('../lib/saved-export.ts')
+  const url='https://www.tudelft.nl/en/onderwijs/opleidingen/bachelors/computer-science-and-engineering/bachelor-of-computer-science-and-engineering'
+  const listed={...route,url,level:'bachelor',referenceDate:'2026-12-20',deadline:'',closing:undefined}
+  const dates=comparisonDates({route:listed,award:null},today)
+  assert.match(dates.check,/registration|注册/)
+  assert.match(dates.labels.admission,/Final admission|最终申请/)
+  assert.equal(dates.next,undefined)
+  assert.doesNotMatch(comparisonDates({route:{...listed,referenceDate:undefined},award:null},today).check,/registration|注册/)
+})

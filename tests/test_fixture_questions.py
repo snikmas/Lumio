@@ -161,6 +161,10 @@ def test_multiple_applications_keep_deadline_and_inquiry_bound_to_selected_case(
         ("zh-CN", "我是中国籍高中生，能申请哈工大国际学生奖学金吗？", "国籍"),
         ("zh-CN", "怎么核实奖学金申请资格？", "确认前请按无资助计算预算"),
         ("en", "How do I compare two programmes?", "prerequisite"),
+        ("en", "Delft Computer Science and Engineering tuition and English track?", "€20,563"),
+        ("zh-CN", "代尔夫特理工大学计算机科学与工程本科可以全英文上课吗？学费多少？", "全英文"),
+        ("en", "Manchester Mechanical Engineering Design fees for 2027?", "£40,300"),
+        ("zh-CN", "谢菲尔德高级机械工程硕士雅思要求", "6.5"),
         ("zh-CN", "怎么对比两个项目？", "授课语言"),
         ("en", "How can I ask a potential supervisor about places and funding?", "Unsent"),
         ("zh-CN", "如何向意向导师询问招生名额和经费？仅需草稿。", "未发送"),
@@ -197,3 +201,19 @@ def test_follow_up_reads_only_the_selected_application(tmp_path, language, quest
         assert "2099-01-15" in reply["text"]
         assert "application_form" not in reply
         assert data(api.get("/api/home/journey"))[0]["version"] == row["version"]
+
+
+
+def test_course_guidance_stays_scoped_to_exact_course_degree_and_intake() -> None:
+    from study_abroad.application.fixture_course_guidance import course_guidance
+
+    for text in (
+        "delft computer science and engineering tuition for 2028",
+        "delft computer science and engineering master tuition",
+        "delft mechanical engineering tuition",
+        "computer science and engineering fees",
+    ):
+        assert course_guidance(text, True) is None
+    reply = course_guidance("delft computer science and engineering english tuition", True)
+    assert reply and "English-only" in reply and "€20,563" in reply
+    assert "https://www.tudelft.nl/" in reply and "2026-12-20" in reply

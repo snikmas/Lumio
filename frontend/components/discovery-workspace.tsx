@@ -1,5 +1,6 @@
 'use client'
 
+import {programmeReference} from '@/lib/programme-references'
 import {CourseFacts} from './programme-reference'
 import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
@@ -289,7 +290,8 @@ export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity
     <CourseFacts url={programme.url} levels={programme.levels}/>
     {scope && <p><strong>{scope}</strong></p>}
     <span>{indexed ? copy('Programme record', '项目档案') : copy('Directory listing', '目录条目')}
-      {' · '}{programme.intake || copy('Intake unconfirmed', '入学批次待核实')}</span>
+      {' · '}{programme.intake || (programmeReference(programme.url, programme.levels)
+        ? copy('Confirm availability for your intake', '请确认你计划入学的批次是否开放') : copy('Intake unconfirmed', '入学批次待核实'))}</span>
     {waiver && <p>
       {copy(waiver.next_check, waiver.next_check_zh)}
       {' '}{copy('Check admission and funding separately.', '请分别核实录取和资助条件。')}

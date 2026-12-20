@@ -10,11 +10,15 @@ export function CourseFacts({url, levels, edition, expanded=false}: {
   if (!guide) return null
   const en = currentLanguage() === 'en'
   const title = en ? `University guidance · ${guide.intake} entry` : `学校说明 · ${guide.intake} 年入学`
+  const sources = [...new Set(guide.points.map(point => point.source))]
   const facts = <>
     {guide.points.map((point, i) => <p key={i}>{en ? point.en : point.zh}{' '}
-      <a href={point.source} target="_blank" rel="noreferrer">{expanded ? point.source : en ? 'Source' : '来源'}</a>
+      {sources.length > 1 && <a href={point.source} target="_blank" rel="noreferrer"
+        style={{textDecoration:'underline'}}>{expanded ? point.source : en ? 'Source ' + (i+1) : '来源 ' + (i+1)}</a>}
     </p>)}
-    <small>{en ? 'Checked ' : '核对日期 '}{guide.checked}</small>
+    {sources.length === 1 && <a href={sources[0]} target="_blank" rel="noreferrer"
+      style={{textDecoration:'underline'}}>{expanded ? sources[0] : en ? 'University source' : '学校官网'}</a>}
+    <small>{en ? ' Checked ' : ' 核对日期 '}{guide.checked}</small>
   </>
   return expanded ? <><h4>{title}</h4>{facts}</> : <details><summary>{title}</summary>{facts}</details>
 }

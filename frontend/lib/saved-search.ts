@@ -4,7 +4,7 @@ import type {SourceBookmark} from './source-bookmarks'
 
 export function leadNames({route, award}: Pick<Lead, 'route' | 'award'>) {
   const localAward = award?.linked && award.url === route.review?.awardUrl ? route.review.awardZh : undefined
-  return [route.university, route.universityZh, route.title, route.titleZh, route.review?.alternateName, award?.title, localAward]
+  return [route.university, route.universityZh, route.title, route.titleZh, route.review?.alternateName, award?.title, award?.titleEn, award?.titleZh, localAward]
 }
 
 function normalize(value: string) {

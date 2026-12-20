@@ -85,8 +85,13 @@ def comparison_dates(workspace: BrowserWorkspace) -> list[ComparisonDates]:
     )
     query = select(
         FundingComparisonRow.comparison_id,
-        route["review"]["alternateName"].as_string().label("title_zh"),
-        case((reviewed_award, route["review"]["awardZh"].as_string())).label("award_zh"),
+        func.coalesce(
+            route["review"]["alternateName"].as_string(), route["titleZh"].as_string()
+        ).label("title_zh"),
+        case(
+            (reviewed_award, route["review"]["awardZh"].as_string()),
+            else_=snapshot["award"]["titleZh"].as_string(),
+        ).label("award_zh"),
         route["university"].as_string().label("university"),
         route["title"].as_string().label("title"),
         snapshot["intake"].as_string().label("intake"),

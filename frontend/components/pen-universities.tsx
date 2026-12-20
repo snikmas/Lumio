@@ -312,7 +312,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
               const value = event.target.value
               if (value === 'match' || value === 'az' || value === 'close' || value === 'country') changeLocalFilter(() => setSort(value))
             }}>
-              {searchTerm&&<option value="match">{copy('University matches first', '优先显示校名或城市匹配')}</option>}
+              {searchTerm&&<option value="match">{copy('Best match', '按相关性')}</option>}
               <option value="close">{copy('Closing soon', '最近截止')}</option>
               <option value="az">{copy('A – Z', '按名称')}</option>
               <option value="country">{copy('Country', '按国家')}</option>
@@ -363,6 +363,10 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
             const name = copy(university.name, university.name_zh || label(university.name))
             const first = match.programme_contributed_match && (view.query || subjectValues.length || intakeValues.length || languageValues.length)
               ? programmes[0] : null
+            const campusMatch = searchTerm && first?.campus &&
+              [first.campus, ...first.campus_aliases ?? []].some(value =>
+                value.normalize('NFKC').toLowerCase().includes(searchTerm) ||
+                (searchTerm.includes('香港') && /hong kong/i.test(value)))
             const shown = first ? {match, university, programmes: [first],
               entries: owned.filter(entry => entry.opportunity_id === first.opportunity_id)}
               : {match, university, entries: owned, programmes}
@@ -388,6 +392,9 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
                   {copy(first.name_en || first.name, first.name_zh || label(first.name))}
                   {first.levels.map(level => ' · ' + (degreeLabels[level] || level))}{first.intake && ' · ' + first.intake}
                   {Boolean(first.languages?.length) && ' · ' + first.languages?.map(teachingLanguageLabel).join(' / ')}
+                </p>}
+                {first && campusMatch && <p className={sheet.matchTitle}>
+                  {copy('Programme campus', '项目校区')} · {first.campus}
                 </p>}
                 <p className={sheet.subLine} data-count-in-column={(!due && !tuition) || undefined}>
                   <MapPin size={12} aria-hidden="true"/>

@@ -27,9 +27,9 @@ export function comparisonDetails(item: SavedComparison) {
   const estimates = estimateNeedsReview ? (chinese ? '估算待复核' : 'Estimates need review')
     : estimate ? (chinese ? '含估算费用' : 'Includes estimates') : (chinese ? '未含估算费用' : 'No estimates')
   return {
-    title: chinese && route.review ? route.review.alternateName : route.title,
+    title: chinese && (route.review?.alternateName || route.titleZh) || route.title,
     awardTitle: chinese && award?.linked && route.review && award.url === route.review.awardUrl
-      ? route.review.awardZh : award?.title,
+      ? route.review.awardZh : (chinese ? award?.titleZh : award?.titleEn) || award?.title,
     version: [time, estimates, item.comparison_id.slice(0, 10)].join(' · '),
   }
 }
@@ -92,6 +92,6 @@ export function reopenComparison({snapshot}: SavedComparison, currency: string):
 export function comparisonDateLabel(item: SavedComparisonDates) {
   const zh = currentLanguage() !== 'en'
   const title = zh && item.title_zh || item.title
-  const award = zh && item.award?.reviewed && item.award_zh || item.award?.title
+  const award = zh && item.award_zh || item.award?.title
   return [item.university, title, item.intake, award].filter(Boolean).join(' · ')
 }

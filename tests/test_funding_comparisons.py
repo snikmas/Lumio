@@ -458,10 +458,18 @@ def test_comparison_retains_course_context_and_validates_edition(tmp_path: Path)
         }
     )
     snapshot["route"] = route
+    award = json_object(snapshot["award"])
+    award["titleZh"] = "工程学院奖学金"
+    snapshot["award"] = award
     with client(runtime(tmp_path)) as browser:
         result = browser.post(PATH, json={"snapshot": snapshot})
         assert result.status_code == 200
-        assert browser.get(PATH).json()["data"][0]["snapshot"]["route"] == route
+        saved = browser.get(PATH).json()["data"][0]["snapshot"]
+        assert saved["route"] == route
+        assert saved["award"] == award
+        dates = browser.get(PATH + "/dates").json()["data"][0]
+        assert dates["title_zh"] == "科学"
+        assert dates["award_zh"] == "工程学院奖学金"
         for invalid in ("", "2026-02-31", "today"):
             route["referenceDate"] = invalid
             assert browser.post(PATH, json={"snapshot": snapshot}).status_code == 422

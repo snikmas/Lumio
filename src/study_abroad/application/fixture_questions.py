@@ -10,6 +10,7 @@ from uuid import UUID
 from langchain_core.messages import AIMessage
 
 from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
+from study_abroad.application.fixture_course_guidance import course_guidance
 from study_abroad.application.hit_portal_route import deadline_sources, provisional_date
 from study_abroad.application.home_journey import next_follow_up
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
@@ -81,6 +82,8 @@ def _deadline(app: Application, state: PreparationRecord, english: bool) -> str:
 
 def _study_guidance(text: str, english: bool) -> str | None:
     question = text.casefold()
+    if answer := course_guidance(question, english):
+        return answer
     if re.search(r"supervisor|\bprofessor\b|导师", question) and re.search(
         r"ask|inquir|enquir|draft|询问|草稿|咨询", question
     ):
@@ -99,12 +102,12 @@ def _study_guidance(text: str, english: bool) -> str | None:
         return (
             "Eligibility is unconfirmed. Check the official award notice for citizenship, "
             "residency, degree and intake restrictions. An international student award may "
-            "exclude domestic applicants. Ask the funding office: “Can a citizen of [country] "
-            "apply for this award for [course and intake]?” Budget without it until confirmed."
+            "exclude domestic applicants. Give the funding office your citizenship, course and "
+            "intake and ask for written confirmation. Budget without it until confirmed."
             if english
             else "申请资格尚未确认。请在当期奖学金公告中核对国籍、居住地、学历和入学批次要求。"
-            "国际学生奖学金可能不接受本国学生。可向资助部门询问：“我是[国籍]学生，"
-            "申请[项目及入学批次]，是否能申请这项奖学金？”确认前请按无资助计算预算。"
+            "国际学生奖学金可能不接受本国学生。请向资助部门说明你的国籍、申请项目和入学批次，"
+            "并请对方书面确认资格。确认前请按无资助计算预算。"
         )
     if re.search(r"compar|对比|比较|有何不同|区别", question) and re.search(
         r"how (?:do|can|should) i|prerequisite|teaching|怎么|如何|先修|授课|前置课程|教学方式",

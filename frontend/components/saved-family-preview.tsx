@@ -80,7 +80,7 @@ function VersionPreview({item, includeEstimates, includeTiming, today}: {
     <h3>{route.university} · {review ? copy(route.title, review.alternateName) : route.title}</h3>
     <p>{copy('Saved version', '保存版本')} · {version(item)}</p>
     <p>{[degreeLabels[route.level] || route.level, route.campus, intake].filter(Boolean).join(' · ')}</p>
-    <p><strong>{waiver ? copy(award.title, review.awardZh) : award?.title || copy('No award selected', '未选择奖学金')}</strong></p>
+    <p><strong>{waiver ? copy(award.title, review.awardZh) : award ? copy(award.titleEn || award.title, award.titleZh || award.title) : copy('No award selected', '未选择奖学金')}</strong></p>
     {award && <p>{award.linked ? copy('The award is not guaranteed.', '奖学金尚未确定。')
       : copy('Programme eligibility is unverified.', '此项目是否符合资助条件仍待核实。')}</p>}
     {waiver && <WaiverTerms/>}

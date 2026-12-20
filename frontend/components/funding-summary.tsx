@@ -1,5 +1,6 @@
 'use client'
 
+import {registrationGuidance} from '@/lib/programme-references'
 import {CourseContext} from './programme-reference'
 
 import type {Ref} from 'react'
@@ -82,7 +83,8 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
   const plans = inScope.filter(row => row.lead.award).map(row => row.lead.estimate)
   const unknown = copy('Unknown', '未知')
   const maximum = minorUnits(limit.amount)
-  const closest = inScope.find(row => row.result.group === 'over')
+  const shortfalls = inScope.filter(row => row.result.group === 'over')
+  const closest = shortfalls.length > 1 ? shortfalls[0] : undefined
   const hasMatch = inScope.some(row => ['now', 'win'].includes(row.result.group))
   return <>
     {!limit.amount && inScope.some(row => row.lead.estimate.lines.tuition.cost)
@@ -106,7 +108,8 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
         const first = timing.first
         const firstAdmission = first?.kind === 'admission' && first.date === route.deadline
         const firstFunding = first?.kind === 'funding'
-        const admissionLabel = review ? copy('Final admission deadline', '最终申请截止日') : timingName('admission')
+        const registration = registrationGuidance(route) && !route.deadline
+        const admissionLabel = review || registration ? copy('Final admission deadline', '最终申请截止日') : timingName('admission')
         const firstLabel = firstAdmission ? admissionLabel
           : first?.kind === 'admission' ? copy('Next batch', '下一批次') : first && timingName(first.kind)
         const scheduled = timing.check?.kind === 'admission' || (timing.check?.kind === 'funding' && waiver)
@@ -142,10 +145,11 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           exclusions[index],
           !route.level && copy('Which degree level is offered?', '提供哪个学位层次？'),
           !route.campus && copy('Which campus offers this programme?', '哪个校区开设此项目？'),
-          !route.intake && copy('Is the planned intake available?', '计划入学批次是否开放？'),
+          !route.intake && !registration && copy('Is the planned intake available?', '计划入学批次是否开放？'),
           award ? copy('Does the award cover this programme, campus and intake?', '此奖项是否适用于该项目、校区和入学批次？')
             : copy('Which awards are available for this programme?', '此项目有哪些可申请的奖项？'),
-          beijing ? copy('What is the exact closing hour in Beijing time?', '北京时间几点截止？') :
+          registration ? copy('Are there steps due after registration for my intake?', '我申请的批次在注册后还有哪些步骤和时限？')
+            : beijing ? copy('What is the exact closing hour in Beijing time?', '北京时间几点截止？') :
           copy('What are the current deadlines and time zones?', '当前截止时间和时区是什么？'),
           result.missing.length > 0 && copy(
             'What are the costs for these items? ' + result.missing.map(expenseName).join(', '),
@@ -167,7 +171,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           <p>{leadTitle(lead)} · {countryLabel(route.country)}</p>
           <CourseContext route={route}/>
           {!route.campus && <p>{copy('Campus unverified', '校区未核实')}{route.location && ' · ' + copy('University city', '学校城市') + ' ' + route.location}</p>}
-          <p>{waiver ? copy(award.title, review.awardZh) : award?.title || copy('No award selected', '未选择奖学金')}</p>
+          <p>{waiver ? copy(award.title, review.awardZh) : award ? copy(award.titleEn || award.title, award.titleZh || award.title) : copy('No award selected', '未选择奖学金')}</p>
           {!award && choices.length > 0 && <>
             <p>{copy('Eligibility unverified', '申请资格待核实')}{choices.length === 1 && ' · ' + choices[0].title}</p>
             <button type="button" onClick={() => select(index, choices.length === 1 ? choices[0] : undefined)}>
@@ -196,7 +200,7 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           </p>}
           <ComparisonTerms lead={lead} waiver={Boolean(waiver)}/>
           {limit.period === 'total' && <p>{copy('Degree totals', '全学程总额')} · {result.fullBefore === null ? unknown : price(result.fullBefore)}{award && <> / {result.fullAfter === null ? unknown : price(result.fullAfter)}</>}</p>}
-          {!hasMatch && closest?.index === index && <strong>{copy('Smallest confirmed gap in this comparison', '对比中已算出的最小差额')}</strong>}
+          {!hasMatch && closest?.index === index && <strong>{copy('Smallest estimated gap so far', '目前估算的最小差额')}</strong>}
           {result.unfundedGap !== null && result.unfundedGap > 0 && award && <p>{copy('Without award, short by ', '未获奖时差额 ')}{price(result.unfundedGap)}</p>}
           {result.gap !== null && result.gap > 0 && <p className={styles.warning}>{copy('Still needed ', '仍需 ')}{price(result.gap)}</p>}
           {result.crossesRange && <p>{copy('Needs the upper end of your budget range.', '需要动用预算范围的较高部分。')}</p>}

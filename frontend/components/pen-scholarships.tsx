@@ -312,7 +312,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
           : null}
         {deadline && <span className={styles.due} data-urgent={urgent}>{rowDate(deadline)}{callState === 'closed' ? ` · ${copy('closed', '已截止')}` : ''}</span>}
         {source && <a className={styles.sourceLink} href={source} target="_blank" rel="noreferrer">{copy('Check source', '核对来源')}<ExternalLink size={11} aria-hidden="true"/></a>}
-        {!deadline && !source && <span className={styles.due}>{copy('No closing date', '未公布截止日期')}</span>}
+        {!deadline && <span className={styles.due}>{copy('Date unconfirmed', '截止日期待核实')}</span>}
         <div className={styles.awardActions}>
           {opportunity ? <button className={styles.saveText} data-saved={Boolean(saved(opportunity.opportunity_id))}
             onClick={() => onSaved(opportunity)}>{saved(opportunity.opportunity_id) ? copy('Saved', '已收藏') : copy('Save', '收藏')}</button>

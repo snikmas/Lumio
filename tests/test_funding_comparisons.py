@@ -199,6 +199,7 @@ def test_home_receives_original_reviewed_batches_even_without_an_award(tmp_path:
                 "comparison_id": saved["comparison_id"],
                 "university": "College A",
                 "title": "Science",
+                "title_zh": "理学",
                 "intake": "September 2027",
                 "award": None,
                 "admission": "2027-03-01",
@@ -225,6 +226,8 @@ def test_home_clock_is_scoped_to_the_reviewed_award(
         [dates] = browser.get(PATH + "/dates").json()["data"]
         assert dates["time_zone"] == "Asia/Shanghai"
         assert dates.get("reviewed_award", False) is (linked and same_url)
+        assert dates["title_zh"] == "理学"
+        assert dates.get("award_zh") == ("学费减免" if linked and same_url else None)
         assert "url" not in dates
 
 

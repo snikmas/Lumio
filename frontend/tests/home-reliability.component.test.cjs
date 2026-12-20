@@ -8,7 +8,7 @@ const bundle=browserBundle(`
   const React=require('react'),{createRoot}=require('react-dom/client')
   const Home=require('../components/pen-home.tsx').default,{useHomeJourney}=require('../lib/home-journey.ts')
   function App(){const journey=useHomeJourney(),[selected,setSelected]=React.useState(null),[tourRequested,requestTour]=React.useState(false)
-    return React.createElement(React.Fragment,{},React.createElement('nav',{'aria-label':'Sidebar'},React.createElement('button',{onClick:()=>requestTour(true)},'Quick tour')),React.createElement(Home,{tourRequested,onTourOpened:()=>requestTour(false),introduction:window.introductionFixture?React.createElement('p',{},'First visit starters'):undefined,workspace:{connection:{mode:'fixture'},chat:null},journey,selectedApplicationId:selected,
+    return React.createElement(React.Fragment,{},React.createElement('nav',{'aria-label':'Sidebar'},React.createElement('button',{onClick:()=>requestTour(true)},'Quick tour')),React.createElement(Home,{tourRequested,onTourOpened:()=>requestTour(false),introduction:window.introductionFixture?React.createElement('p',{},'First visit starters'):undefined,workspace:{connection:{mode:'fixture'},chat:null,recordsLoaded:true,documents:[],...window.library},journey,selectedApplicationId:selected,
       onSelectApplication:setSelected,onOpenAction:(...args)=>{window.opened.push(args);return true},
       onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:kind=>{window.opened.push(kind);return true},onOpenFunding:()=>true,onAsk:()=>{}}))}
   createRoot(document.getElementById('root')).render(React.createElement(App))
@@ -29,6 +29,10 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(p==='/')return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="${lang}"><div id="root"></div></html>`})
       if(gates.has(p))await gates.get(p).promise
       if(failed.has(p))return route.fulfill({status:503,json:{ok:false,error:{code:'unavailable',message:'Synthetic failure'}}})
+      if(p==='/api/source-bookmarks'&&sourceCounts.scholarship) {
+        assert.equal(url.search,'','Home reads public source links without notes')
+        return route.fulfill({json:{ok:true,data:[]}})
+      }
       if(p==='/api/funding-comparisons/dates')return route.fulfill({json:{ok:true,data:Array.from({length:comparisonCount},(_,i)=>({
         comparison_id:String(i).padStart(64,'0'),university:'Test College',title:'Science',intake:'2027',award:'Merit award',
         admission:'2027-05-20',funding:'2027-05-20',batches:['2026-12-31','2027-02-28','2027-05-20'],time_zone:'Asia/Shanghai',
@@ -38,7 +42,7 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+p)
     })
-    async function mount(){await page.goto('https://home.example.invalid/');await page.evaluate(value=>{window.opened=[];window.introductionFixture=value},introduction);await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
+    async function mount(library={}){await page.goto('https://home.example.invalid/');await page.evaluate(value=>{window.opened=[];window.introductionFixture=value.introduction;window.library=value.library},{introduction,library});await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
     await mount();await run({page,failed,gates,mount});assert.deepEqual(errors,[])
   }finally{for(const gate of gates.values())gate.release();await browser.close()}
 }
@@ -250,7 +254,7 @@ test('one application shows its action once above the roadmap and opens the exac
   },{applications:[app],width:320})
 })
 
-test('global next action keeps its target while another roadmap is selected on mobile', {timeout:20000}, async()=>{
+test('Continue follows the selected roadmap while the other actionable requirement stays accessible on mobile', {timeout:20000}, async()=>{
   const waiting=application({stage:'waiting',tasks:[],submission:{state:'institution_acknowledged',provenance:'institution_receipt_entered_by_applicant',receipt:'Synthetic manual receipt',recorded_at:F.checkedAt}})
   const preparing=application({application_id:'preparing',stage:'prepare',submission:null,target:{...waiting.target,institution:'Eastport'},tasks:[{kind:'requirement',requirement_id:'transcript',text:'Upload the Eastport transcript'}]})
   const scholarship=application({application_id:'funding',application_kind:'scholarship',scholarship_name:'Eastport scholarship',stage:'prepare',tasks:[],submission:null})
@@ -263,9 +267,11 @@ test('global next action keeps its target while another roadmap is selected on m
     await overview.getByText('Admission · Result recorded',{exact:true}).waitFor()
     await page.getByRole('heading',{name:'Upload the Eastport transcript',exact:true}).waitFor()
     await page.getByRole('combobox',{name:'Active application',exact:true}).selectOption(waiting.application_id)
-    await page.getByRole('heading',{name:'Upload the Eastport transcript',exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Review the recorded receipt',exact:true}).waitFor()
     await page.getByRole('button',{name:'Continue my application',exact:true}).focus();await page.keyboard.press('Enter')
-    assert.deepEqual(await page.evaluate(()=>window.opened),[['preparing','transcript']])
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[waiting.application_id,undefined]])
+    await page.getByRole('button',{name:/Also check.*Eastport.*Upload the Eastport transcript/}).click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[waiting.application_id,undefined],['preparing','transcript']])
     assert.equal(await page.getByRole('combobox',{name:'Active application',exact:true}).inputValue(),waiting.application_id)
     assert.equal(await overview.getByRole('listitem').count(),4)
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true)
@@ -420,3 +426,56 @@ test('an award due today outranks a later document while a submitted application
     assert.deepEqual(await page.evaluate(()=>window.opened),[['award',undefined]])
   },{applications:[later,award,waiting],plans:[plan(later,{deadline:'2027-04-20T12:00:00Z'}),plan(award,{deadline:'2026-12-12T15:00:00Z'}),plan(waiting,{deadline:'2026-11-01T10:00:00Z'})]})
 })
+
+for (const [lang,width] of [['en',390],['zh-CN',1440]]) {
+  const en=lang==='en'
+  test('The selected application owns Continue and an earlier unverified date stays visible in '+lang,async()=>{
+    const first=application({
+      target:{...application().target,institution:'Manchester'},
+      tasks:[{kind:'requirement',requirement_id:'essay',text:'Manchester essay'}],
+    })
+    const selected=application({
+      application_id:'hku',target:{...first.target,institution:'HKU'},
+      tasks:[{kind:'requirement',requirement_id:'grades',text:'HKU transcript'}],
+    })
+    const plans=[
+      plan(first,{deadline:'2027-02-03T12:00:00Z',deadline_timezone:'UTC'}),
+      plan(selected,{deadline:'2026-12-13T09:00:00+08:00',deadline_timezone:'Asia/Hong_Kong',deadline_source_needs_review:true}),
+    ]
+    await inHome(async({page})=>{
+      const selector=page.getByRole('combobox',{name:en?'Active application':'当前申请',exact:true})
+      await page.getByRole('button',{name:en?/Verify date.*December 13/:/待核实日期.*12月13日/}).click()
+      const dates=page.getByRole('region',{name:en?'Application attention and dates':'申请提醒和日期'})
+      assert.ok(await dates.evaluate(element=>document.activeElement===element))
+      const firstDate=dates.getByRole('listitem').first()
+      assert.match(await firstDate.innerText(),/HKU/)
+      assert.match(await firstDate.innerText(),en?/needs source review/:/需核对申请日期来源/)
+      assert.match(await firstDate.innerText(),/09:00 \(Asia\/Hong_Kong\)/)
+      const comparison=page.getByRole('region',{name:en?'Saved comparison dates':'已保存的比较日期'})
+      await comparison.waitFor()
+      assert.ok((await dates.boundingBox()).y<(await comparison.boundingBox()).y)
+      assert.equal(await selector.inputValue(),first.application_id)
+      await selector.selectOption('hku')
+      await page.getByRole('heading',{name:'HKU transcript',exact:true}).waitFor()
+      await page.getByRole('button',{name:en?'Continue my application':'继续申请',exact:true}).click()
+      await page.getByRole('button',{name:en?/Also check.*Manchester essay/:/另需核对.*Manchester essay/}).click()
+      assert.deepEqual(await page.evaluate(()=>window.opened),[['hku','grades'],[first.application_id,'essay']])
+    },{applications:[first,selected],plans,comparisonCount:1,width,lang})
+  })
+
+  test('Knowledge library distinguishes empty, loading and failed document reads in '+lang,async()=>{
+    await inHome(async({page,mount})=>{
+      const knowledge=page.getByRole('region',{name:en?'Knowledge library':'资料库'})
+      const zero=en?/0 documents/:/文档 0 份/
+      await knowledge.getByText(zero).waitFor()
+      await mount({recordsLoaded:false})
+      await knowledge.getByText(en?/Loading documents/:/正在读取文档/).waitFor()
+      assert.doesNotMatch(await knowledge.innerText(),zero)
+      await mount({recordsReadError:true,documents:[{}]})
+      await knowledge.getByText(en?/Documents unavailable/:/无法读取文档/).waitFor()
+      assert.doesNotMatch(await knowledge.innerText(),en?/\d+ documents?/:/文档 \d+ 份/)
+      await mount({documents:[{}]})
+      await knowledge.getByText(en?/1 document$/:/文档 1 份/).waitFor()
+    },{width,lang})
+  })
+}

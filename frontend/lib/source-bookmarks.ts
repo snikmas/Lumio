@@ -54,7 +54,9 @@ export const readSourceCounts = () => api(path + '/counts', z.object({
   programme: z.int().nonnegative(), scholarship: z.int().nonnegative(),
 }))
 export const readPrivateSources = () => api(path + '?include_notes=true', z.array(privateBookmarkSchema))
-export const readSourceKeys = async () => (await api(path, z.array(bookmarkSchema)))
+export const readSources = () => api(path, z.array(bookmarkSchema))
+export const readAwardLinks = async () => (await readSources()).filter(row => row.snapshot.selection.kind === 'scholarship')
+export const readSourceKeys = async () => (await readSources())
   .map(item => sourceKey(item.snapshot.selection))
 export const saveSource = (selection: SourceSelection) => api(path, bookmarkSchema, json(selection))
 export const saveSourceNote = (id: string, revision: number, note: string) =>

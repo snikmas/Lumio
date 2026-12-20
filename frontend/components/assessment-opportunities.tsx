@@ -38,9 +38,9 @@ export function AssessmentOpportunities(props: Selection & {disabled?: boolean})
   const matches = !single && props.matches
   if (!loading && !error && !saved.length) {
     if (single && !value) return null
-    if (matches) return <p>{en
-      ? 'Save a course or scholarship in Explore to compare it with your profile.'
-      : '在“探索”中收藏课程或奖学金，即可对照个人资料查看匹配情况。'}</p>
+    if (!single) return <p>{en
+      ? 'Only saved records with requirements can be assessed. A course or award with only “Save link” stays in Saved for you to check manually.'
+      : '只有含申请条件的收藏记录可用于评估。若课程或奖学金只有“收藏链接”，请到收藏中打开原网页自行核实。'}</p>
   }
   const options = saved.map(item => {
     const {name, kind, target} = item.current ?? item.snapshot
@@ -59,9 +59,6 @@ export function AssessmentOpportunities(props: Selection & {disabled?: boolean})
     {loading && <p role="status">{en ? 'Loading saved options…' : '正在读取收藏…'}</p>}
     {error && <p role="alert">{en ? 'Saved options could not be read.' : '暂时无法读取收藏。'} {error}
       <button type="button" onClick={() => setReload(value => value + 1)}>{en ? 'Retry saved options' : '重新读取收藏'}</button></p>}
-    {!single && !loading && !error && !saved.length && <p>{en
-      ? 'No saved courses or awards. Save one in Explore to use its sourced requirements.'
-      : '尚未收藏课程或奖学金。请先在探索中收藏，以便核对申请条件。'}</p>}
     {options.map(({name, kind, item, details}) => {
       const id = item.opportunity_id
       const caption = group + '-' + id

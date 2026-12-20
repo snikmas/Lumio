@@ -9,6 +9,8 @@ import {useCatalogueDay} from '@/lib/use-catalogue-day'
 import {WorkspaceComparisons, type RenderPreparation} from './workspace-funding'
 import {cataloguePassed, nextCatalogueDeadline, savedOpportunity} from '@/lib/catalogue'
 import type {Workspace} from '@/lib/use-workspace'
+import {readAwardLinks} from '@/lib/source-bookmarks'
+import {AwardLinks} from './award-links'
 import {DeviceLeads, useLeads} from './funding-leads'
 import {Plan} from './connected-workspace'
 import styles from './funding-tracker.module.css'
@@ -23,6 +25,7 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
   onJourneySaved: () => void
   renderDeadlineWatch: (id: string) => ReactNode
 }) {
+  const links = useCatalogueRead(readAwardLinks)
   const saved = useSavedOpportunities(workspace)
   const {saved: leads, loaded, writable, message} = useLeads()
   const comparisons = useCatalogueRead(readComparisons)
@@ -51,9 +54,12 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
         }}/>
       {message && <p role="status">{message}</p>}
       <DeviceLeads saved={leads} onCompare={onCompare}/>
+      {links.error && <p role="alert">{en?'Could not read saved award links.':'无法读取收藏的奖学金链接。'}{' '}
+        <button type="button" className="outline-button" onClick={()=>void links.load()}>{en?'Retry':'重试'}</button></p>}
+      <AwardLinks items={links.data??[]} mode={workspace.connection?.mode??'local'} when={today}/>
       {saved.error && <div className={`connection-notice ${styles.readStatus}`} role="alert"><p>{en ? 'Could not read saved funding.' : '无法读取已收藏资助。'} {saved.data !== null && (en ? 'Showing the last retained shortlist.' : '正在显示上次读取的清单。')}</p><button className="outline-button" onClick={() => void saved.load()}>{en ? 'Retry saved funding' : '重新读取资助收藏'}</button></div>}
-      {((saved.loading && saved.data === null) || comparisons.loading || !loaded) && <p className={styles.state} role="status">{en ? 'Loading saved funding…' : '正在读取资助收藏…'}</p>}
-      {!saved.loading && !saved.error && !awards.length && writable && !leads.length && !comparisons.loading && !comparisons.error && comparisons.data?.length === 0 && <p className={styles.state}>{en ? 'No saved funding leads yet.' : '尚无已收藏的资助线索。'}</p>}
+      {((saved.loading && saved.data === null) || links.loading || comparisons.loading || !loaded) && <p className={styles.state} role="status">{en ? 'Loading saved funding…' : '正在读取资助收藏…'}</p>}
+      {!saved.loading && !saved.error && !awards.length && !links.error && !links.loading && links.data?.length===0 && writable && !leads.length && !comparisons.loading && !comparisons.error && comparisons.data?.length === 0 && <p className={styles.state}>{en ? 'No saved funding leads yet.' : '尚无已收藏的资助线索。'}</p>}
       <div className={styles.leads}>{awards.map(bookmark => {
         const item=savedOpportunity(bookmark)
         const date = nextCatalogueDeadline(item, today)

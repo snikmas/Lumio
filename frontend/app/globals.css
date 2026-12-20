@@ -632,3 +632,20 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 @media (max-width: 855px) {
   .workspace-shell .assistant-panel { width: 100%; border-left: 0; }
 }
+
+.skip-to-workspace {
+  position: fixed;
+  inset: 0 auto auto 1rem;
+  transform: translateY(-150%);
+  z-index: 1000;
+  padding: .75rem 1rem;
+  color: white;
+  background: #21483c;
+  border-radius: .5rem;
+}
+
+.skip-to-workspace:focus {
+  transform: translateY(.5rem);
+  outline: 3px solid currentColor;
+  outline-offset: -5px;
+}

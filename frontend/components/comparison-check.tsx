@@ -1,5 +1,7 @@
 'use client'
 
+import {comparisonDateLabel} from '@/lib/funding-comparisons'
+
 import type {Ref} from 'react'
 import {publicComparisonTiming, type SavedComparisonDates} from '@/lib/funding-comparisons'
 import {personalTasks, type PersonalTasks} from '@/lib/funding-costs'
@@ -51,7 +53,7 @@ export function HomeComparisonChecks({items, when, onReview, className, sectionR
   return <section ref={sectionRef} tabIndex={-1} className={className} aria-label={copy('Saved comparison dates', '已保存的比较日期')}>
     <div>
       <h2>{copy('Check the dates in your saved comparison', '核实已保存比较中的日期')}</h2>
-      <p>{[first.university, first.title, first.intake, first.award?.title].filter(Boolean).join(' · ')}</p>
+      <p>{comparisonDateLabel(first)}</p>
       <ComparisonCheck snapshot={first} when={when}/>
       <button type="button" className="outline-button" onClick={onReview}>{copy('Check sources in Saved', '在收藏中核实来源')}</button>
     </div>

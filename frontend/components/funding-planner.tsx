@@ -4,19 +4,20 @@ import {useEffect, useMemo, useRef, useState, type ReactNode} from 'react'
 import {reopenComparison} from '@/lib/funding-comparisons'
 import {useFundingDraft} from './funding-draft'
 import {useLeads} from './funding-leads'
-import {degreeLabels, type Opportunity} from '@/lib/catalogue'
+import {countryLabel, degreeLabels, type Opportunity} from '@/lib/catalogue'
 import {useProgrammePage} from '@/lib/use-programme-page'
 import {universityCards, type UniversityCard} from '@/lib/explore-university-filters'
 import type {ProfileIntent} from '@/lib/profile-intent'
 import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
 import {cityFit, leadKey, refreshLead, routeChanged, routeChoices, startLead, suggestions, switchAward,
   type Lead, type Route} from '@/lib/funding-routes'
-import {Amount, FundingEditor, SourceHistory, SourceReview, useLeadAwards} from './funding-editor'
+import {Amount, FundingEditor, SourceHistory, SourceLink, SourceReview, useLeadAwards} from './funding-editor'
 import {FundingSummary, leadTitle} from './funding-summary'
 import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
 type Props = {
+  listVisible?: boolean
   searchParams: string
   subjectFiltered?: boolean
   initialSubject?: string
@@ -96,7 +97,7 @@ function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entr
   return {...page, route, uncheckedPages}
 }
 
-function ComparisonPanel({cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, initialSubject = '', degreePicker}: Props & {
+function ComparisonPanel({listVisible = true, cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, initialSubject = '', degreePicker}: Props & {
   session: ReturnType<typeof useFundingDraft>
 }) {
   const {draft, setDraft, target, setTarget} = session
@@ -119,10 +120,11 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const {limit, cities, firm, leads, active, school, programme} = state
   const change = (patch: Partial<typeof state>) => setDraft({...state, ...patch})
   const editor = useRef<HTMLHeadingElement>(null)
+  const course = useRef<HTMLHeadingElement>(null)
   const savedPanel = useRef<HTMLDetailsElement>(null)
   const selectedCard = useRef<HTMLHeadingElement>(null)
   const panel = useRef<HTMLDivElement>(null)
-  const [focus, setFocus] = useState<'card' | 'editor' | 'panel' | null>(null)
+  const [focus, setFocus] = useState<'course' | 'card' | 'editor' | 'panel' | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
   const {saved, loaded, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
@@ -137,8 +139,12 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
   const selectedLevel = degrees.length === 1 ? degrees[0] : level
   const subject = field.trim().normalize('NFKC').toLowerCase()
   const ambiguous = !subjectFiltered && subject === 'cs' && !literalCS
-  const scoped = available.filter(route => route.level === selectedLevel &&
+  const [destination, setDestination] = useState('')
+  const matches = available.filter(route => route.level === selectedLevel &&
     (subjectFiltered || (!ambiguous && subject && matchesSubject(route, subject))))
+  const destinations = Array.from(new Set(matches.map(route => route.country).filter(Boolean)))
+    .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)))
+  const scoped = matches.filter(route => !destination || route.country === destination)
   const supported = scoped.filter(route => route.linked.length || route.supportedTuition)
   const picks = suggestions(supported.length ? supported : scoped, limit, cities, firm, countries, today)
   const current = leads[active]
@@ -158,21 +164,30 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       active: active === slot ? 0 : active > slot ? active - 1 : active})
   }
   const makeLead = (route: Route) => startLead(route, limit.currency)
-  function edit(index: number) {
-    change({active: index})
+  function edit(index: number, award?: NonNullable<Lead['award']>) {
+    const selected = leads[index]
+    if (award && !selected.award) {
+      change({active:index, leads:leads.map((lead, i) => i === index ? switchAward(lead, award) : lead)})
+    } else {
+      change({active: index})
+    }
     setFocus('editor')
   }
   useEffect(() => {
     if (!focus) return
     const heading = focus === 'panel' ? panel.current?.parentElement?.querySelector('summary')
-      : focus === 'card' ? selectedCard.current : editor.current
+      : focus === 'course' ? course.current : focus === 'card' ? selectedCard.current : editor.current
     if (!heading) return
-    heading.focus({preventScroll: true})
-    heading.scrollIntoView({block: 'start'})
-    setFocus(null)
+    // The university's Back navigation restores the list scroll position before the next paint.
+    const frame = requestAnimationFrame(() => {
+      heading.focus({preventScroll: true})
+      heading.scrollIntoView({block: 'start', behavior: 'instant'})
+      setFocus(null)
+    })
+    return () => cancelAnimationFrame(frame)
   }, [focus])
   useEffect(() => {
-    if (!target) return
+    if (!target || !listVisible) return
     if (target === 'saved') {
       if (!loaded) return
       if (!savedPanel.current) return setTarget(null)
@@ -192,14 +207,14 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       if (existing >= 0) {
         change({active: existing, leads: leads.map((lead, index) => index === existing
           ? {...lead, programmeOffset: target.programmeOffset} : lead)})
-        setFocus('card')
+        setFocus('course')
       } else if (leads.length < 3) {
         add([{...makeLead(target.route), programmeOffset: target.programmeOffset}])
-        setFocus('card')
+        setFocus('course')
       }
     }
     setTarget(null)
-  }, [target, loaded, saved, setTarget])
+  }, [target, listVisible, loaded, saved, setTarget])
   const first = leads.map(lead => routes.find(route => route.id === lead.route.id))
   const scope = {cards, searchParams, degrees, entries, today}
   const pages = [
@@ -227,11 +242,12 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
     if (!route) return copy('Outside current results', '不在当前搜索结果中')
     if (routeChanged(lead.route, route)) return copy('Recheck programme changes', '请核实项目变动')
     if (lead.award && directory.loading) return copy('Checking award listings…', '正在查找奖学金…')
-    if (lead.award && (directory.error || directory.changed)) return copy('Recheck award terms', '请核实资助条款')
+    if (lead.award && (directory.error || directory.changed || directory.missing)) return copy('Recheck award terms', '请核实资助条款')
     if (lead.estimateNeedsReview) return copy('Recheck estimates against refreshed sources', '请根据新来源核实估算')
     return ''
   })
   return <div ref={panel} className={styles.panel}>
+    {current && <h3 ref={course} tabIndex={-1}>{current.route.university} · {leadTitle(current)}</h3>}
     <BudgetFields limit={limit} update={limit => change({limit, budgetInitialized: true})}/>
     {draft && <div className={styles.actions}>
       <span>{copy('Draft kept while you navigate. Save each lead before reloading.', '切换页面时保留草稿。刷新前请分别保存线索。')}</span>
@@ -269,6 +285,17 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
           <button type="button" onClick={() => setLiteralCS(true)}>{copy('Search for “CS” as a word', '只查找独立的“CS”')}</button>
         </div>}
         {!ambiguous && selectedLevel && (subjectFiltered || subject) && !busy && <div className={styles.actions}>
+          {(destinations.length > 1 || destination) && <label>{copy('Study destination', '留学目的地')}
+            <select value={destination} onChange={event => setDestination(event.target.value)}>
+              <option value="">{copy('All destinations', '全部目的地')}</option>
+              {destination && !destinations.includes(destination) && <option disabled value={destination}>{countryLabel(destination)}</option>}
+              {destinations.map(country => <option value={country} key={country}>{countryLabel(country)}</option>)}
+            </select>
+          </label>}
+          {picks.some(route => route.review && route.country === 'China') && <p>
+            {copy('These Chinese universities list international admissions. Check citizenship requirements before counting on funding.',
+              '中国高校的这些项目面向国际学生，请先核实国籍要求，再考虑资助。')}
+          </p>}
           {picks.length ? <>
             <button className={styles.primary} type="button" onClick={() => add(picks.map(makeLead))}>
               {supported.length ? copy('Compare matching routes', '对比匹配方案') : copy('Compare research leads', '对比待核实线索')}
@@ -310,21 +337,24 @@ function ComparisonPanel({cards, searchParams, entries, countries, degrees, toda
       </button>)}
       {!busy && pages.some(page => page.uncheckedPages && !page.error && !page.loading) &&
         <p className={styles.warning}>{copy(
-          'A programme may have moved to another page. Find it under Matching programmes and choose Compare funding again to recheck it. Your edits will stay.',
-          '项目可能已移至其他页。请在“匹配项目”中找到该项目，再次选择“比较资助”进行核实。已编辑的内容会保留。'
+          'A programme may have moved to another page. Search for the university, open its matching programmes, then choose Compare funding again. Your edits will stay.',
+          '项目可能已移至其他页。请搜索并打开该大学，找到匹配项目后再次选择“比较资助”。已编辑的内容会保留。'
         )}</p>}
-      {!busy && live.some((route, index) => !route && !pages[index].uncheckedPages && !pages[index].error && !pages[index].loading) &&
-        <p className={styles.warning}>{copy('Some choices are outside these filters or missing from the latest results. Saved figures stay separate from new searches.', '部分选项不在当前筛选或最新结果中。已保存的费用与新搜索分开保留。')}</p>}
-      <FundingSummary leads={leads} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
+      <FundingSummary leads={leads} directories={directories} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
         selectedCard={selectedCard} changeNote={note => update({...current, note})}/>
       <div className={styles.editor} key={active}>
-        <h3 ref={editor} tabIndex={-1}>{current.route.university} · {current.route.title}</h3>
+        <h3 ref={editor} tabIndex={-1}>{current.route.university} · {current.route.review
+          ? copy(current.route.title, current.route.review.alternateName) : current.route.title}</h3>
         {snapshot && routeChanged(current.route, snapshot) && <p className={styles.warning}>
           {copy('The current programme record differs. Check tuition, conditions and dates before using the saved estimate.', '当前项目记录已有变化，请核实费用、条件和日期。')}</p>}
         {snapshot && routeChanged(current.route, snapshot) && <SourceReview before={current.route} current={snapshot}
           accept={() => update(refreshLead(current, snapshot, current.award))}/>}
         {!snapshot && !busy && !pages[active].loading && <p className={styles.warning}>
-          {copy('No current programme matched this saved identity. A changed title, campus, intake or source URL may be a different route. Keep this lead and compare the current listing separately; no source is replaced automatically.', '当前没有匹配此线索身份的项目。名称、校区、批次或来源链接变化可能代表另一方案。请保留此线索并单独比较当前信息，不会自动替换来源。')}
+          {current.award ? copy('We couldn’t verify this programme or award in the current results. Check both saved sources for your degree and intake.',
+            '当前结果无法核实这个项目和奖项。请查看两份已保存的来源，核对学位和入学批次。')
+            : copy('We couldn’t verify this programme in the current results. Check the saved source for your degree and intake.',
+              '当前结果无法核实这个项目。请查看已保存的来源，核对学位和入学批次。')}
+          {' '}<SourceLink name={copy('Programme source', '项目来源')} {...current.route}/>
         </p>}
         {current.estimateNeedsReview && <p className={styles.warning}>
           {copy('Your estimates were preserved. Review costs, coverage and timing against the refreshed sources.', '个人估算已保留。请根据更新来源核实费用、资助范围与时间。')}{' '}

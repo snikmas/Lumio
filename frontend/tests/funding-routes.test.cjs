@@ -385,3 +385,18 @@ test('equally supported research leads use distinct institutions before course v
   assert.deepEqual(suggestions(rows,limit,'',false,[],today).map(item=>item.id),['0','3','4'])
   assert.deepEqual(suggestions(rows.slice(0,3),limit,'',false,[],today).map(item=>item.universityId),['A'])
 })
+
+test('directory awards exclude explicit mismatches without treating broad postgraduate titles as proof', () => {
+  const masters = ['Masters only', 'Master’s awards', 'Software MSc bursary', '硕士生奖学金']
+  const doctoral = ['Doctoral Training Partnership', 'Ph.D. studentship', '博士生奖学金']
+  const general = ['Postgraduate fund', 'Research award', 'PhD or MPhil', '硕士、博士研究生奖学金']
+  const awards = [...masters, ...doctoral, ...general].map(title => ({
+    title, url:'https://test.invalid/fund', source_url:'https://test.invalid/list',
+  }))
+  const options = level => directoryAwards({...route, linked:[], level}, {awards}, today, '2027')
+  assert.deepEqual(options('master').map(item => item.title), [...masters, ...general])
+  assert.deepEqual(options('phd').map(item => item.title), [...doctoral, ...general])
+  assert.deepEqual(options('bachelor').map(item => item.title), ['Research award'])
+  assert.ok(options('master').every(item => !item.linked))
+  assert.equal(options('').length, awards.length)
+})

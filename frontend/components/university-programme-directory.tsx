@@ -6,6 +6,7 @@ import {ExternalLink} from 'lucide-react'
 import {currentLanguage, localizedLabels, t} from '@/lib/language'
 import {PublicName, OriginalPublicName} from '@/lib/academic-names'
 import {publicName, publicNameSearch} from '@/lib/public-names'
+import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {directoryOpportunity, type Opportunity} from '@/lib/catalogue'
 import {api} from '@/lib/workspace-api'
@@ -245,7 +246,7 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
         <label htmlFor="directory-language">{t('授课语言')}</label>
         <select id="directory-language" value={filters.language} onChange={event => update('language', event.target.value)}>
           <option value="">{t('全部语言')}</option>
-          {catalog.languages.map(language => <option value={language} key={language}>{language}</option>)}
+          {catalog.languages.map(language => <option value={language} key={language}>{teachingLanguageLabel(language)}</option>)}
           {catalog.hasUnspecifiedLanguage && <option value={unspecified}>{t('语言待核实')}</option>}
         </select>
       </div>
@@ -279,7 +280,7 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
               <span>{row.degreeLevels.map(level => levels[level]).join(' / ')}</span>
               <span>{opportunity ? contentText('Programme record', '项目档案') : contentText('Directory listing', '目录条目')}
                 {' · '}{opportunity?.target.intake || contentText('Intake unconfirmed', '入学批次待核实')}</span>
-              <span>{row.languages.length ? row.languages.join(' / ') : t('授课语言待核实')}</span>
+              <span>{row.languages.length ? row.languages.map(teachingLanguageLabel).join(' / ') : t('授课语言待核实')}</span>
               {row.campus && <span>{t('校区 · {0}', row.campus)}</span>}
             </div>
             {row.applicant_scope && <p className={styles.programmeFlag}>{row.applicant_scope === 'domestic_only' ? t('仅限本地申请者') : t('官网未列为国际生可申请项目')}</p>}

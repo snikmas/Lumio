@@ -316,8 +316,8 @@ test('history pagination keeps earlier reviews available with their original pro
 for (const language of ['en','zh-CN']) test(`Empty Matches offers browsing and past assessments without a dead preview (${language})`,async()=>{
   await scenario(async(page,state)=>{
     const en = language === 'en'
-    await page.getByText(en ? 'Save a course or scholarship in Explore to compare it with your profile.'
-      : '在“探索”中收藏课程或奖学金，即可对照个人资料查看匹配情况。',{exact:true}).waitFor()
+    await page.getByText(en ? 'Only saved records with requirements can be assessed. A course or award with only “Save link” stays in Saved for you to check manually.'
+      : '只有含申请条件的收藏记录可用于评估。若课程或奖学金只有“收藏链接”，请到收藏中打开原网页自行核实。',{exact:true}).waitFor()
     assert(await button(page,en ? 'Browse universities' : '浏览大学').isEnabled())
     assert.equal(await button(page,en ? 'Preview assessment' : '预览评估').count(),0)
     await page.getByText(en ? 'Assessment history' : '评估历史',{exact:true}).click()

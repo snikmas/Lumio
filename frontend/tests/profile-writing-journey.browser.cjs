@@ -93,6 +93,7 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
       assert.equal(await textbox(page, 'Experience and grades').inputValue(), background)
       assert.equal(await textbox(page, 'Study preferences and personal goals').inputValue(), goals)
     }, {width, hash: 'profile', intercept: async (route, url) => {
+      if (url.pathname === '/api/documents') return respond(route, profile.documents)
       if (url.pathname !== '/api/profile' || !['GET', 'PUT'].includes(route.request().method())) return false
       if (route.request().method() === 'PUT') {
         profile.version++
@@ -631,12 +632,18 @@ for(const language of ['en','zh-CN']) test(`A score stays under tests and a proj
     await experience.getByRole('heading',{name:'Tidal models',exact:true}).waitFor()
     await button(experience,en?'Add experience':'添加经历').waitFor()
     assert.match(await tab.textContent(),/1$/)
+    assert.doesNotMatch(await experience.innerText(),/Not added|尚未添加/)
+    const files=page.getByRole('region',{name:en?'Documents':'文档',exact:true})
+    await files.getByText(report.filename,{exact:true}).waitFor()
+    assert.match(await button(page,en?'Documents':'文档').textContent(),/1$/)
+    assert.equal(profile.documents.length,0,'A library file is visible without linking it to the profile')
     assert.doesNotMatch(await experience.innerText(),/IELTS/)
     await fits(page)
     await button(page,en?'Facts':'基本资料').click()
     await page.getByRole('region',{name:en?'Test scores':'考试成绩'}).getByText(score,{exact:true}).waitFor()
     assert.equal(requests.filter(request=>request.method==='PUT').length,1)
   },{language,width:en?1440:320,hash:'profile/experience',intercept:async(route,url)=>{
+    if(url.pathname==='/api/documents')return respond(route,[{...report,profile_associated:false}])
     if(url.pathname!=='/api/profile')return false
     if(route.request().method()==='PUT'){
       profile.version++

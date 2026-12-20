@@ -1,6 +1,6 @@
 """Real offline chat, application records, deadline verification and inquiry handoffs."""
 
-from uuid import UUID
+from uuid import UUID, uuid4
 
 import pytest
 from deadline_notification_fixtures import data, save_application
@@ -152,3 +152,48 @@ def test_multiple_applications_keep_deadline_and_inquiry_bound_to_selected_case(
             assert draft["application_form"] == {"application_id": app, "kind": "inquiry"}
             assert view(api, chat)["selected_application_id"] == app
             assert data(api.get(f"/api/applications/{app}/gmail"))["drafts"] == []
+
+
+@pytest.mark.parametrize(
+    ("language", "question", "expected"),
+    [
+        ("en", "As a Chinese national, can I apply for the HIT scholarship?", "citizenship"),
+        ("zh-CN", "我是中国籍高中生，能申请哈工大国际学生奖学金吗？", "国籍"),
+        ("zh-CN", "怎么核实奖学金申请资格？", "确认前请按无资助计算预算"),
+        ("en", "How do I compare two programmes?", "prerequisite"),
+        ("zh-CN", "怎么对比两个项目？", "授课语言"),
+        ("en", "How can I ask a potential supervisor about places and funding?", "Unsent"),
+        ("zh-CN", "如何向意向导师询问招生名额和经费？仅需草稿。", "未发送"),
+    ],
+)
+def test_general_study_questions_need_no_application(tmp_path, language, question, expected):
+    with client(runtime(tmp_path)) as api:
+        reply = ask(api, create(api), language, question)
+        assert expected in reply["text"]
+        assert "application_form" not in reply
+
+
+@pytest.mark.parametrize(
+    ("language", "question"), [("en", "When should I follow up?"), ("zh-CN", "哪天应该跟进？")]
+)
+def test_follow_up_reads_only_the_selected_application(tmp_path, language, question):
+    rt = runtime(tmp_path)
+    identifier, _ = save_application(rt)
+    with client(rt) as api:
+        chat = create(api)
+        act(api, chat, "select", application_id=str(identifier))
+        missing = ask(api, chat, language, question)
+        assert ("No follow-up" if language == "en" else "暂无跟进日期") in missing["text"]
+        row, = data(api.get("/api/home/journey"))
+        for operation, value in [("applicant_reported", True), ("follow_up", "2099-01-15")]:
+            row = data(api.put(
+                f"/api/applications/{identifier}/lifecycle",
+                json={
+                    "action_id": str(uuid4()), "expected_version": row["version"],
+                    "operation": operation, "value": value,
+                },
+            ))
+        reply = ask(api, chat, language, question)
+        assert "2099-01-15" in reply["text"]
+        assert "application_form" not in reply
+        assert data(api.get("/api/home/journey"))[0]["version"] == row["version"]

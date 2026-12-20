@@ -193,7 +193,6 @@
 .stop[data-state=done] .node { color: #b6c7a6; border-color: #8d9a7d; }
 .stop[data-state=active] .node { color: #282624; background: var(--olive); border-color: var(--olive); box-shadow: 0 0 0 5px #efba7910,0 0 22px #efba791a; }
 .stop[data-state=active] .node i { width: 7px; height: 7px; background: #302d29; border-radius: 50%; }
-.stop[data-state=blocked] .node { border-style: dashed; color: var(--clay); }
 .starters {
   padding: 16px 18px;
   border: 1px solid var(--line);

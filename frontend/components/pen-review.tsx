@@ -8,6 +8,7 @@ import {currentLanguage} from '@/lib/language'
 import {api} from '@/lib/workspace-api'
 import {profileFactValues, type ProfileData} from '@/lib/profile-editor'
 import {assessmentStatus} from './assessment-identity'
+import {assessmentText} from '@/lib/sample-assessment'
 import {AssessmentPanel} from './assessment-panel'
 import styles from './pen-review.module.css'
 import CompanionArt from './companion-art'
@@ -98,7 +99,7 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
   const profileVersion=profile?.version??'—'
   const facts=profile?.fields
   const recorded=profile?Object.values(profileFactValues(facts)).filter(Boolean).length:'—'
-  const documents=profile?.documents?.length??'—'
+  const display = (text: string) => assessmentText(Boolean(review?.fixture), text)
   const readerCount = saved?.readers?.length ?? 0
 
   function moveReader(event:KeyboardEvent<HTMLButtonElement>,index:number) {
@@ -128,7 +129,7 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
     <details className={styles.controls} id="review-assessment-controls" open={setupOpen}
       onToggle={event=>setSetupOpen(event.currentTarget.open)}>
       <summary className={styles.setupSummary}>
-        <span>{en?`${recorded} ${recorded === 1 ? 'fact' : 'facts'} · ${documents} ${documents === 1 ? 'document' : 'documents'}`:`${recorded} 项事实 · ${documents} 份文档`}</span>
+        <span>{en?`${recorded} of 8 core facts · Original files excluded`:`基本资料 ${recorded} / 8 项 · 不含原始文件`}</span>
         <b>{tab==='history'?(en?'Review setup and history':'审阅设置与历史'):(en?'Set up review':'准备审阅')} <ArrowRight size={15}/></b>
       </summary>
       <div className={styles.setupBody}>
@@ -180,11 +181,11 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
             {current?<>
               <section className={styles.section}>
                 <span className={styles.k}>{en?'Takeaway':'要点'}</span>
-                <p className={styles.takeaway}>{current.takeaway}</p>
+                <p className={styles.takeaway}>{display(current.takeaway)}</p>
               </section>
               <section className={styles.section}>
                 <span className={styles.k}>{en?'Impression':'印象'}</span>
-                <p>{current.impression}</p>
+                <p>{display(current.impression)}</p>
               </section>
               <section className={styles.section}>
                 <span className={styles.k}>{en?'Evidence cited':'引用的证据'}</span>
@@ -213,11 +214,11 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
         <aside className={styles.compareStrip} aria-label={en?'Panel summary':'审阅概览'}>
           {saved?.summary&&<section className={styles.railCard}>
             <div className={styles.railHead}><h3>{en?'Panel overview · independent opinions':'审阅概览 · 独立意见'}</h3></div>
-            <blockquote>{saved.summary}</blockquote>
+            <blockquote>{display(saved.summary)}</blockquote>
           </section>}
           {Boolean(saved?.actions?.length)&&<section className={styles.railCard}>
             <div className={styles.railHead}><h3>{en?'Next steps':'下一步'}</h3></div>
-            <ul className={styles.nextActions}>{saved?.actions.map((action,index)=><li key={index}><i/>{action}</li>)}</ul>
+            <ul className={styles.nextActions}>{saved?.actions.map((action,index)=><li key={index}><i/>{display(action)}</li>)}</ul>
           </section>}
           <section className={styles.wren}>
             <div className={styles.wrenWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
@@ -249,7 +250,7 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
       <section className={styles.synthesis}>
         {saved?.summary ? <>
           <h2>{en?'Panel overview · independent opinions':'审阅概览 · 独立意见'}</h2>
-          <p>{saved.summary}</p>
+          <p>{display(saved.summary)}</p>
         </> : !saved && <p>{hasResults
           ? (en ? 'Select a review from History.' : '请从历史记录中选择一份审阅。')
           : (en ? 'Set up a review to compare feedback.' : '先设置审阅，再比较不同意见。')}</p>}
@@ -269,7 +270,7 @@ export default function PenReview({matches=false,onWriting,onAsk,comparisons}:{m
         </>:null}
         {saved?.actions?.length?<>
           <div className={styles.k}>{en?'BEFORE THE DEADLINES':'截止前要做'}</div>
-          <ul className={styles.actionsList}>{saved.actions.map((item,index)=><li key={index}>{item}</li>)}</ul>
+          <ul className={styles.actionsList}>{saved.actions.map((item,index)=><li key={index}>{display(item)}</li>)}</ul>
         </>:null}
 
       </section>

@@ -151,6 +151,21 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
   return [...new Map(result.map(item => [item.id, item])).values()]
 }
 
+function degreeConflict(title: string, degree: string) {
+  const master = /\b(?:master(?:['’]?s)?|msc|mres|mphil|mba)\b|硕士/i.test(title)
+  const doctorate = /\b(?:ph\.?\s?d|doctoral|doctorate)\b|博士(?:生|研究生|项目|学位|奖学金)/i.test(title)
+  const bachelor = /\b(?:bachelor(?:['’]?s)?|undergraduate|bsc|beng)\b|本科/i.test(title)
+  if (master || doctorate || bachelor) {
+    if (degree === 'master') return !master && (doctorate || !/\b(?:post)?graduate\b/i.test(title))
+    if (degree === 'phd') return !doctorate && (master || !/\b(?:post)?graduate\b/i.test(title))
+    if (degree === 'bachelor') return !bachelor
+    return false
+  }
+  const level = awardLevel(title)
+  return (level === 'bachelor' && ['master', 'phd'].includes(degree)) ||
+    (level === 'postgraduate' && degree === 'bachelor')
+}
+
 export function directoryAwards(route: Route, directory: Directory, today: string | Date, intake: string) {
   const options = new Map<string, Award>()
   const blocked = new Set<string>()
@@ -182,18 +197,17 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
     }
     const close = Array.from(dates)[0]
     const excludedYear = row.not_expected_for_new_entrants_in?.match(/20\d{2}/)?.[0]
-    const level = awardLevel(row.title + ' ' + (row.title_en ?? ''))
     if (row.applicant_scope || row.destination_is_external || detail?.destination_is_external || !publicHttps(row.url)
       || scholarshipCallState(row.call_status ?? undefined, close, today, linked?.closing) !== 'unverified'
       || scholarshipCallState(detail?.call_status, null, today) !== 'unverified'
       || (excludedYear && intake.includes(excludedYear))
-      || (level === 'bachelor' && ['master', 'phd'].includes(route.level))
-      || (level === 'postgraduate' && route.level === 'bachelor')) {
+      || degreeConflict(row.title + ' ' + (row.title_en ?? ''), route.level)) {
       blocked.add(id)
       continue
     }
     const terms = [...(linked?.terms ?? []), row.scope_note, detail?.scope_note,
-      ...[facts?.benefit, facts?.eligibility, facts?.application_route, facts?.selection_basis]
+      ...[facts?.benefit, facts?.eligibility, facts?.application_route, facts?.selection_basis,
+        facts?.application_window, facts?.route]
         .filter((text): text is string => typeof text === 'string'),
       row.not_expected_for_new_entrants_in ? 'Not expected for new entrants in ' + row.not_expected_for_new_entrants_in : '']
       .filter((term): term is string => Boolean(term))

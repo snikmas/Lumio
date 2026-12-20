@@ -11,6 +11,7 @@ from langchain_core.messages import AIMessage
 
 from study_abroad.application.errors import ApplicationNotFound, ApplicationStorageError
 from study_abroad.application.hit_portal_route import deadline_sources, provisional_date
+from study_abroad.application.home_journey import next_follow_up
 from study_abroad.application.preparation_workflows import PreparationWorkflowError
 from study_abroad.application.workflow_policy import deadline_source_needs_review
 from study_abroad.domain.academic_display import chinese_name
@@ -24,12 +25,18 @@ if TYPE_CHECKING:
     from study_abroad.application.tool_runtime import WorkspaceApplications
 
 
-def _intent(text: str) -> Literal["inquiry", "deadline"] | None:
+def _intent(text: str) -> Literal["inquiry", "deadline", "follow_up"] | None:
     text = text.casefold()
     if re.search(r"\b(?:draft|write|compose)\b|起草|拟一|拟封|写", text) and re.search(
         r"\b(?:e-?mail|inquiry|enquiry)\b|邮件|咨询信|询问信", text
     ):
         return "inquiry"
+    if re.fullmatch(
+        r"when (?:should i|do i|can i|is (?:my|the)(?: next)?) follow[ -]?up(?: date)?"
+        r"|(?:我)?(?:哪天|什么时候)(?:应该|该|需要)?跟进|(?:我的)?(?:下次)?跟进日期是(?:哪天|什么时候)",
+        text.strip(" .!?。！？"),
+    ):
+        return "follow_up"
     if re.fullmatch(
         r"(?:which deadline is (?:the )?closest|(?:what(?:’s|'s| is)|when(?:’s|'s| is)) "
         r"(?:(?:my|the) )?(?:next |closest |application )?deadline"
@@ -72,6 +79,48 @@ def _deadline(app: Application, state: PreparationRecord, english: bool) -> str:
     return (" " if english else "").join(parts)
 
 
+def _study_guidance(text: str, english: bool) -> str | None:
+    question = text.casefold()
+    if re.search(r"supervisor|\bprofessor\b|导师", question) and re.search(
+        r"ask|inquir|enquir|draft|询问|草稿|咨询", question
+    ):
+        return (
+            "Unsent example — Dear Professor [name], I study [topic]. Your work on [specific "
+            "project] relates to [my research]. Are you accepting students for [intake]? "
+            "Could you point me to funding options, eligibility criteria and deadlines?"
+            if english
+            else "草稿（未发送）——[姓氏]教授您好！我的研究方向是[方向]，与您在[项目]上的工作相关。"
+            "请问您[入学时间]是否有招生名额？能否告知可申请的资助、申请条件和截止时间？"
+        )
+    if re.search(r"scholarship|funding|bursary|奖学金|资助", question) and re.search(
+        r"citizen|national|eligib|can i apply|qualify|国籍|中国籍|资格|能申请|能否申请|符合",
+        question,
+    ):
+        return (
+            "Eligibility is unconfirmed. Check the official award notice for citizenship, "
+            "residency, degree and intake restrictions. An international student award may "
+            "exclude domestic applicants. Ask the funding office: “Can a citizen of [country] "
+            "apply for this award for [course and intake]?” Budget without it until confirmed."
+            if english
+            else "申请资格尚未确认。请在当期奖学金公告中核对国籍、居住地、学历和入学批次要求。"
+            "国际学生奖学金可能不接受本国学生。可向资助部门询问：“我是[国籍]学生，"
+            "申请[项目及入学批次]，是否能申请这项奖学金？”确认前请按无资助计算预算。"
+        )
+    if re.search(r"compar|对比|比较|有何不同|区别", question) and re.search(
+        r"how (?:do|can|should) i|prerequisite|teaching|怎么|如何|先修|授课|前置课程|教学方式",
+        question,
+    ) and re.search(r"course|program|prerequisite|teaching|项目|课程|先修|授课", question):
+        return (
+            "Check each course page for compulsory modules, teaching language and entry "
+            "requirements. Match each prerequisite to your transcript. Ask admissions if your "
+            "degree meets any unclear requirement. This sample cannot verify the course pages."
+            if english
+            else "分别查看两个项目官网的必修课、授课语言和入学要求，逐项对照成绩单与先修课要求。"
+            "如不确定学位是否符合条件，请向招生办确认。离线样例无法核实课程网页。"
+        )
+    return None
+
+
 def application_reply(
     applications: WorkspaceApplications, text: str, selected: str | None, english: bool
 ) -> AIMessage | None:
@@ -88,7 +137,8 @@ def application_reply(
         if qualifier:
             kind = "deadline"
     if not kind:
-        return None
+        guidance = _study_guidance(text, english)
+        return AIMessage(content=guidance) if guidance else None
     try:
         if not selected:
             if not applications.list():
@@ -124,7 +174,26 @@ def application_reply(
                             else "请核对学校名称，选择对应的申请后再询问。"
                         )
                     )
-            if kind == "deadline":
+            if kind == "follow_up":
+                state = tx.preparation(app.application_id)
+                date = next_follow_up(state)
+                if state.archived or state.lifecycle.result:
+                    answer = "This application is closed." if english else "这份申请已结束。"
+                elif date:
+                    answer = (
+                        f"Next recorded follow-up: {date}."
+                        if english
+                        else f"下次跟进日期：{date}。"
+                    )
+                else:
+                    answer = (
+                        "No follow-up is recorded in the application. Check your personal "
+                        "dates on Home or record a follow-up in Plan after submitting."
+                        if english
+                        else "申请记录中暂无跟进日期。请在首页查看个人核对日期，"
+                        "或在提交后到申请计划记录跟进日期。"
+                    )
+            elif kind == "deadline":
                 answer = _deadline(app, tx.preparation(app.application_id), english)
             else:
                 answer = (
@@ -151,6 +220,8 @@ def application_reply(
         for value in (target.institution, target.programme, kind_label)
         if value
     )
+    if kind == "follow_up":
+        return AIMessage(content=f"{label}\n\n{answer}")
     return AIMessage(
         content=f"{label}\n\n{answer}",
         additional_kwargs={"application_form": {"application_id": selected, "kind": kind}},

@@ -29,22 +29,8 @@ import styles from './profile-workspace.module.css'
 import CompanionArt from './companion-art'
 import {StudioHeading} from './studio-heading'
 
-const DEGREE = /\b(BSc|B\.Sc|BA|B\.A|BEng|B\.Eng|BBA|LLB|MSc|M\.Sc|MA|M\.A|MBA|MEng|M\.Eng|PhD|EdD)\b/i
-const GRADE = /(first class(?: honours)?|second class upper|second class lower|upper second|lower second|2:1|2:2|first division|distinction|merit)/i
-const SPAN = /\b((?:19|20)\d{2})\s*[–—-]\s*((?:19|20)\d{2}|present|now)\b/i
-const INSTITUTION = /\b((?:University|College|Institute|Polytechnic|Academy) of [A-Z][\w'-]+|[A-Z][\w'&.-]*(?:\s+[A-Z][\w'&.-]*)*\s+(?:University|College|Institute|Polytechnic|Academy))\b/
+import {notesFacts} from '../lib/profile-notes'
 
-/** Reads what the free-text notes already state. It extracts, never invents: no match, no row. */
-function notesFacts(education: string, background: string) {
-  const all = `${education} ${background}`
-  const degree = DEGREE.exec(all)?.[1] ?? null
-  const field = degree ? new RegExp(`${degree.replace('.', '\\.')}\\s+([^,.;]+)`, 'i').exec(all)?.[1]?.trim() ?? null : null
-  const cgpa = /\bCGPA\s*:?\s*([0-9.]+\s*\/\s*[0-9.]+)/i.exec(all)?.[1] ?? /\bGPA\s*:?\s*([0-9.]+\s*\/\s*[0-9.]+)/i.exec(all)?.[1] ?? null
-  const grade = GRADE.exec(all)?.[1] ?? null
-  const span = SPAN.exec(education)?.[0] ?? null
-  const institution = INSTITUTION.exec(education)?.[1] ?? null
-  return {degree, field, cgpa, grade, span, institution}
-}
 const currencies = ['CNY', 'GBP', 'USD', 'EUR', 'SGD', 'AUD', 'CAD', 'NZD', 'HKD', 'JPY', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK']
 
 function schoolOption(school: SchoolReference, query = '') {
@@ -67,7 +53,7 @@ function majorOptions(query: string) {
   return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: t("专业代码 {0}", major.source.code)}))
 }
 
-export function Profile({workspace: w, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:(counts:{Experience:number;Documents:number})=>ReactNode; onAsk?:()=>void}) {
+export function Profile({workspace: w, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:(counts:{Experience:number;Documents?:number})=>ReactNode; onAsk?:()=>void}) {
   const chinese = useAcademicLabel()
   const en=currentLanguage()==='en'
   const [editingProfile,setEditingProfile]=useState(false)
@@ -374,8 +360,8 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   }
   const hasEducation = educationFacts.some(row => row.value || row.sub)
   const hasNotes = Boolean(savedForView?.background?.trim())
-  const profileDocs = profile?.documents ?? []
-  const docCount = profileDocs.length
+  const profileDocs = w.recordsLoaded && !w.recordsReadError ? w.documents : undefined
+  const docCount = profileDocs?.length
 
   return <div className={`page-content profile-content ${styles.profile}`} data-section={section}>
 
@@ -464,7 +450,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
             </>:<section className={styles.card} aria-labelledby="profile-experience">
               {sectionHead('profile-experience', en ? 'Experience' : '个人经历', 'none')}
               {experiences.map(record => <article className={styles.experience} key={record.id}>
-                <p className={styles.experienceDate}>{record.dates || notSet}</p>
+                {record.dates && <p className={styles.experienceDate}>{record.dates}</p>}
                 <div>
                   <h3>{record.role}</h3>
                   {record.organisation && <span className={styles.experienceOrg}>{record.organisation}</span>}
@@ -504,9 +490,11 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               </li>)}</ul>}
             </section>
             <section className={styles.docCard} aria-labelledby="profile-documents">
-              <div className={styles.docHead}><h2 className={styles.cardTitle} id="profile-documents">{en?'Documents':'文档'}</h2><span className={styles.docCount}>{docCount}</span></div>
-              {docCount?<ul className={styles.files}>{profileDocs.slice(0,3).map(doc=><li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{doc.display_name||doc.filename}</span><a className={styles.openFile} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>)}</ul>:<p className={styles.docNote}>{en?'Add a transcript, test report or statement.':'可添加成绩单、考试报告或个人陈述。'}</p>}
-              <button type="button" className={styles.addDoc} disabled={!onDocuments} onClick={()=>onDocuments?.()}>{docCount?(en?'Manage documents':'管理文档'):(en?'Add document':'添加文档')}<Upload size={13} aria-hidden="true"/></button>
+              <div className={styles.docHead}><h2 className={styles.cardTitle} id="profile-documents">{en?'Documents':'文档'}</h2>{docCount !== undefined && <span className={styles.docCount}>{docCount}</span>}</div>
+              {!profileDocs ? <p className={styles.docNote}>{w.recordsReadError
+                ? (en ? 'Could not check the document list.' : '暂时无法读取文档列表。')
+                : (en ? 'Loading documents…' : '正在读取文档…')}</p> : docCount ? <ul className={styles.files}>{profileDocs.slice(0,3).map(doc=><li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{doc.display_name||doc.filename}</span><a className={styles.openFile} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>)}</ul>:<p className={styles.docNote}>{en?'Add a transcript, test report or statement.':'可添加成绩单、考试报告或个人陈述。'}</p>}
+              <button type="button" className={styles.addDoc} disabled={!onDocuments} onClick={()=>onDocuments?.()}>{docCount !== 0 ? (en?'Manage documents':'管理文档'):(en?'Add document':'添加文档')}<Upload size={13} aria-hidden="true"/></button>
               <p className={styles.docNote}>{en?'You choose which applications use each file.':'由你选择哪些申请可以使用原件。'}</p>
             </section>
             <section className={styles.companion}>

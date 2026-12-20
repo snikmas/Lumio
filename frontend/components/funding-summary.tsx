@@ -1,12 +1,12 @@
 'use client'
 
 import type {Ref} from 'react'
-import {catalogueText} from '@/lib/catalogue-display'
+import {fundingTerm} from '@/lib/funding-terms'
 import {calendarDay} from '@/lib/calendar-day'
 import {countryLabel, degreeLabels} from '@/lib/catalogue'
 import {minorUnits, moneyText, type BudgetGroup, type Limit} from '@/lib/funding-costs'
 import {actionDate, sourceDeadline, compareLeads, coverageCounts, leadKey, type Lead} from '@/lib/funding-routes'
-import {expenseName, SourceLink} from './funding-editor'
+import {expenseName, SourceLink, type useLeadAwards} from './funding-editor'
 import {copy} from './pen-explore-controls'
 import {SaveComparison} from './workspace-funding'
 import styles from './funding-planner.module.css'
@@ -47,7 +47,7 @@ function ComparisonTerms({lead, waiver}: {lead: Lead; waiver: boolean}) {
   const reviewed = route.review ? copy(route.review.terms, route.review.termsZh) : ''
   // Keep the surrounding source text with any exception or refund condition.
   const indexed = [...route.terms, ...(!waiver && award ? award.terms : [])]
-    .filter(term => importantTerm(term) && !reviewed.includes(term)).map(catalogueText)
+    .filter(term => importantTerm(term) && !reviewed.includes(term)).map(fundingTerm)
   const terms = [...new Set([reviewed, ...indexed].filter(Boolean))]
   if (!terms.length) return null
   return <div className={styles.coverage}>
@@ -68,10 +68,11 @@ export function leadTitle(lead: Lead) {
   return [route.review ? copy(route.title, route.review.alternateName) : route.title, degreeLabels[route.level] || route.level, intake, route.campus].filter(Boolean).join(' · ')
 }
 
-export function FundingSummary({leads, limit, today, active, select, remove, exclusions, selectedCard, changeNote}: {
+export function FundingSummary({leads, limit, today, active, select, remove, exclusions, selectedCard, changeNote, directories}: {
+  directories?: ReturnType<typeof useLeadAwards>[]
   selectedCard: Ref<HTMLHeadingElement>; changeNote: (note: string) => void
   leads: Lead[]; exclusions: string[]; limit: Limit; today: string | Date; active: number
-  select: (index: number) => void; remove: (index: number) => void
+  select: (index: number, award?: NonNullable<Lead['award']>) => void; remove: (index: number) => void
 }) {
   const ranked = compareLeads(leads, limit, today)
     .sort((a, b) => Number(Boolean(exclusions[a.index])) - Number(Boolean(exclusions[b.index])))
@@ -97,6 +98,8 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
       {ranked.map(({lead, index, result, timing}) => {
         const {route, award, estimate} = lead
         const {review} = route
+        const directory = directories?.[index]
+        const choices = directory?.checked ? directory.options : []
         const waiver = review && award?.linked && award.url === review.awardUrl
         const first = timing.first
         const firstAdmission = first?.kind === 'admission' && first.date === route.deadline
@@ -158,7 +161,21 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
           <p>{leadTitle(lead)} · {countryLabel(route.country)}</p>
           {!route.campus && <p>{copy('Campus unverified', '校区未核实')}{route.location && ' · ' + copy('University city', '学校城市') + ' ' + route.location}</p>}
           <p>{waiver ? copy(award.title, review.awardZh) : award?.title || copy('No award selected', '未选择奖学金')}</p>
+          {!award && choices.length > 0 && <>
+            <p>{copy('Eligibility unverified', '申请资格待核实')}{choices.length === 1 && ' · ' + choices[0].title}</p>
+            <button type="button" onClick={() => select(index, choices.length === 1 ? choices[0] : undefined)}>
+              {copy(choices.length === 1 ? 'Compare with this award' : `Check ${choices.length} possible awards`,
+                choices.length === 1 ? '加入此奖项进行比较' : `查看 ${choices.length} 项待核实的奖学金`)}
+            </button>
+          </>}
+          {!award && directory?.loading && <p>{copy('Checking award listings…', '正在查找奖学金…')}</p>}
+          {!award && directory?.error && <button type="button" onClick={directory.reload}>
+            {copy('Retry award search', '重新查找奖学金')}
+          </button>}
           {waiver && <WaiverTerms/>}
+          {route.review && route.country === 'China' && <p className={styles.warning}>{copy(
+            'International admissions. Check citizenship restrictions before relying on this funding.',
+            '面向国际学生招生，请先核实国籍限制，再考虑这项资助。')}</p>}
           {award && !award.linked && <p className={styles.warning}>{copy('Programme eligibility unverified', '项目资助资格未核实')}</p>}
           <dl>
             <dt>{copy('Year 1 without award', '首年无资助')}</dt>

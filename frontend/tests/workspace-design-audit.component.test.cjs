@@ -161,3 +161,23 @@ test('Tablet touch actions retain 44px hit areas',async()=>{
     assert.ok((await action.boundingBox()).height>=44)
   },{width:810,touch:true,mode:'profile'})
 })
+
+for (const width of [390,1440]) test('Home keeps a milestone steady at the top of a populated page at '+width,async()=>{
+  const app=F.journeyRecord(structuredClone(F.firstApplication))
+  app.target.programme='Computer Science and Mathematics with a year abroad and a research placement'
+  await fixture(async page=>{
+    await page.getByRole('button',{name:'Continue my application',exact:true}).waitFor()
+    const route=page.getByRole('region',{name:'Your route',exact:true})
+    for (const label of [/Build profile/,/Funding/]) {
+      const step=route.getByRole('button',{name:label}).and(route.locator('button[aria-pressed]'))
+      await page.evaluate(()=>window.scrollTo(0,0))
+      const before=await step.boundingBox()
+      assert.ok(before.y+before.height/2<800)
+      await step.click()
+      const after=await step.boundingBox()
+      assert.ok(Math.abs(before.y-after.y)<=1,'Step moved by '+(after.y-before.y)+'px')
+    }
+    await page.setViewportSize({width:width===390?1440:390,height:800})
+    await page.waitForFunction(()=>!document.querySelector('section[aria-labelledby="home-hero-title"]').style.minHeight)
+  },{applications:[app],width,touch:width===390})
+})

@@ -95,13 +95,29 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
   const [expandedPlan,setExpandedPlan]=useState<string|null>(null)
   const phaseRef=useRef<HTMLElement|null>(null)
   const homeHeading=useRef<HTMLHeadingElement>(null)
+  const heroRef=useRef<HTMLElement>(null)
   const selectedStopAnchor=useRef<{element:HTMLButtonElement;top:number}|null>(null)
   useLayoutEffect(()=>{
     const anchor=selectedStopAnchor.current
     if(!anchor) return
-    window.scrollBy({top:anchor.element.getBoundingClientRect().top-anchor.top,behavior:'instant'})
     selectedStopAnchor.current=null
-  },[picked])
+    const delta=anchor.element.getBoundingClientRect().top-anchor.top
+    window.scrollBy({top:delta,behavior:'instant'})
+    const hero=heroRef.current
+    if(!hero)return
+    // At the top of the page, scrolling cannot absorb a shorter summary.
+    const remaining=anchor.top-anchor.element.getBoundingClientRect().top
+    if(remaining<=1)return
+    const width=hero.offsetWidth
+    hero.style.minHeight=`${hero.getBoundingClientRect().height+remaining}px`
+    const resize=new ResizeObserver(()=>{
+      if(hero.offsetWidth===width)return
+      hero.style.minHeight=''
+      resize.disconnect()
+    })
+    resize.observe(hero)
+    return ()=>{resize.disconnect();hero.style.minHeight=''}
+  },[picked,selectedApplicationId])
   const tourReturnTo=useRef<HTMLElement|null>(null)
   useEffect(()=>{if(tourRequested&&document.activeElement instanceof HTMLElement)tourReturnTo.current=document.activeElement},[tourRequested])
 
@@ -473,7 +489,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
 
     <div className={styles.grid}>
       {welcome&&<div className={styles.starters}>{welcome}</div>}
-      {!welcome&&<section className={styles.hero} aria-labelledby="home-hero-title">
+      {!welcome&&<section ref={heroRef} className={styles.hero} aria-labelledby="home-hero-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>{picked?(en?'Milestone':'里程碑'):(en?'Your next step':'下一步')}{!picked&&continueApp?null:` · 0${displayIndex+1} ${en?'of 06':'/ 06'}`}</p>
           <h2 id="home-hero-title">{!picked&&journeyFailed?(en?'Your next step is unknown until progress can be read.':'读取申请进展后才能确定下一步。'):!picked&&journeyPending?(en?'Reading your application progress…':'正在读取申请进展…'):!picked&&finishedOnly?(en?'Explore your next options':'探索下一步选择'):!picked&&continueAction?continueAction.text:headline[displayKey]}</h2>

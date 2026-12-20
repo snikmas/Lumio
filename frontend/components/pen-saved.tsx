@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, type ReactNode} from 'react'
 import {ArrowRight,Check,Download,X} from 'lucide-react'
+import {catalogueText} from '@/lib/catalogue-display'
 import {PublicName} from '@/lib/academic-names'
 import type {Opportunity,SavedItem} from '@/lib/catalogue'
 import {readComparisons, type SavedComparison} from '@/lib/funding-comparisons'
@@ -239,8 +240,15 @@ export function PenSaved({query,onQuery,comparisonFocus,bookmarks,kind,onKind,co
               [copy('Tuition or benefit', '学费或资助'), (item: Opportunity) => <><strong>{valueLabel(item)}</strong><br/>{opportunityValue(item)}</>],
               [copy('Dates', '申请日期'), (item: Opportunity) => <SavedDates item={item} today={today} saved={byId.get(item.opportunity_id)}/>],
               [copy('Length', '学制'), (item: Opportunity) => lengthOf(item) ?? copy('Not recorded', '未记录')],
-              [copy('Requirements', '申请要求'), (item: Opportunity) => item.catalogue.requirements.length
-                ? `${item.catalogue.requirements.length} ${copy('recorded', '项已记录')}` : copy('Not recorded', '未记录')],
+              [copy('Requirements', '申请要求'), (item: Opportunity) => {
+                const requirements = item.catalogue.requirements
+                const conditions = item.scholarship?.conditions ?? []
+                if (!requirements.length && !conditions.length) return copy('Not recorded', '未记录')
+                return <>
+                  {requirements.length > 0 && <p>{requirements.length} {copy('recorded', '项已记录')}</p>}
+                  {conditions.map((condition,i) => <p key={i}>{catalogueText(condition)}</p>)}
+                </>
+              }],
             ] as const).map(([label, value]) => <tr key={label}>
               <th scope="row">{label}</th>
               {compare.entries.map(item => <td key={item.opportunity_id}>{value(item)}</td>)}

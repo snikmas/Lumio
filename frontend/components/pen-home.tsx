@@ -620,7 +620,7 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
         })}</ul>}
         {noDates?<p>{en?'No application deadlines or follow-ups recorded.':'暂无申请截止日期或跟进记录。'}</p>
           :(journeyPending||journeyFailed||planPending||plans.error||savedPending||savedFailed
-            ||datedItems.some(event=>event.confirmed)||catalogueWeekCount>0)&&<p>{deadlineSummary} {catalogueSummary}</p>}
+            ||datedItems.some(event=>event.kind==='application'&&event.confirmed)||catalogueWeekCount>0)&&<p>{deadlineSummary} {catalogueSummary}</p>}
         {nextEvent&&<p>{en?'Catalogue dates are separate from your application deadlines.':'目录日期和个人申请截止日期分开显示。'}</p>}
       </div>
       {checks.length>0&&<div>

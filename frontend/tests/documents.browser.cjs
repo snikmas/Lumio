@@ -421,6 +421,11 @@ for (const language of ['en','zh-CN']) {
         await dialog.getByText(reference,{exact:false}).waitFor()
         await button(dialog, language === 'en' ? english['关闭'] : '关闭').click()
       }
+      await nav(page,'我的资料',language).click()
+      const files=page.getByRole('region',{name:language==='en'?'Documents':'文档',exact:true})
+      for (const file of [original,second]) {
+        await files.getByRole('link',{name:new RegExp('#'+file.document_id.slice(-8))}).waitFor()
+      }
     }, {entries:[original,second], language})
   })
 }

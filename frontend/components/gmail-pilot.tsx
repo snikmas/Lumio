@@ -1,5 +1,7 @@
 'use client'
 
+import {duplicateFileName, fileDetails} from '@/lib/file-reference'
+
 import * as responses from '@/lib/response-schemas'
 import {useCallback, useEffect, useId, useState, type RefObject} from 'react'
 import {api, ApiError, json, type Detail} from '@/lib/workspace-api'
@@ -448,7 +450,7 @@ export function GmailApplication({detail, questionRef}: {
               onChange={event => changeInquiry({attachments: event.target.checked
                 ? [...attachments, {document_id: file.document_id, version: file.version}]
                 : attachments.filter(choice => choice.document_id !== file.document_id)})}/>
-            {file.filename} · {copy("version", "版本")} {file.version} · {mailSize(file.size)}
+            {file.filename} · {copy("version", "版本")} {file.version} · {duplicateFileName(file, detail.documents) ? fileDetails(file) : mailSize(file.size)}
           </label>)}
           {detail.documents.length === 0 && <p>{copy("No files linked to this application. Link a document in Documents first.", "此申请尚未关联文件。请先在文档库中关联文件。")}</p>}
           {missingAttachments && <div role="alert">
@@ -471,7 +473,7 @@ export function GmailApplication({detail, questionRef}: {
       <p>{copy(`Subject: ${selected.subject}`, `主题：${selected.subject}`)}</p>
       <pre>{selected.body}</pre>
       {selected.attachments.length > 0 && <ul>{selected.attachments.map(file=>
-        <li key={file.document_id}>{file.filename} · {copy("version", "版本")} {file.version} · {mailSize(file.size)}</li>
+        <li key={file.document_id}>{file.filename} · {copy("version", "版本")} {file.version} · {duplicateFileName(file, detail.documents) ? fileDetails(file) : mailSize(file.size)}</li>
       )}</ul>}
       {!attempt && <div className={styles.actions}>
         <button className="outline-button" disabled={busy} onClick={()=>changeInquiry(editableInquiry(selected))}>

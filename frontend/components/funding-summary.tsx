@@ -145,8 +145,12 @@ export function FundingSummary({leads, limit, today, active, select, remove, exc
             : copy('Which awards are available for this programme?', '此项目有哪些可申请的奖项？'),
           beijing ? copy('What is the exact closing hour in Beijing time?', '北京时间几点截止？') :
           copy('What are the current deadlines and time zones?', '当前截止时间和时区是什么？'),
-          ...result.missing.map(key => copy('What is the cost for ', '待核实费用 · ') + expenseName(key) + '?'),
-          ...result.unclear.map(key => copy('What coverage applies to ', '待核实资助范围 · ') + expenseName(key) + '?'),
+          result.missing.length > 0 && copy(
+            'What are the costs for these items? ' + result.missing.map(expenseName).join(', '),
+            '这些费用各是多少？' + result.missing.map(expenseName).join('、')),
+          result.unclear.length > 0 && copy(
+            'How much of each cost is covered? ' + result.unclear.map(expenseName).join(', '),
+            '以下费用各能获得多少资助？' + result.unclear.map(expenseName).join('、')),
         ].filter((value): value is string => Boolean(value))
         return <section key={index} className={styles.option} data-active={active === index}>
           <div className={styles.status} data-group={conflict || exclusions[index] || lowerBound ? 'over' : result.group}>

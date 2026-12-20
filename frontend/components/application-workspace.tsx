@@ -561,7 +561,7 @@ function WorkspaceShell() {
             onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
             renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>
         </Activity>
-        {familyView==='tracker'&&<FundingTracker onCompare={openExplore} workspace={w} onOpenSaved={id=>openSaved('scholarship',id)}
+        {familyView==='tracker'&&<FundingTracker journey={journey} onCompare={openExplore} workspace={w} onOpenSaved={id=>openSaved('scholarship',id)}
           onJourneySaved={()=>{journey.refresh();void w.refresh()}} openApplication={openApplicationRecord} onExplore={()=>openCatalogue('scholarships')}
           renderPreparation={renderPreparation} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>}
         {familyView==='matches'&&<PenReview matches onWriting={openExplore} onAsk={askAboutReview}
@@ -570,7 +570,7 @@ function WorkspaceShell() {
        page==='收藏'?<Saved workspace={w}
          comparisonFocus={savedComparison?{id:savedComparison,done:()=>setSavedComparison(null)}:undefined} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
        page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
-       page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作')} openDraft={draftId=>changePage('写作',{draftId})}/>:
+       page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作',{draftId:null})} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange} leaveIntent={navigation.writingLeaveIntent}/>:
        page==='申请' && applicationTab==='plan' ? <Plan workspace={w} journey={journey}
          onJourneySaved={() => {journey.refresh(); void w.refresh()}}

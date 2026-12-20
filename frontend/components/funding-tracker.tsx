@@ -1,5 +1,6 @@
 'use client'
 
+import type {HomeJourney} from '@/lib/home-journey'
 import type {ReactNode} from 'react'
 import {currentLanguage} from '@/lib/language'
 import {PublicName} from '@/lib/academic-names'
@@ -15,9 +16,10 @@ import {DeviceLeads, useLeads} from './funding-leads'
 import {Plan} from './connected-workspace'
 import styles from './funding-tracker.module.css'
 
-export default function FundingTracker({workspace, onOpenSaved, onExplore, onCompare, openApplication, onJourneySaved, renderDeadlineWatch, renderPreparation}: {
+export default function FundingTracker({workspace, journey, onOpenSaved, onExplore, onCompare, openApplication, onJourneySaved, renderDeadlineWatch, renderPreparation}: {
   renderPreparation: RenderPreparation
   workspace: Workspace
+  journey: HomeJourney
   onOpenSaved: (id: string) => boolean
   onExplore: () => boolean
   onCompare: () => void
@@ -79,7 +81,7 @@ export default function FundingTracker({workspace, onOpenSaved, onExplore, onCom
         <button className="outline-button" onClick={onExplore}>{en ? 'Find scholarships' : '寻找奖学金'}</button>
       </div>
     </section>
-    <Plan workspace={workspace} scholarships openApplication={openApplication} onExplore={onExplore} onJourneySaved={onJourneySaved}
+    <Plan workspace={workspace} journey={journey} scholarships openApplication={openApplication} onExplore={onExplore} onJourneySaved={onJourneySaved}
       emptyContent={<p>{en ? 'No scholarship applications yet.' : '暂无奖学金申请。'}</p>}/>
   </>
 }

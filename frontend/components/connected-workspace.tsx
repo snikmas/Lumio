@@ -1,5 +1,7 @@
 'use client'
 
+import {duplicateFileName, fileDetails} from '@/lib/file-reference'
+
 import {copy} from '../lib/preparation-labels'
 import {reminderTime, sourceTime} from '../lib/deadline-display'
 import {useReminderTimezone} from './preparation-provider'
@@ -415,6 +417,7 @@ export function Applications({workspace: w, openAssistant, openPlan, openDocumen
             <span>{doc.display_name || doc.filename}<small>
               {doc.display_name && doc.display_name !== doc.filename && t("原文件：{0} · ", doc.filename)}
               {t("版本")} {doc.version}
+              {duplicateFileName(doc, detail.documents) && ' · ' + fileDetails(doc)}
             </small></span>
           </DocumentDownload>)}
           <p className="section-description">{t("关联文档后，仍需核对它是否满足项目要求。")}</p>

@@ -29,6 +29,7 @@ import styles from './profile-workspace.module.css'
 import CompanionArt from './companion-art'
 import {StudioHeading} from './studio-heading'
 
+import {duplicateFileName, fileDetails} from '@/lib/file-reference'
 import {notesFacts} from '../lib/profile-notes'
 
 const currencies = ['CNY', 'GBP', 'USD', 'EUR', 'SGD', 'AUD', 'CAD', 'NZD', 'HKD', 'JPY', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK']
@@ -493,7 +494,14 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
               <div className={styles.docHead}><h2 className={styles.cardTitle} id="profile-documents">{en?'Documents':'文档'}</h2>{docCount !== undefined && <span className={styles.docCount}>{docCount}</span>}</div>
               {!profileDocs ? <p className={styles.docNote}>{w.recordsReadError
                 ? (en ? 'Could not check the document list.' : '暂时无法读取文档列表。')
-                : (en ? 'Loading documents…' : '正在读取文档…')}</p> : docCount ? <ul className={styles.files}>{profileDocs.slice(0,3).map(doc=><li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{doc.display_name||doc.filename}</span><a className={styles.openFile} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>)}</ul>:<p className={styles.docNote}>{en?'Add a transcript, test report or statement.':'可添加成绩单、考试报告或个人陈述。'}</p>}
+                : (en ? 'Loading documents…' : '正在读取文档…')}</p> : docCount ? <ul className={styles.files}>{profileDocs.slice(0,3).map(doc=>{
+                  const name = doc.display_name || doc.filename
+                  const duplicate = duplicateFileName(doc,profileDocs)
+                  return <li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{name}</span>
+                    {duplicate && <small>{fileDetails(doc)}</small>}
+                    <a className={styles.openFile} aria-label={duplicate
+                      ? [en?'Open file':'打开文件', name, fileDetails(doc)].join(' · ') : undefined} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>
+                })}</ul>:<p className={styles.docNote}>{en?'Add a transcript, test report or statement.':'可添加成绩单、考试报告或个人陈述。'}</p>}
               <button type="button" className={styles.addDoc} disabled={!onDocuments} onClick={()=>onDocuments?.()}>{docCount !== 0 ? (en?'Manage documents':'管理文档'):(en?'Add document':'添加文档')}<Upload size={13} aria-hidden="true"/></button>
               <p className={styles.docNote}>{en?'You choose which applications use each file.':'由你选择哪些申请可以使用原件。'}</p>
             </section>

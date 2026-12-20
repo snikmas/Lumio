@@ -3,6 +3,7 @@
 import {useEffect, useId, useState} from 'react'
 import * as responses from '@/lib/response-schemas'
 import {currentLanguage} from '@/lib/language'
+import {savedSourceWarning} from '@/lib/opportunity-facts'
 import {targetDetails} from './assessment-identity'
 import styles from './assessment-panel.module.css'
 import {api} from '@/lib/workspace-api'
@@ -71,8 +72,8 @@ export function AssessmentOpportunities(props: Selection & {disabled?: boolean})
               onChange={() => onChange({opportunity_id: id, name, kind})}/>
           : <input type="checkbox" {...accessible} checked={value.includes(id)} disabled={!value.includes(id) && value.length >= 4}
               onChange={event => onChange(event.target.checked ? [...value, id] : value.filter(key => key !== id))}/>}
-        <span><span id={caption + '-name'}>{name}{item.stale ? (en ? ' · saved source changed' : ' · 收藏来源有更新') : ''}</span>
-          <small id={caption}>{details}{needsReference ? ' · ' + (item.current ?? item.snapshot).target.candidate_url : ''}</small>
+        <span><span id={caption + '-name'}>{name}{item.status === 'changed' ? (en ? ' · saved source changed' : ' · 收藏来源有更新') : ''}</span>
+          <small id={caption}>{details}{item.stale && ' · ' + savedSourceWarning(item)}{needsReference ? ' · ' + (item.current ?? item.snapshot).target.candidate_url : ''}</small>
         </span>
       </label>
     })}

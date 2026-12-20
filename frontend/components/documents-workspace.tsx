@@ -2,6 +2,7 @@
 
 import type {z} from 'zod/v4'
 import * as responses from '@/lib/response-schemas'
+import {fileDetails} from '@/lib/file-reference'
 import {documentFormats, documentUploadError, uploadOriginal} from '@/lib/document-upload'
 import {currentLanguage, localizedLabels, t} from '../lib/language'
 import {useApplicationLabel} from '@/lib/academic-names'
@@ -43,12 +44,6 @@ const ACTION_TITLES: Record<FileAction, string> = localizedLabels({
 function fileName(file: LibraryFile) {
   if (file.display_name && file.display_name !== file.filename) return file.display_name
   return (file.entry_type === 'export' && file.sourceTitle) || file.filename
-}
-
-function fileDetails(file: LibraryFile) {
-  const size = file.size.toLocaleString(currentLanguage() === 'en' ? 'en' : 'zh-CN')
-  const bytes = currentLanguage() === 'en' ? (file.size === 1 ? 'byte' : 'bytes') : '字节'
-  return `${size} ${bytes} · #${file.document_id.slice(-8)}`
 }
 
 function fileLabel(file: LibraryFile) {

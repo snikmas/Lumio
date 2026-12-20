@@ -147,6 +147,9 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
   const scoped = matches.filter(route => !destination || route.country === destination)
   const supported = scoped.filter(route => route.linked.length || route.supportedTuition)
   const picks = suggestions(supported.length ? supported : scoped, limit, cities, firm, countries, today)
+  const alternative = !destination && selectedLevel && (subjectFiltered || subject) && !ambiguous
+    ? suggestions(scoped.filter(route => !leads.some(lead=>lead.route.country === route.country)),
+      limit, cities, firm, countries, today)[0] : undefined
   const current = leads[active]
   const result = current && costResult(current.estimate, limit, Boolean(current.award))
   const update = (lead: Lead) => change({leads: leads.map((item, index) => index === active
@@ -306,6 +309,12 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
           </> : <p role="status">{copy('No matching programme in the loaded listings. Search by subject in Explore or choose a route below.', '已加载的列表中暂无匹配项目。可在探索页搜索专业，或在下方自行选择。')}</p>}
         </div>}
       </>}
+      {leads.length > 0 && !busy && alternative && <div className={styles.actions}>
+        <button type="button" onClick={()=>add([makeLead(alternative)])}>
+          {copy('Compare another destination', '比较其他留学目的地')} · {countryLabel(alternative.country)} · {alternative.university}
+        </button>
+        <span>{copy('Check tuition, language and award eligibility at the source.', '请在官网核实学费、授课语言和奖学金资格。')}</span>
+      </div>}
       <details><summary>{copy('Choose a route yourself', '自行选择方案')}</summary><div className={styles.fields}>
         <label>{copy('University to compare', '选择大学')}
           <select value={chosenSchool.length ? school : ''} disabled={busy} onChange={event => change({school: event.target.value, programme: ''})}>

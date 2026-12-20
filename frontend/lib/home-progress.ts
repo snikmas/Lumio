@@ -1,3 +1,4 @@
+import {catalogueText} from './catalogue-display'
 import {localDay} from './calendar-day'
 import type {HomeJourneyApplication} from './home-journey'
 import type {ResponseOf, PlanItemSchema} from './response-schemas'
@@ -104,7 +105,7 @@ export function homeNextAction(app: HomeJourneyApplication, plan: HomePlan | und
     const detail = blocker ?? reason
     const title = planTitles.get(currentNotice(description))
     const explanation = en && detail === 'Initial requirements have not been established.' ? 'No requirements confirmed yet.'
-      : applicationStatusText(detail)
+      : catalogueText(applicationStatusText(detail))
     return action(title ? title[en ? 0 : 1] : applicationStatusText(description), explanation)
   }
   if (!app.submission && app.stage === 'prepare') return action(

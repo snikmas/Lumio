@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
-const {withReviewFixture, button} = require('./review-preview.cjs')
+const {withReviewFixture, button, nav} = require('./review-preview.cjs')
 
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
 const options = {skip: !origin, timeout: 45000}
@@ -229,6 +229,13 @@ for (const width of [1440, 390]) {
       await history.waitFor({state: 'hidden'})
       assert.ok(await button(page, /^v1/).evaluate(node => node === document.activeElement))
       assert.equal(await content.textContent(), revision)
+      for (const section of ['Home', 'Writing']) {
+        if (width <= 960) await page.locator('.mobile-menu').click()
+        await button(nav(page),section).click()
+      }
+      await meta.filter({hasText:'Version 2'}).waitFor()
+      assert.equal(new URL(page.url()).hash, '#writing/' + draftId)
+      assert.equal(await content.textContent(),revision)
       assert.equal(requests.filter(item => item.method !== 'GET').length, 3)
     }, {width, hash: 'writing', intercept: writingRoutes()})
   })

@@ -64,7 +64,7 @@ function pagedResponse(params){
   return {items:items.slice(offset,offset+limit),offset,limit,total,facets:{degrees:['bachelor'],subjects:[]}}
 }
 
-async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,profileData=profile,
+async function scenario({lang,width,awards,hash='',saved=false,delay=false,paged=false,profileData=profile,
   copies=saved?[item]:[],listings=options,expectedWrites=[],delayComparisons=false,retained=false,sources=[],failedBookmarks=false},run) {
   const browser=await chromium.launch({headless:true})
   let release
@@ -107,6 +107,8 @@ async function scenario({lang,width,hash='',saved=false,delay=false,paged=false,
         admission_clock:snapshot.route.closing,funding_clock:snapshot.award?.closing,
         prerequisite:snapshot.estimate?.prerequisite||undefined,deposit:snapshot.estimate?.deposit||undefined,
       })))
+      if(awards&&p==='/api/catalogue/explore'&&url.searchParams.get('tab')==='scholarships')
+        return ok({items:awards,total:awards.length,offset:0,limit:100,facets:{degrees:['bachelor'],subjects:[]}})
       if(paged&&p==='/api/catalogue/explore')return ok(pagedResponse(url.searchParams))
       if(paged&&p==='/api/profile')return ok({...profile,fields:{...profile.fields,degree_goal:'bachelor'}})
       if(p==='/api/catalogue/explore'&&url.searchParams.get('tab')==='universities')return ok({
@@ -646,6 +648,16 @@ for (const [lang,width] of [['en',320],['zh-CN',1440]]) {
       await input(en?'Subject or programme name':'专业或项目名称').fill('computer science')
       await input(en?'Maximum out of pocket':'自付上限').fill('30000')
       await button(en?'Compare matching routes':'对比匹配方案').click()
+      const first=page.locator('section[data-active=true]')
+      await first.getByText(en?'Year 1 example · listed fees only':'首年费用示例 · 仅含已公布的项目').waitFor()
+      assert.match(await first.innerText(),/CNY 31,800–32,800/)
+      assert.match(await first.innerText(),/CNY 6,800–7,800/)
+      assert.match(await first.innerText(),en?/CNY 1,800–2,800 over budget/:/超出预算 CNY 1,800–2,800/)
+      assert.match(await first.innerText(),en?/CNY 22,200–23,200 left/:/剩余 CNY 22,200–23,200/)
+      assert.doesNotMatch(await first.innerText(),/Within budget|Only if I win|目前预算内|仅获奖后可负担/)
+      await first.getByRole('button',{name:en?'Save to workspace':'保存到工作区'}).click()
+      assert.match(await first.innerText(),en?/Only amounts in the cost editor/:/个人估算只保存费用编辑区中的金额/)
+      await first.getByRole('button',{name:en?'Cancel':'取消'}).click()
       const shortcuts=page.getByText(en?'Use listed fees':'采用已公布的费用',{exact:true})
       const room=page.getByRole('combobox',{name:en?'Accommodation':'住宿选择'})
       const housing=input(en?'Housing':'住宿')
@@ -721,6 +733,37 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
       await earlier.waitFor()
       assert.equal(await awardCheck.count(),0)
       assert.equal(await page.getByText(/2027-02-12/).count(),0)
+    })
+  })
+}
+
+for(const [lang,width] of [['en',1440],['zh-CN',390]]){
+  const en=lang==='en'
+  test('reviewed award opens the exact programme once and keeps edits in '+lang, async()=>{
+    const listings=structuredClone(options)
+    const course=listings[1].matching_programmes[1]
+    const offer=course.tuition_waiver
+    offer.fees={annual_insurance_cny:[1000],monthly_room_cny:[800,1000],application_cny:600,self_funded_application_cny:500}
+    const awards=[{id:'specific',title:offer.award,title_zh:offer.award_zh,url:offer.award_url,source_url:offer.award_url,
+      university_name:'West College',university_id:listings[1].university.university_id,country:'China',applicant_scope:null,
+      not_expected_for_new_entrants_in:null,closes_on:offer.award_close,checked_on:course.checked_on,opportunity_id:null,
+      reviewed_programme:{name:course.name,qualification:'bachelor',intake:course.intake,url:course.url}}]
+    await scenario({lang,width,hash:'#explore/scholarships',listings,awards},async({page,input,button})=>{
+      const compare=button(en?'Compare costs for Full tuition':'比较费用 · 全免学费')
+      await compare.click()
+      const card=page.locator('section[data-active=true]')
+      await card.getByText('West College',{exact:true}).waitFor()
+      await card.getByText(/CNY 11,200–13,600/).waitFor()
+      assert.equal(await input(en?'Degree for funding comparison':'资助比较的学位').inputValue(),'bachelor')
+      await input(en?'Maximum out of pocket':'自付上限').fill('30000')
+      await input(en?'Housing':'住宿').fill('8650')
+      await compare.click()
+      await page.waitForFunction(()=>document.activeElement?.textContent==='West College')
+      assert.equal(await page.locator('section[data-active]').count(),1)
+      assert.equal(await input(en?'Housing':'住宿').inputValue(),'8650')
+      assert.equal(await input(en?'Maximum out of pocket':'自付上限').inputValue(),'30000')
+      assert.doesNotMatch(await card.innerText(),/CNY 11,200–13,600/)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
     })
   })
 }

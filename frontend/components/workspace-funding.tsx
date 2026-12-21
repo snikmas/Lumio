@@ -30,7 +30,9 @@ function SavedCosts({estimate, hasAward}: {estimate: Estimate; hasAward:boolean}
   </>
 }
 
-export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: FundingChecks; invalid: boolean}) {
+export function SaveComparison({lead, checks, invalid, hasExample}: {
+  lead: Lead; checks: FundingChecks; invalid: boolean; hasExample: boolean
+}) {
   const [expanded, setExpanded] = useState<Lead | null>(null)
   const [includeCosts, setCosts] = useState(false)
   const [includeNote, setNote] = useState(false)
@@ -74,6 +76,8 @@ export function SaveComparison({lead, checks, invalid}: {lead: Lead; checks: Fun
     </button> : <div className={styles.coverage}>
       <p>{copy('Keep this programme, award, sources, open questions and next check in Saved. Wren can read these details. Your budget stays here.', '将此项目、奖项、来源、待核实问题和下一步保存到收藏。小渡可读取这些信息。预算不会保存。')}</p>
       <ul>{checks.openQuestions.map(question => <li key={question}>{question}</li>)}</ul>
+      {hasExample && <p>{copy('Fee examples come from current listings. Only amounts in the cost editor can be saved as your estimate.',
+        '费用示例来自当前目录。个人估算只保存费用编辑区中的金额。')}</p>}
       <p>{copy('Optional details stay in the local workspace and its backups. Wren cannot read them.', '以下可选信息仅保存在本地工作区及备份中，小渡无法读取。')}</p>
       <label className={styles.check}><input type="checkbox" disabled={busy || !lead.note} checked={includeNote && Boolean(lead.note)}
         onChange={event => setNote(event.target.checked)}/>{copy('Include my note', '包含我的备注')}</label>

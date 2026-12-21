@@ -7,9 +7,10 @@ import {useLeads} from './funding-leads'
 import {countryLabel, degreeLabels, type Opportunity} from '@/lib/catalogue'
 import {useProgrammePage} from '@/lib/use-programme-page'
 import {universityCards, type UniversityCard} from '@/lib/explore-university-filters'
+import type {ExploreScholarship} from '@/lib/explore-catalogue'
 import type {ProfileIntent} from '@/lib/profile-intent'
 import {budgetMaximum, costResult, moneyText, type Limit} from '@/lib/funding-costs'
-import {changeIntake, cityFit, leadKey, refreshLead, routeChanged, routeChoices, startLead, suggestions, switchAward,
+import {changeIntake, cityFit, leadKey, refreshLead, reviewedAwardRoute, routeChanged, routeChoices, startLead, suggestions, switchAward,
   type Lead, type Route} from '@/lib/funding-routes'
 import {Amount, FundingEditor, SourceHistory, SourceLink, SourceReview, useLeadAwards} from './funding-editor'
 import {FundingSummary, leadTitle} from './funding-summary'
@@ -17,6 +18,7 @@ import {copy} from './pen-explore-controls'
 import styles from './funding-planner.module.css'
 
 type Props = {
+  awardRequest?: {item: ExploreScholarship; finish: () => void}
   listVisible?: boolean
   searchParams: string
   subjectFiltered?: boolean
@@ -97,7 +99,7 @@ function useLeadPage(lead: Lead | undefined, {cards, searchParams, degrees, entr
   return {...page, route, uncheckedPages}
 }
 
-function ComparisonPanel({listVisible = true, cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, initialSubject = '', degreePicker}: Props & {
+function ComparisonPanel({listVisible = true, cards, searchParams, entries, countries, degrees, today, budget, busy, session, subjectFiltered, initialSubject = '', degreePicker, awardRequest}: Props & {
   session: ReturnType<typeof useFundingDraft>
 }) {
   const {draft, setDraft, target, setTarget} = session
@@ -126,6 +128,8 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
   const panel = useRef<HTMLDivElement>(null)
   const [focus, setFocus] = useState<'course' | 'card' | 'editor' | 'panel' | null>(null)
   const [confirmDiscard, setConfirmDiscard] = useState(false)
+  const [awardError, setAwardError] = useState('')
+  const pendingAward = awardRequest?.item.id
   const {saved, loaded, writable, message, persist} = useLeads()
   const routes = useMemo(() => routeChoices(cards, entries, degrees, today), [cards, entries, degrees, today])
   const available = firm ? routes.filter(item => cityFit(item, cities) === 0) : routes
@@ -162,6 +166,7 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
     setFocus('card')
   }
   function remove(slot: number) {
+    setAwardError('')
     setFocus(leads.length > 1 ? 'card' : 'panel')
     change({leads: leads.filter((_, index) => index !== slot),
       active: active === slot ? 0 : active > slot ? active - 1 : active})
@@ -189,6 +194,36 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
     })
     return () => cancelAnimationFrame(frame)
   }, [focus])
+  useEffect(() => {
+    if (pendingAward) setFocus('panel')
+  }, [pendingAward])
+  useEffect(() => {
+    if (!awardRequest) return
+    const {item, finish} = awardRequest
+    setAwardError('')
+    if (busy) return
+    const selected = reviewedAwardRoute(available, item)
+    if (!selected) {
+      setAwardError(copy('Could not match this award to a current programme. Check the campus filters, intake and deadline.',
+        '未能匹配该奖项对应的当前项目，请核实校区筛选、入学批次和截止日期。'))
+      setFocus('panel')
+    } else {
+      const lead = makeLead(selected)
+      const existing = leads.findIndex(other => leadKey(other) === leadKey(lead))
+      if (existing >= 0) {
+        change({active: existing})
+        setFocus('card')
+      } else if (leads.length >= 3) {
+        setAwardError(copy('Remove one option, then choose Compare costs again.', '请先移除一个方案，再次点击“比较费用”。'))
+        setFocus('panel')
+      } else {
+        setField(selected.title)
+        setDestination(selected.country)
+        add([lead])
+      }
+    }
+    finish()
+  }, [awardRequest, busy, available, leads])
   useEffect(() => {
     if (!target || !listVisible) return
     if (target === 'saved') {
@@ -250,6 +285,8 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
     return ''
   })
   return <div ref={panel} className={styles.panel}>
+    {awardRequest && busy && <p role="status">{copy('Checking the programme and award…', '正在核对项目和奖项…')}</p>}
+    {awardError && <p role="alert">{awardError} <button type="button" onClick={() => setAwardError('')}>{copy('Dismiss', '关闭')}</button></p>}
     {current && <h3 ref={course} tabIndex={-1}>{current.route.university} · {leadTitle(current)}</h3>}
     <BudgetFields limit={limit} update={limit => change({limit, budgetInitialized: true})}/>
     {draft && <div className={styles.actions}>
@@ -349,7 +386,7 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
           'A programme may have moved to another page. Search for the subject in Universities. Open the matching university and choose Compare funding beside your programme. Your edits will stay.',
           '项目可能已移至其他页。请在大学页搜索专业，打开匹配的大学，在目标项目旁选择“比较资助”。已编辑的内容会保留。'
         )}</p>}
-      <FundingSummary leads={leads} directories={directories} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
+      <FundingSummary leads={leads} listings={live} directories={directories} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
         selectedCard={selectedCard} changeNote={note => update({...current, note})}/>
       <div className={styles.editor} key={active}>
         <h3 ref={editor} tabIndex={-1}>{current.route.university} · {current.route.review
@@ -391,10 +428,14 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
 export function FundingPlanner(props: Props) {
   const session = useFundingDraft()
   const {expanded, setExpanded, target} = session
-  const visible = expanded || Boolean(target)
-  useEffect(() => {if (target) setExpanded(true)}, [target, setExpanded])
+  const requested = Boolean(target || props.awardRequest)
+  const visible = expanded || requested
+  useEffect(() => {if (requested) setExpanded(true)}, [requested, setExpanded])
   useEffect(() => {props.onExpanded?.(visible)}, [visible, props.onExpanded])
-  return <details className={styles.planner} open={visible} onToggle={event => setExpanded(event.currentTarget.open)}>
+  return <details className={styles.planner} open={visible} onToggle={event => {
+    if (!event.currentTarget.open) props.awardRequest?.finish()
+    setExpanded(event.currentTarget.open)
+  }}>
     <summary>
       <span>{!visible && session.draft?.leads.length ? copy('Resume comparison', '继续对比') : props.title || copy('Compare funding', '比较资助')}</span>
       <span>{copy('Check what you would pay with and without a scholarship', '比较获得与未获得奖学金的自付费用')}</span>

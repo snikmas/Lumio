@@ -15,7 +15,7 @@ import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {chatDate, messageTime} from '@/lib/assistant-history'
 import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
-import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
+import {modelChoice, reasoningLabel, type ChatSummary, type ExploreFilters, type PortalReviewReference} from '@/lib/workspace-api'
 import type {ApplicationForm, WorkspacePage} from '@/lib/use-workspace-navigation'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
@@ -43,7 +43,7 @@ type Props = {
   onOpenApplication: (applicationId: string, portalReview?:PortalReviewReference) => void
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
-  onOpenCatalogue?: () => boolean
+  onOpenCatalogue?: (filters?: ExploreFilters) => boolean
   onOpenRecovery?: () => boolean
 }
 
@@ -77,6 +77,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
   const declineButton = useRef<HTMLButtonElement>(null)
   const form = useRef<HTMLFormElement>(null)
   const transcript = useRef<HTMLDivElement>(null)
+  const latestResults = useRef<HTMLElement>(null)
+  const automaticPosition = useRef<number | null>(null)
   const followMessages = useRef(true)
   const selectedId = w.chat?.selected_application_id
   const selected = w.applications.find(app => app.application_id === selectedId)
@@ -157,7 +159,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
     target?.focus({preventScroll: true})
   }, [open, compact, focusRequest])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     followMessages.current = true
   }, [w.chatId])
   useEffect(() => {
@@ -172,11 +174,18 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
     document.body.style.overflow = 'hidden'
     return () => {document.body.style.overflow = previousOverflow}
   }, [open, compact])
-  useEffect(() => {
-    if (open && followMessages.current && transcript.current) {
-      transcript.current.scrollTop = w.chat?.messages.length || error || w.assistantStatus || w.assistantUncertain ? transcript.current.scrollHeight : 0
+  useLayoutEffect(() => {
+    const list = transcript.current
+    if (!open || !followMessages.current || !list) return
+    const results = latestResults.current
+    if (results && results === list.lastElementChild) {
+      // Start at the question or decision. Any later status or recovery controls take priority.
+      list.scrollTop += results.getBoundingClientRect().top - list.getBoundingClientRect().top - 8
+    } else {
+      list.scrollTop = w.chat?.messages.length || error || w.assistantStatus || w.assistantUncertain ? list.scrollHeight : 0
     }
-  }, [open, viewKey, w.chat?.messages.length, w.busy, w.assistantStatus, w.assistantUncertain, error])
+    automaticPosition.current = list.scrollTop
+  }, [open, viewKey, w.chatId, w.chat?.messages.length, w.busy, w.assistantStatus, w.assistantUncertain, error])
   useEffect(() => {
     if (open && approvalOpen && !w.busy) {
       if (historyMenu.current) historyMenu.current.open = false
@@ -244,8 +253,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
   }
 
   const language = currentLanguage()
-  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, onOpenForm, copyMessage})
-  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, onOpenForm, copyMessage}
+  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, onOpenForm, onOpenCatalogue, copyMessage})
+  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, onOpenForm, onOpenCatalogue, copyMessage}
   const messageList = useMemo(() => (
     w.chat?.messages.map((item, i, messages) => {
           if (item.role === 'ai' && item.local_change && item.local_change.proposal_message_id === item.id && i === messages.length - 1) {
@@ -280,10 +289,18 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
           const sentTime = messageTime(item.created_at)
           const form = item.role === 'ai' && offline && selected && item.application_form?.application_id === selectedId
             ? item.application_form : undefined
+          const filters = item.role === 'ai' && !item.review_history ? item.explore_filters : undefined
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
-          return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
+          return <article ref={filters && i === messages.length - 1 ? latestResults : undefined}
+            className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             <div className="assistant-message-body">
               {item.role === 'ai' && <div className={styles.messageLabel}><CompanionArt avatar={avatar} className="assistant-message-avatar"/>{t(ASSISTANT_NAME)}</div>}
+              {filters && onOpenCatalogue && <button type="button" className={`outline-button ${styles.viewMatches}`}
+                onClick={() => messageHandlers.current.onOpenCatalogue?.(filters)}>
+                {filters.tab === 'scholarships'
+                  ? (language === 'en' ? 'View matching scholarships' : '查看匹配的奖学金')
+                  : (language === 'en' ? 'View matching programmes' : '查看匹配的项目')}
+              </button>}
               {item.role === 'human' && item.file_review && <div className={styles.fileReceipt}>
                 {item.file_review.documents.map(({document_id, version, use_once}, index) => {
                   if (use_once) return <span key={document_id}>{currentLanguage() === 'en' ? `File ${index + 1} · Used once` : `文件 ${index + 1} · 仅使用一次`}</span>
@@ -325,7 +342,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
             </div>
           </article>
         })
-  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, Boolean(selected), offline, copyStatus, language])
+  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, Boolean(selected), offline, copyStatus, language, Boolean(onOpenCatalogue)])
 
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}
@@ -405,6 +422,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
 
       <section className={`assistant-messages ${styles.messages}`} ref={transcript} tabIndex={0} aria-live="polite" aria-label={t("聊天记录")} onScroll={event => {
         const el = event.currentTarget
+        if (el.scrollTop === automaticPosition.current) return
+        automaticPosition.current = null
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
         {!w.chat?.messages.length&&!w.busy&&<div className={page && page !== '首页' ? styles.contextWelcome : styles.welcome}>

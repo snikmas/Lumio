@@ -11,6 +11,8 @@ from study_abroad.domain.models import EvidenceState
 from study_abroad.domain.workflow import Opportunity
 from study_abroad.infrastructure.sources.scholarship_details import ScholarshipDetail
 
+type SavedAwardSource = tuple[str, str, str, str]
+
 type Process = Literal["automatic", "application", "included", "unknown"]
 
 
@@ -23,7 +25,8 @@ class AwardFilters:
     stated_amount: bool = False
     international: bool = False
     saved: frozenset[str] | None = None
-    sort: Literal["name", "deadline", "amount"] = "name"
+    saved_sources: frozenset[SavedAwardSource] | None = None
+    sort: Literal["name", "deadline", "amount"] | None = None
 
 
 def process(detail: ScholarshipDetail | None, method: str | None) -> Process:

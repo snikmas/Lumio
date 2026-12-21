@@ -1,5 +1,6 @@
 'use client'
 
+import {z} from 'zod/v4'
 import {engineeringProjectSource, requiresPhdProject} from '@/lib/programme-references'
 import {contentText, publicHttps, readableLabel, scholarshipCallState, type ContentStatus, type ReviewedValue, type ScholarshipContext, type ScholarshipDetail} from '../lib/catalogue-content'
 import {scholarshipScopeCopy, scholarshipSourceState} from '../lib/scholarship-copy'
@@ -26,17 +27,17 @@ const factLabels: Record<string, string> = {
   routes: '申请途径', applicant_scope: '申请人范围', excluded_applicants: '不适用申请人', benefit: '资助内容',
   benefits: '资助内容', amount: '金额', currency: '币种', period: '周期', caveat: '限制说明', scope: '适用范围',
   application_route: '申请途径', application_window: '申请时间', amount_caveat: '金额限制', published_terms: '公布条款',
-  cycle: '申请批次', calendar_section_owner: '来源章节', renewal: '续期要求', deadline: '截止日期',
+  programme_url: '项目官网', cycle: '申请批次', calendar_section_owner: '来源章节', renewal: '续期要求', deadline: '截止日期',
 }
 
 function factLabel(key: string) {
   return currentLanguage() === 'en' ? readableLabel(key) : factLabels[key] ?? '来源字段：' + readableLabel(key)
 }
 
-export function SourceText({value}: {value: string}) {
+export function SourceText({value, chinese}: {value: string; chinese?: string}) {
   const translate = useChineseText()
   const [expanded, setExpanded] = useState(false)
-  const text = translate(value)
+  const text = currentLanguage() !== 'en' && chinese ? chinese : translate(value)
   if (currentLanguage() === 'en' || (text === value && !/[a-z]{3}/i.test(value))) return <>{text}</>
   return <>
     <span>{text === value ? '译文暂未提供，请查看原文核实。' : text}</span>
@@ -51,9 +52,24 @@ function SourceScope({scope}: {scope: string}) {
 
 const publishedDate = new Intl.DateTimeFormat('en-GB', {dateStyle: 'long', timeZone: 'UTC'})
 
+const programmeScope = z.strictObject({
+  programme: z.string(), qualification: z.literal('bachelor'), intake: z.string(),
+  teaching_language: z.string(), programme_url: z.url({protocol: /^https$/}),
+})
+
 function reviewedFacts(detail: ScholarshipDetail | null | undefined, scope: string | null | undefined) {
   const facts = {...detail?.reviewed_facts}
   delete facts.call_status
+  const course = programmeScope.safeParse(facts.scope)
+  if (course.success && typeof facts.scope_note_zh === 'string') {
+    // Both languages already describe the programme, intake and audience in the scope note.
+    facts.programme_url = course.data.programme_url
+    delete facts.scope
+  }
+  delete facts.scope_note_zh
+  for (const key of ['requirements', 'published_terms', 'benefit']) {
+    if (typeof facts[key] === 'string') delete facts[key + '_zh']
+  }
   if (facts.scope === scope || facts.scope === detail?.scope_note) delete facts.scope
   else if (typeof facts.scope === 'string') facts.scope = scholarshipScopeCopy(facts.scope) ?? facts.scope
   for (const field of ['application_open', 'application_deadline']) {
@@ -67,13 +83,13 @@ function reviewedFacts(detail: ScholarshipDetail | null | undefined, scope: stri
   return Object.entries(facts)
 }
 
-function ReviewedFact({value}: {value: ReviewedValue}) {
+function ReviewedFact({value, chinese}: {value: ReviewedValue; chinese?: ReviewedValue}) {
   if (value === null) return <>{contentText('Not stated', '未说明')}</>
   if (Array.isArray(value)) return <ul>{value.map((entry, index) => <li key={index}><ReviewedFact value={entry}/></li>)}</ul>
   if (typeof value === 'object') return <dl>{Object.entries(value).map(([key, entry]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={entry}/></dd></div>)}</dl>
   if (typeof value === 'boolean') return <>{value ? contentText('Yes', '是') : contentText('No', '否')}</>
   const url = typeof value === 'string' && publicHttps(value)
-  return url ? <a href={url} target="_blank" rel="noreferrer">{url}</a> : typeof value === 'string' ? <SourceText value={value}/> : <>{value}</>
+  return url ? <a href={url} target="_blank" rel="noreferrer">{url}</a> : typeof value === 'string' ? <SourceText value={value} chinese={typeof chinese === 'string' ? chinese : undefined}/> : <>{value}</>
 }
 
 type ContentProps = {detail?: ScholarshipDetail | null; context?: ScholarshipContext & {url?:string | null}; closesOn?: string | null; detailsStatus?: ContentStatus}
@@ -96,13 +112,14 @@ export function ScholarshipSummary({detail, context, closesOn}: ContentProps) {
   const checked = context?.checked_on ?? detail?.checked_on
   const state = scholarshipCallState(status ?? undefined, closesOn)
   const scopeText = scope && scholarshipScopeCopy(scope)
+  const translated = detail && scope === detail.scope_note ? detail.reviewed_facts.scope_note_zh : null
   const label = state === 'closed' ? contentText('Closed call', '申请已截止') : state === 'historical' ? contentText('Historical information · not a current open call', '往期资料 · 非当前开放申请') : contentText('Current application round not verified', '当前申请轮次待核实')
   return <div>
     {status !== 'published_deadline_not_passed_open_status_not_independently_confirmed' &&
       <p><strong>{label}</strong></p>}
     {scopeText ? <p>{scopeText}</p> : scope && (/agent source-reader|985\/211|positive funding-detail|calendar contents hierarchy/i.test(scope)
       ? <details><summary>{contentText('Source scope', '来源范围')}</summary><p><SourceText value={scope}/></p></details>
-      : <p><SourceText value={scope}/></p>)}
+      : <p><SourceText value={scope} chinese={typeof translated === 'string' ? translated : undefined}/></p>)}
     {status && <p className={styles.note}>{contentText('Source status', '来源状态')}: {scholarshipSourceState(status, state === 'closed')}</p>}
     {checked && <p className={styles.note}>{contentText('Listing checked', '奖项条目核对日期')}: {checked}</p>}
   </div>
@@ -132,10 +149,10 @@ export function ScholarshipContent({detail, context, closesOn, detailsStatus}: C
       {detail.published_title_years.length > 0 && <p className={styles.note}>{contentText('Published title years', '标题所载年份')}: {detail.published_title_years.join(' / ')}</p>}
       {detail.scope_note !== (context?.scope_note ?? detail.scope_note) && <p>{contentText('Detail source scope', '详情来源范围')}: <SourceScope scope={detail.scope_note}/></p>}
       {detail.call_status !== (context?.call_status ?? detail.call_status) && <p className={styles.note}>{contentText('Detail source status', '详情来源状态')}: {scholarshipSourceState(detail.call_status, scholarshipCallState(detail.call_status, closesOn) === 'closed')}</p>}
-      {prominent.length > 0 && <dl className={styles.reviewed}>{prominent.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value}/></dd></div>)}</dl>}
+      {prominent.length > 0 && <dl className={styles.reviewed}>{prominent.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value} chinese={detail.reviewed_facts[key + '_zh']}/></dd></div>)}</dl>}
       {remaining.length > 0 ? <details><summary>{datesOnly ? contentText('Application dates', '申请日期')
         : contentText('Benefits, eligibility and application details', '资助、资格与申请说明')}</summary>
-        <dl className={styles.reviewed}>{remaining.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value}/></dd></div>)}</dl>
+        <dl className={styles.reviewed}>{remaining.map(([key, value]) => <div key={key}><dt>{factLabel(key)}</dt><dd><ReviewedFact value={value} chinese={detail.reviewed_facts[key + '_zh']}/></dd></div>)}</dl>
       </details> : !prominent.length && <p>{contentText('Benefits and eligibility have not yet been verified. This does not mean no award is available.', '资助与资格尚待核实，不代表没有奖学金。')}</p>}
       <details className={styles.sources}><summary>{contentText('Award sources and checked dates', '奖项来源与核对日期')}</summary>
         {sources.map(source => <p key={JSON.stringify(source)}><a href={source.url} target="_blank" rel="noreferrer">{contentText('Official source', '官方来源')} · {new URL(source.url).hostname}</a> · {contentText('Checked', '核对日期')} {source.checked_on}</p>)}

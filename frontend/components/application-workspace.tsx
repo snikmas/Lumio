@@ -22,7 +22,7 @@ import WorkspaceRecovery from './workspace-recovery'
 import WorkspaceSearch, {type SearchDestination} from './workspace-search'
 import {useWorkspace,type CatalogueReference} from '@/lib/use-workspace'
 import {ASSISTANT_NAME,BRAND_NAME} from '@/lib/branding'
-import {setExploreFundingPreparation,setSavedOpportunity,openSavedSection,startUniversityBrowse,useCatalogueViewState,type SavedKind} from '@/lib/catalogue-view-state'
+import {assistantCatalogueView,setExploreFundingPreparation,setSavedOpportunity,openSavedSection,startUniversityBrowse,useCatalogueViewState,type SavedKind} from '@/lib/catalogue-view-state'
 import {useDeadlineNotifications,type DeadlineNotification} from '@/lib/use-deadline-notifications'
 import {useAssistantAppearance} from '@/lib/use-assistant-appearance'
 import {useHomeJourney} from '@/lib/home-journey'
@@ -32,7 +32,7 @@ import {Discovery,Saved} from './discovery-workspace'
 import {Documents, type DocumentAttachmentRequest} from './documents-workspace'
 import GuidePage, {type ChapterId} from './guide-page'
 import {Profile} from './profile-workspace'
-import {api} from '@/lib/workspace-api'
+import {api,type ExploreFilters} from '@/lib/workspace-api'
 import {profileCompleteness,type ProfileData} from '@/lib/profile-editor'
 import {useWorkspaceLayout} from './workspace-layout'
 import WorkspaceNavigationResize from './workspace-navigation-resize'
@@ -130,6 +130,7 @@ function WorkspaceShell() {
   const viewedApplicationId = page === '首页' ? homeApplication?.application_id : page === '申请' ? w.applicationId : null
   const [attachmentRequest,setAttachmentRequest]=useState<DocumentAttachmentRequest|null>(null)
   const [panelOpen,setAssistantOpenState]=useState(false)
+  const [searchRevision,setSearchRevision]=useState(0)
   const [exploreView,updateExplore]=useCatalogueViewState('explore')
   const [starterChapter,setStarterChapter]=useState<ChapterId|null>(null)
   const [feedback,setFeedback]=useState({message:'',category:0})
@@ -324,8 +325,21 @@ function WorkspaceShell() {
     openSavedSection(kind,id)
     return true
   }
-  function openAssistantCatalogue() {
+  function openAssistantCatalogue(filters?:ExploreFilters) {
     if(!changePage('探索',undefined,false))return false
+    if(filters){
+      // A new search replaces local filters but keeps any unsaved comparison in the workspace.
+      setSearchRevision(previous=>previous+1)
+      fundingDraft.setTarget(null)
+      fundingDraft.setExpanded(filters.tab==='universities' && Boolean(filters.degree) &&
+        Boolean(filters.subject) && !filters.subject.includes('|') && !fundingDraft.draft?.leads.length)
+      updateExplore(assistantCatalogueView(filters))
+    }else openReferenceSearch()
+    dismissAssistantForNavigation()
+    setFocusRequest({target:'catalogue'})
+    return true
+  }
+  function openReferenceSearch() {
     const reference=w.assistantReference?.filters
     updateExplore({selected:null,selectedUniversityId:null,preparing:null,offset:0,programmeOffset:0,scrollY:0,
       ...(reference?.query!==undefined?{query:reference.query,...(exploreView.tab==='scholarships'?{scholarshipQuery:reference.query}:{})}:{}),
@@ -336,9 +350,6 @@ function WorkspaceShell() {
       ...(reference?.funding!==undefined?{funding:reference.funding}:{}),
       ...(reference?.provider!==undefined?{provider:reference.provider}:{}),
       ...(reference?.benefit!==undefined?{benefit:reference.benefit}:{})})
-    dismissAssistantForNavigation()
-    setFocusRequest({target:'catalogue'})
-    return true
   }
   function openApplication(applicationTab: ApplicationTab, applicationId?: string | null, applicationFocus?: ApplicationFocus) {
     return changePage('申请',{applicationTab,applicationId,applicationFocus},!applicationFocus)
@@ -566,7 +577,7 @@ function WorkspaceShell() {
 
       {page==='首页'?<PenHome onTracker={()=>openExploreSection('tracker')} tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} onActiveApplicationChange={setActiveHomeId} selectedApplicationId={activeHomeApplication?.application_id??null} onPlan={id=>openApplication('plan',id)} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
         <Activity mode={familyView==='tracker'||familyView==='matches'?'hidden':'visible'}>
-          <Discovery workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
+          <Discovery key={searchRevision} workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
             onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
             renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>
         </Activity>

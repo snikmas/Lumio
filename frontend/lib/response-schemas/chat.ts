@@ -36,7 +36,19 @@ export const AnswerCitationSchema = z.object({
   provenance: z.enum(['maintained', 'live', 'fixture', 'manual']),
 })
 
+export const ExploreFiltersSchema = z.object({
+  tab: z.enum(['universities', 'scholarships']),
+  query: z.string().max(200),
+  country: z.string().max(2048),
+  degree: z.string().regex(/^(?:(?:bachelor|master|phd|other)(?:,(?:bachelor|master|phd|other)){0,3})?$/),
+  language: z.string().regex(/^(?:[a-z]{1,40}(?:,[a-z]{1,40}){0,10})?$/),
+  subject: z.string().max(1009),
+  award_levels: z.array(z.enum(['bachelor', 'postgraduate'])).max(2),
+  award_international: z.boolean(),
+})
+
 export const ChatMessageSchema = z.object({
+  explore_filters: ExploreFiltersSchema.optional(),
   local_change: LocalChangeCardSchema.optional(),
   id: z.string(),
   role: z.string(),

@@ -220,6 +220,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
                 onOpen={(id, opener, award) => openOpportunity(id, opener, false, award)}
                 saved={id => model.savedItem(id)}
                 savedItems={model.saved.data ?? []}
+                savedReady={Boolean(model.saved.data && !model.saved.error)}
                 onSaved={item => void model.bookmark(item)}
                 onTracker={() => onTracker?.()}
                 onAsk={onOpenAssistant}

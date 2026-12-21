@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, HttpUrl, ValidationError
 
 from study_abroad.agent.message_content import message_text
 from study_abroad.application.inspection_assessment import InspectionAssessment
+from study_abroad.application.support_views import ChatExploreFilters
 from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import SourceEvidence, SourceMode
 
@@ -69,6 +70,7 @@ class EvidenceData(DraftContainer):
 
 class DirectoryAnswerData(BaseModel):
     answer_sources: list[AnswerSource] = Field(default_factory=list)
+    explore_filters: ChatExploreFilters | None = None
 
 
 class DirectoryAnswerResult(BaseModel):

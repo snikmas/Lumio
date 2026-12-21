@@ -11,6 +11,7 @@ from pydantic import AwareDatetime, Field, ValidationError
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from study_abroad.application.award_filters import SavedAwardSource
 from study_abroad.application.errors import (
     ApplicationStorageError,
     SourceNotFound,
@@ -183,6 +184,33 @@ def list_bookmarks(workspace: BrowserWorkspace) -> list[SourceBookmark]:
         return []
     with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
         return read_bookmarks(tx.session)
+
+
+def saved_award_sources(workspace: BrowserWorkspace) -> frozenset[SavedAwardSource]:
+    """Resolve exact saved scholarship identities without reading private notes."""
+    if not workspace.applications.path.exists():
+        return frozenset()
+    query = select(SourceBookmarkRow.source_id, SourceBookmarkRow.snapshot).where(
+        SourceBookmarkRow.snapshot["selection"]["kind"].as_string() == "scholarship"
+    )
+    selections: set[SavedAwardSource] = set()
+    with workspace.workflow() as workflow, workflow.records.transaction(write=False) as tx:
+        for source_id, raw in tx.session.execute(query):
+            try:
+                selection = SourceSnapshot.model_validate(raw).selection
+            except ValidationError:
+                raise ApplicationStorageError("Could not read a directory bookmark.") from None
+            if selection.identity() != source_id:
+                raise ApplicationStorageError("Stored directory bookmark identity changed.")
+            selections.add(
+                (
+                    str(selection.university_id),
+                    selection.title,
+                    selection.url,
+                    selection.source_url,
+                )
+            )
+    return frozenset(selections)
 
 
 def keep_source(service: DiscoveryService, selected: SourceSelection) -> SourceBookmark:

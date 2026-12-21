@@ -118,3 +118,8 @@
 .discoveryHeading label { display: grid; gap: 4px; font: 400 12px/1.5 var(--ui); }
 .discoveryHeading select { min-height: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; color: var(--inkA); padding: 6px 12px; }
 .preparation { flex-basis: 100%; min-width: 0; padding-top: 12px; border-top: 1px solid var(--line) }
+
+.example { display: grid; gap: 7px; padding: 12px; border-radius: 5px; background: var(--olive-wash) }
+.example > strong { color: var(--olive-deep) }
+.example dd { color: var(--inkA) }
+.example dd p { margin-top: 3px; font-weight: 500 }

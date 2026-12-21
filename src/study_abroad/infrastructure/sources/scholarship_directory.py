@@ -9,6 +9,7 @@ from uuid import UUID
 
 from pydantic import Field, HttpUrl, model_validator
 
+from study_abroad.domain.catalogue_views import ProgrammeView
 from study_abroad.domain.discovery import UniversityProfile
 from study_abroad.domain.models import DomainModel, NonEmptyText
 from study_abroad.infrastructure.sources.catalogue_names import (
@@ -20,6 +21,7 @@ from study_abroad.infrastructure.sources.programme_directory import (
     check_official_urls,
     directory_files,
 )
+from study_abroad.infrastructure.sources.reviewed_undergraduate import reviewed_bachelor
 
 DATA_PATH = Path(__file__).with_name("data") / "scholarship_directory"
 
@@ -46,7 +48,17 @@ class ScholarshipSource(DomainModel):
     note: NonEmptyText
 
 
+class ReviewedProgrammeScope(DomainModel):
+    name: NonEmptyText
+    name_zh: NonEmptyText | None = None
+    qualification: Literal["bachelor"]
+    intake: NonEmptyText
+    url: HttpUrl
+
+
 class ListedScholarship(DomainModel):
+    reviewed_programme: ReviewedProgrammeScope | None = None
+    scope_levels: list[Literal["bachelor", "postgraduate"]] = Field(default_factory=list)
     # Keep discovery-critical context on the listing, even if optional details fail.
     checked_on: date | None = None
     scope_note: NonEmptyText | None = None
@@ -116,8 +128,64 @@ def read_scholarship_directory(
     path = directory_files(directory).get(profile.university_id)
     if path is None:
         return None
-    return _snapshot(
+    snapshot = _snapshot(
         path, tuple(profile.official_domains), path.stat().st_mtime_ns, registry_revision()
+    )
+    return _with_reviewed_award(profile, snapshot) if directory == DATA_PATH else snapshot
+
+
+def reviewed_award_scope(route: ProgrammeView) -> str:
+    return (
+        f"{route['intake']} international bachelor's applicants to {route['name']}. "
+        "Only the named tuition tier is reviewed; eligibility, award selection and renewal "
+        "require confirmation. Living costs and other fees remain payable."
+    )
+
+
+def _with_reviewed_award(
+    profile: UniversityProfile, snapshot: ScholarshipDirectory
+) -> ScholarshipDirectory:
+    route = reviewed_bachelor(profile.university_id)
+    if route is None:
+        return snapshot
+    offer = route["tuition_waiver"]
+    checked = date.fromisoformat(route["checked_on"])
+    award = ListedScholarship(
+        title=offer["award"],
+        title_en=offer["award"],
+        title_zh=offer["award_zh"],
+        url=HttpUrl(offer["award_url"]),
+        source_url=HttpUrl(offer["award_url"]),
+        checked_on=checked,
+        scope_note=reviewed_award_scope(route),
+        call_status="published_deadline_not_passed_open_status_not_independently_confirmed",
+        closes_on=date.fromisoformat(offer["award_close"]),
+        scope_levels=["bachelor"],
+        reviewed_programme=ReviewedProgrammeScope(
+            name=route["name"],
+            name_zh=route["name_zh"],
+            qualification="bachelor",
+            intake=route["intake"],
+            url=HttpUrl(route["url"] or route["source_url"]),
+        ),
+    )
+    # A specific tier and the general scheme have distinct scopes and save identities.
+    awards = [row for row in snapshot.awards if row.title != award.title] + [award]
+    sources = list(snapshot.sources)
+    if not any(source.url == award.source_url for source in sources):
+        sources.append(
+            ScholarshipSource(
+                url=award.source_url,
+                coverage="partial",
+                note=reviewed_award_scope(route),
+            )
+        )
+    check_official_urls(tuple(profile.official_domains), [award.url, award.source_url])
+    return ScholarshipDirectory(
+        university_id=snapshot.university_id,
+        checked_on=snapshot.checked_on,
+        sources=sources,
+        awards=awards,
     )
 
 
@@ -129,9 +197,9 @@ def scholarship_directory_counts(profiles: Iterable[UniversityProfile]) -> dict[
         if path is None:
             continue
         try:
-            counts[profile.university_id] = len(
-                _snapshot(path, tuple(profile.official_domains), path.stat().st_mtime_ns).awards
-            )
+            snapshot = read_scholarship_directory(profile)
+            if snapshot is not None:
+                counts[profile.university_id] = len(snapshot.awards)
         except (OSError, ValueError):
             continue
     return counts

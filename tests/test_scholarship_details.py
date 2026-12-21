@@ -26,7 +26,10 @@ def profile(key):
 def test_all_details_join_known_awards_and_preserve_cache_isolation():
     payload = json.loads(DATA_PATH.read_text())
     rows = [row for p in universities() for row in read_scholarship_details(p)]
-    assert len(rows) == len(payload["awards"]) > 0
+    # Two exact reviewed tiers are derived from the same source as their programme offers.
+    reviewed = [row for row in rows if "programme_url" in row.reviewed_facts.get("scope", {})]
+    assert len(reviewed) == 2
+    assert len(rows) == len(payload["awards"]) + len(reviewed) > 0
     peking = profile("cn-peking")
     original = read_scholarship_details(peking)[0].model_dump(mode="json")
     changed = read_scholarship_details(peking)[0]

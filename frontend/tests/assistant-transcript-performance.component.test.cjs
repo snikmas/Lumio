@@ -14,10 +14,12 @@ const bundle=browserBundle(`
   const Agent=require('../components/agent-chat-panel.tsx').default
   function App(){
     const w=useWorkspace(),[language,setLanguage]=React.useState('en')
+    const [updates,setUpdates]=React.useState(null)
+    window.updateTranscript=patch=>flushSync(()=>setUpdates(previous=>({...previous,...patch})))
     window.workspace=w
     window.switchLanguage=()=>{document.documentElement.lang='zh-CN';setLanguage('zh-CN')}
     return React.createElement('div',{'data-language':language},React.createElement(Agent,{
-      workspace:w,avatar:'wren',journeyApplications:[],open:true,onOpenChange:()=>{},onOpenApplication:()=>{},onOpenResearch:()=>false,
+      workspace:updates?{...w,...updates}:w,onOpenCatalogue:()=>true,avatar:'wren',journeyApplications:[],open:true,onOpenChange:()=>{},onOpenApplication:()=>{},onOpenResearch:()=>false,
       layout:{width:400,compact:false,resizable:false,maxWidth:600,setWidth:()=>{}}}))
   }
   window.inputSample=value=>{
@@ -31,7 +33,7 @@ const bundle=browserBundle(`
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(__dirname,'assistant-transcript-performance-entry.cjs'))
 const rows=[]
-for(const count of [0,100,200])test(`${count} timestamped messages create no formatters and rebuild no transcript messages on six draft changes`,async()=>{
+async function withTranscript(count, check){
   const browser=await chromium.launch({headless:true})
   const fixture=F.workspaceFixture(),errors=[]
   const chat={session_id:F.chatId,title:'Synthetic transcript',route:'fixture',reservation:false,status:'idle',error_code:null,pending:[],selected_application_id:null,workflow_selection_required:false,context_revision:'synthetic-context',cloud_consent:false,consent_revision:0,workflow_summary:null,workflows:[],preparation:null,actions:[],messages:Array.from({length:count},(_,i)=>({id:`message-${i}`,role:i%2?'ai':'human',text:`Synthetic retained message ${i}`,created_at:'2026-12-16T02:03:00Z'}))}
@@ -66,6 +68,13 @@ for(const count of [0,100,200])test(`${count} timestamped messages create no for
     await page.addStyleTag({content:bundle.css+'\n.assistant-panel{position:fixed;inset:0 0 0 auto;display:flex;flex-direction:column;width:400px}.assistant-messages{min-height:0;overflow:auto;flex:1}.assistant-message{min-height:30px}'})
     await page.addScriptTag({content:bundle.script})
     await page.waitForFunction(()=>window.workspace?.chat&&!window.workspace.busy&&window.workspace.recordsLoaded)
+    await check(page)
+    assert.deepEqual(errors,[])
+    assert.deepEqual(fixture.unexpected,[])
+  }finally{await browser.close()}
+}
+
+for(const count of [0,100,200])test(`${count} timestamped messages create no formatters and rebuild no transcript messages on six draft changes`,()=>withTranscript(count,async page=>{
     await page.locator('#assistant-input').focus()
     const before=await page.evaluate(()=>{
       window.retainedTranscript=document.querySelector('.assistant-messages')
@@ -94,10 +103,37 @@ for(const count of [0,100,200])test(`${count} timestamped messages create no for
       assert.equal(await page.locator('time').first().textContent(),expected)
     }
     rows.push({messages:count,formattersPerEvent:0,transcriptMessageRendersPerEvent:0,dispatchMilliseconds:samples.map(value=>Number(value.toFixed(2)))})
-    assert.deepEqual(errors,[])
-    assert.deepEqual(fixture.unexpected,[])
-  }finally{await browser.close()}
-})
+}))
+
+test('a long result starts at the decision, follows a later error and respects manual reading',()=>withTranscript(100,async page=>{
+  await page.setViewportSize({width:640,height:720})
+  const transcript=page.locator('.assistant-messages')
+  const afterScroll=()=>transcript.evaluate(list=>new Promise(resolve=>{
+    requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(list.scrollTop)))
+  }))
+  await page.evaluate(()=>{
+    const chat=window.workspace.chat
+    const answer={id:'result',role:'ai',text:'Compare these routes. '+('Fees and deadlines. '.repeat(300)),
+      explore_filters:{tab:'universities',country:'China'}}
+    window.updateTranscript({chat:{...chat,messages:[...chat.messages,answer]}})
+  })
+  const action=transcript.getByRole('button',{name:'View matching programmes'})
+  await action.waitFor()
+  assert(await afterScroll()>0)
+  assert(await action.evaluate(el=>{
+    const box=el.closest('.assistant-messages').getBoundingClientRect()
+    return el.getBoundingClientRect().top>=box.top&&el.getBoundingClientRect().bottom<=box.bottom
+  }))
+  await page.evaluate(()=>window.updateTranscript({assistantError:'Test interruption'}))
+  const error=transcript.getByRole('alert')
+  await error.waitFor()
+  await afterScroll()
+  assert(await error.evaluate(el=>el.getBoundingClientRect().bottom<=el.closest('.assistant-messages').getBoundingClientRect().bottom+1))
+  await transcript.evaluate(list=>{list.scrollTop=60})
+  assert.equal(await afterScroll(),60)
+  await page.evaluate(()=>window.updateTranscript({assistantError:'Retry still unavailable'}))
+  assert.equal(await afterScroll(),60)
+}))
 test.after(()=>console.info('Synthetic Chromium input samples:',JSON.stringify(rows)))
 
 test('a lost default model save cannot replace or clear a pending conversation',async()=>{

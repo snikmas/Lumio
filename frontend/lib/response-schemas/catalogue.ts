@@ -289,6 +289,14 @@ export const ProgrammeDirectorySchema = z.object({
   academic_units: ProgrammeAcademicUnitsSchema.nullable().optional(),
 })
 
+const reviewedProgramme = z.strictObject({
+  name: z.string().min(1),
+  name_zh: z.string().min(1).nullish(),
+  qualification: z.literal('bachelor'),
+  intake: z.string().min(1),
+  url: z.url({protocol: /^https$/}),
+}).nullish()
+
 export const ScholarshipDirectorySchema = z.object({
   checked_on: z.string().nullable(),
   details: z.array(ScholarshipDetailSchema).optional(),
@@ -299,6 +307,7 @@ export const ScholarshipDirectorySchema = z.object({
     note: z.string(),
   })),
   awards: z.array(z.object({
+    reviewed_programme: reviewedProgramme,
     scope_note: z.string().nullable().optional(),
     call_status: z.string().nullable().optional(),
     checked_on: z.string().nullable().optional(),
@@ -389,6 +398,7 @@ export const ExploreUniversitySchema = z.object({
 })
 
 export const ExploreScholarshipSchema = z.object({
+  reviewed_programme: reviewedProgramme,
   id: z.string(),
   title: z.string(),
   title_en: z.string().nullable().optional(),

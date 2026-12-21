@@ -1,159 +1,299 @@
-"""Deliberately small, deterministic beginner discovery in the offline demonstration."""
-
-import re
-from typing import Literal
+"""Offline guidance grounded in successful reads of the same directory as Explore."""
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field, HttpUrl
 
-from study_abroad.agent.directory_tools import DirectoryQuery, ExploreArguments
+from study_abroad.agent.discovery_intent import (
+    ASK_AWARDS,
+    ASK_COUNTRY,
+    ASK_SUBJECT,
+    DIRECTORY_HEADER,
+    StudyGoal,
+    discovery_goal,
+)
+from study_abroad.agent.fixture_funding import funding_decision, funding_example
 from study_abroad.agent.message_content import message_text
-from study_abroad.application.catalogue_matching import COUNTRIES, country_key
+from study_abroad.application.catalogue_matching import SUBJECTS, country_label
+from study_abroad.domain.catalogue_views import TuitionWaiverView
 from study_abroad.domain.json_data import JsonObject
+from study_abroad.infrastructure.sources.scholarship_directory import ReviewedProgrammeScope
 
 BEGINNER_PROMPTS = {
     "i’m not sure where to study. help me choose, one question at a time.",
     "i'm not sure where to study. help me choose, one question at a time.",
     "我还不确定去哪儿留学。请每次问我一个问题，帮我选择。",
 }
-DEGREES: dict[str, Literal["bachelor", "master", "phd"]] = {
-    "bachelor": "bachelor",
-    "bachelor's": "bachelor",
-    "本科": "bachelor",
-    "master": "master",
-    "master's": "master",
-    "硕士": "master",
-    "phd": "phd",
-    "博士": "phd",
-}
-AWARDS = {"find scholarships", "scholarships", "yes, find scholarships", "寻找奖学金", "奖学金"}
 
 
 class Programme(BaseModel):
     name: str
+    name_en: str | None = None
     name_zh: str | None = None
-    source_url: str
+    url: HttpUrl | None = None
+    source_url: HttpUrl
     checked_on: str | None = None
     applicant_scope: str | None = None
     admissions_note: str | None = None
+    campus: str | None = None
+    intake: str | None = None
+    levels: list[str]
+    tuition_waiver: TuitionWaiverView | None = None
+
+
+class University(BaseModel):
+    name: str
+    name_zh: str | None = None
 
 
 class UniversityGroup(BaseModel):
-    university: JsonObject | None
+    university: University | None
     matching_programmes: list[Programme]
     matching_programme_count: int
 
 
 class Award(BaseModel):
     title: str
+    title_en: str | None = None
     title_zh: str | None = None
-    source_url: str
+    source_url: HttpUrl
     checked_on: str | None
     applicant_scope: str | None
     scope_note: str | None
     award_level: str | None
+    call_status: str | None
+    closes_on: str | None
+    reviewed_programme: ReviewedProgrammeScope | None = None
+
+
+class Coverage(BaseModel):
+    complete: bool
 
 
 class Page(BaseModel):
     items: list[UniversityGroup | Award]
-    total: int
-    next_offset: int | None
+    as_of: str
+    catalogue_coverage: Coverage
 
 
 class DirectoryOutcome(BaseModel):
-    model_config = ConfigDict(extra="ignore")
     ok: bool
     data: Page | None = None
 
 
-def _last_query(messages: list[BaseMessage]) -> DirectoryQuery | None:
-    for message in reversed(messages):
-        if (
-            isinstance(message, HumanMessage)
-            and message_text(message).strip().casefold() in BEGINNER_PROMPTS
-        ):
-            return None
-        if isinstance(message, ToolMessage) and message.name == "explore_catalogue":
-            if not DirectoryOutcome.model_validate_json(message_text(message)).ok:
-                return None
-            for preceding in reversed(messages):
-                if isinstance(preceding, AIMessage):
-                    for call in preceding.tool_calls:
-                        if call["id"] == message.tool_call_id:
-                            return ExploreArguments.model_validate(call["args"]).request
+_DEGREE = {
+    "bachelor": ("Bachelor’s", "本科"),
+    "master": ("Master’s", "硕士"),
+    "phd": ("PhD", "博士"),
+}
+_LANGUAGE = {
+    "english": "英语授课",
+    "chinese": "中文授课",
+    "japanese": "日语授课",
+    "french": "法语授课",
+    "german": "德语授课",
+}
+_SCOPE = {
+    "domestic_only": ("Domestic applicants only", "仅限本国申请人"),
+    "not_listed_for_international": (
+        "Not listed for international applicants",
+        "未列入国际学生招生目录",
+    ),
+    "uk_home_fee_status": ("UK home fee status required", "需符合英国本地学费身份要求"),
+    "exchange_only": ("Exchange students only", "仅限交换生"),
+}
+
+
+def _filters(goal: StudyGoal, english: bool) -> str:
+    labels = [c if english else country_label(c) for c in goal.country.split(",") if c]
+    if goal.any_destination:
+        labels.append("All destinations" if english else "不限国家")
+    labels.extend(_DEGREE[d][not english] for d in goal.degrees)
+    for subject in goal.subjects:
+        local = next((value for value in SUBJECTS[subject] if not value.isascii()), subject)
+        labels.append(subject if english else local)
+    labels.extend(
+        language.title() if english else _LANGUAGE.get(language, language)
+        for language in goal.languages
+    )
+    if isinstance(goal.budget, int):
+        labels.append(f"CNY {goal.budget:,}/year" if english else f"每年 {goal.budget:,} 元")
+    if goal.budget == "full":
+        labels.append("Full funding needed" if english else "需要全额资助")
+    return " · ".join(labels)
+
+
+def _scope(scope: str | None, english: bool) -> str:
+    if not scope:
+        return ""
+    return _SCOPE.get(scope, (scope, scope))[not english]
+
+
+def _award(item: Award, as_of: str, english: bool) -> str:
+    title = (item.title_en if english else item.title_zh) or item.title
+    checked = item.checked_on or ("date unknown" if english else "核对日期未知")
+    parts = [f"[{title}]({item.source_url})", ("Checked " if english else "核对日期 ") + checked]
+    if programme := item.reviewed_programme:
+        parts.append(
+            f"[{programme.name}]({programme.url}) · {programme.intake} · "
+            + (
+                "International bachelor’s, tuition waiver only"
+                if english
+                else "国际学生本科，仅免学费"
+            )
+        )
+    else:
+        parts.extend(filter(None, [_scope(item.applicant_scope, english), item.scope_note]))
+        if not item.award_level:
+            parts.append("Degree scope unclear" if english else "适用学位待核实")
+    if (item.call_status or "").startswith(("closed", "historical", "published_closed")) or (
+        item.closes_on and item.closes_on < as_of
+    ):
+        parts.append("Past call" if english else "往期项目")
+    if item.closes_on:
+        parts.append(("Award deadline " if english else "奖学金截止 ") + item.closes_on)
+    else:
+        parts.append("Deadline unknown" if english else "截止日期未知")
+    return " · ".join(parts)
+
+
+def _programme(row: Programme, university: University | None, english: bool) -> str:
+    parts = []
+    if university:
+        parts.append(university.name if english else university.name_zh or university.name)
+    name = (row.name_en if english else row.name_zh) or row.name
+    parts.append(f"[{name}]({row.source_url})")
+    parts.extend(_DEGREE[level][not english] for level in row.levels if level in _DEGREE)
+    parts.extend(filter(None, [row.campus, row.intake, _scope(row.applicant_scope, english)]))
+    date = row.checked_on or ("date unknown" if english else "日期未知")
+    parts.append(("Checked " if english else "核对日期 ") + date)
+    if row.tuition_waiver and row.url:
+        parts.append(f"[{'Guide' if english else '招生简章'}]({row.url})")
+    elif row.admissions_note:
+        parts.append(row.admissions_note)
+    return " · ".join(parts)
+
+
+def _next_question(goal: StudyGoal, english: bool) -> str | None:
+    if goal.funding and goal.budget in (None, "unclear"):
+        return (
+            "What could you pay per year without an award? Include the currency, or say “not sure”."
+            if english
+            else "不拿奖学金的话，你每年能负担多少费用？请注明币种，也可以回答“不确定”。"
+        )
+    if not goal.degrees:
+        return (
+            "Which degree interests you — bachelor’s, master’s or PhD?"
+            if english
+            else "你想读本科、硕士还是博士？"
+        )
+    if goal.funding is None:
+        return ASK_AWARDS[not english]
+    if not goal.subjects:
+        return "What would you like to study?" if english else "你想学什么专业？"
     return None
 
 
-def _destination(text: str) -> str | None:
-    match = re.fullmatch(r"i (?:want|would like) to study in (.+?)[.!]?", text, re.I)
-    chinese = re.fullmatch(r"我想(?:去|在)(.+?)(?:留学|学习)[。！]?", text)
-    value = match[1] if match else chinese[1] if chinese else text
-    known = COUNTRIES.get(country_key(value.strip()))
-    return known[0] if known else None
-
-
-def _read_reply(message: ToolMessage, request: DirectoryQuery, english: bool) -> str:
-    result = DirectoryOutcome.model_validate_json(message_text(message))
-    prefix = "[Offline demo · indexed sources]" if english else "[离线演示 · 本地来源记录]"
-    page = result.data
-    if not result.ok or page is None:
-        return prefix + (
-            " Directory read failed; try Explore." if english else " 读取失败，请到探索页重试。"
+def _next_step(goal: StudyGoal, english: bool) -> str:
+    if goal.funding:
+        return (
+            "Open Explore to compare costs. Check the award rules before applying."
+            if english
+            else "在探索页对比费用，申请前请核实奖学金规定。"
         )
-    lines = [prefix]
-    for item in page.items[:3]:
-        if isinstance(item, UniversityGroup):
-            university = item.university or {}
-            name = (
-                university.get("name")
-                if english
-                else university.get("name_zh") or university.get("name")
-            )
-            if name:
-                count = item.matching_programme_count
-                lines.append(
-                    f"- {name} · showing up to 1 of {count} matching programmes"
-                    if english
-                    else f"- {name} · {count} 个匹配项目，最多展示 1 个"
-                )
-            for row in item.matching_programmes[:1]:
-                title = row.name if english else row.name_zh or row.name
-                lines.append(f"  {title} · {row.source_url} · {row.checked_on or 'unknown date'}")
-                if row.applicant_scope or row.admissions_note:
-                    lines.append(
-                        f"  {row.applicant_scope or ''} {row.admissions_note or ''}".rstrip()
-                    )
-        else:
-            title = item.title if english else item.title_zh or item.title
-            lines.append(f"- {title} · {item.source_url} · {item.checked_on or 'unknown date'}")
-            if item.applicant_scope or item.scope_note:
-                lines.append(f"  {item.applicant_scope or ''} {item.scope_note or ''}".rstrip())
-    if not page.items:
-        lines.append(
-            "No indexed matches for these filters." if english else "当前筛选没有本地匹配记录。"
-        )
-    lines.append(
-        "These are dated directory listings, not live verification or eligibility advice. "
-        "Unknown scope remains unknown; no matches do not prove absence. "
-        "Nothing was saved or started."
+    return (
+        "Open the programme guide to check entry requirements."
         if english
-        else "这些是有日期的本地目录记录，未经实时核验，不能证明申请资格；未知仍是未知。"
-        "没有匹配不等于不存在。尚未保存或开始申请。"
+        else "请打开项目官网核实入学要求。"
     )
-    if request.tab == "universities" and not request.degrees:
-        lines.append(
-            "Which degree: bachelor, master or PhD?" if english else "你想读本科、硕士还是博士？"
+
+
+def _read_reply(message: ToolMessage, goal: StudyGoal | None, english: bool) -> str:
+    result = DirectoryOutcome.model_validate_json(message_text(message))
+    prefix = DIRECTORY_HEADER[not english]
+    page = result.data
+    if not result.ok or page is None or not goal:
+        return prefix + (
+            " I couldn’t load these listings. Try the search again in Explore."
+            if english
+            else " 目录读取失败，请到探索页重试。"
         )
-    elif request.tab == "universities":
+    lines = [prefix, _filters(goal, english)]
+    if not page.catalogue_coverage.complete:
+        lines.append("Some sources were unavailable." if english else "部分来源暂时无法读取。")
+    if goal.intake:
         lines.append(
-            "Would you like to find scholarships?" if english else "你想继续寻找奖学金吗？"
+            f"Requested intake {goal.intake}. Check it against each listing."
+            if english
+            else f"目标入学年份为 {goal.intake} 年，请逐项核实招生批次。"
+        )
+    programmes = [
+        (group.university, row)
+        for group in page.items
+        if isinstance(group, UniversityGroup)
+        for row in group.matching_programmes[:1]
+    ]
+    awards = [item for item in page.items if isinstance(item, Award)]
+    open_scope = [(school, row) for school, row in programmes if not row.applicant_scope]
+    programmes = open_scope or programmes
+    exact = [item for item in awards if item.reviewed_programme]
+    awards = exact or awards
+    reviewed = [
+        (school, row)
+        for school, row in programmes
+        if row.tuition_waiver
+        and (not goal.intake or goal.intake == (row.intake or "").split("/")[0])
+    ]
+    comparing = bool(goal.funding or goal.budget is not None)
+    question = _next_question(goal, english)
+    if question and (programmes or awards):
+        lines.insert(1, question)
+    if comparing and reviewed:
+        estimates = []
+        details = []
+        for school, row in reviewed:
+            details.append(_programme(row, school, english))
+            if row.tuition_waiver:
+                minimum, example = funding_example(row.tuition_waiver, goal, page.as_of, english)
+                estimates.append(minimum)
+                details.extend(example)
+        lines.append(funding_decision(goal, estimates, english))
+        lines.extend(details)
+        lines.append(
+            "Examples include housing, insurance and the application fee. Food, travel and "
+            "other costs are extra. Check the campus, upfront payments and renewal rules."
+            if english
+            else "示例含住宿、保险和申请费。餐费、交通等另计，请核实校区、预付款及续奖条件。"
+        )
+    elif programmes:
+        lines.extend("- " + _programme(row, school, english) for school, row in programmes)
+        if comparing:
+            lines.append(
+                "I couldn’t verify a matching fee and award package for these listings. "
+                "Check fees and scholarship terms with each university."
+                if english
+                else "这些项目尚无可核实的对应费用和奖学金组合，请向学校核实费用及奖学金条件。"
+            )
+    elif awards:
+        lines.extend("- " + _award(item, page.as_of, english) for item in awards)
+        lines.append(
+            "Verify the exact degree, admission dates and time zone in each guide."
+            if english
+            else "请在各校简章中核实适用学位、入学申请日期和时区。"
         )
     else:
         lines.append(
-            "Which award would you like to examine in Explore?"
+            "I found no listings for those filters. Other options may exist. "
+            "Which filter can change?"
             if english
-            else "你想在探索页查看哪项奖学金？"
+            else "目录中没有匹配的项目，其他渠道可能还有选择。你愿意调整哪项筛选条件？"
         )
+    lines.append(
+        "Current availability and eligibility are unverified. Nothing was saved or started."
+        if english
+        else "当前是否开放及申请资格均待核实。尚未保存或开始申请。"
+    )
+    if (programmes or awards) and not question:
+        lines.append(_next_step(goal, english))
     return "\n".join(lines)
 
 
@@ -227,14 +367,7 @@ def fixture_discovery(
         ):
             return None, _comparison_reply(latest, english)
     if isinstance(latest, ToolMessage) and latest.name == "explore_catalogue":
-        retained_query = _last_query(messages)
-        if retained_query is not None:
-            return None, _read_reply(latest, retained_query, english)
-        return None, (
-            "[Offline demo] Directory read failed; try Explore."
-            if english
-            else "[离线演示] 目录读取失败，请到探索页重试。"
-        )
+        return None, _read_reply(latest, discovery_goal(messages), english)
     if not isinstance(latest, HumanMessage):
         return None
     text = message_text(latest).strip().casefold()
@@ -247,33 +380,20 @@ def fixture_discovery(
     }:
         return ("list_saved_catalogue", {"scope": "funding_comparisons", "limit": 3}), None
     if text in BEGINNER_PROMPTS:
+        return None, ASK_COUNTRY[not english]
+    if text.rstrip(".?!。？！") in {"can i apply", "am i eligible", "我可以申请吗", "我能申请吗"}:
         return None, (
-            "[Offline demo] I can show local directory records with a few fixed steps. "
-            "Which country would you like to study in?"
+            "[Offline demo] Eligibility is unconfirmed. Check the programme’s official "
+            "entry requirements for your qualification, citizenship and intake. "
+            "Nothing was saved or started."
             if english
-            else "[离线演示] 我可以按几个固定步骤展示本地目录记录。你想去哪个国家留学？"
+            else "[离线演示] 申请资格待核实，请根据学校官网核对学历、国籍和入学批次要求。"
+            "尚未保存或开始申请。"
         )
-    destination = _destination(text)
-    previous = _last_query(messages)
-    request: DirectoryQuery | None = None
-    if destination:
-        request = DirectoryQuery(tab="universities", country=destination, limit=3)
-    elif text in DEGREES and previous is not None:
-        request = DirectoryQuery(
-            tab="universities",
-            country=previous.country,
-            degrees=[DEGREES[text]],
-            limit=3,
-        )
-    elif text in AWARDS and previous is not None:
-        request = DirectoryQuery(
-            tab="scholarships",
-            country=previous.country,
-            limit=3,
-            award_levels=["bachelor" if previous.degrees == ["bachelor"] else "postgraduate"]
-            if previous.degrees
-            else previous.award_levels,
-        )
-    if request is not None:
-        return ("explore_catalogue", {"request": request.model_dump(mode="json")}), None
+    if goal := discovery_goal(messages):
+        if goal.any_destination and not goal.subjects:
+            return None, ASK_SUBJECT[not english]
+        if not goal.country and not goal.any_destination:
+            return None, ASK_COUNTRY[not english]
+        return ("explore_catalogue", {"request": goal.query().model_dump(mode="json")}), None
     return None

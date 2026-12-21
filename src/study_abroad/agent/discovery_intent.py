@@ -25,6 +25,7 @@ ASK_COUNTRY = (
     "[离线演示] 你想去哪个国家留学？",
 )
 ASK_AWARDS = ("Would you like to find scholarships?", "你想继续寻找奖学金吗？")
+DIRECTORY_HEADER = ("[Offline demo · indexed sources]", "[离线演示 · 本地来源记录]")
 ASK_SUBJECT = (
     "[Offline demo] We can search across countries. What would you like to study?",
     "[离线演示] 暂时不用选国家。可以在探索页打开「大学」，按目标学位和学科筛选本地项目。"
@@ -208,6 +209,16 @@ def _refine(text: str, goal: StudyGoal, asked_awards: bool) -> StudyGoal | None:
     )
 
 
+def _asked_about_awards(reply: str) -> bool:
+    lines = reply.splitlines()
+    # Older replies put the question last. A listing can quote the same words.
+    return (
+        len(lines) >= 2
+        and lines[0] in DIRECTORY_HEADER
+        and (lines[1] in ASK_AWARDS or lines[-1] in ASK_AWARDS)
+    )
+
+
 def discovery_goal(messages: list[BaseMessage]) -> StudyGoal | None:
     """Reuse only consecutive discovery turns in the current, bounded chat context."""
     turns: list[tuple[str, bool]] = []
@@ -224,7 +235,7 @@ def discovery_goal(messages: list[BaseMessage]) -> StudyGoal | None:
         turns.append(
             (
                 message_text(human),
-                bool(continuing and previous and message_text(previous).endswith(ASK_AWARDS)),
+                bool(continuing and previous and _asked_about_awards(message_text(previous))),
             )
         )
         if not continuing:

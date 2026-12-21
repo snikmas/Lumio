@@ -14,8 +14,19 @@ async function checkStudentDecision(page, language) {
     const count = await reply.count()
     await input.fill(text)
     await button(en ? 'Send message' : '发送消息', panel).click()
-    await reply.nth(count).locator('time').waitFor()
-    return reply.nth(count)
+    const answer = reply.nth(count)
+    await answer.locator('time').waitFor()
+    await page.waitForFunction(index => {
+      const transcript = document.querySelector('#agent-chat-panel .assistant-messages')
+      const article = transcript?.querySelectorAll('.assistant-message-agent')[index]
+      const action = article?.querySelector('button.outline-button')
+      if (!action) return false
+      const {top, bottom} = transcript.getBoundingClientRect()
+      const replyTop = article.getBoundingClientRect().top
+      const link = action.getBoundingClientRect()
+      return replyTop >= top - 1 && link.top >= top && link.bottom <= bottom
+    }, count, {timeout:5000})
+    return answer
   }
   const start = await ask(en ? 'I want to study in China' : '我想去中国留学')
   assert.match(await start.innerText(), en ? /degree/i : /本科/)

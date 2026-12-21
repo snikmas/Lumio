@@ -7,10 +7,11 @@ from study_abroad.agent.discovery_intent import (
     ASK_AWARDS,
     ASK_COUNTRY,
     ASK_SUBJECT,
+    DIRECTORY_HEADER,
     StudyGoal,
     discovery_goal,
 )
-from study_abroad.agent.fixture_funding import funding_example
+from study_abroad.agent.fixture_funding import funding_decision, funding_example
 from study_abroad.agent.message_content import message_text
 from study_abroad.application.catalogue_matching import SUBJECTS, country_label
 from study_abroad.domain.catalogue_views import TuitionWaiverView
@@ -172,7 +173,7 @@ def _programme(row: Programme, university: University | None, english: bool) -> 
     return " · ".join(parts)
 
 
-def _next_step(goal: StudyGoal, english: bool) -> str:
+def _next_question(goal: StudyGoal, english: bool) -> str | None:
     if goal.funding and goal.budget in (None, "unclear"):
         return (
             "What could you pay per year without an award? Include the currency, or say “not sure”."
@@ -189,6 +190,10 @@ def _next_step(goal: StudyGoal, english: bool) -> str:
         return ASK_AWARDS[not english]
     if not goal.subjects:
         return "What would you like to study?" if english else "你想学什么专业？"
+    return None
+
+
+def _next_step(goal: StudyGoal, english: bool) -> str:
     if goal.funding:
         return (
             "Open Explore to compare costs. Check the award rules before applying."
@@ -204,7 +209,7 @@ def _next_step(goal: StudyGoal, english: bool) -> str:
 
 def _read_reply(message: ToolMessage, goal: StudyGoal | None, english: bool) -> str:
     result = DirectoryOutcome.model_validate_json(message_text(message))
-    prefix = "[Offline demo · indexed sources]" if english else "[离线演示 · 本地来源记录]"
+    prefix = DIRECTORY_HEADER[not english]
     page = result.data
     if not result.ok or page is None or not goal:
         return prefix + (
@@ -239,16 +244,20 @@ def _read_reply(message: ToolMessage, goal: StudyGoal | None, english: bool) -> 
         and (not goal.intake or goal.intake == (row.intake or "").split("/")[0])
     ]
     comparing = bool(goal.funding or goal.budget is not None)
+    question = _next_question(goal, english)
+    if question and (programmes or awards):
+        lines.insert(1, question)
     if comparing and reviewed:
-        lines.append(
-            "These listings include published fees for international applicants."
-            if english
-            else "以下项目列出了国际学生的费用。"
-        )
+        estimates = []
+        details = []
         for school, row in reviewed:
-            lines.append(_programme(row, school, english))
+            details.append(_programme(row, school, english))
             if row.tuition_waiver:
-                lines.extend(funding_example(row.tuition_waiver, goal, page.as_of, english))
+                minimum, example = funding_example(row.tuition_waiver, goal, page.as_of, english)
+                estimates.append(minimum)
+                details.extend(example)
+        lines.append(funding_decision(goal, estimates, english))
+        lines.extend(details)
         lines.append(
             "Examples include housing, insurance and the application fee. Food, travel and "
             "other costs are extra. Check the campus, upfront payments and renewal rules."
@@ -283,7 +292,7 @@ def _read_reply(message: ToolMessage, goal: StudyGoal | None, english: bool) -> 
         if english
         else "当前是否开放及申请资格均待核实。尚未保存或开始申请。"
     )
-    if programmes or awards:
+    if (programmes or awards) and not question:
         lines.append(_next_step(goal, english))
     return "\n".join(lines)
 

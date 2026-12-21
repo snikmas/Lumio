@@ -3,8 +3,16 @@
 import json
 
 import pytest
+from langchain_core.messages import AIMessage, HumanMessage
 from test_catalogue_memory_tools import runtime, tool_result
 
+from study_abroad.agent.discovery_intent import (
+    ASK_AWARDS,
+    DIRECTORY_HEADER,
+    StudyGoal,
+    discovery_goal,
+)
+from study_abroad.agent.fixture_funding import funding_decision
 from study_abroad.agent.models import SubscriptionChatModel
 from study_abroad.application import catalogue_explore
 from study_abroad.application.browser import BrowserWorkspace
@@ -167,9 +175,13 @@ def test_yes_answers_only_the_pending_award_question(
     rt = runtime(tmp_path)
     chat = rt.create()["session_id"]
     assert "explore_filters" not in _turn(rt, chat, yes, language)
-    _turn(rt, chat, destination, language)
-    _turn(rt, chat, degree, language)
+    destination_reply = _turn(rt, chat, destination, language)["text"]
+    degree_reply = _turn(rt, chat, degree, language)["text"]
+    assert ("Which degree" if language == "en" else "你想读") in destination_reply.splitlines()[1]
+    assert degree_reply.splitlines()[1] == ASK_AWARDS[language != "en"]
     awards = _turn(rt, chat, yes, language)
+    budget_question = "What could you pay" if language == "en" else "每年能负担"
+    assert budget_question in awards["text"].splitlines()[1]
     assert awards["explore_filters"] == {
         "tab": "scholarships",
         "query": "",
@@ -216,6 +228,11 @@ def test_compound_search_keeps_hard_filters_and_rechecks_funding(
     rt = runtime(tmp_path)
     chat = rt.create()["session_id"]
     result = _turn(rt, chat, goal, language)
+    opening = result["text"].split("https://", 1)[0]
+    if language == "en":
+        assert "over budget before food" in opening and "Even with a tuition waiver" in opening
+    else:
+        assert "不算餐费也都超出预算" in opening and "即使免学费" in opening
     filters = result["explore_filters"]
     assert filters == {
         "tab": "universities",
@@ -300,3 +317,31 @@ def test_partial_request_then_destination_preserves_subject_and_period_limits(tm
     changed = _turn(rt, chat, "Actually, 2029 intake", "en")
     assert "2029" in changed["text"] and "Elite" not in changed["text"]
     assert "37,100" not in changed["text"]
+
+
+@pytest.mark.parametrize("zh,yes", [(False, "yes"), (True, "好的")])
+def test_old_scholarship_question_is_distinct_from_a_quoted_listing(zh, yes):
+    header, question = DIRECTORY_HEADER[zh], ASK_AWARDS[zh]
+
+    def follow_up(answer):
+        return discovery_goal(
+            [
+                HumanMessage(content="China, bachelor"),
+                AIMessage(
+                    content=answer, additional_kwargs={"explore_filters": {"degree": "bachelor"}}
+                ),
+                HumanMessage(content=yes),
+            ]
+        )
+
+    previous = follow_up(f"{header}\nChina\n{question}")
+    assert previous and previous.funding and previous.country == "China"
+    assert follow_up(f"{header}\nChina\n- Listing · {question}") is None
+    assert follow_up(f"{header}\nChina\n{question}\n- Another listing") is None
+
+
+@pytest.mark.parametrize("estimates", [[], [37100, None], [37100, 30000], [37100, 29000]])
+def test_budget_conclusion_requires_every_lower_estimate_to_exceed_budget(estimates):
+    goal = StudyGoal(budget=30000, funding=True)
+    assert "over budget" not in funding_decision(goal, estimates, True)
+    assert "超出预算" not in funding_decision(goal, estimates, False)

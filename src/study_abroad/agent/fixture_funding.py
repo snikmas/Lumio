@@ -10,7 +10,7 @@ def _amount(low: int, high: int) -> str:
 
 def funding_example(
     offer: TuitionWaiverView, goal: StudyGoal, as_of: str, english: bool
-) -> list[str]:
+) -> tuple[int | None, list[str]]:
     fees = offer["fees"]
     tuition = offer["annual_tuition_cny"]
     award = offer["award"] if english else offer["award_zh"]
@@ -21,9 +21,11 @@ def funding_example(
     direct_fee = fees["self_funded_application_cny"]
     award_fee = fees["application_cny"]
     lines: list[str] = []
+    self_funded_low = None
     if room and insurance:
         low, high = min(room) + min(insurance), max(room) + max(insurance)
-        direct = _amount(low + tuition + direct_fee, high + tuition + direct_fee)
+        self_funded_low = low + tuition + direct_fee
+        direct = _amount(self_funded_low, high + tuition + direct_fee)
         award_cost = _amount(low + award_fee, high + award_fee)
         if english:
             basis = "12 months’ rent assumed" if monthly else "triple room"
@@ -33,7 +35,7 @@ def funding_example(
         else:
             basis = "假设住宿 12 个月" if monthly else "三人间"
             lines.append(f"自费首年 {direct} 元，含学费 {tuition:,} 元（{basis}）。")
-        if isinstance(goal.budget, int) and (gap := low + tuition + direct_fee - goal.budget) > 0:
+        if isinstance(goal.budget, int) and (gap := self_funded_low - goal.budget) > 0:
             lines.append(
                 f"Even this lower estimate exceeds your budget by CNY {gap:,}."
                 if english
@@ -58,4 +60,30 @@ def funding_example(
     if upcoming:
         lines.append(("Next listed batch " if english else "下一批次 ") + upcoming)
     lines.append(offer["next_check"] if english else offer["next_check_zh"])
-    return lines
+    return self_funded_low, lines
+
+
+def funding_decision(goal: StudyGoal, estimates: list[int | None], english: bool) -> str:
+    budget = goal.budget
+    if (
+        isinstance(budget, int)
+        and estimates
+        and all(low is not None and low > budget for low in estimates)
+    ):
+        decision = (
+            "Every self-funded first-year estimate below is over budget before food."
+            if english
+            else "以下方案自费读第一年，即使不算餐费也都超出预算。"
+        )
+        if goal.funding:
+            decision += (
+                " Even with a tuition waiver, you still need to check living and travel costs."
+                if english
+                else "即使免学费，也要核实生活费和交通费后才能判断能否负担。"
+            )
+        return decision
+    return (
+        "These listings include published fees for international applicants."
+        if english
+        else "以下项目列出了国际学生的费用。"
+    )

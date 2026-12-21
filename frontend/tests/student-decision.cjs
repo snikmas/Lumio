@@ -8,6 +8,9 @@ async function checkStudentDecision(page, language) {
   const button = (name, scope = page) => scope.getByRole('button', {name, exact:true})
   const open = button(en ? 'Open Wren' : '打开小渡')
   const reply = panel.locator('.assistant-message-agent')
+  // A fresh desktop opens Wren automatically once the layout is ready.
+  await page.locator('#workspace-navigation').waitFor({state:'attached'})
+  if (page.viewportSize().width > 960) await input.waitFor()
   async function ask(text) {
     await open.or(input).filter({visible:true}).first().waitFor()
     if (await open.isVisible()) await open.click()

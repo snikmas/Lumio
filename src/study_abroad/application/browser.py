@@ -444,6 +444,8 @@ class BrowserWorkspace:
                             item["display_text"] = display
                         if citations := meta.get("citations"):
                             item["citations"] = citations
+                        if filters := meta.get("explore_filters"):
+                            item["explore_filters"] = filters
                         if view["route"] == "fixture" and (form := meta.get("application_form")):
                             if form["application_id"] == view.get("selected_application_id"):
                                 item["application_form"] = form

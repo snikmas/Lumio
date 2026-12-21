@@ -8,20 +8,13 @@ from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
 from functools import lru_cache
-from typing import TYPE_CHECKING, NamedTuple
-from uuid import NAMESPACE_URL, UUID, uuid5
+from typing import TYPE_CHECKING
+from uuid import UUID
 
 from pydantic import HttpUrl, TypeAdapter
 
-from study_abroad.application.award_filters import (
-    AwardFilters,
-    Process,
-    curated_deadline,
-    curated_levels,
-    process,
-    stated_benefit,
-    title_level,
-)
+from study_abroad.application.award_filters import AwardFilters
+from study_abroad.application.catalogue_award_match import AwardKey, AwardMatch
 from study_abroad.application.catalogue_matching import (
     COUNTRIES,
     SUBJECTS,
@@ -54,15 +47,9 @@ from study_abroad.infrastructure.sources.programme_directory import (
     read_programme_directory,
 )
 from study_abroad.infrastructure.sources.scholarship_details import (
-    ScholarshipDetail,
-    public_scholarship_detail,
-    scholarship_closing,
-)
-from study_abroad.infrastructure.sources.scholarship_details import (
     validated_details as read_scholarship_details,
 )
 from study_abroad.infrastructure.sources.scholarship_directory import (
-    ListedScholarship,
     ScholarshipDirectory,
     read_scholarship_directory,
     scholarship_directory_counts,
@@ -72,7 +59,6 @@ if TYPE_CHECKING:
     from study_abroad.application.discovery import DiscoveryService
 
 type ProgrammeRow = tuple[ProgrammeView, str | None, tuple[str | None, ...], tuple[str, ...]]
-type AwardKey = tuple[str, str, str]
 
 
 DEGREES = ("bachelor", "master", "phd", "other")
@@ -354,7 +340,7 @@ def _university_results(
     degrees: set[str] = set()
     subjects: set[str] = set()
     languages: set[str] = set()
-    results: list[tuple[str, ExploreUniversity]] = []
+    results: list[tuple[tuple[bool, str], ExploreUniversity]] = []
     translations = academic_names()
     for university, destination, rows, directory_count in _university_groups(
         service, country, university_id, failures
@@ -411,10 +397,16 @@ def _university_results(
         ):
             results.append(
                 (
-                    search_key(
-                        TypeAdapter(str | None).validate_python(university["name"])
-                        if university
-                        else matches[0]["name"]
+                    (
+                        not any(
+                            row.get("tuition_waiver") or row.get("preparation_route")
+                            for row in matches
+                        ),
+                        search_key(
+                            TypeAdapter(str | None).validate_python(university["name"])
+                            if university
+                            else matches[0]["name"]
+                        ),
                     ),
                     {
                         "university": {
@@ -465,130 +457,13 @@ def _university_results(
     }
 
 
-class _AwardMatch(NamedTuple):
-    title: str
-    url: str
-    university_id: str | None
-    university_name: str | None
-    country: str | None
-    checked_on: str | None
-    listing: ListedScholarship | None = None
-    opportunity_id: str | None = None
-    title_en: str | None = None
-    title_zh: str | None = None
-    detail: ScholarshipDetail | None = None
-    details_status: str = "not_indexed"
-    listing_country: str | None = None
-
-    method: str | None = None
-    deadline: date | None = None
-    benefit: tuple[str, str, Decimal] | None = None
-    scope_levels: frozenset[str] = frozenset()
-
-    @property
-    def application_process(self) -> Process:
-        return process(self.detail, self.method)
-
-    @property
-    def closing(self) -> date | None:
-        return scholarship_closing(self.listing, self.detail, self.deadline)
-
-    @property
-    def levels(self) -> frozenset[str]:
-        if self.scope_levels:
-            return self.scope_levels
-        level = title_level(f"{self.title} {self.title_en or ''}")
-        return frozenset({level}) if level else frozenset()
-
-    def past(self, today: date) -> bool:
-        status = self.listing.call_status if self.listing else None
-        return bool(
-            (status and status.startswith(("closed", "historical", "published_closed")))
-            or (self.closing and self.closing < today)
-        )
-
-    def matches(self, filters: AwardFilters, today: date) -> bool:
-        if filters.saved is not None and self.opportunity_id not in filters.saved:
-            return False
-        if filters.stated_amount and not self.benefit:
-            return False
-        if (
-            filters.international
-            and self.listing
-            and self.listing.applicant_scope in {"domestic_only", "not_listed_for_international"}
-        ):
-            return False
-        levels = self.levels
-        if not levels:
-            if filters.known_level:
-                return False
-        elif filters.levels and levels.isdisjoint(filters.levels):
-            return False
-        if filters.methods and self.application_process not in filters.methods:
-            return False
-        if filters.days:
-            closing = self.closing
-            return (
-                closing is not None
-                and not self.past(today)
-                and 0 <= (closing - today).days <= filters.days
-            )
-        return True
-
-    def with_opportunity(self, item: Opportunity, today: date) -> _AwardMatch:
-        return self._replace(
-            opportunity_id=str(item.opportunity_id),
-            method=item.catalogue.application_method if item.catalogue else None,
-            deadline=curated_deadline(item, today),
-            benefit=stated_benefit(item),
-            scope_levels=curated_levels(item),
-            title_en=self.title_en or item.name_en,
-            title_zh=self.title_zh or item.name_zh,
-        )
-
-    def result(self, key: AwardKey, filters: AwardFilters | None) -> ExploreAward:
-        levels = self.levels
-        if filters and filters.levels:
-            levels &= filters.levels
-        return {
-            "id": str(uuid5(NAMESPACE_URL, f"lumio:explore:award:{key}")),
-            "title": self.title,
-            "title_en": self.title_en,
-            "title_zh": self.title_zh,
-            "url": self.url,
-            "source_url": str(self.listing.source_url) if self.listing else self.url,
-            "university_id": self.university_id,
-            "university_name": self.university_name,
-            "country": self.country,
-            "listing_country": self.listing_country or self.country,
-            "scope_note": self.listing.scope_note if self.listing else None,
-            "call_status": self.listing.call_status if self.listing else None,
-            "destination_is_external": (
-                self.listing.destination_is_external if self.listing else False
-            ),
-            "applicant_scope": self.listing.applicant_scope if self.listing else None,
-            "not_expected_for_new_entrants_in": (
-                self.listing.not_expected_for_new_entrants_in if self.listing else None
-            ),
-            "closes_on": self.closing.isoformat() if self.closing else None,
-            "application_process": self.application_process,
-            "indexed_amount": self.benefit is not None,
-            "award_level": next(iter(levels)) if len(levels) == 1 else None,
-            "scope_levels": sorted(self.scope_levels),
-            "opportunity_id": self.opportunity_id,
-            "checked_on": self.checked_on,
-            "details": public_scholarship_detail(self.detail) if self.detail else None,
-            "details_status": self.details_status,
-        }
-
-
 @lru_cache(maxsize=256)
 def _scholarship_rows(
     snapshot: _SnapshotKey[ScholarshipDirectory],
     university_id: str,
     university_name: str,
     country: str,
-) -> tuple[tuple[AwardKey, _AwardMatch], ...]:
+) -> tuple[tuple[AwardKey, AwardMatch], ...]:
     directory = snapshot.directory
     checked_on = directory.checked_on.isoformat()
     rows = []
@@ -598,7 +473,7 @@ def _scholarship_rows(
         rows.append(
             (
                 key,
-                _AwardMatch(
+                AwardMatch(
                     listing.title,
                     url,
                     university_id,
@@ -609,6 +484,7 @@ def _scholarship_rows(
                     title_en=listing.title_en,
                     title_zh=listing.title_zh,
                     listing_country=country,
+                    scope_levels=frozenset(listing.scope_levels),
                 ),
             )
         )
@@ -621,9 +497,9 @@ def _scholarship_results(
     country: str,
     filters: AwardFilters | None,
     failures: list[CatalogueSourceFailure],
-) -> list[tuple[AwardKey, _AwardMatch]]:
+) -> list[tuple[AwardKey, AwardMatch]]:
     today = service.clock().date()
-    awards: dict[AwardKey, _AwardMatch] = {}
+    awards: dict[AwardKey, AwardMatch] = {}
     indexed = {
         (
             _search_value(item.name),
@@ -721,7 +597,7 @@ def _scholarship_results(
             *(UNIVERSITY_ALIASES.get(host.name, ()) if host else ()),
         ):
             continue
-        awards[key] = _AwardMatch(
+        awards[key] = AwardMatch(
             item.name,
             str(item.target.candidate_url),
             key[2] or None,
@@ -729,18 +605,21 @@ def _scholarship_results(
             destination,
             item.catalogue.checked_at.date().isoformat() if item.catalogue else None,
         ).with_opportunity(item, today)
-    if filters is None:
-        return sorted(awards.items())
+    filters = filters or AwardFilters()
     results = sorted((key, row) for key, row in awards.items() if row.matches(filters, today))
     if filters.sort == "deadline":
         results.sort(key=lambda pair: pair[1].closing or date.max)
     elif filters.sort == "amount":
         # Compare only within a currency and period.
-        def amount_key(pair: tuple[AwardKey, _AwardMatch]) -> tuple[str, str, Decimal]:
+        def amount_key(pair: tuple[AwardKey, AwardMatch]) -> tuple[str, str, Decimal]:
             benefit = pair[1].benefit
             return (benefit[0], benefit[1], -benefit[2]) if benefit else ("~", "", Decimal(0))
 
         results.sort(key=amount_key)
+    if filters.sort is None:
+        results.sort(
+            key=lambda pair: not bool(pair[1].listing and pair[1].listing.reviewed_programme)
+        )
     results.sort(key=lambda pair: pair[1].past(today))
     return results
 

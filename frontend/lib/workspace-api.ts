@@ -21,6 +21,7 @@ export type ActionReceipt<T = responses.ResponseOf<typeof responses.ChatActionRe
 export type PortalReviewReference = responses.ResponseOf<typeof responses.PortalReviewReferenceSchema>
 
 export type TurnProgress = responses.ResponseOf<typeof responses.TurnProgressSchema>
+export type ExploreFilters = responses.ResponseOf<typeof responses.ExploreFiltersSchema>
 export type Chat = responses.ResponseOf<typeof responses.ChatSchema>
 export type ReservedChat = responses.ResponseOf<typeof responses.ReservedChatSchema>
 export type ConsentGrant = responses.ResponseOf<typeof responses.ConsentGrantSchema>

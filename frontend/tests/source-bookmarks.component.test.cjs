@@ -25,7 +25,7 @@ const bundle = browserBundle(`
     const scholarships = {
       items:[listing, {...listing, title:award.name, title_zh:null, id:'linked', opportunity_id:award.opportunity_id}],
       entries:[award],savedItems:[],saved:()=>undefined,total:2,amountCount:0,view:{country:'',degree:'',query:'',scholarshipQuery:''},
-      update(){},onFilters(){},onOpen:id=>window.opened=id,countries:[],pagination:{limit:24,offset:0},
+      update(){},onFilters:params=>{window.filters=Object.fromEntries(new URLSearchParams(params))},onOpen:id=>window.opened=id,countries:[],pagination:{limit:24,offset:0},
     }
     if (view === 'saved') return h(PenSaved, {
       query,onQuery,kind,onKind,counts:{all:0,programme:0,scholarship:0,schools:0},
@@ -131,6 +131,14 @@ for(const lang of ['en','zh-CN']) test('Directory links and private notes surviv
     await row.getByRole('alert').waitFor()
     await save.click()
     await button(savedLink+' · '+label,row).waitFor()
+    await button(en?'Filters':'筛选').click()
+    const savedOnly=page.getByRole('checkbox',{name:en?'Saved awards and links only (1)':'仅看已收藏的奖项和链接（1）',exact:true})
+    await savedOnly.click()
+    await page.waitForFunction(()=>window.filters?.award_source_ids==='all')
+    assert.equal(await page.evaluate(()=>window.filters.award_ids),'none')
+    await savedOnly.click()
+    await page.waitForFunction(()=>!('award_source_ids' in window.filters))
+    await button(en?'Filters':'筛选').click()
     await page.setViewportSize({width:1320,height:900})
     await button(en?'Details for Access award':'助学奖详情',row).waitFor()
     await page.getByRole('complementary',{name:en?'Selected award':'已选奖学金'}).waitFor()

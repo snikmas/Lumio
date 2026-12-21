@@ -7,7 +7,7 @@ import {degreeLabels} from '@/lib/catalogue'
 import {publicName} from '@/lib/public-names'
 import {OriginalPublicName} from '@/lib/academic-names'
 import {
-  readPrivateSources, readSourceKeys, removeSource, saveSource, saveSourceNote, sourceKey,
+  readPrivateSources, readSources, removeSource, saveSource, saveSourceNote, sourceKey,
   type SourceBookmark, type SourceSelection,
 } from '@/lib/source-bookmarks'
 import {copy} from './pen-explore-controls'
@@ -29,17 +29,25 @@ function useSourceReader<T>(read: () => Promise<T>) {
 const SourceContext = createContext<{
   blocked: boolean
   saved: ReadonlySet<string>
+  awardCount: number | null
   add: (source: SourceSelection) => Promise<void>
 } | null>(null)
 
+export function useSavedAwardLinkCount() {
+  const links = useContext(SourceContext)
+  return links ? links.awardCount : 0
+}
+
 export function SourceBookmarks({children, blocked}: {children: ReactNode; blocked: boolean}) {
-  const {data, load, replace, error} = useSourceReader(readSourceKeys)
+  const {data, load, replace, error} = useSourceReader(readSources)
+  const saved = new Set(data?.map(row => sourceKey(row.snapshot.selection)))
+  const awardCount = data && !error ? data.filter(row => row.snapshot.selection.kind === 'scholarship').length : null
   async function add(source: SourceSelection) {
     const receipt = await saveSource(source)
-    replace(keys => [...new Set([...(keys ?? []), sourceKey(receipt.snapshot.selection)])])
+    replace(current => [...(current ?? []).filter(row => row.bookmark_id !== receipt.bookmark_id), receipt])
     changes.forEach(refresh => {if (refresh !== load) refresh()})
   }
-  return <SourceContext.Provider value={{blocked: blocked || !data || error, saved: new Set(data), add}}>
+  return <SourceContext.Provider value={{blocked: blocked || !data || error, saved, awardCount, add}}>
     {error && <p role="alert">{copy('Could not read saved links.', '无法读取收藏的链接。')} <button
       type="button" className="outline-button" onClick={() => void load()}>{copy('Retry', '重试')}</button></p>}
     {children}

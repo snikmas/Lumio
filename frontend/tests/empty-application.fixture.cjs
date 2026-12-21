@@ -2,6 +2,7 @@
 const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const {chromium} = require('playwright')
+const {checkStudentDecision} = require('./student-decision.cjs')
 const {checkApplicationQuestions} = require('./wren-questions.cjs')
 
 test('Explore opens HIT preparation, saves once and restores the application plan', {timeout:180000}, async t => {
@@ -19,6 +20,25 @@ test('Explore opens HIT preparation, saves once and restores the application pla
     assert.equal((await (await boot).json()).data.route,'fixture')
     const count=async()=>page.evaluate(async()=> (await (await fetch('/api/applications')).json()).data.length)
     assert.equal(await count(),0,'Requires an empty synthetic workspace')
+    for (const [language, width] of [['en', 1440], ['zh-CN', 390]]) {
+      await t.test(`Chat, award search and costs agree in ${language} at ${width}px`, async () => {
+        const user = await browser.newContext({viewport:{width, height:900}, serviceWorkers:'block'})
+        try {
+          await user.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort())
+          await user.addInitScript(lang => {
+            localStorage.setItem('lumio-language', lang)
+            localStorage.setItem('lumio-welcome', 'dismissed')
+          }, language)
+          const student = await user.newPage()
+          student.on('pageerror', error => errors.push(error.message))
+          await student.goto(origin)
+          await checkStudentDecision(student, language)
+          assert.equal(await count(), 0, 'Comparing options must not start an application')
+        } finally {
+          await user.close()
+        }
+      })
+    }
     const sidebar=page.getByRole('navigation',{name:'Main navigation'})
     const exploreSections=page.getByRole('navigation',{name:'Explore sections'})
     const applicationSections=page.getByRole('navigation',{name:'Application sections'})

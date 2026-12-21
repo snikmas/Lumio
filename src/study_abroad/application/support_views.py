@@ -7,6 +7,15 @@ from typing import TYPE_CHECKING, Literal, NotRequired, TypedDict
 from pydantic import JsonValue
 
 from study_abroad.application.operation_result import OperationResult
+from study_abroad.domain.catalogue_views import (
+    ProgrammeView as ProgrammeView,
+)
+from study_abroad.domain.catalogue_views import (
+    ReviewedFeesView as ReviewedFeesView,
+)
+from study_abroad.domain.catalogue_views import (
+    TuitionWaiverView as TuitionWaiverView,
+)
 from study_abroad.domain.json_data import JsonObject
 
 if TYPE_CHECKING:
@@ -107,6 +116,17 @@ class ApplicationForm(TypedDict):
     kind: Literal["deadline", "inquiry"]
 
 
+class ChatExploreFilters(TypedDict):
+    tab: Literal["universities", "scholarships"]
+    query: str
+    country: str
+    degree: str
+    language: str
+    subject: str
+    award_levels: list[Literal["bachelor", "postgraduate"]]
+    award_international: bool
+
+
 class BrowserMessageMetadata(TypedDict, total=False):
     local_change_readback: str
     preference_review: PreferenceReview
@@ -117,6 +137,7 @@ class BrowserMessageMetadata(TypedDict, total=False):
     file_review_question_id: str
     created_at: str
     citations: JsonValue
+    explore_filters: ChatExploreFilters
     application_form: ApplicationForm
     portal_review_result: bool
     portal_review: PortalReference
@@ -143,6 +164,7 @@ class BrowserChatMessage(TypedDict):
     created_at: NotRequired[str]
     display_text: NotRequired[str]
     citations: NotRequired[JsonValue]
+    explore_filters: NotRequired[ChatExploreFilters]
     application_form: NotRequired[ApplicationForm]
     portal_review: NotRequired[PortalReference]
     research_job_id: NotRequired[str]
@@ -229,55 +251,6 @@ class PortalReviewData(TypedDict):
 type PortalReviewResult = OperationResult[PortalReviewData]
 
 
-class ReviewedFeesView(TypedDict):
-    annual_insurance_cny: list[int]
-    application_cny: int
-    self_funded_application_cny: int
-    annual_triple_room_cny: NotRequired[int]
-    monthly_room_cny: NotRequired[list[int]]
-    refundable_deposit_cny: NotRequired[int]
-
-
-class TuitionWaiverView(TypedDict):
-    """One published, conditional tuition tier for this four-year degree."""
-
-    annual_tuition_cny: int
-    fees: ReviewedFeesView
-    admission_close: str
-    admission_batches: list[str]
-    time_zone: Literal["Asia/Shanghai"] | None
-    award: str
-    award_zh: str
-    award_url: str
-    award_close: str
-    next_check: str
-    next_check_zh: str
-    terms: str
-    terms_zh: str
-
-
-class ProgrammeView(TypedDict):
-    tuition_waiver: NotRequired[TuitionWaiverView]
-    intake: NotRequired[str]
-    preparation_route: NotRequired[str]
-    name: str
-    name_en: str | None
-    name_zh: str | None
-    levels: list[str]
-    campus: NotRequired[str | None]
-    campus_aliases: NotRequired[list[str]]
-    unit: NotRequired[str | None]
-    languages: NotRequired[list[str]]
-    url: str | None
-    source_key: str | None
-    source_url: str
-    applicant_scope: str | None
-    admissions_note: str | None
-    opportunity_id: str | None
-    checked_on: NotRequired[str]
-    source_scope: NotRequired[str]
-
-
 class ExploreUniversity(TypedDict):
     university: JsonObject | None
     country: str | None
@@ -291,6 +264,7 @@ class ExploreUniversity(TypedDict):
 
 
 class ExploreAward(TypedDict):
+    reviewed_programme: JsonObject | None
     id: str
     title: str
     title_en: str | None

@@ -15,7 +15,7 @@ import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {chatDate, messageTime} from '@/lib/assistant-history'
 import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
-import {modelChoice, reasoningLabel, type ChatSummary, type PortalReviewReference} from '@/lib/workspace-api'
+import {modelChoice, reasoningLabel, type ChatSummary, type ExploreFilters, type PortalReviewReference} from '@/lib/workspace-api'
 import type {ApplicationForm, WorkspacePage} from '@/lib/use-workspace-navigation'
 import type {AssistantAvatar} from '@/lib/assistant-avatars'
 import type {HomeJourneyApplication} from '@/lib/home-journey'
@@ -43,7 +43,7 @@ type Props = {
   onOpenApplication: (applicationId: string, portalReview?:PortalReviewReference) => void
   onOpenResearch: (jobId: string) => boolean
   onOpenSettings?: () => boolean
-  onOpenCatalogue?: () => boolean
+  onOpenCatalogue?: (filters?: ExploreFilters) => boolean
   onOpenRecovery?: () => boolean
 }
 
@@ -244,8 +244,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
   }
 
   const language = currentLanguage()
-  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, onOpenForm, copyMessage})
-  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, onOpenForm, copyMessage}
+  const messageHandlers = useRef({action: w.action, onOpenResearch, onOpenApplication, onOpenForm, onOpenCatalogue, copyMessage})
+  messageHandlers.current = {action: w.action, onOpenResearch, onOpenApplication, onOpenForm, onOpenCatalogue, copyMessage}
   const messageList = useMemo(() => (
     w.chat?.messages.map((item, i, messages) => {
           if (item.role === 'ai' && item.local_change && item.local_change.proposal_message_id === item.id && i === messages.length - 1) {
@@ -280,6 +280,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
           const sentTime = messageTime(item.created_at)
           const form = item.role === 'ai' && offline && selected && item.application_form?.application_id === selectedId
             ? item.application_form : undefined
+          const filters = item.role === 'ai' && !item.review_history ? item.explore_filters : undefined
           const answerJobId = item.role === 'ai' ? item.research_job_id : undefined
           return <article className={`assistant-message ${item.role === 'human' ? 'assistant-message-user' : 'assistant-message-agent'}`} key={item.id || i}>
             <div className="assistant-message-body">
@@ -301,6 +302,12 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
                 : <p>{display}</p>}
               {item.role === 'ai' && <>
                 <AnswerCitations citations={item.citations}/>
+                {filters && onOpenCatalogue && <button type="button" className="outline-button"
+                  onClick={() => messageHandlers.current.onOpenCatalogue?.(filters)}>
+                  {filters.tab === 'scholarships'
+                    ? (language === 'en' ? 'View matching scholarships' : '查看匹配的奖学金')
+                    : (language === 'en' ? 'View matching programmes' : '查看匹配的项目')}
+                </button>}
                 {answerJobId && <button type="button" className="outline-button" onClick={() => messageHandlers.current.onOpenResearch(answerJobId)}>{t("打开此回复中的研究")}</button>}
                 {form && <button type="button" className="outline-button" disabled={targetBlocked}
                   onClick={() => messageHandlers.current.onOpenForm(form.application_id, form.kind)}>
@@ -325,7 +332,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
             </div>
           </article>
         })
-  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, Boolean(selected), offline, copyStatus, language])
+  ), [w.chat?.messages, w.chatId, w.documents, w.refresh, avatar, activeProposal, blocked, targetBlocked, selectedId, Boolean(selected), offline, copyStatus, language, Boolean(onOpenCatalogue)])
 
   return <>
     {open && compact && <button className="assistant-backdrop" onClick={closePanel} aria-label={t("关闭 {0} 助手", t(ASSISTANT_NAME))} tabIndex={-1}/>}

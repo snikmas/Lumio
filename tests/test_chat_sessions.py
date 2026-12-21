@@ -495,7 +495,8 @@ def test_offline_first_time_planning_question_offers_local_next_steps(tmp_path):
     assert [message["type"] for message in view["messages"]] == ["human", "ai", "human", "ai"]
     reply = view["messages"][-1]["data"]["content"]
     assert reply != greeting
-    assert "离线体验暂时无法回答" in reply
+    assert "离线演示" in reply and "暂时不用选国家" in reply
+    assert "你想学什么专业？" in reply
     assert "打开「大学」" in reply
     assert "按目标学位和学科筛选本地项目" in reply
     assert service.applications.list() == []

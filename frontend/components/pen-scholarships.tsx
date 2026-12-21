@@ -21,7 +21,7 @@ ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X
 import { useEffect,useMemo,useRef,useState } from 'react'
 import styles from './pen-explore.module.css'
 import {awardSource} from '@/lib/source-bookmarks'
-import {SaveSource} from './source-bookmarks'
+import {SaveSource, useSavedAwardLinkCount} from './source-bookmarks'
 import { AwardDestination, exchangeOnlyNotice, savingAwardNotice } from './scholarship-content'
 import {ScholarshipFundingDiscovery} from './scholarship-funding-discovery'
 
@@ -53,7 +53,7 @@ const processes = {
   unknown: ['Method unconfirmed', '申请方式未确认'],
 } as const
 
-export function PenScholarships({onFilters,items,entries,total,amountCount,view,update,countries,onOpen,saved,savedItems,onSaved,onTracker,onAsk,loading,updating,error,onRetry,pagination,intent}:{
+export function PenScholarships({onFilters,items,entries,total,amountCount,view,update,countries,onOpen,saved,savedItems,savedReady=true,onSaved,onTracker,onAsk,loading,updating,error,onRetry,pagination,intent}:{
   onFilters: (params: string) => void
   items: ExploreScholarship[]
   entries: Opportunity[]
@@ -65,6 +65,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   onOpen: (id: string, opener?: HTMLElement, award?: ExploreScholarship) => void
   saved: (id: string) => SavedItem | undefined
   savedItems: SavedItem[]
+  savedReady?: boolean
   onSaved: (item: Opportunity) => void
   onTracker: () => void
   onAsk?: () => void
@@ -81,11 +82,13 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   const [considerations, setConsiderations] = useState<string[]>([])
   const [windows, setWindows] = useState<number[]>([])
   const degrees = listOf(view.degree)
-  const inheritedLevels = [...new Set(degrees.flatMap(degree => degree === 'bachelor' ? ['bachelor']
+  const {awardSearch} = view
+  const inheritedLevels = awardSearch?.levels ?? [...new Set(degrees.flatMap(degree => degree === 'bachelor' ? ['bachelor']
     : degree === 'master' || degree === 'phd' ? ['postgraduate'] : []))]
   const [chosenLevels, chooseLevels] = useState<string[] | null>(null)
   const levelValues = chosenLevels ?? inheritedLevels
   function setLevelValues(values: string[]) {
+    if (awardSearch) update({awardSearch: {...awardSearch, levels: values, knownLevel: true}})
     chooseLevels(values)
     if (inheritedLevels.length) setIncludeProfileDegree(false)
   }
@@ -100,15 +103,16 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   const [includeInternationalFilter, setIncludeInternationalFilter] = useState(true)
   const profileLevel = relevant && includeProfileDegree && !levelValues.length && intent?.degree
     ? intent.degree === 'bachelor' ? 'bachelor' : 'postgraduate' : null
-  const international = relevant && includeInternationalFilter
-  const usingProfile = Boolean(profileLevel || international || (relevant && profileCountries && view.country === profileCountries))
-  const [sortMode, setSortMode] = useState<'deadline' | 'amount' | 'name'>('deadline')
+  const international = (awardSearch?.international || relevant) && includeInternationalFilter
+  const usingProfile = Boolean(profileLevel || (relevant && international) || (relevant && profileCountries && view.country === profileCountries))
+  const [sortMode, setSortMode] = useState<'match' | 'deadline' | 'amount' | 'name'>(awardSearch ? 'match' : 'deadline')
   const [activeId, setActiveId] = useState<string | null>(null)
   // Filters stay folded until the applicant requests them.
   const [panelOpen, setPanelOpen] = useState(false)
   const selectedPanel = useRef<HTMLElement>(null)
+  const [comparison, setComparison] = useState<ExploreScholarship | null>(null)
   const [advancedOpen, setAdvancedOpen] = useState(false)
-  const customDestination = useRef(false)
+  const customDestination = useRef(Boolean(awardSearch))
   const now = useCatalogueDay()
   const today = calendarDay(now)
   function callFor({item, opportunity, deadline}: ScholarshipRow) {
@@ -124,6 +128,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   const windowDays = windows.length ? Math.max(...windows) : 0
 
   useEffect(() => {
+    if (awardSearch) return
     try {
       setProfileEnabled(sessionStorage.getItem(profileDismissalKey) !== '1')
     } catch (error) {
@@ -134,6 +139,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   }, [])
 
   function chooseProfile(enabled: boolean) {
+    if (awardSearch) update({awardSearch: null})
     setProfileEnabled(enabled)
     if (enabled) {
       chooseLevels([])
@@ -158,20 +164,31 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   }, [profileCountries, view.country, update, relevant])
 
   const savedAwards = savedItems.filter(entry => entry.snapshot.kind === 'scholarship')
+  const savedLinks = useSavedAwardLinkCount()
+  const savedCount = savedReady && savedLinks !== null ? savedAwards.length + savedLinks : null
   const hasAmounts = amountCount !== undefined && amountCount > 0
   const sort = !hasAmounts && sortMode === 'amount' ? 'deadline' : sortMode
-  const params = new URLSearchParams({award_sort: sort})
+  const params = new URLSearchParams()
+  if (sort !== 'match') params.set('award_sort', sort)
   if (amount === 'stated') params.set('award_amount', 'true')
   if (considerations.length) params.set('award_method', considerations.join(','))
-  if (onlySaved) params.set('award_ids', savedAwards.map(entry => entry.snapshot.opportunity_id).join(',') || 'none')
+  if (onlySaved) {
+    params.set('award_ids', savedAwards.map(entry => entry.snapshot.opportunity_id).join(',') || 'none')
+    params.set('award_source_ids', 'all')
+  }
   if (levelValues.length) {
     params.set('award_level', levelValues.join(','))
-    if (chosenLevels) params.set('award_known_level', 'true')
+    if (chosenLevels || awardSearch?.knownLevel) params.set('award_known_level', 'true')
   } else if (profileLevel) params.set('award_level', profileLevel)
   if (international) params.set('award_international', 'true')
   if (windowDays) params.set('award_days', String(windowDays))
   const request = params.toString()
   const lastRequest = useRef(request)
+  const previousLinks = useRef(savedLinks)
+  useEffect(() => {
+    if (onlySaved && savedLinks !== null && previousLinks.current !== savedLinks) onRetry()
+    previousLinks.current = savedLinks
+  }, [onlySaved, savedLinks, onRetry])
   useEffect(() => {
     onFilters(request)
     if (lastRequest.current !== request) {
@@ -192,7 +209,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     customDestination.current = true
     chooseProfile(false)
     setAmount('any'); setConsiderations([]); setWindows([]); setOnlySaved(false); setLevelValues([])
-    update({scholarshipQuery: '', country: '', offset: 0, scrollY: 0})
+    update({scholarshipQuery: '', awardSearch: null, country: '', offset: 0, scrollY: 0})
   }
   const countryOptions = countries.slice().sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)))
   const levelOptions = [
@@ -205,7 +222,10 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     profileLevel ? {key: 'profile-level', label: copy(`Profile · ${levelLabel(profileLevel)}`, `个人资料 · ${levelLabel(profileLevel)}`),
       remove: () => setIncludeProfileDegree(false)} : null,
     international ? {key: 'international', label: copy('International applicants', '国际申请人'),
-      remove: () => setIncludeInternationalFilter(false)} : null,
+      remove: () => {
+        if (awardSearch) update({awardSearch: {...awardSearch, international: false}})
+        setIncludeInternationalFilter(false)
+      }} : null,
     ...levelValues.map(value => ({key: `level-${value}`, label: levelLabel(value),
       remove: () => setLevelValues(withValue(value, levelValues))})),
     ...countryValues.map(value => ({key: `country-${value}`, label: countryLabel(value),
@@ -215,7 +235,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     ...windows.map(days => ({key: `window-${days}`, label: copy(`Closing in ${days} days`, `${days} 天内截止`),
       remove: () => setWindows(windows.filter(value => value !== days))})),
     amount === 'stated' ? {key: 'amount', label: amountFilter, remove: () => setAmount('any')} : null,
-    onlySaved ? {key: 'saved', label: copy(`Tracked (${savedAwards.length})`, `已跟踪（${savedAwards.length}）`), remove: () => setOnlySaved(false)} : null,
+    onlySaved ? {key: 'saved', label: copy('Saved only', '仅看已收藏'), remove: () => setOnlySaved(false)} : null,
     view.scholarshipQuery ? {key: 'query', label: `“${view.scholarshipQuery}”`,
       remove: () => update({scholarshipQuery: '', offset: 0, scrollY: 0})} : null,
   ].filter((chip): chip is Chip => Boolean(chip))
@@ -303,6 +323,14 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
           }}><PublicName record={item}/></button>
         <p className={styles.provider}>{item.university_name || (!providerCountry && copy('Provider not recorded', '未记录提供方'))}{item.university_name && providerCountry && ' · '}{providerCountry && <span className={styles.countryName}>{countryLabel(providerCountry)}</span>}</p>
         {item.destination_is_external && <p className={styles.provider}>{copy('External study destination', '校外就读目的地')}: {item.country ? countryLabel(item.country) : copy('Not verified', '尚未核实')}</p>}
+        {item.reviewed_programme && <div className={styles.provider}>
+          {copy(item.reviewed_programme.name, item.reviewed_programme.name_zh || item.reviewed_programme.name)} · {item.reviewed_programme.intake}
+          {!closed && !item.applicant_scope && !item.destination_is_external && item.closes_on && <>
+            {' · '}<button type="button" className={styles.saveText}
+              aria-label={copy(`Compare costs for ${publicName(item)}`, `比较费用 · ${publicName(item)}`)}
+              onClick={() => setComparison(item)}>{copy('Compare costs', '比较费用')}</button>
+          </>}
+        </div>}
         {tags.length > 0 && <ul className={styles.tags}>
           {tags.map(tag => <li key={tag} className={styles.tag} data-kind={tag === closed ? 'closed' : undefined}>{tag}</li>)}
         </ul>}
@@ -411,6 +439,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     <h1 id="explore-scholarships-heading" className="sr-only">{copy('Scholarships', '奖学金')}</h1>
 
     <ScholarshipFundingDiscovery countries={countryValues} entries={entries} intent={intent}
+      comparison={comparison ? {item: comparison, dismiss: () => setComparison(null)} : undefined}
       initialDegree={degrees.length === 1 && inheritedLevels.length ? degrees[0] : undefined}
       initialSubject={/^(?:cs|computer science|计算机科学)$/i.test(view.query.trim()) ? view.query : undefined}/>
 
@@ -500,9 +529,9 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
                 : copy('0 awards with comparable amounts. Check the descriptions for stipends and fee waivers.', '0 项奖学金可按金额比较。津贴和学费减免请查看奖项说明。')}</p>}
 
               <label className={styles.choice} data-checked={onlySaved}>
-                <input type="checkbox" checked={onlySaved} onChange={() => setOnlySaved(value => !value)}/>
+                <input type="checkbox" disabled={savedCount === null && !onlySaved} checked={onlySaved} onChange={() => setOnlySaved(value => !value)}/>
                 <span className={styles.box} aria-hidden="true">{onlySaved ? <Check size={10}/> : null}</span>
-                <span className={styles.choiceLabel}>{copy(`Tracked awards only (${savedAwards.length})`, `仅看已跟踪的奖项（${savedAwards.length}）`)}</span>
+                <span className={styles.choiceLabel}>{copy('Saved awards and links only', '仅看已收藏的奖项和链接')}{savedCount !== null && copy(` (${savedCount})`, `（${savedCount}）`)}</span>
               </label>
             </div>
           </details>
@@ -510,7 +539,9 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
           <div className={styles.rule} aria-hidden="true"/>
           {international ? <div className={styles.originBlock}>
             <img className={styles.originArt} src="/workspace/art/reader-fit.webp" alt="" aria-hidden="true"/>
-            <p className={styles.originNote}>{copy('Profile defaults hide domestic-only awards and those marked as unlisted for international students. Switch to All awards to widen the search.', '默认隐藏仅限本地学生或标为未列明国际生资格的奖学金。选择“全部奖项”可扩大范围。')}</p>
+            <p className={styles.originNote}>{awardSearch
+              ? copy('Remove the international applicant filter to include awards with domestic restrictions.', '移除国际申请人筛选条件，即可查看有本地身份限制的奖学金。')
+              : copy('Profile defaults hide domestic-only awards and those marked as unlisted for international students. Switch to All awards to widen the search.', '默认隐藏仅限本地学生或标为未列明国际生资格的奖学金。选择“全部奖项”可扩大范围。')}</p>
           </div> : null}
           {onAsk ? <button className={styles.railAsk} onClick={onAsk}>
             <Sparkles size={14} aria-hidden="true"/>{copy('Ask Wren about funding', '让 Wren 帮你找资助')}
@@ -539,6 +570,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
             {total > 0 && <><PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>
             <label className={styles.sort}>
               <select aria-label={copy('Sort awards', '奖学金排序')} value={sort} onChange={event => setSortMode(event.target.value as typeof sortMode)}>
+                <option value="match">{copy('Best match', '最佳匹配')}</option>
                 <option value="deadline">{copy('Deadline first', '按截止日期')}</option>
                 {hasAmounts && <option value="amount">{copy('Amount by currency and period', '按币种、周期和金额')}</option>}
                 <option value="name">{copy('A – Z', '按名称')}</option>
@@ -571,7 +603,11 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
         </div>}
 
         {!loading && !error && !rows.length && <div className={styles.state}>
-          <p>{cleared
+          <p>{onlySaved && savedCount === 0
+            ? copy('Save an award or link to find it here.', '收藏奖项或链接后即可在这里查看。')
+            : onlySaved && savedCount
+            ? copy('No saved awards match these filters. You can still open the original links in Saved.', '已收藏的奖项中没有匹配项。可在收藏页查看原始链接。')
+            : cleared
             ? copy('No awards are indexed yet. Check the source of an award you already know.', '暂时还没有收录奖学金。可以先核对已知奖项的官方来源。')
             : copy('No award matches these filters yet.', '还没有符合这些筛选条件的奖学金。')}</p>
           {levelValues.length > 0 && <button onClick={() => setLevelValues([])}>{copy('Clear level filter', '清除学位筛选')}</button>}

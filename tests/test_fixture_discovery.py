@@ -6,6 +6,7 @@ import pytest
 from test_catalogue_memory_tools import runtime, tool_result
 
 from study_abroad.agent.models import SubscriptionChatModel
+from study_abroad.application import catalogue_explore
 from study_abroad.application.browser import BrowserWorkspace
 from study_abroad.application.discovery import DiscoveryService
 
@@ -123,6 +124,8 @@ def test_subscription_adapter_supplies_nested_schema_and_executes_directory_requ
     rt.model = SubscriptionChatModel(client=client)
     done = rt.send(rt.create()["session_id"], "Find bachelor courses in China", reply_language="en")
     assert len(client.calls) == 2 and tool_result(done)["ok"]
+    handoff = done["messages"][-1]["data"]["additional_kwargs"]["explore_filters"]
+    assert handoff["country"] == "China" and handoff["degree"] == "bachelor"
     schema = next(
         tool["function"]["parameters"]
         for tool in client.calls[0]["payload"]["tools"]
@@ -144,3 +147,156 @@ def test_subscription_adapter_supplies_nested_schema_and_executes_directory_requ
     assert "authorize reads, not research, saving or starting" in prompt
     assert nested["additionalProperties"] is False
     assert rt.applications.list() == []
+
+
+def _turn(rt, chat, text, language):
+    rt.send(chat, text, reply_language=language)
+    return BrowserWorkspace(rt).chat_view(chat)["messages"][-1]
+
+
+@pytest.mark.parametrize(
+    "language,destination,degree,yes,no",
+    [
+        ("en", "China", "bachelor’s", "yes", "no, thanks"),
+        ("zh-CN", "中国", "读本科", "好的", "不用了"),
+    ],
+)
+def test_yes_answers_only_the_pending_award_question(
+    tmp_path, language, destination, degree, yes, no
+):
+    rt = runtime(tmp_path)
+    chat = rt.create()["session_id"]
+    assert "explore_filters" not in _turn(rt, chat, yes, language)
+    _turn(rt, chat, destination, language)
+    _turn(rt, chat, degree, language)
+    awards = _turn(rt, chat, yes, language)
+    assert awards["explore_filters"] == {
+        "tab": "scholarships",
+        "query": "",
+        "country": "China",
+        "degree": "bachelor",
+        "language": "",
+        "subject": "",
+        "award_levels": ["bachelor"],
+        "award_international": False,
+    }
+    assert "Elite" in awards["text"] and "2027-05-20" in awards["text"]
+    assert "explore_filters" not in _turn(rt, chat, yes, language)
+    other = rt.create()["session_id"]
+    _turn(rt, other, destination, language)
+    _turn(rt, other, degree, language)
+    declined = _turn(rt, other, no, language)
+    assert declined["explore_filters"]["tab"] == "universities"
+    assert "Elite" not in declined["text"]
+    assert "scholarships?" not in declined["text"] and "奖学金吗" not in declined["text"]
+    assert rt.applications.list() == []
+
+
+@pytest.mark.parametrize(
+    "language,goal,change_degree,change_subject",
+    [
+        (
+            "en",
+            "Find English-taught CS bachelor's degrees in China with scholarships. "
+            "I can pay CNY 30,000/year.",
+            "Actually, a master's instead.",
+            "Change my subject to Data Science.",
+        ),
+        (
+            "zh-CN",
+            "我想去中国读英语授课的计算机本科，需要奖学金，每年预算三万元（3万元）。",
+            "改成硕士",
+            "换成数据科学专业",
+        ),
+    ],
+)
+def test_compound_search_keeps_hard_filters_and_rechecks_funding(
+    tmp_path, language, goal, change_degree, change_subject
+):
+    rt = runtime(tmp_path)
+    chat = rt.create()["session_id"]
+    result = _turn(rt, chat, goal, language)
+    filters = result["explore_filters"]
+    assert filters == {
+        "tab": "universities",
+        "country": "China",
+        "query": "",
+        "degree": "bachelor",
+        "subject": "Computer Science",
+        "language": "english",
+        "award_levels": [],
+        "award_international": False,
+    }
+    expected = catalogue_explore.explore(
+        DiscoveryService(BrowserWorkspace(rt)),
+        tab="universities",
+        country="China",
+        degree="bachelor",
+        language="english",
+        subject="Computer Science",
+        limit=3,
+    )
+    assert tool_result(rt.view(chat))["data"]["items"] == expected["items"]
+    assert all(
+        part in result["text"]
+        for part in (
+            "30,000",
+            "37,100",
+            "11,200",
+            "7,100",
+            "31,800",
+            "6,800",
+            "1,800",
+            "2027-04-20",
+            "2027-05-31",
+            "2027-05-20",
+            "Asia/Shanghai",
+            "CSCA",
+            "2026-12-17",
+        )
+    )
+    citations = {entry["url"] for entry in result["citations"]}
+    for group in expected["items"][:2]:
+        row = group["matching_programmes"][0]
+        for url in [row["source_url"], row["url"], row["tuition_waiver"]["award_url"]]:
+            assert url in citations and url in result["text"]
+    master = _turn(rt, chat, change_degree, language)
+    assert master["explore_filters"] == {**filters, "degree": "master"}
+    assert "Elite" not in master["text"] and "37,100" not in master["text"]
+    assert "30,000" in master["text"]
+    changed = _turn(rt, chat, change_subject, language)
+    assert changed["explore_filters"] == {**filters, "degree": "master", "subject": "Data Science"}
+    assert "Elite" not in changed["text"] and "37,100" not in changed["text"]
+    assert "30,000" in changed["text"]
+    assert rt.applications.list() == []
+    assert DiscoveryService(BrowserWorkspace(rt)).saved_catalogue() == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "English-taught CS in China, not bachelor’s",
+        "不要中国的计算机本科",
+        "yes",
+        "好的",
+    ],
+)
+def test_negation_or_unprompted_yes_does_not_silently_search(tmp_path, text):
+    rt = runtime(tmp_path)
+    view = rt.send(rt.create()["session_id"], text)
+    assert [message["type"] for message in view["messages"]] == ["human", "ai"]
+    assert "explore_filters" not in view["messages"][-1]["data"]["additional_kwargs"]
+
+
+def test_partial_request_then_destination_preserves_subject_and_period_limits(tmp_path):
+    rt = runtime(tmp_path)
+    chat = rt.create()["session_id"]
+    first = _turn(rt, chat, "Find English-taught Computer Science bachelor's scholarships", "en")
+    assert "Which country" in first["text"] and "explore_filters" not in first
+    second = _turn(rt, chat, "China, CNY 3000 per month", "en")
+    assert second["explore_filters"]["language"] == "english"
+    assert second["explore_filters"]["subject"] == "Computer Science"
+    assert "3,000/year" not in second["text"] and "exceeds your budget" not in second["text"]
+    changed = _turn(rt, chat, "Actually, 2029 intake", "en")
+    assert "2029" in changed["text"] and "Elite" not in changed["text"]
+    assert "37,100" not in changed["text"]

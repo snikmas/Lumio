@@ -5,13 +5,19 @@ from uuid import NAMESPACE_URL, uuid5
 
 from pydantic import BaseModel, Field, HttpUrl
 
+from study_abroad.domain.catalogue_views import TuitionWaiverView
 from study_abroad.domain.json_data import JsonObject
+from study_abroad.infrastructure.sources.scholarship_directory import ReviewedProgrammeScope
 
 
 class ListingSource(BaseModel):
     name: str | None = None
     title: str | None = None
     source_url: HttpUrl | None = None
+    url: HttpUrl | None = None
+    intake: str | None = None
+    tuition_waiver: TuitionWaiverView | None = None
+    reviewed_programme: ReviewedProgrammeScope | None = None
     checked_on: str | None = None
     source_scope: str | None = None
     scope_note: str | None = None
@@ -36,6 +42,34 @@ def listing_citation(*, title: str, url: str, checked_on: str | None, scope: str
     }
 
 
+def linked_sources(listing: ListingSource) -> list[JsonObject]:
+    if (offer := listing.tuition_waiver) and listing.url and listing.name:
+        return [
+            listing_citation(
+                title=listing.name,
+                url=str(listing.url),
+                checked_on=listing.checked_on,
+                scope=listing.source_scope or "Programme guide.",
+            ),
+            listing_citation(
+                title=offer["award"],
+                url=offer["award_url"],
+                checked_on=listing.checked_on,
+                scope=f"{listing.name} · {listing.intake}. Conditional tuition waiver.",
+            ),
+        ]
+    if programme := listing.reviewed_programme:
+        return [
+            listing_citation(
+                title=programme.name,
+                url=str(programme.url),
+                checked_on=listing.checked_on,
+                scope=listing.scope_note or programme.intake,
+            )
+        ]
+    return []
+
+
 def explore_citations(result: JsonObject) -> list[JsonObject]:
     page = DirectoryPage.model_validate(result)
     listings: Sequence[ListingSource] = [
@@ -55,4 +89,6 @@ def explore_citations(result: JsonObject) -> list[JsonObject]:
                 or listing.scope_note
                 or "Applicability not established.",
             )
+        for link in linked_sources(listing):
+            sources.setdefault((str(link["url"]), listing.checked_on), link)
     return list(sources.values())

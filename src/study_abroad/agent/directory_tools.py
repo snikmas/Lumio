@@ -9,14 +9,22 @@ from pydantic import Field
 
 from study_abroad.agent.chat import ChatError
 from study_abroad.agent.contracts import JsonObject
-from study_abroad.agent.directory_citations import explore_citations, listing_citation
+from study_abroad.agent.directory_citations import (
+    ListingSource,
+    explore_citations,
+    linked_sources,
+    listing_citation,
+)
 from study_abroad.agent.preference_tools import Arguments, trusted_context
 from study_abroad.agent.tool_support import make_tool
 from study_abroad.application import catalogue_explore
 from study_abroad.application.award_filters import AwardFilters, Process
 from study_abroad.application.browser import safe_failure
+from study_abroad.application.catalogue_matching import COUNTRIES, country_key
 from study_abroad.application.discovery import DiscoveryService
 from study_abroad.application.prepared_programme import prepared_programme
+from study_abroad.application.programme_filters import filter_values
+from study_abroad.application.support_views import ChatExploreFilters
 from study_abroad.application.undergraduate_programmes import reviewed_bachelor
 from study_abroad.domain.json_data import json_object
 from study_abroad.infrastructure.sources.programme_directory import (
@@ -74,6 +82,36 @@ class DirectoryQuery(Arguments):
     award_ids: list[UUID] | None = Field(default=None, max_length=100)
     award_sort: Literal["name", "deadline", "amount"] | None = None
 
+    def browser_filters(self) -> ChatExploreFilters | None:
+        """Only offer a handoff when the browser can reproduce the whole search."""
+        if (
+            self.university_id
+            or self.offset
+            or self.programme_offset
+            or self.award_methods
+            or self.award_days
+            or self.award_amount
+            or self.award_known_level
+            or self.award_ids is not None
+            or self.award_sort
+            or (self.tab == "scholarships" and (self.languages or self.subjects))
+            or (self.tab == "universities" and (self.award_levels or self.award_international))
+        ):
+            return None
+        countries = list(dict.fromkeys(country_key(c) for c in filter_values(self.country)))
+        if any(country not in COUNTRIES for country in countries):
+            return None
+        return {
+            "tab": self.tab,
+            "query": self.query,
+            "country": ",".join(COUNTRIES[c][0] for c in countries),
+            "degree": ",".join(self.degrees),
+            "language": ",".join(self.languages),
+            "subject": "|".join(self.subjects),
+            "award_levels": self.award_levels,
+            "award_international": self.award_international,
+        }
+
 
 class ExploreArguments(Arguments):
     request: DirectoryQuery
@@ -120,7 +158,7 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                     saved=frozenset(str(key) for key in request.award_ids)
                     if request.award_ids is not None
                     else None,
-                    sort=request.award_sort or "name",
+                    sort=request.award_sort,
                 )
                 if request.tab == "scholarships"
                 and any(
@@ -146,7 +184,9 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                         if request.offset + request.limit < result["total"]
                         else None,
                         "programme_page_size": catalogue_explore.PROGRAMME_PREVIEW_LIMIT,
+                        "as_of": discovery.clock().date().isoformat(),
                         "catalogue_coverage": result["coverage"],
+                        "explore_filters": request.browser_filters(),
                         "answer_sources": explore_citations(json_object(result)),
                         "coverage": COVERAGE,
                     },
@@ -255,7 +295,8 @@ def build_directory_tools(discovery: DiscoveryService) -> list[BaseTool]:
                                 ),
                             )
                             for source in sources
-                        ],
+                        ]
+                        + linked_sources(ListingSource.model_validate(records[0])),
                         "checked_on": checked_on,
                         "coverage": COVERAGE,
                     },

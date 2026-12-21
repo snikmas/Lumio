@@ -13,11 +13,13 @@ from study_abroad.domain.json_data import JsonObject, json_object
 from study_abroad.domain.models import DomainModel, NonEmptyText
 from study_abroad.infrastructure.sources.catalogue_data import identity
 from study_abroad.infrastructure.sources.programme_directory import check_official_urls
+from study_abroad.infrastructure.sources.reviewed_undergraduate import reviewed_bachelor
 from study_abroad.infrastructure.sources.scholarship_directory import (
     DIRECTORY_HOSTS,
     ListedScholarship,
     ScholarshipDirectory,
     read_scholarship_directory,
+    reviewed_award_scope,
 )
 
 DATA_PATH = Path(__file__).with_name("data") / "scholarship_details.json"
@@ -125,12 +127,14 @@ def validated_details(
     if not path.exists():
         return ()
     rows = _university_index(path, path.stat().st_mtime_ns).get(profile.university_id, ())
-    if not rows:
-        return ()
     directory = read_scholarship_directory(profile)
     listed = (
         {(row.title, row.url, row.source_url): row for row in directory.awards} if directory else {}
     )
+    if path == DATA_PATH:
+        reviewed = _reviewed_detail(profile, directory)
+        if reviewed is not None:
+            rows = tuple(row for row in rows if row.title != reviewed.title) + (reviewed,)
     for row in rows:
         if (row.title, row.url, row.source_url) not in listed:
             raise ValueError("Scholarship detail must match an award in its university directory")
@@ -154,6 +158,60 @@ def validated_details(
             exact_hosts=DIRECTORY_HOSTS.get(row.university_id, frozenset()),
         )
     return rows
+
+
+def _reviewed_detail(
+    profile: UniversityProfile, directory: ScholarshipDirectory | None
+) -> ScholarshipDetail | None:
+    route = reviewed_bachelor(profile.university_id)
+    if route is None or directory is None:
+        return None
+    offer = route["tuition_waiver"]
+    listing = next(row for row in directory.awards if row.title == offer["award"])
+    facts: dict[str, JsonValue] = {
+        "scope": {
+            "programme": route["name"],
+            "qualification": "bachelor",
+            "intake": route["intake"],
+            "teaching_language": "English",
+            "programme_url": route["url"],
+        },
+        "benefit": "Conditional full tuition waiver; living costs and other fees remain payable.",
+        "benefit_zh": "有条件免除全额学费；生活费及其他费用仍需自付。",
+        "scope_note_zh": (
+            f"面向 {route['intake']} 学年 {route['name_zh']} 本科国际申请者。"
+            "仅核对所列学费减免档次；申请资格、评选及续期条件须进一步确认。"
+            "生活费及其他费用仍需自付。"
+        ),
+        "application_deadline_iso": offer["award_close"],
+        "published_terms": offer["terms"],
+        "published_terms_zh": offer["terms_zh"],
+        "requirements": offer["next_check"],
+        "requirements_zh": offer["next_check_zh"],
+    }
+    return ScholarshipDetail(
+        university_id=directory.university_id,
+        title=listing.title,
+        url=listing.url,
+        source_url=listing.source_url,
+        checked_on=date.fromisoformat(route["checked_on"]),
+        published_title_years=[],
+        call_status="published_deadline_not_passed_open_status_not_independently_confirmed",
+        scope_note=reviewed_award_scope(route),
+        scholarship_family_key=f"international-cs-bachelor-{route['intake']}",
+        reviewed_facts=facts,
+        provenance=[
+            ScholarshipProvenance(
+                url=listing.url,
+                source_url=listing.source_url,
+                checked_on=date.fromisoformat(route["checked_on"]),
+                evidence_kind="official_page_reader_reviewed",
+                evidence_quote="Maintainer paraphrase from the reviewed bachelor route: "
+                + offer["terms"],
+                facts=facts,
+            )
+        ],
+    )
 
 
 def scholarship_closing(

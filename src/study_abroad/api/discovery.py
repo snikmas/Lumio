@@ -37,6 +37,7 @@ from study_abroad.application.source_bookmarks import (
     change_source,
     keep_source,
     list_bookmarks,
+    saved_award_sources,
     source_counts,
 )
 from study_abroad.domain.discovery import AwardProvider, BenefitType, FundingState
@@ -186,8 +187,17 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
         award_ids: str | None = Query(
             None, max_length=4096, pattern=r"^(none|[a-f0-9-]{36}(,[a-f0-9-]{36})*)$"
         ),
+        award_source_ids: Literal["all", "none"] | None = None,
         award_sort: Literal["name", "deadline", "amount"] | None = None,
     ) -> JSONResponse:
+        sources = None
+        if award_source_ids is not None and tab == "scholarships":
+            try:
+                sources = (
+                    saved_award_sources(workspace) if award_source_ids == "all" else frozenset()
+                )
+            except ApplicationStorageError as error:
+                return result_response(safe_failure(error))
         return JSONResponse(
             jsonable_encoder(
                 {
@@ -216,7 +226,8 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
                             stated_amount=award_amount,
                             international=award_international,
                             saved=frozenset(award_ids.split(",")) if award_ids else None,
-                            sort=award_sort or "name",
+                            saved_sources=sources,
+                            sort=award_sort,
                         )
                         if any(
                             (
@@ -227,6 +238,7 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
                                 award_amount,
                                 award_international,
                                 award_ids,
+                                award_source_ids,
                                 award_sort,
                             )
                         )

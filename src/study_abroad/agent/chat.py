@@ -24,7 +24,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Checkpointer
 
-from study_abroad.agent.answer_citations import answer_citations
+from study_abroad.agent.answer_citations import DirectoryAnswerResult, answer_citations
 from study_abroad.agent.chat_context import ContextOverflow, project_context
 from study_abroad.agent.chat_prompts import CHINESE_REPLY_INSTRUCTIONS as CHINESE_REPLY_INSTRUCTIONS
 from study_abroad.agent.chat_prompts import SYSTEM_PROMPT as SYSTEM_PROMPT
@@ -193,6 +193,17 @@ def build_chat_graph(
             default=0,
         )
         for index, message in enumerate(messages):
+            if (
+                fixture_commands
+                and index < current_turn_start
+                and isinstance(message, ToolMessage)
+                and message.name == "explore_catalogue"
+            ):
+                # Offline follow-ups re-read the catalogue. Keep the conversation and
+                # the original checkpoint without crowding out turns with old pages.
+                message = message.model_copy(
+                    update={"content": '{"historical_directory_page_omitted":true}'}
+                )
             if isinstance(message, ToolMessage) and message.name == PORTAL_REVIEW_TOOL:
                 update: dict[str, object] = {"artifact": None}
                 if index < current_turn_start:
@@ -339,6 +350,11 @@ def build_chat_graph(
             # Store host provenance on the answer. Model metadata and URLs written in
             # its prose have no authority to add or replace a source.
             meta = {**reply.additional_kwargs, "citations": answer_citations(projection.messages)}
+            last = projection.messages[-1]
+            if isinstance(last, ToolMessage) and last.name == "explore_catalogue":
+                directory = DirectoryAnswerResult.model_validate_json(message_text(last))
+                if directory.ok and directory.data and directory.data.explore_filters:
+                    meta["explore_filters"] = directory.data.explore_filters
             if isinstance(messages[-1], ToolMessage) and messages[-1].name == "research_job":
                 outcome = json.loads(message_text(messages[-1]))
                 if outcome.get("ok") and (job_id := outcome["data"].get("job_id")):

@@ -1,6 +1,7 @@
 'use client'
 
 import {useSyncExternalStore} from 'react'
+import type {ExploreFilters} from './workspace-api'
 
 type CatalogueView = 'explore' | 'saved'
 export type ExploreTab = 'universities' | 'scholarships'
@@ -10,6 +11,7 @@ export type CatalogueViewState = Readonly<{
   tab: ExploreTab
   savedKind: SavedKind
   scholarshipQuery: string
+  awardSearch: {levels: string[]; international: boolean; knownLevel: boolean} | null
   offset: number
   programmeOffset: number
   limit: number
@@ -37,6 +39,7 @@ const exploreDefaults: CatalogueViewState = {
   tab: 'universities',
   savedKind: 'all',
   scholarshipQuery: '',
+  awardSearch: null,
   offset: 0,
   programmeOffset: 0,
   limit: DEFAULT_RESULT_PAGE_SIZE,
@@ -75,6 +78,13 @@ function restoreView(defaults: CatalogueViewState, raw: string | null): Catalogu
   for (const key of selectionKeys) {
     const value = stored[key]
     if (typeof value === 'string') view[key] = value
+  }
+  const search = stored.awardSearch
+  if (search && typeof search === 'object' && 'levels' in search && Array.isArray(search.levels)
+    && search.levels.length <= 2 && search.levels.every(level => level === 'bachelor' || level === 'postgraduate')
+    && 'international' in search && typeof search.international === 'boolean'
+    && 'knownLevel' in search && typeof search.knownLevel === 'boolean') {
+    view.awardSearch = {levels: search.levels, international: search.international, knownLevel: search.knownLevel}
   }
   if (stored.tab === 'scholarships') view.tab = stored.tab
   if (stored.savedKind === 'programme' || stored.savedKind === 'scholarship') view.savedKind = stored.savedKind
@@ -162,6 +172,9 @@ export function createCatalogueViewStore(
   function update(patch: Partial<CatalogueViewState>, navigation: 'replace' | 'open' | 'back' = 'replace') {
     const current = getSnapshot()
     const next = {...current, ...patch}
+    if (patch.degree !== undefined && patch.degree !== current.degree && patch.awardSearch === undefined) {
+      next.awardSearch = null
+    }
     if (typeof window !== 'undefined' && window.location?.hash.slice(1).split('/')[0] === name
       && ['tab', ...selectionKeys].some(key => key in patch)) {
       const {history, location} = window
@@ -203,6 +216,22 @@ export function useCatalogueViewState(name: CatalogueView) {
   const store = stores[name]
   const view = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot)
   return [view, store.update] as const
+}
+
+export function assistantCatalogueView(filters: ExploreFilters): CatalogueViewState {
+  return {
+    ...exploreDefaults,
+    tab: filters.tab,
+    country: filters.country,
+    degree: filters.degree,
+    language: filters.language,
+    subject: filters.subject,
+    query: filters.tab === 'universities' ? filters.query : '',
+    scholarshipQuery: filters.tab === 'scholarships' ? filters.query : '',
+    awardSearch: filters.tab === 'scholarships'
+      ? {levels: filters.award_levels, international: filters.award_international, knownLevel: false}
+      : null,
+  }
 }
 
 export function startUniversityBrowse() {

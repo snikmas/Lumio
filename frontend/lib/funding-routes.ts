@@ -3,6 +3,7 @@ import {calendarDay} from './calendar-day'
 import {sourceCalendarDay, cataloguePassed, compareCatalogueDates, type SourceDate} from './catalogue-clock'
 import {z} from 'zod/v4'
 import type {Opportunity} from './catalogue'
+import type {ExploreScholarship} from './explore-catalogue'
 import {publicHttps, scholarshipCallState, type ScholarshipDetail} from './catalogue-content'
 import {additionalProgrammes, annualTuition, applicationWindow, type UniversityCard} from './explore-university-filters'
 import {awardLevel} from './profile-intent'
@@ -48,7 +49,7 @@ export type Route = z.infer<typeof routeSchema>
 export type ReviewedFees = ResponseOf<typeof ReviewedFeesSchema>
 // Only current listings can offer fee shortcuts. A saved version keeps the
 // original source text and the amounts the applicant explicitly included.
-type ListedRoute = Route & {fees?: ReviewedFees}
+export type ListedRoute = Route & {fees?: ReviewedFees}
 const leadSnapshotSchema = z.object({
   route: routeSchema, award: awardSchema.nullable(), estimate: estimateSchema,
   intake: z.string().max(80), note: z.string().max(240),
@@ -164,6 +165,16 @@ export function routeChoices(cards: UniversityCard[], entries: Opportunity[], de
   return [...new Map(result.map(item => [item.id, item])).values()]
 }
 
+export function reviewedAwardRoute(routes: Route[], item: ExploreScholarship) {
+  const course = item.reviewed_programme
+  if (!course || item.applicant_scope || item.destination_is_external || !item.closes_on) return
+  const matches = routes.filter(route =>
+    route.universityId === item.university_id && route.title === course.name && route.level === course.qualification &&
+    route.intake === course.intake && route.url === course.url && route.review?.awardUrl === item.url &&
+    route.linked.some(award => award.url === item.url && award.title === item.title && award.deadline === item.closes_on))
+  return matches.length === 1 ? matches[0] : undefined
+}
+
 function degreeConflict(title: string, degree: string) {
   const master = /\b(?:master(?:['’]?s)?|msc|mres|mphil|mba)\b|硕士/i.test(title)
   const doctorate = /\b(?:ph\.?\s?d|doctoral|doctorate)\b|博士(?:生|研究生|项目|学位|奖学金)/i.test(title)
@@ -193,9 +204,9 @@ export function directoryAwards(route: Route, directory: Directory, today: strin
   }
   const matches = new Map(route.linked.map(award => [identity(award), award]))
   for (const row of directory.awards) {
-    // The school's general award page also covers other tiers and degree levels.
-    // Keep the exact programme tier, including its earlier closing date.
-    if (route.review?.awardUrl === row.url) continue
+    // Programme-specific awards enter via route.linked only. Directory entries
+    // cannot extend them to another course or restore them after closing.
+    if (row.reviewed_programme || route.review?.awardUrl === row.url) continue
     const id = identity(row)
     const detail = details.get(detailKey(row))
     const facts = detail?.reviewed_facts

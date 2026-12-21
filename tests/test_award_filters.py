@@ -63,7 +63,11 @@ def test_only_selected_award_sources_are_loaded(monkeypatch: MonkeyPatch) -> Non
         data = explore(
             service, tab="scholarships", country="China", query="Harbin Institute of Technology"
         )
-        assert data["total"] == 1
+        assert data["total"] == 2
+        assert {row["title"] for row in data["items"]} == {
+            "HIT International Students Scholarship",
+            "HIT International Students Scholarship · Elite",
+        }
         assert load.call_count == 1
         assert data["items"][0]["university_name"] == "Harbin Institute of Technology"
 

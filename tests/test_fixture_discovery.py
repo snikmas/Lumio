@@ -345,3 +345,158 @@ def test_budget_conclusion_requires_every_lower_estimate_to_exceed_budget(estima
     goal = StudyGoal(budget=30000, funding=True)
     assert "over budget" not in funding_decision(goal, estimates, True)
     assert "超出预算" not in funding_decision(goal, estimates, False)
+
+
+@pytest.mark.parametrize(
+    "language,question,name,country,degree",
+    [
+        ("en", "I want to apply to Harvard.", "Harvard University", "United States", "bachelor"),
+        (
+            "en",
+            "I know I want to go to Harbin Institute of Technology. What should I check first?",
+            "Harbin Institute of Technology",
+            "China",
+            "master",
+        ),
+        ("zh-CN", "我想申请哈佛大学。", "Harvard University", "United States", "本科"),
+        ("zh-CN", "我想申请哈工大。", "Harbin Institute of Technology", "China", "硕士"),
+    ],
+)
+def test_named_university_is_read_only_and_preserved_through_refinements(
+    tmp_path, language, question, name, country, degree
+):
+    rt = runtime(tmp_path)
+    chat = rt.create()["session_id"]
+    first = _turn(rt, chat, question, language)
+    filters = first["explore_filters"]
+    assert filters["country"] == country and filters["query"] == name
+    assert filters["degree"] == filters["subject"] == filters["language"] == ""
+    assert ("Which degree" if language == "en" else "你想读") in first["text"].splitlines()[1]
+    assert first["citations"] and "https://" in first["text"]
+    second = _turn(rt, chat, degree, language)
+    assert second["explore_filters"]["query"] == name
+    year_question = "Which year" if language == "en" else "哪一年入学"
+    assert year_question in second["text"].splitlines()[1]
+    third = _turn(rt, chat, "2027", language)
+    assert third["explore_filters"] == second["explore_filters"]
+    assert "2027" in third["text"] and year_question not in third["text"]
+    assert rt.applications.list() == []
+    assert DiscoveryService(BrowserWorkspace(rt)).saved_catalogue() == []
+    assert {
+        item["data"]["name"] for item in rt.view(chat)["messages"] if item["type"] == "tool"
+    } == {"explore_catalogue"}
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "I want to apply to Harvard and HIT.",
+        "I graduated from Harvard and want to apply to HIT for a master’s.",
+        "我毕业于哈佛大学，想申请哈工大的硕士。",
+        "I want to apply to Harvard in Canada.",
+        "我想申请中国石油大学。",
+        "我想申请哈佛大学或哈工大。",
+    ],
+)
+def test_ambiguous_school_or_country_needs_an_explicit_choice(tmp_path, text):
+    rt = runtime(tmp_path)
+    chat = rt.create()["session_id"]
+    answer = _turn(rt, chat, text, "en")
+    assert "full name" in answer["text"] and "explore_filters" not in answer
+    assert not any(item["type"] == "tool" for item in rt.view(chat)["messages"])
+    resolved = discovery_goal([HumanMessage(content="Harvard University, United States")])
+    assert resolved and resolved.query().query == "Harvard University"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "status Harvard University",
+        "/save HIT",
+        "I hit my budget.",
+        "Tell me about the weather at Harvard.",
+        "I do not want to study at Harvard.",
+        "I don't want to apply to Harvard.",
+    ],
+)
+def test_named_school_does_not_capture_commands_or_unrelated_mentions(text):
+    assert discovery_goal([HumanMessage(content=text)]) is None
+
+
+def test_school_index_failure_has_a_visible_recovery(monkeypatch):
+    from study_abroad.agent import discovery_intent
+    from study_abroad.agent.fixture_discovery import fixture_discovery
+
+    def missing_directory():
+        raise OSError("synthetic missing directory")
+
+    discovery_intent._schools.cache_clear()
+    monkeypatch.setattr(discovery_intent, "universities", missing_directory)
+    call, answer = fixture_discovery([HumanMessage(content="I want to apply to Harvard.")], True)
+    assert call is None and "couldn’t load university names" in answer
+    assert "synthetic" not in answer
+
+
+def test_short_uncertain_budget_answer_and_full_scholarship_scope():
+    uncertain = discovery_goal([HumanMessage(content="I’m not sure.")])
+    assert uncertain and uncertain.budget == "unknown"
+    for question, language, warning in (
+        ("I need a full scholarship covering housing and food at HIT.", True, "waive tuition only"),
+        ("我需要哈工大能覆盖住宿和餐费的全额奖学金。", False, "只免学费"),
+    ):
+        goal = discovery_goal([HumanMessage(content=question)])
+        assert goal and goal.school and goal.budget == "full" and goal.funding
+        assert goal.query().query == "Harbin Institute of Technology"
+        assert warning in funding_decision(goal, [37100], language)
+
+
+@pytest.mark.parametrize(
+    "request_text",
+    [
+        "I want to apply to Minerva University in the United States for a bachelor’s.",
+        "Switch to Minerva University in the United States, bachelor’s.",
+        "University of Example, Canada, bachelor's",
+        "我想申请密涅瓦大学的本科。",
+    ],
+)
+def test_missing_university_never_reuses_the_last_school_or_drops_the_name(tmp_path, request_text):
+    rt = runtime(tmp_path)
+    for prior in (False, True):
+        chat = rt.create()["session_id"]
+        if prior:
+            _turn(rt, chat, "I want to apply to Harvard.", "en")
+        result = _turn(rt, chat, request_text, "en")
+        assert "couldn’t match" in result["text"]
+        assert "explore_filters" not in result
+        assert sum(m["type"] == "tool" for m in rt.view(chat)["messages"]) == int(prior)
+
+
+@pytest.mark.parametrize(
+    "request_text,school",
+    [
+        ("What funding is available at Harvard?", "Harvard University"),
+        ("哈工大有资助吗？", "Harbin Institute of Technology"),
+        ("List scholarships at Harvard University.", "Harvard University"),
+    ],
+)
+def test_named_funding_request_preserves_target_and_scope(request_text, school):
+    goal = discovery_goal([HumanMessage(content=request_text)])
+    assert goal and goal.funding and goal.query().query == school
+    assert goal.query().tab == "scholarships"
+
+
+def test_current_university_is_not_automatically_a_destination():
+    for text in (
+        "I study at Harvard and need help writing my résumé.",
+        "I’m currently studying at Harvard University and want to revise my essay.",
+        "我目前就读于哈佛大学，可以帮我修改简历吗？",
+    ):
+        assert discovery_goal([HumanMessage(content=text)]) is None
+    for text in (
+        "List universities in China",
+        "I want to study at a university in China",
+        "Find a university in China",
+        "我想在中国读大学",
+    ):
+        goal = discovery_goal([HumanMessage(content=text)])
+        assert goal and not goal.school and goal.country == "China"

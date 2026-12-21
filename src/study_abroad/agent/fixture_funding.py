@@ -65,6 +65,13 @@ def funding_example(
 
 def funding_decision(goal: StudyGoal, estimates: list[int | None], english: bool) -> str:
     budget = goal.budget
+    if budget == "full":
+        return (
+            "The awards shown here waive tuition only. You still need funding for housing, "
+            "food, insurance and travel."
+            if english
+            else "这里列出的奖学金只免学费。住宿、餐费、保险和交通费仍需另找资助。"
+        )
     if (
         isinstance(budget, int)
         and estimates

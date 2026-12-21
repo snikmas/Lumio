@@ -3,6 +3,7 @@
 import re
 from dataclasses import dataclass, replace
 from decimal import Decimal
+from functools import cache
 from typing import Literal
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage
@@ -12,10 +13,12 @@ from study_abroad.agent.message_content import message_text
 from study_abroad.application.catalogue_matching import (
     COUNTRIES,
     SUBJECTS,
+    UNIVERSITY_ALIASES,
     country_key,
     search_key,
 )
 from study_abroad.application.programme_filters import programme_languages
+from study_abroad.infrastructure.sources.maintained_catalogue import universities
 
 type Degree = Literal["bachelor", "master", "phd"]
 type Budget = int | Literal["full", "unclear", "unknown"]
@@ -49,6 +52,110 @@ def _aliases(options: dict[str, str]) -> re.Pattern[str]:
     return re.compile(rf"(?<![a-z])(?:{names})(?![a-z])")
 
 
+class UniversityChoiceRequired(Exception):
+    """A single Explore search cannot express the named alternatives."""
+
+
+class UniversityNotRecognized(Exception):
+    """An explicit school target must not be discarded in a wider search."""
+
+
+class UniversityIndexUnavailable(Exception):
+    """The local university name index could not be loaded."""
+
+
+@dataclass(frozen=True)
+class School:
+    name: str
+    name_zh: str | None
+    country: str
+
+
+@cache
+def _schools() -> tuple[re.Pattern[str], dict[str, set[School]]]:
+    try:
+        profiles = universities()
+    except (OSError, ValueError) as error:
+        raise UniversityIndexUnavailable from error
+    names: dict[str, set[School]] = {}
+    for profile in profiles:
+        school = School(profile.name, profile.name_zh, profile.country)
+        aliases = [
+            profile.name.removeprefix("The "),
+            profile.name,
+            profile.name_zh,
+            *profile.aliases,
+            *UNIVERSITY_ALIASES.get(profile.name, ()),
+        ]
+        # Shorten only a distinct name confirmed by the university's own domain.
+        short = profile.name.removesuffix(" University")
+        domain_labels = {domain.partition(".")[0] for domain in profile.official_domains}
+        if (
+            short != profile.name
+            and short.isalpha()
+            and short != profile.city
+            and short.casefold() in domain_labels
+        ):
+            aliases.append(short)
+            if profile.name_zh:
+                aliases.append(profile.name_zh.removesuffix("大学"))
+        for alias in aliases:
+            if alias and not any(c.isdigit() for c in alias):
+                names.setdefault(search_key(alias).replace("’", "'"), set()).add(school)
+    pattern = "|".join(
+        rf"(?<![a-z]){re.escape(name)}(?![a-z])" if name.isascii() else re.escape(name)
+        for name in sorted(names, key=len, reverse=True)
+    )
+    return re.compile(pattern), names
+
+
+_UNMATCHED_TARGET = re.compile(
+    r"\b(?:university|institute|college) of [a-z]|"
+    r"(?:^(?!find |show |list |recommend |suggest |help |i |we |can |is |are |how )|"
+    r"\b(?:apply to|applying to|switch to|go to|study at|attend|at|considering) )"
+    r"(?!(?:the |an? |any |some |which |what ))[a-z][a-z'-]+(?: [a-z'-]+){0,3} "
+    r"(?:university|college|institute)\b|"
+    r"(?:^(?!我|帮我|请|推荐)|申请|就读于|报考|换成|目标是|想去)(?![哪一这那该某])"
+    r"[\u4e00-\u9fff]{2,12}(?<![的所上读找在个])(?:大学|学院)"
+)
+_CURRENT_ENROLMENT = re.compile(
+    r"\bi(?:'m| am)? (?:currently )?(?:study|studying|studied|enrolled) at\b|"
+    r"\bi (?:graduated|am graduating) from\b|(?:目前|现在)?就读于|毕业于"
+)
+
+
+def _named_school(text: str) -> tuple[School | None, str]:
+    pattern, names = _schools()
+    matches = list(pattern.finditer(text))
+    remaining = pattern.sub(" ", text).strip()
+    if _UNMATCHED_TARGET.search(remaining):
+        raise UniversityNotRecognized
+    if not matches:
+        return None, text
+    candidates = {school for match in matches for school in names[match[0]]}
+    if len(candidates) != 1:
+        raise UniversityChoiceRequired
+    if _CURRENT_ENROLMENT.search(text):
+        return None, ""
+    if re.search(r"\b(?:don't|wouldn't) want\b|不想申请", remaining):
+        return None, ""
+    location = country_key(remaining.strip(" ,、()")) in COUNTRIES
+    if (
+        remaining
+        and not location
+        and not _FUNDING.search(remaining)
+        and not re.search(
+            r"\b(?:apply|applying|admissions?|study|studying|attend|get into|go to|considering|"
+            r"target|instead|what about|how about|programmes?|programs?|courses?|scholarships?|"
+            r"bachelor|master|phd|undergraduate|intake|requirements?)\b"
+            r"|申请|报考|就读|想去|想上|想读|考虑|目标|换成|入学|本科|硕士|博士|奖学金|专业|项目",
+            remaining,
+        )
+    ):
+        return None, ""
+    return candidates.pop(), remaining
+
+
 _COUNTRIES = _aliases(_COUNTRY)
 _SUBJECTS = _aliases(_SUBJECT)
 _FUNDING = re.compile(
@@ -73,9 +180,20 @@ _YEARLY = re.compile(
 
 
 def _budget(text: str) -> Budget | None:
-    if re.search(r"full(?:y)?[- ]fund(?:ing|ed)|全额资助|全奖", text):
+    if re.search(r"full(?:y)?[- ](?:fund(?:ing|ed)|scholarships?)|全额资助|全额奖学金|全奖", text):
         return "full"
-    if text in {"not sure", "unknown", "skip", "i don't know", "不确定", "不知道", "跳过"}:
+    if text in {
+        "not sure",
+        "i'm not sure",
+        "i am not sure",
+        "unknown",
+        "skip",
+        "i don't know",
+        "不确定",
+        "我不确定",
+        "不知道",
+        "跳过",
+    }:
         return "unknown"
     values = list(_MONEY.finditer(text))
     if not values and not re.search(r"\bbudget\b|预算|\b(?:usd|gbp|eur)\b|[$€£¥]", text):
@@ -115,6 +233,7 @@ def _languages(text: str) -> tuple[str, ...]:
 @dataclass(frozen=True)
 class StudyGoal:
     country: str = ""
+    school: School | None = None
     any_destination: bool = False
     degrees: tuple[Degree, ...] = ()
     subjects: tuple[str, ...] = ()
@@ -135,6 +254,7 @@ class StudyGoal:
                 levels.append("postgraduate")
         return DirectoryQuery(
             tab="scholarships" if awards else "universities",
+            query=self.school.name if self.school else "",
             country=self.country,
             degrees=list(self.degrees),
             subjects=list(self.subjects),
@@ -147,7 +267,11 @@ class StudyGoal:
 def _refine(text: str, goal: StudyGoal, asked_awards: bool) -> StudyGoal | None:
     text = text.rstrip(".?!。？！ ")
     text = search_key(re.sub(r"\bUS\b", "USA", text)).replace("’", "'")
-    if re.search(r"https?://|^/|^inspect\b", text):
+    if re.search(
+        r"https?://|^/|^(?:inspect|status|save|preview|portal-review)\b|"
+        r"^(?:list|get)(?:$| (?:my |saved )?applications?\b| [0-9a-f-]{36}$)",
+        text,
+    ):
         return None
     if asked_awards and _NO.fullmatch(text):
         return replace(goal, funding=False)
@@ -156,6 +280,7 @@ def _refine(text: str, goal: StudyGoal, asked_awards: bool) -> StudyGoal | None:
         if _YES.fullmatch(text):
             return goal
     text = re.split(r"\binstead of\b|而不是", text, maxsplit=1)[0]
+    school, text = _named_school(text)
     anywhere = re.search(
         r"\b(?:anywhere|any country|across countries|no country|"
         r"haven't (?:picked|chosen) a country)\b"
@@ -170,8 +295,14 @@ def _refine(text: str, goal: StudyGoal, asked_awards: bool) -> StudyGoal | None:
             and not text[m.end() :].startswith(("籍", "人"))
         )
     )
-    if not countries and (aliases := COUNTRIES.get(country_key(text))):
+    if not school and not countries and (aliases := COUNTRIES.get(country_key(text))):
         countries = [aliases[0]]
+    target = school or goal.school
+    if target:
+        if countries and countries != [target.country]:
+            raise UniversityChoiceRequired
+        if not goal.school and goal.country and target.country not in goal.country.split(","):
+            raise UniversityChoiceRequired
     degrees = tuple(degree for degree, pattern in _DEGREES.items() if re.search(pattern, text))
     subjects = tuple(dict.fromkeys(_SUBJECT[m[0]] for m in _SUBJECTS.finditer(text)))
     languages = _languages(text)
@@ -185,7 +316,8 @@ def _refine(text: str, goal: StudyGoal, asked_awards: bool) -> StudyGoal | None:
         and not decline
         and budget != "unknown"
         or not (
-            countries
+            school
+            or countries
             or anywhere
             or degrees
             or subjects
@@ -197,9 +329,11 @@ def _refine(text: str, goal: StudyGoal, asked_awards: bool) -> StudyGoal | None:
         )
     ):
         return None
+    destination = ",".join(countries) or ("" if anywhere else goal.country)
     return StudyGoal(
-        country=",".join(countries) or ("" if anywhere else goal.country),
-        any_destination=not countries and (bool(anywhere) or goal.any_destination),
+        country=target.country if target else destination,
+        school=target,
+        any_destination=not (target or countries) and (bool(anywhere) or goal.any_destination),
         degrees=degrees or goal.degrees,
         subjects=subjects or goal.subjects,
         languages=languages or goal.languages,

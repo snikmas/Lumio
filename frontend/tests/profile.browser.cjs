@@ -63,6 +63,7 @@ async function reviewPreference(page, control, operation, status) {
 
 async function openProfile(page) {
   await button(navigation(page), '我的资料').click()
+  await button(page, '编辑个人资料').click()
   await combo(page, '就读或毕业学校').waitFor()
 }
 

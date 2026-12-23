@@ -46,8 +46,12 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
       },
     }
     await withReviewFixture(async (page, {requests, reload}) => {
-      await button(page, 'Edit Education').press('Enter')
-      await heading(page, 'Edit profile facts').waitFor()
+      const sections = page.getByRole('navigation', {name:'Profile sections'})
+      await button(sections, 'Overview').waitFor()
+      assert.equal(await button(sections, 'Overview').getAttribute('aria-current'), 'page')
+      assert.equal(await button(page, 'Edit profile').count(), 1)
+      await button(page, 'Edit profile').press('Enter')
+      await heading(page, 'Edit profile').waitFor()
       assert.ok(await page.locator('form.profile-form input').first()
         .evaluate(node => node === document.activeElement))
       const intake = page.locator('[data-profile-field="profile-intake"] select').first()
@@ -73,7 +77,8 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
       for (const key of Object.keys(records)) assert.ok(!Object.hasOwn(fields, key))
 
       await reload()
-      await page.getByRole('region', {name: 'Goals'}).getByText(goals, {exact: true}).waitFor()
+      await page.locator('.profile-content').getByText(goals, {exact:true}).filter({visible:true}).waitFor()
+      await page.getByRole('region', {name:'Study plans'}).getByText('Statistics', {exact:true}).waitFor()
       await fits(page)
       if (structured) {
         const scores = page.getByRole('region', {name: 'Test scores'})
@@ -87,7 +92,13 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
       } else {
         await page.getByRole('region', {name: 'Education'}).getByText('From your notes', {exact: true}).waitFor()
       }
-      await button(page, 'Edit Goals').press('Enter')
+      await button(sections, 'Résumé').click()
+      await button(page, 'Print résumé').waitFor()
+      assert.equal(await button(sections, 'Résumé').getAttribute('aria-current'), 'page')
+      assert.equal(new URL(page.url()).hash, '#profile/experience')
+      await page.locator('.profile-content').getByText(goals, {exact:true}).filter({visible:true}).waitFor()
+      await fits(page)
+      await button(page, 'Edit profile').press('Enter')
       assert.equal(await savedIntake.innerText(), 'Keep saved intake · Autumn 2027')
       assert.equal(await textbox(page, 'Education').inputValue(), education)
       assert.equal(await textbox(page, 'Experience and grades').inputValue(), background)
@@ -103,6 +114,42 @@ for (const [width, structured] of [[1440, false], [390, true]]) {
     }})
   })
 }
+
+
+for (const language of ['en', 'zh-CN']) test(`Profile edits from the header can be cancelled or saved in ${language}`, options, async () => {
+  const en = language === 'en'
+  const profile = {version:3, documents:[], fields:{
+    education, background, budget:null, degree_goal:'master', subject_goal:'Statistics',
+    intake_goal:'Autumn 2027', destinations:[], study_preferences:'',
+  }}
+  await withReviewFixture(async (page, {requests}) => {
+    const edit = button(page, en ? 'Edit profile' : '编辑个人资料')
+    const preferences = textbox(page, en ? 'Study preferences and personal goals' : '学习偏好与个人目标')
+    await edit.click()
+    await preferences.fill('Synthetic discarded preference')
+    page.once('dialog', dialog => dialog.accept())
+    await button(page, en ? 'Cancel' : '取消').click()
+    await edit.waitFor()
+    assert.equal(requests.filter(request => request.method !== 'GET').length, 0)
+    assert.ok(await edit.evaluate(node => document.activeElement === node))
+    await edit.click()
+    assert.equal(await preferences.inputValue(), '')
+    await preferences.fill(goals)
+    await button(page, en ? 'Save changes' : '保存修改').click()
+    await edit.waitFor()
+    await page.locator('.profile-content').getByText(goals, {exact:true}).filter({visible:true}).waitFor()
+    assert.equal(requests.filter(request => request.method === 'PUT').length, 1)
+    assert.equal(profile.fields.study_preferences, goals)
+    await fits(page)
+  }, {language, width:en ? 1366 : 390, hash:'profile', intercept:async (route,url) => {
+    if (url.pathname !== '/api/profile') return false
+    if (route.request().method() === 'PUT') {
+      profile.version++
+      Object.assign(profile.fields, route.request().postDataJSON().fields)
+    }
+    return respond(route, profile)
+  }})
+})
 
 const draftId = '0c1472a8-b854-49b4-b74b-d4ba18908cc4'
 const title = 'Synthetic motivation statement'
@@ -318,20 +365,16 @@ for (const width of [1440, 320]) {
 test('New draft focuses the title once and respects the next keyboard selection', options, async () => {
   await withReviewFixture(async (page, {requests}) => {
     const start = button(page, 'Add a prompt')
-    await start.evaluate(button => {
-      const workspace = button.closest('[data-view]')
-      const observer = new MutationObserver(() => {
-        if (workspace.dataset.view !== 'new') return
-        observer.disconnect()
-        window.initialDraftFocus = document.activeElement
-        button.focus()
-      })
-      observer.observe(workspace, {attributes: true, attributeFilter: ['data-view']})
+    const field = textbox(page, 'Draft title')
+    await field.evaluate(title => {
+      window.draftTitleFocusCount = 0
+      title.addEventListener('focus', () => { window.draftTitleFocusCount++ })
     })
     await newDraftFromEmptyLibrary(page)
-    const field = textbox(page, 'Draft title')
-    assert.ok(await field.evaluate(node => node === window.initialDraftFocus))
+    assert.ok(await field.evaluate(node => node === document.activeElement))
+    await start.focus()
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
+    assert.equal(await page.evaluate(() => window.draftTitleFocusCount), 1)
     assert.ok(await start.evaluate(node => node === document.activeElement))
     await page.keyboard.press('Enter')
     await page.getByRole('dialog', {name: 'Add a prompt'}).waitFor()
@@ -525,8 +568,8 @@ test('Profile scores and languages open the shared note directly and keep the sa
     await button(page,'Confirm and save profile').click()
     await button(page,'Return to profile').click()
     await page.getByRole('region',{name:'Test scores'}).getByText('IELTS 7.5 in November 2026').waitFor()
-    assert.ok(await button(page,'Edit Test scores').evaluate(node=>node===document.activeElement))
-    await button(page,'Edit Languages').click()
+    assert.ok(await button(page,'Edit grade notes').evaluate(node=>node===document.activeElement))
+    await button(page,'Edit language notes').click()
     assert.equal(await notes.inputValue(),'IELTS 7.5 in November 2026')
     assert.equal(requests.filter(item => item.method !== 'GET').length,1)
     await fits(page)
@@ -572,7 +615,7 @@ test('Experience keeps unfinished Facts visible and focuses an incomplete budget
     const preferences=textbox(page,'Study preferences and personal goals')
     const experience=textbox(page,'Your experience')
     const save=button(page,'Confirm and save profile')
-    await button(page,'Edit Budget').click()
+    await button(page,'Set a budget').click()
     await page.getByRole('checkbox',{name:'Record budget'}).check()
     await button(page,'Experience').click()
     await experience.waitFor()
@@ -620,10 +663,12 @@ for(const language of ['en','zh-CN']) test(`A score stays under tests and a proj
   }}
   await withReviewFixture(async(page,{requests,reload})=>{
     const experience=page.getByRole('region',{name:en?'Experience':'个人经历',exact:true})
-    const tab=button(page,en?'Experience':'经历')
+    const sections=page.getByRole('navigation',{name:en?'Profile sections':'个人资料分区',exact:true})
+    const tab=button(sections,en?'Résumé':'简历')
     await experience.waitFor()
     assert.doesNotMatch(await experience.innerText(),/IELTS/)
-    assert.equal(await tab.textContent(),en?'Experience':'经历','No badge appears until there is a project')
+    assert.equal(await tab.getAttribute('aria-current'),'page')
+    assert.equal(await experience.getByRole('article').count(),0)
     await button(experience,en?'Add experience':'添加经历').click()
     const body=textbox(page,en?'Your experience':'个人经历')
     assert.equal(await body.inputValue(),'')
@@ -638,15 +683,20 @@ for(const language of ['en','zh-CN']) test(`A score stays under tests and a proj
     await reload()
     await experience.getByRole('heading',{name:'Tidal models',exact:true}).waitFor()
     await button(experience,en?'Add experience':'添加经历').waitFor()
-    assert.match(await tab.textContent(),/1$/)
+    assert.equal(await tab.getAttribute('aria-current'),'page')
+    assert.equal(await experience.getByRole('article').count(),1)
     assert.doesNotMatch(await experience.innerText(),/Not added|尚未添加/)
     const files=page.getByRole('region',{name:en?'Documents':'文档',exact:true})
     await files.getByText(report.filename,{exact:true}).waitFor()
-    assert.match(await button(page,en?'Documents':'文档').textContent(),/1$/)
+    assert.equal(await files.getByRole('listitem').count(),1)
+    await button(files,en?'View':'查看').waitFor()
+    assert.equal(await files.getByRole('link',{name:report.filename}).getAttribute('href'),`/api/documents/${report.document_id}/download`)
     assert.equal(profile.documents.length,0,'A library file is visible without linking it to the profile')
     assert.doesNotMatch(await experience.innerText(),/IELTS/)
     await fits(page)
-    await button(page,en?'Facts':'基本资料').click()
+    await button(sections,en?'Overview':'概览').click()
+    assert.equal(new URL(page.url()).hash,'#profile')
+    assert.equal(await experience.getByRole('article').count(),1)
     await page.getByRole('region',{name:en?'Test scores':'考试成绩'}).getByText(score,{exact:true}).waitFor()
     assert.equal(requests.filter(request=>request.method==='PUT').length,1)
   },{language,width:en?1440:320,hash:'profile/experience',intercept:async(route,url)=>{

@@ -72,7 +72,24 @@ export function UniversityOverview({enrichment, heroPhotoId}: {enrichment: Unive
   </section>
 }
 
-type ContentProps = {universityId: string; fallbackHero: ReactNode; directoryGaps?: string[]; children: (content: {hero: ReactNode; overview: ReactNode; directoryGaps: ReactNode}) => ReactNode}
+export type CampusContent = {
+  hero: ReactNode
+  overview: ReactNode
+  status: ReactNode
+  details: ReactNode
+  directoryGaps: ReactNode
+  enrichment?: UniversityEnrichment | null
+  photos: CampusPhoto[]
+  index: number
+  select: (index: number) => void
+}
+
+type ContentProps = {
+  universityId: string
+  fallbackHero: ReactNode
+  directoryGaps?: string[]
+  children: (content: CampusContent) => ReactNode
+}
 
 /** Key the read and photo state here, even when a host retains its detail component. */
 export function UniversityContent(props: ContentProps) {
@@ -87,17 +104,24 @@ function UniversityContentRead({universityId, fallbackHero, directoryGaps, child
   }, [universityId])
   const {data, error, loading, load} = useCatalogueRead(read)
   const enrichment = data?.enrichment
-  const photo = licensedPhotos(enrichment)[0]
+  const [selected, setSelected] = useState<string>()
+  const photos = licensedPhotos(enrichment)
+  const index = Math.max(0, photos.findIndex(photo => photo.id === selected))
+  const photo = photos[index]
   const hasSourcedWebsite = enrichment?.facts.some(fact => fact.field === 'official_website' && publicHttps(String(fact.value)) &&
     enrichment.sources.some(source => source.kind === 'official' && source.status === 'retrieved' &&
       (source.key === fact.source_key || fact.additional_source_keys?.includes(source.key))))
   const gaps = directoryGaps?.map(gap => <p key={gap}>{hasSourcedWebsite && unresolvedWebsiteGaps.has(gap) ? 'Identity is sourced from the Ministry list.' : gap}</p>)
   const unavailable = error || data?.enrichment_status === 'unavailable'
-  const overview = <>
+  const status = <>
     {unavailable && <div className="connection-notice" role="alert"><p>{contentText('University background and photos could not be refreshed. Programmes and scholarships are still available.', '暂时无法更新学校背景与照片，仍可浏览项目和奖学金。')}</p><button type="button" className="outline-button" onClick={() => void load()}>{contentText('Retry university information', '重试学校信息')}</button></div>}
     {!data && loading && <p role="status">{contentText('Loading university background and photos…', '正在读取学校背景与照片…')}</p>}
-    {enrichment ? <UniversityOverview enrichment={enrichment} heroPhotoId={photo?.id}/>
-      : data && !unavailable && <p className={styles.note}>{contentText('University background and photos have not yet been added. Use the official links and the programme and scholarship listings.', '学校简介尚未收录，请查看官方链接及项目和奖学金。')}</p>}
   </>
-  return children({hero: photo ? <Photo key={photo.id} photo={photo} hero fallback={fallbackHero}/> : fallbackHero, overview, directoryGaps: gaps})
+  const details = enrichment ? <UniversityOverview enrichment={enrichment} heroPhotoId={photo?.id}/>
+      : data && !unavailable && <p className={styles.note}>{contentText('University background and photos have not yet been added. Use the official links and the programme and scholarship listings.', '学校简介尚未收录，请查看官方链接及项目和奖学金。')}</p>
+  return children({
+    hero: photo ? <Photo key={photo.id} photo={photo} hero fallback={fallbackHero}/> : fallbackHero,
+    overview: <>{status}{details}</>, status, details, directoryGaps: gaps,
+    enrichment, photos, index, select: next => setSelected(photos[next]?.id),
+  })
 }

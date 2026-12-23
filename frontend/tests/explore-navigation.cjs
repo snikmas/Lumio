@@ -1,9 +1,11 @@
 const assert = require('node:assert/strict')
 
-const universitySearch = page => page.getByRole('searchbox', {name: '搜索大学或项目', exact: true})
+const universitySearch = page => page.getByRole('textbox', {name: '搜索大学、项目或城市', exact: true})
 const scholarshipSearch = page => page.getByRole('searchbox', {name: '搜索奖学金', exact: true})
-const catalogueTab = (page, name = '大学') => page.getByRole('tab', {name, exact: true})
+const catalogueTab = (page, name = '大学') => page.getByRole('navigation', {name: '探索分区'}).getByRole('button', {name, exact: true})
 const exactButton = (page, name) => page.getByRole('button', {name, exact: true})
+
+const programmesTab = page => page.locator('.university-profile').getByRole('button', {name: /^(项目|Programmes)$/}).click()
 
 async function campusProgrammeRow(page, name, {query = name, item} = {}) {
   if (!item) {
@@ -15,6 +17,7 @@ async function campusProgrammeRow(page, name, {query = name, item} = {}) {
   await catalogueTab(page).click()
   await universitySearch(page).fill(query)
   await page.locator(`[id="university-${item.university_id}"]`).click()
+  await programmesTab(page)
   const title = page.locator(`#title-${item.opportunity_id}`)
   const browseAll = page.getByRole('button', {name: /^(浏览所有项目|Browse all programmes)$/})
   await title.or(browseAll).filter({visible: true}).first().waitFor()
@@ -29,4 +32,4 @@ async function returnFromCampus(page) {
   await universitySearch(page).waitFor()
 }
 
-module.exports = {campusProgrammeRow, returnFromCampus, catalogueTab, universitySearch, scholarshipSearch}
+module.exports = {programmesTab, campusProgrammeRow, returnFromCampus, catalogueTab, universitySearch, scholarshipSearch}

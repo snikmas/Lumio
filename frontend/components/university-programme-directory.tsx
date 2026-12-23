@@ -30,7 +30,7 @@ const unitKinds = localizedLabels({
 
 type AcademicUnits = responses.ResponseOf<typeof responses.ProgrammeAcademicUnitsSchema>
 
-type Directory = responses.ResponseOf<typeof responses.ProgrammeDirectorySchema>
+export type Directory = responses.ResponseOf<typeof responses.ProgrammeDirectorySchema>
 
 const pageSize = 24
 const unspecified = '__unspecified__'
@@ -320,9 +320,21 @@ function DirectoryListings({universityId, directory, opportunities, onOpen, onPr
   </>
 }
 
-export function UniversityProgrammeDirectory({universityId, opportunities, onOpen, onPrepareSource, compact = false}: {universityId: string; compact?: boolean} & OpportunityLinks) {
+type DirectoryProps = {universityId: string; compact?: boolean} & OpportunityLinks
+
+export function useProgrammeDirectory(universityId: string) {
   const read = useCallback(() => api(`/catalogue/universities/${universityId}/programme-directory`, responses.ProgrammeDirectorySchema), [universityId])
-  const {data, loading, error, load} = useCatalogueRead(read)
+  return useCatalogueRead(read)
+}
+
+export function UniversityProgrammeDirectory(props: DirectoryProps) {
+  const resource = useProgrammeDirectory(props.universityId)
+  return <ProgrammeDirectoryView {...props} resource={resource}/>
+}
+
+export function ProgrammeDirectoryView({universityId, opportunities, onOpen, onPrepareSource, compact = false, resource}:
+  DirectoryProps & {resource: ReturnType<typeof useProgrammeDirectory>}) {
+  const {data, loading, error, load} = resource
   return <section className={styles.directory} aria-labelledby="university-programme-directory">
     <h2 className={compact ? 'sr-only' : 'section-title'} id="university-programme-directory" tabIndex={-1}>{t('专业与学位目录')}</h2>
     {error && <div className="connection-notice" role="alert">

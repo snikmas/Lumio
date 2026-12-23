@@ -60,7 +60,10 @@ for(const language of ['en','zh-CN'])for(const width of [320,390,1440])test(`fir
   assert(a.width>=44&&a.height>=44&&b.width>=44&&b.height>=44)
   await page.getByText(en?'More':'更多',{exact:true}).click()
   await page.getByRole('button',{name:en?'My drafts':'我的文稿',exact:true}).click()
-  await page.getByRole('dialog').waitFor();await page.getByRole('dialog').getByRole('button',{name:/My first sentence|我的第一句话/}).waitFor()
+  const drafts=page.getByRole('region',{name:en?'Drafts':'文稿',exact:true})
+  await drafts.getByRole('button',{name:/My first sentence|我的第一句话/}).waitFor()
+  assert.equal(await editor.count(),0)
+  assert.equal(await page.getByRole('dialog').count(),0)
 },{width,language}))
 test('More closes on Escape, outside pointer and focus exit without stealing editor focus',async()=>scenario(async page=>{
   const more=page.getByText('More',{exact:true}),details=more.locator('..'),editor=page.getByRole('textbox',{name:'Draft content'})

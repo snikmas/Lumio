@@ -7,7 +7,7 @@ import { RESULT_PAGE_SIZES } from '@/lib/catalogue-view-state'
 import { currentLanguage } from '@/lib/language'
 import { universityMedia } from '@/lib/university-media'
 import {
-Check,
+ChevronDown, Search,
 ChevronLeft,ChevronRight
 } from 'lucide-react'
 import { useState,type ReactNode } from 'react'
@@ -62,84 +62,67 @@ export function longDate(value?: string | null, time?: string | null) {
 
 export type Chip = {key: string; label: string; remove: () => void}
 
-/** Values inside one group are a set: ticking a second one never replaces the first. */
-export function ChoiceGroup({legend, values, options, onToggle, scroll, selected}:{
-  legend: string
-  values: string[]
-  options: {value: string; label: string; count?: number}[]
-  onToggle: (value: string) => void
-  scroll?: boolean
-  selected?: number
+export function FilterGroup({title, count, expanded = false, children}: {
+  title: string
+  count: number
+  expanded?: boolean
+  children: ReactNode
 }) {
-  return <fieldset className={styles.group}>
-    <legend className={styles.key}>{legend}{selected ? <i className={styles.sel}>{selected}</i> : null}</legend>
-    <div className={scroll ? styles.choiceScroll : styles.choiceList}>
-      {options.map(option => {
-        const on = values.includes(option.value)
-        return <label key={option.value} className={styles.choice} data-checked={on}>
-          <input type="checkbox" checked={on} onChange={() => onToggle(option.value)}/>
-          <span className={styles.box} aria-hidden="true">{on ? <Check size={10}/> : null}</span>
-          <span className={styles.choiceLabel}>{option.label}</span>
-          {typeof option.count === 'number' ? <span className={styles.optCount}>{option.count}</span> : null}
-        </label>
-      })}
-    </div>
-  </fieldset>
+  const [open, setOpen] = useState(expanded)
+  return <details className={sheet.group} open={open} onToggle={event => setOpen(event.currentTarget.open)}>
+    <summary>
+      <span>{title}</span>
+      {count > 0 && <span className={sheet.sel}>{count}</span>}
+      <ChevronDown size={14} aria-hidden/>
+    </summary>
+    {open && <div className={sheet.options}>{children}</div>}
+  </details>
 }
 
-/** The shelf's own filter row: a hairline checkbox and a tabular count. */
-export function ShelfChoice({legend, values, options, onToggle, scroll}:{
+export function FilterCheck({checked, onChange, children}: {
+  checked: boolean
+  onChange: () => void
+  children: ReactNode
+}) {
+  return <label className={sheet.option}>
+    <input type="checkbox" checked={checked} onChange={onChange}/>
+    <span>{children}</span>
+  </label>
+}
+
+type Choices = {
   legend: string
   values: string[]
   options: {value: string; label: string}[]
   onToggle: (value: string) => void
-  scroll?: boolean
-}) {
-  return <fieldset className={sheet.group}>
-    <legend className={sheet.legend}>{legend}{values.length ? <i className={sheet.sel}>{values.length}</i> : null}</legend>
-    <div className={`${sheet.options} ${scroll ? sheet.optionsScroll : ''}`}>
-      {options.map(option => {
-        const on = values.includes(option.value)
-        return <label key={option.value} className={sheet.option} data-checked={on}>
-          <input type="checkbox" checked={on} onChange={() => onToggle(option.value)}/>
-          <span className={sheet.box} aria-hidden="true">{on ? <Check size={7}/> : null}</span>
-          <span className={sheet.optLabel}>{option.label}</span>
-        </label>
-      })}
-    </div>
-  </fieldset>
-}
-
-/** A long group keeps six rows and folds the rest behind one link. */
-export function ShelfLongChoice({legend, values, options, onToggle, folded = 6, action}:{
-  legend: string
-  values: string[]
-  options: {value: string; label: string}[]
-  onToggle: (value: string) => void
-  folded?: number
+  expanded?: boolean
+  placeholder?: string
   action?: ReactNode
-}) {
-  const [expanded, setExpanded] = useState(false)
-  const row = (option: {value: string; label: string}) => {
-    const on = values.includes(option.value)
-    return <label key={option.value} className={sheet.option} data-checked={on}>
-      <input type="checkbox" checked={on} onChange={() => onToggle(option.value)}/>
-      <span className={sheet.box} aria-hidden="true">{on ? <Check size={7}/> : null}</span>
-      <span className={sheet.optLabel}>{option.label}</span>
-    </label>
-  }
-  const first = options.slice(0, folded)
-  const pinned = options.filter(option => values.includes(option.value) && !first.some(shown => shown.value === option.value))
-  const shown = [...first, ...pinned]
-  const rest = options.filter(option => !shown.some(rowShown => rowShown.value === option.value))
-  return <fieldset className={sheet.group}>
-    <legend className={sheet.legend}>{legend}{values.length ? <i className={sheet.sel}>{values.length}</i> : null}{action}</legend>
-    <div className={sheet.options}>{shown.map(row)}</div>
-    {rest.length ? <details className={sheet.fold} open={expanded} onToggle={event => setExpanded(event.currentTarget.open)}>
-      <summary>{copy(`Show ${rest.length} more`, `展开其余 ${rest.length} 项`)}</summary>
-      <div className={sheet.options}>{rest.map(row)}</div>
-    </details> : null}
-  </fieldset>
+  children?: ReactNode
+}
+
+function Options({legend, options, values, onToggle, placeholder, action, children}: Choices) {
+  const [query, setQuery] = useState('')
+  const term = query.trim().normalize('NFKC').toLowerCase()
+  const visible = options.filter(({label, value}) => [label, value].some(text => text.normalize('NFKC').toLowerCase().includes(term)))
+  return <>
+    {action}
+    {placeholder && options.length > 7 && <label className={sheet.filterFind}>
+      <Search size={14} aria-hidden/>
+      <input type="search" value={query} onChange={event => setQuery(event.target.value)}
+        placeholder={placeholder} aria-label={copy(`Search ${legend.toLowerCase()} options`, `搜索${legend}选项`)}/>
+    </label>}
+    {visible.map(({value, label}) => <FilterCheck key={value} checked={values.includes(value)}
+      onChange={() => onToggle(value)}>{label}</FilterCheck>)}
+    {!visible.length && <span className={sheet.help} role="status">{copy('No matches', '没有匹配项')}</span>}
+    {children}
+  </>
+}
+
+export function ShelfChoice(props: Choices) {
+  return <FilterGroup title={props.legend} count={props.values.length} expanded={props.expanded}>
+    <Options {...props}/>
+  </FilterGroup>
 }
 
 /** Page numbers to show: everything on short sets, a window plus ambos on long ones. */

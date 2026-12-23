@@ -2,9 +2,9 @@
 
 import * as responses from '@/lib/response-schemas'
 import {useNotice} from "../lib/use-notice"
-import {currentLanguage, localizedLabels, t} from '../lib/language'
+import {currentLanguage, t} from '../lib/language'
 import {useEffect, useLayoutEffect, useRef, useState} from 'react'
-import {Check, ChevronDown, Download, History, Plus, Search, X} from 'lucide-react'
+import {Check, ChevronDown, Download, History, Plus, FolderOpen, X} from 'lucide-react'
 import {api, ApiError, json} from '@/lib/workspace-api'
 import type {Workspace} from '@/lib/use-workspace'
 import type {WritingLeaveIntent} from '@/lib/use-workspace-navigation'
@@ -16,17 +16,16 @@ import styles from './writing-workspace.module.css'
 import {ASSISTANT_NAME} from '@/lib/branding'
 import {AssessmentPanel} from './assessment-panel'
 import {WritingBriefEditor, type BriefEdit} from './writing-brief-editor'
-import {StudioHeading} from './studio-heading'
+import {DraftCatalogue, type DraftPosition} from './draft-catalogue'
 
 type Revision = responses.ResponseOf<typeof responses.WritingRevisionSchema>
 
 type Draft = responses.ResponseOf<typeof responses.WritingDraftSchema>
 type Listing = responses.ResponseOf<typeof responses.WritingListingSchema>
-type Drawer = 'drafts' | 'history' | 'prompt'
+type Drawer = 'history' | 'prompt'
 const copy = (english: string, chinese: string) => currentLanguage() === 'en' ? english : chinese
 const pageSize = 20
 const empty: WritingSnapshot = {text: '', rich_text: writingContent({text: ''})}
-const drawerTitles: Record<Exclude<Drawer, 'prompt'>, string> = localizedLabels({drafts: '本地文稿', history: '历史版本'})
 const versionName = (kind: string) => kind === 'original' ? t("原稿") : kind === 'accepted' ? t("接受的格式建议") : copy('Revision', '修订稿')
 
 export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, onDraftChange, onAsk, focusMode, onFocusModeChange, leaveIntent}: {
@@ -35,8 +34,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   onFocusModeChange: (active: boolean) => void
   workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; draftId?: string | null; onDraftChange?: (id: string | null, replace?: boolean) => void; onAsk: () => void
 }) {
-  const [listing, setListing] = useState<Listing>({entries: [], total_count: 0, next_offset: null})
-  const [offset, setOffset] = useState(0)
+  const [drafts, setDrafts] = useState<Listing['entries']>([])
   const [listLoading, setListLoading] = useState(true)
   const [listError, setListError] = useNotice()
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -56,13 +54,13 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [promptEdited, setPromptEdited] = useState(false)
   const [promptTitle, setPromptTitle] = useState('')
   const toolsPanel = useRef<HTMLDetailsElement>(null)
+  const [promptFocusRequested, setPromptFocusRequested] = useState(false)
   const moreMenu = useRef<HTMLDetailsElement>(null)
-  const [library,setLibrary]=useState(!draftId)
-  const initialDraftRail = useRef(Boolean(draftId))
-  const firstListing = useRef(true)
+  const [view, setView] = useState<'start' | 'library' | 'editor'>(draftId ? 'editor' : 'start')
+  const position = useRef<DraftPosition | null>(null)
+  const browse = useRef<HTMLButtonElement>(null)
   const titleField = useRef<HTMLInputElement>(null)
   const focusNewTitle = useRef(false)
-  const [search,setSearch]=useState('')
   const [mode,setMode]=useState<'Prompt'|'Outline'|'Review'|'Ask'>('Review')
   const dialog = useRef<HTMLDialogElement>(null)
   const [readError, setReadError] = useNotice()
@@ -85,8 +83,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const generation = useRef(0)
   const historyGeneration = useRef(0)
   const listingGeneration = useRef(0)
-  const listingPage = useRef(offset)
-  listingPage.current = offset
   const mounted = useRef(true)
   const pendingPrompt = w.uncertain && failedSave === 'prompt'
   const promptError = failedSave === 'prompt' && !w.busy
@@ -115,19 +111,31 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   }
 
   // List, editor and history each have their own request identity.
-  async function loadList(page = listingPage.current) {
+  async function loadList() {
     const request = ++listingGeneration.current
-    const current = () => mounted.current && request === listingGeneration.current && page === listingPage.current
+    const current = () => mounted.current && request === listingGeneration.current
     setListLoading(true)
     setListError('')
     try {
-      const result = await api(`/writing?limit=${pageSize}&offset=${page}`, responses.WritingListingSchema)
+      const entries: Listing['entries'] = []
+      let offset = 0
+      while (current()) {
+        const page = await api(`/writing?limit=${pageSize}&offset=${offset}`, responses.WritingListingSchema)
+        if (!current()) return
+        entries.push(...page.entries)
+        if (page.next_offset === null) break
+        if (page.next_offset <= offset || page.next_offset >= page.total_count || !page.entries.length) {
+          throw new ApiError('malformed_response', 'Could not read the next page of drafts.')
+        }
+        offset = page.next_offset
+      }
       if (current()) {
-        if (firstListing.current) {initialDraftRail.current = result.total_count > 0; firstListing.current = false}
-        setListing(result)
+        setDrafts(entries)
+        if (!entries.length && view === 'start') setView('editor')
       }
     } catch (error) {
-      if (current()) setListError((error as Error).message)
+      if (!(error instanceof ApiError)) throw error
+      if (current()) setListError(error.message)
     } finally {
       if (current()) setListLoading(false)
     }
@@ -154,11 +162,20 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     }
   }, [])
   useLayoutEffect(() => {
-    if (!focusNewTitle.current) return
+    if (!focusNewTitle.current) {
+      if (draft && position.current?.id === draft.draft_id) {
+        browse.current?.focus({preventScroll:true})
+        browse.current?.scrollIntoView({block:'nearest'})
+      }
+      return
+    }
     focusNewTitle.current = false
     titleField.current?.focus()
   }, [editorSeed.key])
-  useEffect(() => {void loadList(offset)}, [offset])
+  useEffect(() => {
+    if (view !== 'editor') void loadList()
+    return () => {listingGeneration.current++}
+  }, [view])
   useEffect(() => {if (draftId && draftId !== confirmedDraft.current?.draft_id) void open(draftId)}, [draftId])
   useEffect(() => {
     const panel = dialog.current
@@ -206,7 +223,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     try {
       const result = await api(`/writing/${id}`, responses.WritingDraftSchema)
       if (!mounted.current || request !== generation.current) return
-      setLibrary(false)
+      setView('editor')
       setDraft(result)
       confirmedDraft.current = result
       onDraftChange?.(result.draft_id)
@@ -252,11 +269,11 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     setDrawer(null)
   }
 
-  function fresh() {
+  function fresh(next: 'library' | 'editor' = 'editor') {
     if (exportMenu.current) exportMenu.current.open = false
     setBriefEdit(null)
     setLoading(false)
-    setLibrary(false)
+    setView(next)
     generation.current++
     setDraft(null)
     confirmedDraft.current = null
@@ -290,7 +307,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         setSaveFailed(false)
         setDraft(result)
         if (operation === 'brief') setBriefEdit(null)
-        setLibrary(false)
+        setView('editor')
         onDraftChange?.(result.draft_id, true)
         if (leaveSnapshot.current.title === titleBefore) setTitle(result.title)
         if (creatingFromPrompt) {
@@ -312,7 +329,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
         }
         if (operation === 'accept' && sameWriting(latestEditor.current, before)) resetEditor(result)
         setConflict(null)
-        if (operation === 'save' || operation === 'accept' || operation === 'autosave') void loadList()
       } catch (error) {
         if (current()) {
           setFailedSave(creatingFromPrompt ? 'prompt' : 'editor')
@@ -417,11 +433,18 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     })
   }
 
+  useLayoutEffect(() => {
+    const panel = toolsPanel.current
+    if (!promptFocusRequested || !draft || focusMode || !panel) return
+    panel.open = true
+    panel.querySelector<HTMLButtonElement>('#writing-mode-Prompt')?.focus()
+    setPromptFocusRequested(false)
+  }, [promptFocusRequested, draft, focusMode])
+
   function editPrompt() {
     if (focusMode) onFocusModeChange(false)
-    if (toolsPanel.current) toolsPanel.current.open = true
     setMode('Prompt')
-    requestAnimationFrame(() => document.getElementById('writing-mode-Prompt')?.focus())
+    setPromptFocusRequested(true)
   }
 
   const labels = {
@@ -452,8 +475,13 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     : saveFailed ? copy('Choose Save to retry.', '点击保存以重试。')
     : draft ? t("保存后会新增一个修订版本，保留先前版本。") : t("可以保存原稿，随后继续修订或导出。")
 
-  const emptyLibrary = !listLoading && !listError && listing.total_count === 0
-  const showLibraryTools = listing.total_count > 0
+  async function showDrafts() {
+    if (!await canSwitch()) return
+    if (moreMenu.current) moreMenu.current.open = false
+    if (focusMode) onFocusModeChange(false)
+    fresh('library')
+    setListLoading(true)
+  }
   const counts = proposal?.feedback.counts
   const {words} = writingCounts(editor.text, currentLanguage())
   const paragraphs = editor.rich_text.blocks.filter(block =>
@@ -468,25 +496,29 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const lowerText=editor.text.toLowerCase()
   const phrases=['passionate about','ever-evolving','since i was a child','dream of','make a difference','unique perspective']
     .filter(phrase=>lowerText.includes(phrase))
-  const showChecks = words > 0 || paragraphs > 0 || wordLimit != null
+  const showChecks = paragraphs > 1 || phrases.length > 0 || wordLimit != null
   const addPrompt = copy('Add a prompt', '添加写作要求')
   const newDraftButton = <button type="button" className="primary-button" disabled={blocked} onClick={async()=>{
     if(!await canSwitch())return
     if (moreMenu.current) moreMenu.current.open = false
+    position.current = null
     focusNewTitle.current = true
     fresh()
   }}><Plus size={16} aria-hidden="true" />{t("新文稿")}</button>
 
-  return <div className={`page-content ${styles.workspace}`} data-view={draft?'editor':library&&!dirty?'library':'new'}>
-    <StudioHeading
-      title={copy('Statements', '申请文稿')}
-      metric={null}
-      detail={null}
-    />
-    {listError && <div className={styles.libraryError} role="alert">
-      <p>{t("暂时无法读取我的文稿。当前编辑内容已保留，请检查本地服务后重试。")}</p>
+  if (view !== 'editor') return <div className={`page-content ${styles.workspace}`} data-view="library">
+    {readError && <p className="connection-notice" role="alert">{readError}</p>}
+    {listError ? <div className={styles.libraryError} role="alert">
+      <p>{copy('Could not load your drafts. Your saved work is unchanged.', '未能读取文稿，已保存的内容保持不变。')}</p>
       <button type="button" className="outline-button" disabled={listLoading} onClick={() => void loadList()}>{t("重新读取我的文稿")}</button>
-    </div>}
+      {newDraftButton}
+    </div> : listLoading ? <p role="status">{t("正在读取文稿…")}</p>
+      : <DraftCatalogue entries={drafts} blocked={blocked} create={newDraftButton}
+          position={position.current} open={item=>{position.current=item;void open(item.id)}}/>}
+  </div>
+
+  return <div className={`page-content ${styles.workspace}`} data-view={draft?'editor':'new'}>
+    <h1 className={styles.titleLabel}>{copy('Statements', '申请文稿')}</h1>
     {readError && <p className="connection-notice" role="alert">{readError}</p>}
     {saveFailed && !w.busy && <p className="connection-notice" role="alert">{w.uncertain
       ? copy('Your save was not confirmed. Your edits are still here. Check the pending request before retrying.',
@@ -494,18 +526,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       : copy('This change was not saved. Your edits are still here.', '本次修改未保存，已保留编辑内容。')}</p>}
     {notice && <p className={styles.notice} role="status">{notice}</p>}
     <div className={styles.writingBody} data-focus={focusMode}>
-    {!emptyLibrary && (library || initialDraftRail.current) && <section className={styles.library} aria-label={copy("Drafts", "文稿")}>
-      <nav className={styles.libraryHeading} aria-label={copy('Writing sections', '写作栏目')}><button disabled={blocked} onClick={async()=>{if(await canSwitch()){fresh();setLibrary(true)}}}>{copy("Drafts", "文稿")}</button></nav>
-      {showLibraryTools&&<label className={styles.librarySearch}><Search size={13} aria-hidden="true"/><span className={styles.titleLabel}>{copy("Search drafts", "搜索文稿")}</span><input data-paper-field type="search" value={search} onChange={e=>setSearch(e.target.value)} placeholder={copy("Search drafts", "搜索文稿")}/></label>}
-      <div className={styles.libraryList} aria-label={copy('Draft library', '文稿库')}>
-        {listLoading&&<p role="status">{copy("Loading your drafts…", "正在读取文稿…")}</p>}
-        {!listLoading&&listing.entries.length>0&&!listing.entries.some(item=>item.title.toLowerCase().includes(search.toLowerCase()))&&<p>{copy("No matching drafts on this page.", "本页没有匹配的文稿。")}</p>}
-        {listing.entries.filter(item=>item.title.toLowerCase().includes(search.toLowerCase())).map(item=><button className={styles.libraryRow} key={item.draft_id} disabled={blocked} aria-current={draft?.draft_id===item.draft_id?'true':undefined} onClick={async()=>{if(draft?.draft_id!==item.draft_id && await canSwitch())void open(item.draft_id)}} aria-label={`${copy('Open draft', '打开文稿')}: ${item.title}`}><h2>{item.title}</h2><span className={styles.draftMeta}>{copy('Version', '版本')} {item.version}</span></button>)}
-        {(offset>0||listing.next_offset!==null)&&<div className={styles.actions}><button className="outline-button" disabled={!offset||listLoading} onClick={()=>setOffset(Math.max(0,offset-pageSize))}>{t('上一页')}</button><button className="outline-button" disabled={listing.next_offset===null||listLoading} onClick={()=>listing.next_offset !== null && setOffset(listing.next_offset)}>{t('下一页')}</button></div>}
-      </div>
-      {newDraftButton}
-      <p className={styles.libraryNote}>{copy('Drafts autosave locally. Save prompt edits separately.', '文稿自动保存在本地。写作要求需单独保存。')}</p>
-    </section>}
     <section className={styles.document} data-new={!draft} aria-label={t("文稿编辑")} aria-busy={loading || mutating}>
       {exportError && <p className="connection-notice" role="alert">{exportError}</p>}
       {conflict && draft && <div className={styles.conflict}>
@@ -521,6 +541,9 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
       <div className={styles.editorLayout}>
         <div className={styles.canvas} ref={canvas}>
       <div className={styles.documentHeader}>
+        <button type="button" ref={browse} className={styles.browse} disabled={blocked || Boolean(conflict)} onClick={showDrafts}>
+          <FolderOpen size={16} aria-hidden="true"/>{copy('Drafts', '文稿')}
+        </button>
         <div className={styles.documentIdentity}>
           <p className={styles.state} role="status">{briefEdit ? copy('Unsaved prompt changes','写作要求未保存') : status}
             {draft && !briefEdit && !dirty && !saveFailed && <span className="sr-only">{copy(` · Version ${draft.version}`, ` · 版本 ${draft.version}`)}</span>}
@@ -591,7 +614,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
             }}><summary>{copy('More', '更多')}</summary><div>
               {newDraftButton}
               <span className={characters>20000?styles.limitExceeded:undefined}>{characters} {t('/ 20000 字符')}</span>
-              <button type="button" className={styles.textButton} disabled={loading || pendingPrompt} onClick={()=>{if(moreMenu.current)moreMenu.current.open=false;setDrawer('drafts')}}>{copy('My drafts','我的文稿')}</button>
+              <button type="button" className={styles.textButton} disabled={blocked || Boolean(conflict)} onClick={showDrafts}>{copy('My drafts','我的文稿')}</button>
               <button type="button" className={styles.textButton} disabled={blocked || !dirty || Boolean(conflict)} onClick={()=>{if(moreMenu.current)moreMenu.current.open=false;if(draft){resetEditor(draft);setTitle(draft.title)}else fresh()}}>{t('放弃未保存编辑')}</button>
               <button type="button" className={styles.textButton} disabled={!draft} onClick={()=>{if(moreMenu.current)moreMenu.current.open=false;setDrawer('history')}}><History size={12} aria-hidden="true"/>{t('历史版本')}</button>
             </div></details>
@@ -605,12 +628,10 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
                 !limitUnit ? copy('Counting unit unconfirmed. Check the official rule.', '计量单位待确认，请核实官方规则。') :
                 overLimit ? copy(`${excess} ${excessUnit} over the limit`, `超出上限 ${excess} ${limitUnit === 'characters' ? '字符' : '词（估算）'}`) :
                 copy('Within the estimated limit.', '按估算未超出上限。')}</small></div></div>}
-            {paragraphs > 0 && <div className={styles.check} data-state="ok"><span className={styles.checkMark}>✓</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b></div></div>}
-            {words>0&&<div className={styles.check} data-state={phrases.length?"warn":"ok"}>
-              <span className={styles.checkMark}>{phrases.length?'!':'✓'}</span>
-              <div><b>{phrases.length?copy('Phrases to revisit','可再斟酌的表达'):copy('No stock phrases found','未发现常见套话')}</b>
-                <small>{phrases.length?phrases.join(' · '):copy('Limited English list','仅检查少量英文表达')}</small>
-              </div>
+            {paragraphs > 1 && <div className={styles.check}><span aria-hidden="true">¶</span><div><b>{paragraphs} {copy(paragraphs===1?'paragraph':'paragraphs', '段落')}</b></div></div>}
+            {phrases.length > 0 && <div className={styles.check} data-state="warn">
+              <span className={styles.checkMark}>!</span>
+              <div><b>{copy('Phrases to revisit','可再斟酌的表达')}</b><small>{phrases.join(' · ')}</small></div>
             </div>}
             {words>0&&<p className={styles.railNote}>{copy('Check the count in the application portal.', '请在申请系统中核对字数。')}</p>}
           </section>}
@@ -680,7 +701,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     <dialog ref={dialog} className={styles.drawer} aria-labelledby="writing-drawer-title"
       onCancel={event => {event.preventDefault(); closeDrawer()}}>
       {drawer && <>
-        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawer === 'prompt' ? addPrompt : drawerTitles[drawer]}</h2>
+        <header className={styles.drawerHeader}><h2 id="writing-drawer-title">{drawer === 'prompt' ? addPrompt : t('历史版本')}</h2>
           <button className={styles.close} type="button" aria-label={t("关闭写作面板")} disabled={drawer === 'prompt' && mutating} onClick={closeDrawer} autoFocus><X size={22} aria-hidden="true" /></button>
         </header>
         {drawer === 'prompt' && !draft && <div onChange={() => setPromptEdited(true)}>
@@ -691,19 +712,6 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
           {pendingPrompt && <button type="button" disabled={w.busy} className="outline-button"
             onClick={() => void w.retry()}>{t('重试同一请求')}</button>}
         </div>}
-        {drawer === 'drafts' && <section aria-label={t("本地文稿")} aria-busy={listLoading || loading}>
-          {listError && <p role="alert">{t("暂时无法读取我的文稿。当前编辑内容已保留。")} <button type="button" className={styles.textButton} onClick={() => void loadList()}>{t("重新读取")}</button></p>}
-          {listLoading && <p role="status">{t("正在读取文稿…")}</p>}
-          {!listLoading && !listError && !listing.total_count && <p>{t("保存文稿后，可以在这里继续写作。")}</p>}
-          <ul className={styles.draftList}>{listing.entries.map(item => <li key={item.draft_id}><button type="button"
-            className="outline-button" aria-current={draft?.draft_id === item.draft_id ? 'true' : undefined} disabled={blocked}
-            onClick={async() => {if (draft?.draft_id === item.draft_id) setDrawer(null); else if (await canSwitch()) void open(item.draft_id)}}>{item.title} · v{item.version}</button></li>)}</ul>
-          {(offset > 0 || listing.next_offset !== null) && <div className={styles.actions}>
-            <button className="outline-button" type="button" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - pageSize))}>{t("上一页")}</button>
-            <button className="outline-button" type="button" disabled={listLoading || listing.next_offset === null} onClick={() => {if (listing.next_offset !== null) setOffset(listing.next_offset)}}>{t("下一页")}</button>
-          </div>}
-          {readError && <p role="alert">{readError}</p>}
-        </section>}
         {drawer === 'history' && draft && <section aria-label={t("历史版本")}>
           <label className={styles.field}>{t("查看历史版本")}<select value={historyVersion || ''} onChange={event => void loadVersion(Number(event.target.value))}>
             <option value="" disabled>{t("选择一个已保存版本")}</option>

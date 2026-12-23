@@ -433,6 +433,7 @@ for (const pinned of [false, true]) {
       await button(page.getByRole('navigation', {name: '主导航'}), '探索').click()
       await page.locator('input[data-catalogue-search]').fill('Manchester')
       await page.locator(`#university-${programme.university_id}`).click()
+      await button(page.locator('.university-profile'), '项目').click()
       const title = page.locator(`#title-${programme.opportunity_id}`)
       const browse = button(page, '浏览所有项目')
       await title.or(browse).filter({visible: true}).first().waitFor()

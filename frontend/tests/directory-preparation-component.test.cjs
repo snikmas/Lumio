@@ -68,6 +68,7 @@ async function scenario(preview, run, {entries=[],expectedCalls=[]}={}) {
     await page.addStyleTag({content:bundle.css})
     await page.addScriptTag({content:bundle.script})
     await page.evaluate(({university,matching,preview,entries})=>window.mount(university,matching,preview,entries),{university,matching,preview,entries})
+    await page.getByRole('button', {name: 'Programmes', exact: true}).click()
     await run(page)
     assert.deepEqual(await page.evaluate(()=>window.calls),expectedCalls,'only explicitly confirmed research may be dispatched')
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])

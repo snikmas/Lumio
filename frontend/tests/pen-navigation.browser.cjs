@@ -40,11 +40,14 @@ test('Ember keeps the desktop columns, funding destination and mobile drawer fun
     await page.getByRole('heading',{name:'Scholarships',exact:true}).waitFor()
     assert.equal(await page.getByRole('navigation',{name:'Explore sections'}).getByRole('button',{name:'Scholarships',exact:true}).getAttribute('aria-current'),'page')
     await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Profile',exact:true}).click()
-    await page.getByRole('button',{name:'Experience',exact:true}).click()
+    const resume=page.getByRole('navigation',{name:'Profile sections'}).getByRole('button',{name:'Résumé',exact:true})
+    await resume.click()
     await page.getByRole('heading',{name:'Experience',exact:true}).waitFor()
+    assert.equal(await resume.getAttribute('aria-current'),'page')
     assert.equal(new URL(page.url()).hash,'#profile/experience')
     await page.reload({waitUntil:'networkidle'})
     await page.getByRole('heading',{name:'Experience',exact:true}).waitFor()
+    assert.equal(await resume.getAttribute('aria-current'),'page')
     for(const width of [768,855,390]){
       await page.setViewportSize({width,height:844})
       if(width===768){
@@ -65,7 +68,7 @@ test('Ember keeps the desktop columns, funding destination and mobile drawer fun
   }finally{await browser.close()}
 })
 
-test('writing family tabs cannot abandon a pending draft load or discard an unsaved draft silently',{skip:!origin,timeout:60000},async()=>{
+test('writing controls cannot abandon a pending draft load or discard an unsaved draft silently',{skip:!origin,timeout:60000},async()=>{
   assertPreviewReady(origin)
   const browser=await chromium.launch({headless:true})
   let release
@@ -99,10 +102,13 @@ test('writing family tabs cannot abandon a pending draft load or discard an unsa
     await page.goto(`${origin}/#writing/${id}`,{waitUntil:'domcontentloaded'})
     await requested
     const library=page.getByRole('region',{name:'Drafts',exact:true})
-    const create=library.getByRole('button',{name:'New draft',exact:true})
-    const drafts=library.getByRole('navigation',{name:'Writing sections'}).getByRole('button',{name:'Drafts',exact:true})
-    const existing=library.getByRole('button',{name:'Open draft: Synthetic delayed draft',exact:true})
-    for(const control of [create,drafts,existing])assert.equal(await control.isDisabled(),true)
+    const create=page.getByRole('button',{name:'New draft',exact:true})
+    const drafts=page.getByRole('button',{name:'Drafts',exact:true})
+    assert.equal(await drafts.isDisabled(),true)
+    assert.equal(await library.count(),0)
+    await page.getByText('More',{exact:true}).click()
+    assert.equal(await create.isDisabled(),true)
+    await page.getByText('More',{exact:true}).click()
     release()
     await page.getByTestId('writing-draft-meta').waitFor()
     assert.equal(await page.getByTestId('writing-draft-meta').innerText(),'Version 1')
@@ -110,7 +116,10 @@ test('writing family tabs cannot abandon a pending draft load or discard an unsa
     const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
     assert.equal(await title.inputValue(),'Synthetic delayed draft')
     assert.equal(await editor.innerText(),'Synthetic saved text.')
+    await drafts.click()
+    await library.getByRole('button',{name:'Open draft: Synthetic delayed draft',exact:true}).waitFor()
     await create.click()
+    assert.equal(await library.count(),0)
     await title.fill('Unsaved synthetic title')
     let warning
     page.once('dialog',dialog=>{warning=dialog.message();return dialog.dismiss()})

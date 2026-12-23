@@ -106,9 +106,10 @@ export const WritingListingSchema = z.object({
     draft_id: z.string(),
     title: z.string(),
     version: z.number(),
+    updated_at: z.iso.datetime({offset: true}).optional(),
   })),
-  total_count: z.number(),
-  next_offset: z.union([z.number(), z.null()]),
+  total_count: z.number().int().nonnegative(),
+  next_offset: z.number().int().positive().nullable(),
 })
 
 export const LibrarySchema = z.object({entries: z.array(LibraryEntrySchema)})

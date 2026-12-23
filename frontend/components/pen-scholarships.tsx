@@ -15,17 +15,18 @@ import { type CatalogueViewState } from '@/lib/catalogue-view-state'
 import type { ExploreScholarship } from '@/lib/explore-catalogue'
 import type { ProfileIntent } from '@/lib/profile-intent'
 import {
-AlertCircle,ArrowUpRight,Check,ChevronDown,
-ExternalLink,Plus,Search,SlidersHorizontal,Sparkles,X
+AlertCircle,ArrowUpRight,Award,Check,ChevronDown,
+ExternalLink,Plus,Sparkles,X
 } from 'lucide-react'
-import { useEffect,useMemo,useRef,useState } from 'react'
+import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
 import styles from './pen-explore.module.css'
 import {awardSource} from '@/lib/source-bookmarks'
 import {SaveSource, useSavedAwardLinkCount} from './source-bookmarks'
 import { AwardDestination, exchangeOnlyNotice, savingAwardNotice } from './scholarship-content'
 import {ScholarshipFundingDiscovery} from './scholarship-funding-discovery'
 
-import { Chip,ChoiceGroup,ShelfLongChoice,PageSize,Pager,ResultsHeading,copy,crestOf,listOf,longDate,rowDate,withValue } from './pen-explore-controls'
+import {ExploreFrame} from './pen-explore-frame'
+import { Chip,ShelfChoice,PageSize,Pager,ResultsHeading,copy,crestOf,listOf,longDate,rowDate,withValue } from './pen-explore-controls'
 
 type ScholarshipRow = {
   item: ExploreScholarship
@@ -53,7 +54,8 @@ const processes = {
   unknown: ['Method unconfirmed', '申请方式未确认'],
 } as const
 
-export function PenScholarships({onFilters,items,entries,total,amountCount,view,update,countries,onOpen,saved,savedItems,savedReady=true,onSaved,onTracker,onAsk,loading,updating,error,onRetry,pagination,intent}:{
+export function PenScholarships({tabs,onFilters,items,entries,total,amountCount,view,update,countries,onOpen,saved,savedItems,savedReady=true,onSaved,onTracker,onAsk,loading,updating,error,onRetry,pagination,intent}:{
+  tabs?: ReactNode
   onFilters: (params: string) => void
   items: ExploreScholarship[]
   entries: Opportunity[]
@@ -107,8 +109,6 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
   const usingProfile = Boolean(profileLevel || (relevant && international) || (relevant && profileCountries && view.country === profileCountries))
   const [sortMode, setSortMode] = useState<'match' | 'deadline' | 'amount' | 'name'>(awardSearch ? 'match' : 'deadline')
   const [activeId, setActiveId] = useState<string | null>(null)
-  // Filters stay folded until the applicant requests them.
-  const [panelOpen, setPanelOpen] = useState(false)
   const selectedPanel = useRef<HTMLElement>(null)
   const [comparison, setComparison] = useState<ExploreScholarship | null>(null)
   const [advancedOpen, setAdvancedOpen] = useState(false)
@@ -314,7 +314,7 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     ].filter((tag): tag is string => Boolean(tag))
     const providerCountry = item.listing_country || (!item.destination_is_external ? item.country : null)
     return <article key={item.id} id={`explore-award-${item.id}`} className={styles.awardRow} data-active={active}>
-      <span className={styles.seal} aria-hidden="true">{crestOf(item.university_name ?? '')}</span>
+      <span className={styles.seal} aria-hidden="true">{item.university_name ? crestOf(item.university_name) : <Award size={18}/>}</span>
       <div className={styles.awardMain}>
         <button id={`pick-award-${item.id}`} className={styles.awardPick} aria-current={active ? 'true' : undefined}
           onClick={event => {
@@ -435,196 +435,178 @@ export function PenScholarships({onFilters,items,entries,total,amountCount,view,
     <p className={styles.detailEmpty}>{copy('Select an award to see the dates and the conditions we can verify.', '选择一项奖学金，查看日期与可核实的条件。')}</p>
   </aside>
 
-  return <div className={styles.page}>
-    <h1 id="explore-scholarships-heading" className="sr-only">{copy('Scholarships', '奖学金')}</h1>
-
-    <ScholarshipFundingDiscovery countries={countryValues} entries={entries} intent={intent}
-      comparison={comparison ? {item: comparison, dismiss: () => setComparison(null)} : undefined}
-      initialDegree={degrees.length === 1 && inheritedLevels.length ? degrees[0] : undefined}
-      initialSubject={/^(?:cs|computer science|计算机科学)$/i.test(view.query.trim()) ? view.query : undefined}/>
-
-    <div className={styles.searchTools}>
-      <label className={styles.searchField}>
-        <Search size={14} aria-hidden="true"/>
-        <input data-catalogue-search data-paper-field maxLength={200} value={view.scholarshipQuery} onChange={event => update({scholarshipQuery: event.target.value, offset: 0, scrollY: 0})}
-          type="search" placeholder={copy('Award, university or city', '奖学金、学校或城市')} aria-label={copy('Search scholarships', '搜索奖学金')}/>
-      </label>
-      <button className={`${styles.filterToggle} ${styles.filterToggleMobile}`} aria-expanded={panelOpen}
-        aria-controls="award-filters"
-        aria-label={filterCount ? `${copy('Filters', '筛选')} (${filterCount})` : copy('Filters', '筛选')}
-        onClick={() => setPanelOpen(open => !open)}>
-        <SlidersHorizontal size={14} aria-hidden="true"/>{copy('Filters', '筛选')}
-      </button>
-    </div>
-
-    <div className={styles.body}>
-      <aside id="award-filters" className={styles.filters} hidden={!panelOpen} aria-label={copy('Filters', '筛选')} data-open={panelOpen}>
-        <div className={styles.filterBody}>
-          <div className={styles.filterHead}>
-            <h2>{copy('Filters', '筛选')}</h2>
-            <button className={styles.clearAll} onClick={clear} disabled={cleared}>
-              {copy('Clear all', '全部清除')}
-            </button>
-          </div>
-
-          <fieldset className={styles.group}>
-            <legend className={styles.key}>{copy('Award view', '奖学金视图')}</legend>
-            {!hasProfileIntent&&<p className={styles.help}>{copy('Add a degree or destination in Profile to personalize this list.', '在个人资料中添加学位或目的地后可筛选适合你的奖学金。')}</p>}
-            <div className={styles.segmented}>
-              <button disabled={!hasProfileIntent} aria-pressed={usingProfile} onClick={() => chooseProfile(true)}>{copy('For you', '适合你')}</button>
-              <button aria-pressed={!usingProfile} onClick={() => chooseProfile(false)}>{copy('All awards', '全部奖项')}</button>
-            </div>
-            {storageUnavailable && <p className={styles.help} role="status">{copy('Your award view applies only on this page.', '奖学金视图设置仅在本页生效。')}</p>}
-          </fieldset>
-
-          <ChoiceGroup legend={copy('Level', '层次')} values={levelValues} options={levelOptions}
-            selected={levelValues.length} onToggle={value => setLevelValues(withValue(value, levelValues))}/>
-          <p className={styles.help}>{levelValues.length
-            ? !chosenLevels ? copy('From your university search. Awards with unknown degree requirements are included.',
-              '沿用大学搜索的学位筛选，包含学位要求尚未核实的奖项。')
-            : levelValues.includes('postgraduate')
-              ? copy('Postgraduate includes master’s and PhD awards. Check the degree in each call.', '研究生奖项包括硕士和博士，请确认各项申请要求。')
-              : copy('Matches use recorded degree scope or title clues. Check individual eligibility.', '按已记录的适用学位或名称提示筛选，请另行核实个人资格。')
-            : copy('Unclear levels stay visible until you select a level.', '未选择层次时，层次待核实的奖学金也会显示。')}</p>
-
-          <ShelfLongChoice legend={copy('Destination', '目的国家')} values={countryValues} folded={6}
-            options={countryOptions.map(country => ({value: country, label: countryLabel(country)}))}
-            onToggle={value => setCountry(withValue(value, countryValues))}/>
-
-          <details className={styles.advanced} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
-            <summary>
-              <b>{copy('Advanced filters', '更多筛选')}</b>
-              {advancedCount ? <span className={styles.advCount}>{advancedCount}</span> : null}
-              <ChevronDown size={13} aria-hidden="true"/>
-            </summary>
-            <div>
-              <div className={styles.field}>
-                <span className={styles.fieldLabel}>{copy('Application', '申请方式')}</span>
-                <div className={styles.chipset}>
-                  {Object.entries(processes).map(([value, labels]) => <button key={value} type="button" className={styles.advChip}
-                    aria-pressed={considerations.includes(value)} onClick={() => setConsiderations(withValue(value, considerations))}>
-                    {copy(labels[0], labels[1])}</button>)}
-                </div>
-              </div>
-
-              <div className={styles.field}>
-                <span className={styles.fieldLabel}>{copy('Closing within', '截止时间')}</span>
-                <div className={styles.chipset}>
-                  {[30, 90].map(days => <button key={days} type="button" className={styles.advChip}
-                    aria-pressed={windows.includes(days)}
-                    onClick={() => setWindows(windows.includes(days) ? windows.filter(value => value !== days) : [...windows, days])}>
-                    {copy(`${days} days`, `${days} 天内`)}
-                  </button>)}
-                </div>
-              </div>
-
-              {hasAmounts && <label className={styles.choice} data-checked={amount === 'stated'}>
-                <input type="checkbox" checked={amount === 'stated'}
-                  onChange={() => setAmount(value => value === 'stated' ? 'any' : 'stated')}/>
-                <span className={styles.box} aria-hidden="true">{amount === 'stated' ? <Check size={10}/> : null}</span>
-                <span className={styles.choiceLabel}>{amountFilter} ({amountCount})</span>
-              </label>}
-              {amountCount !== undefined && <p className={styles.help}>{hasAmounts
-                ? copy('Only awards with a verified amount, currency and payment period are included.', '仅包括已核实金额、币种和发放周期的奖项。')
-                : copy('0 awards with comparable amounts. Check the descriptions for stipends and fee waivers.', '0 项奖学金可按金额比较。津贴和学费减免请查看奖项说明。')}</p>}
-
-              <label className={styles.choice} data-checked={onlySaved}>
-                <input type="checkbox" disabled={savedCount === null && !onlySaved} checked={onlySaved} onChange={() => setOnlySaved(value => !value)}/>
-                <span className={styles.box} aria-hidden="true">{onlySaved ? <Check size={10}/> : null}</span>
-                <span className={styles.choiceLabel}>{copy('Saved awards and links only', '仅看已收藏的奖项和链接')}{savedCount !== null && copy(` (${savedCount})`, `（${savedCount}）`)}</span>
-              </label>
-            </div>
-          </details>
-
-          <div className={styles.rule} aria-hidden="true"/>
-          {international ? <div className={styles.originBlock}>
-            <img className={styles.originArt} src="/workspace/art/reader-fit.webp" alt="" aria-hidden="true"/>
-            <p className={styles.originNote}>{awardSearch
-              ? copy('Remove the international applicant filter to include awards with domestic restrictions.', '移除国际申请人筛选条件，即可查看有本地身份限制的奖学金。')
-              : copy('Profile defaults hide domestic-only awards and those marked as unlisted for international students. Switch to All awards to widen the search.', '默认隐藏仅限本地学生或标为未列明国际生资格的奖学金。选择“全部奖项”可扩大范围。')}</p>
-          </div> : null}
-          {onAsk ? <button className={styles.railAsk} onClick={onAsk}>
-            <Sparkles size={14} aria-hidden="true"/>{copy('Ask Wren about funding', '让 Wren 帮你找资助')}
-          </button> : null}
-        </div>
-        <div className={styles.filterAction}><button type="button" className="outline-button" onClick={() => {setPanelOpen(false); document.getElementById('scholarship-results')?.focus()}}>{copy(`Show ${totalLabel} ${total === 1 ? 'result' : 'results'}`, `显示 ${total.toLocaleString()} 个结果`)}</button></div>
-      </aside>
-
-      <div className={styles.results} id="scholarship-results" tabIndex={-1}>
-        <div className={styles.resultsHead}>
-          <ResultsHeading kind="scholarships" className={styles.count} offset={pagination.offset} limit={pagination.limit}
-            total={total} busy={Boolean(loading || updating)} error={error}>{loading && !items.length ? copy('Reading awards…', '读取中…')
-            : error ? copy(rows.length ? 'Previous award results' : 'Awards unavailable', rows.length ? '此前奖学金结果' : '奖学金暂不可用')
-            : !cleared
-              ? copy(`${totalLabel} ${total === 1 ? 'award' : 'awards'} found`, `找到 ${totalLabel} 项奖学金`)
-              : copy(`${totalLabel} ${total === 1 ? 'award' : 'awards'}`, `${totalLabel} 项奖学金`)}</ResultsHeading>
-          {filterCount ? <span className={styles.onCount}>{filterCount === 1
-            ? copy('1 filter on', '已启用 1 项')
-            : copy(`${filterCount} filters on`, `已启用 ${filterCount} 项`)}</span> : null}
-          {hasMissingDetails && <p className={styles.help}>{copy(
-            'Degree level and application method are unverified unless listed.',
-            '未注明的学位层次和申请方式仍待核实。'
-          )}</p>}
-          <div className={styles.headTools}>
-            <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
-            {total > 0 && <><PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>
-            <label className={styles.sort}>
-              <select aria-label={copy('Sort awards', '奖学金排序')} value={sort} onChange={event => setSortMode(event.target.value as typeof sortMode)}>
-                <option value="match">{copy('Best match', '最佳匹配')}</option>
-                <option value="deadline">{copy('Deadline first', '按截止日期')}</option>
-                {hasAmounts && <option value="amount">{copy('Amount by currency and period', '按币种、周期和金额')}</option>}
-                <option value="name">{copy('A – Z', '按名称')}</option>
-              </select>
-              <ChevronDown size={13} aria-hidden="true"/>
-            </label></>}
-          </div>
-        </div>
-
-        <div className={styles.activeRow} role="group" aria-label={copy('Filters in force', '当前筛选')} data-empty={!applied.length}>
-          {applied.length ? <>
-            {shownChips.map(chip => <button key={chip.key} className={styles.aChip}
-              aria-label={`${copy('Remove filter', '移除筛选')}: ${chip.label}`} onClick={chip.remove}>
-              {chip.label}<X size={11} aria-hidden="true"/>
-            </button>)}
-            {hiddenChips > 0 ? <span className={styles.aMore}>+{hiddenChips} {copy('more', '项')}</span> : null}
-            <button className={styles.aClear} onClick={clear}>{copy('Clear all', '全部清除')}</button>
-          </> : null}
-        </div>
-
-        {error && <div className={styles.state} role="alert">
-          <p>{copy(rows.length ? 'Could not refresh awards. The previous results remain visible and may not match your latest search.' : 'Could not load awards.', rows.length ? '无法刷新奖学金。当前仍显示此前结果，可能不符合最新搜索条件。' : '无法加载奖学金。')}</p>
-          <button onClick={onRetry}>{copy('Retry', '重试')}</button>
-        </div>}
-
-        {loading && !rows.length && <div className={styles.skeletonList} aria-hidden="true">
-          {Array.from({length: 4}, (_, index) => <div className={styles.skeleton} key={index}>
-            <span className={styles.skLines}><i/><i/><i/></span>
-          </div>)}
-        </div>}
-
-        {!loading && !error && !rows.length && <div className={styles.state}>
-          <p>{onlySaved && savedCount === 0
-            ? copy('Save an award or link to find it here.', '收藏奖项或链接后即可在这里查看。')
-            : onlySaved && savedCount
-            ? copy('No saved awards match these filters. You can still open the original links in Saved.', '已收藏的奖项中没有匹配项。可在收藏页查看原始链接。')
-            : cleared
-            ? copy('No awards are indexed yet. Check the source of an award you already know.', '暂时还没有收录奖学金。可以先核对已知奖项的官方来源。')
-            : copy('No award matches these filters yet.', '还没有符合这些筛选条件的奖学金。')}</p>
-          {levelValues.length > 0 && <button onClick={() => setLevelValues([])}>{copy('Clear level filter', '清除学位筛选')}</button>}
-          {!levelValues.length && view.scholarshipQuery && <p>{copy('For a campus in another city, search programmes first, then try the university name here.', '如需查找异地校区，请先搜索项目，再用学校名称查找奖学金。')}</p>}
-          {amount === 'stated' && <button onClick={() => setAmount('any')}>{copy('Include awards without an indexed amount', '包括尚未收录金额的奖项')}</button>}
-          {cleared ? null : <button onClick={clear}>{copy('Clear filters', '清除筛选条件')}</button>}
-        </div>}
-
-        {rows.length > 0 && <div className={styles.awardList} data-updating={Boolean(updating)} aria-busy={updating || undefined}>{rows.map(rowFor)}</div>}
-
-        {total > pagination.limit && <Pager offset={pagination.offset} limit={pagination.limit} total={total}
-          go={pagination.go} noun={copy('awards', '项奖学金')}/>}
-
-        <p className={styles.footNote}>{copy('These are leads. A university’s city may differ from the teaching campus. Confirm the current award terms, dates and eligibility at the source.', '以上是待核实的线索。学校所在城市可能与授课校区不同。请到官网确认当期条款、日期和资格。')}</p>
+  const filterPanel = <>
+    <fieldset className={styles.group}>
+      <legend className={styles.key}>{copy('Award view', '奖学金视图')}</legend>
+      {!hasProfileIntent&&<p className={styles.help}>{copy('Add a degree or destination in Profile to personalize this list.', '在个人资料中添加学位或目的地后可筛选适合你的奖学金。')}</p>}
+      <div className={styles.segmented}>
+        <button disabled={!hasProfileIntent} aria-pressed={usingProfile} onClick={() => chooseProfile(true)}>{copy('For you', '适合你')}</button>
+        <button aria-pressed={!usingProfile} onClick={() => chooseProfile(false)}>{copy('All awards', '全部奖项')}</button>
       </div>
+      {storageUnavailable && <p className={styles.help} role="status">{copy('Your award view applies only on this page.', '奖学金视图设置仅在本页生效。')}</p>}
+    </fieldset>
 
-      {detail}
-    </div>
+    <ShelfChoice expanded legend={copy('Level', '层次')} values={levelValues} options={levelOptions}
+      onToggle={value => setLevelValues(withValue(value, levelValues))}>
+      <p className={styles.help}>{levelValues.length
+      ? !chosenLevels ? copy('From your university search. Awards with unknown degree requirements are included.',
+        '沿用大学搜索的学位筛选，包含学位要求尚未核实的奖项。')
+      : levelValues.includes('postgraduate')
+        ? copy('Postgraduate includes master’s and PhD awards. Check the degree in each call.', '研究生奖项包括硕士和博士，请确认各项申请要求。')
+        : copy('Matches use recorded degree scope or title clues. Check individual eligibility.', '按已记录的适用学位或名称提示筛选，请另行核实个人资格。')
+      : copy('Unclear levels stay visible until you select a level.', '未选择层次时，层次待核实的奖学金也会显示。')}</p>
+    </ShelfChoice>
+
+    <ShelfChoice legend={copy('Destination', '目的国家')} values={countryValues} placeholder={copy('Find a destination', '查找目的地')}
+      options={countryOptions.map(country => ({value: country, label: countryLabel(country)}))}
+      onToggle={value => setCountry(withValue(value, countryValues))}/>
+
+    <details className={styles.advanced} open={advancedOpen} onToggle={event => setAdvancedOpen(event.currentTarget.open)}>
+      <summary>
+        <b>{copy('Advanced filters', '更多筛选')}</b>
+        {advancedCount ? <span className={styles.advCount}>{advancedCount}</span> : null}
+        <ChevronDown size={13} aria-hidden="true"/>
+      </summary>
+      <div>
+        <div className={styles.field}>
+          <span className={styles.fieldLabel}>{copy('Application', '申请方式')}</span>
+          <div className={styles.chipset}>
+            {Object.entries(processes).map(([value, labels]) => <button key={value} type="button" className={styles.advChip}
+              aria-pressed={considerations.includes(value)} onClick={() => setConsiderations(withValue(value, considerations))}>
+              {copy(labels[0], labels[1])}</button>)}
+          </div>
+        </div>
+
+        <div className={styles.field}>
+          <span className={styles.fieldLabel}>{copy('Closing within', '截止时间')}</span>
+          <div className={styles.chipset}>
+            {[30, 90].map(days => <button key={days} type="button" className={styles.advChip}
+              aria-pressed={windows.includes(days)}
+              onClick={() => setWindows(windows.includes(days) ? windows.filter(value => value !== days) : [...windows, days])}>
+              {copy(`${days} days`, `${days} 天内`)}
+            </button>)}
+          </div>
+        </div>
+
+        {hasAmounts && <label className={styles.choice} data-checked={amount === 'stated'}>
+          <input type="checkbox" checked={amount === 'stated'}
+            onChange={() => setAmount(value => value === 'stated' ? 'any' : 'stated')}/>
+          <span className={styles.box} aria-hidden="true">{amount === 'stated' ? <Check size={10}/> : null}</span>
+          <span className={styles.choiceLabel}>{amountFilter} ({amountCount})</span>
+        </label>}
+        {amountCount !== undefined && <p className={styles.help}>{hasAmounts
+          ? copy('Only awards with a verified amount, currency and payment period are included.', '仅包括已核实金额、币种和发放周期的奖项。')
+          : copy('0 awards with comparable amounts. Check the descriptions for stipends and fee waivers.', '0 项奖学金可按金额比较。津贴和学费减免请查看奖项说明。')}</p>}
+
+        <label className={styles.choice} data-checked={onlySaved}>
+          <input type="checkbox" disabled={savedCount === null && !onlySaved} checked={onlySaved} onChange={() => setOnlySaved(value => !value)}/>
+          <span className={styles.box} aria-hidden="true">{onlySaved ? <Check size={10}/> : null}</span>
+          <span className={styles.choiceLabel}>{copy('Saved awards and links only', '仅看已收藏的奖项和链接')}{savedCount !== null && copy(` (${savedCount})`, `（${savedCount}）`)}</span>
+        </label>
+      </div>
+    </details>
+
+    <div className={styles.rule} aria-hidden="true"/>
+    {international ? <div className={styles.originBlock}>
+      <p className={styles.originNote}>{awardSearch
+        ? copy('Remove the international applicant filter to include awards with domestic restrictions.', '移除国际申请人筛选条件，即可查看有本地身份限制的奖学金。')
+        : copy('Profile defaults hide domestic-only awards and those marked as unlisted for international students. Switch to All awards to widen the search.', '默认隐藏仅限本地学生或标为未列明国际生资格的奖学金。选择“全部奖项”可扩大范围。')}</p>
+    </div> : null}
+  </>
+
+  const sortControl = total > 0 && <label className={styles.sort}>
+    <select aria-label={copy('Sort awards', '奖学金排序')} value={sort} onChange={event => {
+        const value = event.target.value
+        if (value === 'match' || value === 'deadline' || value === 'amount' || value === 'name') setSortMode(value)
+      }}>
+      <option value="match">{copy('Best match', '最佳匹配')}</option>
+      <option value="deadline">{copy('Deadline first', '按截止日期')}</option>
+      {hasAmounts && <option value="amount">{copy('Amount by currency and period', '按币种、周期和金额')}</option>}
+      <option value="name">{copy('A – Z', '按名称')}</option>
+    </select>
+  </label>
+
+  return <div className={styles.page}>
+    <ExploreFrame kind="award" tabs={tabs} filters={filterPanel} filterCount={filterCount}
+      clear={clear} cleared={cleared} query={view.scholarshipQuery}
+      search={scholarshipQuery => update({scholarshipQuery, offset: 0, scrollY: 0})} sort={sortControl}
+      total={total} busy={Boolean(loading || updating)} error={error}>
+      <ScholarshipFundingDiscovery countries={countryValues} entries={entries} intent={intent}
+        comparison={comparison ? {item: comparison, dismiss: () => setComparison(null)} : undefined}
+        initialDegree={degrees.length === 1 && inheritedLevels.length ? degrees[0] : undefined}
+        initialSubject={/^(?:cs|computer science|计算机科学)$/i.test(view.query.trim()) ? view.query : undefined}/>
+
+      <div className={styles.body}>
+        <div className={styles.results} id="scholarship-results" tabIndex={-1}>
+          <div className={styles.resultsHead}>
+            <ResultsHeading kind="scholarships" className={styles.count} offset={pagination.offset} limit={pagination.limit}
+              total={total} busy={Boolean(loading || updating)} error={error}>{loading && !items.length ? copy('Reading awards…', '读取中…')
+              : error ? copy(rows.length ? 'Previous award results' : 'Awards unavailable', rows.length ? '此前奖学金结果' : '奖学金暂不可用')
+              : !cleared
+                ? copy(`${totalLabel} ${total === 1 ? 'award' : 'awards'} found`, `找到 ${totalLabel} 项奖学金`)
+                : copy(`${totalLabel} ${total === 1 ? 'award' : 'awards'}`, `${totalLabel} 项奖学金`)}</ResultsHeading>
+            {filterCount ? <span className={styles.onCount}>{filterCount === 1
+              ? copy('1 filter on', '已启用 1 项')
+              : copy(`${filterCount} filters on`, `已启用 ${filterCount} 项`)}</span> : null}
+            {hasMissingDetails && <p className={styles.help}>{copy(
+              'Degree level and application method are unverified unless listed.',
+              '未注明的学位层次和申请方式仍待核实。'
+            )}</p>}
+            <div className={styles.headTools}>
+              <button className={styles.tracker} onClick={onTracker}>{copy('Open tracker', '打开跟踪')}<ArrowUpRight size={15} aria-hidden="true"/></button>
+              {onAsk ? <button className={styles.railAsk} onClick={onAsk}>
+                <Sparkles size={14} aria-hidden="true"/>{copy('Ask Wren about funding', '让 Wren 帮你找资助')}
+              </button> : null}
+            </div>
+          </div>
+
+          <div className={styles.activeRow} role="group" aria-label={copy('Filters in force', '当前筛选')} data-empty={!applied.length}>
+            {applied.length ? <>
+              {shownChips.map(chip => <button key={chip.key} className={styles.aChip}
+                aria-label={`${copy('Remove filter', '移除筛选')}: ${chip.label}`} onClick={chip.remove}>
+                {chip.label}<X size={11} aria-hidden="true"/>
+              </button>)}
+              {hiddenChips > 0 ? <span className={styles.aMore}>+{hiddenChips} {copy('more', '项')}</span> : null}
+              <button className={styles.aClear} onClick={clear}>{copy('Clear all', '全部清除')}</button>
+            </> : null}
+          </div>
+
+          {error && <div className={styles.state} role="alert">
+            <p>{copy(rows.length ? 'Could not refresh awards. The previous results remain visible and may not match your latest search.' : 'Could not load awards.', rows.length ? '无法刷新奖学金。当前仍显示此前结果，可能不符合最新搜索条件。' : '无法加载奖学金。')}</p>
+            <button onClick={onRetry}>{copy('Retry', '重试')}</button>
+          </div>}
+
+          {loading && !rows.length && <div className={styles.skeletonList} aria-hidden="true">
+            {Array.from({length: 4}, (_, index) => <div className={styles.skeleton} key={index}>
+              <span className={styles.skLines}><i/><i/><i/></span>
+            </div>)}
+          </div>}
+
+          {!loading && !error && !rows.length && <div className={styles.state}>
+            <p>{onlySaved && savedCount === 0
+              ? copy('Save an award or link to find it here.', '收藏奖项或链接后即可在这里查看。')
+              : onlySaved && savedCount
+              ? copy('No saved awards match these filters. You can still open the original links in Saved.', '已收藏的奖项中没有匹配项。可在收藏页查看原始链接。')
+              : cleared
+              ? copy('No awards are indexed yet. Check the source of an award you already know.', '暂时还没有收录奖学金。可以先核对已知奖项的官方来源。')
+              : copy('No award matches these filters yet.', '还没有符合这些筛选条件的奖学金。')}</p>
+            {levelValues.length > 0 && <button onClick={() => setLevelValues([])}>{copy('Clear level filter', '清除学位筛选')}</button>}
+            {!levelValues.length && view.scholarshipQuery && <p>{copy('For a campus in another city, search programmes first, then try the university name here.', '如需查找异地校区，请先搜索项目，再用学校名称查找奖学金。')}</p>}
+            {amount === 'stated' && <button onClick={() => setAmount('any')}>{copy('Include awards without an indexed amount', '包括尚未收录金额的奖项')}</button>}
+            {cleared ? null : <button onClick={clear}>{copy('Clear filters', '清除筛选条件')}</button>}
+          </div>}
+
+          {rows.length > 0 && <div className={styles.awardList} data-updating={Boolean(updating)} aria-busy={updating || undefined}>{rows.map(rowFor)}</div>}
+
+          {total > 0 && <PageSize limit={pagination.limit} choose={size => update({limit: size, offset: 0, scrollY: 0})}/>}
+          {total > pagination.limit && <Pager offset={pagination.offset} limit={pagination.limit} total={total}
+            go={pagination.go} noun={copy('awards', '项奖学金')}/>}
+
+          <p className={styles.footNote}>{copy('These are leads. A university’s city may differ from the teaching campus. Confirm the current award terms, dates and eligibility at the source.', '以上是待核实的线索。学校所在城市可能与授课校区不同。请到官网确认当期条款、日期和资格。')}</p>
+        </div>
+
+        {detail}
+      </div>
+    </ExploreFrame>
   </div>
 }

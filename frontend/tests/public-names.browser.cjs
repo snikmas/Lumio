@@ -76,6 +76,7 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     assert.equal(await button(programme.name_zh).evaluate(el => document.activeElement === el), true)
     await page.goto(origin + '/#explore/universities')
     await button(institution.name_zh).click()
+    await button('查看项目').click()
     await page.getByRole('region', {name: '专业与学位目录', exact: true}).waitFor()
     const programmeSearch = page.getByRole('searchbox', {name: '搜索项目', exact: true}).or(page.getByRole('searchbox', {name: 'Search programmes', exact: true}))
     for (const query of [directoryProgramme.name, directoryProgramme.name_en, directoryProgramme.name_zh]) {
@@ -88,7 +89,7 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     const plainRow = page.locator('[data-programme-row]').filter({has: page.getByRole('link', {name: plainProgramme.name_en, exact: true})})
     await plainRow.waitFor()
     assert.equal(await plainRow.locator('details.academic-originals').count(), 0)
-    await page.locator('.university-profile').getByRole('button', {name: 'Scholarships', exact: true}).click()
+    await page.locator('.university-profile').getByRole('button', {name: 'Costs & funding', exact: true}).click()
     const directory = page.getByRole('region', {name: 'Scholarship directory', exact: true})
     for (const query of [directoryAward.title, directoryAward.title_en, directoryAward.title_zh]) {
       await directory.getByRole('searchbox').fill(query)
@@ -96,7 +97,7 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     }
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     await page.getByRole('navigation', {name: 'Explore sections'}).getByRole('button', {name: 'Scholarships', exact: true}).click()
-    await button('Details for ' + directoryAward.title_en).click()
+    await button(directoryAward.title_en).click()
     await page.locator('h1[data-catalogue-title]').getByText(directoryAward.title_en, {exact: true}).waitFor()
     await page.locator('.opportunity-detail details.academic-originals summary').click()
     await page.locator('.opportunity-detail').getByText(directoryAward.title, {exact: true}).waitFor()

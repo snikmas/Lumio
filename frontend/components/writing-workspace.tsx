@@ -54,6 +54,7 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
   const [promptEdited, setPromptEdited] = useState(false)
   const [promptTitle, setPromptTitle] = useState('')
   const toolsPanel = useRef<HTMLDetailsElement>(null)
+  const [promptFocusRequested, setPromptFocusRequested] = useState(false)
   const moreMenu = useRef<HTMLDetailsElement>(null)
   const [view, setView] = useState<'start' | 'library' | 'editor'>(draftId ? 'editor' : 'start')
   const position = useRef<DraftPosition | null>(null)
@@ -432,11 +433,18 @@ export default function WritingWorkspace({workspace: w, onDirtyChange, draftId, 
     })
   }
 
+  useLayoutEffect(() => {
+    const panel = toolsPanel.current
+    if (!promptFocusRequested || !draft || focusMode || !panel) return
+    panel.open = true
+    panel.querySelector<HTMLButtonElement>('#writing-mode-Prompt')?.focus()
+    setPromptFocusRequested(false)
+  }, [promptFocusRequested, draft, focusMode])
+
   function editPrompt() {
     if (focusMode) onFocusModeChange(false)
-    if (toolsPanel.current) toolsPanel.current.open = true
     setMode('Prompt')
-    requestAnimationFrame(() => document.getElementById('writing-mode-Prompt')?.focus())
+    setPromptFocusRequested(true)
   }
 
   const labels = {

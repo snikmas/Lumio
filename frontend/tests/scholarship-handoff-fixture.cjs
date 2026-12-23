@@ -93,7 +93,7 @@ async function exercise(page, {entry = 'explore', action = 'panel', notes = fals
   if (entry === 'institution') {
     await tab(page, 'Universities')
     await button(page, school.name).click()
-    await button(page.locator('.university-profile'), 'Scholarships').click()
+    await button(page.locator('.university-profile'), 'Costs & funding').click()
     await page.locator('#scholarships-title').waitFor()
     await page.locator(`[id^="award-directory-"][id$="${indexed.opportunity_id}"]`).click()
   } else await openExplore(page, listing, action)
@@ -128,7 +128,7 @@ async function exercise(page, {entry = 'explore', action = 'panel', notes = fals
   }
   await tab(page, 'Universities')
   await button(page, otherSchool.name).click()
-  await button(page.locator('.university-profile'), 'Scholarships').click()
+  await button(page.locator('.university-profile'), 'Costs & funding').click()
   assert(!(await page.locator('#campus-scholarships').textContent()).includes(marker), 'switching universities must not reuse facts')
   if (notes) assert.equal(fixture.saved.get(indexed.opportunity_id).note, 'Retained handoff note')
 }

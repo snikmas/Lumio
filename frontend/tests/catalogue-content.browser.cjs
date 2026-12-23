@@ -14,6 +14,7 @@ const programme = {name: 'Restricted Tides', level: 'master', unit: null, langua
 
 async function openBackground(page, name) {
   await page.getByRole('button', {name, exact: true}).click()
+  await page.getByRole('button', {name: 'Overview', exact: true, pressed: true}).waitFor()
   await page.locator('summary').filter({hasText: 'About the university, photos and sources'}).press('Enter')
 }
 
@@ -95,11 +96,12 @@ for (const width of [1440, 390]) test(`sourced campus gallery, award details and
     const founding = profile.locator('dl > div').filter({hasText: 'Predecessor school founded'})
     await founding.locator('summary').press('Enter')
     await founding.getByRole('link', {name: /Wikipedia \/ Wikidata reference/}).waitFor()
+    await profile.getByRole('button', {name: 'View programmes', exact: true}).click()
     const row = page.locator('[data-programme-row]').filter({hasText: programme.name})
     await row.getByText(programme.admissions_note, {exact: true}).waitFor()
     await row.locator('summary').press('Enter')
     await row.getByText(source.scope, {exact: true}).waitFor()
-    await profile.getByRole('button', {name: 'Scholarships', exact: true}).click()
+    await profile.getByRole('button', {name: 'Costs & funding', exact: true}).click()
     const awards = page.locator('#campus-scholarships')
     await awards.getByText('Historical information · not a current open call', {exact: true}).waitFor()
     await awards.locator('summary').filter({hasText: 'Benefits, eligibility and application details'}).press('Enter')
@@ -111,14 +113,14 @@ for (const width of [1440, 390]) test(`sourced campus gallery, award details and
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     await page.getByLabel(/Search universit/).fill(programme.name)
     await page.getByRole('button', {name: institution.name, exact: true}).click()
+    await profile.getByRole('button', {name: 'Programmes', exact: true}).click()
     await page.locator('#explore-matching-programmes').waitFor()
     await page.locator('[aria-labelledby="explore-matching-programmes"]').getByText(programme.admissions_note, {exact: true}).waitFor()
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     await page.getByRole('navigation', {name: 'Explore sections', exact: true}).getByRole('button', {name: 'Scholarships', exact: true}).click()
     const awardTitle = page.getByRole('button', {name: award.title, exact: true})
     await awardTitle.waitFor()
-    if (width === 390) await awardTitle.click()
-    else await page.getByRole('button', {name: 'Details for ' + award.title, exact: true}).click()
+    await awardTitle.click()
     const sheet = page.getByRole('dialog', {name: 'Scholarship details', exact: true})
     await sheet.getByText('External study destination: China', {exact: true}).waitFor()
     await sheet.getByText(listingAward.scope_note, {exact: true}).waitFor()
@@ -136,6 +138,7 @@ test('optional background loading, unavailable response, retry, not-indexed and 
     state.fail = true
     await openBackground(page, institution.name)
     await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
+    await page.getByRole('button', {name: 'Programmes', exact: true}).click()
     await page.getByRole('heading', {name: 'Programmes', exact: true}).waitFor()
     release(); state.gate = null
     await page.getByRole('button', {name: 'Retry university information', exact: true}).waitFor()
@@ -151,6 +154,7 @@ test('optional background loading, unavailable response, retry, not-indexed and 
     await openBackground(page, 'Evergreen College')
     await page.getByText(/University background and photos have not yet been added/).waitFor()
     assert.equal(await page.getByText('原文の学校紹介。', {exact: true}).count(), 0)
+    await page.getByRole('button', {name: 'Programmes', exact: true}).click()
     await page.getByRole('heading', {name: 'Programmes', exact: true}).waitFor()
   }, {brokenPhoto: true})
 })

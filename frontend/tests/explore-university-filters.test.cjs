@@ -92,3 +92,57 @@ test('subject labels containing punctuation remain a single selected facet',()=>
   assert.deepEqual(subjectChoices(value,[value]),[value])
   assert.deepEqual(subjectChoices(value+'|History',[value,'History']),[value,'History'])
 })
+
+test('matching keeps the alphabetical default and prioritises a named institution in text search', () => {
+  const ordinary=group('a','Alpine University')
+  const route={...group('z','Zenith University'),matching_programmes:[{
+    name:'Engineering',levels:['master'],opportunity_id:null,preparation_route:'example',
+  }]}
+  const cards=universityCards([ordinary,route],[])
+  assert.equal(filterUniversityCards(cards,{...filters,sort:'match'})[0].university.name,'Alpine University')
+  assert.equal(filterUniversityCards(cards,{...filters,sort:'match',query:'Zenith'})[0].university.name,'Zenith University')
+  assert.equal(filterUniversityCards(cards,{...filters,sort:'az'})[0].university.name,'Alpine University')
+})
+
+test('tuition sorting uses only the displayed programme in the chosen currency and keeps unknown fees last', () => {
+  const matches=[group('a','Alpha'),group('b','Beta'),group('c','Charlie'),group('d','Delta'),{
+    ...group('e','Echo'),programme_contributed_match:true,matching_opportunity_ids:['hidden','shown'],
+    matching_programmes:[{name:'Coastal studies',levels:['bachelor'],opportunity_id:'shown'}],
+  }]
+  const rows=[['a','a','GBP','1100'],['b','b','GBP','0'],['c','c','USD','10'],['e','hidden','GBP','100'],['e','shown','GBP','1200']]
+    .map(([university_id,id,currency,amount])=>({...entry(id,[fee(currency,amount)]),university_id}))
+  const cards=universityCards(matches,rows)
+  const order=sort=>filterUniversityCards(cards,{...filters,sort}).map(card=>card.university.name)
+  assert.deepEqual(order('tuition-asc'),['Beta','Alpha','Echo','Charlie','Delta'])
+  assert.deepEqual(order('tuition-desc'),['Echo','Alpha','Beta','Charlie','Delta'])
+})
+
+test('independent programmes remain separate from university counts and respect the intake filter', () => {
+  const row={...entry('joint',[fee('GBP','4200')]),university_id:null,name:'Joint engineering programme'}
+  const matches=[{university:null,matching_programmes:[{name:row.name,opportunity_id:'joint',levels:['master']}],
+    matching_programme_count:1,programme_contributed_match:true}]
+  const view={query:'',degree:'',country:'',subject:'',language:'',intake:''}
+  const html=intake=>render(PenUniversities,{matches,entries:[row],total:1,view:{...view,intake},update(){},countries:[],
+    onOpenUniversity(){},onOpenProgramme(){},renderBookmark(){},loading:false,error:false,onRetry(){},
+    intent:null,pagination:{offset:0,limit:24,go(){}}})
+  assert.match(html('2027'),/Joint engineering programme/)
+  assert.doesNotMatch(html('2027'),/1 university|No university matches/)
+  assert.doesNotMatch(html('2028'),/Joint engineering programme/)
+})
+
+test('Closing soon sorts by the programme date shown on each card', () => {
+  const matches = [{
+    ...group('a','Alpha'), programme_contributed_match:true, matching_opportunity_ids:['hidden','shown'],
+    matching_programmes:[{name:'Coastal studies',levels:['bachelor'],opportunity_id:'shown'}],
+  },group('b','Beta')]
+  const rows = [['a','hidden','2027-01-01'],['a','shown','2027-01-30'],['b','other','2027-01-10']]
+    .map(([university_id,id,date])=>{
+      const row={...entry(id,[]),university_id,evidence:[{evidence_id:'source'}]}
+      row.catalogue.applicable_scope='September 2027'
+      row.catalogue.deadlines=[{date,evidence_ids:['source'],event:'application',evidence_state:'supported',applicable_scope:row.catalogue.applicable_scope}]
+      return row
+    })
+  const cards = universityCards(matches,rows)
+  assert.equal(universityDeadline(cards[0],filters.today),'2027-01-01')
+  assert.deepEqual(filterUniversityCards(cards,{...filters,sort:'close'}).map(card=>card.university.name),['Beta','Alpha'])
+})

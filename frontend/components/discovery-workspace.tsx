@@ -17,7 +17,7 @@ import { OriginalPublicName,PublicName,useAcademicLabel } from '@/lib/academic-n
 
 import { useCallback,useEffect,useRef,useState,type ReactNode } from 'react'
 
-import { Bookmark,ExternalLink,MapPin } from 'lucide-react'
+import { Bookmark,ExternalLink } from 'lucide-react'
 
 import {
 countryLabel,
@@ -50,7 +50,12 @@ import { ResearchJobsPanel } from './research-jobs'
 
 import { UniversityScholarshipDirectory } from './university-scholarship-directory'
 
-import { UniversityProgrammeDirectory } from './university-programme-directory'
+import {ProgrammeDirectoryView, useProgrammeDirectory} from './university-programme-directory'
+import {
+  CampusAdmissions, CampusCosts, CampusHero, CampusOverview, CampusTabs, CoverCredit, featuredProgramme,
+  type CampusTab,
+} from './campus-profile'
+import campus from './campus-profile.module.css'
 
 import { UniversityContent } from './university-content'
 
@@ -84,7 +89,7 @@ import {programmeSource} from '@/lib/source-bookmarks'
 import {SaveSource, SourceBookmarks} from './source-bookmarks'
 import {CatalogueCoverageNotice} from './catalogue-coverage-notice'
 
-export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTracker, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
+export function Discovery({tabs, workspace, onPrepare, onAsk, onOpenAssistant, onTracker, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener & {tabs?: ReactNode}) {
   const model = useDiscovery('explore', workspace, onBookmarkChange)
   const {context, entries, universities, navigation} = model
   const {view, location, body, openOpportunity, back, update} = navigation
@@ -187,6 +192,8 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
         <div role="region" id="explore-tab-panel" aria-labelledby={`explore-${view.tab}-heading`}>
           {universityTab
             ? <PenUniversities
+                tabs={tabs}
+                onOpenProgramme={(id, opener) => openOpportunity(id, opener, false)}
                 matches={universityMatches}
                 searchParams={params}
                 total={page?.total ?? 0}
@@ -209,6 +216,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
                 intent={intent}
                 pagination={{offset: view.offset, limit: pageLimit, go: goToPage}}/>
             : <PenScholarships
+                tabs={tabs}
                 onFilters={setAwardParams}
                 items={scholarshipMatches}
                 amountCount={page?.facets.indexed_amount_count}
@@ -232,8 +240,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
                 pagination={{offset: view.offset, limit: pageLimit, go: goToPage}}/>}
         </div>
       </div>
-      {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
-        <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
+      {currentUniversity && <div className={styles.campusPage} data-campus-page hidden={!campusPage}>
         <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} active={Boolean(campusPage)} model={model} matching={campusMatch?.programme_contributed_match ? {
           listing: programmeOffset ? matchingPage ?? null : campusMatch,
           count: campusMatch.matching_programme_count,
@@ -261,7 +268,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
         </>}
     </div>
     </SourceBookmarks>
-    {(!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
+    {!campusPage && (!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
   </div>
 }
 
@@ -356,10 +363,9 @@ export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssis
     <MutationStatus model={model}/>
     <RetainedResearch workspace={workspace} onPrepare={onPrepare}/>
     <div className="catalogue-results" ref={body} tabIndex={-1} aria-label={t("收藏内容")}>
-      {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
-        <BackButton onClick={back}>{t("返回列表")}</BackButton>
+      {currentUniversity && <div className={styles.campusPage} data-campus-page hidden={!campusPage}>
         <SourceBookmarks blocked={workspace.busy || workspace.uncertain}>
-          <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} model={model} active={Boolean(campusPage)}/>
+          <UniversityDetail fromSaved key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} model={model} active={Boolean(campusPage)}/>
         </SourceBookmarks>
       </div>}
       {selected ? <>
@@ -482,8 +488,14 @@ export type MatchingProgrammes = {
 // Stable catalogue identity for cn-harbin-technology, independent of display language.
 const hitUniversityId = '38304897-a461-5107-b1b4-9996825dd807'
 
-export function UniversityDetail({university, model, matching, active = true, workspace, onPrepare, onOpenAssistant}: {university: UniversityResources; model: DiscoveryModel; matching?: MatchingProgrammes; active?: boolean} & Pick<Props,'workspace'|'onPrepare'|'onOpenAssistant'>) {
-  const [section, setSection] = useState<'programmes' | 'scholarships'>('programmes')
+export function UniversityDetail({university, model, matching, fromSaved = false, active = true, workspace, onPrepare, onOpenAssistant}: {university: UniversityResources; model: DiscoveryModel; matching?: MatchingProgrammes; active?: boolean; fromSaved?: boolean} & Pick<Props,'workspace'|'onPrepare'|'onOpenAssistant'>) {
+  const [section, setSection] = useState<CampusTab>(matching?.offset ? 'programmes' : 'overview')
+  const directory = useProgrammeDirectory(university.university_id)
+  const today = useCatalogueDay()
+  function switchSection(next: CampusTab) {
+    setSection(next)
+    document.getElementById('campus-tab-' + next)?.focus()
+  }
   const [browseAll, setBrowseAll] = useState(false)
   const [preparing,setPreparing]=useState(false)
   const prepareContainer = useRef<HTMLDivElement>(null)
@@ -527,6 +539,9 @@ export function UniversityDetail({university, model, matching, active = true, wo
         }}>{copy('Compare funding', '比较资助')}{options.length > 1 && ' · ' + directoryDegree([route.level])}</button>
     })
   }
+  const name = copy(university.name, university.name_zh || label(university.name))
+  const course = featuredProgramme(programmes, directory.data, matching?.listing, today)
+  const firstMatch = matching?.listing?.matching_programmes[0]
   const catalogue = <>
     <div id="campus-programmes" hidden={section !== 'programmes'}>
       {matching && !browseAll && matching.count > 0 && <section className={styles.exploreMatches} aria-labelledby="explore-matching-programmes">
@@ -550,11 +565,12 @@ export function UniversityDetail({university, model, matching, active = true, wo
         <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(true)}}>{copy('Browse all programmes', '浏览所有项目')}</button>
       </section>}
       <div className={styles.itemSection} hidden={!allProgrammes}>
-        {allProgrammes && <UniversityProgrammeDirectory compact key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>}
+        {allProgrammes && <ProgrammeDirectoryView compact resource={directory} key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>}
       </div>
       {allProgrammes && Boolean(matching?.count) && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
     </div>
     <div id="campus-scholarships" className={styles.itemSection} hidden={section !== 'scholarships'}>
+      <CampusCosts course={course} university={university} compare={firstMatch && compareProgramme(firstMatch)}/>
       <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id} opportunities={awards} onOpen={(id, opener, award) => model.navigation.openOpportunity(id, opener, false, {
         ...award, university_name: university.name, listing_country: university.country,
       })}/>
@@ -562,63 +578,63 @@ export function UniversityDetail({university, model, matching, active = true, wo
     </div>
   </>
   return <>
-    <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>} directoryGaps={university.gaps}>{({hero, overview, directoryGaps}) =>
-    <section className={`university-profile ${styles.universityProfile}`}>
-      <div className={styles.campusHero}>
-        {hero}
-      </div>
-      <div className={styles.campusIdentity}>
-        <div className={styles.campusIdentityMain}>
-          <p className={styles.campusLocation}><MapPin aria-hidden size={15}/>{universityLocation(university)}</p>
-          <h1 tabIndex={-1} data-catalogue-title>{(currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))}</h1>
-          {((currentLanguage() === 'en' ? university.name : university.name_zh || label(university.name))) !== university.name && <details className="academic-originals"><summary>{t("查看外文名称")}</summary><p>{university.name}</p></details>}
+    <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>} directoryGaps={university.gaps}>{content =>
+    <section className={`university-profile ${styles.universityProfile} ${campus.profile}`}>
+      <CampusHero university={university} location={universityLocation(university)} name={name}
+        model={model} fromSaved={fromSaved} content={content}/>
+      <div className={campus.body}>
+        <CampusTabs section={section} change={switchSection}/>
+        {content.status}
+        <div id="campus-overview" hidden={section !== 'overview'}>
+          <CampusOverview content={content} university={university} course={course}
+            open={model.navigation.openOpportunity} change={switchSection}
+            failed={matching?.error ?? directory.error}
+            loading={matching ? !matching.listing : directory.loading}/>
         </div>
-        <UniversityBookmark university={university} name={copy(university.name, university.name_zh || label(university.name))} model={model}/>
-      </div>
-      {active && university.university_id === hitUniversityId &&
-        (!matching || matching.listing?.matching_programmes.some(row => row.preparation_route)) &&
-        <PortalPreparationLauncher showProgramme onCreated={id => {
-          void workspace.refresh()
-          onPrepare(id)
-        }}/>}
-      {university.coverage_status === 'institution_directory' && <button type="button" className={styles.prepareLink} aria-expanded={preparing && !directorySource} onClick={event=>{prepareButton.current=event.currentTarget;setDirectorySource(null);setPreparing(true)}}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
-      {active&&preparing&&<div ref={prepareContainer}>
-        <PreparationPanel key={directorySource ? directoryDraftKey(university.university_id, directorySource) : university.university_id}
-          directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant}
-          institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
-        <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>
-      </div>}
-      <div className={styles.campusSide}>
-        <div className={styles.campusSwitch} role="group" aria-label={t("浏览本校目录")}>
-          <button type="button" aria-pressed={section === 'programmes'} aria-controls="campus-programmes"
-            onClick={() => setSection('programmes')}>{copy('Programmes', '项目')}</button>
-          <button type="button" aria-pressed={section === 'scholarships'} aria-controls="campus-scholarships"
-            onClick={() => setSection('scholarships')}>{copy('Scholarships', '奖学金')}</button>
+        <div id="campus-admissions" hidden={section !== 'admissions'}>
+          <CampusAdmissions content={content} university={university} course={course} ask={onOpenAssistant}/>
         </div>
-      </div>
-      {catalogue}
-      <details className={styles.universityAbout}>
-        <summary>{copy('About the university, photos and sources', '学校概况、照片与来源')}</summary>
-      <div className={styles.campusSummary}>
-        <div className={styles.campusNote}>
-          {university.coverage_status === 'institution_directory' && <>
-            <p className={styles.campusDesignation}>{university.designations?.map(value => `Project ${value}`).join(' · ')} · {copy('Historical designation', '历史建设项目')}</p>
-            <p>{university.coverage_note}</p>
-            {directoryGaps}
-          </>}
-          <div className={styles.campusLinks}>
-            {university.official_url && <a href={university.official_url} target="_blank" rel="noreferrer">{copy('University website', '大学官网')} <ExternalLink aria-hidden size={13}/></a>}
-            {university.evidence?.length ? <details className={styles.campusSources}><summary>{copy('Institution sources', '院校来源')}</summary>
-              {university.evidence.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}
-            </details> : null}
+        {active && university.university_id === hitUniversityId &&
+          (!matching || matching.listing?.matching_programmes.some(row => row.preparation_route)) &&
+          <PortalPreparationLauncher showProgramme onCreated={id => {
+            void workspace.refresh()
+            onPrepare(id)
+          }}/>}
+        {university.coverage_status === 'institution_directory' && <button type="button" className={styles.prepareLink} aria-expanded={preparing && !directorySource} onClick={event=>{prepareButton.current=event.currentTarget;setDirectorySource(null);setPreparing(true)}}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
+        {active&&preparing&&<div ref={prepareContainer}>
+          <PreparationPanel key={directorySource ? directoryDraftKey(university.university_id, directorySource) : university.university_id}
+            directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant}
+            institutionContext={{id:university.university_id,name}}/>
+          <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>
+        </div>}
+        {catalogue}
+        <details className={styles.universityAbout}>
+          <summary>{copy('About the university, photos and sources', '学校概况、照片与来源')}</summary>
+          <div className={styles.campusSummary}>
+            <div className={styles.campusNote}>
+              {name !== university.name && <details className="academic-originals"><summary>{t("查看外文名称")}</summary><p>{university.name}</p></details>}
+              {university.coverage_status === 'institution_directory' && <>
+                {Boolean(university.designations?.length) && <p className={styles.campusDesignation}>
+                  {university.designations?.map(value => copy(`Project ${value}`, `${value} 工程`)).join(' · ')} · {copy('Historical designation', '历史建设项目')}
+                </p>}
+                <p>{university.coverage_note}</p>
+                {content.directoryGaps}
+              </>}
+              <div className={styles.campusLinks}>
+                {university.official_url && <a href={university.official_url} target="_blank" rel="noreferrer">{copy('University website', '大学官网')} <ExternalLink aria-hidden size={13}/></a>}
+                {university.evidence?.length ? <details className={styles.campusSources}><summary>{copy('Institution sources', '院校来源')}</summary>
+                  {university.evidence.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}
+                </details> : null}
+              </div>
+              {links.length > 0 && <div className={styles.campusResourceLinks}>
+                {links.map(({url, label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={13}/></a>)}
+              </div>}
+            </div>
           </div>
-          {links.length > 0 && <div className={styles.campusResourceLinks}>
-            {links.map(({url, label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={13}/></a>)}
-          </div>}
-        </div>
+          {content.details}
+        </details>
+        <CoverCredit university={university}/>
       </div>
-      {overview}
-      </details>
     </section>
     }</UniversityContent>
     {active && <Comparison model={model}/>}

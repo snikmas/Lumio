@@ -221,7 +221,7 @@ function WorkspaceShell() {
     '文档': english?'Documents':'文档',
     '设置': familyView&&settingsSection?(english?settingsSection.label:settingsSection.zh):(english?'General':'常规'),
     '首页': english?'Today':'今天',
-    '我的资料': familyView==='experience'?(english?'Experience':'经历'):(english?'Facts':'基本资料'),
+    '我的资料': familyView==='experience'?(english?'Résumé':'简历'):(english?'Overview':'概览'),
     '写作': english?'Drafts':'文稿',
     '审阅': english?'Profile':'个人资料',
     '指南': english?'All chapters':'章节',
@@ -440,17 +440,22 @@ function WorkspaceShell() {
       if(delta)window.scrollBy({top:delta,behavior:'instant'})
     })
   }
-  const activeProfileTab=page==='文档'?'Documents':familyView==='experience'?'Experience':'Facts'
+  const exploreTabs = <nav className={pen.tabs} aria-label={english?'Explore sections':'探索分区'}>
+        {([['universities','Universities','大学'],['scholarships','Scholarships','奖学金'],['matches','Matches','匹配']] as const).map(([key,label,zh]) =>
+          <button key={key} aria-current={(familyView==='matches'?key==='matches':fundingView?key==='scholarships':key==='universities')?'page':undefined}
+            onClick={()=>key==='matches'?navigateSearch('matches'):openCatalogue(key)}>{english?label:zh}</button>)}
+      </nav>
+  const activeProfileTab=page==='文档'?'Documents':familyView==='experience'?'Résumé':'Overview'
   const profileTabs=(counts?:{Experience:number;Documents?:number})=>{
-    const tabCounts={Experience:counts?.Experience??profileExperienceCount,
+    const tabCounts={Résumé:counts?.Experience??profileExperienceCount,
       Documents:w.recordsLoaded&&!w.recordsReadError?w.documents.length:counts?.Documents}
     return <nav className={pen.tabs} aria-label={english?'Profile sections':'个人资料分区'}>
-    {([['Facts','基本资料'],['Experience','经历'],['Documents','文档']] as const).map(([label,zh])=>
+    {([['Overview','概览'],['Résumé','简历'],['Documents','文档']] as const).map(([label,zh])=>
       <button key={label} aria-current={label===activeProfileTab?'page':undefined}
         onClick={()=>{
-          if(changePage(label==='Documents'?'文档':'我的资料'))setFamilyView(label==='Experience'?'experience':'')
+          if(changePage(label==='Documents'?'文档':'我的资料'))setFamilyView(label==='Résumé'?'experience':'')
         }}>{english?label:zh}
-          {label !== 'Facts' && Boolean(tabCounts[label]) && <span className={pen.tabCount} aria-hidden="true">{tabCounts[label]}</span>}
+          {label !== 'Overview' && Boolean(tabCounts[label]) && <span className={pen.tabCount} aria-hidden="true">{tabCounts[label]}</span>}
         </button>)}
   </nav>
   }
@@ -531,7 +536,7 @@ function WorkspaceShell() {
             <span className={pen.fullTitle}>{pageTitle}</span>
             <span className={pen.compactTitle}>{section}</span>
           </> : pageTitle}</span>
-          {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:page!=='收藏'&&<span className={pen.crumbDetail}>
+          {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:page!=='收藏'&&page!=='写作'&&<span className={pen.crumbDetail}>
             <span className={pen.crumbSep} aria-hidden="true">/</span>
             <span className={pen.crumbNow}>{section}</span>
           </span>}
@@ -562,11 +567,7 @@ function WorkspaceShell() {
             onClick={()=>setMobileOpen(!mobileOpen)} aria-label={t("切换侧栏")} aria-expanded={mobileOpen}><Menu size={21}/></button>
         </div>
       </header>
-      {page==='探索'&&<nav className={pen.tabs} aria-label={english?'Explore sections':'探索分区'}>
-        {([['universities','Universities','大学'],['scholarships','Scholarships','奖学金'],['matches','Matches','匹配']] as const).map(([key,label,zh]) =>
-          <button key={key} aria-current={(familyView==='matches'?key==='matches':fundingView?key==='scholarships':key==='universities')?'page':undefined}
-            onClick={()=>key==='matches'?navigateSearch('matches'):openCatalogue(key)}>{english?label:zh}</button>)}
-      </nav>}
+      {page==='探索'&&(familyView==='tracker'||familyView==='matches')&&exploreTabs}
       {page==='申请'&&<nav className={pen.tabs} aria-label={english?'Application sections':'申请分区'}>
         <button aria-current={applicationTab==='records'?'page':undefined}
           onClick={()=>openApplication('records')}>{english?'Records':'申请记录'}</button>
@@ -577,7 +578,7 @@ function WorkspaceShell() {
 
       {page==='首页'?<PenHome onTracker={()=>openExploreSection('tracker')} tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} onActiveApplicationChange={setActiveHomeId} selectedApplicationId={activeHomeApplication?.application_id??null} onPlan={id=>openApplication('plan',id)} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
         <Activity mode={familyView==='tracker'||familyView==='matches'?'hidden':'visible'}>
-          <Discovery key={searchRevision} workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
+          <Discovery tabs={exploreTabs} key={searchRevision} workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
             onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
             renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>
         </Activity>
@@ -589,7 +590,7 @@ function WorkspaceShell() {
       </>:
        page==='收藏'?<Saved workspace={w}
          comparisonFocus={savedComparison?{id:savedComparison,done:()=>setSavedComparison(null)}:undefined} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
-       page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
+       page==='我的资料'?<Profile workspace={w} onSectionChange={section=>setFamilyView(section==='experience'?'experience':'')} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
        page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作',{draftId:null})} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange} leaveIntent={navigation.writingLeaveIntent}/>:
        page==='申请' && applicationTab==='plan' ? <Plan workspace={w} journey={journey}

@@ -85,7 +85,7 @@ test('award defaults include all profile destinations and preserve leads until e
       await page.getByRole('button',{name:'View award details'}).click()
       assert.equal(await page.evaluate(() => window.opened), 'waiver')
 
-      await page.getByRole('button',{name:/^Filters/}).click()
+      await page.getByRole('complementary',{name:'Filters',exact:true}).waitFor()
       const level = page.getByRole('checkbox',{name:'Postgraduate',exact:true})
       await level.check()
       await page.waitForFunction(() => window.params.award_known_level === 'true' && window.params.award_level === 'postgraduate')

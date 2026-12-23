@@ -1,4 +1,4 @@
-const {scholarships} = require('./catalogue-navigation.cjs')
+const {scholarships, programmesTab} = require('./catalogue-navigation.cjs')
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
@@ -26,15 +26,18 @@ test('Chinese catalogue searches and the localized subject selector match stable
     )
     const page = await context.newPage()
     page.setDefaultTimeout(12_000)
-    await page.goto(origin)
-    await page.getByText('离线样例', {exact: true}).waitFor()
+    await context.addInitScript(() => localStorage.setItem('lumio-language', 'zh-CN'))
+    const [bootstrap] = await Promise.all([
+      page.waitForResponse(response => response.url() === origin + '/api/bootstrap'),
+      page.goto(origin),
+    ])
+    assert.equal((await bootstrap.json()).data.mode, 'fixture')
     const search = universitySearch(page)
     const explore = page.getByRole('navigation', {name: '主导航'}).getByRole('button', {name: '探索', exact: true})
     await explore.click()
-    const filters = page.getByRole('button', {name: /^筛选(?: · \d+)?$/})
-    await filters.click()
-    await page.getByRole('combobox', {name: '学位', exact: true}).selectOption('bachelor')
-    await page.getByRole('button', {name: '显示大学', exact: true}).click()
+    const filters = page.getByRole('complementary', {name: '筛选'})
+    await filters.getByRole('checkbox', {name: '本科', exact: true}).check()
+    await page.getByRole('combobox', {name: '每页数量', exact: true}).selectOption('96')
 
     const catalogue = await page.request.get(new URL('/api/catalogue?limit=100', page.url()).href)
     const entries = (await catalogue.json()).data.entries
@@ -44,6 +47,7 @@ test('Chinese catalogue searches and the localized subject selector match stable
       const matches = []
       for (const id of universityIds) {
         await page.locator(`[id="university-${id}"]`).click()
+        await programmesTab(page)
         const section = page.getByRole('region', {name: '匹配项目'})
         await section.waitFor()
         matches.push(...await section.locator('button[id^="explore-programme-"]').evaluateAll(
@@ -56,23 +60,22 @@ test('Chinese catalogue searches and the localized subject selector match stable
 
     for (const query of ['护理', 'Nursing']) {
       await search.fill('no matches expected')
-      await page.getByText('没有符合搜索条件的结果。', {exact: true}).waitFor()
+      await page.getByText('还没有符合这些筛选条件的大学。', {exact: true}).waitFor()
       await search.fill(query)
       await exactMatches(nursingIds)
     }
     await search.fill('')
-    await filters.click()
-    await page.getByRole('combobox', {name: '学科', exact: true}).selectOption({label: '护理'})
-    await page.getByRole('button', {name: '显示大学', exact: true}).click()
+    await filters.locator('summary').filter({hasText: '专业方向'}).click()
+    await filters.getByRole('checkbox', {name: '护理', exact: true}).check()
     await exactMatches(nursingIds)
-    await page.getByRole('button', {name: '清除全部筛选', exact: true}).click()
+    await filters.getByRole('button', {name: '重置', exact: true}).click()
 
     await catalogueTab(page, '奖学金').click()
     await scholarshipSearch(page).fill('Global Talent in Adult Nursing Scholarship')
-    const scholarship = page.getByRole('button', {name: /成人护理.*奖学金|Global Talent in Adult Nursing Scholarship/}).first()
+    const scholarship = page.getByRole('button', {name: /^(?:.*成人护理.*奖学金|Global Talent in Adult Nursing Scholarship)$/}).first()
     await scholarship.click()
     await page.locator('.opportunity-detail').getByRole('heading', {name: /成人护理.*奖学金|Global Talent in Adult Nursing Scholarship/}).waitFor()
-    await page.getByRole('button', {name: '返回列表', exact: true}).click()
+    await page.getByRole('button', {name: '关闭奖学金详情', exact: true}).click()
     assert.equal(await scholarshipSearch(page).inputValue(), 'Global Talent in Adult Nursing Scholarship')
     await catalogueTab(page).click()
 
@@ -81,17 +84,18 @@ test('Chinese catalogue searches and the localized subject selector match stable
       const university = page.getByRole('button', {name: '曼彻斯特大学', exact: true})
       await university.waitFor()
       assert.equal(await university.getAttribute('id'), 'university-63aeb941-3434-54bd-9add-4cd60040b76b')
-      const cards = page.locator('.university-card')
+      const cards = page.locator('article:has([data-university-title])')
       assert.equal(await cards.count(), 1)
       assert.equal(await cards.first().getByText('匹配项目', {exact: false}).count(), 0)
       await university.click()
+      await programmesTab(page)
       assert.equal(await page.getByRole('region', {name: '匹配项目'}).count(), 0)
       for (const id of manchesterIds) {
         const item = entries.find(entry => entry.opportunity_id === id)
         if (item.kind === 'scholarship') {
           await scholarships(page)
           await page.locator('#title-' + id).waitFor()
-          await page.getByRole('button', {name: '项目', exact: true}).click()
+          await programmesTab(page)
         } else {
           const match = page.locator('#explore-programme-' + id + ', #title-' + id)
           const browse = page.getByRole('button', {name: '浏览所有项目', exact: true})
@@ -103,13 +107,13 @@ test('Chinese catalogue searches and the localized subject selector match stable
       await returnFromCampus(page)
     }
 
-    await filters.click()
-    await page.getByRole('combobox', {name: '学位', exact: true}).selectOption('master')
-    await page.getByRole('button', {name: '显示大学', exact: true}).click()
-    const manchester = page.locator('.university-card').filter({hasText: '曼彻斯特大学'})
-    await manchester.getByText('匹配项目', {exact: false}).waitFor()
+    await filters.getByRole('checkbox', {name: '硕士', exact: true}).check()
+    const manchester = page.locator('article:has([data-university-title])').filter({hasText: '曼彻斯特大学'})
+    await manchester.getByText(/^[\d,]+ 个项目$/).waitFor()
     await manchester.getByRole('button', {name: '曼彻斯特大学', exact: true}).click()
     const section = page.getByRole('region', {name: '匹配项目'})
+    await programmesTab(page)
+    await section.locator('li').first().waitFor()
     const firstPage = await section.locator('li').allTextContents()
     assert.ok(firstPage.length > 0)
     await section.getByRole('button', {name: '下一页项目', exact: true}).click()
@@ -119,13 +123,17 @@ test('Chinese catalogue searches and the localized subject selector match stable
     await section.locator('li').first().waitFor()
     assert.deepEqual(await section.locator('li').allTextContents(), firstPage)
     await returnFromCampus(page)
-    await page.getByRole('button', {name: '清除全部筛选', exact: true}).click()
+    await filters.getByRole('button', {name: '重置', exact: true}).click()
 
     await search.fill('Master of Clinical Psychology')
-    await page.locator('.university-card').getByRole('button', {name: '梅西大学', exact: true}).click()
+    await page.locator('article:has([data-university-title])').getByRole('button', {name: '梅西大学', exact: true}).click()
+    await programmesTab(page)
     const restricted = page.getByRole('region', {name: '匹配项目'}).getByRole('listitem')
-      .filter({hasText: /Master of Clinical Psychology/}).first()
-    await restricted.getByRole('link', {name: /Master of Clinical Psychology/}).waitFor()
+      .filter({has: page.getByRole('link', {name: '临床心理学硕士 – MClinPsych', exact: true})})
+    const degreeLink = restricted.getByRole('link', {name: '临床心理学硕士 – MClinPsych', exact: true})
+    assert.match(await degreeLink.getAttribute('href'), /^https:\/\/www\.massey\.ac\.nz\/.*master-of-clinical-psychology-/)
+    await restricted.getByText('查看外文名称', {exact: true}).click()
+    await restricted.getByText(/Master of Clinical Psychology/).first().waitFor()
     await restricted.getByText('官网未列为国际生可申请项目', {exact: true}).waitFor()
   } finally {
     await browser.close()

@@ -18,7 +18,7 @@ const bundle = browserBundle(`
   const {FundingDraftProvider} = require('../components/funding-draft.tsx')
   const root = createRoot(document.getElementById('root'))
   window.mount = (kind, props) => {
-    if(kind==='zh')document.documentElement.lang='zh-CN'
+    if(kind==='zh' || props.zh)document.documentElement.lang='zh-CN'
     const model={entries:props.entries||[],schoolSaves:{isSaved:()=>false,busy:()=>false},comparison:{entries:[],unavailable:0},navigation:{openOpportunity(){}}}
     const component=kind==='university' ? React.createElement(UniversityDetail,{university:props.university,model,workspace:{connection:{mode:'fixture'}},onPrepare(){}})
       :kind==='cards' ? React.createElement(PenUniversities,{...props,update(){},onOpenUniversity(){},renderBookmark(){return null},onRetry(){},pagination:{offset:0,limit:24,go(){}}})
@@ -47,7 +47,10 @@ async function scenario(run) {
       if(url.pathname==='/api/catalogue/explore')return ok({items:[{university:F.institution,matching_programmes:[],matching_programme_count:0,programme_contributed_match:false}],total:1,limit:100,offset:0,facets:{degrees:['master'],subjects:[]}})
       if(url.pathname.endsWith('/programme-directory'))return ok({sources:[{key:'official',label:'Official directory',url:'https://school.example.invalid/list',coverage:'complete',checked_on:'2026-12-01',scope:'Synthetic directory',audience:'general'}],programmes:[{name:'BSc New Course',level:'bachelor',unit:null,languages:[],source_key:'official',url:'https://school.example.invalid/course'}]})
       if(url.pathname.endsWith('/scholarship-directory'))return ok({sources:[],awards:[],checked_on:'2026-12-01'})
-      if(url.pathname.startsWith('/api/catalogue/universities/'))return ok({university_id:F.institution.university_id,enrichment:{...C.enrichment,photos:[]},enrichment_status:'available'})
+      if(url.pathname.startsWith('/api/catalogue/universities/'))return ok({university_id:F.institution.university_id,enrichment:C.enrichment,enrichment_status:'available'})
+      if(url.pathname.startsWith('/universities/gallery/tideline/'))return route.fulfill({
+        contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="50" height="40"/>',
+      })
       return route.abort()
     })
     await page.goto('https://ember-discovery.example.invalid/')
@@ -59,8 +62,13 @@ async function scenario(run) {
   } finally {await browser.close()}
 }
 
-test('university opens programme choices before collapsed background and explains the programme union', {timeout:30000},async()=>scenario(async page=>{
+test('campus overview opens programme choices before collapsed background and explains the programme union', {timeout:30000},async()=>scenario(async page=>{
   await page.evaluate(props=>window.mount('university',props),{university:F.institution,entries:[F.degree]})
+  const overview = page.getByRole('button', {name:'Overview', exact:true})
+  await overview.waitFor()
+  assert.equal(await overview.getAttribute('aria-pressed'), 'true')
+  await page.getByRole('button', {name:'View programmes', exact:true}).click()
+  await page.getByRole('button', {name:'Programmes', exact:true}).and(page.locator(':focus')).waitFor()
   await page.getByRole('link',{name:'BSc New Course'}).waitFor()
   assert.equal(await page.getByText('1 Synthetic Campus Road',{exact:true}).isVisible(),false)
   await page.getByText('2 programmes: 1 from the official directory and 1 additional indexed programme.',{exact:true}).waitFor()
@@ -69,6 +77,34 @@ test('university opens programme choices before collapsed background and explain
   await page.getByText('1 Synthetic Campus Road',{exact:true}).waitFor()
   assert.equal(await about.evaluate(summary=>summary.parentElement.open),true)
   assert.equal(await page.getByRole('link',{name:'BSc New Course'}).evaluate(link=>link.compareDocumentPosition(document.querySelector('details[class*=universityAbout]')) & Node.DOCUMENT_POSITION_FOLLOWING),4)
+}))
+
+for (const zh of [false, true]) test(`campus gallery, admission sources and fee context in ${zh ? 'Chinese' : 'English'}`, {timeout:30000}, async () => scenario(async (page, requests) => {
+  await page.evaluate(props => window.mount('university', props), {university:F.institution, entries:[F.degree], zh})
+  const button = (en, cn) => page.getByRole('button', {name:zh ? cn : en, exact:true})
+  const hero = page.locator('.university-profile > div:first-child > figure')
+  await hero.getByRole('img', {name:'Synthetic campus courtyard 1'}).waitFor()
+  const next = button('Next campus photo', '下一张校园照片')
+  await next.press('Enter')
+  await hero.getByRole('img', {name:'Synthetic campus courtyard 2'}).waitFor()
+  await page.getByText('2 / 2', {exact:true}).waitFor()
+  await hero.locator('summary').press('Enter')
+  await hero.getByText('Fixture photographer 2', {exact:false}).waitFor()
+  await hero.locator('summary').press('Enter')
+  await next.click()
+  await hero.getByRole('img', {name:'Synthetic campus courtyard 1'}).waitFor()
+  await button('Previous campus photo', '上一张校园照片').click()
+  await page.getByText('2 / 2', {exact:true}).waitFor()
+  await button('Check costs', '查看费用').click()
+  await button('Costs & funding', '费用与资助').and(page.locator(':focus')).waitFor()
+  await page.locator('#campus-scholarships').getByText(/GBP 12345/).waitFor()
+  await button('Admissions', '招生').click()
+  const source = page.locator('#campus-admissions').getByRole('link', {name:zh ? '招生' : 'Admissions'})
+  assert.equal(await source.getAttribute('href'), C.enrichment.facts.find(item => item.field==='admissions_url').value)
+  await button('Overview', '概览').click()
+  await page.getByText('2 / 2', {exact:true}).waitFor()
+  assert.equal(requests.some(request => request.path.includes('never-hotlink')), false)
+  assert.equal(requests.filter(request => request.path.endsWith('/programme-directory')).length, 1)
 }))
 
 test('university cards count the directory and additional indexed routes together', {timeout:30000},async()=>scenario(async page=>{

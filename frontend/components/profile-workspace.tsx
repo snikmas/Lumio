@@ -1,14 +1,13 @@
 'use client'
 
-import { documentKinds } from './profile-documents'
+import { ProfileOverview } from './profile-overview'
 import { budgetPeriods,degreeNames,formatValue,labels,savedFields } from './profile-field-display'
 
 import { ProfileDocuments } from './profile-documents'
 
 import { useAcademicLabel } from '@/lib/academic-names'
-import { countryLabel } from '@/lib/catalogue'
 import {
-profileCompleteness,profileFactValues,adoptProfile,confirmSavedProfile,emptyReference,editedProfileFields,intakeLabel,
+adoptProfile,confirmSavedProfile,emptyReference,editedProfileFields,
 receiveProfile,saveProfileFields,startEditor,validateProfileDraft,experienceConflict,experienceKeys,
 type Editor,type Experience,type ExperienceChoice,type ExperienceKey,
 type ProfileDraft,type ProfileErrors,type ProfileFields
@@ -20,17 +19,12 @@ type SchoolReference,
 import * as responses from '@/lib/response-schemas'
 import type { Workspace } from '@/lib/use-workspace'
 import { api,ApiError,json } from '@/lib/workspace-api'
-import { ArrowRight,Pencil,Plus,Upload } from 'lucide-react'
+import {BriefcaseBusiness, Globe2, GraduationCap, Wallet} from 'lucide-react'
 import { useCallback,useEffect,useRef,useState,type ReactNode } from 'react'
 import { currentLanguage,t } from '../lib/language'
 import { useNotice } from "../lib/use-notice"
 import { DestinationPicker,IntakePicker,ProfileLookup } from './profile-controls'
 import styles from './profile-workspace.module.css'
-import CompanionArt from './companion-art'
-import {StudioHeading} from './studio-heading'
-
-import {duplicateFileName, fileDetails} from '@/lib/file-reference'
-import {notesFacts} from '../lib/profile-notes'
 
 const currencies = ['CNY', 'GBP', 'USD', 'EUR', 'SGD', 'AUD', 'CAD', 'NZD', 'HKD', 'JPY', 'KRW', 'CHF', 'SEK', 'NOK', 'DKK']
 
@@ -54,7 +48,20 @@ function majorOptions(query: string) {
   return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: t("专业代码 {0}", major.source.code)}))
 }
 
-export function Profile({workspace: w, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:(counts:{Experience:number;Documents?:number})=>ReactNode; onAsk?:()=>void}) {
+type ProfileProps = {
+  workspace: Workspace
+  onDirtyChange?: (dirty: boolean) => void
+  onFactsChange?: (fields: ProfileFields) => void
+  section?: 'facts' | 'experience'
+  onDocuments?: () => void
+  tabs?: (counts: {Experience: number; Documents?: number}) => ReactNode
+  onAsk?: () => void
+  onSectionChange?: (section: 'facts' | 'experience') => void
+}
+
+export function Profile({
+  workspace: w, onDirtyChange, onFactsChange, section = 'facts', onDocuments, tabs, onAsk, onSectionChange,
+}: ProfileProps) {
   const chinese = useAcademicLabel()
   const en=currentLanguage()==='en'
   const [editingProfile,setEditingProfile]=useState(false)
@@ -66,8 +73,9 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const pendingExperience = editor?.draft.experienceEdit
   const blankContribution = Boolean(pendingExperience?.contribution && !pendingExperience.contribution.trim())
   const pendingFacts = changed.some(key => key !== 'experienceEdit')
-  const notesOnly = section === 'facts' && !changed.some(key => key !== 'background' && key !== 'experienceEdit') && (editSection === 'profile-tests' || editSection === 'profile-languages')
-  const showFacts = !notesOnly && (pendingFacts || section === 'facts')
+  const notesOnly = !changed.some(key => key !== 'background' && key !== 'experienceEdit') && (editSection === 'profile-tests' || editSection === 'profile-languages')
+  const editingExperience = editSection === 'profile-experience'
+  const showFacts = !notesOnly && (pendingFacts || !editingExperience)
   const editorHeading = useRef<HTMLHeadingElement>(null)
   const focusOnOpen = useRef<'heading' | 'section' | 'field'>('section')
   const notesInput = useRef<HTMLTextAreaElement>(null)
@@ -80,21 +88,27 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     returnTo.current = button
     focusOnOpen.current = exactField ? 'field'
       : !keyboard && window.matchMedia('(any-pointer: coarse)').matches ? 'heading' : 'section'
-    const keepFullEditor = pendingFacts && (id === 'profile-tests' || id === 'profile-languages')
-    setEditSection(keepFullEditor ? 'profile-background' : id)
+    setEditSection(id)
+    if (id !== 'profile-experience') setExperienceId(undefined)
+    setNotice('')
     setEditingProfile(true)
   }
   useEffect(() => {
     if (!editingProfile) {
       const opener = returnTo.current
       if (opener?.isConnected) opener.focus()
-      else if (opener) document.getElementById(editSection)?.closest('section')?.querySelector('button')?.focus()
+      else if (opener) {
+        const card = document.getElementById(editSection)?.closest('section')
+        const fallback = card?.querySelector('button') ?? document.getElementById('edit-profile')
+        fallback?.focus()
+      }
       returnTo.current = null
       return
     }
     const target = focusOnOpen.current === 'heading' ? editorHeading.current
       : notesOnly ? notesInput.current
-      : editSection === 'profile-education' && focusOnOpen.current === 'section' ? editorForm.current?.querySelector<HTMLElement>('input')
+      : (editSection === 'profile-education' || editSection === 'profile-about') && focusOnOpen.current === 'section'
+        ? editorForm.current?.querySelector<HTMLElement>('[data-education] input')
       : editSection === 'profile-background' ? backgroundInput.current
       : editSection === 'profile-experience' ? experienceInput.current
       : editSection === 'profile-budget' ? budgetInput.current
@@ -180,7 +194,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     }
   }
 
-  async function save() {
+  async function save(returnAfterSave: boolean) {
     if (!editor || editor.external || !dirty || w.busy || w.uncertain || manualReload.current) return
     if (blankContribution) {
       experienceInput.current?.focus()
@@ -206,6 +220,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           if (pendingExperience) setExperienceId(pendingExperience.id)
           setEditor(previous => confirmSavedProfile(previous, profile))
           setNotice("资料已保存。已有申请不会自动改写。")
+          if (returnAfterSave) setEditingProfile(false)
         }
       } catch (failure) {
         if (failure instanceof ApiError && failure.code === 'profile_conflict' && mounted.current) {
@@ -241,42 +256,15 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const selectedSchool = schoolId ? findSchool(schoolId) : undefined
   const selectedMajor = priorMajorId ? findPriorMajor(priorMajorId) : undefined
 
-  // Completeness counts only the eight facts the rest of the workspace actually reads.
-  const savedFact = profile?.fields
-  const destinationsText = savedFact ? (savedFact.destination_choices?.map(choice => countryLabel(choice.code || choice.label)).join(', ') || (savedFact.destinations ?? []).map(value => countryLabel(value)).join(', ')) : ''
-  const intakeText = savedFact?.intake_choice ? intakeLabel(savedFact.intake_choice) : (savedFact?.intake_goal || '')
-  const budgetPeriod = savedFact?.budget ? budgetPeriods[savedFact.budget.period as keyof typeof budgetPeriods] ?? '' : ''
-  const budgetAmount = savedFact?.budget ? `${Number(savedFact.budget.amount).toLocaleString('en-GB')} ${savedFact.budget.currency}` : ''
-  const facts = profileFactValues(savedFact)
-  const completeness = profileCompleteness(savedFact)
-  const gaps = savedFact ? [
-    {value: facts.education, label: en?'education history':'教育经历', section: 'profile-education'},
-    {value: facts.background, label: en?'experience and grades':'经历与成绩', section: 'profile-tests'},
-    {value: facts.degree_goal, label: en?'degree goal':'目标学位', section: 'profile-goals'},
-    {value: facts.intended_subject, label: en?'intended subject':'意向专业', section: 'profile-subject'},
-    {value: facts.destinations, label: en?'destinations':'意向地区', section: 'profile-destinations'},
-    {value: facts.intake_goal, label: en?'intake':'入学时间', section: 'profile-intake'},
-    {value: facts.study_preferences, label: en?'study preferences':'学习偏好', section: 'profile-preferences'},
-    {value: facts.budget, label: en?'budget':'预算', section: 'profile-budget'},
-  ].filter(item => !item.value) : []
-
-  // The read view states facts; anything taken from the free-text notes is labelled
-  // as such, so a parsed value is never mistaken for a typed field.
-  const savedForView = savedFact
-  const factsFromNotes = notesFacts(savedForView?.education ?? '', savedForView?.background ?? '')
-  const [conflictDismissed, setConflictDismissed] = useState(false)
-  const schoolName = chinese(savedForView?.school?.label)
-  const notesInstitution = chinese(factsFromNotes.institution)
-  const conflict = schoolName && notesInstitution && schoolName.toLowerCase() !== notesInstitution.toLowerCase()
-    ? {field: schoolName, text: notesInstitution}
-    : null
   function resolveConflict(value: string) {
+    returnTo.current = document.getElementById('profile-education')?.closest('section')?.querySelector('button') ?? null
+    focusOnOpen.current = 'section'
     edit('school', {query: value, selected: {kind: 'custom', label: value}})
     setEditSection('profile-education')
     setEditingProfile(true)
   }
 
-  const experiences = savedForView?.experiences ?? []
+  const experiences = profile?.fields.experiences ?? []
   const editingRecord = experiences.find(record => record.id === experienceId)
   const canAddExperience = experiences.length < 30
   const experience = pendingExperience ?? editingRecord
@@ -297,78 +285,8 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     edit('experienceEdit', {...initial, [key]: value})
   }
 
-  const factsView = section !== 'experience'
   const notSet = en ? 'Not added' : '尚未添加'
-  const sourceYou = en ? 'You entered' : '你填写'
-  const sourceNotes = en ? 'From your notes' : '来自备注'
-  const sourceCheck = en ? 'Check this' : '请核对'
-  const degreeName = savedForView?.degree_goal ? degreeNames[savedForView.degree_goal] : ''
-  const subjectName = chinese(savedForView?.intended_subject?.label ?? savedForView?.subject_goal)
-  const destinationLine = destinationsText
-  const savedSchool = savedForView?.school?.entity_id ? findSchool(savedForView.school.entity_id) : undefined
-  const stripCells = [
-    {label: en ? 'Degree' : '学位', value: degreeName, sub: ''},
-    {label: en ? 'Subject' : '专业', value: subjectName, sub: ''},
-    {label: en ? 'Destinations' : '意向地区', value: destinationLine, sub: ''},
-    {label: en ? 'Intake' : '入学', value: intakeText, sub: ''},
-    {label: en ? 'Budget' : '预算', value: budgetAmount, sub: budgetPeriod},
-  ]
-  const showTargets = stripCells.filter(cell => cell.value).length >= 3
-  type FactRow = {label:string; value:string; sub?:string; source?:string; tone?:'brand'|'clay'; strong?:boolean}
-  const recordSource = (documentId?:string|null) => documentId && profile?.documents.some(doc=>doc.document_id===documentId)
-    ? (en?'From document':'来自文档') : (en?'Profile record':'资料记录')
-  const degreeResult = [factsFromNotes.degree,factsFromNotes.field,factsFromNotes.cgpa,factsFromNotes.grade].filter(Boolean).join(' · ')
-  const educationFacts:FactRow[] = savedForView?.education_records?.length ? savedForView.education_records.flatMap(record=>[
-    {label:en?'Institution':'学校',value:record.institution,source:recordSource(record.source_document_id)},
-    {label:en?'Degree and result':'学位与成绩',value:[record.degree,record.grade_scale].filter(Boolean).join(' · '),sub:record.dates,source:recordSource(record.source_document_id),strong:true},
-    ...(record.relevant_modules?[{label:en?'Relevant modules':'相关课程',value:record.relevant_modules,source:recordSource(record.source_document_id)}]:[]),
-  ]) : [
-    {label:en?'Institution':'学校',value:chinese(savedForView?.school?.label)||chinese(factsFromNotes.institution),sub:savedSchool?.location.split(' · ').map(part=>t(part)).join(', '),source:savedForView?.school?(conflict?sourceCheck:sourceYou):sourceNotes,tone:conflict?'clay':'brand'},
-    {label:en?'Degree and result':'学位与成绩',value:degreeResult,sub:degreeResult ? factsFromNotes.span ?? '' : savedForView?.education ?? '',source:sourceNotes,strong:true},
-  ]
-  educationFacts.splice(1,0,{label:en?'Prior major':'原专业',value:chinese(savedForView?.prior_major?.label),source:sourceYou})
-  const testFacts:FactRow[] = savedForView?.test_scores?.length ? savedForView.test_scores.map(record=>({
-    label:record.test_name||record.test_type,
-    value:[record.overall,...Object.entries(record.component_scores).map(([key,value])=>`${key}: ${value}`)].filter(Boolean).join(' · '),
-    sub:[record.test_date,record.scale].filter(Boolean).join(' · '),source:recordSource(record.source_document_id),strong:true,
-  })) : []
-  const languageFacts:FactRow[] = savedForView?.languages?.length ? savedForView.languages.map(record=>({
-    label:record.language,value:[record.level,record.level_note].filter(Boolean).join(' · '),sub:record.certification,source:recordSource(record.source_document_id),
-  })) : []
-  const goalFacts:FactRow[] = [
-    {label:en?'Degree and subject':'学位与专业',value:[degreeName,subjectName].filter(Boolean).join(' · '),source:sourceYou},
-    {label:en?'Destinations':'意向地区',value:destinationLine,source:sourceYou},
-    {label:en?'Intake':'入学时间',value:intakeText,source:sourceYou},
-    {label:en?'Preferences':'学习偏好',value:savedForView?.study_preferences??'',source:sourceYou},
-  ]
-  function renderRows(rows:FactRow[]) {
-    return <div className={styles.rows}>{rows.map((row,index)=><div className={styles.row} key={`${row.label}-${index}`}>
-      <span className={styles.rowLabel}>{row.label}</span>
-      <span className={styles.rowValue} data-empty={!row.value&&!row.sub}>
-        {row.value ? (row.strong?<b>{row.value}</b>:row.value) : row.sub ? null : '—'}
-        {row.sub?<span className={styles.rowSub}>{row.sub}</span>:null}
-      </span>
-      <span className={styles.rowSource} data-tone={row.tone} data-document={row.source===(en?'From document':'来自文档')}>{(row.value||row.sub)?row.source:null}</span>
-    </div>)}</div>
-  }
-  function addNotes(id: string, label: string) {
-    return <button type="button" className={styles.emptyAction} onClick={event => openEditor(id, event.currentTarget, event.detail === 0)}>{label}</button>
-  }
-  function sectionHead(id: string, title: string, action: 'edit' | 'none' = 'edit') {
-    const label = en ? 'Edit' : '编辑'
-    return <div className={styles.cardHead}>
-      <h2 className={styles.cardTitle} id={id}>{title}</h2>
-      {action !== 'none' && <button type="button" className={styles.iconBtn}
-        aria-label={action === 'edit' ? `${label} ${title}` : label}
-        onClick={event => openEditor(id, event.currentTarget, event.detail === 0)}>
-        {label}{action === 'edit' && <Pencil size={11} aria-hidden="true"/>}
-      </button>}
-    </div>
-  }
-  const hasEducation = educationFacts.some(row => row.value || row.sub)
-  const hasNotes = Boolean(savedForView?.background?.trim())
-  const profileDocs = w.recordsLoaded && !w.recordsReadError ? w.documents : undefined
-  const docCount = profileDocs?.length
+  const docCount = w.recordsLoaded && !w.recordsReadError ? w.documents.length : undefined
 
   return <div className={`page-content profile-content ${styles.profile}`} data-section={section}>
 
@@ -419,109 +337,44 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     {readError && <div role="alert" className="connection-notice">{readError} <button className="outline-button" disabled={blocked} onClick={() => void load()}>{t("重新读取资料")}</button></div>}
     {!profile && !readError && <p role="status">{t("正在读取资料…")}</p>}
     {profile && fields && <>
-      {!editingProfile&&<StudioHeading
-        title={en?'Your profile':'你的资料'}
-        metric={`${completeness}%`}
-        detail={en?'of profile facts':'基本资料完整度'}
-      />}
-      {!editingProfile && dirty && <p role="status">{en ? 'You are viewing saved details. Return to Edit to continue your unsaved changes.' : '正在查看已保存的资料。请重新点击编辑以继续未保存的修改。'}</p>}
-      {tabs?.({Experience:savedForView?.experiences?.length??0,Documents:docCount})}
-      <div className={styles.view} hidden={editingProfile}>
-        <div className={styles.columns}>
-          <div className={styles.stack}>
-            {factsView?<>
-              {showTargets && <ul className={styles.strip} aria-label={en?'Profile targets':'申请目标'}>{stripCells.map(cell=><li className={styles.stripCell} key={cell.label}><span className={styles.stripLabel}>{cell.label}</span><span className={styles.stripValue} data-empty={!cell.value}>{cell.value||'—'}</span>{cell.sub?<span className={styles.stripSub}>{cell.sub}</span>:null}</li>)}</ul>}
-              <section className={styles.card} aria-labelledby="profile-education">
-                {sectionHead('profile-education',en?'Education':'教育背景',hasEducation?'edit':'none')}
-                {hasEducation ? renderRows(educationFacts) : addNotes('profile-education',en?'Add education':'添加教育背景')}
-                {savedForView?.education&&<details className={styles.notes}><summary>{en?'Education notes':'教育备注'}</summary><p>{savedForView.education}</p></details>}
-                {conflict&&!conflictDismissed?<div className={styles.conflict} role="alert"><b>{en?'Check':'请核对'}</b><div><p>{en?`You entered ${conflict.field}. Your notes mention ${conflict.text}. Which school is correct?`:`你填写了 ${conflict.field}，备注提到 ${conflict.text}。请确认学校。`}</p><div className={styles.conflictActions}><button onClick={()=>resolveConflict(conflict.text)}>{en?`Use ${conflict.text}`:`使用 ${conflict.text}`}</button><button onClick={()=>setConflictDismissed(true)}>{en?'Keep my field':'保留我的填写'}</button></div></div></div>:null}
-              </section>
-              <section className={styles.card} aria-labelledby="profile-tests">
-                {sectionHead('profile-tests', en ? 'Test scores' : '考试成绩', hasNotes ? 'edit' : 'none')}
-                {testFacts.length > 0 && renderRows(testFacts)}
-                {hasNotes
-                  ? <div className={styles.notes}>
-                      <strong>{en ? 'Grade and language notes' : '成绩和语言备注'}</strong>
-                      <p>{savedForView?.background}</p>
-                    </div>
-                  : addNotes('profile-tests', en ? 'Add a test score' : '添加考试成绩')}
-              </section>
-              <section className={styles.card} aria-labelledby="profile-languages">
-                {sectionHead('profile-languages', en ? 'Languages' : '语言', hasNotes ? 'edit' : 'none')}
-                {languageFacts.length > 0 && renderRows(languageFacts)}
-                {!hasNotes && addNotes('profile-languages', en ? 'Add language notes' : '添加语言备注')}
-              </section>
-              <section className={styles.card} aria-labelledby="profile-goals">{sectionHead('profile-goals',en?'Goals':'目标')}{renderRows(goalFacts)}</section>
-              <section className={styles.card} aria-labelledby="profile-budget">{sectionHead('profile-budget',en?'Budget':'预算')}{renderRows([{label:en?(savedFact?.budget?.period==='year'?'Annual budget':savedFact?.budget?.period==='month'?'Monthly budget':'Budget'):(savedFact?.budget?.period==='year'?'年度预算':savedFact?.budget?.period==='month'?'月度预算':'预算'),value:budgetAmount,sub:budgetPeriod,source:sourceYou}])}</section>
-            </>:<section className={styles.card} aria-labelledby="profile-experience">
-              {sectionHead('profile-experience', en ? 'Experience' : '个人经历', 'none')}
-              {experiences.map(record => <article className={styles.experience} key={record.id}>
-                {record.dates && <p className={styles.experienceDate}>{record.dates}</p>}
-                <div>
-                  <h3>{record.role}</h3>
-                  {record.organisation && <span className={styles.experienceOrg}>{record.organisation}</span>}
-                  <p>{record.contribution}</p>
-                  {record.outcome && <p>{record.outcome}</p>}
-                  {record.evidence && <span className={styles.experienceEvidence}>{record.evidence}</span>}
-                  {!pendingExperience && <button type="button" className={styles.iconBtn} onClick={event => {
-                    setExperienceId(record.id)
-                    openEditor('profile-experience', event.currentTarget, event.detail === 0)
-                  }}>{en ? 'Edit' : '编辑'} {record.role}</button>}
-                </div>
-              </article>)}
-              {!experiences.length && <p className={styles.experienceNotes}>
-                {en ? 'Include projects, work or volunteering. Say what you did and what changed.' : '可以写项目、工作或志愿活动。说说你做了什么，带来了哪些变化。'}
-              </p>}
-              {canAddExperience || pendingExperience
-                ? <button className={styles.addExperience} onClick={event => {
-                    setExperienceId(pendingExperience?.id)
-                    openEditor('profile-experience', event.currentTarget, event.detail === 0)
-                  }}>{pendingExperience ? (en ? 'Continue editing experience' : '继续编辑经历') : (en ? 'Add experience' : '添加经历')}</button>
-                : <p>{en ? 'You have saved the maximum of 30 experiences.' : '已达到 30 条经历的上限。'}</p>}
-            </section>}
-            <p className={styles.footerNote}>{en?'Uploading documents won’t change your confirmed details.':'上传文档不会改动已确认的资料。'}</p>
-          </div>
-          <aside className={styles.aside} aria-label={en?'Profile completeness':'资料完整度'}>
-            <section className={styles.docCard}>
-              <div className={styles.docHead}><h2 className={styles.cardTitle}>{en?'Profile progress':'资料进度'}</h2><span className={styles.docCount}>v{profile.version}</span></div>
-              <div className={styles.progressHead}>
-                <span className={styles.progressValue}>{completeness}<small>%</small></span>
-                <p>{en?`${8-gaps.length} of 8 facts saved`:`已保存 ${8-gaps.length} / 8 项`}</p>
-              </div>
-              <div className={styles.track}><i style={{width:`${completeness}%`}}/></div>
-              {factsView&&gaps.length>0&&<ul className={styles.gapList}>{gaps.map(({label:gap, section:id})=><li key={gap}>
-                <button onClick={event => openEditor(id, event.currentTarget, event.detail === 0, true)} aria-label={en?`Add ${gap}`:`添加${gap}`}>
-                  <span>{gap}</span><Plus size={14} aria-hidden="true"/>
-                </button>
-              </li>)}</ul>}
-            </section>
-            <section className={styles.docCard} aria-labelledby="profile-documents">
-              <div className={styles.docHead}><h2 className={styles.cardTitle} id="profile-documents">{en?'Documents':'文档'}</h2>{docCount !== undefined && <span className={styles.docCount}>{docCount}</span>}</div>
-              {!profileDocs ? <p className={styles.docNote}>{w.recordsReadError
-                ? (en ? 'Could not check the document list.' : '暂时无法读取文档列表。')
-                : (en ? 'Loading documents…' : '正在读取文档…')}</p> : docCount ? <ul className={styles.files}>{profileDocs.slice(0,3).map(doc=>{
-                  const name = doc.display_name || doc.filename
-                  const duplicate = duplicateFileName(doc,profileDocs)
-                  return <li className={styles.file} key={doc.document_id}><span className={styles.fileStamp}>{doc.filename.split('.').at(-1)?.toUpperCase()||'FILE'}</span><div><span className={styles.fileName}>{name}</span>
-                    {duplicate && <small>{fileDetails(doc)}</small>}
-                    <a className={styles.openFile} aria-label={duplicate
-                      ? [en?'Open file':'打开文件', name, fileDetails(doc)].join(' · ') : undefined} href={`/api/documents/${doc.document_id}/download`} target="_blank" rel="noreferrer">{en?'Open file':'打开文件'} · {documentKinds[doc.kind as keyof typeof documentKinds]??doc.kind}</a></div></li>
-                })}</ul>:<p className={styles.docNote}>{en?'Add a transcript, test report or statement.':'可添加成绩单、考试报告或个人陈述。'}</p>}
-              <button type="button" className={styles.addDoc} disabled={!onDocuments} onClick={()=>onDocuments?.()}>{docCount !== 0 ? (en?'Manage documents':'管理文档'):(en?'Add document':'添加文档')}<Upload size={13} aria-hidden="true"/></button>
-              <p className={styles.docNote}>{en?'You choose which applications use each file.':'由你选择哪些申请可以使用原件。'}</p>
-            </section>
-            <section className={styles.companion}>
-              <div className={styles.companionWho}><CompanionArt/><b>{en?'Wren':'小渡'}</b></div>
-              <p>{gaps.length?(en?`You can add your ${gaps[0].label} next.`:`先补充${gaps[0].label}。`):(en?'Check your sources before applying.':'申请前请核对资料来源。')}</p>
-              {onAsk?<button onClick={onAsk}>{en?'Ask about your profile':'咨询个人资料'}<ArrowRight size={13} aria-hidden="true"/></button>:null}
-            </section>
-          </aside>
-        </div>
-      </div>
-      {editingProfile&&<div className={styles.editHeading}><h2 ref={editorHeading} tabIndex={-1} className={styles.editTitle}>{notesOnly ? (en ? 'Edit notes' : '编辑备注') : section==='experience'?(en?'Edit experience':'编辑经历'):(en?'Edit profile facts':'编辑个人资料')}</h2><button type="button" className={styles.outlineBtn} onClick={()=>setEditingProfile(false)}>{en?'View saved profile':'查看已保存资料'}</button></div>}
-      <form ref={editorForm} hidden={!editingProfile} className={`profile-form ${styles.form}`} onSubmit={event => {event.preventDefault(); void save()}}>
-        {section === 'experience' && pendingFacts && <p role="status" className={styles.help}>{en
+      {!editingProfile && notice && <p role="status" className={styles.notice}>{notice}</p>}
+      <div hidden={editingProfile}><ProfileOverview workspace={w} profile={profile} resume={section === 'experience'}
+        tabs={tabs?.({Experience: experiences.length, Documents: docCount})}
+        onSectionChange={onSectionChange} onDocuments={onDocuments} onAsk={onAsk}
+        openEditor={openEditor} selectExperience={setExperienceId} onResolve={resolveConflict}/></div>
+      {editingProfile && <div className={styles.editHeading}>
+        <h1 ref={editorHeading} tabIndex={-1} className={styles.editTitle}>
+          {notesOnly ? (en ? 'Edit notes' : '编辑备注') : editingExperience ? (en ? 'Edit experience' : '编辑经历')
+            : en ? (editSection === 'profile-about' ? 'Edit profile' : 'Edit profile facts') : '编辑个人资料'}
+        </h1>
+        <button type="button" disabled={blocked} className={styles.cancel} onClick={() => {
+          if (dirty && !window.confirm(en ? 'Discard unsaved changes?' : '放弃未保存的修改？')) return
+          setEditor(startEditor(external ?? profile))
+          setErrors({})
+          setNotice('')
+          setEditingProfile(false)
+        }}>{dirty || editSection === 'profile-about' ? (en ? 'Cancel' : '取消') : (en ? 'View saved profile' : '查看已保存资料')}</button>
+        <button type="submit" form="edit-profile-form" className={styles.primaryBtn}
+          disabled={blocked || !dirty || Boolean(external)}>{en ? 'Save changes' : '保存修改'}</button>
+      </div>}
+      <form ref={editorForm} id="edit-profile-form" hidden={!editingProfile} className={`profile-form ${styles.form}`}
+        onSubmit={event => {
+          event.preventDefault()
+          const submitter = event.nativeEvent instanceof SubmitEvent ? event.nativeEvent.submitter : null
+          void save(Boolean(submitter && !event.currentTarget.contains(submitter)))
+        }}>
+        {!notesOnly && (editingExperience || pendingExperience || canAddExperience) && <nav className={styles.sections}
+          aria-label={en ? 'Edit sections' : '编辑分区'}>
+          <button type="button" aria-pressed={!editingExperience} onClick={() => {
+            focusOnOpen.current = 'section'
+            setEditSection('profile-about')
+          }}>{en ? 'Facts' : '基本资料'}</button>
+          <button type="button" aria-pressed={editingExperience} onClick={() => {
+            focusOnOpen.current = 'section'
+            setEditSection('profile-experience')
+          }}>{en ? 'Experience' : '经历'}</button>
+        </nav>}
+        {((editingExperience && pendingFacts) || (pendingExperience && showFacts)) && <p role="status" className={styles.help}>{en
           ? 'You also have unsaved changes in Facts. Saving will confirm both your experience and the profile fields below.'
           : '基本资料中还有未保存的修改。保存时将同时确认个人经历和下方的基本资料。'}</p>}
         {notesOnly && <fieldset disabled={inputsBlocked}>
@@ -534,8 +387,8 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
             ? 'Include the test name, score and date or language level. Existing document records stay separate.'
             : '请填写考试名称、成绩和日期，或语言水平。已有文档记录会单独保留。'}</p>
         </fieldset>}
-        {((section === 'experience' && (canAddExperience || editingRecord)) || pendingExperience) && <fieldset disabled={inputsBlocked}>
-          <legend>{en ? 'Project, work or volunteering' : '项目、工作或志愿活动'}</legend>
+        {((editingExperience && (canAddExperience || editingRecord)) || pendingExperience) && <fieldset disabled={inputsBlocked}>
+          <legend><BriefcaseBusiness size={18} aria-hidden="true"/>{en ? 'Project, work or volunteering' : '项目、工作或志愿活动'}</legend>
           <div className={styles.grid}>
             <label className={styles.wide}>{en ? 'Your experience' : '个人经历'}
               <textarea ref={experienceInput} rows={5} maxLength={4000} required={Boolean(pendingExperience)}
@@ -563,8 +416,8 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           </div>
           <p className={styles.help}>{en ? 'Your experience stays in your confirmed profile. It is not automatically sent to a model.' : '个人经历保存在已确认资料中，不会自动发送给模型。'}</p>
         </fieldset>}
-        <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
-          <legend>{t("我的教育经历")}</legend>
+        <fieldset data-education disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
+          <legend><GraduationCap size={18} aria-hidden="true"/>{t("我的教育经历")}</legend>
           <div className={styles.grid}>
             <ProfileLookup label={labels.school} value={fields.school} search={schoolOptions} suggestions={schoolSuggestions}
               placeholder={t("搜索学校名称或简称")} selectedDetail={selectedSchool ? schoolOption(selectedSchool).detail : undefined}
@@ -582,7 +435,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
                 ? (en?'Include your degree, institution, graduation date, thesis topic and grade with its scale.':'请注明学位、学校、毕业时间、论文题目，以及成绩和评分标准。')
                 : t("例如：目前本科大三，预计 2028 年 6 月毕业；也可补充交换或其他学习经历。")}</small>
             </div>
-            {(section === 'facts' || changed.includes('background')) && <div className={styles.wide}>
+            {(!editingExperience || changed.includes('background')) && <div className={styles.wide}>
               <label>{labels.background}
                 <textarea ref={backgroundInput} value={fields.background} rows={3} maxLength={4000} aria-describedby="profile-background-help"
                   onChange={event => edit('background', event.target.value)}/>
@@ -594,7 +447,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           </div>
         </fieldset>
         <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
-          <legend>{t("我的申请意向")}</legend>
+          <legend><Globe2 size={18} aria-hidden="true"/>{en ? 'Study plans' : '学习计划'}</legend>
           <div className={styles.grid}>
             <label data-profile-field="profile-goals">{labels.degree_goal}
               <select value={fields.degree_goal ?? ''} onChange={event => edit('degree_goal', event.target.value as ProfileFields['degree_goal'] || null)}>
@@ -641,7 +494,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           </div>
         </fieldset>
         <fieldset disabled={inputsBlocked || !showFacts} hidden={!showFacts}>
-          <legend>{t("预算（选填）")}</legend>
+          <legend><Wallet size={18} aria-hidden="true"/>{t("预算（选填）")}</legend>
           <label className={styles.budgetToggle}>
             <input type="checkbox" ref={budgetInput} checked={fields.budget !== null} onChange={event => edit('budget',
               event.target.checked ? {amount: '', currency: 'CNY', period: 'year'} : null)}/>
@@ -666,7 +519,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
           </div>
         </div>
       </form>
-      <div hidden={!editingProfile||section==='experience'||notesOnly}><ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
+      <div hidden={!editingProfile||editingExperience||notesOnly}><ProfileDocuments workspace={w} profile={external ?? profile} reloading={reloading}
         reloadProfile={load}
         onProfile={value => setEditor(previous => receiveProfile(previous, value))}/></div>
     </>}

@@ -1,0 +1,227 @@
+.view {
+  container: profile / inline-size;
+  color: var(--ink);
+  line-height: 1.5;
+  font-size: 14px;
+  min-width: 0;
+}
+.view button {
+  min-height: 32px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  text-align: start;
+  border: 0;
+  background: transparent;
+}
+.view :is(button, a, summary):hover { color: var(--olive-deep) }
+.view :is(button, a, summary):focus-visible, .gaps:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.view svg { flex-shrink: 0; stroke-width: 1.65 }
+.toolbar, .toolbar nav, .edit, .identity, .next, .heading, .titleRow, .card li, .view footer {
+  display: flex;
+  align-items: center;
+}
+.toolbar { gap: 12px; padding: 15px 0 18px }
+.toolbar[data-custom-tabs=true] { padding-top: 0; align-items: start }
+.toolbar nav {
+  padding: 3px;
+  gap: 2px;
+  margin-inline-end: auto;
+  border: 1px solid #ffffff21;
+  border-radius: 10px;
+  background: #171512a8;
+}
+.toolbar nav button {
+  padding: 5px 13px;
+  border-radius: 7px;
+  min-height: 31px;
+  color: #d1c6b7;
+}
+.toolbar button[aria-current] {
+  background: #4c3b2e;
+  color: #ffd496;
+}
+.toolbar .edit {
+  padding: 7px 12px;
+  border-radius: 7px;
+  gap: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  min-height: 33px;
+}
+.toolbar .edit:hover { color: var(--on-primary); background: var(--olive-deep) }
+.toolbar .print { color: var(--ink2); padding: 6px; margin-block: -3px; display: inline-flex; align-items: center }
+.cover {
+  padding: 20px;
+  min-height: 156px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 15px 15px 0 0;
+  background: linear-gradient(90deg, #362f29 32%, #362f29f5 46%, #362f298f 62%, #362f290d 92%),
+    url('/illustrations/campus-walk.webp') right 46% / 72% auto no-repeat, #362f29;
+}
+.identity { gap: 20px; max-width: 62% }
+.identity img {
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid #f8d19985;
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+}
+.view[data-resume] .cover .identity h1 {
+  font: 500 37px/1.12 var(--display-font);
+  letter-spacing: -.04em;
+}
+.identity .contact { color: #d8cdbf; font-size: 13px; margin-top: 7px }
+.cover > p {
+  font-size: 14px;
+  line-height: 1.55;
+  max-width: 58%;
+  margin-top: 12px;
+  color: #e7ddcf;
+  white-space: pre-wrap;
+}
+.next {
+  padding: 11px 26px;
+  gap: 12px;
+  background: #362f29;
+  border-top: 1px solid #ffffff17;
+  border-radius: 0 0 15px 15px;
+}
+.next strong { font-weight: 550 }
+.next svg, .heading svg { color: var(--primary) }
+.next button, .heading button { margin-left: auto; text-align: end }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 13px;
+  gap: 12px;
+}
+.card { min-width: 0; overflow-wrap: anywhere }
+.grid .card {
+  padding: 14px 15px 15px;
+  border-radius: 13px;
+  background: #322d28e6;
+  border: 1px solid #554b40;
+}
+.heading { gap: 8px; margin-bottom: 10px }
+.heading button { margin-block: -5px; min-width: 42px }
+.heading h2 { font: 500 18px/1.25 var(--display-font); letter-spacing: -.02em }
+.card dl, .card ul { display: grid; gap: 11px }
+.card dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+.card dt, .card small, .card p { color: #cabfb1; font-size: 13px }
+.card dd { text-align: end; font-size: 14px; font-weight: 500; max-width: 65% }
+.card small { display: block; font-weight: 400 }
+.card h3 { line-height: 1.4; font-size: 16px; font-weight: 600 }
+.card p { font-size: 14px; margin-top: 2px }
+.card .prose { margin-top: 8px; white-space: pre-wrap; line-height: 1.62; color: #ddd3c6 }
+.card details, .card article + article { margin-top: 10px }
+.card summary { color: var(--primary); cursor: pointer; font-size: 13px }
+.titleRow { flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: baseline }
+.amount { display: flex; flex-wrap: wrap; gap: 7px; align-items: baseline; padding-top: 10px }
+.amount span { font: 450 36px/1.2 var(--display-font); letter-spacing: -.025em }
+.card li { gap: 9px }
+.card li svg { color: var(--success) }
+.card li a { color: var(--ink); text-decoration: none }
+.card li a:hover { text-decoration: underline; text-underline-offset: 3px }
+.gaps { display: flex; flex-wrap: wrap; gap: 4px 16px }
+.conflict { padding: 12px; background: var(--danger-soft); margin-block: 10px }
+.conflict button { margin-right: 14px }
+.view footer {
+  margin-block: 18px 28px;
+  font-size: 12px;
+  color: var(--ink2);
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.view[data-resume=true] .cover {
+  padding: 0 0 18px;
+  background: transparent;
+  border-bottom: 1px solid var(--line2);
+  min-height: 0;
+}
+.view[data-resume=true] .identity { max-width: none }
+.view[data-resume=true] .identity img { width: 82px; height: 82px }
+.view[data-resume=true] h1 { font-size: 43px }
+.resume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  gap: 30px;
+  margin-top: 22px;
+}
+.resume > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 19px }
+.resume .card { padding: 14px 0 17px; border-top: 1px solid var(--line) }
+.resume .card:first-child { border-top: 0; padding-top: 0 }
+.resume .heading svg { display: none }
+.resume .heading h2 { color: var(--primary); font-size: 20px }
+.resume .amount { padding-top: 0 }
+.resume .amount span { font-size: 31px }
+.resume .bio { padding-bottom: 17px; font: 18px/1.55 Georgia, serif; white-space: pre-wrap }
+@container profile (max-width: 640px) {
+  .resume, .grid { grid-template-columns: minmax(0, 1fr); gap: 12px }
+  .resume > div + div { padding-inline-start: 0; border-inline-start: 0 }
+  .resume > div + div .card:first-child { border-top: 1px solid var(--line); padding-top: 14px }
+  .grid [data-card='profile-goals'] { order: -2 }
+  .grid [data-card='profile-budget'] { order: -1 }
+  .amount { padding-top: 0 }
+  .cover {
+    padding: 88px 15px 17px;
+    background-image: linear-gradient(0deg, #362f29 0%, #362f29 44%, #362f2900 92%), url('/illustrations/campus-walk.webp');
+    background-size: auto, auto 67%;
+    background-position: top center;
+  }
+  .identity { gap: 12px; max-width: none }
+  .identity img, .view[data-resume=true] .identity img { width: 66px; height: 66px }
+  .view[data-resume] .cover .identity h1, .view[data-resume=true] h1 { font-size: 27px }
+  .identity .contact { font-size: 12px }
+  .cover > p { max-width: none; margin-top: 16px; font-size: 13px }
+  .next { padding: 9px 15px; font-size: 13px }
+  .next button { font-size: 12px }
+  .toolbar { gap: 6px }
+  .toolbar nav button { padding-inline: 9px; font-size: 12px }
+}
+@container profile (max-width: 330px) {
+  .toolbar nav button, .toolbar .edit { padding-inline: 7px; font-size: 12px }
+  .toolbar .edit svg { display: none }
+  .toolbar .print { padding: 4px }
+  .toolbar { flex-wrap: wrap }
+  .identity img, .view[data-resume=true] .identity img { width: 55px; height: 55px }
+  .view[data-resume] .cover .identity h1, .view[data-resume=true] h1 { font-size: 24px }
+  .next { gap: 7px; padding-inline: 10px }
+}
+@media print {
+  :global(body):has(.resume) :is(*:has(.resume), .view) {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+    width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+  }
+  :global(body):has(.resume) :is(*:has(.resume), .view) > :not(*:has(.resume), .view, .resume, .cover),
+  .view:has(.resume) :is(button, footer, .toolbar, .conflict, details:not([open])) { display: none !important }
+  .view:has(.resume) * { color: black !important; background: white !important }
+  .resume .card { break-inside: avoid }
+}
+.link { max-width: 100%; overflow-wrap: anywhere }
+@media (any-pointer: coarse) {
+  .view .link, .view .gaps button, .view .heading button, .view .card li a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}

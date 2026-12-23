@@ -47,12 +47,12 @@ const realBundle=browserBundle(`
   }
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(root,'tests/writing-real-workspace-entry.cjs'))
-async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,realWorkspace=false,language='en'}={}){
+async function scenario(run,{failure=null,newDraft=false,catalogue=false,hold=false,brief=null,realWorkspace=false,language='en'}={}){
   const browser=await chromium.launch({headless:true})
   let enter,release
   const entered=new Promise(resolve=>{enter=resolve}),gate=new Promise(resolve=>{release=resolve})
   const fixture=workspaceFixture()
-  const state={failure,exports:[],libraryExports:[],revisions:new Map([[1,'Original text']]),writes:[],draft:{draft_id:id,title:'Original draft',text:'Original text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief,brief_version:brief?1:0}}
+  const state={failure,offsets:[],exports:[],libraryExports:[],revisions:new Map([[1,'Original text']]),writes:[],draft:{draft_id:id,title:'Original draft',text:'Original text',version:1,versions:[{version:1,kind:'original',created_at:date,proposal_id:null}],proposal:null,brief,brief_version:brief?1:0}}
   try{
     const page=await browser.newPage({serviceWorkers:'block'})
     page.setDefaultTimeout(6000)
@@ -68,7 +68,22 @@ async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,r
       if(p==='/api/bootstrap')return ok({csrf:'synthetic',route:'fixture',mode:'fixture'})
       if(p==='/api/saved'&&request.method()==='GET'&&!realWorkspace)return ok([])
       if(p==='/api/assessments')return ok({entries:[],total_count:0,next_offset:null})
-      if(p==='/api/writing'&&request.method()==='GET')return ok({entries:newDraft?[]:[{draft_id:id,title:state.draft.title,version:state.draft.version}],total_count:newDraft?0:1,next_offset:null})
+      if(p==='/api/writing'&&request.method()==='GET'){
+        const entries=newDraft?[]:[{draft_id:id,title:state.draft.title,version:state.draft.version}]
+        if(catalogue){
+          const earlier=Array.from({length:40},(_,index)=>({
+            draft_id:id.slice(0,-2)+String(index+10),title:'Earlier essay '+(index+1),version:1,
+          }))
+          entries.unshift(...earlier)
+        }
+        const offset=Number(url.searchParams.get('offset'))
+        const end=offset+Number(url.searchParams.get('limit')||20)
+        state.offsets.push(offset)
+        if(state.failure==='listing'&&offset===20){
+          return route.fulfill({status:503,json:{ok:false,error:{code:'writing_storage_error',message:'Synthetic listing failed'}}})
+        }
+        return ok({entries:entries.slice(offset,end),total_count:entries.length,next_offset:end<entries.length?end:null})
+      }
       if(p===`/api/writing/${id}`&&request.method()==='GET')return ok(state.draft)
       if(p===`/api/writing/${id}/export`){
         const version=Number(url.searchParams.get('version'));state.exports.push(version)
@@ -91,7 +106,7 @@ async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,r
       if(realWorkspace)return fixture.handle(route)
       assert.fail(`Unexpected request ${request.method()} ${p}`)
     })
-    await page.goto(`https://writing-save-fixture.invalid/#writing${newDraft?'':'/'+id}`)
+    await page.goto(`https://writing-save-fixture.invalid/#writing${newDraft||catalogue?'':'/'+id}`)
     const selected=realWorkspace?realBundle:bundle
     await page.addStyleTag({content:selected.css});await page.addScriptTag({content:selected.script})
     if(realWorkspace)await page.waitForFunction(()=>window.workspace?.recordsLoaded&&!window.workspace.busy)
@@ -101,6 +116,57 @@ async function scenario(run,{failure=null,newDraft=false,hold=false,brief=null,r
   }finally{release();await browser.close()}
 }
 const button=(page,name)=>page.getByRole('button',{name,exact:true})
+for(const language of ['en','zh-CN'])test(`draft search covers every page and opens the matching editor in ${language}`,async()=>{
+  const en=language==='en'
+  await scenario(async(page,state)=>{
+    await page.setViewportSize({width:en?1440:390,height:850})
+    const search=page.getByRole('searchbox',{name:en?'Search drafts':'搜索文稿'})
+    const editor=page.getByRole('textbox',{name:en?'Draft content':'文稿内容',exact:true})
+    const open=button(page,en?'Open draft: Original draft':'打开文稿: Original draft')
+    await search.waitFor()
+    assert.deepEqual(state.offsets,[0,20,40])
+    assert.equal(await editor.count(),0)
+    assert.equal(await open.count(),0)
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await button(page,en?'Next page':'下一页').click()
+    await page.getByText('Earlier essay 21',{exact:true}).waitFor()
+    await search.fill('unmatched title')
+    await page.getByText(en?'No titles match your search.':'没有匹配的文稿标题。').waitFor()
+    await search.fill('  ORIGINAL  ')
+    await page.getByText(en?'1 draft':'1 篇',{exact:true}).waitFor()
+    await open.click()
+    await page.getByTestId('writing-draft-meta').waitFor()
+    assert.equal(await editor.innerText(),'Original text')
+    assert.equal(await search.count(),0)
+    assert.equal(new URL(page.url()).hash,'#writing/'+id)
+    await button(page,en?'Drafts':'文稿').click()
+    await search.waitFor()
+    assert.equal(await search.inputValue(),'  ORIGINAL  ')
+    assert.ok(await open.evaluate(node=>node===document.activeElement))
+    assert.equal(await editor.count(),0)
+    assert.equal(new URL(page.url()).hash,'#writing')
+    assert.equal(state.writes.length,0)
+  },{catalogue:true,language})
+})
+
+test('a failed second draft page offers a retry without showing partial results',async()=>{
+  await scenario(async(page,state)=>{
+    const alert=page.getByRole('alert').filter({hasText:'Could not load your drafts'})
+    await alert.waitFor()
+    assert.deepEqual(state.offsets,[0,20])
+    assert.equal(await page.getByRole('searchbox').count(),0)
+    assert.equal(await page.getByRole('textbox',{name:'Draft content'}).count(),0)
+    await button(alert,'New draft').click({trial:true})
+    state.failure=null
+    await button(alert,'Reload my drafts').click()
+    await page.getByRole('searchbox').fill('Original')
+    await button(page,'Open draft: Original draft').waitFor()
+    assert.deepEqual(state.offsets,[0,20,0,20,40])
+    assert.equal(await alert.count(),0)
+    assert.equal(state.writes.length,0)
+  },{catalogue:true,failure:'listing'})
+})
+
 for(const failure of ['rejected','lost','conflict'])test(`failed ${failure} save retains the editor when Drafts navigation is requested`,async()=>{
   await scenario(async(page,state)=>{
     const editor=page.getByRole('textbox',{name:'Draft content',exact:true})
@@ -109,6 +175,8 @@ for(const failure of ['rejected','lost','conflict'])test(`failed ${failure} save
     await page.getByRole('alert').filter({hasText:failure==='lost'?'Your save was not confirmed':'This change was not saved'}).waitFor()
     assert.equal(await editor.textContent(),'Important unsaved words')
     assert.equal(await page.locator('[data-view=editor]').count(),1)
+    assert.equal(new URL(page.url()).hash,'#writing/'+id)
+    assert.deepEqual(state.offsets,[])
     assert.equal(state.writes.length,1)
     assert.equal(state.draft.text,'Original text')
   },{failure})
@@ -167,6 +235,26 @@ test('outer Home and Profile navigation asks before unmounting a conflicted writ
   },{failure:'conflict'})
 })
 
+
+for(const language of ['en','zh-CN'])test(`Drafts opens the empty catalogue on request in ${language}`,async()=>{
+  const en=language==='en'
+  await scenario(async(page,state)=>{
+    await page.setViewportSize({width:390,height:844})
+    const title=page.getByRole('textbox',{name:en?'Draft title':'文稿标题',exact:true})
+    await title.waitFor()
+    await button(page,en?'Drafts':'文稿').press('Enter')
+    const heading=page.getByRole('heading',{name:en?'Drafts':'文稿',exact:true})
+    await heading.waitFor()
+    assert.ok(await heading.evaluate(node=>node===document.activeElement))
+    await page.getByText(en?'No saved drafts yet.':'还没有保存的文稿。',{exact:true}).waitFor()
+    assert.equal(await page.getByRole('searchbox').count(),0)
+    assert.equal(await title.count(),0)
+    await button(page,en?'New draft':'新文稿').press('Enter')
+    await title.waitFor()
+    assert.ok(await title.evaluate(node=>node===document.activeElement))
+    assert.equal(state.writes.length,0)
+  },{newDraft:true,language})
+})
 
 test('empty writing desk keeps the approved paper and local margin without sample data',async()=>{
   await scenario(async page=>{

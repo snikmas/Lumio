@@ -231,3 +231,28 @@
 @media(prefers-reduced-motion:reduce) {
   .workspace-shell[data-ember] * { scroll-behavior: auto; }
 }
+
+.workspace-shell[data-ember][data-studio] .main-area:is([data-page="探索"],[data-page="我的资料"],[data-page="文档"],[data-page="写作"],:has([data-campus-page]:not([hidden]))) {
+  --studio-inset: 16px;
+  background: linear-gradient(#282420f5,#282420ed),url('/illustrations/campus-walk.webp') center / cover fixed;
+}
+.workspace-shell[data-ember][data-studio] .main-area:is([data-page="探索"],[data-page="我的资料"],[data-page="文档"],[data-page="写作"],:has([data-campus-page]:not([hidden]))) > .topbar {
+  height: 44px;
+  min-height: 44px;
+  background: #292521;
+}
+.workspace-shell[data-ember][data-studio] .main-area:is([data-page="探索"],[data-page="我的资料"],[data-page="文档"],[data-page="写作"],:has([data-campus-page]:not([hidden]))) .ember-crumb > span:first-child {
+  font-size: 18px;
+}
+.workspace-shell[data-ember][data-studio] .main-area:is([data-page="探索"],[data-page="我的资料"],[data-page="文档"],[data-page="写作"]) .page-content {
+  padding-top: 0;
+}
+.workspace-shell[data-ember][data-studio] .main-area .discovery-content:has([data-campus-page]:not([hidden])) {
+  margin-inline: calc(-1 * var(--studio-inset));
+  width: calc(100% + 2 * var(--studio-inset));
+  padding: 0;
+}
+
+.workspace-shell[data-ember][data-studio] .main-area[data-page="文档"] .page-content > nav:first-child {
+  margin: 15px 0 18px;
+}

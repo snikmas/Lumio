@@ -182,10 +182,10 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
     <Upload size={16} aria-hidden="true"/>{t("上传文档")}
   </button>
   return <div className={`page-content ${styles.workspace}`}>
+    {tabs}
     <StudioHeading title={t("文档库")} metric={entries?.length ?? null}
       detail={en ? (entries?.length === 1 ? 'saved item' : 'saved items') : '项已保存'}/>
 
-    {tabs}
     {attachmentTargetId && <section className={styles.attachmentTarget} aria-label={t("材料关联目标")}>
       <div><strong>{attachmentTarget ? applicationLabel(attachmentTarget.draft.target, attachmentTarget.draft.application_kind,
         selectedAwardName(attachmentTarget.draft)) : t("原申请暂时无法读取")}</strong>

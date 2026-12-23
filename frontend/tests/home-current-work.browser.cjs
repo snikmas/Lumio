@@ -87,7 +87,7 @@ test('fresh Home discovery opens the destination map without creating an applica
   await browse.waitFor()
   await browse.press('Enter')
   await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
-  await button(page,'Filters').click()
+  await page.locator('#university-filters summary').filter({hasText:'Destination'}).click()
   await button(page,'Open map').click()
   const map = page.getByRole('dialog',{name:'Study destinations map',exact:true})
   await button(map,'Canada').press('Enter')
@@ -139,8 +139,9 @@ test('a newly due follow-up appears on open Home without an application revision
 test('an empty subject filter offers a deliberate name search while retaining the destination',options,async()=>{
   await withReviewFixture(async(page,{requests})=>{
     await button(nav(page),'Explore').click()
-    await button(page,'Filters').click()
+    await page.locator('#university-filters summary').filter({hasText:'Destination'}).click()
     await page.getByRole('checkbox',{name:'United Kingdom',exact:true}).check()
+    await page.locator('#university-filters summary').filter({hasText:'Subject'}).click()
     await page.getByRole('checkbox',{name:'Engineering',exact:true}).check()
     const alternative=page.getByRole('button',{name:'Search by name instead · Engineering'})
     await alternative.waitFor()

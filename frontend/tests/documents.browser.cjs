@@ -9,7 +9,8 @@ const options = {skip: !origin, timeout: 45_000}
 const button = (view, name) => view.getByRole('button', {name, exact: true})
 const nav = (page, name, language = 'zh-CN') => {
   const en = language === 'en'
-  if (name === '文档') return button(page.getByRole('navigation', {name: en ? 'Profile sections' : '个人资料分区'}), en ? 'Documents' : '文档')
+  if (name === '文档') return page.getByRole('region', {name: en ? 'Documents' : '文档', exact: true})
+    .getByRole('button', {name: en ? /^(View|Add document)$/ : /^(查看|添加文档)$/})
   const labels = en ? {'首页': 'Home', '我的资料': 'Profile', '申请': 'My applications'} : {'申请': '查看我的申请'}
   return button(page.getByRole('navigation', {name: en ? 'Main navigation' : '主导航'}), labels[name] || name)
 }

@@ -19,7 +19,7 @@ export type CatalogueViewState = Readonly<{
   country: string
   degree: string
   subject: string
-  language: string
+  assistantLanguage: string
   intake: string
   funding: string
   provider: string
@@ -47,7 +47,7 @@ const exploreDefaults: CatalogueViewState = {
   country: '',
   degree: '',
   subject: '',
-  language: '',
+  assistantLanguage: '',
   intake: '',
   funding: '',
   provider: '',
@@ -60,7 +60,7 @@ const exploreDefaults: CatalogueViewState = {
 }
 const savedDefaults = {...exploreDefaults, group: false}
 
-const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'language', 'intake', 'funding', 'provider', 'benefit'] as const
+const filterKeys = ['query', 'scholarshipQuery', 'country', 'degree', 'subject', 'assistantLanguage', 'intake', 'funding', 'provider', 'benefit'] as const
 const selectionKeys = ['selectedUniversityId', 'selected', 'preparing'] as const
 const legacyExploreKey = 'jingdong-discovery-filters'
 
@@ -224,7 +224,7 @@ export function assistantCatalogueView(filters: ExploreFilters): CatalogueViewSt
     tab: filters.tab,
     country: filters.country,
     degree: filters.degree,
-    language: filters.language,
+    assistantLanguage: filters.language,
     subject: filters.subject,
     query: filters.tab === 'universities' ? filters.query : '',
     scholarshipQuery: filters.tab === 'scholarships' ? filters.query : '',

@@ -1,14 +1,14 @@
 'use client'
 
-import {useState, type ReactNode} from 'react'
+import {useRef, type ReactNode} from 'react'
 import {calendarDay} from '@/lib/calendar-day'
 import {
   ArrowRight, ArrowUpRight, Bookmark, BookmarkCheck, Building2, CalendarDays, ChevronLeft, ChevronRight,
-  GraduationCap, Languages, MapPin, Wallet,
+  GraduationCap, Info, Languages, MapPin, Wallet, X,
 } from 'lucide-react'
 import {type Opportunity, type University} from '@/lib/catalogue'
 import {intakeLabel} from '@/lib/catalogue-display'
-import {contentText as copy, publicHttps, type CampusPhoto, type ProfileField} from '@/lib/catalogue-content'
+import {contentText as copy, publicHttps, type ProfileField} from '@/lib/catalogue-content'
 import {reviewedTuition} from '@/lib/explore-university-filters'
 import type {ExploreProgramme, ExploreUniversity} from '@/lib/explore-catalogue'
 import {t} from '@/lib/language'
@@ -44,10 +44,13 @@ type HeroProps = {
   model: DiscoveryModel
   fromSaved: boolean
   content: CampusContent
+  children: ReactNode
 }
 
-export function CampusHero({name, location, university, model, fromSaved, content}: HeroProps) {
+export function CampusHero({name, location, university, model, fromSaved, content, children}: HeroProps) {
   const {photos, index, select, hero} = content
+  const dialog = useRef<HTMLDialogElement>(null)
+  const info = copy('University information', '学校信息')
   const count = photos.length
   const id = university.university_id
   const {schoolSaves} = model
@@ -57,12 +60,22 @@ export function CampusHero({name, location, university, model, fromSaved, conten
     {hero}
     <div className={styles.tools}>
       <BackButton onClick={model.navigation.back}>{fromSaved ? t('返回列表') : t('返回大学列表')}</BackButton>
+      <button type="button" className={styles.info} aria-haspopup="dialog" aria-label={info}
+        onClick={() => dialog.current?.showModal()}><Info aria-hidden size={18}/></button>
       <button type="button" aria-label={copy(`Save ${name}`, `收藏 ${name}`)}
         aria-pressed={saved} aria-disabled={schoolSaves.busy(id)}
         onClick={() => {if (!schoolSaves.busy(id)) void schoolSaves.toggle(id)}}>
         <Icon aria-hidden size={17}/>{saved ? copy('Saved', '已收藏') : copy('Save', '收藏')}
       </button>
     </div>
+    <dialog className={styles.information} ref={dialog} aria-label={info}>
+      <header>
+        <h2>{name}</h2>
+        <form method="dialog"><button aria-label={t('关闭')}><X aria-hidden size={20}/></button></form>
+      </header>
+      {children}
+      <CoverCredit university={university}/>
+    </dialog>
     <div className={styles.identity}>
       <div>
         <h1 tabIndex={-1} data-catalogue-title>{name}</h1>
@@ -90,50 +103,15 @@ function fact(content: CampusContent, field: ProfileField) {
   return content.enrichment?.facts.find(item => item.field === field)?.value?.toString()
 }
 
-function Thumbnail({photo, show}: {photo: CampusPhoto; show: () => void}) {
-  const [failed, setFailed] = useState(false)
-  if (failed) return null
-  return <button type="button" onClick={show} aria-label={copy('Show campus photo', '查看校园照片') + ' · ' + photo.alt}>
-    <img src={photo.local_path} alt="" onError={() => setFailed(true)}/>
-  </button>
-}
-
-function CampusLife({content, university}: {content: CampusContent; university: University}) {
-  const {photos, index, select} = content
-  const year = fact(content, 'founded_year')
-  const summary = fact(content, 'campus_overview') || fact(content, 'student_life_overview')
-    || (year ? copy(`The university traces its history to ${year}.`, `学校的历史可追溯至 ${year} 年。`) : fact(content, 'description'))
-  const about = fact(content, 'about_url')
-  const website = fact(content, 'official_website') || university.official_url
-  return <section className={styles.life}>
-    <h3>{copy('On campus', '校园生活')}</h3>
-    {photos.length > 1 && <div className={styles.pair}>
-      {photos.map((photo, i) => i !== index && <Thumbnail key={photo.id} photo={photo} show={() => {
-        select(i)
-        document.querySelector<HTMLElement>('.university-profile [data-catalogue-title]')?.focus()
-      }}/>).filter(Boolean).slice(0, 2)}
-    </div>}
-    {summary && <p>{summary}</p>}
-    <div className={styles.links}>
-      <Site url={about || website}>{about ? copy('About the university', '关于学校') : copy('University website', '大学官网')}</Site>
-      <Site url={fact(content, 'campus_url')}>{copy('Campus information', '校园信息')}</Site>
-      <Site url={fact(content, 'student_life_url')}>{copy('Student life', '学生生活')}</Site>
-    </div>
-    {!summary && !about && !website && photos.length < 2 &&
-      <p>{copy('Campus information has not been verified.', '校园信息尚待核实。')}</p>}
-  </section>
-}
-
-export function CoverCredit({university}: {university: University}) {
+function CoverCredit({university}: {university: University}) {
   const image = universityMedia[university.university_id]?.image
   const credit = image && universityPhotoCredits.find(item => item.image === image)
-  return credit ? <details className={styles.credit}>
-    <summary>{t('图片署名')}</summary>
+  return credit ? <footer className={styles.credit}>
     <p><Site url={credit.sourceUrl}>{credit.fileTitle.replace(/^File:/, '')}</Site> ·{' '}
       <Site url={credit.creatorUrl || credit.sourceUrl}>{credit.credit}</Site> ·{' '}
       <Site url={credit.licenseUrl}>{credit.license}</Site></p>
     <p>{credit.localEdits}</p>
-  </details> : null
+  </footer> : null
 }
 
 type Featured = {
@@ -196,8 +174,6 @@ function tuition(course: Featured) {
 }
 
 type OverviewProps = {
-  content: CampusContent
-  university: University
   course?: Featured
   change: ChangeTab
   open: DiscoveryModel['navigation']['openOpportunity']
@@ -205,39 +181,36 @@ type OverviewProps = {
   failed: boolean
 }
 
-export function CampusOverview({content, university, course, change, open, loading, failed}: OverviewProps) {
+export function CampusOverview({course, change, open, loading, failed}: OverviewProps) {
   const entry = course?.opportunity
-  return <div className={styles.overview}>
-    <section>
-      {course ? <>
-        <div className={styles.overline}><GraduationCap size={18} aria-hidden/>{directoryDegree(course.levels)}
-          {course.checked && <span>· &nbsp;{copy('Checked', '核对日期')} {course.checked}</span>}
-        </div>
-        <h2>{entry ? <button type="button" id={'featured-' + entry.opportunity_id}
-          onClick={event => open(entry.opportunity_id, event.currentTarget)}>{course.name}</button> : course.name}</h2>
-        {course.restriction && <strong>{course.restriction}</strong>}
-        {course.note && !course.waiver && <p>{course.note}</p>}
-        <dl className={styles.facts}>
-          <div><dt><Languages aria-hidden size={17}/>{copy('Teaching language', '授课语言')}</dt>
-            <dd>{course.languages.map(teachingLanguageLabel).join(' / ') || copy('Unverified','待核实')}</dd></div>
-          <div><dt><Building2 aria-hidden size={17}/>{course.unit ? copy('Academic unit', '院系') : copy('Campus', '校区')}</dt>
-            <dd>{course.unit || course.location || copy('Unverified', '待核实')}</dd></div>
-          <div><dt><CalendarDays aria-hidden size={17}/>{copy('Intake', '入学时间')}</dt><dd>{intakeLabel(course.intake)}</dd></div>
-          <div><dt><Wallet aria-hidden size={17}/>{copy('Tuition', '学费')}</dt><dd>{tuition(course)}</dd></div>
-        </dl>
-        <Site url={course.source}>{copy('Programme source', '项目来源')}</Site>
-      </> : <p role="status">{failed ? copy('Open Programmes to retry loading the listings.', '请打开“项目”重试加载。')
-        : loading ? copy('Loading programmes…', '正在读取项目…')
-        : copy('Check the university’s programme directory for current options.', '请查看学校的项目目录，确认当前招生项目。')}</p>}
-      <div className={styles.actions}>
-        <button type="button" className="primary-button" onClick={() => change('programmes')}>
-          {copy('View programmes', '查看项目')}<ArrowRight aria-hidden size={16}/>
-        </button>
-        <button type="button" className="outline-button" onClick={() => change('scholarships')}>{copy('Check costs', '查看费用')}</button>
+  return <section className={styles.overview}>
+    {course ? <>
+      <div className={styles.overline}><GraduationCap size={18} aria-hidden/>{directoryDegree(course.levels)}
+        {course.checked && <span>· &nbsp;{copy('Checked', '核对日期')} {course.checked}</span>}
       </div>
-    </section>
-    <CampusLife content={content} university={university}/>
-  </div>
+      <h2>{entry ? <button type="button" id={'featured-' + entry.opportunity_id}
+        onClick={event => open(entry.opportunity_id, event.currentTarget)}>{course.name}</button> : course.name}</h2>
+      {course.restriction && <strong>{course.restriction}</strong>}
+      {course.note && !course.waiver && <p>{course.note}</p>}
+      <dl className={styles.facts}>
+        <div><dt><Languages aria-hidden size={17}/>{copy('Teaching language', '授课语言')}</dt>
+          <dd>{course.languages.map(teachingLanguageLabel).join(' / ') || copy('Unverified','待核实')}</dd></div>
+        <div><dt><Building2 aria-hidden size={17}/>{course.unit ? copy('Academic unit', '院系') : copy('Campus', '校区')}</dt>
+          <dd>{course.unit || course.location || copy('Unverified', '待核实')}</dd></div>
+        <div><dt><CalendarDays aria-hidden size={17}/>{copy('Intake', '入学时间')}</dt><dd>{intakeLabel(course.intake)}</dd></div>
+        <div><dt><Wallet aria-hidden size={17}/>{copy('Tuition', '学费')}</dt><dd>{tuition(course)}</dd></div>
+      </dl>
+      <Site url={course.source}>{copy('Programme source', '项目来源')}</Site>
+    </> : <p role="status">{failed ? copy('Open Programmes to retry loading the listings.', '请打开“项目”重试加载。')
+      : loading ? copy('Loading programmes…', '正在读取项目…')
+      : copy('Check the university’s programme directory for current options.', '请查看学校的项目目录，确认当前招生项目。')}</p>}
+    <div className={styles.actions}>
+      <button type="button" className="primary-button" onClick={() => change('programmes')}>
+        {copy('View programmes', '查看项目')}<ArrowRight aria-hidden size={16}/>
+      </button>
+      <button type="button" className="outline-button" onClick={() => change('scholarships')}>{copy('Check costs', '查看费用')}</button>
+    </div>
+  </section>
 }
 
 export function CampusCosts({course, university, compare}: {course?: Featured; university: University; compare?: ReactNode}) {

@@ -62,7 +62,7 @@ async function scenario(run) {
   } finally {await browser.close()}
 }
 
-test('campus overview opens programme choices before collapsed background and explains the programme union', {timeout:30000},async()=>scenario(async page=>{
+test('campus overview opens programme choices without footer links and explains the programme union', {timeout:30000},async()=>scenario(async page=>{
   await page.evaluate(props=>window.mount('university',props),{university:F.institution,entries:[F.degree]})
   const overview = page.getByRole('button', {name:'Overview', exact:true})
   await overview.waitFor()
@@ -72,11 +72,14 @@ test('campus overview opens programme choices before collapsed background and ex
   await page.getByRole('link',{name:'BSc New Course'}).waitFor()
   assert.equal(await page.getByText('1 Synthetic Campus Road',{exact:true}).isVisible(),false)
   await page.getByText('2 programmes: 1 from the official directory and 1 additional indexed programme.',{exact:true}).waitFor()
-  const about=page.locator('summary').filter({hasText:'About the university, photos and sources'})
-  await about.press('Enter')
-  await page.getByText('1 Synthetic Campus Road',{exact:true}).waitFor()
-  assert.equal(await about.evaluate(summary=>summary.parentElement.open),true)
-  assert.equal(await page.getByRole('link',{name:'BSc New Course'}).evaluate(link=>link.compareDocumentPosition(document.querySelector('details[class*=universityAbout]')) & Node.DOCUMENT_POSITION_FOLLOWING),4)
+  assert.equal(await page.locator('summary').filter({hasText:/About the university|Photo credits/}).count(),0)
+  assert.equal(await page.getByText('On campus',{exact:true}).count(),0)
+  const info=page.getByRole('button',{name:'University information'})
+  await info.press('Enter')
+  await page.getByRole('dialog').getByText('1 Synthetic Campus Road',{exact:true}).waitFor()
+  await page.keyboard.press('Escape')
+  await info.and(page.locator(':focus')).waitFor()
+  assert.equal(await page.getByText('1 Synthetic Campus Road',{exact:true}).isVisible(),false)
 }))
 
 for (const zh of [false, true]) test(`campus gallery, admission sources and fee context in ${zh ? 'Chinese' : 'English'}`, {timeout:30000}, async () => scenario(async (page, requests) => {
@@ -88,9 +91,12 @@ for (const zh of [false, true]) test(`campus gallery, admission sources and fee 
   await next.press('Enter')
   await hero.getByRole('img', {name:'Synthetic campus courtyard 2'}).waitFor()
   await page.getByText('2 / 2', {exact:true}).waitFor()
-  await hero.locator('summary').press('Enter')
-  await hero.getByText('Fixture photographer 2', {exact:false}).waitFor()
-  await hero.locator('summary').press('Enter')
+  assert.equal(await hero.locator('summary').count(),0)
+  await button('University information','学校信息').press('Enter')
+  const gallery=page.getByRole('dialog')
+  await gallery.locator('figure summary').nth(1).press('Enter')
+  await gallery.getByText('Fixture photographer 2', {exact:false}).waitFor()
+  await page.keyboard.press('Escape')
   await next.click()
   await hero.getByRole('img', {name:'Synthetic campus courtyard 1'}).waitFor()
   await button('Previous campus photo', '上一张校园照片').click()

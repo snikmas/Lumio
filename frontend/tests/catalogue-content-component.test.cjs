@@ -71,7 +71,7 @@ test('real components render gallery, attribution, scholarship disclosures and r
       'Overview', 'Institution type', 'Founding year', 'Address', 'Campus', 'Student life',
       'University website', 'Admissions', 'About the university', 'Campus information', 'Contact', 'Student life information',
     ])
-    await page.getByRole('img', {name: 'Synthetic campus courtyard 1'}).evaluate(image => image.decode())
+    await page.getByRole('region', {name:'University overview'}).getByRole('img', {name: 'Synthetic campus courtyard 1'}).evaluate(image => image.decode())
     const credits = page.locator('summary').filter({hasText: 'Photo credit and licence'})
     assert.equal(await credits.count(), 2)
     assert.equal(await page.getByText('Fixture photographer 1', {exact: false}).isVisible(), false)
@@ -145,9 +145,9 @@ test('real optional reads keep core UI through loading, failure, retry, unavaila
     await retry.click()
     await page.getByText('原文の学校紹介。', {exact: true}).waitFor()
     await page.getByText('Original campus fallback', {exact: true}).waitFor()
-    await page.getByText('Photo unavailable. Open photo credit and licence for source details.', {exact: true}).waitFor()
+    await page.getByText('Photo unavailable. Open photo credit and licence for source details.', {exact: true}).nth(1).waitFor()
     const credit = page.locator('summary').filter({hasText: 'Photo credit and licence'})
-    await credit.press('Enter')
+    await credit.first().press('Enter')
     await page.getByRole('link', {name: 'Photo source', exact: true}).waitFor()
     await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
     await page.getByText(listingAward.scope_note, {exact: true}).waitFor()

@@ -36,7 +36,7 @@ function Photo({photo, hero = false, fallback}: {photo: CampusPhoto; hero?: bool
   return <figure className={hero ? styles.hero : styles.photo}>
     {failed ? <p role="status">{contentText('Photo unavailable. Open photo credit and licence for source details.', '照片暂不可用，请打开照片署名与许可查看来源。')}</p>
       : <img src={photo.local_path} alt={photo.alt} loading={hero ? 'eager' : 'lazy'} onError={() => setFailed(true)}/>}
-    <figcaption><PhotoCredit photo={photo}/></figcaption>
+    {!hero && <figcaption><PhotoCredit photo={photo}/></figcaption>}
   </figure>
 }
 
@@ -55,8 +55,8 @@ function Fact({fact, enrichment}: {fact: ProfileFact; enrichment: UniversityEnri
   </div>
 }
 
-export function UniversityOverview({enrichment, heroPhotoId}: {enrichment: UniversityEnrichment; heroPhotoId?: string}) {
-  const photos = licensedPhotos(enrichment).filter(photo => photo.id !== heroPhotoId)
+export function UniversityOverview({enrichment}: {enrichment: UniversityEnrichment}) {
+  const photos = licensedPhotos(enrichment)
   const references = enrichment.photos.filter(photo => photo.storage === 'remote_reference')
   const facts = [...enrichment.facts].sort((left, right) => fieldOrder.indexOf(left.field) - fieldOrder.indexOf(right.field))
   return <section className={styles.content} aria-label={contentText('University overview', '大学概况')}>
@@ -117,7 +117,7 @@ function UniversityContentRead({universityId, fallbackHero, directoryGaps, child
     {unavailable && <div className="connection-notice" role="alert"><p>{contentText('University background and photos could not be refreshed. Programmes and scholarships are still available.', '暂时无法更新学校背景与照片，仍可浏览项目和奖学金。')}</p><button type="button" className="outline-button" onClick={() => void load()}>{contentText('Retry university information', '重试学校信息')}</button></div>}
     {!data && loading && <p role="status">{contentText('Loading university background and photos…', '正在读取学校背景与照片…')}</p>}
   </>
-  const details = enrichment ? <UniversityOverview enrichment={enrichment} heroPhotoId={photo?.id}/>
+  const details = enrichment ? <UniversityOverview enrichment={enrichment}/>
       : data && !unavailable && <p className={styles.note}>{contentText('University background and photos have not yet been added. Use the official links and the programme and scholarship listings.', '学校简介尚未收录，请查看官方链接及项目和奖学金。')}</p>
   return children({
     hero: photo ? <Photo key={photo.id} photo={photo} hero fallback={fallbackHero}/> : fallbackHero,

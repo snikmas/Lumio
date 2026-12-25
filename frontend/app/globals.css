@@ -497,7 +497,6 @@ h1,h2,h3,p { overflow-wrap:anywhere; }
 .assistant-details dt { font-weight:500;margin-top:8px; }
 .assistant-details dd { margin:2px 0 10px;overflow-wrap:anywhere; }
 .assistant-composer { margin:0 16px;padding:12px;border:1px solid var(--input);border-radius:16px;background:var(--card);box-shadow:0 3px 14px #3147310c; }
-.assistant-composer:focus-within { outline:2px solid var(--ring);outline-offset:2px; }
 /* The composer owns the text area's focus indicator. Buttons retain their own ring. */
 .assistant-composer textarea,.assistant-composer textarea:focus-visible { display:block;width:100%;min-height:54px;max-height:160px;resize:vertical;border:0;outline:none;box-shadow:none;background:none;color:var(--foreground);font-size:15px;line-height:1.65; }
 .assistant-composer textarea::placeholder { color:var(--muted-foreground); }

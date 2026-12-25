@@ -13,7 +13,7 @@
   --gutter: clamp(20px, 4.4cqi, 58px);
   padding-inline: var(--gutter);
 }
-.body { padding-bottom: 28px; }
+.body { padding-bottom: 28px; background: var(--card); }
 .profile svg { flex-shrink: 0; }
 .hero, .overview, .admissions, .costs { --display: var(--display-font, Georgia, 'Noto Serif SC', serif); }
 .hero {
@@ -40,9 +40,6 @@
   object-fit: cover;
   object-position: center 43%;
 }
-.hero > figure > figcaption { z-index: 3; inset: 12px; }
-.hero > figure > figcaption > details { border-radius: 50%; bottom: 12px; }
-.hero > figure > figcaption > details[open] { border-radius: 9px; }
 .profile .hero > :global(.university-visual-fallback) > :global(.university-initials) { display: none; }
 .profile .hero > :global(.university-visual-fallback) > small { inset: 72px auto auto 4%; }
 .hero::after {
@@ -71,9 +68,35 @@
 }
 .profile .tools button:hover, .profile .tools [aria-pressed=true] { color: #ffdaaa; background: #332215; }
 .identity { padding-block: 24px 28px; align-items: flex-end; gap: 20px; }
-.hero:has(> figure) .identity { padding-inline-end: max(66px, var(--gutter)); }
+.profile .tools .info { margin-inline-start: auto; }
+.information {
+  width: min(680px, 94vw);
+  max-height: 85dvh;
+  padding: 0 clamp(16px, 4vw, 30px) 24px;
+  margin: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.information::backdrop { background: #100d0bb0; }
+.information > header {
+  display: flex;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.information > header h2 { margin: 0; font: 540 22px/1.25 var(--display); }
+.information > header button { display: grid; place-items: center; width: 44px; height: 44px; }
 .profile .identity h1[data-catalogue-title] {
-  font: 500 clamp(36px, 5.75cqi, 68px)/1.08 var(--display);
+  font: 500 clamp(34px, 4.6cqi, 48px)/1.13 var(--display);
   color: #fff7eb;
   text-shadow: 0 2px 14px #1d140e70;
   letter-spacing: -.035em;
@@ -123,13 +146,9 @@
   border-radius: 2px;
   background: var(--light);
 }
-.overview {
-  display: grid;
-  grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr);
-  gap: clamp(24px, 4cqi, 66px);
-}
+.overview { max-width: 760px; }
 .overview h2, .costs h2, .admissions h2 {
-  font: 480 clamp(24px, 3.15cqi, 34px)/1.18 var(--display);
+  font: 480 clamp(23px, 3cqi, 28px)/1.24 var(--display);
   letter-spacing: -.024em;
   text-wrap: balance;
   margin: 0;
@@ -155,9 +174,9 @@
   gap: 22px 12px;
   margin: 24px 0 12px;
 }
-.facts dt { display: flex; gap: 10px; font-size: 12px; color: var(--subtle); }
+.facts dt { display: flex; gap: 10px; font-size: 14px; color: var(--subtle); }
 .facts svg, .admissions svg { color: var(--amber); margin-top: 2px; }
-.facts dd { margin: 1px 0 0 27px; font-size: 15px; font-weight: 530; }
+.facts dd { margin: 1px 0 0 27px; font-size: 16px; font-weight: 530; }
 .actions, .links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .actions { margin-top: 14px; }
 .actions button { padding: 9px 17px; font-size: 13px; min-height: 40px; border-radius: 7px; }
@@ -170,16 +189,8 @@
   font-size: 13px;
 }
 .external:hover { text-decoration: underline; }
-.life { border-left: 1px solid var(--edge); padding-left: clamp(24px, 3.7cqi, 55px); }
-.life h3 { font: 480 clamp(20px, 2.55cqi, 26px)/1.18 var(--display); margin: 0; }
-.life p, .costs p, .admissions p { color: var(--subtle); line-height: 1.62; margin-block: 10px; }
-.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 7px; margin: 15px 0; }
-.pair button:only-child { grid-column: 1 / -1; }
-.pair img { width: 100%; height: clamp(95px, 11cqi, 160px); object-fit: cover; border-radius: 7px; }
-.pair button:hover img { filter: brightness(1.1); }
-.credit { margin-top: 10px; font-size: 12px; color: var(--subtle); }
-.profile:has(:global(.university-visual-fallback)) .credit { display: none; }
-.credit summary { width: fit-content; cursor: pointer; min-height: 36px; }
+.costs p, .admissions p { color: var(--subtle); line-height: 1.62; margin-block: 10px; }
+.credit { margin-top: 18px; border-top: 1px solid var(--edge); padding-top: 12px; font-size: 13px; color: var(--subtle); }
 .admissions { max-width: 720px; }
 .admissions > div { display: flex; align-items: flex-start; gap: 16px; border-top: 1px solid var(--edge); padding: 16px 0; }
 .admissions > div p { margin: 0; }
@@ -187,9 +198,6 @@
 .costs { padding-bottom: 18px; border-bottom: 1px solid var(--edge); margin-block-end: 20px; }
 
 @container campus (max-width: 679px) {
-  .overview { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .life { border-left: none; border-top: 1px solid var(--edge); padding: 24px 0 0; }
-  .pair img { height: 30cqi; }
   .tabs { margin-bottom: 22px; }
   .identity { flex-direction: column-reverse; align-items: flex-start; gap: 14px; padding-bottom: 20px; }
   .counter { align-self: flex-end; }
@@ -206,7 +214,8 @@
   .tabs { gap: 0; justify-content: space-between; }
   .tabs button { min-height: 50px; font-size: 12px; letter-spacing: -.02em; }
   .facts { gap: 18px 12px; margin-top: 18px; }
-  .facts dd { font-size: 14px; }
+  .facts dt { font-size: 13px; }
+  .facts dd { font-size: 15px; }
   .overline { margin-bottom: 6px; }
 }
 @container campus (max-width: 380px) {

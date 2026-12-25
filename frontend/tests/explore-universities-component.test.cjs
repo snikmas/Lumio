@@ -55,7 +55,7 @@ test('university controls filter the full catalogue from a later page and do not
     assert.match(await page.locator('article').first().innerText(),/University 27/)
     assert.equal(await page.evaluate(()=>window.patches.at(-1).offset),0)
     const next=props()
-    next.intent={...next.intent,degree:'bachelor',country:'China',budget:null}
+    next.intent={...next.intent,degree:'bachelor',country:'China',chineseTaught:true,budget:null}
     await page.evaluate(props=>window.mount(props),next)
     await page.waitForFunction(()=>window.patches.some(patch=>patch.country==='China'))
     const patches=await page.evaluate(()=>window.patches)

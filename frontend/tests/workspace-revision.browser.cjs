@@ -94,20 +94,26 @@ test('fresh Today keeps exploration explicit without inventing application progr
   await noOverflow(page)
 },{empty:true}))
 
-test('Explore filters, map, photo cards and programme Back preserve the exact search',options,async()=>visit(async(page,fixture)=>{
+test('Explore filters, photo cards and programme Back preserve the exact search',options,async()=>visit(async(page,fixture)=>{
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Explore',exact:true}).click()
   const panel=page.getByRole('complementary',{name:'Filters',exact:true})
   const choice=name=>panel.getByRole('checkbox',{name,exact:true})
   const section=name=>panel.locator('summary').filter({hasText:name})
   const country=choice('United Kingdom')
   const sections=page.getByRole('navigation',{name:'Explore sections',exact:true})
+  const input=page.locator('#assistant-input')
+  await input.focus()
+  assert.deepEqual(await input.evaluate(textarea=>{
+    const form=getComputedStyle(textarea.form)
+    return [form.outlineStyle,form.outlineWidth,form.outlineOffset,getComputedStyle(textarea).outlineStyle]
+  }),['solid','1px','-1px','none'])
   await button(page,'Minimize Wren').click()
   const search=page.getByRole('textbox',{name:'Search universities, programmes or cities',exact:true})
   const card=page.locator('article:has([data-university-title])').filter({has:button(page,F.institution.name)})
   await card.locator('img').evaluate(img=>img.decode())
   assert.match(await card.locator('img').getAttribute('src'),/manchester.jpg/)
   assert.equal(await page.locator('#workspace-navigation').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
-  assert.equal(await page.getByRole('main').getByRole('button',{name:'Photo credits',exact:true}).count(),1)
+  assert.equal(await page.getByRole('main').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
   await snap(page,'explore-desktop')
   for(const docked of [false,true]) {
     if(docked){
@@ -129,14 +135,10 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     assert.equal(await choice('Engineering').isChecked(),true)
     await section('Destination').click()
     assert.equal(await country.isChecked(),false)
-    await button(panel,'Open map').click()
-    const map=page.getByRole('dialog',{name:'Study destinations map'})
-    await button(map,'Canada').hover()
-    assert(await map.locator('path[data-active]').count()>0)
-    await button(map,'United Kingdom').focus()
-    assert(await map.locator('path[data-active]').count()>0)
-    await snap(page,docked?'map-companion':'map-desktop')
-    await page.keyboard.press('Enter')
+    assert.equal(await button(panel,'Open map').count(),0)
+    assert.equal(await panel.locator('input[type=search], input[type=text], input:not([type])').count(),0)
+    assert.equal(await section('Teaching language').count(),0)
+    await country.press('Space')
     assert.equal(await country.isChecked(),true)
     await card.waitFor()
     await search.fill('Tidal')
@@ -217,17 +219,11 @@ test('shell language controls remain keyboard accessible with the resizable rail
 }))
 
 
-test('photo credits sit with the university results and stay reachable from Saved',options,async()=>visit(async page=>{
+test('photo credits stay in Saved and out of Explore',options,async()=>visit(async page=>{
   await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Explore',exact:true}).click()
   await page.locator('article:has([data-university-title])').first().waitFor()
   assert.equal(await page.locator('#workspace-navigation').getByRole('button',{name:'Photo credits',exact:true}).count(),0)
-  const credits=button(page,'Photo credits')
-  assert.equal(await credits.count(),1)
-  await credits.focus();await page.keyboard.press('Enter')
-  const modal=page.getByRole('dialog',{name:'Photo credits'})
-  assert.equal(await modal.getByRole('listitem').count(),universityPhotoCredits.length)
-  await snap(page,'credits-explore')
-  await page.keyboard.press('Escape');assert(await credits.evaluate(el=>el===document.activeElement))
+  assert.equal(await button(page,'Photo credits').count(),0)
   await page.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('button',{name:'Open saved',exact:true}).click()
   await page.locator(`[data-saved-id='${F.degree.opportunity_id}']`).waitFor()
   const savedCredits=button(page,'Photo credits')
@@ -242,6 +238,7 @@ test('photo credits sit with the university results and stay reachable from Save
 
 test('mobile drawer keeps keyboard access without a photo credits navigation entry',options,async()=>visit(async page=>{
   await page.setViewportSize({width:390,height:844})
+  await page.locator('.workspace-shell:not(.assistant-docked) .mobile-menu').waitFor()
   if(await page.locator('.assistant-backdrop').isVisible())await page.keyboard.press('Escape')
   await page.locator('.mobile-menu').press('Enter')
   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true})

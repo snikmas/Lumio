@@ -7,7 +7,7 @@ import { RESULT_PAGE_SIZES } from '@/lib/catalogue-view-state'
 import { currentLanguage } from '@/lib/language'
 import { universityMedia } from '@/lib/university-media'
 import {
-ChevronDown, Search,
+ChevronDown,
 ChevronLeft,ChevronRight
 } from 'lucide-react'
 import { useState,type ReactNode } from 'react'
@@ -96,25 +96,13 @@ type Choices = {
   options: {value: string; label: string}[]
   onToggle: (value: string) => void
   expanded?: boolean
-  placeholder?: string
-  action?: ReactNode
   children?: ReactNode
 }
 
-function Options({legend, options, values, onToggle, placeholder, action, children}: Choices) {
-  const [query, setQuery] = useState('')
-  const term = query.trim().normalize('NFKC').toLowerCase()
-  const visible = options.filter(({label, value}) => [label, value].some(text => text.normalize('NFKC').toLowerCase().includes(term)))
+function Options({options, values, onToggle, children}: Choices) {
   return <>
-    {action}
-    {placeholder && options.length > 7 && <label className={sheet.filterFind}>
-      <Search size={14} aria-hidden/>
-      <input type="search" value={query} onChange={event => setQuery(event.target.value)}
-        placeholder={placeholder} aria-label={copy(`Search ${legend.toLowerCase()} options`, `搜索${legend}选项`)}/>
-    </label>}
-    {visible.map(({value, label}) => <FilterCheck key={value} checked={values.includes(value)}
+    {options.map(({value, label}) => <FilterCheck key={value} checked={values.includes(value)}
       onChange={() => onToggle(value)}>{label}</FilterCheck>)}
-    {!visible.length && <span className={sheet.help} role="status">{copy('No matches', '没有匹配项')}</span>}
     {children}
   </>
 }

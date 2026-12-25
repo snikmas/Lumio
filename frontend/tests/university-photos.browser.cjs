@@ -2,7 +2,7 @@ const assert = require('node:assert/strict')
 const {test} = require('node:test')
 const {chromium} = require('playwright')
 const {institution, degree, second, award, checkedAt, workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
-const {universityMedia, universityPhotoCredits} = require('../lib/university-media.ts')
+const {universityMedia} = require('../lib/university-media.ts')
 
 // API calls are intercepted; campus images are existing public local assets.
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
@@ -123,17 +123,6 @@ async function assertFullBleed(frame) {
   assert(Math.abs(bounds.left) <= 1 && Math.abs(bounds.top) <= 1, JSON.stringify(bounds))
 }
 
-async function assertCredit(page) {
-  await page.getByRole('button', {name: '图片署名', exact: true}).click()
-  const credit = page.getByRole('dialog', {name: '图片署名'})
-  assert.equal(await credit.getByRole('listitem').count(), universityPhotoCredits.length)
-  const entry = credit.getByRole('listitem').filter({hasText: campus.name}).filter({hasText: media.credit})
-  assert.equal(await entry.getByRole('link', {name: media.credit, exact: true}).getAttribute('href'), media.creatorUrl || media.sourceUrl)
-  assert.equal(await entry.getByRole('link', {name: media.license, exact: true}).getAttribute('href'), media.licenseUrl)
-  assert((await entry.getByRole('link').evaluateAll(links => links.map(link => link.href))).includes(media.sourceUrl))
-  await credit.getByRole('button', {name: '关闭', exact: true}).click()
-}
-
 test('photo-led cards and school detail keep photo credits and programme actions reachable', options, async () => {
   await withPhotos(async (page, university) => {
     const card = page.locator(cardSelector)
@@ -143,26 +132,25 @@ test('photo-led cards and school detail keep photo credits and programme actions
     assert.equal(await image.getAttribute('alt'), '')
     assert(Math.abs((await image.boundingBox()).width - (await card.boundingBox()).width) < 3)
     assert.equal(await card.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
-    await assertCredit(page)
+    assert.equal(await page.getByRole('button',{name:'图片署名'}).count(),0)
     const search = page.getByRole('textbox', {name: '搜索大学、项目或城市'})
     await search.fill('Tidal Engineering')
     await card.getByText(degree.name, {exact: false}).waitFor()
-    assert.equal(await page.locator('.university-profile').count(), 0, 'Credit disclosure must not open the university')
+    assert.equal(await page.locator('.university-profile').count(), 0, 'Main search must not open the university')
     const open = card.locator('[data-university-title]')
     await open.focus()
     await open.press('Enter')
     const profile = page.locator('.university-profile')
     await profile.getByRole('heading', {name: university.name_zh, exact: true}).waitFor()
     await assertFullBleed(profile.locator('.university-visual').locator('..'))
-    const cover = profile.locator('summary').filter({hasText:'图片署名'})
-    await cover.press('Enter')
-    const attribution = cover.locator('..')
+    assert.equal(await profile.locator('summary').filter({hasText:/图片署名|学校概况、照片与来源/}).count(),0)
+    await profile.getByRole('button',{name:'学校信息',exact:true}).press('Enter')
+    const attribution = profile.getByRole('dialog').locator('footer')
     assert.equal(await attribution.getByRole('link', {name:media.credit, exact:true}).getAttribute('href'), media.creatorUrl)
     assert.equal(await attribution.getByRole('link', {name:media.license, exact:true}).getAttribute('href'), media.licenseUrl)
     assert((await attribution.getByRole('link').evaluateAll(links => links.map(link => link.href))).includes(media.sourceUrl))
-    await cover.press('Enter')
-    await profile.locator('summary').filter({hasText:'学校概况、照片与来源'}).press('Enter')
     await profile.getByRole('link', {name: '官方课程信息', exact: true}).waitFor()
+    await page.keyboard.press('Escape')
     await profile.getByRole('button', {name:'查看项目', exact:true}).click()
     const title = page.getByRole('region', {name: '匹配项目', exact: true}).getByRole('button', {name: degree.name, exact: true})
     await title.click()
@@ -269,7 +257,7 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     assert.equal(await awardSearch.inputValue(), 'Independent')
     assert.equal(await jointTitle.count(), 0)
     assert.equal(await page.locator(cardSelector).count(), 0)
-    assert.equal(await page.getByRole('button', {name: '图片署名', exact: true}).count(), 1)
+    assert.equal(await page.getByRole('button', {name: '图片署名', exact: true}).count(), 0)
     await exploreTab(page,'大学').click()
     assert.equal(await search.inputValue(), 'Tidal')
     await match.waitFor()

@@ -52,7 +52,7 @@ import { UniversityScholarshipDirectory } from './university-scholarship-directo
 
 import {ProgrammeDirectoryView, useProgrammeDirectory} from './university-programme-directory'
 import {
-  CampusAdmissions, CampusCosts, CampusHero, CampusOverview, CampusTabs, CoverCredit, featuredProgramme,
+  CampusAdmissions, CampusCosts, CampusHero, CampusOverview, CampusTabs, featuredProgramme,
   type CampusTab,
 } from './campus-profile'
 import campus from './campus-profile.module.css'
@@ -97,7 +97,6 @@ export function Discovery({tabs, workspace, onPrepare, onAsk, onOpenAssistant, o
   const query = universityTab ? view.query : view.scholarshipQuery
   const degreeList = view.degree ? view.degree.split(',').filter(value => ['bachelor', 'master', 'phd', 'other'].includes(value)) : []
   const countryList = view.country ? view.country.split(',').filter(Boolean) : []
-  const languageList = view.language ? view.language.toLowerCase().split(',').filter(Boolean) : []
   const pageLimit = view.limit
   const filters = new URLSearchParams({tab: view.tab,
     offset: String(universityTab ? 0 : view.offset), limit: String(universityTab ? 100 : pageLimit)})
@@ -125,7 +124,7 @@ export function Discovery({tabs, workspace, onPrepare, onAsk, onOpenAssistant, o
   if (countryList.length) filters.set('country', countryList.join(','))
   if (universityTab && degreeList.length) filters.set('degree', degreeList.join(','))
   if (universityTab && view.subject) filters.set('subject', view.subject)
-  if (universityTab && languageList.length) filters.set('language', languageList.join(','))
+  if (universityTab && view.assistantLanguage) filters.set('language', view.assistantLanguage)
   if (!universityTab) new URLSearchParams(awardParams).forEach((value, key) => filters.set(key, value))
   const params = filters.toString()
   const readResults = useCallback(async () => ({
@@ -268,7 +267,6 @@ export function Discovery({tabs, workspace, onPrepare, onAsk, onOpenAssistant, o
         </>}
     </div>
     </SourceBookmarks>
-    {!campusPage && (!listVisible || (page?.total ?? 0) > 0) && <PhotoCredits/>}
   </div>
 }
 
@@ -581,12 +579,35 @@ export function UniversityDetail({university, model, matching, fromSaved = false
     <UniversityContent universityId={university.university_id} fallbackHero={<UniversityVisual key={university.university_id} university={university} eager/>} directoryGaps={university.gaps}>{content =>
     <section className={`university-profile ${styles.universityProfile} ${campus.profile}`}>
       <CampusHero university={university} location={universityLocation(university)} name={name}
-        model={model} fromSaved={fromSaved} content={content}/>
+        model={model} fromSaved={fromSaved} content={content}>
+        <div className={styles.campusSummary}>
+          <div className={styles.campusNote}>
+            {name !== university.name && <details className="academic-originals"><summary>{t("查看外文名称")}</summary><p>{university.name}</p></details>}
+            {university.coverage_status === 'institution_directory' && <>
+              {Boolean(university.designations?.length) && <p className={styles.campusDesignation}>
+                {university.designations?.map(value => copy(`Project ${value}`, `${value} 工程`)).join(' · ')} · {copy('Historical designation', '历史建设项目')}
+              </p>}
+              <p>{university.coverage_note}</p>
+              {content.directoryGaps}
+            </>}
+            <div className={styles.campusLinks}>
+              {university.official_url && <a href={university.official_url} target="_blank" rel="noreferrer">{copy('University website', '大学官网')} <ExternalLink aria-hidden size={13}/></a>}
+              {university.evidence?.length ? <details className={styles.campusSources}><summary>{copy('Institution sources', '院校来源')}</summary>
+                {university.evidence.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}
+              </details> : null}
+            </div>
+            {links.length > 0 && <div className={styles.campusResourceLinks}>
+              {links.map(({url, label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={13}/></a>)}
+            </div>}
+          </div>
+        </div>
+        {content.details}
+      </CampusHero>
       <div className={campus.body}>
         <CampusTabs section={section} change={switchSection}/>
         {content.status}
         <div id="campus-overview" hidden={section !== 'overview'}>
-          <CampusOverview content={content} university={university} course={course}
+          <CampusOverview course={course}
             open={model.navigation.openOpportunity} change={switchSection}
             failed={matching?.error ?? directory.error}
             loading={matching ? !matching.listing : directory.loading}/>
@@ -608,32 +629,6 @@ export function UniversityDetail({university, model, matching, fromSaved = false
           <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>
         </div>}
         {catalogue}
-        <details className={styles.universityAbout}>
-          <summary>{copy('About the university, photos and sources', '学校概况、照片与来源')}</summary>
-          <div className={styles.campusSummary}>
-            <div className={styles.campusNote}>
-              {name !== university.name && <details className="academic-originals"><summary>{t("查看外文名称")}</summary><p>{university.name}</p></details>}
-              {university.coverage_status === 'institution_directory' && <>
-                {Boolean(university.designations?.length) && <p className={styles.campusDesignation}>
-                  {university.designations?.map(value => copy(`Project ${value}`, `${value} 工程`)).join(' · ')} · {copy('Historical designation', '历史建设项目')}
-                </p>}
-                <p>{university.coverage_note}</p>
-                {content.directoryGaps}
-              </>}
-              <div className={styles.campusLinks}>
-                {university.official_url && <a href={university.official_url} target="_blank" rel="noreferrer">{copy('University website', '大学官网')} <ExternalLink aria-hidden size={13}/></a>}
-                {university.evidence?.length ? <details className={styles.campusSources}><summary>{copy('Institution sources', '院校来源')}</summary>
-                  {university.evidence.map(source => <p key={source.evidence_id}><a href={source.url} target="_blank" rel="noreferrer">{source.excerpt}</a></p>)}
-                </details> : null}
-              </div>
-              {links.length > 0 && <div className={styles.campusResourceLinks}>
-                {links.map(({url, label}) => <a key={url} href={url} target="_blank" rel="noreferrer">{label} <ExternalLink aria-hidden size={13}/></a>)}
-              </div>}
-            </div>
-          </div>
-          {content.details}
-        </details>
-        <CoverCredit university={university}/>
       </div>
     </section>
     }</UniversityContent>

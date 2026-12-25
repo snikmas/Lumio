@@ -82,16 +82,14 @@ test('failed progress read is unknown rather than empty and explicit retry resto
   },{fixture})
 })
 
-test('fresh Home discovery opens the destination map without creating an application',options,async () => withReviewFixture(async (page,{requests}) => {
+test('fresh Home discovery filters destinations without creating an application',options,async () => withReviewFixture(async (page,{requests}) => {
   const browse = button(nav(page),'Explore')
   await browse.waitFor()
   await browse.press('Enter')
   await page.getByRole('heading',{name:'Universities',exact:true}).waitFor()
   await page.locator('#university-filters summary').filter({hasText:'Destination'}).click()
-  await button(page,'Open map').click()
-  const map = page.getByRole('dialog',{name:'Study destinations map',exact:true})
-  await button(map,'Canada').press('Enter')
-  await map.waitFor({state:'hidden'})
+  assert.equal(await button(page,'Open map').count(),0)
+  await page.getByRole('checkbox',{name:'Canada',exact:true}).check()
   await button(page,'Remove filter Canada').waitFor()
   assert.ok(await page.getByRole('checkbox',{name:'Canada',exact:true}).isChecked())
   assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])

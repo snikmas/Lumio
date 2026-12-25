@@ -457,7 +457,7 @@ export function PenScholarships({tabs,onFilters,items,entries,total,amountCount,
       : copy('Unclear levels stay visible until you select a level.', '未选择层次时，层次待核实的奖学金也会显示。')}</p>
     </ShelfChoice>
 
-    <ShelfChoice legend={copy('Destination', '目的国家')} values={countryValues} placeholder={copy('Find a destination', '查找目的地')}
+    <ShelfChoice legend={copy('Destination', '目的国家')} values={countryValues}
       options={countryOptions.map(country => ({value: country, label: countryLabel(country)}))}
       onToggle={value => setCountry(withValue(value, countryValues))}/>
 

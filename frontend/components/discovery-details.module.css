@@ -326,6 +326,3 @@
   margin-block: 12px;
   background: var(--card);
 }
-.universityAbout { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 14px; }
-.universityAbout > summary { cursor: pointer; color: var(--olive-deep); font: 500 16px/1.5 var(--ui); }
-.universityAbout > summary:focus-visible { outline: 2px solid var(--olive); outline-offset: 4px; }

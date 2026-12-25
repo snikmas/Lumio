@@ -15,7 +15,7 @@ import {
   subjectChoices, universityCards, universityDeadline, type UniversityFilters,
 } from '@/lib/explore-university-filters'
 import { type ProfileIntent } from '@/lib/profile-intent'
-import { lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
+import { useEffect,useMemo,useRef,useState,type ReactNode } from 'react'
 import {useFundingDraft} from './funding-draft'
 import {FundingPlanner} from './funding-planner'
 import sheet from './explore-shelf.module.css'
@@ -24,8 +24,6 @@ import {ExploreFrame} from './pen-explore-frame'
 import {hasScholarships, UniversityResultCard} from './pen-explore-university-card'
 import {catalogueText, intakeLabel} from '@/lib/catalogue-display'
 import {FilterCheck, FilterGroup, Pager, ResultsHeading, ShelfChoice, copy, listOf, withValue} from './pen-explore-controls'
-
-const DestinationMap = lazy(() => import('./explore-destination-map'))
 
 export function PenUniversities({tabs,matches,searchParams,entries,view,update,countries,facets,onOpenUniversity,onOpenProgramme,onAsk,renderBookmark,onBookmarkChange,loading,updating,error,onRetry,pagination,intent}:{
   tabs?: ReactNode
@@ -36,7 +34,7 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
   view: CatalogueViewState
   update: (patch: Partial<CatalogueViewState>) => void
   countries: string[]
-  facets?: {degrees: string[]; subjects: string[]; languages?: string[]}
+  facets?: {degrees: string[]; subjects: string[]}
   onOpenUniversity: (id: string, opener: HTMLElement | null, filters: UniversityFilters) => void
   onOpenProgramme?: (id: string, opener: HTMLElement) => void
   onAsk?: () => void
@@ -65,8 +63,6 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
   const [maxTuition, setMaxTuition] = useState<number | null>(null)
   const [order, setSort] = useState<UniversityFilters['sort']>('match')
   const [tuitionFilter, setTuitionFilter] = useState(false)
-  const [mapOpen, setMapOpen] = useState(false)
-  const mapButton = useRef<HTMLButtonElement>(null)
   const [cities, setCities] = useState<string[]>([])
   const [scholarships, setScholarships] = useState(false)
   const [storageUnavailable, setStorageUnavailable] = useState(false)
@@ -99,16 +95,14 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
   const degreeValues = listOf(view.degree)
   const countryValues = listOf(view.country)
   const subjectValues = subjectChoices(view.subject, facets?.subjects ?? [])
-  const languageValues = listOf(view.language)
+  const assistantLanguages = listOf(view.assistantLanguage)
   const intakeValues = listOf(view.intake)
   const setDegree = (next: string[]) => update({degree: next.join(','), offset: 0, scrollY: 0})
-  function closeMap() {
-    setMapOpen(false)
-    requestAnimationFrame(() => mapButton.current?.focus({preventScroll:true}))
-  }
   const setCountry = (next: string[]) => update({country: next.join(','), offset: 0, scrollY: 0})
   const setSubject = (next: string[]) => update({subject: next.join('|'), offset: 0, scrollY: 0})
-  const setLanguage = (next: string[]) => update({language: next.join(','), offset: 0, scrollY: 0})
+  const removeAssistantLanguage = (value: string) => update({
+    assistantLanguage: assistantLanguages.filter(language => language !== value).join(','), offset: 0, scrollY: 0,
+  })
   const setIntake = (next: string[]) => update({intake: next.join(','), offset: 0, scrollY: 0})
   const setPageSize = (limit: number) => update({limit, offset: 0, scrollY: 0})
 
@@ -145,19 +139,16 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
     {value: 'phd', label: degreeLabels.phd},
     ...(facets?.degrees?.includes('other') ? [{value: 'other', label: copy('Other', '其他')}] : []),
   ]
-  const languageOptions = Array.from(new Set([...(facets?.languages ?? []), ...languageValues]))
-    .map(value => ({value, label: teachingLanguageLabel(value)}))
-
   const advancedCount = intakeValues.length + (maxTuition !== null ? 1 : 0) + (closing ? 1 : 0) + (withinBudget ? 1 : 0)
   const filterCount = cities.length + Number(scholarships) + degreeValues.length + countryValues.length + subjectValues.length
-    + languageValues.length + advancedCount
+    + assistantLanguages.length + advancedCount
   const cleared = filterCount === 0 && !view.query
   const activeFilters = [
     ...cities.map(value => ({label: catalogueText(value), remove: () => setCity(value)})),
     ...degreeValues.map(value => ({label: degreeLabels[value] || value, remove: () => setDegree(withValue(value,degreeValues))})),
     ...countryValues.map(value => ({label: countryLabel(value), remove: () => setCountry(withValue(value,countryValues))})),
     ...subjectValues.map(value => ({label: subjectLabel(value), remove: () => setSubject(withValue(value,subjectValues))})),
-    ...languageValues.map(value => ({label: teachingLanguageLabel(value), remove: () => setLanguage(withValue(value,languageValues))})),
+    ...assistantLanguages.map(value => ({label: teachingLanguageLabel(value), remove: () => removeAssistantLanguage(value)})),
     ...intakeValues.map(value => ({label: value, remove: () => setIntake(withValue(value,intakeValues))})),
   ]
   if (scholarships) activeFilters.push({label: fundingLabel, remove: toggleFunding})
@@ -178,13 +169,13 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
   }, [intent])
   useEffect(() => {
     if (!intent || dismissed.current || loading) return
-    if (view.degree || view.country || view.subject || view.language || view.query || view.intake || maxTuition !== null || closing) return
+    if (view.degree || view.country || view.subject || view.assistantLanguage || view.query || view.intake || maxTuition !== null || closing) return
     if (intent.degree || intent.country) {
       update({...(intent.degree ? {degree: intent.degree} : {}),
         ...(intent.country ? {country: intent.countries?.join(',') || intent.country} : {}),
-        ...(intent.chineseTaught ? {language: 'chinese'} : {}), offset: 0, scrollY: 0})
+        offset: 0, scrollY: 0})
     }
-  }, [intent, loading, view.degree, view.country, view.subject, view.language, view.query, view.intake, maxTuition, closing, update])
+  }, [intent, loading, view.degree, view.country, view.subject, view.assistantLanguage, view.query, view.intake, maxTuition, closing, update])
 
   function clear() {
     dismissed.current = true
@@ -200,7 +191,7 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
     setMaxTuition(null)
     setClosing(0)
     setTuitionFilter(false)
-    update({subject: '', degree: '', country: '', language: '', query: '', intake: '', offset: 0, scrollY: 0})
+    update({subject: '', degree: '', country: '', assistantLanguage: '', query: '', intake: '', offset: 0, scrollY: 0})
   }
 
   const totalLabel = shownTotal.toLocaleString()
@@ -221,26 +212,12 @@ export function PenUniversities({tabs,matches,searchParams,entries,view,update,c
     <ShelfChoice legend={copy('Degree', '学位')} values={degreeValues} options={degreeOptions} expanded
       onToggle={value => setDegree(withValue(value, degreeValues))}/>
     {subjectOptions.length > 0 && <ShelfChoice legend={copy('Subject', '专业方向')} values={subjectValues}
-      options={subjectOptions} placeholder={copy('Find a subject', '查找专业方向')}
+      options={subjectOptions}
       onToggle={value => setSubject(withValue(value, subjectValues))}/>}
-    <ShelfChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions} placeholder={copy('Find a destination', '查找目的地')}
-      action={countries.length > 0 ? <button ref={mapButton} type="button" className={sheet.mapButton} aria-haspopup="dialog"
-        onClick={() => setMapOpen(true)}>{copy('Open map', '打开地图')}</button> : null}
+    <ShelfChoice legend={copy('Destination', '国家或地区')} values={countryValues} options={countryOptions}
       onToggle={value => setCountry(withValue(value, countryValues))}/>
-
-    {mapOpen&&<Suspense fallback={<p role="status">{copy('Loading map…','加载地图中…')}</p>}>
-      <DestinationMap countries={countries} country={countryValues.length===1?countryValues[0]:''}
-        onClose={closeMap} onSelect={value=>{setCountry(Array.from(new Set([...countryValues,value])));closeMap()}}/>
-    </Suspense>}
-
     {cityOptions.length > 0 && <ShelfChoice legend={copy('City', '城市')} values={cities}
-      options={cityOptions} placeholder={copy('Find a city', '查找城市')} onToggle={setCity}/>}
-    {languageOptions.length > 0 && <ShelfChoice legend={copy('Teaching language', '授课语言')}
-      values={languageValues} options={languageOptions} placeholder={copy('Find a language', '查找语言')}
-      onToggle={value => setLanguage(withValue(value, languageValues))}>
-      <p className={sheet.help}>{copy('This filter excludes programmes with no listed language.',
-        '筛选后不显示未注明授课语言的项目。')}</p>
-    </ShelfChoice>}
+      options={cityOptions} onToggle={setCity}/>}
     {intakeOptions.length > 0 && <ShelfChoice legend={copy('Intake', '入学时间')} values={intakeValues}
       options={intakeOptions.map(value => ({value, label: value}))}
       onToggle={value => setIntake(withValue(value, intakeValues))}/>}

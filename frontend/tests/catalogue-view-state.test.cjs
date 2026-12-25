@@ -40,13 +40,36 @@ test('Explore and Saved retain independent filters, selections and return positi
 })
 
 test('legacy shared filters restore to Explore while Saved starts independently', () => {
-  const storage = sessionStorage([['jingdong-discovery-filters', JSON.stringify({query: 'old query', group: false})]])
+  const storage = sessionStorage([['jingdong-discovery-filters', JSON.stringify({query: 'old query', group: false, language: 'chinese'})]])
   const explore = createCatalogueViewStore('explore', () => storage)
   const saved = createCatalogueViewStore('saved', () => storage)
   assert.equal(explore.getServerSnapshot().query, '')
   assert.equal(explore.getSnapshot().query, 'old query')
   assert.equal(explore.getSnapshot().group, false)
+  assert.equal('language' in explore.getSnapshot(), false)
   assert.equal(saved.getSnapshot().query, '')
+})
+
+test('stored teaching-language selections are discarded while other Explore filters survive', () => {
+  const storage = sessionStorage([['lumio-catalogue-view:explore', JSON.stringify({
+    language: 'english,chinese', query: 'Engineering', country: 'Canada', degree: 'master', subject: 'Computing', intake: '2027',
+  })]])
+  const explore = createCatalogueViewStore('explore', () => storage)
+  assert.deepEqual(explore.getSnapshot(), {...explore.getServerSnapshot(),
+    query: 'Engineering', country: 'Canada', degree: 'master', subject: 'Computing', intake: '2027'})
+  explore.update({query: 'Design'})
+  assert.equal('language' in JSON.parse(storage.getItem('lumio-catalogue-view:explore')), false)
+})
+
+test('explicit Wren language constraints restore under their own field', () => {
+  const storage = sessionStorage([['lumio-catalogue-view:explore', JSON.stringify({
+    language: 'chinese', assistantLanguage: 'english', subject: 'Computing',
+  })]])
+  const explore = createCatalogueViewStore('explore', () => storage)
+  assert.equal(explore.getSnapshot().assistantLanguage, 'english')
+  assert.equal('language' in explore.getSnapshot(), false)
+  explore.update({assistantLanguage: ''})
+  assert.equal(createCatalogueViewStore('explore', () => storage).getSnapshot().assistantLanguage, '')
 })
 
 test('Home opens a fresh university list and preserves the award query and Saved details', t => {

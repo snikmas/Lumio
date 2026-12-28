@@ -5,7 +5,8 @@ from uuid import uuid4
 
 from deadline_notification_fixtures import NOW, save_application
 from test_browser_workspace import runtime
-from test_portal_pilot import pilot as pilot, report
+from test_portal_pilot import pilot as pilot
+from test_portal_pilot import report
 from test_portal_pilot_progress import prepared_handoff
 
 from study_abroad.application.browser import BrowserWorkspace

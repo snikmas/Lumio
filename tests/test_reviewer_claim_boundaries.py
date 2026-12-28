@@ -1,7 +1,8 @@
 """Profile narratives and alternative source branches share the evidence boundary."""
 
 import pytest
-from test_assessments import run, setup
+from test_assessments import run
+from test_assessments import setup as setup
 from test_eligibility_comparison import inspection
 
 from study_abroad.application.eligibility_criteria import ApplicantEligibilityFacts

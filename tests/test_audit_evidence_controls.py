@@ -5,10 +5,12 @@ import re
 
 import pytest
 from langchain_core.messages import HumanMessage, ToolMessage
-from test_assessments import run, setup
+from test_assessments import run
+from test_assessments import setup as setup
 from test_eligibility_comparison import inspection, prepared_runtime
 from test_inspection_assessment import AWARD, service, terms
-from test_saved_preparation import ATTACH, REFRESH, arguments, prepared
+from test_saved_preparation import ATTACH, REFRESH, arguments
+from test_saved_preparation import prepared as prepared
 
 from study_abroad.agent.answer_citations import answer_citations
 from study_abroad.agent.chat_context import project_context
@@ -262,8 +264,8 @@ def test_negated_outcome_guarantee_is_valid_advice(setup, disclaimer):
 def test_directory_tools_retain_exact_listing_links_for_final_answers(
     tmp_path, monkeypatch, question
 ):
-    from test_directory_tools import synthetic_directory
     from test_catalogue_memory_tools import send
+    from test_directory_tools import synthetic_directory
 
     runtime, _, profile, directory = synthetic_directory(monkeypatch, tmp_path)
     chat = runtime.create()["session_id"]

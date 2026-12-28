@@ -5,7 +5,7 @@
 
 # next.js
 /.next/
-/.next-qa*/
+/.next-*/
 /out/
 
 # production
@@ -26,6 +26,3 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
-# Isolated redesign verification output
-/.next-redesign*/

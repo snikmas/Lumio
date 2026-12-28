@@ -18,7 +18,6 @@ reports/
 *.org
 README
 README.*
-!/README.rst
 readme
 readme.*
 TODO
@@ -33,6 +32,16 @@ ROADMAP
 ROADMAP.*
 roadmap
 roadmap.*
+
+# Only these public docs belong in the repository.
+!/README.md
+!/docs/
+/docs/*
+!/docs/guide.rst
+!/docs/README.zh-CN.md
+!/docs/research-jobs.md
+!/docs/funding-en.png
+!/docs/funding-zh.png
 
 # Secrets and local machine settings
 .env
@@ -67,6 +76,10 @@ __pycache__/
 htmlcov/
 
 # Runtime state and applicant material
+/judge-demo/
+/judge-demo-backup.zip
+/judge-restored/
+/my-applications/
 /data/
 /logs/
 /backups/

@@ -1,6 +1,6 @@
 # Run programme research in a local worker
 
-Use one local Linux workspace and Python 3.12. Install the locked dependencies with `uv sync --locked` before these commands. Run commands from the repository root. See the [public demo guide](../README.rst) for the browser setup and backup prerequisites.
+Use one local Linux workspace and Python 3.12. Install the locked dependencies with `uv sync --locked` before these commands. Run commands from the repository root. See the [setup and operations guide](guide.rst) for browser setup and backups.
 
 ## Enqueue an offline fixture job
 

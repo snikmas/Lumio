@@ -3,7 +3,7 @@
 import * as responses from '@/lib/response-schemas'
 
 import type {ChapterId} from './guide-chapters'
-import {ArrowRight,BookOpen,CalendarDays,Check,ChevronRight,Compass,FileText,FolderOpen,GraduationCap,NotebookPen,UserRound,Wallet,type LucideIcon} from 'lucide-react'
+import {ArrowRight,BookOpen,CalendarDays,Check,ChevronDown,ChevronRight,Compass,FileText,FolderOpen,GraduationCap,NotebookPen,UserRound,Wallet,type LucideIcon} from 'lucide-react'
 import CompanionArt from './companion-art'
 import {QuickTour,useQuickTour} from './first-visit-tour'
 import {useEffect,useRef,useState,type ReactNode} from 'react'
@@ -515,16 +515,15 @@ export default function PenHome({awaitingRecords,onGuide,onBudget,tourRequested,
         <div className={journey.applications.length>1||savedOptionCount>0?styles.journeyHead:'sr-only'}>
           <h2>{en?'Application progress':'申请进度'}</h2>
           <div className={styles.journeyMeta}>
-            {journey.applications.length>1?<label className={styles.activeApp}>
-              <select aria-label={en?'Active application':'当前申请'} aria-describedby="roadmap-target" value={activeApp?.application_id??''} onChange={event=>onSelectApplication(event.target.value)}>
+            {activeApp&&journey.applications.length>1?<div className={styles.activeApp}>
+              <p aria-hidden="true">{applicationLabel(activeApp.target,activeApp.application_kind,activeApp.scholarship_name)}</p>
+              <ChevronDown size={16} aria-hidden/>
+              <select aria-label={en?'Active application':'当前申请'} value={activeApp.application_id} onChange={event=>onSelectApplication(event.target.value)}>
                 {journey.applications.map(a=><option key={a.application_id} value={a.application_id}>{applicationLabel(a.target,a.application_kind,a.scholarship_name)}</option>)}
               </select>
-            </label>:savedOptionCount>0&&!overviewSavedFailed&&<p>{en?`${savedOptionCount} saved ${savedOptionCount===1?'option':'options'}`:`收藏共 ${savedOptionCount} 项`}</p>}
+            </div>:savedOptionCount>0&&!overviewSavedFailed&&<p>{en?`${savedOptionCount} saved ${savedOptionCount===1?'option':'options'}`:`收藏共 ${savedOptionCount} 项`}</p>}
           </div>
         </div>
-        {activeApp&&journey.applications.length>1&&<p id="roadmap-target" className={showingAction?'sr-only':styles.roadmapTarget}>
-          {applicationLabel(activeApp.target,activeApp.application_kind,activeApp.scholarship_name)}
-        </p>}
         {comparisonCount>0&&!opensSaved&&!comparisons.error&&<button type="button" className={styles.quiet} onClick={()=>onOpenSaved('all')}>
           {en?`Review saved comparisons · ${comparisonCount}`:`查看已保存的比较 · ${comparisonCount}`}
         </button>}

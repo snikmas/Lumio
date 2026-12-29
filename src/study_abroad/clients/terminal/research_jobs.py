@@ -9,7 +9,6 @@ import signal
 import threading
 from pathlib import Path
 from types import FrameType
-from typing import Literal
 
 from pydantic import TypeAdapter
 
@@ -23,6 +22,7 @@ from study_abroad.application.research_jobs import (
     ResearchConfiguration,
     ResearchJobs,
 )
+from study_abroad.infrastructure.providers.routes import PROVIDER_CHOICES, ProviderName
 
 
 def add_research_job_commands(
@@ -44,7 +44,7 @@ def add_research_job_commands(
     control.add_argument("--answer", help="Exact clarification answer; queues continuation")
     control.add_argument(
         "--provider",
-        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        choices=PROVIDER_CHOICES,
         default="fixture",
     )
     control.add_argument("--fixtures", type=Path)
@@ -63,7 +63,7 @@ def add_research_job_commands(
     )
     worker.add_argument(
         "--provider",
-        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        choices=PROVIDER_CHOICES,
         default="fixture",
         help="Execution mode (default: offline fixture); live jobs remain held until selected.",
     )
@@ -114,9 +114,9 @@ def run_research_jobs(args: argparse.Namespace) -> None:
     else:
         jobs = ResearchJobs(args.workspace, fixtures_dir=fixtures)
     if args.command == "research-worker":
-        active_provider = TypeAdapter(
-            Literal["fixture", "codex-subscription", "codex-subscription-sol", "deepseek"]
-        ).validate_python(getattr(args, "provider", None) or "fixture")
+        active_provider = TypeAdapter(ProviderName).validate_python(
+            getattr(args, "provider", None) or "fixture"
+        )
         active_fixtures = fixtures
         if active_provider == "fixture" and active_fixtures is None:
             active_fixtures = Path(__file__).resolve().parents[4].joinpath(*SHIPPED_FIXTURES)

@@ -35,6 +35,7 @@ from study_abroad.infrastructure.persistence.database import (
     initialize_database,
 )
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.providers.routes import PROVIDER_CHOICES
 from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 
 WORKFLOW_OPERATIONS = (
@@ -303,7 +304,7 @@ def main() -> None:
     workflow.add_argument("--fixtures", type=Path)
     workflow.add_argument(
         "--provider",
-        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        choices=PROVIDER_CHOICES,
         default="fixture",
     )
     workflow.add_argument("--search-provider", choices=("none", "deepseek"), default="none")
@@ -321,7 +322,7 @@ def main() -> None:
     agent_tool.add_argument("--action-id", help="Stable trusted ID for mutation replay")
     agent_tool.add_argument(
         "--provider",
-        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        choices=PROVIDER_CHOICES,
         default="fixture",
     )
     agent_tool.add_argument("--search-provider", choices=("none", "deepseek"), default="none")

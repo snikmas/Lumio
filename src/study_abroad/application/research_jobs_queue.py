@@ -30,6 +30,7 @@ from study_abroad.domain.json_data import JsonObject
 from study_abroad.domain.models import SourceMode
 from study_abroad.infrastructure.persistence.models import ResearchJobRow
 from study_abroad.infrastructure.persistence.preparation_workflows import PreparationTransaction
+from study_abroad.infrastructure.providers.routes import SUBSCRIPTION_ROUTES
 
 if TYPE_CHECKING:
     from study_abroad.application import research_jobs as _module
@@ -285,8 +286,7 @@ def _enqueue(
         expected_route = {
             "fixture": "fixture",
             "deepseek": "deepseek:deepseek-flash:high",
-            "codex-subscription": "codex-subscription:gpt-6-luna:high",
-            "codex-subscription-sol": "codex-subscription:gpt-6.1-sol:high",
+            **{provider: route for route, provider in SUBSCRIPTION_ROUTES.items()},
         }[configuration.provider]
         if info["route"] != expected_route:
             raise PreparationWorkflowError(

@@ -433,7 +433,13 @@ def main(argv: list[str] | None = None, *, project: Path | None = None) -> int:
     launch.add_argument("--workspace", type=Path, required=True)
     launch.add_argument(
         "--provider",
-        choices=("fixture", "codex-subscription-sol", "codex-subscription", "deepseek"),
+        choices=(
+            "fixture",
+            "codex-subscription-sol",
+            "codex-subscription",
+            "deepseek",
+            "codex-subscription-astra",
+        ),
         required=True,
     )
     launch.add_argument("--source-host", action="append")

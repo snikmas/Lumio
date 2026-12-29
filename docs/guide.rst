@@ -119,6 +119,12 @@ Open the printed local URL.
 
 	python3 scripts/lumio.py run --workspace ./my-applications --provider codex-subscription-sol --source-host www.southampton.ac.uk
 
+To use GPT-6.3 Astra with high reasoning, replace the provider above with
+``codex-subscription-astra``. In Wren, open **Model settings / 模型设置** to
+check the default for new chats. If you see only **Local demo / 本地样例**,
+the server is still running in offline mode. An existing chat keeps its
+original model. Start a new chat and review the consent prompt before sending.
+
 1. In **Explore / 探索**, open the university and programme. Check the degree, intake,
    fees and funding conditions. The catalogue shows when its sources were
    checked. **Saved / 收藏** bookmarks the entry.
@@ -217,7 +223,8 @@ display, help and advanced settings. Use Up/Down and Enter; Esc/Back returns to
 the parent. Current provider/model choices are marked and preselected. A plain
 numbered fallback supports redirected input and dumb terminals: Enter accepts
 the highlighted default, ``0`` cancels. ``NO_COLOR`` disables menu color.
-ChatGPT subscription supports GPT-6.1 Sol and GPT-6 Luna; DeepSeek supports Flash.
+The ChatGPT subscription options are GPT-6.3 Astra, GPT-6.1 Sol and GPT-6 Luna.
+DeepSeek offers Flash.
 Live models use high reasoning. Access is checked only when sending, using the
 existing Codex/OMP sign-ins; choosing a model does not mean it is connected.
 The terminal uses those existing sign-ins rather than asking you to enter

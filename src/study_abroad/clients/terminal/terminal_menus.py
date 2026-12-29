@@ -202,6 +202,7 @@ def select_route(self: Terminal, *, model_only: bool = False) -> None:
         "subscription": [
             ("GPT-6.1 Sol · High", "codex-subscription-sol"),
             ("GPT-6 Luna · High", "codex-subscription"),
+            ("GPT-6.3 Astra · High", "codex-subscription-astra"),
         ],
         "deepseek": [("DeepSeek Flash · High", "deepseek")],
         "fixture": [("Synthetic fixture model", "fixture")],

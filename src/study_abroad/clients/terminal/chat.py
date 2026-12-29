@@ -20,6 +20,7 @@ from study_abroad.clients.terminal.preparation_controls import run_preparation_c
 from study_abroad.clients.terminal.preparation_tasks import control, run_task_control
 from study_abroad.infrastructure.persistence.sessions import SessionStore
 from study_abroad.infrastructure.providers.errors import ProviderError
+from study_abroad.infrastructure.providers.routes import PROVIDER_CHOICES
 from study_abroad.infrastructure.tracing import LangSmithTracing
 
 HELP = (
@@ -42,7 +43,7 @@ def add_chat_commands(commands: argparse._SubParsersAction[argparse.ArgumentPars
     chat.add_argument("--workspace", type=Path, default=Path("data"))
     chat.add_argument(
         "--provider",
-        choices=("fixture", "codex-subscription", "codex-subscription-sol", "deepseek"),
+        choices=PROVIDER_CHOICES,
         required=True,
     )
     chat.add_argument("--fixtures-dir", type=Path)

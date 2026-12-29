@@ -1,11 +1,13 @@
 """Terminal route labels and command reference text."""
 
-from study_abroad.application.ai_settings import DEEPSEEK_ROUTE, SUBSCRIPTION_ROUTES
+from study_abroad.application.ai_settings import DEEPSEEK_ROUTE
+from study_abroad.infrastructure.providers.routes import SUBSCRIPTION_ROUTES
 
 ROUTES = {**SUBSCRIPTION_ROUTES, DEEPSEEK_ROUTE: "deepseek", "fixture": "fixture"}
 MODELS = {
     "codex-subscription-sol": "ChatGPT subscription · GPT-6.1 Sol · High",
     "codex-subscription": "ChatGPT subscription · GPT-6 Luna · High",
+    "codex-subscription-astra": "ChatGPT subscription · GPT-6.3 Astra · High",
     "deepseek": "DeepSeek · Flash · High",
     "fixture": "Offline demo · Synthetic model",
 }

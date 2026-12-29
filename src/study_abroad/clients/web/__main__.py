@@ -23,7 +23,13 @@ def main() -> None:
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument(
         "--provider",
-        choices=("fixture", "deepseek", "codex-subscription", "codex-subscription-sol"),
+        choices=(
+            "fixture",
+            "deepseek",
+            "codex-subscription",
+            "codex-subscription-sol",
+            "codex-subscription-astra",
+        ),
         default="codex-subscription-sol",
     )
     parser.add_argument("--fixtures-dir", type=Path)

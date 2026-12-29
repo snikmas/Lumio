@@ -8,6 +8,7 @@ from typing import Literal
 from study_abroad.application.runtime import open_workflow
 from study_abroad.application.tool_runtime import live_inspection_service
 from study_abroad.application.workflow import WorkflowService
+from study_abroad.infrastructure.providers.routes import SUBSCRIPTION_MODELS
 
 
 @contextmanager
@@ -25,7 +26,7 @@ def open_preparation_workflow(
     if provider == "fixture":
         if fixtures is None or source_hosts or search_provider != "none":
             raise ValueError("Fixture preparation requires only a fixture directory.")
-    elif provider in {"codex-subscription", "codex-subscription-sol", "deepseek"}:
+    elif provider in SUBSCRIPTION_MODELS or provider == "deepseek":
         if fixtures is not None or not source_hosts:
             raise ValueError("Live preparation requires source hosts without fixtures.")
         inspection = live_inspection_service(
@@ -36,7 +37,10 @@ def open_preparation_workflow(
             search_provider=search_provider,
         )
     else:
-        raise ValueError("Select fixture, codex-subscription, codex-subscription-sol or deepseek.")
+        raise ValueError(
+            "Select fixture, codex-subscription, codex-subscription-sol, "
+            "codex-subscription-astra or deepseek."
+        )
     with open_workflow(
         workspace, fixtures, fixture_outcome=fixture_outcome, inspection_service=inspection
     ) as service:

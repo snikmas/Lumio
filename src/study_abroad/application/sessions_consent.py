@@ -13,6 +13,7 @@ from study_abroad.application.session_views import (
 )
 from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.persistence.sessions import session_id
+from study_abroad.infrastructure.providers.routes import SUBSCRIPTION_ROUTES
 
 type ChatGraph = CompiledStateGraph[ChatState, None, ChatState, ChatState]
 
@@ -83,8 +84,7 @@ def transition_route(
         )
     live_routes = {
         "deepseek:deepseek-flash:high",
-        "codex-subscription:gpt-6-luna:high",
-        "codex-subscription:gpt-6.1-sol:high",
+        *SUBSCRIPTION_ROUTES,
     }
     with self.store.claim(identifier):
         info = self.store.get(identifier)

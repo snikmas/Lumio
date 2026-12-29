@@ -9,7 +9,13 @@ from pathlib import Path
 
 from study_abroad.infrastructure.private_files import private_directory, private_file
 
-PROVIDERS = ("codex-subscription-sol", "codex-subscription", "deepseek", "fixture")
+PROVIDERS = (
+    "codex-subscription-sol",
+    "codex-subscription",
+    "deepseek",
+    "fixture",
+    "codex-subscription-astra",
+)
 
 
 def xdg(name: str, fallback: str) -> Path:

@@ -34,7 +34,7 @@ export function restoreWorkspaceLayoutPreferences(raw:string|null):LayoutPrefere
 export function workspaceLayoutGeometry(viewport:number,preferences:Pick<LayoutPreferences,'assistant'|'navigation'|'compactNavigation'>) {
   const drawer=viewport<=960
   const sidebarWidth=drawer||preferences.compactNavigation?0:preferences.navigation
-  const maxAssistant=Math.max(ASSISTANT_MIN_WIDTH,Math.min(620,drawer?viewport-40:viewport-sidebarWidth-420))
+  const maxAssistant=Math.max(ASSISTANT_MIN_WIDTH,Math.min(620,viewport-sidebarWidth-420))
   return {drawer,sidebarWidth,maxAssistant,assistantWidth:viewport<=700?viewport:clamp(preferences.assistant,ASSISTANT_MIN_WIDTH,maxAssistant)}
 }
 

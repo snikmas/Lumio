@@ -42,6 +42,15 @@ type PhaseItem={label:string;hint?:string;state:'done'|'now'|'todo'|'locked'}
 
 const stopOrder:StopKey[]=['choose','profile','plan','write','funding','submit']
 
+const stopArt:Record<StopKey,{scene:string;position:string}>={
+  choose:{scene:'campus-walk',position:'12% 58%'},
+  profile:{scene:'workspace-reading-room',position:'40% 60%'},
+  plan:{scene:'workspace-riverwalk',position:'65% 55%'},
+  write:{scene:'workspace-reading-room',position:'100% 50%'},
+  funding:{scene:'campus-autumn-background',position:'75% 60%'},
+  submit:{scene:'workspace-quadrangle',position:'86% 62%'},
+}
+
 const checklistLabels:Record<StopKey,[string,string]>={
   choose:['Shortlist','候选'], profile:['Profile','资料'], plan:['Plan','规划'],
   write:['Writing','写作'], funding:['Funding','资助'], submit:['Submission','提交'],
@@ -546,13 +555,14 @@ export default function PenHome({tourRequested,onTourOpened,introduction,workspa
               const state=stateOf(index)
               const current=key===displayKey
               const title=en?stopTitle[key][0]:stopTitle[key][1]
-              return <li key={key} className={styles.stop} data-side={index%2===0?'right':'left'} data-state={state} aria-current={current?'step':undefined}>
+              return <li key={key} className={styles.stop} data-state={state} aria-current={current?'step':undefined}>
                 <button type="button" className={styles.stopSelect} aria-pressed={current} onClick={event=>{
                   selectedStopAnchor.current={element:event.currentTarget,top:event.currentTarget.getBoundingClientRect().top}
                   setPicked(picked===key?null:key);setChecklistOpen(true)
                 }}>
-                  <span className={styles.node} aria-hidden="true">
-                    {state==='done'?<Check size={14}/>:state==='active'?<i/>:`0${index+1}`}
+                  <span className={styles.scene} aria-hidden="true">
+                    <img src={`/illustrations/${stopArt[key].scene}.webp`} alt="" style={{objectPosition:stopArt[key].position}}/>
+                    <span className={styles.node}>{state==='done'?<Check size={14}/>:state==='active'?<i/>:`0${index+1}`}</span>
                   </span>
                   <span className={state==='untracked'?'sr-only':styles.kicker}>{stateLabel(state)}</span>
                   <span className={styles.stopTitle}>{title}</span>

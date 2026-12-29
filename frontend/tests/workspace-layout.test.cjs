@@ -41,9 +41,18 @@ test('malformed storage remains an observable error for the owning hook',()=>{
   assert.throws(()=>restoreWorkspaceLayoutPreferences('{broken'),SyntaxError)
 })
 
-test('drawer breakpoint keeps narrow content available and full mobile chat width',()=>{
+test('drawer breakpoint reserves destination space beside tablet chat and full mobile chat width',()=>{
   const preferences=restoreWorkspaceLayoutPreferences('{"assistant":620,"navigation":300}')
   assert.deepEqual(workspaceLayoutGeometry(961,preferences),{drawer:false,sidebarWidth:300,maxAssistant:260,assistantWidth:260})
-  assert.deepEqual(workspaceLayoutGeometry(960,preferences),{drawer:true,sidebarWidth:0,maxAssistant:620,assistantWidth:620})
-  assert.deepEqual(workspaceLayoutGeometry(390,preferences),{drawer:true,sidebarWidth:0,maxAssistant:350,assistantWidth:390})
+  assert.deepEqual(workspaceLayoutGeometry(960,preferences),{drawer:true,sidebarWidth:0,maxAssistant:540,assistantWidth:540})
+  assert.deepEqual(workspaceLayoutGeometry(390,preferences),{drawer:true,sidebarWidth:0,maxAssistant:260,assistantWidth:390})
+})
+
+test('tablet chat always leaves at least 420px for the destination',()=>{
+  const preferences=restoreWorkspaceLayoutPreferences('{"assistant":620}')
+  for(const width of [701,768,870,960]){
+    const geometry=workspaceLayoutGeometry(width,preferences)
+    assert.ok(width-geometry.assistantWidth>=420)
+    assert.equal(geometry.sidebarWidth,0)
+  }
 })

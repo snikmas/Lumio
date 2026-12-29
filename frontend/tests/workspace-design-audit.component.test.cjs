@@ -48,6 +48,9 @@ async function fixture(run, {lang='en',mode='home',width=390,touch=false,firstVi
         '/api/source-bookmarks/counts':{programme:0,scholarship:0},'/api/funding-comparisons/dates':[],
       }[url.pathname]
       if(data!==undefined)return route.fulfill({json:{ok:true,data}})
+      if(/^\/illustrations\/[a-z-]+\.webp$/.test(url.pathname)){
+        return route.fulfill({path:path.join(__dirname,'../public',url.pathname)})
+      }
       if(/\.(webp|png)$/.test(url.pathname))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+url.pathname)
     })
@@ -90,8 +93,18 @@ for(const lang of ['en','zh-CN']) {
       await page.getByText('First visit starters').waitFor()
       const route=page.getByRole('region',{name:lang==='en'?'Your route':'申请路线'})
       assert.equal(await route.getByRole('button').count(),6)
+      const artwork=route.locator('ol button img[alt=""]')
+      assert.equal(await artwork.count(),6)
+      assert.ok(await artwork.evaluateAll(async images=>{
+        await Promise.all(images.map(image=>image.decode()))
+        return images.every(image=>image.clientWidth>=44&&image.clientHeight>=44)
+      }))
       assert.doesNotMatch(await route.innerText(),lang==='en'?/0 saved|Nothing saved|missing|Start an application/:/已收藏 0|尚未收藏|还差|请先创建/)
       assert.equal(await page.getByRole('region',{name:lang==='en'?'Knowledge library':'资料库'}).count(),0)
+      await artwork.nth(4).click()
+      const funding=route.getByRole('button',{name:new RegExp(labels[lang].funding),pressed:true})
+      await funding.waitFor()
+      assert.equal(await funding.locator('img').count(),1)
     },{lang,firstVisit:true})
   })
 

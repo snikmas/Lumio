@@ -677,21 +677,26 @@ for(const language of ['en','zh-CN'])test(`Wren destinations keep chat and draft
     assert.equal(await panel.getAttribute('role'),'complementary')
     assert.equal(await main.getAttribute('inert'),null)
     assert.equal(await panel.locator('textarea').inputValue(),draft)
+    const resizeHandle=panel.locator('.assistant-resize-handle')
     if(width===870){
+      const originalWidth=await resizeHandle.getAttribute('aria-valuenow')
       await page.setViewportSize({width:390,height:900})
+      await resizeHandle.waitFor({state:'detached'})
       await page.waitForFunction(()=>document.querySelector('#agent-chat-panel').getBoundingClientRect().height<innerHeight*.6)
       assert.equal(await panel.getAttribute('aria-modal'),null)
       assert.equal(await main.getAttribute('inert'),null)
       await page.setViewportSize({width,height:900})
-      await page.waitForFunction(()=>document.querySelector('#workspace-main').getBoundingClientRect().right<=document.querySelector('#agent-chat-panel').getBoundingClientRect().left+1)
+      assert.equal(await resizeHandle.getAttribute('aria-valuenow'),originalWidth)
       assert.equal(await panel.locator('textarea').inputValue(),draft)
     }
-    const chat=await panel.boundingBox(),content=await main.boundingBox()
+    const {chat,content,heading}=await page.evaluate(()=>{
+      const rect=selector=>document.querySelector(selector).getBoundingClientRect().toJSON()
+      return {chat:rect('#agent-chat-panel'),content:rect('#workspace-main'),heading:rect('#settings-models')}
+    })
     if(width>700){
-      assert.ok(content.x+content.width<=chat.x+1,'Destination must end before chat starts')
+      assert.ok(content.right<=chat.left+1,`Destination ends at ${content.right}, chat starts at ${chat.left} at ${width}px`)
       assert.ok(content.width>=420,'Tablet destination must keep usable width')
     }else{
-      const heading=await page.locator('#settings-models').boundingBox()
       assert.ok(heading.y>=64&&heading.y+heading.height<=chat.y,'Model heading must be visible above chat below the toolbar')
       assert.ok(chat.y>=300&&chat.height>=300,'Both phone surfaces remain visible')
     }

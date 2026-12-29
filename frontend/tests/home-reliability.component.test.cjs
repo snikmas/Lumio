@@ -10,7 +10,7 @@ const bundle=browserBundle(`
   function App(){const journey=useHomeJourney(),[selected,setSelected]=React.useState(null),[tourRequested,requestTour]=React.useState(false)
     return React.createElement(React.Fragment,{},React.createElement('nav',{'aria-label':'Sidebar'},React.createElement('button',{onClick:()=>requestTour(true)},'Quick tour')),React.createElement(Home,{tourRequested,onTourOpened:()=>requestTour(false),introduction:window.introductionFixture?React.createElement('p',{},'First visit starters'):undefined,workspace:{connection:{mode:'fixture'},chat:null,recordsLoaded:true,documents:[],...window.library},journey,selectedApplicationId:selected,
       onSelectApplication:setSelected,onOpenAction:(...args)=>{window.opened.push(args);return true},
-      onNavigate:()=>true,onOpenDocuments:()=>{},onOpenSaved:kind=>{window.opened.push(kind);return true},onOpenFunding:()=>true,onAsk:()=>{}}))}
+      onNavigate:page=>{window.actions.push(['navigate',page]);return true},onOpenDocuments:id=>window.actions.push(['documents',id]),onOpenSaved:kind=>{window.opened.push(kind);return true},onOpenFunding:()=>{window.actions.push(['funding']);return true},onGuide:id=>window.actions.push(['guide',id]),onBudget:()=>window.actions.push(['budget']),onPlan:id=>{window.actions.push(['plan',id]);return true},onDeadline:id=>{window.actions.push(['deadline',id]);return true},onTracker:()=>window.actions.push(['tracker']),onAsk:()=>{}}))}
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `,path.join(__dirname,'home-reliability-entry.cjs'))
 const profile={version:1,documents:[],fields:{education:'',background:'',degree_goal:null,subject_goal:'',destinations:[],intake_goal:'',study_preferences:'',budget:null}}
@@ -42,7 +42,7 @@ async function inHome(run,{applications=[],plans=[],fail=[],hold=[],width=1440,s
       if(p.startsWith('/workspace/')||p.startsWith('/illustrations/')||p.startsWith('/ember/'))return route.fulfill({status:204,body:''})
       assert.fail('Unexpected request '+p)
     })
-    async function mount(library={}){await page.goto('https://home.example.invalid/');await page.evaluate(value=>{window.opened=[];window.introductionFixture=value.introduction;window.library=value.library},{introduction,library});await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
+    async function mount(library={}){await page.goto('https://home.example.invalid/');await page.evaluate(value=>{window.opened=[];window.actions=[];window.introductionFixture=value.introduction;window.library=value.library},{introduction,library});await page.addStyleTag({content:bundle.css});await page.addScriptTag({content:bundle.script});await page.getByRole('heading',{level:1}).waitFor()}
     await mount();await run({page,failed,gates,mount});assert.deepEqual(errors,[])
   }finally{for(const gate of gates.values())gate.release();await browser.close()}
 }
@@ -57,7 +57,7 @@ for(const [state,label] of Object.entries(states))test(`Home honestly presents $
     await row.getByRole('button',{name:/Submit and track/}).click();const checklist=page.getByRole('region',{name:'Current step checklist'})
     await checklist.getByRole('listitem').filter({hasText:label}).waitFor()
     if(state==='outcome_unknown')await checklist.getByText(/Check the official application record before retrying/).waitFor()
-    if(state==='institution_acknowledged')await checklist.getByText(/Lumio has not independently verified it/).waitFor()
+    if(state==='institution_acknowledged'){await checklist.getByText(/Lumio has not independently verified it/).waitFor();assert.equal(await page.getByRole('region',{name:'Application overview'}).getByText(label,{exact:true}).count(),1);assert.equal(await page.getByText(/0 institution receipts entered by applicant/).count(),0)}
   },{applications:[app]})
 })
 test('fixture receipt and missing submission never count as a real receipt across reload',{timeout:20000},async()=>{
@@ -65,7 +65,7 @@ test('fixture receipt and missing submission never count as a real receipt acros
   await inHome(async({page,mount})=>{for(let reload=0;reload<2;reload++){
     await page.getByText('Fixture · Institution receipt entered by applicant',{exact:false}).first().waitFor()
     assert.equal(await submitRow(page).getAttribute('data-state'),'active');await submitRow(page).getByRole('button',{name:/Submit and track/}).click()
-    await page.getByText(/0 institution receipts entered by applicant/).waitFor();if(!reload)await mount()
+    const checklist=page.getByRole('region',{name:'Current step checklist'});await checklist.getByRole('listitem').filter({hasText:'Fixture · Institution receipt entered by applicant'}).waitFor();assert.equal(await checklist.getByRole('listitem').first().getAttribute('data-state'),'now');assert.equal(await checklist.getByRole('img').count(),0);if(!reload)await mount()
   }},{applications:[app]})
   await inHome(async({page})=>{await page.getByRole('region',{name:'Application overview'}).getByText(/Not submitted/).waitFor()},{applications:[application({stage:'submit',submission:null})]})
 })
@@ -90,21 +90,21 @@ test('personal plan dates count without bookmarks; uncertain dates remain separa
   await inHome(async({page})=>{
     await page.getByText(/1 confirmed application deadline this week/).waitFor();const dates=page.getByRole('region',{name:'Application attention and dates'})
     await dates.getByText(/Confirmed application deadline · December 13.*12:00 \(Europe\/London\)/).waitFor();await dates.getByText(/Application date needs source review · December 14/).waitFor()
-    await page.getByText(/0 sourced catalogue dates this week/).waitFor();assert(!(await page.locator('body').innerText()).includes('No deadlines this week'))
+    assert.equal(await page.getByText(/0 sourced catalogue dates this week/).count(),0);assert(!(await page.locator('body').innerText()).includes('No deadlines this week'))
     await page.getByRole('heading',{name:'Check the plan source requirements',exact:true}).waitFor()
   },{applications:[app,other],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z',deadline_timezone:'Europe/London'}),plan(other,{deadline:'2026-12-14T12:00:00Z',deadline_source_needs_review:true})]})
 })
 test('loading and failed reads never imply no deadlines or no pending work; explicit retry recovers',{timeout:25000},async()=>{
   const app=application()
-  await inHome(async({page,gates})=>{await page.getByText(/Application deadlines are still loading/).waitFor();assert(!(await page.locator('body').innerText()).includes('No deadlines this week'));gates.get('/api/plan').release();await page.getByText(/1 confirmed application deadline this week/).waitFor()},{applications:[app],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z'})],hold:['/api/plan']})
-  await inHome(async({page,failed})=>{await page.getByRole('alert').getByText(/Could not load your application progress/).waitFor();await page.getByRole('heading',{name:'Your next step is unknown until progress can be read.',exact:true}).waitFor();failed.clear();await page.getByRole('button',{name:'Try again',exact:true}).click();await page.getByRole('combobox',{name:'Active application',exact:true}).waitFor()},{applications:[app,application({application_id:'second'})],fail:['/api/home/journey','/api/plan']})
-  await inHome(async({page})=>{await page.getByRole('alert').getByText(/Part of your workspace/).waitFor();await page.getByText(/Saved catalogue dates could not be read/).waitFor();await page.getByText(/Application deadlines could not be fully read/).waitFor()},{applications:[app],fail:['/api/saved','/api/plan']})
+  await inHome(async({page,gates})=>{const loading=page.getByRole('status',{name:'Loading roadmap',exact:true});await loading.waitFor();assert.equal(await loading.count(),1);assert.equal(await page.getByRole('region',{name:'Current step checklist'}).count(),0);assert.equal(await page.getByRole('region',{name:'Your route'}).count(),0);assert.doesNotMatch(await page.locator('body').innerText(),/No deadlines this week|No application deadlines|No pending work/);gates.get('/api/plan').release();await page.getByText(/1 confirmed application deadline this week/).waitFor()},{applications:[app],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z'})],hold:['/api/plan']})
+  await inHome(async({page,failed})=>{await page.getByRole('alert').getByText(/Could not load your application progress/).waitFor();assert.equal(await page.getByRole('alert').count(),1);assert.equal(await page.locator('#home-hero-title').count(),0);assert.equal(await page.getByRole('heading',{name:'Find your first programme',exact:true}).count(),0);failed.clear();await page.getByRole('button',{name:'Try again',exact:true}).click();await page.getByRole('combobox',{name:'Active application',exact:true}).waitFor()},{applications:[app,application({application_id:'second'})],fail:['/api/home/journey','/api/plan']})
+  await inHome(async({page})=>{await page.getByRole('alert').getByText(/Part of your workspace/).waitFor();assert.equal(await page.getByRole('alert').count(),1);assert.equal(await page.getByText(/Saved catalogue dates could not be read|Application deadlines could not be fully read/).count(),0);const checklist=page.getByRole('region',{name:'Current step checklist'});assert.equal(await checklist.getByRole('img').count(),0);await page.getByRole('button',{name:/Write statements/}).click();await checklist.getByRole('button',{name:'Open writing'}).waitFor();assert.equal(await page.getByRole('region',{name:'Application attention and dates'}).count(),0)},{applications:[app],fail:['/api/saved','/api/plan']})
 })
 test('Funding and Writing are explicitly unassessed instead of invented completion',{timeout:20000},async()=>{
   await inHome(async({page})=>{
-    for(const title of ['Funding','Write statements']){const row=page.getByRole('listitem').filter({has:page.locator('button').filter({hasText:title})});assert.equal(await row.getAttribute('data-state'),'untracked')}
+    for(const title of ['Funding','Write statements']){const row=page.getByRole('region',{name:'Your route'}).getByRole('listitem').filter({has:page.locator('button').filter({hasText:title})});assert.equal(await row.getAttribute('data-state'),'untracked')}
     await page.getByText('1 award saved',{exact:true}).waitFor()
-    const row=page.getByRole('listitem').filter({has:page.locator('button').filter({hasText:'Funding'})});await row.getByRole('button').click();await page.getByRole('region',{name:'Current step checklist'}).getByText('Not assessed',{exact:true}).waitFor()
+    const row=page.getByRole('region',{name:'Your route'}).getByRole('listitem').filter({has:page.locator('button').filter({hasText:'Funding'})});await row.getByRole('button').click();const checklist=page.getByRole('region',{name:'Current step checklist'});await checklist.getByRole('button',{name:'Browse funding',exact:true}).waitFor();assert.match(await row.getByRole('button').getAttribute('aria-pressed'),/true/);assert.equal(await checklist.getByRole('img').count(),0);assert.equal(await checklist.getByText(/\d+ of \d+/).count(),0);assert.equal(await checklist.locator('ul > li > button').count(),3);assert.match(await row.innerText(),/Not assessed here/)
   },{saved:[...F.workspaceFixture({bookmarks:[F.award]}).saved.values()]})
 })
 
@@ -112,7 +112,7 @@ test('changed plan versions and past deadline instants cannot appear as upcoming
   const app=application({tasks:[]}),other=application({application_id:'other',tasks:[]})
   await inHome(async({page})=>{
     await page.getByRole('heading',{name:'Review the changed application plan',exact:true}).waitFor()
-    await page.getByText(/0 confirmed application deadlines this week/).waitFor()
+    assert.equal(await page.getByText(/0 confirmed application deadlines this week/).count(),0)
     const dates=page.getByRole('region',{name:'Application attention and dates'})
     await dates.getByText(/Application date needs source review · December 13/).waitFor()
     await dates.getByText(/Confirmed application deadline · December 12.*00:00 \(UTC\).*Overdue/).waitFor()
@@ -120,13 +120,25 @@ test('changed plan versions and past deadline instants cannot appear as upcoming
 })
 
 test('a revised plan cannot send the applicant to an outdated requirement or mark a stale deadline done',async()=>{
-  const stale=application({tasks:[{kind:'requirement',requirement_id:'removed',text:'Provide the old certificate'}]})
+  const stale=application({
+    tasks:[{kind:'requirement',requirement_id:'removed',text:'Provide the old certificate'}],
+    requirements:[{requirement_id:'removed',text:'Provide the old certificate',complete:false}],
+  })
   const plans=[plan(stale,{version:stale.version+1,deadline:'2027-01-01T12:00:00Z'})]
   await inHome(async({page})=>{
     await page.getByText(/Application date needs source review/).waitFor()
     assert.equal(await page.locator('#home-hero-title').innerText(),'Review the changed application plan')
     await page.getByRole('button',{name:'Continue my application'}).click()
     await page.getByRole('region',{name:'Application overview'}).getByRole('listitem').getByRole('button').click()
+    assert.deepEqual(await page.evaluate(()=>window.opened),[[stale.application_id,undefined],[stale.application_id,undefined]])
+    await page.getByRole('region',{name:'Your route'}).getByRole('button',{name:/Plan applications/}).click()
+    const checklist=page.getByRole('region',{name:'Current step checklist'})
+    await checklist.getByRole('heading',{name:'Plan applications',exact:true}).waitFor()
+    assert.equal(await checklist.getByRole('listitem').count(),1)
+    assert.doesNotMatch(await checklist.innerText(),/Provide the old certificate/)
+    assert.equal(await checklist.getByRole('img').count(),0)
+    await checklist.getByRole('button',{name:'Review the changed application plan',exact:true}).press('Enter')
+    assert.deepEqual(await page.evaluate(()=>window.actions),[['plan',stale.application_id]])
     assert.deepEqual(await page.evaluate(()=>window.opened),[[stale.application_id,undefined],[stale.application_id,undefined]])
   },{applications:[stale],plans,width:320})
   await inHome(async({page})=>{
@@ -166,7 +178,7 @@ for (const lang of ['en','zh-CN']) test(`a workspace comparison alone restores t
   await inHome(async({page,mount})=>{
     for(let visit=0;visit<2;visit++){
       if(visit)await mount()
-      await page.getByText(en?'6 milestones · 1 saved':'6 个里程碑 · 已收藏 1 个',{exact:true}).waitFor()
+      await page.getByText(en?'1 saved option':'收藏共 1 项',{exact:true}).waitFor()
       assert.equal(await page.getByText('First visit starters').count(),0)
       await page.getByRole('button',{name:en?'Check comparison dates':'核对比较日期'}).click()
       const comparisonDates = page.getByRole('region',{name:en?'Saved comparison dates':'已保存的比较日期'})
@@ -190,21 +202,34 @@ test('Home counts research links without inventing verified dates or showing fir
     assert.doesNotMatch(await page.locator('body').innerText(),/Nothing saved yet|First visit starters/)
     failed.clear()
     await page.getByRole('button',{name:'Try again'}).click()
-    await page.getByText('6 milestones · 3 saved',{exact:true}).waitFor()
+    await page.getByText('3 saved options',{exact:true}).waitFor()
     await page.getByText('2 saved · 2 without a date',{exact:true}).waitFor()
     await page.getByText('1 award saved',{exact:true}).waitFor()
     assert.doesNotMatch(await page.locator('body').innerText(),/All saved programmes have verified deadlines/)
   },{sourceCounts:{programme:2,scholarship:1},introduction:true,fail:['/api/source-bookmarks/counts']})
 })
 
+for(const lang of ['en','zh-CN']) test('Writing actions survive an unrelated comparison error in '+lang,async()=>{
+  await inHome(async({page})=>{
+    await page.getByRole('alert').waitFor()
+    await page.getByRole('button',{name:lang==='en'?/Write statements/:/撰写文书/}).click()
+    const rows=page.locator('#roadmap-tasks li button')
+    assert.equal(await rows.count(),3)
+    for(const row of await rows.all()) await row.click()
+    assert.deepEqual(await page.evaluate(()=>window.actions),[
+      ['navigate','写作'],['navigate','文档'],['guide','writing'],
+    ])
+  },{lang,fail:['/api/funding-comparisons/dates']})
+})
+
 test('a failed comparison count never implies an empty workspace and retry restores the correct total',async()=>{
   const saved=[...F.workspaceFixture({bookmarks:[F.award]}).saved.values()]
   await inHome(async({page,failed})=>{
     await page.getByRole('alert').getByText(/Could not read workspace comparisons/).waitFor()
-    assert.doesNotMatch(await page.locator('body').innerText(),/6 milestones · 1 saved|Nothing saved yet|First visit starters/)
+    assert.doesNotMatch(await page.locator('body').innerText(),/1 saved option|Nothing saved yet|First visit starters/)
     failed.clear()
     await page.getByRole('button',{name:'Try again'}).click()
-    await page.getByText('6 milestones · 3 saved',{exact:true}).waitFor()
+    await page.getByText('3 saved options',{exact:true}).waitFor()
     await page.getByText(/1 award saved · 2 saved funding comparisons/).waitFor()
   },{comparisonCount:2,introduction:true,saved,fail:['/api/funding-comparisons/dates']})
 })
@@ -216,8 +241,8 @@ test('Chinese Home translates system guidance and keeps official requirements an
   await inHome(async({page})=>{
     await page.getByRole('heading',{name:'核对官方申请要求'}).waitFor()
     await page.getByText('以下要求缺少已关联的原件：Official transcript',{exact:true}).waitFor()
-    await page.getByRole('button',{name:/提交与跟进.*尚未提交/}).click()
-    await page.getByRole('button',{name:'提交前检查申请'}).first().waitFor()
+    await page.getByRole('button',{name:/提交与跟进/}).click()
+    const submission=page.getByRole('region',{name:'当前步骤清单'}).getByRole('button',{name:/尚未提交/});await submission.click();assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id]])
     assert.doesNotMatch(await page.locator('body').innerText(),/Not submitted|recorded|deadline|institution receipt|application before submitting/)
   },{applications:[app],plans:[plan(app,{next_action})],lang:'zh-CN',width:320})
   for(const task of [{kind:'requirement',requirement_id:'exact',text},{kind:'document_request',requirement_id:null,text}]){
@@ -245,9 +270,8 @@ test('one application shows its action once above the roadmap and opens the exac
   const app=application({tasks:[{kind:'requirement',requirement_id:'transcript',text:'Supply your transcript'}]})
   await inHome(async({page})=>{
     const overview=page.getByRole('region',{name:'Application attention and dates'})
-    await overview.getByText('No application deadlines or follow-ups recorded.').waitFor()
     await page.getByRole('heading',{name:'Supply your transcript',exact:true}).waitFor()
-    assert.equal(await overview.getByText(/Supply your transcript/).count(),0)
+    assert.equal(await overview.count(),0);assert.equal(await page.getByText('No application deadlines or follow-ups recorded.').count(),0);assert.equal(await page.getByText('Supply your transcript',{exact:true}).count(),1)
     assert.equal(await page.getByRole('combobox',{name:'Active application'}).count(),0)
     await page.getByRole('button',{name:'Continue my application',exact:true}).click()
     assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'transcript']])
@@ -261,7 +285,7 @@ test('Continue follows the selected roadmap while the other actionable requireme
   const closed=application({application_id:'closed',stage:'result',closed:true,tasks:[],result:{text:'Decision recorded',recorded_at:F.checkedAt}})
   await inHome(async({page})=>{
     const overview=page.getByRole('region',{name:'Application overview'})
-    await overview.getByText('2 ongoing admissions · 1 funding application · 0 saved options',{exact:true}).waitFor()
+    await overview.getByText('2 ongoing admissions · 1 funding application',{exact:true}).waitFor();assert.doesNotMatch(await overview.innerText(),/0 saved options/)
     await overview.getByText('Admission · Waiting',{exact:true}).waitFor()
     await overview.getByText('Funding · Preparing',{exact:true}).waitFor()
     await overview.getByText('Admission · Result recorded',{exact:true}).waitFor()
@@ -310,15 +334,14 @@ test('undated awards do not change programme deadlines on the roadmap or checkli
   }]
   const saved=[...F.workspaceFixture({bookmarks:[dated,F.award]}).saved.values()]
   await inHome(async({page})=>{
-    const choose=page.getByRole('button',{name:/Choose courses/})
+    const choose=page.getByRole('region',{name:'Your route'}).getByRole('button',{name:/Programmes/})
     await page.getByText('1 award saved',{exact:true}).waitFor()
     assert.ok(await choose.getByText('1 saved',{exact:true}).isVisible())
     await choose.click()
-    await page.getByRole('heading',{name:'Review your shortlist'}).waitFor()
-    await page.getByText('All saved programmes have verified deadlines.',{exact:true}).waitFor()
+    await page.getByRole('heading',{name:'Programmes',exact:true}).waitFor();assert.equal(await page.getByRole('heading',{name:'Complete your profile',exact:true}).count(),1)
     const checklist=page.getByRole('region',{name:'Current step checklist'})
     assert.equal(await checklist.getByText(/without a verified date/).count(),0)
-    await checklist.getByText('2 of 3',{exact:true}).waitFor()
+    const dateTask=checklist.getByRole('listitem').filter({hasText:'Check verified closing dates'});assert.equal(await dateTask.getAttribute('data-state'),'done');await dateTask.getByText('All saved programmes have verified deadlines.',{exact:true}).waitFor();await dateTask.getByRole('button').click();await checklist.getByRole('button',{name:'Review saved options',exact:true}).click();assert.deepEqual(await page.evaluate(()=>window.opened),['programme','all']);await checklist.getByText('2 of 3',{exact:true}).waitFor()
   },{saved})
 })
 
@@ -362,11 +385,8 @@ test('returning Home presents one next action before optional roadmap detail at 
     assert.equal(await page.getByText('Good evening',{exact:false}).count(),0)
     assert.equal(await page.getByRole('button',{name:'Quick tour',exact:true}).count(),1,'Only sidebar replay remains')
     const checklist=page.getByRole('region',{name:'Current step checklist'})
-    assert.equal(await checklist.locator('details').evaluate(element=>element.open),false)
-    await route.getByRole('button',{name:/Build profile/}).click()
-    assert.equal(await checklist.locator('details').evaluate(element=>element.open),true)
-    await checklist.locator('summary').click()
-    assert.equal(await checklist.locator('details').evaluate(element=>element.open),false)
+    assert.equal(await checklist.isVisible(),true);assert.equal(await checklist.locator('details').count(),0);assert.ok(await checklist.locator('ul > li > button').count()>0)
+    await route.getByRole('button',{name:/Build profile/}).click();await checklist.getByRole('heading',{name:'Build profile',exact:true}).waitFor();assert.equal(await checklist.isVisible(),true);assert.equal(await action.innerText(),'Supply your transcript');await route.getByRole('button',{name:/Build profile/}).press('Enter');assert.equal(await route.getByRole('button',{name:/Build profile/}).getAttribute('aria-pressed'),'true');await page.getByRole('button',{name:'Continue my application',exact:true}).click();assert.deepEqual(await page.evaluate(()=>window.opened),[[app.application_id,'transcript']])
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   },{applications:[app],width:320})
 })
@@ -388,7 +408,7 @@ for (const size of [0,6,7,8]) test(`Plan counts all ${size} requirements before 
     await page.getByRole('button',{name:/Plan applications/}).click()
     const list=page.getByRole('region',{name:'Current step checklist'})
     if(!size){
-      await list.getByText('Create an application',{exact:true}).waitFor()
+      await list.getByRole('button',{name:'Open the application',exact:true}).waitFor();await list.getByRole('button',{name:'Record each deadline',exact:true}).click();assert.deepEqual(await page.evaluate(()=>window.actions),[['deadline',app.application_id]])
       assert.equal(await list.getByRole('img').getAttribute('aria-label'),'33%')
       return
     }
@@ -408,7 +428,7 @@ for(const [period,english,chinese] of [['month','Per month','每月'],['year','P
     await inHome(async({page})=>{
       await page.getByRole('button',{name:lang==='en'?/Funding/:/资助/}).first().click()
       await page.getByText('2500 CNY '+label).first().waitFor()
-      assert.equal(await page.getByText('2500 CNY '+label).count(),2)
+      assert.equal(await page.getByText('2500 CNY '+label,{exact:true}).count(),1);await page.getByRole('region',{name:lang==='en'?'Current step checklist':'当前步骤清单'}).getByRole('button',{name:lang==='en'?/Review budget/:/核对预算/}).click();assert.deepEqual(await page.evaluate(()=>window.actions),[['budget']])
     },{budget:{amount:'2500',currency:'CNY',period},lang})
   })
 }
@@ -467,7 +487,7 @@ for (const [lang,width] of [['en',390],['zh-CN',1440]]) {
     await inHome(async({page,mount})=>{
       const knowledge=page.getByRole('region',{name:en?'Knowledge library':'资料库'})
       const zero=en?/0 documents/:/文档 0 份/
-      await knowledge.getByText(zero).waitFor()
+      await knowledge.getByRole('button',{name:en?'Documents':'文档',exact:true}).waitFor();assert.equal(await knowledge.getByText(zero).count(),0)
       await mount({recordsLoaded:false})
       await knowledge.getByText(en?/Loading documents/:/正在读取文档/).waitFor()
       assert.doesNotMatch(await knowledge.innerText(),zero)

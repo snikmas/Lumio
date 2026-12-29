@@ -70,7 +70,7 @@ test('failed progress read is unknown rather than empty and explicit retry resto
   await withReviewFixture(async (page,{requests}) => {
     const alert = page.getByRole('alert').filter({hasText:'Could not load your application progress.'})
     await alert.waitFor()
-    await page.getByRole('heading',{name:'Your next step is unknown until progress can be read.',exact:true}).waitFor()
+    assert.equal(await page.locator('#home-hero-title').count(),0,'Unknown progress has no assumed next action')
     assert.equal(await button(page,'Explore universities').count(),0)
     assert.equal(await page.getByText('No applications yet.',{exact:true}).count(),0)
     fixture.failing.delete('/home/journey')

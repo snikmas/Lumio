@@ -54,12 +54,13 @@ function majorOptions(query: string) {
   return searchPriorMajors(query).map(major => ({id: major.id, label: major.label, detail: t("专业代码 {0}", major.source.code)}))
 }
 
-export function Profile({workspace: w, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:(counts:{Experience:number;Documents?:number})=>ReactNode; onAsk?:()=>void}) {
+export function Profile({workspace: w, startAtBudget = false, onDirtyChange, onFactsChange, section='facts',onDocuments,tabs,onAsk}: {workspace: Workspace; startAtBudget?: boolean; onDirtyChange?: (dirty: boolean) => void; onFactsChange?: (fields: ProfileFields) => void; section?:'facts'|'experience';onDocuments?:()=>void; tabs?:(counts:{Experience:number;Documents?:number})=>ReactNode; onAsk?:()=>void}) {
   const chinese = useAcademicLabel()
   const en=currentLanguage()==='en'
-  const [editingProfile,setEditingProfile]=useState(false)
-  const [editSection, setEditSection] = useState('profile-education')
+  const [editingProfile,setEditingProfile]=useState(startAtBudget)
+  const [editSection, setEditSection] = useState(startAtBudget ? 'profile-budget' : 'profile-education')
   const [editor, setEditor] = useState<Editor | null>(null)
+  const editorReady = editor !== null
   const changed = editor ? editedProfileFields(editor) : []
   const dirty = changed.length > 0
   const [experienceId, setExperienceId] = useState<string>()
@@ -69,7 +70,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
   const notesOnly = section === 'facts' && !changed.some(key => key !== 'background' && key !== 'experienceEdit') && (editSection === 'profile-tests' || editSection === 'profile-languages')
   const showFacts = !notesOnly && (pendingFacts || section === 'facts')
   const editorHeading = useRef<HTMLHeadingElement>(null)
-  const focusOnOpen = useRef<'heading' | 'section' | 'field'>('section')
+  const focusOnOpen = useRef<'heading' | 'section' | 'field'>(startAtBudget ? 'field' : 'section')
   const notesInput = useRef<HTMLTextAreaElement>(null)
   const experienceInput = useRef<HTMLTextAreaElement>(null)
   const backgroundInput = useRef<HTMLTextAreaElement>(null)
@@ -92,6 +93,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
       returnTo.current = null
       return
     }
+    if (!editorReady) return
     const target = focusOnOpen.current === 'heading' ? editorHeading.current
       : notesOnly ? notesInput.current
       : editSection === 'profile-education' && focusOnOpen.current === 'section' ? editorForm.current?.querySelector<HTMLElement>('input')
@@ -102,7 +104,7 @@ export function Profile({workspace: w, onDirtyChange, onFactsChange, section='fa
     target?.focus({preventScroll: true})
     if (focusOnOpen.current === 'field') target?.scrollIntoView({block: 'center'})
     else editorHeading.current?.scrollIntoView({block: 'start'})
-  }, [editSection, editingProfile, notesOnly])
+  }, [editSection, editingProfile, editorReady, notesOnly])
   const [readError, setReadError] = useNotice()
   const [notice, setNotice] = useNotice()
   const [reportedErrors, setErrors] = useState<ProfileErrors>({})

@@ -97,7 +97,8 @@ def create_chat_runtime(
     else:
         raise ChatError(
             "unknown_provider",
-            "Select fixture, codex-subscription, codex-subscription-sol or deepseek.",
+            "Select fixture, codex-subscription, codex-subscription-sol, "
+            "codex-subscription-astra or deepseek.",
         )
     from study_abroad.infrastructure.sources.fixtures import FixtureProgrammeSource
 

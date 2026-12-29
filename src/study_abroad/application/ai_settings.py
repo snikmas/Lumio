@@ -18,7 +18,11 @@ from study_abroad.infrastructure.private_files import (
     private_file,
     private_sidecars,
 )
-from study_abroad.infrastructure.providers.codex_subscription import SUBSCRIPTION_MODELS
+from study_abroad.infrastructure.providers.routes import (
+    SUBSCRIPTION_LABELS,
+    SUBSCRIPTION_MODELS,
+    SUBSCRIPTION_ROUTES,
+)
 
 if TYPE_CHECKING:
     from study_abroad.application.sessions import ChatSessions
@@ -46,9 +50,6 @@ class SettingsView(SettingsDefault):
     scope: str
 
 
-SUBSCRIPTION_ROUTES = {
-    f"codex-subscription:{model}:high": provider for provider, model in SUBSCRIPTION_MODELS.items()
-}
 DEEPSEEK_ROUTE = "deepseek:deepseek-flash:high"
 
 
@@ -88,7 +89,7 @@ class RuntimeSettings:
                     "provider": "chatgpt-subscription",
                     "provider_label": "ChatGPT 订阅",
                     "model": model,
-                    "model_label": "GPT-6.1 Sol" if "sol" in model else "GPT-6 Luna",
+                    "model_label": SUBSCRIPTION_LABELS[model],
                     "reasoning": "high",
                     "selectable": selectable,
                     "availability": "configured" if selectable else "unconfigured",

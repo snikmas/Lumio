@@ -274,7 +274,8 @@ def live_inspection_service(
         route = "deepseek:deepseek-flash:high"
     else:
         raise ValueError(
-            "Select codex-subscription, codex-subscription-sol or deepseek explicitly."
+            "Select codex-subscription, codex-subscription-sol, "
+            "codex-subscription-astra or deepseek explicitly."
         )
     return LiveProgrammeInspectionService(
         LiveProgrammeResearch(

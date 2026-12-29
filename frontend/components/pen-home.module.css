@@ -139,12 +139,12 @@
   font: 400 12px/1.4 var(--home-body);
   color: var(--ink);
 }
-.path { position: relative; margin-top: 18px; }
+.path { --scene-size: clamp(76px,10cqi,98px); margin-top: 18px; }
 .pathList { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); position: relative; }
 .pathList:before {
   content: '';
   position: absolute;
-  top: 17px;
+  top: calc(var(--scene-size) / 2);
   left: 8.3%;
   right: 8.3%;
   border-top: 1px dashed #8b7359;
@@ -152,17 +152,34 @@
 .stop { position: relative; min-width: 0; text-align: center; }
 .home .stopSelect {
   position: relative;
-  padding: 46px 5px 6px;
+  padding: 0 5px 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 5px;
   width: 100%;
-  min-height: 134px;
   border-radius: 7px;
   text-align: center;
 }
-.stopSelect:hover { background: var(--olive-wash); }
+.scene {
+  position: relative;
+  width: var(--scene-size);
+  height: var(--scene-size);
+  margin-bottom: 7px;
+  padding: 3px;
+  border: 1px solid var(--line2);
+  border-radius: 50%;
+  background: var(--paper);
+}
+.scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.stopSelect:hover .scene, .stop[aria-current=step] .scene { border-color: var(--olive); }
+.stop[aria-current=step] .scene { box-shadow: 0 0 0 1px var(--olive); }
 .home .stopSelect:active { background: rgb(239 186 121 / 18%); }
 .home :is(.primary,.primaryWide):active { filter: brightness(.88); }
 .kicker { display: block; order: 2; font: 400 11px/1.45 var(--home-body); color: var(--ink2); }
@@ -179,22 +196,21 @@
 .stop[aria-current=step] .stopTitle { text-decoration: underline; text-decoration-color: var(--olive); text-underline-offset: 5px; text-decoration-thickness: 2px; }
 .node {
   position: absolute;
-  top: 0;
-  left: 50%;
-  z-index: 1;
+  right: -2px;
+  bottom: -2px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  transform: translateX(-50%);
+  box-shadow: 0 0 0 2px var(--paper);
   background: var(--paper);
   border: 1px solid #8b7359;
   color: var(--ink3);
   font: 400 11px/1 var(--home-body);
 }
 .stop[data-state=done] .node { color: #b6c7a6; border-color: #8d9a7d; }
-.stop[data-state=active] .node { color: #282624; background: var(--olive); border-color: var(--olive); box-shadow: 0 0 0 5px #efba7910,0 0 22px #efba791a; }
+.stop[data-state=active] .node { color: #282624; background: var(--olive); border-color: var(--olive); }
 .stop[data-state=active] .node i { width: 7px; height: 7px; background: #302d29; border-radius: 50%; }
 .starters {
   padding: 16px 18px;
@@ -459,7 +475,7 @@
   .heroCopy h2 { font-size: 23px; }
   .pathList { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px 0; }
   .pathList:before { display: none; }
-  .home .stopSelect { padding-top: 42px; min-height: 109px; }
+  .path { --scene-size: clamp(62px,20cqi,78px); }
   .journeyHead { align-items: flex-start; flex-wrap: wrap; gap: 8px; }
   .journeyMeta { justify-content: flex-start; }
   .head { gap: 10px; }
@@ -484,5 +500,4 @@
 }
 @media(any-pointer:coarse) {
   .primary,.ghost,.primaryWide,.quiet,.ask,.summary button,.applicationName,.attentionList button { min-height: 44px; }
-  .home .stopSelect { min-height: 128px; }
 }

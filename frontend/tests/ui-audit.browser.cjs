@@ -534,7 +534,8 @@ for(const width of [1440,810])test(`Leaving Writing focus through Wren reveals S
     await button(page,'Open Wren').click()
     await button(page,'Model settings').click()
     await page.locator('#settings-models').waitFor()
-    assert.equal(await page.locator('#agent-chat-panel').getAttribute('aria-hidden'),'true')
+    assert.equal(await page.locator('#agent-chat-panel').getAttribute('aria-hidden'),'false')
+    assert.equal(await page.getByRole('main').getAttribute('inert'),null)
     assert.equal(await page.getByRole('main').count(),1)
     await page.waitForFunction(()=>document.activeElement?.id==='settings-models')
   },{width:1440,hash:'writing',intercept:async(route,url)=>{
@@ -655,3 +656,87 @@ for(const language of ['en','zh-CN']) test('Settings state the scope of each act
     assert.deepEqual(requests.filter(row=>row.method!=='GET'),[])
   },{language,width:390,hash:'settings'})
 })
+
+for(const language of ['en','zh-CN'])test(`Wren destinations keep chat and draft beside usable settings across sizes in ${language}`,{...options,timeout:90000},async()=>withReviewFixture(async(page,{requests})=>{
+  const en=language==='en'
+  const panel=page.locator('#agent-chat-panel')
+  const main=page.locator('#workspace-main')
+  const draft='Synthetic unsent question retained across Wren navigation'
+  await page.locator('#agent-chat-panel[aria-hidden=false]').waitFor()
+  for(const width of [1440,960,870,701,390,320]){
+    await page.setViewportSize({width,height:900})
+    if(await panel.getAttribute('aria-hidden')!=='false'){
+      await page.locator('.topbar [aria-controls=agent-chat-panel]').click()
+    }
+    await panel.locator('textarea').fill(draft)
+    await panel.getByRole('button',{name:en?'Model settings':'模型设置',exact:true}).click()
+    await page.waitForFunction(()=>document.activeElement?.id==='settings-models')
+    assert.equal(new URL(page.url()).hash,'#settings/agent')
+    assert.equal(await panel.getAttribute('aria-hidden'),'false')
+    assert.equal(await panel.getAttribute('aria-modal'),null)
+    assert.equal(await panel.getAttribute('role'),'complementary')
+    assert.equal(await main.getAttribute('inert'),null)
+    assert.equal(await panel.locator('textarea').inputValue(),draft)
+    const resizeHandle=panel.locator('.assistant-resize-handle')
+    if(width===870){
+      const originalWidth=await resizeHandle.getAttribute('aria-valuenow')
+      await page.setViewportSize({width:390,height:900})
+      await resizeHandle.waitFor({state:'detached'})
+      await page.waitForFunction(()=>document.querySelector('#agent-chat-panel').getBoundingClientRect().height<innerHeight*.6)
+      assert.equal(await panel.getAttribute('aria-modal'),null)
+      assert.equal(await main.getAttribute('inert'),null)
+      await page.setViewportSize({width,height:900})
+      assert.equal(await resizeHandle.getAttribute('aria-valuenow'),originalWidth)
+      assert.equal(await panel.locator('textarea').inputValue(),draft)
+    }
+    const {chat,content,heading}=await page.evaluate(()=>{
+      const rect=selector=>document.querySelector(selector).getBoundingClientRect().toJSON()
+      return {chat:rect('#agent-chat-panel'),content:rect('#workspace-main'),heading:rect('#settings-models')}
+    })
+    if(width>700){
+      assert.ok(content.right<=chat.left+1,`Destination ends at ${content.right}, chat starts at ${chat.left} at ${width}px`)
+      assert.ok(content.width>=420,'Tablet destination must keep usable width')
+    }else{
+      assert.ok(heading.y>=64&&heading.y+heading.height<=chat.y,'Model heading must be visible above chat below the toolbar')
+      assert.ok(chat.y>=300&&chat.height>=300,'Both phone surfaces remain visible')
+    }
+    if(width<=960){
+      await main.locator('.mobile-menu').click()
+      const navigation=page.locator('#workspace-navigation')
+      await page.waitForFunction(()=>document.querySelector('#workspace-navigation')?.contains(document.activeElement))
+      assert.equal(await navigation.getAttribute('aria-modal'),'true')
+      await navigation.press('Escape')
+      assert.equal(await panel.getAttribute('aria-hidden'),'false')
+    }
+    if(width<=700){
+      await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight))
+      await page.waitForFunction(()=>scrollY>0)
+      const scroll=await page.evaluate(()=>scrollY)
+      await panel.getByRole('button',{name:en?'Minimize Wren':'收起 小渡 助手',exact:true}).click()
+      await page.waitForFunction(expected=>Math.abs(scrollY-Math.min(expected,document.documentElement.scrollHeight-innerHeight))<2,scroll)
+    }else await panel.press('Escape')
+    assert.equal(await panel.getAttribute('aria-hidden'),'true')
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+    await page.evaluate(()=>scrollTo(0,0))
+  }
+  assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+},{language}))
+
+test('Wren keeps a blocked Writing destination and its drafts until the student accepts leaving',options,async()=>withReviewFixture(async(page,{requests})=>{
+  const panel=page.locator('#agent-chat-panel')
+  const title=page.getByRole('textbox',{name:'Draft title',exact:true})
+  await title.fill('Synthetic unsaved writing title')
+  await panel.locator('textarea').fill('Synthetic unsent chat question')
+  page.once('dialog',dialog=>dialog.dismiss())
+  await button(panel,'Model settings').click()
+  assert.equal(new URL(page.url()).hash,'#writing')
+  assert.equal(await panel.getAttribute('aria-hidden'),'false')
+  assert.equal(await title.inputValue(),'Synthetic unsaved writing title')
+  assert.equal(await panel.locator('textarea').inputValue(),'Synthetic unsent chat question')
+  page.once('dialog',dialog=>dialog.accept())
+  await button(panel,'Model settings').click()
+  await page.waitForFunction(()=>document.activeElement?.id==='settings-models')
+  assert.equal(await panel.getAttribute('aria-hidden'),'false')
+  assert.equal(await panel.locator('textarea').inputValue(),'Synthetic unsent chat question')
+  assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])
+},{width:1440,hash:'writing'}))

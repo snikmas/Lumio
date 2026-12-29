@@ -129,7 +129,7 @@ def complete(client=None, **kwargs):
     )
 
 
-@pytest.mark.parametrize("model", ["gpt-6-luna", "gpt-6.1-sol"])
+@pytest.mark.parametrize("model", ["gpt-6-luna", "gpt-6.1-sol", "gpt-6.3-astra"])
 def test_default_response_wait_completes_past_both_old_deadlines(fake_cli, cli_clock, model):
     _, calls, killed = fake_cli
     cli_clock.model_delay = 601
@@ -176,7 +176,7 @@ def test_login_remains_bounded_with_unlimited_model_wait(fake_cli, cli_clock):
     assert cli_clock.now == 11
 
 
-@pytest.mark.parametrize("selected_model", ["gpt-6-luna", "gpt-6.1-sol"])
+@pytest.mark.parametrize("selected_model", ["gpt-6-luna", "gpt-6.1-sol", "gpt-6.3-astra"])
 def test_subscription_uses_exact_model_auth_and_disabled_tools_without_shell(
     fake_cli, monkeypatch, selected_model
 ):

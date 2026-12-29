@@ -130,6 +130,7 @@ function WorkspaceShell() {
   const viewedApplicationId = page === '首页' ? homeApplication?.application_id : page === '申请' ? w.applicationId : null
   const [attachmentRequest,setAttachmentRequest]=useState<DocumentAttachmentRequest|null>(null)
   const [panelOpen,setAssistantOpenState]=useState(false)
+  const [assistantWithContent,setAssistantWithContent]=useState(false)
   const [searchRevision,setSearchRevision]=useState(0)
   const [exploreView,updateExplore]=useCatalogueViewState('explore')
   const [starterChapter,setStarterChapter]=useState<ChapterId|null>(null)
@@ -176,13 +177,16 @@ function WorkspaceShell() {
     layout.setAssistantOpen(open)
   }
   function setAssistantOpen(open:boolean) {
+    if(!open)setAssistantWithContent(false)
     if(focusMode)setFocusAssistant(open)
     else setPanelOpen(open)
   }
-  function dismissAssistantForNavigation() {
+  function preserveAssistantForNavigation() {
     assistantOpener.current=null
-    setFocusAssistant(false)
-    setPanelOpen(false)
+    setAssistantWithContent(true)
+    setAssistantFocusRequest(undefined)
+    // A destination leaves the writing focus session, but keeps its open chat.
+    setPanelOpen(true)
   }
   useEffect(()=>{
     if(layout.ready&&!layout.assistant.compact)setAssistantOpenState(layout.assistantOpen)
@@ -205,7 +209,7 @@ function WorkspaceShell() {
     if(!focusRequest)return
     const frame=requestAnimationFrame(()=>{
       const target=focusRequest.target==='models'?document.getElementById('settings-models'):mainRef.current?.querySelector<HTMLElement>('input[data-catalogue-search]')
-      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
+      if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'})}
     })
     return()=>cancelAnimationFrame(frame)
   },[focusRequest])
@@ -229,14 +233,14 @@ function WorkspaceShell() {
   const section=sections[page]
   const drawerEnabled=layout.tablet
   const mobileNavOpen=mobileOpen&&drawerEnabled
-  const modalOpen=assistantOpen&&layout.assistant.compact
+  const modalOpen=assistantOpen&&layout.assistant.compact&&!assistantWithContent
   useEffect(()=>{
     if(assistantOpen||!assistantOpener.current)return
     const opener=assistantOpener.current
     assistantOpener.current=null
-    if(opener.isConnected&&opener.getClientRects().length&&!opener.closest('[inert]'))opener.focus()
+    if(opener.isConnected&&opener.getClientRects().length&&!opener.closest('[inert]'))opener.focus({preventScroll:true})
     if(document.activeElement!==opener){
-      assistantLauncher.current?.focus()
+      assistantLauncher.current?.focus({preventScroll:true})
     }
   },[assistantOpen])
   useEffect(()=>{if(!drawerEnabled)setMobileOpen(false)},[drawerEnabled])
@@ -335,7 +339,7 @@ function WorkspaceShell() {
         Boolean(filters.subject) && !filters.subject.includes('|') && !fundingDraft.draft?.leads.length)
       updateExplore(assistantCatalogueView(filters))
     }else openReferenceSearch()
-    dismissAssistantForNavigation()
+    preserveAssistantForNavigation()
     setFocusRequest({target:'catalogue'})
     return true
   }
@@ -379,14 +383,15 @@ function WorkspaceShell() {
   function openAssistantSettings() {
     if(!changePage('设置',undefined,false))return false
     setFamilyView('agent')
-    dismissAssistantForNavigation()
+    preserveAssistantForNavigation()
     setFocusRequest({target:'models'})
     return true
   }
   function openAssistantResearch(jobId:string) {
     if(!changePage('探索',undefined,false))return false
-    dismissAssistantForNavigation()
+    preserveAssistantForNavigation()
     w.focusResearchJob(jobId)
+    requestAnimationFrame(()=>mainRef.current?.focus({preventScroll:true}))
     return true
   }
   const openExplore=()=>openCatalogue('universities')
@@ -489,7 +494,7 @@ function WorkspaceShell() {
         }}/>
   const sidebarAction=navigationHidden
     ? (english?'Expand sidebar':'展开侧栏') : (english?'Collapse sidebar':'收起侧栏')
-  return <CompanionAvatar.Provider value={appearance.avatar}><PreparationProvider timezone={deadlines.inbox?.settings.timezone}><ChineseDisplayProvider connection={w.connection}><div data-ember data-navigation-collapsed={navigationHidden||undefined} data-studio data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!layout.assistant.compact?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${focusMode?0:layout.sidebarWidth}px`} as CSSProperties}>
+  return <CompanionAvatar.Provider value={appearance.avatar}><PreparationProvider timezone={deadlines.inbox?.settings.timezone}><ChineseDisplayProvider connection={w.connection}><div data-ember data-assistant-with-content={assistantOpen&&assistantWithContent||undefined} data-navigation-collapsed={navigationHidden||undefined} data-studio data-campus-scene={campusScenes[page]} className={`${pen.shell} workspace-shell ${assistantOpen&&!modalOpen?'assistant-docked':''} ${assistantOpen&&layout.assistant.width>=520?'assistant-wide':''} ${layout.motion?'companion-motion-enabled':''}`} style={{'--assistant-width':`${layout.assistant.width}px`,'--sidebar-width':`${focusMode?0:layout.sidebarWidth}px`} as CSSProperties}>
     <title>{[...new Set([pageTitle, section]), t(BRAND_NAME)].join(' · ')}</title>
     <meta name="description" content={t('探索已核对的留学项目，整理个人资料与申请材料。')}/>
     {!modalOpen && !mobileNavOpen && <a className="skip-to-workspace" href="#workspace-main"
@@ -542,7 +547,7 @@ function WorkspaceShell() {
             applications={journey.applications} onApplication={openApplicationRecord}
             onComparison={id=>{
               if(!openSaved('all'))return false
-              if(modalOpen)dismissAssistantForNavigation()
+              if(modalOpen)preserveAssistantForNavigation()
               setSavedComparison(id)
               return true
             }}
@@ -613,14 +618,14 @@ function WorkspaceShell() {
         if(!open&&!assistantOpener.current)assistantOpener.current=assistantLauncher.current
         setAssistantOpen(open)
       }}
-        layout={layout.assistant} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue} onOpenRecovery={()=>{if(!changePage('文档'))return false;dismissAssistantForNavigation();return true}}
+        layout={{...layout.assistant,compact:layout.assistant.compact&&!assistantWithContent}} viewedApplicationId={viewedApplicationId} viewedApplicationKey={`${page}:${applicationTab}:${viewedApplicationId??''}`} journeyApplications={journey.applications} onOpenResearch={openAssistantResearch} onOpenSettings={openAssistantSettings} onOpenCatalogue={openAssistantCatalogue} onOpenRecovery={()=>{if(!changePage('文档'))return false;preserveAssistantForNavigation();return true}}
         onOpenForm={(id,kind)=>{
-          if(w.chat?.selected_application_id===id && openApplication('records',id,{kind}))dismissAssistantForNavigation()
+          if(w.chat?.selected_application_id===id && openApplication('records',id,{kind}))preserveAssistantForNavigation()
         }}
         onOpenApplication={(applicationId,portalReview)=>{
           if(portalReview&&portalReview.application_id!==applicationId)return
           const opened=portalReview?openApplication('records',applicationId,{kind:'portal_review',reference:{...portalReview}}):openApplicationRecord(applicationId)
-          if(opened&&(portalReview||modalOpen))dismissAssistantForNavigation()
+          if(opened)preserveAssistantForNavigation()
         }}/>
     </div>
   </div></ChineseDisplayProvider></PreparationProvider></CompanionAvatar.Provider>

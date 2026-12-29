@@ -21,6 +21,7 @@ from study_abroad.domain.json_data import JsonObject
 from study_abroad.infrastructure.persistence.preparation_workflows import (
     WorkspacePreparationRepository,
 )
+from study_abroad.infrastructure.providers.routes import ProviderName
 
 ACTIVE = {"queued", "running"}
 SHIPPED_FIXTURES = ("tests", "fixtures", "programmes")
@@ -37,7 +38,7 @@ def fingerprint(value: object) -> str:
 
 
 class ResearchConfiguration(ContractModel):
-    provider: Literal["fixture", "codex-subscription", "codex-subscription-sol", "deepseek"]
+    provider: ProviderName
     fixtures: str | None = None
     source_hosts: list[Annotated[str, Field(min_length=1, max_length=253)]] = Field(
         default_factory=list
@@ -65,9 +66,7 @@ class ResearchConfiguration(ContractModel):
         cls,
         workspace: Path | str,
         *,
-        provider: Literal[
-            "fixture", "codex-subscription", "codex-subscription-sol", "deepseek"
-        ] = "fixture",
+        provider: ProviderName = "fixture",
         fixtures: Path | str | None = None,
         source_hosts: list[str] | None = None,
         search_provider: Literal["none", "deepseek"] = "none",

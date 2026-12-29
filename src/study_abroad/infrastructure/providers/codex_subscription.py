@@ -26,14 +26,12 @@ from study_abroad.infrastructure.local_activity import (
 )
 from study_abroad.infrastructure.providers.errors import ProviderError
 from study_abroad.infrastructure.providers.execution import check_execution
+from study_abroad.infrastructure.providers.routes import REASONING_EFFORT as REASONING_EFFORT
+from study_abroad.infrastructure.providers.routes import SUBSCRIPTION_LABELS
+from study_abroad.infrastructure.providers.routes import SUBSCRIPTION_MODELS as SUBSCRIPTION_MODELS
 from study_abroad.infrastructure.tracing import traced
 
-MODEL = "gpt-6-luna"
-SUBSCRIPTION_MODELS = {
-    "codex-subscription": MODEL,
-    "codex-subscription-sol": "gpt-6.1-sol",
-}
-REASONING_EFFORT = "high"
+MODEL = SUBSCRIPTION_MODELS["codex-subscription"]
 MAX_INPUT_BYTES = 512_000
 MAX_OUTPUT_BYTES = 256_000
 MAX_DIAGNOSTIC_BYTES = 65_536
@@ -334,7 +332,11 @@ class CodexSubscriptionClient:
             raise ValueError("Unsupported subscription context scope.")
         self.context_scope = context_scope
         if model not in SUBSCRIPTION_MODELS.values():
-            raise ValueError("Unsupported subscription model; select Luna or GPT-6.1 Sol.")
+            raise ValueError(
+                "Unsupported subscription model; select "
+                + ", ".join(SUBSCRIPTION_LABELS.values())
+                + "."
+            )
         self.model = model
         self.last_usage: dict[str, int] | None = None
 

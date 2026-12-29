@@ -131,9 +131,10 @@ def test_loopback_port_rejects_active_listener_and_reuses_time_wait():
     local._available_port(port)
 
 
+@pytest.mark.parametrize("provider", ["codex-subscription-sol", "codex-subscription-astra"])
 @pytest.mark.parametrize("failure", [None, "worker", "backend", "frontend", "exit"])
 def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children(
-    tmp_path, monkeypatch, failure
+    tmp_path, monkeypatch, failure, provider
 ):
     root = project(tmp_path)
     (root / ".venv/bin").mkdir(parents=True)
@@ -143,7 +144,7 @@ def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children
     (root / "frontend/.next/BUILD_ID").write_text("synthetic build")
     args = argparse.Namespace(
         workspace=tmp_path / "workspace",
-        provider="codex-subscription-sol",
+        provider=provider,
         source_host=["www.manchester.ac.uk"],
         fixtures_dir=None,
         api_port=9876,
@@ -196,7 +197,7 @@ def test_launcher_passes_explicit_workspace_hosts_ports_and_stops_owned_children
         backend = spawned[1][0]
         assert backend[0] == str(root / ".venv/bin/python")
         assert backend[backend.index("--workspace") + 1] == str(args.workspace)
-        assert backend[backend.index("--provider") + 1] == "codex-subscription-sol"
+        assert backend[backend.index("--provider") + 1] == provider
         assert backend[-2:] == ["--source-host", "www.manchester.ac.uk"]
     if len(spawned) > 2:
         assert spawned[2][0] == ["/synthetic/pnpm", "start", "--port", "3987"]

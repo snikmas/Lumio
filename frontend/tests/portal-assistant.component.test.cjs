@@ -75,16 +75,23 @@ async function scenario(run,{width=1440,stale=false,wrongSelection=false,forged=
     const mount=async(url)=>{await page.goto(url??`https://portal-assistant.example.invalid/#applications/records/${target}`);await page.addStyleTag({content:globals.toString()+bundle.css});await page.addScriptTag({content:bundle.script});await page.getByText('HIT portal preparation',{exact:true}).waitFor()}
     const open=async()=>{await page.locator('[aria-controls="agent-chat-panel"]:visible').first().click();await page.getByText(chat.messages[0].text,{exact:true}).waitFor()}
     await mount();await open()
-    await run({page,requests,portal,detail,mount,chat,open})
+    await run({page,requests,portal,detail,mount,chat})
     assert.deepEqual(errors,[])
     assert.deepEqual(shared.unexpected,[])
     assert(requests.every(request=>request.method==='GET'),'Assistant navigation must not approve, edit or dispatch')
   }finally{await browser.close()}
 }
+async function openSavedReview(page) {
+  const review=page.getByRole('button',{name:'Open saved portal review',exact:true})
+  await review.click()
+  await page.locator('main:not([inert])').waitFor()
+  assert.equal(await page.locator('#agent-chat-panel').getAttribute('aria-hidden'),'false')
+  assert.equal(await review.isVisible(),true)
+}
+
 for(const width of [1440,390])for(const stale of [false,true])test(`actual assistant opens the ${stale?'changed':'exact'} saved review at ${width}px`,{timeout:20000},async()=>{
   await scenario(async({page,requests,mount})=>{
-    await page.getByRole('button',{name:'Open saved portal review',exact:true}).click()
-    await page.getByRole('button',{name:'Open saved portal review',exact:true}).waitFor({state:'hidden'})
+    await openSavedReview(page)
     await page.getByRole('region',{name:'Package to review',exact:true}).waitFor()
     assert((await page.locator('body').innerText()).includes('Synthetic passport.pdf · version 2'))
     assert(page.url().includes(`/portal_review/${packageId}/5/3`))
@@ -121,12 +128,11 @@ test('model prose alone cannot render the trusted portal review control',{timeou
   },{forged:true})
 })
 for(const width of [1440,390])for(const change of ['expiry','document','facts','replaced'])test(`old assistant reference revalidates a ${change} handoff at ${width}px`,{timeout:25000},async()=>{
-  await scenario(async({page,requests,portal,detail,mount,open})=>{
+  await scenario(async({page,requests,portal,detail,mount})=>{
     const historical={handoff_id:'2a5be909-18bc-4773-8c62-000000000984',number:1,version:1,created_at:now,package:structuredClone(portal.package),progress:{},reconciliations:{}}
     portal.handoffs.push(historical);portal.record.handoff_id=historical.handoff_id
     portal.approval={approval_id:'2a5be909-18bc-4773-8c62-000000000985',expires_at:portal.package.expires_at,consumed_at:now,revoked_at:null}
-    const jump=async()=>{await page.getByRole('button',{name:'Open saved portal review',exact:true}).click();await page.getByRole('button',{name:'Open saved portal review',exact:true}).waitFor({state:'hidden'})}
-    await jump()
+    await openSavedReview(page)
     await page.getByRole('heading',{name:'Register or use your existing account',exact:true}).waitFor()
     const reads=requests.filter(request=>request.url.endsWith('/portal-preparation')).length
     if(change==='expiry'){
@@ -146,7 +152,7 @@ for(const width of [1440,390])for(const change of ['expiry','document','facts','
     let release
     const reread=new Promise(resolve=>{release=resolve})
     await page.route(`**/api/applications/${target}/portal-preparation`,async intercepted=>{await reread;await intercepted.fallback()},{times:1})
-    await open();await jump() // Same old reference, with the existing panel already mounted.
+    await openSavedReview(page) // Recheck the same reference while Wren stays open.
     try{
       await page.getByText('Reading your saved preparation…',{exact:true}).waitFor()
       assert.equal(await page.getByRole('link',{name:'Open HIT’s portal',exact:true}).count(),0,'No cached continuation while the saved state is being revalidated')

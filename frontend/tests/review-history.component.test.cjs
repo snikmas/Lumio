@@ -11,9 +11,9 @@ const bundle = browserBundle(`
   const {createRoot} = require('react-dom/client')
   const Review = require('../components/review-history.tsx').default
   window.refreshed = 0
-  createRoot(document.getElementById('root')).render(React.createElement(Review,{
+  createRoot(document.getElementById('root')).render(React.createElement('aside',{role:'dialog','aria-modal':true,'aria-label':'Wren',onKeyDown:event=>{if(event.key==='Escape')window.outerEscapes=(window.outerEscapes||0)+1}},React.createElement(Review,{
     chatId: '${F.chatId}', questionId: '${F.chatId}', busy: false, refresh: async () => {window.refreshed++},
-  }))
+  })))
 `,path.join(__dirname,'review-history-entry.cjs'))
 
 test('file history previews dependencies, exports only this review and confirms each part separately',async()=>{
@@ -47,7 +47,7 @@ test('file history previews dependencies, exports only this review and confirms 
     await page.addScriptTag({content:bundle.script})
     const button = name=>page.getByRole('button',{name,exact:true})
     await button('Manage review history').click()
-    const dialog = page.getByRole('dialog',{name:'File review history'})
+    const dialog = page.getByRole('region',{name:'File review history'})
     await dialog.getByText(/Linked applications · 2/).waitFor()
     assert.ok(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth))
     const [file]=await Promise.all([page.waitForEvent('download'),button('Export review (.txt)').click()])
@@ -75,4 +75,50 @@ test('file history previews dependencies, exports only this review and confirms 
     assert.deepEqual(errors,[])
     assert.deepEqual(fixture.unexpected,[])
   } finally {await browser.close()}
+})
+
+
+for(const language of ['en','zh-CN']) test(`Wren history stays inline and Escape restores focus without closing Wren in ${language}`,async()=>{
+  const browser=await chromium.launch({headless:true})
+  const en=language==='en',errors=[],fixture=F.workspaceFixture()
+  const preview={question_id:F.chatId,question:'Synthetic question',reply:'Synthetic response',receipt:null,
+    dependencies:{originals:0,applications:0,profile:false,automatic_title:false},revision:'a'.repeat(64)}
+  try{
+    const page=await browser.newPage({viewport:{width:1280,height:900},serviceWorkers:'block'})
+    page.setDefaultTimeout(5000)
+    page.on('pageerror',error=>errors.push(error.message))
+    await page.route('**/*',route=>{
+      const request=route.request(),url=new URL(request.url())
+      assert.equal(url.origin,'https://review.example.invalid')
+      if(url.pathname==='/') return route.fulfill({contentType:'text/html',body:'<html lang="'+language+'"><div id="root" style="width:380px"></div></html>'})
+      assert.equal(request.method(),'GET','Cancellation cannot remove review data')
+      if(url.pathname==='/api/bootstrap') return fixture.handle(route)
+      assert.equal(url.pathname,'/api/chats/'+F.chatId+'/file-reviews/'+F.chatId)
+      return route.fulfill({json:{ok:true,data:preview}})
+    })
+    await page.goto('https://review.example.invalid/')
+    await page.addStyleTag({content:bundle.css})
+    await page.addScriptTag({content:bundle.script})
+    const trigger=page.getByRole('button',{name:en?'Manage review history':'管理审阅记录'})
+    await trigger.focus();await trigger.press('Enter')
+    const history=page.getByRole('region',{name:en?'File review history':'文件审阅记录'})
+    await history.getByText('Synthetic question',{exact:true}).waitFor()
+    assert.equal(await history.getByRole('heading').evaluate(node=>node===document.activeElement),true)
+    assert.equal(await page.getByRole('dialog').count(),1)
+    assert.equal(await page.locator('dialog').count(),0)
+    await page.setViewportSize({width:320,height:560})
+    await page.evaluate(()=>document.getElementById('root').style.width='304px')
+    assert.equal(await history.evaluate(node=>node.scrollWidth<=node.clientWidth),true)
+    await page.keyboard.press('Tab')
+    assert.equal(await history.getByRole('button',{name:en?'Export review (.txt)':'导出审阅记录 (.txt)'}).evaluate(node=>node===document.activeElement),true)
+    await page.keyboard.press('Escape')
+    await history.waitFor({state:'detached'})
+    assert.equal(await trigger.evaluate(node=>node===document.activeElement),true)
+    assert.equal(await page.evaluate(()=>window.outerEscapes||0),0)
+    await trigger.press('Enter')
+    await history.getByText('Synthetic question',{exact:true}).waitFor()
+    await history.getByRole('button',{name:en?'Close':'关闭',exact:true}).click()
+    assert.equal(await trigger.evaluate(node=>node===document.activeElement),true)
+    assert.deepEqual(errors,[])
+  }finally{await browser.close()}
 })

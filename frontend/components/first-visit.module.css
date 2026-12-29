@@ -1,6 +1,6 @@
 .welcome { color: #f2e8d9; container-type: inline-size; }
-.heading,.choices,.guides,.welcome form,.welcome button { display: flex; align-items: center; gap: 9px; }
-.heading { justify-content: space-between; align-items: baseline; }
+.heading,.choices,.welcome form,.welcome button { display: flex; align-items: center; gap: 9px; }
+.heading { justify-content: space-between; align-items: center; }
 .heading h2 { margin: 0; font: 500 clamp(22px,3cqi,26px)/1.2 var(--display-font,Georgia,serif); letter-spacing: -.025em; }
 .welcome p { color: #d1c5b7; margin: 7px 0 0; font: 13px/1.6 Inter,system-ui,sans-serif; }
 .welcome button {
@@ -15,7 +15,7 @@
 .welcome p button { margin-top: 6px; }
 .welcome button:hover { text-decoration: underline; }
 .welcome button:focus-visible,.welcome select:focus-visible,.welcome input:focus-visible { outline: 2px solid #efba79; outline-offset: 3px; }
-.choices,.welcome form { flex-wrap: wrap; margin-top: 16px; }
+.choices,.welcome form { flex-wrap: wrap; }
 .choices button,.welcome form button,.welcome select,.welcome input {
   min-height: 42px;
   padding: 9px 12px;
@@ -37,14 +37,32 @@
 .welcome button:disabled { opacity: .65; cursor: default; }
 .welcome input,.welcome select { font: 13px/1.5 Inter,system-ui,sans-serif; max-width: 100%; width: min(100%,320px); }
 .welcome input::placeholder { color: #baafa4; }
-.guides { flex-wrap: wrap; gap: 0 15px; margin-top: 12px; color: #efba79; }
-.guides button { font-size: 11px; }
+
+.body { min-block-size: 100px; margin-top: 12px; display: grid; align-content: center; }
 .choices { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
-.choices button { min-height: 44px; text-align: left; }
-.choices svg { flex: none; }
+.choices button {
+  min-height: 46px;
+  text-align: left;
+  background: #282624cc;
+  border-color: #5a5147;
+}
+.choices button:hover { border-color:#efba79; color:#efba79; text-decoration:none; }
+.choices svg { flex: none; color: #efba79; }
+.welcome form { flex-wrap: nowrap; }
+.welcome form button { flex: none; }
+.welcome :is(select,input) { min-width: 0; flex: 1; }
 @container (max-width:438px) {
-  .choices { grid-template-columns: minmax(0,1fr); }
-  .choices button,.welcome form button,.welcome input,.welcome select { width: 100%; min-height: 44px; }
-  .guides { column-gap: 12px; }
-  .guides svg { display: none; }
+  .choices { gap: 7px; }
+  .choices button { font-size: 12px; padding: 7px 9px; gap: 6px; min-height: 52px; }
+  .body { min-block-size: 111px; }
+  .welcome form { flex-direction: column; }
+  .welcome form button,.welcome input,.welcome select { width: 100%; min-height: 44px; justify-content: center; }
+  .heading { min-height: 48px; }
+  .heading h2 { font-size: 20px; }
+  .heading button { font-size: 13px; min-height: 44px; min-width: 44px; justify-content: end; }
+}
+@container (max-width:310px) {
+  .choices button { min-height: 65px; }
+  .choices svg, .choices :global(.companion-art) { display: none; }
+  .body { min-block-size: 137px; }
 }

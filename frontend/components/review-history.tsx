@@ -1,6 +1,6 @@
 'use client'
 
-import {useId, useRef, useState} from 'react'
+import {useId, useLayoutEffect, useRef, useState} from 'react'
 import {z} from 'zod/v4'
 import {currentLanguage} from '../lib/language'
 import {api, ApiError, json} from '../lib/workspace-api'
@@ -58,7 +58,10 @@ export default function ReviewHistory({chatId, questionId, refresh, busy}: {
   busy: boolean
 }) {
   const en = currentLanguage() === 'en'
-  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  const request = useRef(0)
+  const [opened, setOpened] = useState(false)
   const heading = useId()
   const [preview, setPreview] = useState<Preview | null>(null)
   const [part, setPart] = useState<Part | null>(null)
@@ -66,48 +69,70 @@ export default function ReviewHistory({chatId, questionId, refresh, busy}: {
   const [error, setError] = useState(false)
   const path = '/chats/' + encodeURIComponent(chatId) + '/file-reviews/' + encodeURIComponent(questionId)
 
+  useLayoutEffect(() => {
+    if (!opened) return
+    title.current?.focus({preventScroll: true})
+    return () => {trigger.current?.focus({preventScroll: true})}
+  }, [opened])
+
+  function close() {
+    request.current++
+    setOpened(false)
+    setPart(null)
+    setPreview(null)
+    setWorking(false)
+  }
+
   async function open() {
+    const revision = ++request.current
     setPart(null)
     setError(false)
     setWorking(true)
-    dialog.current?.showModal()
+    setOpened(true)
     try {
       const result = await api(path, previewSchema)
       if (result.question_id !== questionId) throw new ApiError('context_conflict', 'Review changed')
-      if (dialog.current?.open) setPreview(result)
+      if (request.current === revision) setPreview(result)
     } catch (err) {
       if (!(err instanceof ApiError)) throw err
-      setError(true)
-    } finally { setWorking(false) }
+      if (request.current === revision) setError(true)
+    } finally { if (request.current === revision) setWorking(false) }
   }
 
   async function remove() {
     if (!preview || !part || working || busy) return
+    const revision = request.current
     setWorking(true)
     try {
       await api(path + '/remove', z.object({removed: z.literal(part)}),
         json({part, confirmed: true, revision: preview.revision}))
-      dialog.current?.close()
+      if (request.current === revision) close()
     } catch (err) {
       if (!(err instanceof ApiError)) throw err
-      setPart(null)
-      setPreview(null)
-      setError(true)
+      if (request.current === revision) {
+        setPart(null)
+        setPreview(null)
+        setError(true)
+      }
     } finally {
-      setWorking(false)
+      if (request.current === revision) setWorking(false)
       await refresh()
     }
   }
 
   const info = preview?.dependencies
   return <>
-    <button type="button" className={styles.trigger} disabled={working} onClick={() => void open()}>
+    <button ref={trigger} type="button" className={styles.trigger} hidden={opened} disabled={working} onClick={() => void open()}>
       {en ? 'Manage review history' : '管理审阅记录'}
     </button>
-    <dialog className={styles.dialog} ref={dialog} aria-labelledby={heading}
-      onKeyDown={event => event.stopPropagation()}
-      onClose={() => {setPart(null); setPreview(null)}}>
-      <h3 id={heading}>{en ? 'File review history' : '文件审阅记录'}</h3>
+    {opened && <section className={styles.history} aria-labelledby={heading}
+      onKeyDown={event => {
+        if (event.key !== 'Escape') return
+        event.preventDefault()
+        event.stopPropagation()
+        close()
+      }}>
+      <h3 ref={title} tabIndex={-1} id={heading}>{en ? 'File review history' : '文件审阅记录'}</h3>
       {working && <p role="status">{en ? 'Checking this review…' : '正在核对该记录…'}</p>}
       {error && <p role="alert">{en ? 'Could not confirm the current record. Close and reopen to check before trying again.' : '无法确认当前记录，请关闭并重新打开核对后再试。'}</p>}
       {preview && info && <>
@@ -145,7 +170,7 @@ export default function ReviewHistory({chatId, questionId, refresh, busy}: {
           </div>
         </section>}
       </>}
-      <button type="button" className="outline-button" onClick={() => dialog.current?.close()}>{en ? 'Close' : '关闭'}</button>
-    </dialog>
+      <button type="button" className="outline-button" onClick={close}>{en ? 'Close' : '关闭'}</button>
+    </section>}
   </>
 }

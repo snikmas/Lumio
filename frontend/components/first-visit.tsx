@@ -2,7 +2,7 @@
 
 import {useEffect, useLayoutEffect, useRef, useState} from 'react'
 import CompanionArt from './companion-art'
-import {ArrowRight, BookOpen, Compass, Search, GraduationCap} from 'lucide-react'
+import {ArrowRight, Compass, Search, GraduationCap} from 'lucide-react'
 import {countryLabel} from '@/lib/catalogue'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {UniversityListSchema} from '@/lib/response-schemas'
@@ -17,7 +17,6 @@ type Props = {
   onFunding: () => void
   onSearch: (country: string, query: string) => void
   onAsk: (prompt: string) => void
-  onGuide: (chapter: 'direction' | 'programme') => void
 }
 
 async function destinations() {
@@ -78,13 +77,13 @@ export function useWelcome(){
   return {visible,dismiss}
 }
 
-export default function FirstVisit({english: en, onSearch, onAsk, onGuide, onFunding, dismiss}: Props) {
+export default function FirstVisit({english: en, onSearch, onAsk, onFunding, dismiss}: Props) {
   const [step, setStep] = useState<Choice | null>(null)
   const [query, setQuery] = useState('')
   const title = useRef<HTMLHeadingElement>(null)
   const previousStep = useRef(step)
   useLayoutEffect(() => {
-    if (previousStep.current !== step) title.current?.focus()
+    if (previousStep.current !== step) title.current?.focus({preventScroll:true})
     previousStep.current = step
   }, [step])
   function browse(country: string, name: string) {
@@ -105,29 +104,23 @@ export default function FirstVisit({english: en, onSearch, onAsk, onGuide, onFun
         }
       }}>{step ? (en ? 'Back' : '返回') : (en ? 'Skip' : '跳过')}</button>
     </div>
-    {!step && <>
-      <p>{en ? 'No documents needed.' : '无需上传文档。'}</p>
-      <div className={styles.choices}>
-        <button className={styles.primary} onClick={() => setStep('destination')}>
-          <Compass size={16} aria-hidden/>{en ? 'I have a country in mind' : '我有目标国家'}
-        </button>
-        <button onClick={() => setStep('university')}><Search size={16} aria-hidden/>{en ? 'I know my university' : '我有目标大学'}</button>
-        <button onClick={() => {dismiss(); onFunding()}}><GraduationCap size={16} aria-hidden/>{en ? 'I need a scholarship' : '我需要奖学金'}</button>
-        <button onClick={() => onAsk(en ? 'I’m not sure where to study. Help me choose, one question at a time.' : '我还不确定去哪儿留学。请每次问我一个问题，帮我选择。')}>
-          <CompanionArt/>{en ? 'Help me choose' : '帮我选择'}
-        </button>
-      </div>
-    </>}
-    {step === 'destination' && <Destination english={en} onPick={country => browse(country, '')}/>}
-    {step === 'university' && <form onSubmit={event => {event.preventDefault(); if (query.trim()) browse('', query.trim())}}>
-      <input type="search" maxLength={200} value={query} onChange={event => setQuery(event.target.value)}
-        placeholder={en ? 'University or programme' : '大学或项目'} aria-label={en ? 'University or programme' : '大学或项目'}/>
-      <button className={styles.primary} disabled={!query.trim()}>{en ? 'Find a match' : '搜索'}<ArrowRight size={15} aria-hidden/></button>
-    </form>}
-    <div className={styles.guides}>
-      <BookOpen size={14} aria-hidden/>
-      <button onClick={() => onGuide('direction')}>{en ? 'Before you start' : '开始之前'}</button>
-      <button onClick={() => onGuide('programme')}>{en ? 'Choosing programmes' : '如何选择项目'}</button>
+    <div className={styles.body}>
+      {!step && <div className={styles.choices}>
+          <button onClick={() => setStep('destination')}>
+            <Compass size={16} aria-hidden/>{en ? 'Choose a country' : '选择国家'}
+          </button>
+          <button onClick={() => setStep('university')}><Search size={16} aria-hidden/>{en ? 'Find a university' : '查找大学'}</button>
+          <button onClick={() => {dismiss(); onFunding()}}><GraduationCap size={16} aria-hidden/>{en ? 'Find scholarships' : '查找奖学金'}</button>
+          <button onClick={() => onAsk(en ? 'I’m not sure where to study. Help me choose, one question at a time.' : '我还不确定去哪儿留学。请每次问我一个问题，帮我选择。')}>
+            <CompanionArt/>{en ? 'Help me choose' : '帮我选择'}
+          </button>
+        </div>}
+      {step === 'destination' && <Destination english={en} onPick={country => browse(country, '')}/>}
+      {step === 'university' && <form onSubmit={event => {event.preventDefault(); if (query.trim()) browse('', query.trim())}}>
+        <input type="search" maxLength={200} value={query} onChange={event => setQuery(event.target.value)}
+          placeholder={en ? 'University or programme' : '大学或项目'} aria-label={en ? 'University or programme' : '大学或项目'}/>
+        <button className={styles.primary} disabled={!query.trim()}>{en ? 'Find a match' : '搜索'}<ArrowRight size={15} aria-hidden/></button>
+      </form>}
     </div>
   </section>
 }

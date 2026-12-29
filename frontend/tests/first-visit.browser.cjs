@@ -9,7 +9,7 @@ for (const width of [390, 1440]) {
     await withReviewFixture(async (page, {requests}) => {
       await welcome(page).waitFor()
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true)
-      await button(page,'I have a country in mind').click()
+      await button(page,'Choose a country').click()
       await page.getByLabel('Study destination').selectOption('Canada')
       const result = page.waitForRequest(req => {
         const url = new URL(req.url())
@@ -30,7 +30,7 @@ for (const width of [390, 1440]) {
 
 test('Known target opens Explore with an explicit search and no previous country filter',options,async()=>{
   await withReviewFixture(async page=>{
-    await button(page,'I know my university').click()
+    await button(page,'Find a university').click()
     await page.getByLabel('University or programme',{exact:true}).fill('Tideline Institute')
     const result = page.waitForRequest(req=>{
       const url = new URL(req.url())
@@ -74,7 +74,7 @@ for (const width of [390, 720, 1440]) {
   test(`First visit keeps keyboard focus through a failed country lookup and retry at ${width}px`, options, async () => {
     let attempts = 0
     await withReviewFixture(async (page, {requests, reload}) => {
-      await button(page, 'I have a country in mind').press('Enter')
+      await button(page, 'Choose a country').press('Enter')
       const panel = page.getByRole('region', {name:'Where would you like to study?'})
       const retry = button(panel, 'Try again')
       const secondFailure = page.waitForResponse(response =>
@@ -91,7 +91,7 @@ for (const width of [390, 720, 1440]) {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       await button(panel, 'Back').press('Enter')
       assert.ok(await welcome(page).evaluate(node => node === document.activeElement))
-      await button(page, 'I know my university').press('Enter')
+      await button(page, 'Find a university').press('Enter')
       await page.getByLabel('University or programme', {exact:true}).fill('   ')
       assert.ok(await button(page, 'Find a match').isDisabled())
       await button(page, 'Back').press('Enter')
@@ -118,7 +118,7 @@ test('A returning applicant with confirmed profile facts resumes Home without fi
     },
   }
   await withReviewFixture(async (page, {requests}) => {
-    await page.getByText('7 of 8 facts · 0 documents', {exact:true}).waitFor()
+    await page.getByText('7 of 8 facts', {exact:true}).waitFor()
     await page.getByRole('heading', {name:'Find your first programme', exact:true}).waitFor()
     assert.equal(await welcome(page).count(), 0)
     assert.equal(await page.evaluate(()=>localStorage.getItem('lumio-welcome-dismissed')), null)
@@ -192,3 +192,117 @@ test('a reopened comparison keeps keyboard focus on the selected programme after
     return true
   }})
 })
+
+for (const language of ['en', 'zh-CN']) {
+  for (const width of [390, 1700]) {
+    test(`Fresh Home keeps one stable, actionable checklist across all milestones (${language}, ${width}px)`, options, async () => {
+      const en = language === 'en'
+      const titles = en
+        ? ['Programmes', 'Build profile', 'Plan applications', 'Write statements', 'Funding', 'Submit and track']
+        : ['选择项目', '完善资料', '规划申请', '撰写文书', '资助', '提交与跟进']
+      await withReviewFixture(async (page, {requests, fixture}) => {
+        const starter = page.locator('[data-welcome]')
+        const route = page.getByRole('region', {name:en ? 'Your route' : '申请路线', exact:true})
+        const checklist = page.getByRole('region', {name:en ? 'Current step checklist' : '当前步骤清单', exact:true})
+        const milestones = route.locator('ol > li > button')
+        const rows = checklist.locator('ul > li > button')
+        await starter.waitFor()
+        await rows.first().waitFor()
+        assert.equal(await milestones.count(), 6)
+
+        async function measureSkeleton() {
+          await page.evaluate(async () => {
+            await document.fonts.ready
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+          })
+          const coordinates = {}
+          for (const [name, locator] of Object.entries({welcome:starter, route, checklist, firstRow:rows.first()})) {
+            assert.equal(await locator.isVisible(), true, `${name} stays visible`)
+            coordinates[name] = await locator.evaluate(node => {
+              const rect = node.getBoundingClientRect()
+              return {x:rect.left + window.scrollX, y:rect.top + window.scrollY, width:rect.width}
+            })
+          }
+          assert.ok(await starter.evaluate(node => {
+            const next = document.querySelector('section[aria-label="Your route"], section[aria-label="申请路线"]')
+            return next && node.getBoundingClientRect().bottom <= next.getBoundingClientRect().top + 1
+          }), 'The welcome choices stay above the route')
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
+          assert.equal(await page.getByRole('dialog').count(), 0, 'Selecting a milestone never opens a modal')
+          assert.ok(await rows.count() > 0, 'Every milestone has a task list')
+          assert.equal(await checklist.locator('ul > li').count(), await rows.count(), 'Each task is a semantic list item with one button')
+          assert.ok(await rows.evaluateAll(buttons => buttons.every(node => {
+            const item = node.parentElement
+            const row = item.getBoundingClientRect()
+            const button = node.getBoundingClientRect()
+            return !node.disabled && node.textContent.trim().length > 0
+              && item.children.length === 1 && !node.querySelector('button, a, input, select, textarea')
+              && Math.abs(button.left - row.left) <= 2 && button.width >= row.width - 2
+              && button.height >= row.height - 2
+          })), 'The entire task row is an enabled button, including its trailing edge')
+          return coordinates
+        }
+
+        const initial = await measureSkeleton()
+        const startChoices = en ? ['Choose a country', 'Find a university'] : ['选择国家', '查找大学']
+        for (const choice of startChoices) {
+          await button(starter, choice).click()
+          const form = await measureSkeleton()
+          assert.equal(form.route.y, initial.route.y, choice+' keeps the route in place')
+          assert.equal(form.checklist.y, initial.checklist.y, choice+' keeps the checklist in place')
+          await button(starter, en ? 'Back' : '返回').click()
+        }
+        for (let index = 0; index < titles.length; index++) {
+          const milestone = milestones.nth(index)
+          assert.ok((await milestone.innerText()).includes(titles[index]))
+          for (const activation of ['click', 'keyboard']) {
+            if (activation === 'click') await milestone.click()
+            else await milestone.press('Enter')
+            await checklist.getByRole('heading', {name:titles[index], exact:true}).waitFor()
+            assert.equal(await milestone.getAttribute('aria-pressed'), 'true', 'Reselecting keeps this milestone selected')
+            assert.equal(await route.locator('ol > li > button[aria-pressed="true"]').count(), 1)
+            const current = await measureSkeleton()
+            for (const name of Object.keys(initial)) {
+              for (const dimension of ['x', 'y', 'width']) {
+                assert.ok(Math.abs(current[name][dimension] - initial[name][dimension]) <= 1,
+                  `${titles[index]} ${activation}: ${name}.${dimension} stays at ${initial[name][dimension]}, received ${current[name][dimension]}`)
+              }
+            }
+          }
+        }
+
+        await milestones.nth(4).press('Enter')
+        const funding = rows.first()
+        assert.equal(await funding.innerText(), en ? 'Browse funding' : '浏览资助')
+        const fundingRead = page.waitForRequest(request => {
+          const url = new URL(request.url())
+          return url.pathname === '/api/catalogue/explore' && url.searchParams.get('tab') === 'scholarships'
+        })
+        await funding.scrollIntoViewIfNeeded()
+        const bounds = await funding.boundingBox()
+        assert.ok(bounds)
+        await funding.click({position:{x:bounds.width - 8, y:bounds.height / 2}})
+        await fundingRead
+        await page.getByRole('searchbox', {name:en ? 'Search scholarships' : '搜索奖学金', exact:true}).waitFor()
+        assert.ok(await page.getByRole('dialog').count() <= 1, 'Funding opens without nested modals')
+        assert.deepEqual(requests.filter(request => request.method !== 'GET'), [])
+        assert.deepEqual(fixture.requests.filter(request => request.method !== 'GET'), [])
+      }, {language, width, height:1000})
+    })
+  }
+}
+
+for (const language of ['en', 'zh-CN']) {
+  test('Funding opens the budget editor without changing profile data in '+language, options, async () => {
+    await withReviewFixture(async (page, {requests,fixture}) => {
+      await page.getByRole('button', {name:language==='en'?/Not assessed here.*Funding/:/此处未评估.*资助/}).click()
+      await button(page.locator('#roadmap-tasks'), language==='en'?'Set a budget':'填写预算').click()
+      const budget=page.getByRole('checkbox',{name:language==='en'?'Record budget':'记录预算',exact:true})
+      await page.waitForFunction(()=>document.activeElement?.matches('.profile-form input[type=checkbox]'))
+      assert.ok(await budget.evaluate(node=>node===document.activeElement))
+      assert.equal(await budget.isChecked(),false)
+      assert.equal(await page.getByRole('dialog').count(),0)
+      assert.deepEqual([...requests,...fixture.requests].filter(request=>request.method!=='GET'),[])
+    }, {language,width:390})
+  })
+}

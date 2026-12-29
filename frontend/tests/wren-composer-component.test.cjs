@@ -48,7 +48,19 @@ const bundle = browserBundle(`
     window.changeOpen = setOpen
     window.sends ??= []
     window.messages ??= []
-    return React.createElement(React.Fragment, null,
+    return React.createElement('aside', {role:window.outerModal?'dialog':undefined,
+      'aria-modal':window.outerModal?true:undefined,'aria-label':'Wren',onKeyDown:event=>{
+        if (!window.outerModal) return
+        if (event.key==='Escape') window.outerEscapes=(window.outerEscapes||0)+1
+        if (event.key==='Tab') {
+          const targets=[...event.currentTarget.querySelectorAll('button:not(:disabled), textarea, summary')]
+            .filter(node=>node.getClientRects().length)
+          const first=targets[0],last=targets[targets.length-1]
+          if (event.shiftKey && document.activeElement===first) {event.preventDefault();last?.focus()}
+          else if (!event.shiftKey && document.activeElement===last) {event.preventDefault();first?.focus()}
+        }
+      }},
+      window.outerModal && React.createElement('button',{type:'button'},'Close Wren'),
       React.createElement(Composer,{workspace:w,open,blocked:blocked||unknown,approvalOpen:false,composer,form,
         onSubmit:(text,fromDraft)=>window.messages.push({text,fromDraft})}),
       error && React.createElement('p',{role:'alert'},error),
@@ -57,7 +69,7 @@ const bundle = browserBundle(`
   createRoot(document.getElementById('root')).render(React.createElement(App))
 `, path.join(__dirname, 'wren-composer-entry.cjs'))
 
-async function scenario(run, {language = 'en', failUpload = false, failLibrary = false} = {}) {
+async function scenario(run, {language = 'en', failUpload = false, failLibrary = false, outerModal = false} = {}) {
   const browser = await chromium.launch({headless:true})
   const writes = [], errors = []
   let failedUpload = false
@@ -83,6 +95,7 @@ async function scenario(run, {language = 'en', failUpload = false, failLibrary =
     })
     await page.goto('https://synthetic.example.invalid/')
     await page.addStyleTag({content:bundle.css})
+    await page.evaluate(value=>{window.outerModal=value},outerModal)
     await page.addScriptTag({content:bundle.script})
     await page.locator('#assistant-input').waitFor()
     await run(page, writes)
@@ -104,7 +117,7 @@ test('file selection pins document version; permission is explicit and only one 
     assert.equal(await chip.count(), 1)
     await page.locator('#assistant-input').fill('Check my synthetic CV for clarity')
     await page.getByRole('button',{name:'Send message',exact:true}).click()
-    const dialog = page.getByRole('dialog')
+    const dialog = page.getByRole('region')
     await dialog.waitFor()
     assert.deepEqual(await page.evaluate(()=>window.sends), [])
     assert.match(await dialog.innerText(), /Synthetic CV.pdf · v2/)
@@ -134,16 +147,16 @@ test('route and context changes invalidate open file permission', async () => {
   await scenario(async page => {
     await pick(page)
     await page.getByRole('button',{name:'Send message',exact:true}).click()
-    await page.getByRole('dialog').waitFor()
+    await page.getByRole('region').waitFor()
     await page.evaluate(()=>window.changeContext('context-two'))
-    await page.getByRole('dialog').waitFor({state:'detached'})
+    await page.getByRole('region').waitFor({state:'detached'})
     assert.deepEqual(await page.evaluate(()=>window.sends),[])
     await page.getByRole('button',{name:'Send message',exact:true}).click()
-    await page.getByRole('dialog').waitFor()
+    await page.getByRole('region').waitFor()
     await page.evaluate(()=>window.changeRoute('fixture'))
-    await page.getByRole('dialog').waitFor({state:'detached'})
+    await page.getByRole('region').waitFor({state:'detached'})
     await page.getByRole('button',{name:'Send message',exact:true}).click()
-    const dialog = page.getByRole('dialog')
+    const dialog = page.getByRole('region')
     await dialog.getByText('The offline demo only checks whether it can extract text. It cannot review the content or answer your question. Nothing goes to the cloud.', {exact: true}).waitFor()
     assert.doesNotMatch(await dialog.innerText(), /No cloud request|provider may retry/)
     await page.keyboard.press('Escape')
@@ -155,7 +168,7 @@ test('file-only send confirms and dispatches the exact default question', async 
   await scenario(async page => {
     await pick(page)
     await page.getByRole('button',{name:'Send message',exact:true}).click()
-    const dialog = page.getByRole('dialog')
+    const dialog = page.getByRole('region')
     await dialog.waitFor()
     assert.match(await dialog.innerText(), /Review the selected files\./)
     assert.deepEqual(await page.evaluate(()=>window.sends),[])
@@ -177,7 +190,7 @@ test('new files default to one use and cancellation drops only the temporary fil
       const remove=page.getByRole('button',{name:'Remove Temporary file.pdf'})
       await remove.waitFor()
       await page.getByRole('button',{name:'Send message',exact:true}).click()
-      const dialog=page.getByRole('dialog')
+      const dialog=page.getByRole('region')
       assert.match(await dialog.innerText(),/Temporary file.pdf · v1 · Use once/)
       if (cancel==='Escape') await page.keyboard.press('Escape')
       else if (cancel==='minimize') await page.evaluate(()=>window.changeOpen(false))
@@ -276,7 +289,7 @@ test('narrow panel keeps file picker and confirmation reachable; closing discard
     await pick(page)
     await page.locator('#assistant-input').fill('Synthetic narrow-screen question')
     await page.getByRole('button',{name:'Send message',exact:true}).click()
-    const dialog = page.getByRole('dialog')
+    const dialog = page.getByRole('region')
     await dialog.waitFor()
     const bounds = await dialog.boundingBox()
     assert.ok(bounds.x>=0 && bounds.x+bounds.width<=420)
@@ -323,7 +336,7 @@ for(const [width,height,text] of [[320,560,'Long English question '.repeat(26)],
     const send=page.getByRole('button',{name:'Send message',exact:true})
     await page.locator('#assistant-input').fill(text)
     await send.click()
-    const dialog=page.getByRole('dialog')
+    const dialog=page.getByRole('region')
     const heading=page.getByRole('heading',{name:'Let Wren read these files?'})
     assert.equal(await heading.evaluate(el=>el===document.activeElement),true)
     assert.equal(await dialog.evaluate(el=>el.scrollTop),0)
@@ -348,7 +361,7 @@ for (const language of ['en', 'zh-CN']) {
       await page.locator('input[type=file]').setInputFiles(file)
       await page.locator('#assistant-input').fill(en ? 'Check my statement.' : '请检查我的个人陈述。')
       await page.locator('#assistant-input').press('Enter')
-      const dialog = page.getByRole('dialog', {name:en ? 'Test text extraction on this device?' : '允许在本机测试文字提取吗？'})
+      const dialog = page.getByRole('region', {name:en ? 'Test text extraction on this device?' : '允许在本机测试文字提取吗？'})
       await dialog.getByText(en ? /cannot review the content or answer your question/ : /无法审阅内容或回答你的问题/).waitFor()
       assert.doesNotMatch(await dialog.innerText(), /fixture|subscription|提供商|服务商/)
       await dialog.getByRole('button', {name:en ? 'Go back' : '返回'}).click()
@@ -358,3 +371,48 @@ for (const language of ['en', 'zh-CN']) {
     }, {language})
   })
 }
+
+
+for (const language of ['en', 'zh-CN']) test(`file permission stays inline in Wren, with keyboard cancellation and resize in ${language}`, async()=>{
+  const en=language==='en'
+  await scenario(async(page,writes)=>{
+    await page.setViewportSize({width:1280,height:900})
+    await page.evaluate(()=>window.changeFiles([{document_id:'synthetic-cv',version:2,name:'Synthetic CV.pdf'}]))
+    const input=page.locator('#assistant-input')
+    await input.fill(en?'Review my CV':'请审阅我的简历')
+    const send=page.getByRole('button',{name:en?'Send message':'发送消息',exact:true})
+    await send.focus();await send.press('Enter')
+    const decision=page.getByRole('region',{name:en?'Let Wren read these files?':'允许小渡读取这些文件？'})
+    await decision.waitFor()
+    assert.equal(await page.getByRole('dialog').count(),1)
+    assert.equal(await page.locator('dialog').count(),0)
+    assert.equal(await input.isVisible(),false)
+    assert.deepEqual(await page.evaluate(()=>window.sends),[])
+    assert.equal(writes.length,0)
+    await page.keyboard.press('Tab')
+    const back=decision.getByRole('button',{name:en?'Go back':'返回'})
+    assert.equal(await back.evaluate(node=>node===document.activeElement),true)
+    await page.keyboard.press('Tab')
+    const allow=decision.getByRole('button',{name:en?'Allow once':'允许一次'})
+    assert.equal(await allow.evaluate(node=>node===document.activeElement),true)
+    await page.keyboard.press('Tab')
+    assert.equal(await page.getByRole('button',{name:'Close Wren'}).evaluate(node=>node===document.activeElement),true)
+    await page.keyboard.press('Shift+Tab')
+    assert.equal(await allow.evaluate(node=>node===document.activeElement),true)
+    await page.setViewportSize({width:320,height:560})
+    await page.evaluate(()=>document.getElementById('root').style.cssText='margin-top:0;width:304px')
+    const bounds=await decision.boundingBox()
+    assert.ok(bounds.x>=0&&bounds.x+bounds.width<=320)
+    assert.ok(bounds.height<=560*.55+1)
+    assert.equal(await decision.evaluate(node=>node.scrollWidth<=node.clientWidth),true)
+    await page.keyboard.press('Escape')
+    await decision.waitFor({state:'detached'})
+    assert.equal(await send.evaluate(node=>node===document.activeElement),true)
+    assert.equal(await page.evaluate(()=>window.outerEscapes||0),0)
+    assert.deepEqual(await page.evaluate(()=>window.sends),[])
+    await send.press('Enter')
+    await page.getByRole('button',{name:en?'Allow once':'允许一次'}).click()
+    assert.equal(await page.evaluate(()=>window.sends.length),1)
+    assert.equal(writes.length,0)
+  },{language,outerModal:true})
+})

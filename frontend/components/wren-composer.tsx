@@ -52,7 +52,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   const dock = useRef<HTMLDivElement>(null)
   const plus = useRef<HTMLButtonElement>(null)
   const uploadInput = useRef<HTMLInputElement>(null)
-  const dialog = useRef<HTMLDialogElement>(null)
+  const decision = useRef<HTMLElement>(null)
   const permissionHeading = useRef<HTMLHeadingElement>(null)
   const picker = useRef<HTMLElement>(null)
   const permissionTrigger = useRef<HTMLElement | null>(null)
@@ -141,25 +141,10 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
 
   useLayoutEffect(() => {
     if (!permission) return
-    const element = dialog.current
-    if (!element) return
-    function position() {
-      const anchor = dock.current?.getBoundingClientRect()
-      if (!anchor || !element) return
-      element.style.left = `${Math.max(12, anchor.left)}px`
-      element.style.width = `${Math.min(anchor.width, window.innerWidth - 24)}px`
-      const bottom = Math.max(12, Math.min(window.innerHeight - 112, window.innerHeight - anchor.bottom))
-      element.style.bottom = `${bottom}px`
-      element.style.maxHeight = `${window.innerHeight - bottom - 12}px`
-    }
-    position()
-    element.showModal()
+    const element = decision.current
     permissionHeading.current?.focus({preventScroll: true})
-    element.scrollTop = 0
-    window.addEventListener('resize', position)
+    if (element) element.scrollTop = 0
     return () => {
-      window.removeEventListener('resize', position)
-      element.close()
       permissionTrigger.current?.focus({preventScroll: true})
     }
   }, [permission])
@@ -222,7 +207,7 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   }
 
   function submit() {
-    if (locked) return
+    if (locked || permission) return
     if (!files.length) {
       if (w.reviewOnly) return
       if (w.assistantDraft.trim()) onSubmit(w.assistantDraft, true)
@@ -240,12 +225,17 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
   }
 
   return <div className={styles.dock} ref={dock} onKeyDown={event => {
-    if (event.key === 'Escape' && menu) {
+    if (event.key === 'Escape' && permission) {
+      event.preventDefault()
+      event.stopPropagation()
+      cancelPermission()
+    } else if (event.key === 'Escape' && menu) {
       event.preventDefault()
       event.stopPropagation()
       closeMenu()
     }
   }}>
+    <div hidden={Boolean(permission)}>
     {w.reviewOnly && !locked && <div className={styles.note}>
       <p role="status">{copy('This question is still for file review. Reattach a file or switch to regular chat.',
         '此问题仍用于文件审阅。请重新添加文件，或切换至普通对话。')}</p>
@@ -357,8 +347,8 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
     {files.length > 0 && !local && !model && <p className={styles.status} role="status">{copy(
       'Read the exact provider and model before granting file permission. Your files remain selected.',
       '请先读取确切的服务商和模型，再授权文件处理。已保留所选文件。')}</p>}
-    {permission && <dialog ref={dialog} className={styles.permission} aria-labelledby="assistant-file-permission-title"
-      onCancel={event => {event.preventDefault(); cancelPermission()}} onKeyDown={event => event.stopPropagation()}>
+    </div>
+    {permission && <section ref={decision} className={styles.permission} aria-labelledby="assistant-file-permission-title">
       <h3 ref={permissionHeading} tabIndex={-1} id="assistant-file-permission-title">{permission.local
         ? copy('Test text extraction on this device?', '允许在本机测试文字提取吗？')
         : copy('Let Wren read these files?', '允许小渡读取这些文件？')}</h3>
@@ -404,6 +394,6 @@ export default function WrenComposer({workspace: w, blocked, approvalOpen, compo
           w.sendFileReview(permission.text, permission.route)
         }}>{copy('Allow once', '允许一次')}</button>
       </div>
-    </dialog>}
+    </section>}
   </div>
 }

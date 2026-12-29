@@ -256,7 +256,7 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
     alternate.university={...alternate.university,country:'Netherlands',name:'Coastal University',university_id:F.institution.university_id}
     delete alternate.matching_programmes[1].tuition_waiver
     await scenario({lang,width,listings:[...options,alternate]},async({page,button,input})=>{
-      await button(en?'I need a scholarship':'我需要奖学金').click()
+      await button(en?'Find scholarships':'查找奖学金').click()
       await input(en?'Degree for funding comparison':'资助比较的学位').selectOption('bachelor')
       await input(en?'Subject or programme name':'专业或项目名称').fill('Computer Science')
       const notice=page.getByText(en?/Check citizenship requirements/:/请先核实国籍要求/)
@@ -273,7 +273,7 @@ for(const [lang,width] of [['en',1440],['zh-CN',390]]){
 
   test('scholarship starter opens one degree picker and distinguishes CS in '+lang,async()=>{
     await scenario({lang,width},async({page,button,input})=>{
-      await button(en?'I need a scholarship':'我需要奖学金').click()
+      await button(en?'Find scholarships':'查找奖学金').click()
       const degree=input(en?'Degree for funding comparison':'资助比较的学位')
       await degree.selectOption('bachelor')
       assert.equal(await input(en?'Degree to compare':'对比学位').count(),0)
@@ -619,7 +619,8 @@ for (const [lang,width] of [['en',1440],['zh-CN',320]]) {
       await active.waitFor()
       await mount('')
       await active.waitFor()
-      await page.getByText(en?'No application deadlines or follow-ups recorded.':'暂无申请截止日期或跟进记录。',{exact:true}).waitFor()
+      assert.equal(await page.getByRole('heading',{name:en?'Deadlines and follow-ups':'截止日期与跟进'}).count(),0)
+      assert.equal(await page.getByText(en?'No application deadlines or follow-ups recorded.':'暂无申请截止日期或跟进记录。',{exact:true}).count(),0)
       await page.getByText(en?/Next published deadline.*2027-02-28/:/下一个已公布的截止日期.*2027-02-28/).waitFor()
       await button(en?'Review reminders in Saved':'在收藏中查看提醒').click()
       await active.waitFor()
@@ -643,7 +644,7 @@ for (const [lang,width] of [['en',320],['zh-CN',1440]]) {
     listings[1].matching_programmes[1].tuition_waiver.fees={
       annual_insurance_cny:[1000],monthly_room_cny:[800,1000],application_cny:600,self_funded_application_cny:500}
     await scenario({lang,width,listings},async({page,button,input})=>{
-      await button(en?'I need a scholarship':'我需要奖学金').click()
+      await button(en?'Find scholarships':'查找奖学金').click()
       await input(en?'Degree for funding comparison':'资助比较的学位').selectOption('bachelor')
       await input(en?'Subject or programme name':'专业或项目名称').fill('computer science')
       await input(en?'Maximum out of pocket':'自付上限').fill('30000')

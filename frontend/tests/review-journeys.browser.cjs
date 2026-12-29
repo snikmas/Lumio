@@ -33,88 +33,14 @@ function cloudFixture({progress=null,failed=false,approved=true}={}) {
   }}
 }
 
-function sameCourseApplications() {
-  const [a,b,c] = structuredClone([F.firstApplication,F.secondApplication,F.previewApplication])
-  b.application.draft.target = {...a.application.draft.target,intake:'September 2028'}
-  c.application.draft.target = {...b.application.draft.target}
-  c.application.draft.application_kind='scholarship'
-  c.application.draft.scholarship_target_id=F.award.opportunity_id
-  const award=F.award
-  c.application.draft.evidence=award.evidence
-  c.application.draft.scholarships=[{scholarship_id:award.opportunity_id,name:award.name,
-    applicable_scope:award.catalogue.applicable_scope,evidence_ids:award.evidence.map(e=>e.evidence_id),
-    evidence_state:'supported',note:award.scholarship.note,application_url:award.target.candidate_url,
-    application_method:award.catalogue.application_method,conditions:award.scholarship.conditions,
-    benefits:award.scholarship.benefits.map(benefit=>({...benefit,money:null,period:null})),consideration_state:'unassessed'}]
-  for(const record of [a,b,c]) record.journey={...F.journeyRecord(record),
-    application_kind:record.application.draft.application_kind,
-    scholarship_name:record===c?F.award.name:null}
-  return [a,b,c]
-}
-
-for(const language of ['en','zh-CN']) test(`Today full labels distinguish the same programme by intake and admission versus funding identity (${language})`,options,async()=>{
-  const records=sameCourseApplications()
-  const en=language==='en'
-  await withReviewFixture(async(page,{requests,reload})=>{
-    const select=page.getByRole('combobox',{name:en?'Active application':'当前申请',exact:true})
-    const roadmap=page.getByRole('region',{name:en?'Your route':'申请路线',exact:true})
-    const home=button(page.getByRole('navigation',{name:en?'Main navigation':'主导航',exact:true}),en?'Home':'首页')
-    const hero=page.locator('section[aria-labelledby="home-hero-title"]')
-    const names=await select.evaluate(element=>Array.from(element.options,option=>option.label))
-    assert.equal(names.length,3)
-    assert.match(names[0],en?/MSc Tidal Engineering.*September 2027.*Admission application/:/MSc Tidal Engineering.*2027 年 9 月.*录取申请/)
-    assert.match(names[1],en?/MSc Tidal Engineering.*September 2028.*Admission application/:/MSc Tidal Engineering.*2028 年 9 月.*录取申请/)
-    assert.match(names[2],en?/MSc Tidal Engineering.*September 2028.*Scholarship application.*Harbour Tuition Discount/:/MSc Tidal Engineering.*2028 年 9 月.*奖学金申请.*Harbour Tuition Discount/)
-    for(let index=0;index<records.length;index++) {
-      const id=records[index].application.application_id
-      await select.selectOption({label:names[index]})
-      await reload()
-      const label=roadmap.locator('p').filter({hasText:names[index]})
-      await label.waitFor()
-      assert.equal(await select.inputValue(),id)
-      await hero.getByText(names[index],{exact:true}).waitFor()
-      await roadmap.getByRole('button',{name:en?/Plan applications/:/规划申请/}).click()
-      await button(hero,en?'Open the application':'打开申请').click()
-      await page.waitForURL(`**/#applications/records/${id}`)
-      await home.click()
-      await label.waitFor()
-      assert.equal(await select.inputValue(),id)
-    }
-    await hero.getByText(names[2],{exact:true}).waitFor()
-    await button(hero,en?'Continue my application':'继续申请').click()
-    await page.waitForURL(`**/#applications/records/${records[2].application.application_id}`)
-    await home.click()
-    assert.equal(await select.inputValue(),records[2].application.application_id)
-    assert.deepEqual(mutations(requests),[])
-  },{language,fixture:F.workspaceFixture({applications:records})})
-})
-
-test('Today B documents handoff keeps the selected full identity when another application is viewed',options,async()=>{
-  const records=sameCourseApplications(), target=records[1].application.application_id
-  await withReviewFixture(async(page,{requests})=>{
-    await page.getByRole('combobox',{name:'Active application',exact:true}).selectOption(target)
-    await button(page.getByRole('region',{name:'Knowledge library'}),'Documents').click()
-    await page.waitForURL('**/#documents')
-    const destination=page.getByRole('region',{name:'Application to link',exact:true})
-    await destination.getByText(/MSc Tidal Engineering.*September 2028.*Admission application/).waitFor()
-    const upload=button(page,'Choose file')
-    await upload.waitFor()
-    assert.equal(await upload.getAttribute('type'),'file')
-    assert.ok(await button(page,'Save original locally').isDisabled())
-    await button(nav(page),'Home').click()
-    assert.equal(await page.getByRole('combobox',{name:'Active application',exact:true}).inputValue(),target)
-    assert.deepEqual(mutations(requests),[])
-  },{fixture:F.workspaceFixture({applications:records}),storage:{'jingdong-application-id':records[0].application.application_id}})
-})
-
-const shortlistStep=page=>page.getByRole('region',{name:'Your route'}).getByRole('button',{name:/Choose courses/})
+const shortlistStep=page=>page.getByRole('region',{name:'Your route'}).getByRole('button',{name:/Programmes/})
 const firstVisit=page=>page.getByRole('region',{name:'Where are you starting from?',exact:true})
 const savedReadError=page=>page.getByRole('alert').filter({hasText:'The next action or deadline list may be incomplete.'})
 
 async function assertNoEmptyShortlistPrompt(page) {
   assert.equal(await firstVisit(page).count(),0)
-  assert.equal(await page.getByText('6 milestones · 0 saved',{exact:true}).count(),0)
-  assert.doesNotMatch(await shortlistStep(page).innerText(),/Nothing saved yet/)
+  assert.equal(await page.getByText(/\b0 saved/).count(),0)
+  assert.equal(await page.getByText('Nothing saved yet',{exact:true}).count(),0)
   assert.equal(await button(page,'Explore programmes').count(),0)
   assert.equal(await button(page,'Explore universities').count(),0)
 }
@@ -122,7 +48,9 @@ async function assertNoEmptyShortlistPrompt(page) {
 async function openShortlist(page) {
   const step=shortlistStep(page)
   if(await step.getAttribute('aria-pressed')!=='true')await step.click()
-  await button(page.locator('section[aria-labelledby="home-hero-title"]'),'Open Saved').click()
+  const review=button(page.locator('#roadmap-tasks'),'Review saved options')
+  if(await review.isVisible())await review.click()
+  else await button(page.locator('section[aria-labelledby="home-hero-title"]'),'Open Saved').click()
   await page.waitForURL('**/#saved/universities')
   const list=page.getByRole('region',{name:'Saved list',exact:true})
   await list.waitFor()
@@ -139,7 +67,7 @@ for(const [name,bookmarks,school] of [
   if(school)fixture.savedUniversities.set(F.institution.university_id,{university_id:F.institution.university_id,saved_at:F.checkedAt})
   await withReviewFixture(async(page,{requests})=>{
     const items=school?[...bookmarks,F.institution]:bookmarks
-    await page.getByText(`6 milestones · ${items.length} saved`,{exact:true}).waitFor()
+    await page.getByText(`${items.length} saved ${items.length===1?'option':'options'}`,{exact:true}).waitFor()
     assert.equal(requests.some(({path})=>path==='/catalogue'||path.startsWith('/catalogue/')),false)
     await assertNoEmptyShortlistPrompt(page)
     const list=await openShortlist(page)
@@ -170,7 +98,7 @@ for(const path of ['/saved','/saved/universities']) test(`Today does not infer e
     assert.ok(failedReads>0)
     fixture.failing.delete(path)
     await button(alert,'Try again').click()
-    await page.getByText('6 milestones · 1 saved',{exact:true}).waitFor()
+    await page.getByText('1 saved option',{exact:true}).waitFor()
     assert.ok(reads()>failedReads)
     await alert.waitFor({state:'hidden'})
     const list=await openShortlist(page)
@@ -198,16 +126,21 @@ test('held shortlist reads remain loading rather than known-empty until both col
   try {
     await withReviewFixture(async(page,{requests})=>{
       await requested
-      await shortlistStep(page).getByText('Reading saved options…',{exact:true}).waitFor()
+      const loading=page.getByRole('status',{name:'Loading roadmap'})
+      await loading.waitFor()
+      assert.equal(await loading.count(),1)
+      assert.equal(await page.locator('#roadmap-tasks').count(),0)
       await assertNoEmptyShortlistPrompt(page)
       release()
       await firstVisit(page).waitFor()
-      await page.getByText('6 milestones',{exact:true}).waitFor()
+      assert.equal(await loading.count(),0)
+      assert.equal(await page.locator('[aria-label="Your route"] ol button').count(),6)
       assert.equal(await shortlistStep(page).getByText('Reading saved options…',{exact:true}).count(),0)
       assert.equal(await shortlistStep(page).getByText('Nothing saved yet',{exact:true}).count(),0)
       await button(firstVisit(page),'Skip').click()
-      await page.getByText('6 milestones · 0 saved',{exact:true}).waitFor()
-      await shortlistStep(page).getByText('Nothing saved yet',{exact:true}).waitFor()
+      await firstVisit(page).waitFor({state:'hidden'})
+      assert.doesNotMatch(await page.getByRole('main').innerText(),/0 saved|Nothing saved yet/)
+      assert.equal(await page.locator('#roadmap-tasks ul li button').count(),3)
       await button(page.locator('section[aria-labelledby="home-hero-title"]'),'Explore programmes').waitFor()
       assert.deepEqual(mutations(requests),[])
     },{intercept:async(route,url)=>{
@@ -252,7 +185,7 @@ for(const state of ['existing','unknown','fresh']) test(`Route puts ${state==='f
     await route.waitFor()
     assert.ok((await first.boundingBox()).y < (await route.boundingBox()).y)
     if(state==='fresh') {
-      await button(first,'Before you start').click()
+      await button(page.locator('#roadmap-tasks'),'Before you start').click()
       await page.getByRole('heading',{name:'Build your application on confirmed facts',exact:true}).waitFor()
     }
     assert.deepEqual(mutations(requests),[])

@@ -133,6 +133,7 @@ function WorkspaceShell() {
   const [assistantWithContent,setAssistantWithContent]=useState(false)
   const [searchRevision,setSearchRevision]=useState(0)
   const [exploreView,updateExplore]=useCatalogueViewState('explore')
+  const [startAtBudget,setStartAtBudget]=useState(false)
   const [starterChapter,setStarterChapter]=useState<ChapterId|null>(null)
   const [feedback,setFeedback]=useState({message:'',category:0})
   const [familyView,setFamilyState]=useState('')
@@ -279,6 +280,7 @@ function WorkspaceShell() {
       return false
     }
     setStarterChapter(null)
+    setStartAtBudget(false)
     setFamilyState('')
     setMobileOpen(false)
     const changingTab=next==='申请'&&destination?.applicationTab&&destination.applicationTab!==applicationTab
@@ -489,8 +491,6 @@ function WorkspaceShell() {
           if(!w.chatId && !w.assistantDraft && !w.busy && !w.chatCreationPending)w.setAssistantDraft(prompt)
           openAssistant()
           setAssistantFocusRequest({target:'composer'})
-        }} onGuide={chapter=>{
-          if(changePage('指南',undefined,false))setStarterChapter(chapter)
         }}/>
   const sidebarAction=navigationHidden
     ? (english?'Expand sidebar':'展开侧栏') : (english?'Collapse sidebar':'收起侧栏')
@@ -514,12 +514,12 @@ function WorkspaceShell() {
         const visible=language==='en'?title:t(label)
         return <button key={title} className={`nav-item ${active?'active':''}`} onClick={()=>navigateSearch(label)} title={visible} aria-label={label==='申请'?(english?'My applications':'查看我的申请'):label==='收藏'?(english?'Open saved':'打开收藏'):undefined} aria-current={active?'page':undefined}><Icon aria-hidden="true" size={20}/><span>{visible}</span></button>
       })}</nav>
-      <div className="ember-scenery" aria-hidden="true"/>
+      {page!=='首页'&&<div className="ember-scenery" aria-hidden="true"/>}
       <div className="sidebar-bottom">
         <button className="ember-quick-tour" onClick={()=>{
           if(changePage('首页'))setTourRequested(true)
         }}><CircleHelp size={16}/>{english?'Quick tour':'快速导览'}</button>
-        {completeness!==null?<div className={pen.railFacts} role="img" aria-label={english?`Profile completeness ${completeness}%`:`资料完整度 ${completeness}%`}><span className="factsLine"><span>{language==='en'?'Profile progress':'资料完整度'}</span><b>{completeness}%</b></span><span className="factsBar"><i style={{width:`${completeness}%`}}/></span></div>:null}
+        {completeness!==null&&completeness>0?<div className={pen.railFacts} role="img" aria-label={english?`Profile completeness ${completeness}%`:`资料完整度 ${completeness}%`}><span className="factsLine"><span>{language==='en'?'Profile progress':'资料完整度'}</span><b>{completeness}%</b></span><span className="factsBar"><i style={{width:`${completeness}%`}}/></span></div>:null}
         <button type="button" className="ember-settings" aria-current={page==='设置'?'page':undefined}
           onClick={()=>changePage('设置')}><Settings2 size={16}/>{english?'Settings':'设置'}</button>
       </div>
@@ -535,8 +535,11 @@ function WorkspaceShell() {
           <span>{page === '申请' ? <>
             <span className={pen.fullTitle}>{pageTitle}</span>
             <span className={pen.compactTitle}>{section}</span>
-          </> : pageTitle}</span>
-          {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:page!=='收藏'&&<span className={pen.crumbDetail}>
+          </> : page==='首页'?<span aria-hidden="true">
+            <span className={pen.fullTitle}>{english?'My roadmap':'我的路线图'}</span>
+            <span className={pen.compactTitle}>{english?'Roadmap':'路线图'}</span>
+          </span>:pageTitle}</span>
+          {page==='指南'?<span className={pen.guideCrumb} ref={setGuideCrumb}/>:page!=='首页'&&page!=='收藏'&&<span className={pen.crumbDetail}>
             <span className={pen.crumbSep} aria-hidden="true">/</span>
             <span className={pen.crumbNow}>{section}</span>
           </span>}
@@ -580,7 +583,11 @@ function WorkspaceShell() {
       </nav>}
       {w.error&&!compactRecovery&&!(assistantOpen&&w.assistantUncertain)&&<WorkspaceRecovery workspace={w}/>}
 
-      {page==='首页'?<PenHome onTracker={()=>openExploreSection('tracker')} tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} onActiveApplicationChange={setActiveHomeId} selectedApplicationId={activeHomeApplication?.application_id??null} onPlan={id=>openApplication('plan',id)} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
+      {page==='首页'?<PenHome
+        awaitingRecords={!w.recordsLoaded&&!w.recordsReadError&&!w.error}
+        onGuide={chapter=>{if(changePage('指南',undefined,false))setStarterChapter(chapter)}}
+        onBudget={()=>{if(changePage('我的资料'))setStartAtBudget(true)}}
+        onTracker={()=>openExploreSection('tracker')} tourRequested={tourRequested} onTourOpened={()=>setTourRequested(false)} introduction={introduction} workspace={w} journey={journey} onActiveApplicationChange={setActiveHomeId} selectedApplicationId={activeHomeApplication?.application_id??null} onPlan={id=>openApplication('plan',id)} onOpenDocuments={id=>openDocuments(id,'upload')} onOpenSaved={openSaved} onDeadline={id=>openApplication('records',id,{kind:'deadline'})} onNavigate={next=>next==='申请'?openApplication('plan',homeApplication?.application_id):changePage(next)} onSelectApplication={chooseHomeApplication} onOpenAction={(id,requirementId)=>requirementId?openApplication('records',id,{kind:'requirement',id:requirementId}):openApplicationRecord(id)} onAsk={askAboutStep} onOpenFunding={openFundingPlanner}/>:page==='审阅'?<PenReview onWriting={()=>changePage('写作')} onAsk={askAboutReview}/>:page==='探索'?<>
         <Activity mode={familyView==='tracker'||familyView==='matches'?'hidden':'visible'}>
           <Discovery key={searchRevision} workspace={w} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant}
             onTracker={()=>openExploreSection('tracker')} onBookmarkChange={refreshDeadlines}
@@ -594,7 +601,7 @@ function WorkspaceShell() {
       </>:
        page==='收藏'?<Saved workspace={w}
          comparisonFocus={savedComparison?{id:savedComparison,done:()=>setSavedComparison(null)}:undefined} onPrepare={openApplicationRecord} onAsk={showAssistant} onOpenAssistant={openAssistant} onExplore={openExplore} onPlan={()=>openApplication('plan')} onBookmarkChange={refreshDeadlines} renderDeadlineWatch={id=><SavedDeadlineWatch key={id} id={id} notifications={deadlines}/>}/>:
-       page==='我的资料'?<Profile workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
+       page==='我的资料'?<Profile startAtBudget={startAtBudget} workspace={w} tabs={profileTabs} onAsk={openAssistant} onDocuments={()=>changePage('文档')} onDirtyChange={navigation.onProfileDirtyChange} onFactsChange={receiveProfileFacts} section={familyView==='experience'?'experience':'facts'}/>:
        page==='文档'?<Documents tabs={profileTabs()} workspace={w} attachmentRequest={attachmentRequest} onAttachmentRequestHandled={()=>setAttachmentRequest(null)} onStartWriting={()=>changePage('写作',{draftId:null})} openDraft={draftId=>changePage('写作',{draftId})}/>:
        page==='写作'?<WritingWorkspace focusMode={focusMode} onFocusModeChange={setFocusMode} key={navigation.writingEntry} workspace={w} onAsk={openAssistant} onDraftChange={navigation.rememberWritingDraft} draftId={navigation.writingDraftId} onDirtyChange={navigation.onWritingDirtyChange} leaveIntent={navigation.writingLeaveIntent}/>:
        page==='申请' && applicationTab==='plan' ? <Plan workspace={w} journey={journey}

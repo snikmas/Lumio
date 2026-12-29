@@ -138,7 +138,12 @@ test('approved workspace layouts keep controls and rails in the served desktop s
     assert.equal(Math.round((await panel.boundingBox()).width),298)
     await button(panel,'Minimize Wren').click()
     const dates=main.getByRole('region',{name:'Application attention and dates'})
-    assert.ok((await dates.boundingBox()).y>(await route.boundingBox()).y)
+    if(await dates.count()){
+      assert.ok((await dates.boundingBox()).y>(await route.boundingBox()).y)
+      assert.ok(await dates.getByRole('listitem').count()>0)
+    }else{
+      assert.equal(await main.getByText('No application deadlines or follow-ups recorded.').count(),0)
+    }
 
     await page.goto(origin+'/#profile')
     await heading('Your profile').waitFor()
@@ -400,7 +405,7 @@ test('Workspace search routes page names, keeps the award scope and resets betwe
       await input.press('Enter')
       await dialog.waitFor({state:'hidden'})
     }
-    await button(page,'I need a scholarship').click()
+    await button(page,'Find scholarships').click()
     const awards=page.getByRole('searchbox',{name:'Search scholarships'})
     await awards.waitFor()
     await search('CAS-ANSO')

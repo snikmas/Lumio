@@ -57,11 +57,11 @@
   .body { min-block-size: 111px; }
   .welcome form { flex-direction: column; }
   .welcome form button,.welcome input,.welcome select { width: 100%; min-height: 44px; justify-content: center; }
+  .heading { min-height: 48px; }
   .heading h2 { font-size: 20px; }
   .heading button { font-size: 13px; min-height: 44px; min-width: 44px; justify-content: end; }
 }
 @container (max-width:310px) {
-  .heading { min-height:48px; }
   .choices button { min-height: 65px; }
   .choices svg, .choices :global(.companion-art) { display: none; }
   .body { min-block-size: 137px; }

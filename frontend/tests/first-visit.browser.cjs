@@ -244,6 +244,14 @@ for (const language of ['en', 'zh-CN']) {
         }
 
         const initial = await measureSkeleton()
+        const startChoices = en ? ['Choose a country', 'Find a university'] : ['选择国家', '查找大学']
+        for (const choice of startChoices) {
+          await button(starter, choice).click()
+          const form = await measureSkeleton()
+          assert.equal(form.route.y, initial.route.y, choice+' keeps the route in place')
+          assert.equal(form.checklist.y, initial.checklist.y, choice+' keeps the checklist in place')
+          await button(starter, en ? 'Back' : '返回').click()
+        }
         for (let index = 0; index < titles.length; index++) {
           const milestone = milestones.nth(index)
           assert.ok((await milestone.innerText()).includes(titles[index]))

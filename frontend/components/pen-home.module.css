@@ -457,6 +457,9 @@ html:has(.home) { scrollbar-gutter: stable; }
   .hero .plate { display: none; }
   .caption { position: static; display: inline-block; max-width: 100%; }
 }
+@container home (max-width:468px) {
+  .placeholderBanner { height:201px; }
+}
 @container home (max-width:400px) {
   .hero { grid-template-columns: minmax(0,1fr); }
   .heroArt { padding: 0 17px 14px; }
@@ -464,7 +467,7 @@ html:has(.home) { scrollbar-gutter: stable; }
   .caption { position: static; display: inline-block; max-width: 100%; }
   .heroCopy { padding: 17px; }
   .starters { padding: 12px; }
-  .placeholderBanner { height:193px; }
+  .placeholderBanner { height:197px; }
   .heroActions { align-items: flex-start; gap: 5px 14px; }
   .heroActions .quiet { font-size: 11px; }
 }

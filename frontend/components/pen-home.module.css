@@ -472,5 +472,5 @@ html:has(.home) { scrollbar-gutter: stable; }
   .placeholderBanner { height:223px; }
 }
 @media(any-pointer:coarse) {
-  .primary,.ghost,.quiet,.ask,.summary button,.applicationName,.attentionList button { min-height: 44px; }
+  .primary,.ghost,.quiet,.ask,.head button,.applicationName,.attentionList button { min-height: 44px; }
 }

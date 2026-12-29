@@ -335,11 +335,10 @@ export default function PenHome({awaitingRecords,onGuide,onBudget,tourRequested,
 
   function phaseItems(key:StopKey):PhaseItem[]{
     if(key==='choose'){
-      if(savedFailed||sourceCounts.error) return [browse,beforeGuide,programmeGuide]
-      if(!savedProgrammeCount) return [
-        welcome||savedOptionCount||activeApp?browse:{label:en?'Browse funding':'浏览资助',icon:GraduationCap,run:onOpenFunding},
-        beforeGuide,programmeGuide,
-      ]
+      if(!savedProgrammeCount||savedFailed||sourceCounts.error) {
+        const goals:PhaseItem={label:en?'Review study goals':'查看学习目标',icon:UserRound,run:openProfile}
+        return [welcome||journeyFailed&&!savedNote?browse:goals,beforeGuide,programmeGuide]
+      }
       return [
         {label:en?'Review saved options':'查看收藏',state:'done',icon:GraduationCap,run:()=>onOpenSaved('all')},
         {label:en?'Shortlist three programmes':'收藏三个项目',state:savedProgrammeCount>=3?'done':'now',icon:Compass,run:explore},
@@ -438,9 +437,7 @@ export default function PenHome({awaitingRecords,onGuide,onBudget,tourRequested,
   const tour=useQuickTour(false,tourRequested,onTourOpened)
   return <div className={styles.home} data-roadmap="">
     <header className={styles.head}>
-      <div className="sr-only">
-        <h1 ref={homeHeading} tabIndex={-1}>{en?'My roadmap':'我的路线图'}</h1>
-      </div>
+      <h1 className="sr-only" ref={homeHeading} tabIndex={-1}>{en?'My roadmap':'我的路线图'}</h1>
       {staleCount>0?<button className={styles.refresh} onClick={refreshResults}>{en?`Refresh ${staleCount} ${staleCount===1?'result':'results'}`:`刷新 ${staleCount} 条结果`}</button>:null}
       {!loading&&<>
         <button className={styles.jump} onClick={()=>{

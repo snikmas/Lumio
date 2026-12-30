@@ -485,17 +485,15 @@ const hitUniversityId = '38304897-a461-5107-b1b4-9996825dd807'
 export function UniversityDetail({university, model, matching, active = true, workspace, onPrepare, onOpenAssistant}: {university: UniversityResources; model: DiscoveryModel; matching?: MatchingProgrammes; active?: boolean} & Pick<Props,'workspace'|'onPrepare'|'onOpenAssistant'>) {
   const [section, setSection] = useState<'programmes' | 'scholarships'>('programmes')
   const [browseAll, setBrowseAll] = useState(false)
-  const [preparing,setPreparing]=useState(false)
-  const prepareContainer = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (preparing) prepareContainer.current?.scrollIntoView({block: 'start'})
-  }, [preparing])
   const [directorySource, setDirectorySource] = useState<DirectoryPreparationSource | null>(null)
-  const prepareButton=useRef<HTMLElement | null>(null)
+  const prepareContainer = useRef<HTMLDivElement>(null)
+  const prepareButton = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    if (directorySource) prepareContainer.current?.scrollIntoView({block: 'start'})
+  }, [directorySource])
   function prepareFromSource(source: DirectoryPreparationSource, opener: HTMLElement) {
     prepareButton.current = opener
     setDirectorySource(source)
-    setPreparing(true)
   }
   const allProgrammes = browseAll || !matching?.count
   const focusProgrammeList = useRef(false)
@@ -581,12 +579,14 @@ export function UniversityDetail({university, model, matching, active = true, wo
           void workspace.refresh()
           onPrepare(id)
         }}/>}
-      {university.coverage_status === 'institution_directory' && <button type="button" className={styles.prepareLink} aria-expanded={preparing && !directorySource} onClick={event=>{prepareButton.current=event.currentTarget;setDirectorySource(null);setPreparing(true)}}>{copy('Prepare from an official programme link','从官方项目链接开始准备')}</button>}
-      {active&&preparing&&<div ref={prepareContainer}>
-        <PreparationPanel key={directorySource ? directoryDraftKey(university.university_id, directorySource) : university.university_id}
-          directorySource={directorySource ?? undefined} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant}
+      {active&&directorySource&&<div ref={prepareContainer}>
+        <PreparationPanel key={directoryDraftKey(university.university_id, directorySource)}
+          directorySource={directorySource} workspace={workspace} openApplication={onPrepare} onOpenAssistant={onOpenAssistant}
           institutionContext={{id:university.university_id,name:copy(university.name,university.name_zh||label(university.name))}}/>
-        <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{setPreparing(false);prepareButton.current?.focus()}}>{directorySource ? copy('Cancel programme preparation','取消项目准备') : copy('Cancel programme-link entry','取消输入项目链接')}</button>
+        <button type="button" className="outline-button" disabled={workspace.busy||workspace.uncertain} onClick={()=>{
+          setDirectorySource(null)
+          prepareButton.current?.focus()
+        }}>{copy('Cancel programme preparation','取消项目准备')}</button>
       </div>}
       <div className={styles.campusSide}>
         <div className={styles.campusSwitch} role="group" aria-label={t("浏览本校目录")}>

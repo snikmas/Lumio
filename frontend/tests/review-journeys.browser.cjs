@@ -275,30 +275,42 @@ for(const language of ['en','zh-CN']) test(`exact localized Documents Enter uses
   }})
 })
 
-for(const entry of ['explore','saved']) test(`directory-only ${entry} requires an explicit exact official link and retains failed entry`,options,async()=>{
+for(const entry of ['explore','saved']) test(`directory programme in ${entry} requires an explicit exact official link and retains failed entry`,options,async()=>{
   const cloud=cloudFixture()
-  const fixture=F.workspaceFixture()
   const school={...F.institution,programme_count:0,award_count:0,programme_directory_url:null,funding_directory_url:null,
     coverage_status:'institution_directory',official_url:'https://directory-fixture.example.invalid/',
     coverage_note:'Institution identity only; admission and eligibility unverified.',gaps:['Exact programme and intake need evidence.']}
+  const programmeDirectories=F.programmeListing(school)
+  const fixture=F.workspaceFixture({programmeDirectories})
   if(entry==='saved')fixture.savedUniversities.set(school.university_id,{university_id:school.university_id,saved_at:F.checkedAt})
   await withReviewFixture(async(page,{requests})=>{
     await button(page,school.name).click()
-    await button(page,'Prepare from an official programme link').click()
+    assert.equal(await button(page,'Prepare from an official programme link').count(),0)
+    await button(page,'Programmes').click()
+    const start=button(page,'Prepare from source: Synthetic Engineering')
+    await start.click()
     const form=page.locator('.preparation-panel'),url=form.getByRole('textbox',{name:'Official programme link',exact:true})
+    const intake=form.getByRole('textbox',{name:'Intake',exact:true})
+    const confirm=form.getByRole('checkbox',{name:/I checked that this link/})
     await url.waitFor()
-    assert.equal(await url.inputValue(),'')
+    assert.equal(await url.inputValue(),programmeDirectories[school.university_id].sources[0].url)
     assert.equal(await url.getAttribute('readonly'),null)
-    assert.equal(await url.evaluate(element=>element===document.activeElement),true)
+    assert.equal(await intake.evaluate(element=>element===document.activeElement),true)
     await form.getByText(new RegExp(`Institution navigation context: ${school.name}`)).waitFor()
     const research=button(form,'Research programme requirements')
-    await research.click();await frame(page)
-    assert.deepEqual(mutations(requests),[])
-    await url.fill('not-an-official-url');await research.click();await frame(page)
-    assert.deepEqual(mutations(requests),[])
+    assert.equal(await research.isDisabled(),true)
+    await intake.fill('September 2028')
+    for(const value of ['', 'not-an-official-url']){
+      await url.fill(value)
+      await confirm.check()
+      assert.equal(await url.evaluate(element=>element.checkValidity()),false)
+      await research.click();await frame(page)
+      assert.deepEqual(mutations(requests),[])
+    }
     const exact='https://programme-fixture.example.invalid/2028/msc-tidal'
     await url.fill(exact)
-    await form.getByRole('textbox',{name:'Intake',exact:true}).fill('September 2028')
+    assert.equal(await confirm.isChecked(),false)
+    await confirm.check()
     const result=page.waitForResponse(response=>new URL(response.url()).pathname===`/api/chats/${F.chatId}/research-jobs`&&response.request().method()==='POST')
     await research.click();await result
     await page.getByRole('main').getByRole('alert').filter({hasText:'Synthetic research enqueue unavailable'}).waitFor()
@@ -309,8 +321,8 @@ for(const entry of ['explore','saved']) test(`directory-only ${entry} requires a
     assert.deepEqual(writes[0].payload.request,{source_url:exact,intake:'September 2028',allow_provisional:false})
     assert.equal(Object.hasOwn(writes[0].payload,'opportunity_id'),false)
     assert.equal(cloud.chat.selected_application_id,F.firstApplication.application.application_id)
-    await button(page,'Cancel programme-link entry').click()
-    assert.equal(await button(page,'Prepare from an official programme link').evaluate(element=>element===document.activeElement),true)
+    await button(page,'Cancel programme preparation').click()
+    assert.equal(await start.evaluate(element=>element===document.activeElement),true)
   },{fixture,hash:entry,storage:{'jingdong-chat-id':F.chatId},intercept:async(route,url)=>{
     if(await cloud.intercept(route,url))return true
     const path=url.pathname.slice(4)

@@ -346,7 +346,15 @@ function workspaceFixture({bookmarks = [], applications = [], activeJob = null, 
   return {handle, saved, savedUniversities, failUniversitySaves, failing, requests, unexpected}
 }
 
+function programmeListing(school) {
+  const source = {key:'courses',label:'University directory',url:'https://preparation-fixture.example.invalid/directory',
+    checked_on:'2026-12-05',coverage:'partial',scope:'Generic directory',audience:'general'}
+  const programme = {name:'Synthetic Engineering',level:'master',languages:[],unit:null,url:null,source_key:source.key}
+  return {[school.university_id]:{sources:[source],programmes:[programme]}}
+}
+
 module.exports = {
+  programmeListing,
   award, blockedJob, chatId, checkedAt, degree, firstApplication, fourth, institution,
   otherUniversities, previewApplication, previewJob, retainedPreviewJob, second, secondApplication, third, workspaceFixture,
   assertResearchSave, researchChatProjection, researchJobList, journeyRecord,

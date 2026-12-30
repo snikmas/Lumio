@@ -16,6 +16,7 @@ const school={...F.institution,name:'Synthetic Directory University',name_zh:'�
   coverage_note:'Institution identity only; programme and intake need supplied evidence.',gaps:['Programme and intake need supplied evidence.'],evidence:[],programme_count:0,award_count:0}
 
 async function scenario(language,mode,entry,run){
+  const programmeDirectories=F.programmeListing(school)
   const label=key=>language==='en'?(english[key]??key):key
   const existing=mode==='held-read'||mode==='failed-read'
   let readReady=!existing
@@ -40,13 +41,15 @@ async function scenario(language,mode,entry,run){
       state.context.on('request',request=>{if(request.url().startsWith('https://preparation-fixture.example.invalid/'))sourceRequests.push(request.url())})
       if(entry==='directory'){
         await page.locator('main').getByRole('button',{name:language==='en'?school.name:school.name_zh,exact:true}).click()
-        await button(page,language==='en'?'Prepare from an official programme link':'从官方项目链接开始准备').click()
+        assert.equal(await button(page,language==='en'?'Prepare from an official programme link':'从官方项目链接开始准备').count(),0)
+        await button(page,language==='en'?'Programmes':'项目').click()
+        await button(page,language==='en'?'Prepare from source: Synthetic Engineering':'从来源开始准备：Synthetic Engineering').click()
       }else await page.locator('summary').filter({hasText:label('已有官方项目链接？手动准备')}).click()
       const preparation=page.locator('.preparation-panel')
       const url=preparation.getByRole('textbox',{name:label('官方项目链接'),exact:true})
       const intakeInput=preparation.getByRole('textbox',{name:label('入学时间'),exact:true})
       await url.waitFor()
-      assert.equal(await url.inputValue(),'','institution homepage must never be prefilled')
+      assert.equal(await url.inputValue(),entry==='directory'?programmeDirectories[school.university_id].sources[0].url:'','institution homepage must never be prefilled')
       await url.fill(officialURL)
       await intakeInput.fill(intake)
       await intakeInput.press('Enter')
@@ -65,7 +68,7 @@ async function scenario(language,mode,entry,run){
       await verifyInputs()
       const unexpectedWrites=state.requests.filter(request=>request.method!=='GET'&&request.path!=='/chats')
       assert.deepEqual(unexpectedWrites,[],'read/inspect/create never falls back to research, select, consent or application writes')
-    },{language,hash:entry==='directory'?'explore':'applications/records',storage,fixture:F.workspaceFixture({applications:[F.firstApplication]}),intercept:async(route,url)=>{
+    },{language,hash:entry==='directory'?'explore':'applications/records',storage,fixture:F.workspaceFixture({applications:[F.firstApplication],programmeDirectories}),intercept:async(route,url)=>{
       const path=url.pathname.slice(4),method=route.request().method()
       const ok=data=>route.fulfill({json:{ok:true,data}})
       if(method==='GET'){

@@ -169,7 +169,8 @@
   align-items: center;
   gap: 5px;
   width: 100%;
-  border-radius: 7px;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
   text-align: center;
 }
 .scene {
@@ -189,17 +190,17 @@
   border-radius: inherit;
   object-fit: cover;
 }
-.stopSelect:hover .scene, .stop[aria-current=step] .scene { border-color: var(--olive); }
-.stop[aria-current=step] .scene { box-shadow: 0 0 0 1px var(--olive); }
-.home .stopSelect:active { background: rgb(239 186 121 / 18%); }
 .home .primary:active { filter: brightness(.88); }
 .stopTitle { display: block; font: 500 12px/1.5 var(--home-body); color: var(--ink); }
 .status { display: block; font: 400 11px/1.45 var(--home-body); color: var(--ink2); overflow-wrap: anywhere; }
 
-.stop[aria-current=step] .stopTitle { color: var(--olive); }
+.stop[aria-current=step] .stopTitle {
+  text-decoration: underline;
+  text-decoration-color: var(--olive);
+  text-underline-offset: 5px;
+}
 .home .stopSelect:focus-visible { outline-color: transparent; }
 .home .stopSelect:focus-visible .scene { outline: 2px solid var(--ink); outline-offset: 4px; }
-.stopSelect:hover .stopTitle { color: var(--olive); }
 
 .node {
   position: absolute;

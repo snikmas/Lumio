@@ -393,24 +393,6 @@
   font-size: 13px;
 }
 
-/* The official-link entry stays available, but reads as a quiet text action. */
-.prepareLink {
-  min-block-size: 30px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--ink2);
-  font: 13px/1.3 Inter, sans-serif;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--line2);
-}
-
-.prepareLink:hover {
-  color: var(--primary);
-  text-decoration-color: currentColor;
-}
-
 @container workspace (max-width: 450px) {
   .campusHero {
     border-radius: 14px;

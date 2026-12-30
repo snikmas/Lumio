@@ -306,3 +306,21 @@ for (const language of ['en', 'zh-CN']) {
     }, {language,width:390})
   })
 }
+
+test('Home keeps pointer presses transparent and shows keyboard focus on the artwork',options,async()=>{
+  await withReviewFixture(async page=>{
+    const steps=page.locator('[aria-controls="roadmap-tasks"]')
+    const target=steps.nth(2)
+    await target.hover()
+    const background=()=>target.evaluate(node=>getComputedStyle(node).backgroundColor)
+    await page.mouse.down()
+    assert.equal(await background(),'rgba(0, 0, 0, 0)')
+    await page.mouse.up()
+    assert.equal(await target.getAttribute('aria-pressed'),'true')
+    assert.equal(await background(),'rgba(0, 0, 0, 0)')
+    await target.press('Tab')
+    const next=steps.nth(3)
+    assert.ok(await next.evaluate(node=>node.matches(':focus-visible')))
+    assert.ok(await next.locator('img').evaluate(img=>parseFloat(getComputedStyle(img.parentElement).outlineWidth)>=2))
+  },{width:1440})
+})

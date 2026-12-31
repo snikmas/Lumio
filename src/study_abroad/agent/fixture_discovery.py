@@ -9,6 +9,9 @@ from study_abroad.agent.discovery_intent import (
     ASK_SUBJECT,
     DIRECTORY_HEADER,
     StudyGoal,
+    UniversityChoiceRequired,
+    UniversityIndexUnavailable,
+    UniversityNotRecognized,
     discovery_goal,
 )
 from study_abroad.agent.fixture_funding import funding_decision, funding_example
@@ -53,6 +56,7 @@ class UniversityGroup(BaseModel):
 
 class Award(BaseModel):
     title: str
+    university_name: str | None = None
     title_en: str | None = None
     title_zh: str | None = None
     source_url: HttpUrl
@@ -105,6 +109,8 @@ _SCOPE = {
 
 def _filters(goal: StudyGoal, english: bool) -> str:
     labels = [c if english else country_label(c) for c in goal.country.split(",") if c]
+    if goal.school:
+        labels.insert(0, goal.school.name if english else goal.school.name_zh or goal.school.name)
     if goal.any_destination:
         labels.append("All destinations" if english else "不限国家")
     labels.extend(_DEGREE[d][not english] for d in goal.degrees)
@@ -174,7 +180,11 @@ def _programme(row: Programme, university: University | None, english: bool) -> 
 
 
 def _next_question(goal: StudyGoal, english: bool) -> str | None:
-    if goal.funding and goal.budget in (None, "unclear"):
+    if (
+        goal.funding
+        and goal.budget in (None, "unclear")
+        and (not goal.school or (goal.degrees and goal.intake))
+    ):
         return (
             "What could you pay per year without an award? Include the currency, or say “not sure”."
             if english
@@ -186,6 +196,10 @@ def _next_question(goal: StudyGoal, english: bool) -> str | None:
             if english
             else "你想读本科、硕士还是博士？"
         )
+    if goal.school and not goal.intake:
+        return "Which year do you plan to start?" if english else "你打算哪一年入学？"
+    if goal.school and not goal.subjects:
+        return "Which programme interests you?" if english else "你想申请哪个专业？"
     if goal.funding is None:
         return ASK_AWARDS[not english]
     if not goal.subjects:
@@ -230,9 +244,14 @@ def _read_reply(message: ToolMessage, goal: StudyGoal | None, english: bool) -> 
         (group.university, row)
         for group in page.items
         if isinstance(group, UniversityGroup)
+        and (not goal.school or (group.university and group.university.name == goal.school.name))
         for row in group.matching_programmes[:1]
     ]
-    awards = [item for item in page.items if isinstance(item, Award)]
+    awards = [
+        item
+        for item in page.items
+        if isinstance(item, Award) and (not goal.school or item.university_name == goal.school.name)
+    ]
     open_scope = [(school, row) for school, row in programmes if not row.applicant_scope]
     programmes = open_scope or programmes
     exact = [item for item in awards if item.reviewed_programme]
@@ -265,6 +284,13 @@ def _read_reply(message: ToolMessage, goal: StudyGoal | None, english: bool) -> 
             else "示例含住宿、保险和申请费。餐费、交通等另计，请核实校区、预付款及续奖条件。"
         )
     elif programmes:
+        if goal.school and not goal.subjects:
+            lines.append(
+                "Check the admissions guide for your degree and entry year first. "
+                "Here’s one example from the directory."
+                if english
+                else "请先核对目标学位和入学年份对应的招生简章。以下是目录中的一个示例。"
+            )
         lines.extend("- " + _programme(row, school, english) for school, row in programmes)
         if comparing:
             lines.append(
@@ -366,11 +392,12 @@ def fixture_discovery(
             for call in preceding.tool_calls
         ):
             return None, _comparison_reply(latest, english)
-    if isinstance(latest, ToolMessage) and latest.name == "explore_catalogue":
-        return None, _read_reply(latest, discovery_goal(messages), english)
-    if not isinstance(latest, HumanMessage):
+    if not (
+        isinstance(latest, HumanMessage)
+        or (isinstance(latest, ToolMessage) and latest.name == "explore_catalogue")
+    ):
         return None
-    text = message_text(latest).strip().casefold()
+    text = message_text(latest).strip().casefold() if isinstance(latest, HumanMessage) else ""
     if text.rstrip(".?!。？！") in {
         "show my saved funding comparisons",
         "show my funding comparisons",
@@ -390,7 +417,31 @@ def fixture_discovery(
             else "[离线演示] 申请资格待核实，请根据学校官网核对学历、国籍和入学批次要求。"
             "尚未保存或开始申请。"
         )
-    if goal := discovery_goal(messages):
+    try:
+        goal = discovery_goal(messages)
+    except UniversityNotRecognized:
+        return None, (
+            "[Offline demo] I couldn’t match that university in the local directory. "
+            "Check its official name or try another spelling in Explore."
+            if english
+            else "[离线演示] 本地目录中未匹配到这所学校。请核对学校全名，或在探索页尝试其他写法。"
+        )
+    except UniversityChoiceRequired:
+        return None, (
+            "[Offline demo] I can check one university at a time. "
+            "Which university should I check? Include its full name and country."
+            if english
+            else "[离线演示] 你想先查哪所大学？请写出学校全名和所在国家。"
+        )
+    except UniversityIndexUnavailable:
+        return None, (
+            "[Offline demo] I couldn’t load university names. Try the search again in Explore."
+            if english
+            else "[离线演示] 暂时无法读取大学名称，请在探索页重试。"
+        )
+    if isinstance(latest, ToolMessage):
+        return None, _read_reply(latest, goal, english)
+    if goal:
         if goal.any_destination and not goal.subjects:
             return None, ASK_SUBJECT[not english]
         if not goal.country and not goal.any_destination:

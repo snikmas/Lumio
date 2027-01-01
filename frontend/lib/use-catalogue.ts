@@ -73,6 +73,7 @@ export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, re
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState(false)
   const [loading, setLoading] = useState(true)
+  const [readRevision, setReadRevision] = useState(revisionKey)
   const sequence = useRef(0)
   const active = useRef(false)
 
@@ -93,6 +94,7 @@ export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, re
 
   useEffect(() => {
     active.current = true
+    setReadRevision(revisionKey)
     void load()
     window.addEventListener('focus', load)
     const loadVisible = () => {if (document.visibilityState === 'visible') void load()}
@@ -119,7 +121,8 @@ export function useCatalogueRead<T>(read: () => Promise<T>, {refreshInterval, re
     setLoading(false)
   }, [])
 
-  return {data, loading, error, load, replace}
+  const current = readRevision === revisionKey
+  return {data, loading: !current || loading, error: current && error, load, replace}
 }
 
 type SavedUniversity = responses.ResponseOf<typeof responses.SavedUniversitySchema>

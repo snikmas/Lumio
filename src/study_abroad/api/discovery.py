@@ -13,7 +13,7 @@ from study_abroad.agent.chat import ChatError
 from study_abroad.api.contracts import JsonObject, error_code
 from study_abroad.application.award_filters import AwardFilters
 from study_abroad.application.browser import BrowserWorkspace, safe_failure
-from study_abroad.application.catalogue_explore import explore
+from study_abroad.application.catalogue_explore import explore, reviewed_programmes
 from study_abroad.application.discovery import BOOKMARK_FIELDS, DiscoveryService
 from study_abroad.application.errors import (
     ApplicationStorageError,
@@ -403,7 +403,13 @@ def create_discovery_router(runtime: ChatSessions) -> APIRouter:
                     )
                 )
             )
-        directory = read_programme_directory(profile).model_dump(mode="json")
+        reviewed = reviewed_programmes(university_id)
+        try:
+            directory = read_programme_directory(profile).model_dump(mode="json")
+        except (OSError, ValueError):
+            directory = {"sources": [], "programmes": [], "directory_unavailable": True}
+        if reviewed:
+            directory["reviewed_programmes"] = reviewed
         try:
             academic_units = read_academic_units(profile).model_dump(mode="json")
         except (OSError, ValueError):

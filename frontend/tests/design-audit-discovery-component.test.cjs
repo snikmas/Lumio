@@ -124,8 +124,31 @@ for (const lang of ['en','zh-CN']) {
   },320))
 }
 
+test('reviewed routes keep language filters and directory retry when a source is unavailable', () => scenario(async page => {
+  const row = {name:'Reviewed course',levels:['bachelor'],languages:['English'],source_key:'checked',
+    source_url:'https://university.example.invalid/checked',url:'https://university.example.invalid/course',
+    applicant_scope:null,opportunity_id:null}
+  await page.route('**/programme-directory',route=>route.fulfill({json:{ok:true,data:{
+    sources:[],programmes:[],reviewed_programmes:[row],directory_unavailable:true,
+  }}}),{times:1})
+  await page.evaluate(()=>window.mount('programmes',{view:{}},'en'))
+  const alert = page.getByRole('alert')
+  await alert.getByText(/directory is unavailable/).waitFor()
+  await page.locator('summary').filter({hasText:'Programme filters'}).press('Enter')
+  await page.locator('#directory-language').selectOption('English')
+  const entry = page.locator('[data-programme-row]').filter({hasText:row.name})
+  await entry.locator('summary').press('Enter')
+  await entry.locator('dd').getByText('English',{exact:true}).waitFor()
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false)
+  await alert.getByRole('button',{name:'Retry'}).click()
+  await page.locator('[data-programme-row] summary').filter({hasText:'Synthetic degree'}).waitFor()
+  assert.equal(await alert.count(),0)
+  assert.equal(await page.locator('#directory-language').inputValue(),'English')
+}))
+
 test('programme filters stay folded behind one counted disclosure and keep the section accessible', {timeout:30000},()=>scenario(async page=> {
   await page.evaluate(()=>window.mount('programmes',{view:{}},'en'))
+  await page.locator('[data-programme-row] > details > summary').filter({hasText:'Synthetic degree'}).press('Enter')
   await page.getByRole('link',{name:'Synthetic degree',exact:true}).waitFor()
   const heading=page.locator('#university-programme-directory')
   assert.equal(await heading.getAttribute('class'),'sr-only')

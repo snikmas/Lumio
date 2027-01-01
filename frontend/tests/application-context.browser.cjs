@@ -217,8 +217,8 @@ test('failed binding preserves original context and draft without a fallback mes
 for(const lost of ['create','select'])test(`lost ${lost} acknowledgement resolves exact receipt without another chat or binding`,waitOptions,async()=>visit(async state=>{
   const {page,panel,choice,writes}=state
   await choice.click()
-  await panel.getByRole('button',{name:'Retry the same request',exact:true}).waitFor()
-  await panel.getByRole('button',{name:'Retry the same request',exact:true}).click()
+  await panel.getByRole('button',{name:'Recover conversation',exact:true}).waitFor()
+  await panel.getByRole('button',{name:'Recover conversation',exact:true}).click()
   await panel.getByRole('complementary',{name:'Current conversation context'}).getByText(/MSc Materials Design/).waitFor()
   assert.equal(await selected(page),fresh)
   assert.deepEqual(writes.map(write=>write.body.operation||'create'),['create','select'])

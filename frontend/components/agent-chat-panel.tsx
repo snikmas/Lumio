@@ -3,7 +3,7 @@
 import {localizedLabels, t, currentLanguage} from '../lib/language'
 import {useApplicationLabel, useWorkflowLabel, AcademicName} from '@/lib/academic-names'
 import {useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent} from 'react'
-import {ArrowRight, Check, ChevronsRight, CircleHelp, Copy, History, Settings2, Square, SquarePen} from 'lucide-react'
+import {ArrowRight, Check, ChevronsRight, Copy, History, Settings2, SquarePen} from 'lucide-react'
 import CompanionArt from '@/components/companion-art'
 import AnswerCitations from './answer-citations'
 import ReviewHistory from './review-history'
@@ -11,9 +11,7 @@ import AssistantReply from './assistant-reply'
 import LocalChangeReview from './local-change-review'
 import PreferenceReceipt, {preferenceProposal} from './preference-receipt'
 import {ASSISTANT_NAME} from '@/lib/branding'
-import {assistantRecoveryMessage} from '@/lib/assistant-actions'
 import {chatDate, messageTime} from '@/lib/assistant-history'
-import AssistantTurnProgress from './assistant-turn-progress'
 import {selectedAwardName} from '@/lib/application-label'
 import {modelChoice, reasoningLabel, type ChatSummary, type ExploreFilters, type PortalReviewReference} from '@/lib/workspace-api'
 import type {ApplicationForm, WorkspacePage} from '@/lib/use-workspace-navigation'
@@ -24,6 +22,8 @@ import {ASSISTANT_DEFAULT_WIDTH, ASSISTANT_MIN_WIDTH, type AssistantLayout} from
 import styles from './agent-chat-panel.module.css'
 import WrenTarget from './wren-target'
 import WrenComposer from './wren-composer'
+import WrenTurnControls from './wren-turn-controls'
+import WrenTurnRecovery from './wren-turn-recovery'
 
 type Props = {
   page?: WorkspacePage
@@ -118,8 +118,10 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
   const showRevoke = (showCancelWork || w.uncertain) && w.assistantMayHaveConsent && route !== 'fixture'
   const targetLabel = selectedLabel || workflowLabel(task?.label)
   const savedId = !w.chat?.workflow_selection_required && (task?.result_application_id || w.chat?.preparation?.data?.application_id)
-  const chatFailure = w.chat?.error_code
-  const error = w.assistantError || ((!w.uncertain || w.assistantUncertain) && !w.backgroundReadFailed && w.error) || t(assistantRecoveryMessage(chatFailure) || '')
+  const error = w.assistantError || ((!w.uncertain || w.assistantUncertain) && !w.backgroundReadFailed && w.error) || ''
+  const hasNotice = Boolean(error || w.assistantStatus || w.assistantUncertain || w.assistantReadbackRequired ||
+    w.chatCreationPending || w.pendingTurn || w.chat?.error_code || w.chat?.status === 'error' || w.chat?.status === 'running' ||
+    (w.busy && w.canStopAssistant))
   const approvalOpen = Boolean(w.assistantApproval)
   const lastHuman = w.chat?.messages.findLastIndex(item => item.role === 'human') ?? -1
   const activeProposal = w.chat?.messages.findLastIndex((item, i) => i > lastHuman && Boolean(preferenceProposal(item))) ?? -1
@@ -182,10 +184,11 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
       // Start at the question or decision. Any later status or recovery controls take priority.
       list.scrollTop += results.getBoundingClientRect().top - list.getBoundingClientRect().top - 8
     } else {
-      list.scrollTop = w.chat?.messages.length || error || w.assistantStatus || w.assistantUncertain ? list.scrollHeight : 0
+      list.scrollTop = w.chat?.messages.length || hasNotice ? list.scrollHeight : 0
     }
     automaticPosition.current = list.scrollTop
-  }, [open, viewKey, w.chatId, w.chat?.messages.length, w.busy, w.assistantStatus, w.assistantUncertain, error])
+  }, [open, viewKey, w.chatId, w.chat?.messages.length, w.busy, w.chat?.status, w.chat?.error_code, w.assistantStatus,
+    w.assistantUncertain, w.assistantReadbackRequired, hasNotice, error])
   useEffect(() => {
     if (open && approvalOpen && !w.busy) {
       if (historyMenu.current) historyMenu.current.open = false
@@ -426,7 +429,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
         automaticPosition.current = null
         followMessages.current = !w.chat?.messages.length || el.scrollHeight - el.scrollTop - el.clientHeight < 80
       }}>
-        {!w.chat?.messages.length&&!w.busy&&<div className={page && page !== '首页' ? styles.contextWelcome : styles.welcome}>
+        {!w.chat?.messages.length && !w.busy && !hasNotice && <div className={page && page !== '首页' ? styles.contextWelcome : styles.welcome}>
           {(!page || page === '首页') && <><div className={styles.welcomeArt} aria-hidden="true">
             <CompanionArt avatar={avatar} className={styles.portrait}/>
             <svg viewBox="0 0 200 120" fill="currentColor">
@@ -464,7 +467,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
         {task?.phase === 'preview_ready' && <p className="assistant-preview-status" role="status">{t("预览尚未保存。")}{matchingJob ? t("请检查要求，再确认保存申请。") : t("请在探索页面检查要求后，确认保存申请。")}</p>}
         {matchingJob && <div className="assistant-outcome"><button className="outline-button" onClick={() => onOpenResearch(matchingJob.job_id)}>{matchingJob.state === 'completed' ? t("查看这项研究预览") : t("查看这项研究")}</button></div>}
         {savedId && <div className="assistant-outcome"><strong>{t("已保存申请")}</strong><button className="outline-button" onClick={() => onOpenApplication(savedId)}>{t("查看已保存的申请")}</button></div>}
-        {viewed&&viewedLabel&&viewed.application_id!==selectedId&&<section className={styles.contextChat} aria-label={currentLanguage()==='en'?'Viewed application — new conversation choice':'正在查看的申请 — 新对话选择'}>
+        {viewed&&viewedLabel&&viewed.application_id!==selectedId&&<section className={styles.contextChat} aria-label={currentLanguage()==='en'?'Viewed application: new conversation choice':'正在查看的申请：新对话选择'}>
           <button type="button"
             disabled={targetBlocked||!w.canCreateChat} onClick={()=>{
             const id=viewed.application_id
@@ -475,22 +478,8 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
             <span>{viewedLabel}</span>
           </button>
         </section>}
-        {w.busy && <div className="assistant-typing" role="status"><span className="loading-dot"/><span>{t("正在处理请求…")}</span></div>}
-        {w.assistantStatus && <p className="connection-notice" role="status">{w.assistantStatus}</p>}
-        {error && <div className="assistant-error" role="alert"><CircleHelp size={18}/><span>{error}</span></div>}
-        {w.assistantUncertain && w.assistantDraft && <p className="section-description">{t("草稿保留在当前页面。刷新后需重新输入。")}</p>}
-        {chatFailure && !error && <p className="connection-notice">{t("未完成的工作已保留。请检查对话记录。")}</p>}
-        {w.chat?.turn_progress&&(w.pendingTurn||chatFailure||error||w.assistantUncertain)&&<AssistantTurnProgress progress={w.chat.turn_progress} english={currentLanguage()==='en'} running={w.chat.status==='running'}/>}
-        {w.chatCreationPending&&<div className="connection-notice">{w.chatCreationBlocked&&onOpenRecovery&&<button type="button" className="outline-button" onClick={()=>onOpenRecovery()}>{currentLanguage()==='en'?'Open workspace recovery':'打开工作区恢复选项'}</button>}{w.chatCreationBlocked&&<p role="status">{currentLanguage()==='en'?`Another operation needs recovery first: ${w.recoveryOperation?.label ?? 'workspace change'}. Use its recovery controls in Documents. These conversation buttons cannot retry or dismiss it.`:`请先恢复另一项操作：${w.recoveryOperation?.label ?? '工作区变更'}。请使用文档页中对应的恢复按钮；此处的对话按钮不能重试或结束该操作。`}</p>}<p>{currentLanguage()==='en'?'A conversation was being opened. Recover that same conversation before starting another. Its application and draft are retained; model consent is separate.':'上次打开对话尚未完成。请恢复同一对话；申请与草稿已保留，模型授权仍需单独确认。'}</p><button className="outline-button" disabled={w.busy||w.chatControlBusy||w.chatCreationBlocked} onClick={()=>void w.recoverChatCreation()}>{currentLanguage()==='en'?'Recover conversation':'恢复对话'}</button><button className="outline-button" disabled={w.busy||w.chatControlBusy||w.chatCreationBlocked} onClick={w.acknowledgeChatCreation}>{currentLanguage()==='en'?'Leave this recovery':'结束此次恢复'}</button></div>}
-        {(w.assistantUncertain||w.assistantReadbackRequired||w.chat?.actions.some(action=>action.state==='pending'))&&<p className="connection-notice">{currentLanguage()==='en'?'Your request is being checked. Read the retained results before repeating an action.':'正在核对请求。请先查看保留结果，再决定是否重复操作。'}</p>}
-        {(w.assistantUncertain || w.pendingTurn || chatFailure || error || w.assistantReadbackRequired) && <div className="action-row assistant-recovery">
-          <button className="outline-button" onClick={() => void w.checkAssistantRecords()}>{t("检查保留记录")}</button>
-          {!!w.chat?.pending.length && <button className="outline-button" disabled={w.busy || w.uncertain || w.chatControlBusy || approvalOpen || w.assistantReadbackRequired} onClick={w.continueAssistant}>{w.chat.error_code === 'context_limit' ? t("不读取过大结果并继续") : t("明确继续")}</button>}
-          {w.assistantUncertain && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => {if(w.recoveryOperation?.owner === 'assistant')void w.retryOperation(w.recoveryOperation.id, 'assistant')}}>{t("重试同一请求")}</button>}
-          {(w.assistantUncertain || w.assistantReadbackRequired) && <button className="outline-button" disabled={w.busy || w.chatControlBusy} onClick={() => {if(w.recoveryOperation?.owner === 'assistant')w.acknowledgeOperation(w.recoveryOperation.id, 'assistant'); else if(!w.recoveryOperation)w.acknowledge()}}>{t("已检查记录，结束重试")}</button>}
-          {error && onOpenSettings && <button className="outline-button" onClick={openSettings}>{t("打开模型设置")}</button>}
-          {onOpenCatalogue&&<button type="button" className="outline-button" onClick={()=>onOpenCatalogue()}>{currentLanguage()==='en'?'Browse catalogue directly':'直接浏览目录'}</button>}
-        </div>}
+        {hasNotice && <WrenTurnRecovery key={w.chatId} workspace={w} error={error}
+          onOpenSettings={onOpenSettings && openSettings} onOpenCatalogue={onOpenCatalogue} onOpenRecovery={onOpenRecovery}/>}
       </section>
 
       {approvalOpen && <section className={`consent-notice ${styles.consent}`} aria-labelledby="assistant-consent-title">
@@ -516,11 +505,7 @@ export default function AgentChatPanel({page,stepTopic,onDismissTopic,funding,av
         </div>
       </section>}
 
-      {(showStop || showCancelWork || showRevoke) && <div className={styles.turnControls}>
-        {showStop && <button type="button" className="assistant-stop" disabled={w.chatControlBusy} onClick={() => void w.stop()}><Square aria-hidden size={16}/>{t("停止生成")}</button>}
-        {showCancelWork && <button type="button" className={styles.revoke} disabled={w.chatControlBusy} onClick={() => void w.cancelWork()}>{t("取消此对话全部工作")}{route !== 'fixture' && t("并撤销授权")}</button>}
-        {showRevoke && <button type="button" className={styles.revoke} disabled={w.chatControlBusy} onClick={() => void w.consent(false)}>{t("撤销此对话授权")}</button>}
-      </div>}
+      <WrenTurnControls workspace={w} showStop={showStop} showCancelWork={showCancelWork} showRevoke={showRevoke} route={route}/>
       {stepTopic && <div className={styles.starters}>
         <button type="button" disabled={blocked || w.chatCreationPending || w.reviewOnly || w.assistantFiles.length > 0 ||
           Boolean(w.assistantReference) || w.assistantDraft.length + stepTopic.length + 2 > 20000}

@@ -61,9 +61,12 @@ async function scenario(run) {
 
 test('university opens programme choices before collapsed background and explains the programme union', {timeout:30000},async()=>scenario(async page=>{
   await page.evaluate(props=>window.mount('university',props),{university:F.institution,entries:[F.degree]})
+  await page.locator('[data-programme-row] > details > summary').filter({hasText:'BSc New Course'}).press('Enter')
   await page.getByRole('link',{name:'BSc New Course'}).waitFor()
   assert.equal(await page.getByText('1 Synthetic Campus Road',{exact:true}).isVisible(),false)
-  await page.getByText('2 programmes: 1 from the official directory and 1 additional indexed programme.',{exact:true}).waitFor()
+  assert.equal(await page.locator('[data-programme-row]').count(),2)
+  await page.locator('[data-directory-sources] > summary').press('Enter')
+  await page.getByText('1 from the official directory · 1 additional indexed programme',{exact:true}).waitFor()
   const about=page.locator('summary').filter({hasText:'About the university, photos and sources'})
   await about.press('Enter')
   await page.getByText('1 Synthetic Campus Road',{exact:true}).waitFor()

@@ -36,6 +36,7 @@ def test_bilingual_degree_search_and_wren_share_exact_routes(tmp_path: Path, sub
     assert offers.keys() == {hit, npu}
     for school, row in offers.items():
         assert row["levels"] == ["bachelor"] and row["intake"] == "2027/2028"
+        assert row["languages"] == ["English"]
         assert "preparation_route" not in row and row["opportunity_id"] is None
         args = {
             "university_id": school,

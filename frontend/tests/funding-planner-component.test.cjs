@@ -9,14 +9,18 @@ const bundle = browserBundle(
   "const React = require('react');const {createRoot} = require('react-dom/client');" +
   "const {PenUniversities} = require('../components/pen-universities.tsx');" +
   "const root = createRoot(document.getElementById('root'));" +
-  "const {FundingDraftProvider} = require('../components/funding-draft.tsx');" +
+  "const {FundingDraftProvider,useFundingDraft} = require('../components/funding-draft.tsx');" +
   "const {PenSaved} = require('../components/pen-saved.tsx');" +
-  `function Session(props) {
+  `function RequestPlanner(){
+    const {setExpanded}=useFundingDraft()
+    return React.createElement('button',{onClick:()=>setExpanded(true)},'Request planner')
+  }
+  function Session(props) {
     const [saved,setSaved] = React.useState(false)
     const [query,onQuery] = React.useState('')
     const [kind,setKind] = React.useState('all')
     window.showSaved = () => setSaved(true)
-    return React.createElement(FundingDraftProvider, null, saved ?
+    return React.createElement(FundingDraftProvider, null, React.createElement(RequestPlanner), saved ?
       React.createElement(PenSaved, {query,onQuery,kind,onKind:setKind, counts:{all:0,programme:0,scholarship:0,schools:0},
         courses:[],awards:[],schools:[],savedItems:[],compare:{entries:[]},onExplore:()=>setSaved(false)}) :
       React.createElement(PenUniversities, {...props, update(){},onOpenUniversity(){},
@@ -80,7 +84,8 @@ test('China funding comparison survives missing tuition, changing the award and 
         await page.addStyleTag({content:bundle.css})
         await page.addScriptTag({content:bundle.script})
         await page.evaluate(props=>window.mount(props),props)
-        await page.locator('summary').filter({hasText:language==='en'?'Compare funding':'比较资助'}).click()
+        assert.equal(await page.locator('summary').filter({hasText:/Compare funding|比较资助/}).count(),0)
+      await page.getByRole('button',{name:'Request planner'}).click()
       }
       await mount('zh-CN')
       const cities=page.getByLabel(/偏好城市/)
@@ -258,7 +263,8 @@ test('Workspace saves need a click, keep distinct copies, and reopen with only t
       const input=name=>page.getByLabel(name,{exact:true})
       const status=page.getByText('Comparison saved. Find it in Saved.',{exact:true})
       await mount()
-      await page.locator('summary').filter({hasText:'Compare funding'}).click()
+      assert.equal(await page.locator('summary').filter({hasText:/Compare funding|比较资助/}).count(),0)
+      await page.getByRole('button',{name:'Request planner'}).click()
       await page.getByLabel('Subject or programme name').fill('Science')
       await button('Compare research leads').click()
       await page.getByLabel('Planned intake').fill('September 2027')

@@ -94,6 +94,42 @@ test('personal plan dates count without bookmarks; uncertain dates remain separa
     await page.getByRole('heading',{name:'Check the plan source requirements',exact:true}).waitFor()
   },{applications:[app,other],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z',deadline_timezone:'Europe/London'}),plan(other,{deadline:'2026-12-14T12:00:00Z',deadline_source_needs_review:true})]})
 })
+test('a new plan revision starts loading without showing the previous read error', async () => {
+  const probe = browserBundle(`
+    const React = require('react')
+    const {createRoot} = require('react-dom/client')
+    const {useCatalogueRead} = require('../lib/use-catalogue.ts')
+    const root = createRoot(document.getElementById('root'))
+    const read = async () => {
+      if (!window.plan) throw new Error('First plan unavailable')
+      return window.plan
+    }
+    window.framesSeen = []
+    function Plan({revisionKey}) {
+      const {loading,error,data} = useCatalogueRead(read, {revisionKey})
+      const state = loading ? 'loading' : error ? 'failed' : data
+      React.useLayoutEffect(() => { window.framesSeen.push({revisionKey,state,error}) })
+      return React.createElement('div', null, state)
+    }
+    window.reloadPlan = revisionKey => root.render(React.createElement(Plan, {revisionKey}))
+    window.reloadPlan('initial')
+  `, path.join(__dirname, 'home-plan-entry.cjs'))
+  const browser = await chromium.launch()
+  try {
+    const page = await browser.newPage()
+    await page.setContent('<div id="root"></div>')
+    await page.addScriptTag({content:probe.script})
+    await page.getByText('failed', {exact:true}).waitFor()
+    await page.evaluate(() => { window.plan = 'ready'; window.reloadPlan('updated') })
+    await page.getByText('ready', {exact:true}).waitFor()
+    const frames = await page.evaluate(() => window.framesSeen.filter(frame => frame.revisionKey === 'updated'))
+    assert.equal(frames[0].state, 'loading')
+    assert.ok(frames.every(frame => !frame.error))
+  } finally {
+    await browser.close()
+  }
+})
+
 test('loading and failed reads never imply no deadlines or no pending work; explicit retry recovers',{timeout:25000},async()=>{
   const app=application()
   await inHome(async({page,gates})=>{const loading=page.getByRole('status',{name:'Loading roadmap',exact:true});await loading.waitFor();assert.equal(await loading.count(),1);assert.equal(await page.getByRole('region',{name:'Current step checklist'}).count(),0);assert.equal(await page.getByRole('region',{name:'Your route'}).count(),0);assert.doesNotMatch(await page.locator('body').innerText(),/No deadlines this week|No application deadlines|No pending work/);gates.get('/api/plan').release();await page.getByText(/1 confirmed application deadline this week/).waitFor()},{applications:[app],plans:[plan(app,{deadline:'2026-12-13T12:00:00Z'})],hold:['/api/plan']})

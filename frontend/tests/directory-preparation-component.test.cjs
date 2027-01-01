@@ -40,8 +40,7 @@ const bundle = browserBundle(`
       enqueueResearch:(...args)=>record('enqueueResearch',args),newChat:()=>record('newChat',[]),action:(...args)=>record('action',args)}
     window.mountPreset=preset=>root.render(React.createElement(PreparationPanel,{workspace,preset,openApplication(){}}))
     root.render(React.createElement(UniversityDetail,{university,model,workspace,onPrepare:()=>record('openApplication',[]),
-      matching:preview?{listing:{university,matching_programmes:matches,matching_programme_count:matches.length,programme_contributed_match:true},
-        count:matches.length,pageSize:matches.length,offset:0,error:false,paginate(){},retry:async()=>{}}:undefined}))
+      featuredMatch:preview?{university,matching_programmes:matches.slice(0,1),matching_programme_count:1,programme_contributed_match:true}:undefined}))
   }
 `, path.join(__dirname,'directory-preparation-entry.cjs'))
 
@@ -68,6 +67,11 @@ async function scenario(preview, run, {entries=[],expectedCalls=[]}={}) {
     await page.addStyleTag({content:bundle.css})
     await page.addScriptTag({content:bundle.script})
     await page.evaluate(({university,matching,preview,entries})=>window.mount(university,matching,preview,entries),{university,matching,preview,entries})
+    const rows=page.locator('[data-programme-row]')
+    await rows.getByText(otherTitle,{exact:true}).waitFor()
+    assert.equal(await rows.count(),programmes.length)
+    assert.equal(await page.getByRole('button',{name:/^Prepare from source:/}).count(),0)
+    for (const summary of await rows.locator(':scope > details > summary').all()) await summary.press('Enter')
     await run(page)
     assert.deepEqual(await page.evaluate(()=>window.calls),expectedCalls,'only explicitly confirmed research may be dispatched')
     assert.deepEqual(requests.filter(request=>request.method!=='GET'),[])

@@ -1,0 +1,41 @@
+.controls {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 16px 8px;
+}
+.controls button {
+  min-height: 44px;
+  line-height: 1.4;
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.controls svg { flex: none; }
+.controls .stop { max-width: 100%; height: auto; padding: 6px 10px; }
+.stop:hover:not(:disabled) { background: var(--brand-deep); }
+.toggle, .actions button {
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink2);
+}
+.toggle { display: inline-flex; align-items: center; gap: 4px; }
+.toggle[aria-expanded=true] svg { transform: rotate(180deg); }
+.toggle:hover, .toggle[aria-expanded=true], .actions button:hover:not(:disabled) {
+  background: var(--muted);
+  color: var(--ink);
+}
+.actions {
+  flex-basis: 100%;
+  min-width: 0;
+  max-height: 28dvh;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+.actions button { display: block; width: 100%; text-align: start; color: var(--ink); }
+.actions button:focus-visible { outline-offset: -2px; }
+@media (max-width: 460px) { .controls { margin-inline: 10px; } }

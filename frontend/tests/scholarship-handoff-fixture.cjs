@@ -73,6 +73,15 @@ async function openExplore(page, item, action = 'panel') {
   } else await button(page, item.title).click()
 }
 
+async function openDirectoryAward(page, item) {
+  const row = page.locator('li[data-award-row] > details').filter({hasText: item.name})
+  const summary = row.locator(':scope > summary')
+  await summary.getByText(item.name, {exact: true}).waitFor()
+  assert.equal(await row.evaluate(el => el.open), false)
+  await summary.press('Enter')
+  await row.locator(`[id^="award-directory-"][id$="${item.opportunity_id}"]`).click()
+}
+
 async function assertRichSheet(page) {
   const sheet = page.getByRole('dialog', {name: 'Scholarship details', exact: true})
   await sheet.getByRole('heading', {name: indexed.name, exact: true}).waitFor()
@@ -95,7 +104,7 @@ async function exercise(page, {entry = 'explore', action = 'panel', notes = fals
     await button(page, school.name).click()
     await button(page.locator('.university-profile'), 'Scholarships').click()
     await page.locator('#scholarships-title').waitFor()
-    await page.locator(`[id^="award-directory-"][id$="${indexed.opportunity_id}"]`).click()
+    await openDirectoryAward(page, indexed)
   } else await openExplore(page, listing, action)
   const sheet = await assertRichSheet(page)
   if (notes) {
@@ -110,7 +119,7 @@ async function exercise(page, {entry = 'explore', action = 'panel', notes = fals
   await button(sheet, 'Close scholarship details').click()
   await sheet.waitFor({state: 'detached'})
   if (entry === 'institution') {
-    await page.locator(`[id^="award-directory-"][id$="${plain.opportunity_id}"]`).click()
+    await openDirectoryAward(page, plain)
   } else await openExplore(page, plainListing, action)
   await sheet.getByRole('heading', {name: plain.name, exact: true}).waitFor()
   assert(!(await sheet.textContent()).includes(marker), 'switching awards must not reuse reviewed facts')

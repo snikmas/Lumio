@@ -15,6 +15,7 @@ def prepared_programme(university_id: UUID) -> ProgrammeView | None:
         "name_en": hit.PROGRAMME,
         "name_zh": "计算机科学与技术",
         "levels": ["master"],
+        "languages": ["Chinese", "English"],
         "campus": None,
         "url": hit.MASTER_GUIDE,
         "source_key": hit.ROUTE_ID,

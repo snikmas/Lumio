@@ -1,21 +1,39 @@
 import type {TurnProgress} from '@/lib/workspace-api'
+import styles from './assistant-turn-progress.module.css'
 
-/** Retained results are evidence of this request, not proof that a business change completed. */
-export default function AssistantTurnProgress({progress,english,running=false}:{progress:TurnProgress;english:boolean;running?:boolean}) {
-  const total=progress.successful_tool_results+progress.failed_tool_results+progress.unknown_tool_results
-  return <section className="connection-notice" aria-label={english?'Retained turn progress':'本轮已保留进度'}>
-    <p>{english
-      ?total===0?'No results are retained for this request.':`${progress.successful_tool_results} successful results retained; ${progress.failed_tool_results} failed or cancelled; ${progress.unknown_tool_results} unconfirmed.`
-      :total===0?'本次请求尚未保留结果。':`本次请求已保留结果：成功 ${progress.successful_tool_results}，失败或取消 ${progress.failed_tool_results}，未确认 ${progress.unknown_tool_results}。`}</p>
-    <p>{english
-      ?progress.final_answer_retained?'A reply is retained. A reply alone does not confirm that an application was saved or another change completed.':running?'Wren is still working on your reply.':'Wren did not finish this reply. Your saved work is still available.'
-      :progress.final_answer_retained?'已保留回复。仅有回复不能确认申请已保存或其他变更已完成。':running?'助手仍在处理回复。':'助手未完成回复，已保存的工作仍可查看。'}</p>
-    {!running&&<p>{english?'Check retained records, then continue the unfinished reply. Do not repeat a save or other action until its result is checked.':'请检查保留记录，再继续未完成的回复。核对结果前，请勿重复保存或其他操作。'}</p>}
-    <details>
-      <summary>{english?'Technical details':'技术详情'}</summary>
-      <p>{english?'Retained checkpoint: ':'已保留检查点：'}<code>{progress.pending_stage}</code></p>
-      {progress.last_tool&&<p>{english?'Last retained tool: ':'最后保留的工具：'}<code>{progress.last_tool.name||(english?'name unavailable':'名称不可用')}</code> · <code>{progress.last_tool.outcome}</code></p>}
-      <p>{english?'These details describe local retained state, not whether the model provider received a request.':'这些详情只描述本地保留的状态，不能说明模型提供方是否已接收请求。'}</p>
+/** A retained result or reply is not proof that a change took effect. */
+export default function AssistantTurnProgress({progress, english, running = false, showState = true}: {
+  progress: TurnProgress
+  english: boolean
+  running?: boolean
+  showState?: boolean
+}) {
+  const {successful_tool_results: successful, failed_tool_results: failed, unknown_tool_results: unknown,
+    pending_stage: stage, last_tool: last, final_answer_retained: hasReply} = progress
+  const total = successful + failed + unknown
+  // An interrupted tool may have acted before its result was recorded.
+  const checkFirst = !running && (total > 0 || stage === 'tool' || stage === 'unknown')
+  const reply = hasReply
+    ? english ? 'Reply retained. This does not confirm changes.' : '已保留回复，不代表更改已生效。'
+    : running
+      ? english ? 'Wren is working on your reply.' : '小渡正在回复。'
+      : english ? 'Reply unfinished.' : '回复未完成。'
+
+  return <section className={styles.progress} aria-label={english ? 'Retained turn progress' : '本轮已保留进度'}>
+    <p>{(showState || hasReply) && reply}
+      {checkFirst && (english ? ' Check records before repeating any action.' : '重复操作前，请先核对记录。')}
+      {!running && !hasReply && !checkFirst && (english ? ' Your saved work is still available.' : '已保存的工作仍可查看。')}
+    </p>
+    <details key={progress.current_human_message_id}>
+      <summary>{total > 0
+        ? english ? `${total} retained ${total === 1 ? 'result' : 'results'}` : `已保留 ${total} 条结果`
+        : english ? 'Technical details' : '技术详情'}</summary>
+      {successful > 0 && <p>{english ? `${successful} successful ${successful === 1 ? 'result' : 'results'}` : `成功 ${successful}`}</p>}
+      {failed > 0 && <p>{english ? `${failed} failed or cancelled` : `失败或取消 ${failed}`}</p>}
+      {unknown > 0 && <p>{english ? `${unknown} unconfirmed` : `未确认 ${unknown}`}</p>}
+      <p>{english ? 'Retained checkpoint: ' : '已保留检查点：'}<code>{stage}</code></p>
+      {last && <p>{english ? 'Last retained tool: ' : '最后保留的工具：'}<code>{last.name || (english ? 'name unavailable' : '名称不可用')}</code> · <code>{last.outcome}</code></p>}
+      <p>{english ? 'Local records cannot confirm whether the provider received the request.' : '本地记录无法确认模型服务商是否收到了请求。'}</p>
     </details>
   </section>
 }

@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict')
 const {test} = require('node:test')
+const {directoryRow, expandRow} = require('./explore-navigation.cjs')
 const {withReviewFixture, button} = require('./review-preview.cjs')
 const origin = process.env.JINGDONG_NAVIGATION_QA_URL || process.env.JINGDONG_QA_URL
 const options = {skip:!origin,timeout:45000}
@@ -555,11 +556,13 @@ test('Browser and in-app navigation share the university, programme and results 
   await withReviewFixture(async(page,{requests})=>{
     const main=page.getByRole('main')
     const university=button(main,institution.name)
-    const programme=button(main,degree.name)
+    const row=directoryRow(page,degree.name)
+    const programme=button(row,degree.name)
     const hash=()=>new URL(page.url()).hash
     const search=main.getByRole('textbox',{name:'Search universities, programmes or cities'})
     await search.fill('Tidal')
     await university.click()
+    await expandRow(row)
     await programme.click()
     await button(main,'Back to university').waitFor()
     const course=hash()
@@ -575,6 +578,7 @@ test('Browser and in-app navigation share the university, programme and results 
     assert.equal(await search.inputValue(),'Tidal')
     assert.equal(hash(),'#explore/universities')
     await page.goForward()
+    await expandRow(row)
     await programme.waitFor()
     await page.goForward()
     await button(main,'Back to university').waitFor()
@@ -589,6 +593,7 @@ test('Returning from a linked award preserves preparation and consumes one histo
     const main=page.getByRole('main')
     await main.getByRole('textbox',{name:'Search universities, programmes or cities'}).fill('Tidal')
     await button(main,institution.name).click()
+    await expandRow(directoryRow(page,degree.name))
     await button(main,degree.name).click()
     await button(main,'Start preparing this programme').click()
     const form=main.locator('.preparation-panel:visible')

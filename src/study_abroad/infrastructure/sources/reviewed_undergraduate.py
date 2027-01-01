@@ -90,6 +90,7 @@ def reviewed_bachelor(university_id: UUID) -> ProgrammeView | None:
         "name_en": title,
         "name_zh": "计算机科学与技术（英文授课）",
         "levels": ["bachelor"],
+        "languages": ["English"],
         "campus": None,
         "url": guide,
         "source_key": "international-cs-bachelor-2027",

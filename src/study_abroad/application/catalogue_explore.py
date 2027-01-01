@@ -231,12 +231,11 @@ def _country_options(service: DiscoveryService) -> list[str]:
 
 def reviewed_programmes(university_id: UUID) -> list[ProgrammeView]:
     """Return the same independent routes and teaching languages for both catalogue views."""
-    routes: list[ProgrammeView] = []
-    if bachelor := reviewed_bachelor(university_id):
-        routes.append({**bachelor, "languages": ["English"]})
-    if master := prepared_programme(university_id):
-        routes.append({**master, "languages": ["Chinese", "English"]})
-    return routes
+    return [
+        row
+        for row in (reviewed_bachelor(university_id), prepared_programme(university_id))
+        if row is not None
+    ]
 
 
 def _university_groups(

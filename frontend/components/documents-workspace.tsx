@@ -100,8 +100,13 @@ export function Documents({workspace: w, tabs, openDraft, onStartWriting, attach
 
   useEffect(() => {
     if (!uploadOpen) return
-    // Run after the shell's page-entry focus without reclaiming later refreshes.
-    const frame = requestAnimationFrame(() => uploadInput.current?.focus())
+    const frame = requestAnimationFrame(() => {
+      const input = uploadInput.current
+      const active = document.activeElement
+      if (input && (active === document.body || active === input.closest('main') || active === uploadOpener.current)) {
+        input.focus()
+      }
+    })
     return () => cancelAnimationFrame(frame)
   }, [uploadOpen])
 

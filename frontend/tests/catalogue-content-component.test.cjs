@@ -111,7 +111,9 @@ test('real components render gallery, attribution, scholarship disclosures and r
     }
     await credits.first().press('Enter')
     await page.getByText('Fixture photographer 1', {exact: false}).waitFor()
+    await page.locator('[data-programme-row] > details > summary').filter({hasText:'Restricted course'}).press('Enter')
     await page.getByText('Intake suspended in 2027.', {exact: true}).waitFor()
+    await page.locator('[data-award-row] > details > summary').press('Enter')
     await page.getByText('Historical information · not a current open call', {exact: true}).waitFor()
     await page.locator('summary').filter({hasText: 'Benefits, eligibility and application details'}).press('Enter')
     await page.getByText('GBP', {exact: true}).waitFor()
@@ -134,7 +136,9 @@ test('real optional reads keep core UI through loading, failure, retry, unavaila
     state.gate = new Promise(resolve => {release = resolve})
     await mount()
     await page.getByText('Loading university background and photos…', {exact: true}).waitFor()
+    await page.locator('[data-programme-row] > details > summary').filter({hasText:'Restricted course'}).press('Enter')
     await page.getByText('Intake suspended in 2027.', {exact: true}).waitFor()
+    await page.locator('[data-award-row] > details > summary').press('Enter')
     release(); state.gate = null
     const retry = page.getByRole('button', {name: 'Retry university information', exact: true})
     await retry.waitFor()

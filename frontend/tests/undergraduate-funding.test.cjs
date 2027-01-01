@@ -2,7 +2,7 @@ const {test} = require('node:test')
 const assert = require('node:assert/strict')
 const {render} = require('./component-loader.cjs')
 const {FundingSummary} = require('../components/funding-summary.tsx')
-const {ExploreProgrammeLink} = require('../components/discovery-workspace.tsx')
+const {DirectoryListings} = require('../components/university-programme-directory.tsx')
 const {institution} = require('./navigation-catalogue-fixture.cjs')
 const {ExploreProgrammeSchema} = require('../lib/response-schemas.ts')
 const {universityCards, filterUniversityCards, universityDeadline} = require('../lib/explore-university-filters.ts')
@@ -31,10 +31,14 @@ function listing(programme) {
   }],[])
 }
 
-test('matching programmes keep each distinct check once and retain the preparation action',()=>{
-  const detail = admissions_note => render(ExploreProgrammeLink, {
-    programme:{...row,admissions_note}, hasOpportunity:()=>false, onPrepareSource(){},
+function detail(admissions_note) {
+  return render(DirectoryListings, {
+    universityId:institution.university_id, opportunities:[], onOpen(){}, onPrepareSource(){},
+    directory:{sources:[], programmes:[], reviewed_programmes:[{...row,admissions_note}]},
   })
+}
+
+test('reviewed programmes keep each distinct check once and retain the preparation action',()=>{
   const repeated = detail(offer.next_check)
   assert.equal(repeated.split(offer.next_check).length-1,1)
   assert.match(repeated,/Check admission and funding separately\./)
@@ -61,9 +65,6 @@ test('Chinese programme detail uses the localised check once and keeps a distinc
   const previous = global.document
   t.after(()=>{global.document = previous})
   global.document = {documentElement:{lang:'zh-CN'}}
-  const detail = admissions_note => render(ExploreProgrammeLink, {
-    programme: {...row,admissions_note}, hasOpportunity:()=>false, onPrepareSource(){},
-  })
   const repeated = detail(offer.next_check)
   assert.equal(repeated.split(offer.next_check_zh).length-1,1)
   assert.doesNotMatch(repeated,/Verify places/)

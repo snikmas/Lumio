@@ -303,7 +303,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
                 <input type="checkbox" checked={withinBudget} onChange={() => changeLocalFilter(() => setTuitionFilter(value => !value))}/>
                 <span className={sheet.box} aria-hidden="true">{withinBudget ? <Check size={7}/> : null}</span>
                 <span className={sheet.optLabel}>{copy('Tuition within my budget', '学费在我的预算内')}</span>
-              </label> : budget && <p className={sheet.help}>{copy('No comparable annual tuition. Check missing costs in Compare funding.', '没有可对比的年学费。请在比较资助中核实缺失费用。')}</p>}
+              </label> : budget && <p className={sheet.help}>{copy('No comparable annual tuition.', '没有可对比的年学费。')}</p>}
             </div>
           </details>
 
@@ -342,7 +342,7 @@ export function PenUniversities({matches,searchParams,entries,view,update,countr
           </label></>}
         </div>
 
-        {shownTotal > 0 && <FundingPlanner listVisible={!view.selected && !view.selectedUniversityId} initialSubject={computing ? view.query : undefined} subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
+        {shownTotal > 0 && (funding.expanded || funding.target || Boolean(funding.draft?.leads.length)) && <FundingPlanner listVisible={!view.selected && !view.selectedUniversityId} initialSubject={computing ? view.query : undefined} subjectFiltered={subjectValues.length===1} searchParams={advancedCount ? '' : searchParams} cards={filtered} entries={entries} countries={countryValues} degrees={degreeValues}
           today={today} budget={budget} busy={Boolean(loading || updating || error)}/>}
 
         {error && <div className={sheet.state} role="alert">

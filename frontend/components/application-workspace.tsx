@@ -337,8 +337,7 @@ function WorkspaceShell() {
       // A new search replaces local filters but keeps any unsaved comparison in the workspace.
       setSearchRevision(previous=>previous+1)
       fundingDraft.setTarget(null)
-      fundingDraft.setExpanded(filters.tab==='universities' && Boolean(filters.degree) &&
-        Boolean(filters.subject) && !filters.subject.includes('|') && !fundingDraft.draft?.leads.length)
+      fundingDraft.setExpanded(false)
       updateExplore(assistantCatalogueView(filters))
     }else openReferenceSearch()
     preserveAssistantForNavigation()

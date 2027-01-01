@@ -53,7 +53,7 @@ async function withPhotos(run, {failedImage = false, unknown = false, extraResul
   const fixture = workspaceFixture({programmeDirectories: extraResults ? {[university.university_id]: {
     sources: [directorySource],
     programmes: [
-      {name: degree.name, url: degree.target.candidate_url, source_key: directorySource.key, unit: null, level: 'master', languages: ['English']},
+      {name: degree.name, url: degree.target.candidate_url, campus: degree.target.campus, source_key: directorySource.key, unit: null, level: 'master', languages: ['English']},
       {name: 'Source-only research programme', url: null, source_key: directorySource.key, unit: null, level: 'master', languages: ['English']},
     ],
   }} : {}})
@@ -138,8 +138,12 @@ test('photo-led cards and school detail keep photo credits and programme actions
     await profile.getByRole('heading', {name: university.name_zh, exact: true}).waitFor()
     await assertFullBleed(profile.locator('.university-visual').locator('..'), 340)
     await assertCredit(profile, page)
+    await profile.locator('summary').filter({hasText: '学校概况、照片与来源'}).press('Enter')
     await profile.getByRole('link', {name: '官方课程信息', exact: true}).waitFor()
-    const title = page.getByRole('region', {name: '匹配项目', exact: true}).getByRole('button', {name: degree.name, exact: true})
+    await profile.locator('summary').filter({hasText: '学校概况、照片与来源'}).press('Space')
+    const summary = profile.locator('li[data-programme-row] > details > summary').filter({hasText: degree.name})
+    await summary.press('Enter')
+    const title = profile.locator(`#title-${degree.opportunity_id}`)
     await title.click()
     const detail = page.locator('.opportunity-detail')
     await detail.getByRole('heading', {name: degree.name, exact: true}).waitFor()
@@ -154,7 +158,7 @@ test('photo-led cards and school detail keep photo credits and programme actions
     assert.equal(await title.isVisible(), false)
     await profile.getByRole('button', {name: '项目', exact: true}).click()
     await title.waitFor()
-    await page.getByRole('button', {name: '浏览所有项目', exact: true}).click()
+    assert.equal(await page.getByRole('button', {name: '浏览所有项目', exact: true}).count(), 0)
     await page.locator('#university-programme-directory').waitFor()
     await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
     await open.and(page.locator(':focus')).waitFor()
@@ -251,12 +255,16 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     await search.fill('Manchester Tidal')
     await match.waitFor()
     await card.locator('.university-card-open').click()
-    await page.getByRole('button', {name: '浏览所有项目', exact: true}).click()
     const directory = page.locator('section[aria-labelledby="university-programme-directory"]')
+    const summaries = directory.locator('li[data-programme-row] > details > summary')
+    await summaries.filter({hasText: 'Source-only research programme'}).click()
     assert.equal(await directory.getByRole('link', {name: /Source-only research programme/}).getAttribute('href'), directorySource.url)
-    const directoryTitle = directory.getByRole('button', {name: degree.name, exact: true})
     const directorySearch = directory.locator('input[type=search]')
+    assert.equal(await directorySearch.inputValue(), '')
     await directorySearch.fill('Tidal')
+    assert.equal(await summaries.count(), 1)
+    await summaries.filter({hasText: degree.name}).press('Enter')
+    const directoryTitle = directory.getByRole('button', {name: degree.name, exact: true})
     await directoryTitle.focus()
     await directoryTitle.press('Enter')
     await page.locator('.opportunity-detail').getByRole('heading', {name: degree.name, exact: true}).waitFor()
@@ -264,6 +272,7 @@ test('Explore tabs keep matching programmes and independent awards reachable wit
     await directoryTitle.and(page.locator(':focus')).waitFor()
     assert.equal(await directorySearch.inputValue(), 'Tidal')
     await page.getByRole('button', {name: '返回大学列表', exact: true}).click()
+    assert.equal(await search.inputValue(), 'Manchester Tidal')
     await search.fill('no results fixture only')
     await page.getByText('0 条结果', {exact: true}).waitFor()
     assert.equal(await page.locator('.university-card').count(), 0)

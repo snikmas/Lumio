@@ -229,6 +229,16 @@ def _country_options(service: DiscoveryService) -> list[str]:
     return sorted(destinations.values(), key=search_key)
 
 
+def reviewed_programmes(university_id: UUID) -> list[ProgrammeView]:
+    """Return the same independent routes and teaching languages for both catalogue views."""
+    routes: list[ProgrammeView] = []
+    if bachelor := reviewed_bachelor(university_id):
+        routes.append({**bachelor, "languages": ["English"]})
+    if master := prepared_programme(university_id):
+        routes.append({**master, "languages": ["Chinese", "English"]})
+    return routes
+
+
 def _university_groups(
     service: DiscoveryService,
     country: str,
@@ -260,11 +270,11 @@ def _university_groups(
             )
             directory = ProgrammeDirectory(sources=[], programmes=[])
             directory_count = None
-        rows = list(_programme_rows(_SnapshotKey(directory)))
-        if route := prepared_programme(university_id):
-            rows.insert(0, (route, "Computer Science", (route["intake"],), ("Chinese", "English")))
-        if bachelor := reviewed_bachelor(university_id):
-            rows.insert(0, (bachelor, "Computer Science", (bachelor["intake"],), ("English",)))
+        rows: list[ProgrammeRow] = [
+            (row, "Computer Science", (row["intake"],), tuple(row["languages"]))
+            for row in reviewed_programmes(university_id)
+        ]
+        rows.extend(_programme_rows(_SnapshotKey(directory)))
         # An explicitly restricted directory route must retain that restriction even
         # if an indexed opportunity uses the same official link and degree.
         directory_indices = {

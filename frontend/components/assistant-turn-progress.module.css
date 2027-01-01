@@ -1,0 +1,24 @@
+.progress {
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.progress p { margin: 0; }
+
+.progress details {
+  color: var(--ink2);
+  font-size: 13px;
+}
+
+.progress summary {
+  inline-size: fit-content;
+  min-block-size: 28px;
+  padding-block: 4px;
+  cursor: pointer;
+}
+
+.progress summary:is(:hover, :focus-visible) { color: var(--ink); }
+.progress details p + p { margin-block-start: 4px; }

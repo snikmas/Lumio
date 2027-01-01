@@ -1,19 +1,14 @@
 'use client'
 
-import {programmeReference} from '@/lib/programme-references'
-import {CourseFacts} from './programme-reference'
-import {teachingLanguageLabel} from '@/lib/teaching-languages'
 import {useCatalogueDay} from '@/lib/use-catalogue-day'
 
 import * as responses from '@/lib/response-schemas'
-
 
 import { currentLanguage,t } from '../lib/language'
 
 import { catalogueText } from '../lib/catalogue-display'
 
-import { OriginalPublicName,PublicName,useAcademicLabel } from '@/lib/academic-names'
-
+import { PublicName,useAcademicLabel } from '@/lib/academic-names'
 
 import { useCallback,useEffect,useRef,useState,type ReactNode } from 'react'
 
@@ -27,13 +22,7 @@ type University
 
 import { universityResourceLinks,type UniversityResources } from '@/lib/catalogue-resource-links'
 
-import {useProgrammePage} from '@/lib/use-programme-page'
 import { useCatalogueRead } from '@/lib/use-catalogue'
-
-
-
-
-
 
 import { api, ApiError } from '@/lib/workspace-api'
 import {ComparisonPreparation} from './comparison-preparation'
@@ -41,7 +30,7 @@ import { readUniversityResults } from '@/lib/read-university-results'
 
 import { profileIntent,type ProfileIntent } from '@/lib/profile-intent'
 
-import { directoryDegree,directoryDraftKey,PreparationPanel,type DirectoryPreparationSource } from './connected-workspace'
+import { directoryDraftKey,PreparationPanel,type DirectoryPreparationSource } from './connected-workspace'
 
 import { PortalPreparationLauncher } from './portal-preparation'
 import { FundingPreparationPanel } from './funding-preparation-panel'
@@ -61,27 +50,22 @@ import { exploreText } from './explore-controls'
 import { PenScholarships,PenUniversities } from './pen-explore'
 
 import { PenSaved, type ComparisonFocus } from './pen-saved'
-import { useFundingDraft } from './funding-draft'
+
 import { filterUniversityCards, universityCards, type UniversityFilters } from '@/lib/explore-university-filters'
-import { routeChoices } from '@/lib/funding-routes'
 
 import PhotoCredits from './photo-credits'
-
-import type { ExploreProgramme,ExploreUniversity } from '@/lib/explore-catalogue'
-
 
 import styles from './discovery-styles'
 
 import { useDiscovery,type BookmarkListener,type DiscoveryModel,type Props } from './use-discovery'
 
-import { BackButton,cdeAwardId,programmeRestriction,ReadStatus } from './discovery-common'
+import { BackButton,cdeAwardId,ReadStatus } from './discovery-common'
 
 import { Comparison,OpportunityList,OpportunityView } from './discovery-opportunities'
 
 import { UniversityVisual } from './discovery-visual'
-import {publicName} from '@/lib/public-names'
-import {programmeSource} from '@/lib/source-bookmarks'
-import {SaveSource, SourceBookmarks} from './source-bookmarks'
+
+import {SourceBookmarks} from './source-bookmarks'
 import {CatalogueCoverageNotice} from './catalogue-coverage-notice'
 
 export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTracker, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener) {
@@ -150,12 +134,9 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
     maxTuition: local?.maxTuition ?? null, currency: local?.currency ?? '', closing: local?.closing ?? 0,
     withinBudget: local?.withinBudget ?? false, budget: intent?.budget ?? null, sort: 'az',
   })[0]?.match
-  const programmeOffset = campusMatch === school ? view.programmeOffset : 0
-  const matchingResource = useProgrammePage(params, view.selectedUniversityId, programmeOffset)
-  const matchingPage = matchingResource.listing
   const currentUniversity = universities.find(item => item.university_id === view.selectedUniversityId) ?? campusMatch?.university
   const selected = view.selected && (entries.find(item => item.opportunity_id === view.selected) ?? model.savedItem(view.selected)?.snapshot)
-  const matchedProgramme = (programmeOffset ? matchingPage : campusMatch)?.matching_programmes.find(
+  const matchedProgramme = campusMatch?.matching_programmes.find(
     programme => programme.opportunity_id === view.selected,
   )
   const directoryAward = scholarshipMatches.find(item => `directory-award-${item.id}` === view.selected)
@@ -234,19 +215,7 @@ export function Discovery({workspace, onPrepare, onAsk, onOpenAssistant, onTrack
       </div>
       {currentUniversity && <div className={styles.campusPage} hidden={!campusPage}>
         <BackButton onClick={back}>{t("返回大学列表")}</BackButton>
-        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} active={Boolean(campusPage)} model={model} matching={campusMatch?.programme_contributed_match ? {
-          listing: programmeOffset ? matchingPage ?? null : campusMatch,
-          count: campusMatch.matching_programme_count,
-          degrees: degreeList,
-          pageSize: campusMatch.matching_programmes.length,
-          offset: programmeOffset,
-          error: Boolean(programmeOffset && matchingResource.error),
-          paginate: programmeOffset => {
-            update({programmeOffset})
-            document.getElementById('explore-matching-programmes')?.focus()
-          },
-          retry: matchingResource.load,
-        } : undefined}/>
+        <UniversityDetail key={currentUniversity.university_id} university={currentUniversity} workspace={workspace} onPrepare={onPrepare} onOpenAssistant={onOpenAssistant} active={Boolean(campusPage)} model={model}/>
       </div>}
       {selected ? <>
         <BackButton onClick={back}>{navigation.fromProgramme ? t("返回项目") : currentUniversity ? t("返回大学") : t("返回列表")}</BackButton>
@@ -270,52 +239,6 @@ export function ScholarshipSheet({active,onClose,children}:{active:boolean;onClo
   useEffect(()=>{if(active&&!dialog.current?.open)dialog.current?.showModal()},[active])
   if(!active)return <>{children}</>
   return <dialog ref={dialog} className={styles.scholarshipSheet} aria-label={copy('Scholarship details','奖学金详情')} onCancel={event=>{event.preventDefault();onClose()}}><button className="outline-button" autoFocus onClick={onClose}>{copy('Close scholarship details','关闭奖学金详情')}</button>{children}</dialog>
-}
-
-export function ExploreProgrammeLink({programme, hasOpportunity, openOpportunity, onPrepareSource}: {
-  programme: ExploreProgramme
-  hasOpportunity: (id?: string | null) => boolean
-  openOpportunity: (id: string, target: HTMLElement) => void
-  onPrepareSource?: (source: DirectoryPreparationSource, opener: HTMLElement) => void
-}) {
-  const {opportunity_id: id} = programme
-  const source = programme.url || programme.source_url
-  const scope = programmeRestriction(programme.applicant_scope)
-  const waiver = programme.tuition_waiver
-  const note = programme.admissions_note?.trim()
-  const repeatsCheck = waiver && (note === waiver.next_check.trim() || note === waiver.next_check_zh.trim())
-  const indexed = Boolean(id && hasOpportunity(id))
-  const link = id && indexed ? <button type="button" className={styles.titleButton} id={`explore-programme-${id}`}
-    onClick={event => openOpportunity(id, event.currentTarget)}><PublicName record={programme}/></button>
-    : source ? <a href={source} target="_blank" rel="noreferrer"><PublicName record={programme}/> <ExternalLink aria-hidden size={15}/></a>
-      : <PublicName record={programme}/>
-  return <>{link}<OriginalPublicName record={programme}/>
-    <span>{directoryDegree(programme.levels)}{programme.campus && ` · ${programme.campus}`}</span>
-    {Boolean(programme.languages?.length) && <span>{copy('Teaching languages', '授课语言')} · {programme.languages?.map(teachingLanguageLabel).join(' / ')}</span>}
-    <CourseFacts url={programme.url} levels={programme.levels}/>
-    {scope && <p><strong>{scope}</strong></p>}
-    <span>{indexed ? copy('Programme record', '项目档案') : copy('Directory listing', '目录条目')}
-      {' · '}{programme.intake || (programmeReference(programme.url, programme.levels)
-        ? copy('Confirm availability for your intake', '请确认你计划入学的批次是否开放') : copy('Intake unconfirmed', '入学批次待核实'))}</span>
-    {waiver && <p>
-      {copy(waiver.next_check, waiver.next_check_zh)}
-      {' '}{copy('Check admission and funding separately.', '请分别核实录取和资助条件。')}
-    </p>}
-    {!indexed && !programme.preparation_route && source && onPrepareSource && <button type="button" className="outline-button"
-      aria-label={copy(`Prepare from source: ${programme.name}`, `从来源开始准备：${programme.name}`)}
-      onClick={event => onPrepareSource({title: programme.name, url: source,
-        levels: programme.levels, campus: programme.campus, source_key: programme.source_key, opportunity_id: id,
-        listing_url: programme.source_url, source_scope: programme.source_scope,
-        checked_on: programme.checked_on, applicant_scope: programme.applicant_scope,
-        admissions_note: programme.admissions_note}, event.currentTarget)}>
-      {copy('Prepare from source', '从来源开始准备')}
-    </button>}
-    {note && !repeatsCheck && <p>{note}</p>}
-    {programme.source_url && <details><summary>{copy('Programme source and coverage', '项目来源与范围')}</summary>
-      <p><a href={programme.source_url} target="_blank" rel="noreferrer">{copy('Official source', '官方来源')}</a>{programme.checked_on && ` · ${copy('Checked', '核对日期')} ${programme.checked_on}`}</p>
-      {programme.source_scope && <p>{programme.source_scope}</p>}
-    </details>}
-  </>
 }
 
 export function Saved({comparisonFocus, workspace, onPrepare, onAsk, onOpenAssistant, onExplore, onPlan, onBookmarkChange, renderDeadlineWatch}: Props & BookmarkListener & {
@@ -468,23 +391,11 @@ export function UniversityBookmark({university, name, model}: {university: Unive
   </button>
 }
 
-export type MatchingProgrammes = {
-  listing: ExploreUniversity | null
-  degrees?: string[]
-  count: number
-  pageSize: number
-  offset: number
-  error: boolean
-  paginate: (offset: number) => void
-  retry: () => Promise<void>
-}
-
 // Stable catalogue identity for cn-harbin-technology, independent of display language.
 const hitUniversityId = '38304897-a461-5107-b1b4-9996825dd807'
 
-export function UniversityDetail({university, model, matching, active = true, workspace, onPrepare, onOpenAssistant}: {university: UniversityResources; model: DiscoveryModel; matching?: MatchingProgrammes; active?: boolean} & Pick<Props,'workspace'|'onPrepare'|'onOpenAssistant'>) {
+export function UniversityDetail({university, model, active = true, workspace, onPrepare, onOpenAssistant}: {university: UniversityResources; model: DiscoveryModel; active?: boolean} & Pick<Props,'workspace'|'onPrepare'|'onOpenAssistant'>) {
   const [section, setSection] = useState<'programmes' | 'scholarships'>('programmes')
-  const [browseAll, setBrowseAll] = useState(false)
   const [directorySource, setDirectorySource] = useState<DirectoryPreparationSource | null>(null)
   const prepareContainer = useRef<HTMLDivElement>(null)
   const prepareButton = useRef<HTMLElement | null>(null)
@@ -495,62 +406,17 @@ export function UniversityDetail({university, model, matching, active = true, wo
     prepareButton.current = opener
     setDirectorySource(source)
   }
-  const allProgrammes = browseAll || !matching?.count
-  const focusProgrammeList = useRef(false)
-  useEffect(() => {
-    if (!focusProgrammeList.current) return
-    focusProgrammeList.current = false
-    document.getElementById(allProgrammes ? 'university-programme-directory' : 'explore-matching-programmes')?.focus()
-  }, [allProgrammes])
   const items = model.entries.filter(item => item.university_id === university.university_id)
   const programmes = items.filter(item => item.kind === 'programme')
   const awards = items.filter(item => item.kind === 'scholarship')
   const label = useAcademicLabel()
   const links = universityResourceLinks(university)
-  const {draft, setTarget} = useFundingDraft()
-  const degrees = matching?.degrees ?? []
-  function compareProgramme(programme: ExploreProgramme) {
-    const listing = matching?.listing
-    if (!listing) return null
-    const cards = universityCards([{...listing, programme_contributed_match: true,
-      matching_programmes: [programme],
-      matching_opportunity_ids: programme.opportunity_id ? [programme.opportunity_id] : []}], model.entries)
-    const options = routeChoices(cards, model.entries, degrees, new Date())
-    return options.map(route => {
-      const full = draft && draft.leads.length >= 3 && !draft.leads.some(lead => lead.route.id === route.id)
-      return full ? <p key={route.id}>{copy('Remove an option in Compare funding to add another.', '请先在比较资助中移除一个选项。')}</p>
-        : <button key={route.id} type="button" className="outline-button" onClick={() => {
-          setTarget({route, programmeOffset: matching.offset})
-          model.navigation.back()
-        }}>{copy('Compare funding', '比较资助')}{options.length > 1 && ' · ' + directoryDegree([route.level])}</button>
-    })
-  }
   const catalogue = <>
     <div id="campus-programmes" hidden={section !== 'programmes'}>
-      {matching && !browseAll && matching.count > 0 && <section className={styles.exploreMatches} aria-labelledby="explore-matching-programmes">
-        <h2 id="explore-matching-programmes" tabIndex={-1}>{exploreText('Matching programmes', '匹配项目')}</h2>
-        {matching.error ? <div className="connection-notice" role="alert">
-          <p>{exploreText('Could not load matching programmes.', '无法加载匹配项目。')}</p>
-          <button type="button" className="outline-button" onClick={() => void matching.retry()}>{t("重试")}</button>
-        </div> : matching.listing ? <ul>{matching.listing.matching_programmes.map(programme =>
-          <li key={programme.opportunity_id ?? JSON.stringify([programme.source_key, programme.url, programme.name, programme.levels, programme.campus, programme.unit, programme.languages])}>
-            <ExploreProgrammeLink programme={programme} hasOpportunity={id => model.entries.some(item => item.opportunity_id === id)}
-              openOpportunity={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>
-            {!programme.opportunity_id && <SaveSource title={publicName(programme)} source={programmeSource(university.university_id, programme)}/>}
-            {compareProgramme(programme)}
-          </li>)}</ul> : <p role="status">{exploreText('Loading matching programmes…', '正在读取匹配项目…')}</p>}
-        {matching.pageSize < matching.count && <div className={styles.exploreToolbarRow}>
-          <button type="button" className="outline-button" disabled={!matching.offset}
-            onClick={() => matching.paginate(Math.max(0, matching.offset - matching.pageSize))}>{exploreText('Previous programmes', '上一页项目')}</button>
-          <button type="button" className="outline-button" disabled={matching.offset + matching.pageSize >= matching.count}
-            onClick={() => matching.paginate(matching.offset + matching.pageSize)}>{exploreText('Next programmes', '下一页项目')}</button>
-        </div>}
-        <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(true)}}>{copy('Browse all programmes', '浏览所有项目')}</button>
-      </section>}
-      <div className={styles.itemSection} hidden={!allProgrammes}>
-        {allProgrammes && <UniversityProgrammeDirectory compact key={university.university_id} universityId={university.university_id} opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>}
+      <div className={styles.itemSection}>
+        <UniversityProgrammeDirectory compact key={university.university_id} universityId={university.university_id}
+          opportunities={programmes} onOpen={model.navigation.openOpportunity} onPrepareSource={prepareFromSource}/>
       </div>
-      {allProgrammes && Boolean(matching?.count) && <button type="button" className="outline-button" onClick={() => {focusProgrammeList.current = true; setBrowseAll(false)}}>{copy('Show matching programmes', '显示匹配项目')}</button>}
     </div>
     <div id="campus-scholarships" className={styles.itemSection} hidden={section !== 'scholarships'}>
       <UniversityScholarshipDirectory key={'awards-' + university.university_id} universityId={university.university_id} opportunities={awards} onOpen={(id, opener, award) => model.navigation.openOpportunity(id, opener, false, {
@@ -574,7 +440,6 @@ export function UniversityDetail({university, model, matching, active = true, wo
         <UniversityBookmark university={university} name={copy(university.name, university.name_zh || label(university.name))} model={model}/>
       </div>
       {active && university.university_id === hitUniversityId &&
-        (!matching || matching.listing?.matching_programmes.some(row => row.preparation_route)) &&
         <PortalPreparationLauncher showProgramme onCreated={id => {
           void workspace.refresh()
           onPrepare(id)

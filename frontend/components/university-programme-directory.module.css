@@ -13,7 +13,7 @@
 .note,
 .sourcePanel p,
 .group p,
-.resultSummary p {
+.body > p {
   margin-block: 4px 0;
   color: var(--muted-foreground);
   font-size: 14px;
@@ -22,10 +22,9 @@
 
 /* A quiet disclosure, not a bordered field. */
 .sourcePanel {
-  margin-block: 12px 14px;
+  margin-block: 0;
   padding: 0;
   border: 0;
-  border-block-start: 1px solid var(--border);
   border-radius: 0;
 }
 
@@ -99,205 +98,113 @@
   vertical-align: text-bottom;
 }
 
-/* One quiet toolbar: the search grows, the three selects keep their own width. */
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0 24px;
+}
+.context > details[open] { flex: 1 0 100%; min-width: 0; }
 .toolbar {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: 10px 12px;
-  align-items: end;
-  margin-block: 4px 18px;
-  padding: 0 0 14px;
-  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  padding-block: 8px;
+}
+.toolbar .queryField {
+  display: flex;
+  flex: 1 1 16rem;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
   border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  background: transparent;
-}
-
-.moreFilters { min-width: 0; }
-.moreFilters > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; color: var(--primary); font-size: 13px; }
-.moreFilters > summary span { padding: 2px 6px; border-radius: 4px; background: var(--accent); font-variant-numeric: tabular-nums; }
-.filterFields { display: grid; gap: 10px 12px; grid-template-columns: repeat(3,minmax(0,1fr)); padding-top: 8px; }
-.toolbar:has(.moreFilters[open]) .moreFilters { grid-column: 1/-1; }
-.toolbar .field {
-  display: grid;
-  min-inline-size: 0;
-  gap: 5px;
-}
-
-.toolbar label {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
   color: var(--muted-foreground);
 }
-
-.toolbar input,
-.toolbar select {
-  inline-size: 100%;
-  min-block-size: 38px;
-  min-inline-size: 0;
-  padding-inline: 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
+.queryField svg, .row svg { flex-shrink: 0; }
+.directory .queryField input {
+  border: 0;
+  border-radius: 0;
+  min-width: 0;
+  width: 100%;
+  font-size: 15px;
+  min-height: 44px;
+  padding-inline: 2px;
+  background: transparent;
   color: var(--foreground);
-  background: transparent;
-  font-size: 12.5px;
 }
-
-.toolbar input:focus-visible,
-.toolbar select:focus-visible {
-  border-color: var(--primary);
-  background: var(--card);
-}
-
-.toolbarFoot {
-  grid-column: 1 / -1;
+.queryField:focus-within { border-color: var(--primary); }
+.moreFilters > summary, .clearFilters {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px 12px;
-  padding-block-start: 10px;
-  border-block-start: 1px solid var(--border);
-}
-
-.toolbarFoot p {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted-foreground);
-}
-
-.clearFilters {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-block-size: 28px;
-  padding: 3px 10px;
-  border: 1px solid var(--border);
-  border-radius: 0;
-  background: transparent;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
   color: var(--primary);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.clearFilters:hover {
-  border-color: var(--primary);
-}
-
-/* One continuous grid: a unit heading spans the row and its cards keep flowing,
-   so a filtered list never collapses into a column of single cards. */
-.programmeGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(268px, 100%), 1fr));
-  gap: 0 32px;
-}
-
-.group,
-.group > ul {
-  display: contents;
-}
-
-.group > h3 {
-  grid-column: 1 / -1;
-  margin: 18px 0 0;
-  padding: 0 0 8px;
-  font: 500 9.5px/1.3 Inter,sans-serif;
-  letter-spacing: .11em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  border-bottom: 1px solid var(--border);
-}
-
-.programmeGrid > .group:first-child > h3 {
-  margin-block-start: 0;
-}
-
-.group > ul > li {
-  min-inline-size: 0;
-  padding: 13px 0;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
   background: transparent;
-}
-
-.group > ul > li:hover {
-  background: #28262470;
-}
-
-.programmeTitle {
-  margin: 0;
-  font: 500 16px/1.35 var(--display-font);
-  letter-spacing: -.006em;
-}
-
-.programmeFacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-  margin-block-start: 8px;
-}
-
-.programmeFacts > span {
-  padding: 1px 6px;
-  border: 1px solid var(--border);
-  border-radius: 3px;
-  background: transparent;
-  color: var(--muted-foreground);
-  font-size: 11px;
-  line-height: 1.6;
-  white-space: nowrap;
-}
-
-.programmeFlag {
-  margin-block: 8px 0;
-  font-size: 12.5px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--clay);
-}
-
-.programmeNote {
-  margin-block: 6px 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--muted-foreground);
-}
-
-@media (max-width: 760px) {
-  .toolbar,.filterFields {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.programmeLink {
+  border: none;
   padding: 0;
-  min-height: 0;
-  border: 0;
-  background: transparent;
-  color: var(--primary);
-  text-align: left;
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 14px;
 }
-.group > ul > li > a { display: inline; min-height: 0; }
-.catalogueLinks { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-
-.admissionsDialog {
-  width: min(660px, calc(100vw - 32px));
-  max-height: calc(100dvh - 32px);
-  margin: auto;
-  padding: 24px;
-  overflow: auto;
-  border: 1px solid var(--border);
-  border-radius: 0;
-  color: var(--foreground);
-  background: var(--card);
+.moreFilters[open] { flex: 1 0 100%; min-width: 0; }
+.filterFields, .facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 10px 16px;
 }
-.admissionsDialog::backdrop { background: #172c246b; }
-.admissionsDialog header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.admissionsDialog p { margin: 8px 0; font-size: 14px; }
-.admissionsDialog small { color: var(--muted-foreground); }
+.field { min-width: 0; display: grid; gap: 4px; font-size: 14px; }
+.field select { width: 100%; min-width: 0; min-height: 42px; }
+.toolbarFoot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+.toolbarFoot p, .facts dt, .degree, .actions small {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+.group > h3 {
+  margin: 22px 0 8px;
+  color: var(--muted-foreground);
+  font: 600 14px/1.5 Inter,sans-serif;
+}
+.directory .list li:has(> .row) { padding: 0; }
+.row > summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 12px 4px;
+  list-style: none;
+  cursor: pointer;
+}
+.row > summary::-webkit-details-marker { display: none; }
+.row > summary > svg, .row[open] > summary, .row > summary:hover { color: var(--primary); }
+.row[open] > summary > svg { transform: rotate(90deg); }
+.row > summary:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+.title { font: 500 18px/1.38 var(--display-font, Georgia, serif); }
+.title small { display: block; color: var(--muted-foreground); font: 14px/1.5 Inter, sans-serif; }
+.body { display: grid; gap: 12px; padding: 2px 4px 20px 33px; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.facts { margin: 0; }
+.facts dd { margin: 3px 0 0; font-size: 15px; line-height: 1.5; font-weight: 500; }
+.body > p { margin: 0; font-size: 14px; line-height: 1.55; }
+.actions, .catalogueLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.actions :is(a, button) { max-width: 100%; font-size: 14px; }
+.directory { container-type: inline-size; }
+@container (max-width: 500px) {
+  .row > summary { grid-template-columns: auto minmax(0, 1fr); gap: 2px 8px; }
+  .degree { grid-column: 2; }
+  .title { font-size: 17px; }
+  .body { padding-inline: 4px; }
+  .facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
+  .toolbarFoot { min-height: 36px; }
+  .toolbar .queryField { flex-basis: 100%; }
+}

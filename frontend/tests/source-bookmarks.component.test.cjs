@@ -143,8 +143,10 @@ for(const lang of ['en','zh-CN']) test('Directory links and private notes surviv
     await button(en?'Details for Access award':'助学奖详情',row).waitFor()
     await page.getByRole('complementary',{name:en?'Selected award':'已选奖学金'}).waitFor()
     await mount('campus')
+    await page.locator('[data-award-row] > details > summary').filter({hasText:label}).press('Enter')
     await button(savedLink+' · '+label).waitFor()
     for(const programme of directory.programmes) {
+      await page.locator('[data-programme-row] > details > summary').filter({hasText:programme.name}).press('Enter')
       await button(saveLink+' · '+programme.name).click()
       await button(savedLink+' · '+programme.name).waitFor()
     }

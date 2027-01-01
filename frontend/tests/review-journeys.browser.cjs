@@ -287,6 +287,7 @@ for(const entry of ['explore','saved']) test(`directory programme in ${entry} re
     await button(page,school.name).click()
     assert.equal(await button(page,'Prepare from an official programme link').count(),0)
     await button(page,'Programmes').click()
+    await page.locator('[data-programme-row] > details > summary').filter({hasText:'Synthetic Engineering'}).press('Enter')
     const start=button(page,'Prepare from source: Synthetic Engineering')
     await start.click()
     const form=page.locator('.preparation-panel'),url=form.getByRole('textbox',{name:'Official programme link',exact:true})
@@ -370,31 +371,40 @@ for(const language of ['en','zh-CN'])for(const [name,progress] of [
     const retained=panel.getByRole('region',{name:en?'Retained turn progress':'本轮已保留进度',exact:true})
     await retained.waitFor()
     const copy=await retained.innerText()
-    if(name==='before any retained tool')assert.match(copy,en?/No results.*retained.*request/:/本次请求.*尚未保留结果/)
-    else {
-      for(const pattern of en?[
-        new RegExp(`\\b${progress.successful_tool_results} successful results retained\\b`),
-        new RegExp(`\\b${progress.failed_tool_results} failed or cancelled\\b`),
-        new RegExp(`\\b${progress.unknown_tool_results} unconfirmed\\b`),
-      ]:[
-        new RegExp(`成功 ${progress.successful_tool_results}`),
-        new RegExp(`失败或取消 ${progress.failed_tool_results}`),
-        new RegExp(`未确认 ${progress.unknown_tool_results}`),
-      ])assert.match(copy,pattern)
+    const total=progress.successful_tool_results+progress.failed_tool_results+progress.unknown_tool_results
+    if (total) {
+      assert.match(copy,en?new RegExp(total+' retained result'):new RegExp('已保留 '+total+' 条结果'))
+      assert.match(copy,en?/Check records before repeating any action/:/重复操作前，请先核对记录/)
+    } else {
+      assert.doesNotMatch(copy,/0 retained|已保留 0/)
+      assert.match(copy,en?/Your saved work is still available/:/已保存的工作仍可查看/)
     }
     if(progress.final_answer_retained){
-      assert.match(copy,en?/A reply is retained/:/已保留回复/)
-      assert.match(copy,en?/reply alone does not confirm.*application was saved.*change completed/:/仅有回复不能确认申请已保存.*变更已完成/)
-    }else assert.match(copy,en?/Wren did not finish this reply.*saved work is still available/s:/助手未完成回复.*已保存的工作仍可查看/)
-    assert.match(copy,en?/Check retained records, then continue.*Do not repeat a save/s:/请检查保留记录.*核对结果前.*请勿重复保存/s)
-    await panel.getByText(en?/^Your request is being checked\./:/^正在核对请求。/).waitFor()
+      assert.match(copy,en?/Reply retained.*does not confirm changes/:/已保留回复，不代表更改已生效/)
+    }else {
+      assert.doesNotMatch(copy,/Reply unfinished|回复未完成/)
+      await panel.getByRole('alert').getByText(en?'Wren timed out.':'小渡回复超时。',{exact:true}).waitFor()
+    }
+    await button(panel,en?'End turn':'结束本轮').waitFor()
+    assert.equal(await button(panel,en?'Stop generating':'停止生成').count(),0)
+    assert.equal(await panel.getByText(en?/^Your request is being checked\./:/^正在核对请求。/).count(),0)
     assert.equal(await retained.locator('details').evaluate(element=>element.open),false)
     assert.equal(await retained.locator('details code').first().isVisible(),false)
     assert.doesNotMatch(copy,/Retained checkpoint:|Provider dispatch|Last retained tool:|已保留检查点：|最后保留的工具：/,'technical diagnostics belong in optional Details, not the default recovery flow')
+    await retained.locator('summary').click()
+    const details=await retained.innerText()
+    for(const [count,word] of [[progress.successful_tool_results,en?'successful result':'成功'],
+      [progress.failed_tool_results,en?'failed or cancelled':'失败或取消'],[progress.unknown_tool_results,en?'unconfirmed':'未确认']]){
+      assert.equal(details.includes(en?count+' '+word:word+' '+count),count>0)
+    }
+    await retained.locator('summary').click()
     await input.fill('Preserve the unsent follow-up draft')
+    const more=panel.locator('summary').filter({hasText:en?'More options':'更多选项'})
+    if(!await button(panel,en?'Check retained records':'检查保留记录').isVisible())await more.click()
     await button(panel,en?'Check retained records':'检查保留记录').click()
     assert.equal(await input.inputValue(),'Preserve the unsent follow-up draft')
     assert.deepEqual(mutations(requests),[])
+    if(!await button(panel,en?'Browse catalogue directly':'直接浏览目录').isVisible())await more.click()
     await button(panel,en?'Browse catalogue directly':'直接浏览目录').click()
     await page.getByRole('heading',{name:en?'Universities':'大学',exact:true}).waitFor()
     await page.waitForFunction(()=>document.activeElement?.matches('main input[data-catalogue-search]'))
@@ -478,6 +488,7 @@ for(const width of [390,1600]) test(`direct catalogue recovery respects dirty Wr
     await openWrenPanel(page,true)
     const panel=page.locator('#agent-chat-panel'),input=panel.locator('#assistant-input')
     await input.fill('Retain this conversation draft too')
+    await panel.locator('summary').filter({hasText:'More options'}).click()
     page.once('dialog',dialog=>dialog.dismiss())
     await button(panel,'Browse catalogue directly').click()
     assert.equal(await panel.getAttribute('aria-hidden'),'false')

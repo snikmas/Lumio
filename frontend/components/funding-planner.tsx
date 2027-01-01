@@ -383,8 +383,8 @@ function ComparisonPanel({listVisible = true, cards, searchParams, entries, coun
       </button>)}
       {!busy && pages.some(page => page.uncheckedPages && !page.error && !page.loading) &&
         <p className={styles.warning}>{copy(
-          'A programme may have moved to another page. Search for the subject in Universities. Open the matching university and choose Compare funding beside your programme. Your edits will stay.',
-          '项目可能已移至其他页。请在大学页搜索专业，打开匹配的大学，在目标项目旁选择“比较资助”。已编辑的内容会保留。'
+          'A programme may have moved to another page. Search for the subject in Universities. Open the university to check its current programmes. Your edits will stay.',
+          '项目可能已移至其他页。请在大学页搜索专业，打开学校页面查看当前的项目。已编辑的内容会保留。'
         )}</p>}
       <FundingSummary leads={leads} listings={live} directories={directories} exclusions={exclusions} limit={limit} today={today} active={active} select={edit} remove={remove}
         selectedCard={selectedCard} changeNote={note => update({...current, note})}/>

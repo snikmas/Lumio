@@ -1,6 +1,7 @@
 'use client'
 
 import * as responses from '@/lib/response-schemas'
+import {ChevronRight, Search} from 'lucide-react'
 import {useCallback, useState} from 'react'
 import {useCatalogueRead} from '@/lib/use-catalogue'
 import {currentLanguage, localizedLabels, t} from '@/lib/language'
@@ -38,6 +39,10 @@ function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: Props) 
   }).filter(award => terms.every(term => publicNameSearch(award).includes(term)))
     .sort((a, b) => collator.compare(publicName(a), publicName(b))) ?? []
 
+  const count = matches.length > limit
+    ? contentText(`${limit} of ${matches.length} scholarships`, `已显示 ${limit} 项，共 ${matches.length} 项奖学金`)
+    : contentText(`${matches.length} ${matches.length === 1 ? 'scholarship' : 'scholarships'}`, `共 ${matches.length} 项奖学金`)
+
   return <section aria-labelledby="scholarships-title" className={styles.directory}>
     <h2 id="scholarships-title" tabIndex={-1} className="section-title">{t('奖学金目录')}</h2>
     {error && <div role="alert" className="connection-notice"><p>{t('暂时无法读取奖学金目录。')}</p>
@@ -56,32 +61,54 @@ function ScholarshipDirectoryRead({universityId, opportunities, onOpen}: Props) 
         </li>)}</ul>
       </details>}
       {data.awards.length > 0 && <>
-        <div className={styles.filters}><div><label htmlFor="scholarship-query">{t('搜索本校奖学金')}</label>
-          <input id="scholarship-query" type="search" value={query} onChange={event => {setQuery(event.target.value); setLimit(pageSize)}}/>
-        </div></div>
-        <p className={styles.note} role="status">{t('显示 {0} 项，共 {1} 项匹配', Math.min(limit, matches.length), matches.length)}</p>
-        <ul>{matches.slice(0, limit).map((award, index) => {
+        <div className={styles.toolbar} role="search" aria-label={t('搜索本校奖学金')}>
+          <div className={styles.queryField}><Search aria-hidden size={17}/>
+            <label className="sr-only" htmlFor="scholarship-query">{t('搜索本校奖学金')}</label>
+            <input id="scholarship-query" type="search" value={query} placeholder={t('搜索本校奖学金')}
+              onChange={event => {setQuery(event.target.value); setLimit(pageSize)}}/>
+          </div>
+          <div className={styles.toolbarFoot}>
+            <p role="status">{matches.length ? count
+              : contentText('No matching scholarships.', '没有匹配的奖学金。')}</p>
+            {query && <button type="button" className={styles.clearFilters} onClick={() => {
+              setQuery('')
+              setLimit(pageSize)
+              document.getElementById('scholarship-query')?.focus()
+            }}>{contentText('Clear search', '清空搜索')}</button>}
+          </div>
+        </div>
+        <ul className={styles.list}>{matches.slice(0, limit).map((award, index) => {
           const opportunity = award.opportunity
-          return <li key={award.url + ' ' + award.title}>
-            {opportunity ? <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget, {
-              ...award, id: opportunity.opportunity_id, university_id: universityId, university_name: null,
-              opportunity_id: opportunity.opportunity_id, country: award.destination_is_external ? award.destination_country ?? null : opportunity.target.country,
-              applicant_scope: award.applicant_scope ?? null, not_expected_for_new_entrants_in: award.not_expected_for_new_entrants_in ?? null,
-              closes_on: award.closes_on ?? null, checked_on: award.checked_on ?? data.checked_on,
-              details: scholarshipDetail(award, data.details), details_status: data.details_status,
-            })}><PublicName record={award}/></button> : <a href={award.url} target="_blank" rel="noreferrer"><PublicName record={award}/></a>}
-            <OriginalPublicName record={award}/>
-            {!opportunity && <SaveSource title={publicName(award)} source={awardSource({...award, university_id: universityId})}/>}
-            {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
-            {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
-            {award.applicant_scope === 'exchange_only' && <p><strong>{exchangeOnlyNotice()}</strong></p>}
-            {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
-            {award.closes_on && <p>{contentText('Recorded deadline', '已记录截止日期')}: {award.closes_on}</p>}
-            {award.destination_is_external && <AwardDestination item={{country: award.destination_country, destination_is_external: true}}/>}
-            <ScholarshipContent detail={scholarshipDetail(award, data.details)} context={award} closesOn={award.closes_on}/>
-            <p><a href={award.url} target="_blank" rel="noreferrer">{contentText('Award page', '奖项页面')}</a>
-              {award.source_url !== award.url && <> · <a href={award.source_url} target="_blank" rel="noreferrer">{contentText('Listing source', '条目来源')}</a></>}
-              {!award.checked_on && data.checked_on && ` · ${contentText('Directory checked', '目录核对日期')} ${data.checked_on}`}</p>
+          return <li data-award-row key={award.url + ' ' + award.title}>
+            <details className={styles.row}>
+              <summary>
+                <ChevronRight size={17} aria-hidden/>
+                <span className={styles.title}><PublicName record={award}/></span>
+                {award.closes_on && <span className={styles.degree}>{contentText('Deadline', '截止日期')} {award.closes_on}</span>}
+              </summary>
+              <div className={styles.body}>
+                {opportunity && <button type="button" id={`award-directory-${index}-${opportunity.opportunity_id}`} className="outline-button" onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget, {
+                  ...award, id: opportunity.opportunity_id, university_id: universityId, university_name: null,
+                  opportunity_id: opportunity.opportunity_id, country: award.destination_is_external ? award.destination_country ?? null : opportunity.target.country,
+                  applicant_scope: award.applicant_scope ?? null, not_expected_for_new_entrants_in: award.not_expected_for_new_entrants_in ?? null,
+                  closes_on: award.closes_on ?? null, checked_on: award.checked_on ?? data.checked_on,
+                  details: scholarshipDetail(award, data.details), details_status: data.details_status,
+                })} aria-label={publicName(award)}>{contentText('View scholarship', '查看奖学金')}</button>}
+                <OriginalPublicName record={award}/>
+                {award.applicant_scope === 'domestic_only' && <p><strong>{t('仅限本地申请者')}</strong></p>}
+                {award.applicant_scope === 'uk_home_fee_status' && <p><strong>{t('仅限符合英国本地学费标准的申请者')}</strong></p>}
+                {award.applicant_scope === 'exchange_only' && <p><strong>{exchangeOnlyNotice()}</strong></p>}
+                {award.not_expected_for_new_entrants_in && <p>{t('校方预计 {0} 学年不向新生提供此奖项。', award.not_expected_for_new_entrants_in)}</p>}
+                {award.destination_is_external && <AwardDestination item={{country: award.destination_country, destination_is_external: true}}/>}
+                <ScholarshipContent detail={scholarshipDetail(award, data.details)} context={award} closesOn={award.closes_on} detailsStatus={data.details_status}/>
+                <div className={styles.actions}>
+                  {!opportunity && <SaveSource title={publicName(award)} source={awardSource({...award, university_id: universityId})}/>}
+                  <a href={award.url} aria-label={publicName(award)} target="_blank" rel="noreferrer">{contentText('Award page', '奖项页面')}</a>
+                  {award.source_url !== award.url && <a href={award.source_url} target="_blank" rel="noreferrer">{contentText('Listing source', '条目来源')}</a>}
+                  {!award.checked_on && data.checked_on && <small>{contentText('Directory checked', '目录核对日期')} {data.checked_on}</small>}
+                </div>
+              </div>
+            </details>
           </li>
         })}</ul>
         {limit < matches.length && <button className="outline-button" onClick={() => setLimit(limit + pageSize)}>{t('显示更多奖学金')}</button>}

@@ -283,12 +283,6 @@ export const ProgrammeAcademicUnitsSchema = z.object({
   })),
 })
 
-export const ProgrammeDirectorySchema = z.object({
-  sources: z.array(ProgrammeDirectorySourceSchema),
-  programmes: z.array(ProgrammeDirectoryProgrammeSchema),
-  academic_units: ProgrammeAcademicUnitsSchema.nullable().optional(),
-})
-
 const reviewedProgramme = z.strictObject({
   name: z.string().min(1),
   name_zh: z.string().min(1).nullish(),
@@ -385,6 +379,18 @@ export const ExploreProgrammeSchema = z.object({
   checked_on: z.string().nullable().optional(),
   source_scope: z.string().nullable().optional(),
   opportunity_id: z.string().nullable(),
+})
+
+export const ProgrammeDirectorySchema = z.object({
+  sources: z.array(ProgrammeDirectorySourceSchema),
+  programmes: z.array(ProgrammeDirectoryProgrammeSchema),
+  directory_unavailable: z.boolean().optional(),
+  reviewed_programmes: z.array(ExploreProgrammeSchema.extend({
+    levels: z.array(z.enum(['bachelor','master','phd','other'])).min(1),
+    source_key: z.string(),
+    applicant_scope: z.enum(['domestic_only','not_listed_for_international']).nullish(),
+  })).optional(),
+  academic_units: ProgrammeAcademicUnitsSchema.nullable().optional(),
 })
 
 export const ExploreUniversitySchema = z.object({

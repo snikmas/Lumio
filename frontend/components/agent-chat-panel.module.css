@@ -231,26 +231,6 @@
 .contextChat strong svg { flex: none; }
 .contextChat button:hover strong { text-decoration: underline; }
 
-.turnControls {
-  display: flex;
-  flex-wrap: wrap;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 8px 12px;
-  padding: 0 16px 8px;
-}
-
-.revoke {
-  min-height: 40px;
-  padding: 4px 0;
-  border: 0;
-  background: transparent;
-  color: var(--primary);
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 /* Panel spacing is scoped so the surrounding workspace retains its layout. */
 .messages.messages { padding: 18px; gap: 16px; scrollbar-gutter: stable; }
 .historyHeading { padding: 8px 10px 10px; font-size: 12px; color: var(--muted-foreground); }

@@ -16,7 +16,7 @@ for (const item of [F.degree, F.second, F.third, F.fourth, F.award]) {
 const source = {key:'course-list', url:'https://example.edu/courses', label:'University course catalogue',
   audience:'general', checked_on:'2026-11-27', coverage:'partial', scope:'Clinical psychology uses a separate admissions route.', international_admissions:{url:'https://example.edu/international',scope:'International postgraduate admissions guidance.'}}
 const programmes = {sources:[source], programmes:[
-  {name:F.degree.name, url:F.degree.target.candidate_url, level:'master', unit:'Engineering', languages:['English'], source_key:source.key},
+  {name:F.degree.name, url:F.degree.target.candidate_url, campus:F.degree.target.campus, level:'master', unit:'Engineering', languages:['English'], source_key:source.key},
   {name:'Coastal systems major', url:null, level:'bachelor', unit:'Undergraduate majors', languages:['English'], source_key:source.key},
 ]}
 function applications() {
@@ -54,6 +54,17 @@ async function visit(run,{empty=false}={}) {
 const button=(p,name)=>p.getByRole('button',{name,exact:true})
 const snap=async(p,name)=>{if(output)await p.screenshot({path:`${output}/${name}.png`,fullPage:false})}
 const noOverflow=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+const programmeSummaries='li[data-programme-row] > details > summary'
+const sourcesSummary='details[data-directory-sources] > summary'
+async function expandTidal(directory) {
+  const summary=directory.locator(programmeSummaries).filter({hasText:F.degree.name})
+  const title=directory.locator(`#title-${F.degree.opportunity_id}`)
+  await summary.waitFor()
+  assert.equal(await title.isVisible(),false)
+  await summary.press('Enter')
+  await title.waitFor()
+  return title
+}
 
 test('Today keeps the selected application and outstanding task across both sizes and the companion',options,async()=>visit(async page=>{
   const selected=page.getByRole('combobox',{name:'Active application',exact:true})
@@ -126,34 +137,54 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     await card.waitFor()
     await search.fill('Tidal')
     await card.getByText(F.degree.name,{exact:true}).waitFor()
+    assert.equal(await button(page,'Compare funding').count(),0)
     await snap(page,docked?'university-card-companion':'university-card-desktop')
     const save=card.getByRole('button',{name:`Save ${F.institution.name}`,exact:true})
     if(await save.getAttribute('aria-pressed')==='false')await save.click()
     await page.waitForFunction(()=>document.querySelector('.university-card button[aria-pressed="true"]'))
     assert.equal(await country.isVisible(),true)
     await button(card,F.institution.name).click()
-    await page.getByRole('heading',{name:'Matching programmes',exact:true}).waitFor()
-    await button(page,F.degree.name).click()
-    await page.locator('.opportunity-detail').waitFor()
-    await button(page,'Back to university').click()
-    await button(page,F.degree.name).and(page.locator(':focus')).waitFor()
-    await button(page,'Browse all programmes').click()
     const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
     await directory.getByRole('heading',{name:'Programmes',exact:true}).waitFor()
-    await button(directory,'Admissions notes').waitFor()
-    await directory.getByLabel('Degree',{exact:true}).selectOption('master')
-    await directory.getByLabel('Search programmes',{exact:true}).fill('Tidal')
+    await directory.locator(sourcesSummary).waitFor()
+    assert.equal(await page.getByRole('heading',{name:'Matching programmes',exact:true}).count(),0)
+    assert.equal(await button(page,'Browse all programmes').count(),0)
+    const summaries=directory.locator(programmeSummaries)
+    const allNames=[F.degree.name,F.second.name,F.third.name,F.fourth.name,'Coastal systems major']
+    assert.equal(await summaries.count(),allNames.length)
+    for(const name of allNames) await summaries.getByText(name,{exact:true}).waitFor()
+    const localSearch=directory.getByLabel('Search programmes',{exact:true})
+    assert.equal(await localSearch.inputValue(),'')
+    await directory.locator('summary').filter({hasText:'Programme filters'}).click()
+    const level=directory.getByLabel('Degree',{exact:true})
+    assert.equal(await level.inputValue(),'')
+    await level.selectOption('bachelor')
+    assert.equal(await summaries.count(),1)
+    await summaries.getByText('Coastal systems major',{exact:true}).waitFor()
+    await level.selectOption('master')
+    assert.equal(await summaries.count(),4)
+    await localSearch.fill('Tidal')
     await snap(page,docked?'directory-companion':'directory-desktop')
-    await directory.getByRole('status').filter({hasText:/^Showing 1 of 1 matching programmes$/}).waitFor()
+    await directory.getByRole('status').filter({hasText:/^1 programme$/}).waitFor()
     assert.equal(await directory.locator('[data-programme-row]').count(),1)
-    const programmeRow=directory.locator('[data-programme-row]').filter({has:button(page,F.degree.name)})
-    await programmeRow.scrollIntoViewIfNeeded()
+    const title=await expandTidal(directory)
+    const facts=directory.locator('li[data-programme-row] dl')
+    await facts.getByText(F.degree.target.intake,{exact:true}).waitFor()
+    await facts.getByText('English',{exact:true}).waitFor()
+    await facts.getByText(/GBP 12345/).waitFor()
+    await noOverflow(page)
     await snap(page,docked?'directory-rows-companion':'directory-rows-desktop')
-    await button(directory,F.degree.name).click()
+    await title.click()
+    await page.locator('.opportunity-detail').waitFor()
     await button(page,'Back to university').click()
-    assert.equal(await directory.getByLabel('Search programmes',{exact:true}).inputValue(),'Tidal')
-    assert.equal(await directory.getByLabel('Degree',{exact:true}).inputValue(),'master')
+    await title.and(page.locator(':focus')).waitFor()
+    assert.equal(await localSearch.inputValue(),'Tidal')
+    assert.equal(await level.inputValue(),'master')
+    await button(directory,'Reset programme filters').click()
+    assert.equal(await summaries.count(),allNames.length)
     await button(page,'Back to universities').click()
+    await page.getByRole('button',{name:/Master’s.*remove filter/}).waitFor()
+    await page.getByRole('button',{name:/Engineering.*remove filter/}).waitFor()
     assert.equal(await country.inputValue(),'United Kingdom');assert.equal(await search.inputValue(),'Tidal')
     await button(card,F.institution.name).and(page.locator(':focus')).waitFor()
     await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Scholarships').click()
@@ -161,6 +192,7 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     assert.equal(await page.getByRole('button',{name:/^Filters/}).count(),0)
     const awards=page.getByRole('searchbox',{name:'Search scholarships',exact:true})
     await awards.fill('Harbour');await button(page,F.award.name).waitFor()
+    assert.equal(await button(page,'Compare funding').count(),0)
     await snap(page,docked?'scholarships-companion':'scholarships-desktop')
     await button(page,'Clear all').click();assert.equal(await country.inputValue(),'')
     await button(page.getByRole('navigation',{name:'Explore sections',exact:true}),'Universities').click()
@@ -231,17 +263,22 @@ test('mobile More keeps keyboard access without a photo credits navigation entry
 }))
 
 
-test('admissions notes preserve populated-source evidence and deduplicate shared destinations',options,async()=>visit(async page=>{
+test('collapsed inline sources preserve evidence and deduplicate shared destinations',options,async()=>visit(async page=>{
   await page.getByRole('navigation').getByRole('button',{name:'Explore',exact:true}).click()
   await button(page,F.institution.name).click()
   const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
-  await button(directory,'Admissions notes').click()
-  const notes=page.getByRole('dialog',{name:'Admissions notes',exact:true})
+  const notes=directory.locator('details[data-directory-sources]')
+  const summary=directory.locator(sourcesSummary)
+  await summary.waitFor()
+  assert.equal(await notes.evaluate(el=>el.open),false)
+  await summary.press('Enter')
+  assert.equal(await notes.getByRole('link',{name:source.label,exact:true}).getAttribute('href'),source.url)
   await notes.getByText(source.scope,{exact:true}).waitFor()
   await notes.getByText(source.international_admissions.scope,{exact:true}).waitFor()
   assert.equal(await notes.locator(`a[href="${source.international_admissions.url}"]`).count(),1)
-  await page.keyboard.press('Escape')
-  assert(await button(directory,'Admissions notes').evaluate(el=>el===document.activeElement))
+  await summary.press('Space')
+  assert.equal(await notes.evaluate(el=>el.open),false)
+  assert(await summary.evaluate(el=>el===document.activeElement))
 }))
 
 
@@ -255,12 +292,14 @@ test('directory filters survive a slow directory response while a curated progra
   await page.getByRole('navigation').getByRole('button',{name:'Explore',exact:true}).click()
   await button(page,F.institution.name).click()
   const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
+  await directory.locator('summary').filter({hasText:'Programme filters'}).click()
   await directory.getByLabel('Degree',{exact:true}).selectOption('master')
   await directory.getByLabel('Search programmes',{exact:true}).fill('Tidal')
-  const programme=directory.locator(`#title-${F.degree.opportunity_id}`)
-  await programme.waitFor()
+  await expandTidal(directory)
+  await directory.locator(programmeSummaries).press('Space')
   release()
-  await button(directory,'Admissions notes').waitFor()
+  await directory.locator(sourcesSummary).waitFor()
+  const programme=await expandTidal(directory)
   assert.equal(await directory.getByLabel('Search programmes',{exact:true}).inputValue(),'Tidal')
   assert.equal(await directory.getByLabel('Degree',{exact:true}).inputValue(),'master')
   await programme.click()
@@ -270,7 +309,7 @@ test('directory filters survive a slow directory response while a curated progra
 }))
 
 
-test('a large late directory keeps an open programme reachable on Back without filtering',options,async()=>visit(async page=>{
+test('a large late directory restores focus on Back and paginates locally',options,async()=>visit(async(page,fixture)=>{
   let release,loaded
   const pending=new Promise(resolve=>{release=resolve})
   const delivered=new Promise(resolve=>{loaded=resolve})
@@ -284,13 +323,25 @@ test('a large late directory keeps an open programme reachable on Back without f
   })
   await page.getByRole('navigation').getByRole('button',{name:'Explore',exact:true}).click()
   await button(page,F.institution.name).click()
-  const programme=page.locator(`#title-${F.degree.opportunity_id}`)
+  const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
+  const programme=await expandTidal(directory)
   await programme.click()
   await page.locator('.opportunity-detail').waitFor()
   release();await delivered
-  await page.locator('section[aria-labelledby="university-programme-directory"] button').filter({hasText:'Admissions notes'}).waitFor({state:'attached'})
+  await directory.locator(sourcesSummary).waitFor({state:'attached'})
   await button(page,'Back to university').click()
   await programme.and(page.locator(':focus')).waitFor()
   assert.equal(await programme.isVisible(),true)
-  await button(page,'Show more programmes').waitFor()
+  const summaries=directory.locator(programmeSummaries)
+  const reads=()=>fixture.requests.filter(r=>r.path==='/catalogue/explore').length
+  const before=reads()
+  const more=button(directory,'Show more programmes')
+  await more.click()
+  assert.equal(await summaries.count(),35)
+  assert.equal(await more.count(),0)
+  await directory.getByLabel('Search programmes',{exact:true}).fill('Additional')
+  assert.equal(await summaries.count(),24)
+  await more.click()
+  assert.equal(await summaries.count(),30)
+  assert.equal(reads(),before)
 }))

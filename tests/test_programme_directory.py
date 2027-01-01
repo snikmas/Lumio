@@ -257,3 +257,34 @@ def test_directory_api_keeps_multilingual_rows_and_selected_route_independent(
         assert after.status_code == 200
         assert after.json()["data"]["academic_units"] is None
         assert after.json()["data"]["programmes"] == payload["programmes"]
+
+
+@pytest.mark.parametrize("unavailable", [False, True])
+def test_directory_includes_reviewed_routes_without_an_explore_query(
+    tmp_path, monkeypatch, unavailable
+):
+    if unavailable:
+
+        def unavailable_directory(profile):
+            raise OSError("Synthetic directory failure")
+
+        monkeypatch.setattr(
+            "study_abroad.api.discovery.read_programme_directory", unavailable_directory
+        )
+
+    university = identity("university:cn-harbin-technology")
+    with client(runtime(tmp_path)) as c:
+        response = c.get(f"/api/catalogue/universities/{university}/programme-directory")
+        assert response.status_code == 200
+        data = response.json()["data"]
+        assert data.get("directory_unavailable", False) is unavailable
+        if unavailable:
+            assert not data["programmes"]
+        routes = data["reviewed_programmes"]
+        assert {row["levels"][0]: row["languages"] for row in routes} == {
+            "bachelor": ["English"],
+            "master": ["Chinese", "English"],
+        }
+        assert {tuple(row["levels"]) for row in routes} == {("bachelor",), ("master",)}
+        assert any(row.get("preparation_route") for row in routes)
+        assert any(row.get("tuition_waiver") for row in routes)

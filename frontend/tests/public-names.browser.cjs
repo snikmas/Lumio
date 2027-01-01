@@ -16,6 +16,17 @@ const programmes = {sources: [{key: 'courses', url: 'https://example.invalid/cou
   checked_on: '2026-11-27', coverage: 'partial', audience: 'general', scope: 'Synthetic source'}], programmes: [directoryProgramme, plainProgramme]}
 const scholarships = {checked_on: '2026-11-27', sources: [{url: directoryAward.source_url, coverage: 'partial', note: 'Synthetic source'}], awards: [directoryAward]}
 
+async function checkListing(row, name, url) {
+  const summary = row.locator(':scope > details > summary')
+  await summary.getByText(name, {exact: true}).waitFor()
+  await summary.press('Enter')
+  const link = row.getByRole('link', {name, exact: true})
+  await link.waitFor()
+  assert.equal(await link.getAttribute('href'), url)
+  await summary.press('Space')
+  assert.equal(await link.isVisible(), false)
+}
+
 async function language(page, from, next) {
   await page.getByRole('button', {name: from, exact: true}).click()
   await page.getByRole('menuitemradio', {name: next, exact: true}).click()
@@ -78,21 +89,21 @@ test('persisted bilingual names render in saved, compare, Explore and both direc
     await button(institution.name_zh).click()
     await page.getByRole('region', {name: '专业与学位目录', exact: true}).waitFor()
     const programmeSearch = page.getByRole('searchbox', {name: '搜索项目', exact: true}).or(page.getByRole('searchbox', {name: 'Search programmes', exact: true}))
+    const programmeRow = page.locator('li[data-programme-row]')
     for (const query of [directoryProgramme.name, directoryProgramme.name_en, directoryProgramme.name_zh]) {
       await programmeSearch.fill(query)
-      await page.getByRole('link', {name: directoryProgramme.name_zh, exact: true}).waitFor()
+      await checkListing(programmeRow, directoryProgramme.name_zh, directoryProgramme.url)
     }
     await language(page, '显示语言', 'English')
-    await page.getByRole('link', {name: directoryProgramme.name_en, exact: true}).waitFor()
+    await checkListing(programmeRow, directoryProgramme.name_en, directoryProgramme.url)
     await programmeSearch.fill(plainProgramme.name)
-    const plainRow = page.locator('[data-programme-row]').filter({has: page.getByRole('link', {name: plainProgramme.name_en, exact: true})})
-    await plainRow.waitFor()
-    assert.equal(await plainRow.locator('details.academic-originals').count(), 0)
+    await checkListing(programmeRow, plainProgramme.name_en, plainProgramme.url)
+    assert.equal(await programmeRow.locator('details.academic-originals').count(), 0)
     await page.locator('.university-profile').getByRole('button', {name: 'Scholarships', exact: true}).click()
     const directory = page.getByRole('region', {name: 'Scholarship directory', exact: true})
     for (const query of [directoryAward.title, directoryAward.title_en, directoryAward.title_zh]) {
       await directory.getByRole('searchbox').fill(query)
-      await directory.getByRole('link', {name: directoryAward.title_en, exact: true}).waitFor()
+      await checkListing(directory.locator('li[data-award-row]'), directoryAward.title_en, directoryAward.url)
     }
     await page.getByRole('button', {name: 'Back to universities', exact: true}).click()
     await page.getByRole('navigation', {name: 'Explore sections'}).getByRole('button', {name: 'Scholarships', exact: true}).click()

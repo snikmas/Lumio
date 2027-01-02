@@ -5,6 +5,14 @@ const {workspaceFixture} = require('./navigation-catalogue-fixture.cjs')
 const {assertPreviewReady} = require('./review-preview.cjs')
 const origin=process.env.JINGDONG_NAVIGATION_QA_URL
 
+async function assertSidebarArtwork(page) {
+  const scene = page.locator('#workspace-navigation .ember-scenery')
+  assert.equal(await scene.count(), 1)
+  assert.ok(await scene.isVisible())
+  assert.ok((await scene.boundingBox()).height >= 72)
+  assert.match(await scene.evaluate(node => getComputedStyle(node).backgroundImage), /\/ember\/window\.webp/)
+}
+
 test('Ember keeps the desktop columns, funding destination and mobile drawer functional', {skip:!origin,timeout:60000}, async()=>{
   assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/)
   assertPreviewReady(origin)
@@ -31,6 +39,7 @@ test('Ember keeps the desktop columns, funding destination and mobile drawer fun
     const rail=await page.locator('.sidebar').boundingBox()
     const main=await page.locator('.main-area').boundingBox()
     const chat=await page.locator('#agent-chat-panel').boundingBox()
+    await assertSidebarArtwork(page)
     assert.equal(rail.width,178)
     assert.equal(main.x,rail.width)
     assert.equal(main.width,1600-rail.width-chat.width)
@@ -38,6 +47,7 @@ test('Ember keeps the desktop columns, funding destination and mobile drawer fun
     await navigation.getByRole('button',{name:'Explore',exact:true}).click()
     await page.getByRole('navigation',{name:'Explore sections'}).getByRole('button',{name:'Scholarships',exact:true}).click()
     await page.getByRole('heading',{name:'Scholarships',exact:true}).waitFor()
+    await assertSidebarArtwork(page)
     assert.equal(await page.getByRole('navigation',{name:'Explore sections'}).getByRole('button',{name:'Scholarships',exact:true}).getAttribute('aria-current'),'page')
     await page.getByRole('navigation',{name:'Main navigation'}).getByRole('button',{name:'Profile',exact:true}).click()
     await page.getByRole('button',{name:'Experience',exact:true}).click()
@@ -53,8 +63,13 @@ test('Ember keeps the desktop columns, funding destination and mobile drawer fun
       }
       await page.locator('.mobile-menu').click()
       await navigation.getByRole('button',{name:'Profile',exact:true}).waitFor()
-      if(width===390)await navigation.getByRole('button',{name:'Review',exact:true}).click()
-      else await page.keyboard.press('Escape')
+      await assertSidebarArtwork(page)
+      if(width===390){
+        await page.setViewportSize({width,height:600})
+        await assertSidebarArtwork(page)
+        await page.locator('.ember-settings').click({trial:true})
+        await navigation.getByRole('button',{name:'Review',exact:true}).click()
+      }else await page.keyboard.press('Escape')
       await navigation.waitFor({state:'hidden'})
     }
     await page.getByRole('heading',{name:'Profile review',exact:true}).waitFor()

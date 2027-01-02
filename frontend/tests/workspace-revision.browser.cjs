@@ -56,7 +56,7 @@ const button=(p,name)=>p.getByRole('button',{name,exact:true})
 const snap=async(p,name)=>{if(output)await p.screenshot({path:`${output}/${name}.png`,fullPage:false})}
 const noOverflow=async p=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
 const programmeSummaries='li[data-programme-row] > details > summary'
-const sourcesSummary='details[data-directory-sources] > summary'
+const partialCoverage=directory=>directory.getByText('Some programmes may be missing.',{exact:true})
 async function expandTidal(directory) {
   const summary=directory.locator(programmeSummaries).filter({hasText:F.degree.name})
   const title=directory.locator(`#title-${F.degree.opportunity_id}`)
@@ -161,7 +161,7 @@ test('Explore filters, map, photo cards and programme Back preserve the exact se
     await button(card,F.institution.name).click()
     const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
     await directory.getByRole('heading',{name:'Programmes',exact:true}).waitFor()
-    await directory.locator(sourcesSummary).waitFor()
+    await partialCoverage(directory).waitFor()
     assert.equal(await page.getByRole('heading',{name:'Matching programmes',exact:true}).count(),0)
     assert.equal(await button(page,'Browse all programmes').count(),0)
     const summaries=directory.locator(programmeSummaries)
@@ -287,16 +287,17 @@ test('mobile drawer keeps keyboard access without a photo credits navigation ent
 }))
 
 
-test('collapsed inline sources preserve evidence and deduplicate shared destinations',options,async()=>visit(async page=>{
+test('expanded programmes keep their evidence without a separate directory header',options,async()=>visit(async page=>{
   await page.getByRole('navigation').getByRole('button',{name:'Explore',exact:true}).click()
   await button(page,F.institution.name).click()
   const directory=page.locator('section[aria-labelledby="university-programme-directory"]')
-  const notes=directory.locator('details[data-directory-sources]')
-  const summary=directory.locator(sourcesSummary)
+  const notes=directory.locator('li[data-programme-row] > details').filter({hasText:'Coastal systems major'})
+  const summary=notes.locator(':scope > summary')
   await summary.waitFor()
+  assert.equal(await directory.locator('summary').filter({hasText:/^(Faculties, schools and research institutes|Sources$)/}).count(),0)
   assert.equal(await notes.evaluate(el=>el.open),false)
   await summary.press('Enter')
-  assert.equal(await notes.getByRole('link',{name:source.label,exact:true}).getAttribute('href'),source.url)
+  assert.equal(await notes.getByRole('link',{name:'Coastal systems major',exact:true}).getAttribute('href'),source.url)
   await notes.getByText(source.scope,{exact:true}).waitFor()
   await notes.getByText(source.international_admissions.scope,{exact:true}).waitFor()
   assert.equal(await notes.locator(`a[href="${source.international_admissions.url}"]`).count(),1)
@@ -322,7 +323,7 @@ test('directory filters survive a slow directory response while a curated progra
   await expandTidal(directory)
   await directory.locator(programmeSummaries).press('Space')
   release()
-  await directory.locator(sourcesSummary).waitFor()
+  await partialCoverage(directory).waitFor()
   const programme=await expandTidal(directory)
   assert.equal(await directory.getByLabel('Search programmes',{exact:true}).inputValue(),'Tidal')
   assert.equal(await directory.getByLabel('Degree',{exact:true}).inputValue(),'master')
@@ -352,7 +353,7 @@ test('a large late directory restores focus on Back and paginates locally',optio
   await programme.click()
   await page.locator('.opportunity-detail').waitFor()
   release();await delivered
-  await directory.locator(sourcesSummary).waitFor({state:'attached'})
+  await partialCoverage(directory).waitFor({state:'attached'})
   await button(page,'Back to university').click()
   await programme.and(page.locator(':focus')).waitFor()
   assert.equal(await programme.isVisible(),true)

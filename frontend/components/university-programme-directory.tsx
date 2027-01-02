@@ -1,7 +1,7 @@
 'use client'
 
 import * as responses from '@/lib/response-schemas'
-import {useCallback, useMemo, useRef, useState} from 'react'
+import {useCallback, useMemo, useState} from 'react'
 import {ArrowUpRight, ChevronRight, ExternalLink, Search, SlidersHorizontal} from 'lucide-react'
 import {currentLanguage, localizedLabels, t} from '@/lib/language'
 import {PublicName, OriginalPublicName} from '@/lib/academic-names'
@@ -19,25 +19,13 @@ import {SaveSource} from './source-bookmarks'
 import styles from './university-programme-directory.module.css'
 import type {DirectoryPreparationSource} from './connected-workspace'
 
-type DirectoryReference = responses.ResponseOf<typeof responses.ProgrammeDirectoryReferenceSchema>
-
-type DirectorySource = responses.ResponseOf<typeof responses.ProgrammeDirectorySourceSchema>
-
 type Reviewed = NonNullable<Directory['reviewed_programmes']>[number]
 type DirectoryProgramme = responses.ResponseOf<typeof responses.ProgrammeDirectoryProgrammeSchema> & {review?: Reviewed}
-
-const unitKinds = localizedLabels({
-  faculty: '学部', school: '学院', institute: '研究所', college: '学院',
-  department: '系', division: '学部', centre: '研究中心', other: '学术机构',
-})
-
-type AcademicUnits = responses.ResponseOf<typeof responses.ProgrammeAcademicUnitsSchema>
 
 type Directory = responses.ResponseOf<typeof responses.ProgrammeDirectorySchema>
 
 const pageSize = 24
 const unspecified = '__unspecified__'
-const coverageLabels = localizedLabels({linked: '仅提供官方链接', partial: '部分收录', complete: '已收录来源所列全部项目'})
 const levels: Record<string, string> = localizedLabels({bachelor: '本科', master: '硕士', phd: '博士', other: '其他学位或方向', [unspecified]: '学位待核实'})
 const unitUnspecified = '院系待核实'
 const emptyFilters = {query: '', unit: '', level: '', language: ''}
@@ -63,51 +51,6 @@ function programmeUnits(unit: string, academic: Map<string, string | null>) {
     }
   }
   return labels
-}
-
-function SourceList({sources, labels}: {sources: (DirectoryReference | DirectorySource)[]; labels: typeof coverageLabels}) {
-  const shown = new Set<string>()
-  function first(url: string) {
-    if (shown.has(url)) return false
-    shown.add(url)
-    return true
-  }
-  return <ul>{sources.map(source => <li key={source.key}>
-      {first(source.url) ? <a href={source.url} target="_blank" rel="noreferrer">{source.label} <ExternalLink aria-hidden size={14}/></a> : source.label}
-      <p>{labels[source.coverage]}{'audience' in source && (source.audience === 'international' ? t(' · 面向国际申请人') : t(' · 通用课程目录'))}{t(' · 核对日期 {0}', source.checked_on)}</p>
-      <p>{source.scope}</p>
-      {'international_admissions' in source && source.international_admissions && <p>
-        {first(source.international_admissions.url) && <a href={source.international_admissions.url} target="_blank" rel="noreferrer">{t('国际申请说明')} <ExternalLink aria-hidden size={14}/></a>}
-        {' · '}<span>{source.international_admissions.scope}</span>
-      </p>}
-    </li>)}</ul>
-}
-
-function AcademicUnitList({academic, counts, mapped, programmeCount, choose}: {academic: AcademicUnits; counts: Map<string, number>; mapped: number; programmeCount: number; choose: (name: string) => void}) {
-  if (!academic.sources.length) return null
-  const sources = new Map(academic.sources.map(source => [source.key, source.url]))
-  const labels = {...coverageLabels, complete: t('已收录来源所列全部机构')}
-  return <details className={styles.sourcePanel}>
-    <summary>{academic.units.length > 0 ? t('院系、学院与研究机构（{0}）', academic.units.length) : t('院系、学院与研究机构')}</summary>
-    {academic.units.length > 0 && <>
-      {programmeCount > 0 && mapped < programmeCount && <p>{mapped
-        ? t('已标注院系的项目可以按机构筛选。其余项目的所属院系有待核实。')
-        : t('项目来源暂未提供与本名单对应的院系信息。')}</p>}
-      {mapped > 0 && academic.units.some(unit => unit.parent) && <p>{t('项目数量包含已核实的下属机构。')}</p>}
-      <ul className={styles.academicUnits}>{academic.units.map(unit => {
-        const count = counts.get(unit.name) ?? 0
-        return <li key={unit.name}>
-          <a href={unit.url ?? sources.get(unit.source_key)} target="_blank" rel="noreferrer">{unit.name}{!unit.url && t(' · 查看来源')} <ExternalLink aria-hidden size={14}/></a>
-          <p>{unitKinds[unit.kind]}{unit.parent && ` · ${unit.parent}`}</p>
-          {count > 0 && <button className="outline-button" aria-label={t('浏览 {0} 的 {1} 个项目', unit.name, count)} onClick={() => choose(unit.name)}>{t('浏览 {0} 个项目', count)}</button>}
-        </li>
-      })}</ul>
-    </>}
-    <details className={styles.unitSources} open={!academic.units.length || undefined}>
-      <summary>{t('学术机构来源与收录范围')}</summary>
-      <SourceList sources={academic.sources} labels={labels}/>
-    </details>
-  </details>
 }
 
 type OpportunityLinks = {
@@ -155,7 +98,6 @@ function reviewedRow(review: Reviewed): DirectoryProgramme {
 export function DirectoryListings({universityId, directory, opportunities, onOpen, onPrepareSource}: {universityId: string; directory: Directory} & OpportunityLinks) {
   const [filters, setFilters] = useState(emptyFilters)
   const [limit, setLimit] = useState(pageSize)
-  const queryInput = useRef<HTMLInputElement>(null)
   const language = currentLanguage()
   const catalog = useMemo(() => {
     const collator = new Intl.Collator(language, {sensitivity: 'base', numeric: true})
@@ -179,19 +121,11 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
       const major = sources.get(row.source_key)?.url === directoryUrl && row.level === 'bachelor' ? majors.get(row.name) : undefined
       return {...row, id, units, major, degreeLevels: [row.level ?? unspecified, ...(row.additional_levels ?? [])], search: searchText([publicNameSearch(row), major?.english, major?.code, row.campus ?? '', ...units, ...row.languages].join(' '))}
     })
-    const counts = new Map<string, number>()
-    let mapped = 0
-    for (const row of rows) {
-      const units = [...row.units]
-      if (units.some(unit => academic.has(unit))) mapped++
-      for (const unit of units) counts.set(unit, (counts.get(unit) ?? 0) + 1)
-    }
+    const units = new Set(rows.flatMap(row => [...row.units]))
     return {
-      counts,
-      mapped,
       sources,
       rows,
-      units: [...counts.keys()].sort(collator.compare),
+      units: [...units].sort(collator.compare),
       degrees: Object.keys(levels).filter(level => rows.some(row => row.degreeLevels.includes(level))),
       languages: [...new Set(rows.flatMap(row => row.languages))].sort(collator.compare),
       hasUnspecifiedLanguage: rows.some(row => !row.languages.length),
@@ -206,7 +140,6 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
     searchTerms.every(term => row.search.includes(term))
   ))
   const additionalFilterCount = [filters.unit, filters.level, filters.language].filter(Boolean).length
-  const extraCount = catalog.rows.length - directory.programmes.length
   const displayed = results.slice(0, limit)
   const count = displayed.length < results.length
     ? contentText(`${displayed.length} of ${results.length} programmes`, `已显示 ${displayed.length} 个，共 ${results.length} 个项目`)
@@ -225,31 +158,12 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
     setLimit(pageSize)
   }
 
+  if (!catalog.rows.length) return null
   return <>
-    <div className={styles.context}>
-      {directory.academic_units && <AcademicUnitList academic={directory.academic_units} counts={catalog.counts} mapped={catalog.mapped} programmeCount={directory.programmes.length} choose={unit => {
-        setFilters({...emptyFilters, unit})
-        setLimit(pageSize)
-        queryInput.current?.focus()
-      }}/>}
-      {directory.sources.length > 0 && <details data-directory-sources className={styles.sourcePanel}>
-        <summary>{contentText('Sources', '来源')}</summary>
-        {extraCount > 0 && directory.programmes.length > 0 && <p>{contentText(
-          `${directory.programmes.length} from the official directory · ${extraCount} additional indexed ${extraCount === 1 ? 'programme' : 'programmes'}`,
-          `官方目录收录 ${directory.programmes.length} 个项目，另有 ${extraCount} 个已索引项目`,
-        )}</p>}
-        <SourceList sources={directory.sources} labels={coverageLabels}/>
-        {directory.sources.some(source => source.url === directoryUrl) && <p>
-          <a href={regulationsUrl} target="_blank" rel="noreferrer">{contentText('Study length, article 13', '学制规定第十三条')}</a>
-          {contentText(' · English names are translations.', '')}
-        </p>}
-      </details>}
-    </div>
-    {catalog.rows.length > 0 && <>
     <div className={styles.toolbar} role="search" aria-label={t('本校学位项目')}>
       <div className={`${styles.field} ${styles.queryField}`}>
         <Search aria-hidden size={17}/><label className="sr-only" htmlFor="directory-query">{t('搜索项目')}</label>
-        <input id="directory-query" ref={queryInput} type="search" value={filters.query} placeholder={contentText('Search programmes or departments', '搜索项目或院系')} onChange={event => update('query', event.target.value)}/>
+        <input id="directory-query" type="search" value={filters.query} placeholder={contentText('Search programmes or departments', '搜索项目或院系')} onChange={event => update('query', event.target.value)}/>
       </div>
       <details className={styles.moreFilters}>
         <summary><SlidersHorizontal aria-hidden size={15}/>{contentText('Programme filters', '项目筛选')}{additionalFilterCount > 0 && <span>{additionalFilterCount}</span>}</summary>
@@ -292,6 +206,7 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
           const review = row.review
           const listingUrl = source?.url || review?.source_url || null
           const preparationUrl = row.url || listingUrl
+          const admissions = source?.international_admissions
           const degrees = row.degreeLevels.filter(level => level !== unspecified)
           const unverified = !review && source?.audience !== 'international' && !source?.international_admissions && !row.applicant_scope
           const name = publicName(row, language)
@@ -326,6 +241,17 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
                 <ProgrammeChecks review={review} note={row.admissions_note}/>
                 <CourseFacts url={row.url} levels={degrees}/>
                 {review && <p>{review.source_scope} {review.checked_on && t('核对日期 {0}', review.checked_on)}</p>}
+                {source && !review && <p><span>{source.scope}</span>{t(' · 核对日期 {0}', source.checked_on)}</p>}
+                {admissions && <p>
+                  {admissions.url !== preparationUrl && admissions.url !== listingUrl && <>
+                    <a href={admissions.url} target="_blank" rel="noreferrer">{t('国际申请说明')}</a>{' · '}
+                  </>}
+                  <span>{admissions.scope}</span>
+                </p>}
+                {major && <p>
+                  <a href={regulationsUrl} target="_blank" rel="noreferrer">{contentText('Study length, article 13', '学制规定第十三条')}</a>
+                  {contentText(' · English names are translations.', '')}
+                </p>}
                 <div className={styles.actions}>
                   {opportunity ? <button type="button" id={`title-${opportunity.opportunity_id}`} className="outline-button"
                     aria-label={name} onClick={event => onOpen(opportunity.opportunity_id, event.currentTarget)}>
@@ -345,6 +271,9 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
                       {contentText('Prepare from source', '从来源开始准备')}
                     </button>}
                   </>}
+                  {source && source.url !== preparationUrl && <a href={source.url} target="_blank" rel="noreferrer">
+                    {source.label} <ArrowUpRight aria-hidden size={14}/>
+                  </a>}
                   {preparationUrl && <a href={preparationUrl} target="_blank" rel="noreferrer"
                     aria-label={name}>{row.url ? contentText('Programme page', '项目官网') : contentText('Official directory', '官方目录')} <ArrowUpRight aria-hidden size={14}/></a>}
                 </div>
@@ -355,7 +284,6 @@ export function DirectoryListings({universityId, directory, opportunities, onOpe
       </div>)}
     </div>
     {displayed.length < results.length && <button className="outline-button" onClick={() => setLimit(current => current + pageSize)}>{t('显示更多项目')}</button>}
-    </>}
   </>
 }
 

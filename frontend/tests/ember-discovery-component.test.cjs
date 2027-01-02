@@ -59,14 +59,16 @@ async function scenario(run) {
   } finally {await browser.close()}
 }
 
-test('university opens programme choices before collapsed background and explains the programme union', {timeout:30000},async()=>scenario(async page=>{
+test('university opens programme choices before collapsed background and shows both directory and indexed programmes', {timeout:30000},async()=>scenario(async page=>{
   await page.evaluate(props=>window.mount('university',props),{university:F.institution,entries:[F.degree]})
   await page.locator('[data-programme-row] > details > summary').filter({hasText:'BSc New Course'}).press('Enter')
   await page.getByRole('link',{name:'BSc New Course'}).waitFor()
   assert.equal(await page.getByText('1 Synthetic Campus Road',{exact:true}).isVisible(),false)
   assert.equal(await page.locator('[data-programme-row]').count(),2)
-  await page.locator('[data-directory-sources] > summary').press('Enter')
-  await page.getByText('1 from the official directory · 1 additional indexed programme',{exact:true}).waitFor()
+  const directory=page.locator('#campus-programmes')
+  assert.equal(await directory.locator('[data-directory-sources]').count(),0)
+  await directory.locator('[data-programme-row] > details > summary').filter({hasText:F.degree.name}).waitFor()
+  assert.equal(await directory.getByRole('link',{name:'Official directory',exact:true}).getAttribute('href'),'https://school.example.invalid/list')
   const about=page.locator('summary').filter({hasText:'About the university, photos and sources'})
   await about.press('Enter')
   await page.getByText('1 Synthetic Campus Road',{exact:true}).waitFor()

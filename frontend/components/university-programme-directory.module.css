@@ -62,20 +62,6 @@
   color: var(--primary);
 }
 
-.academicUnits {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
-  column-gap: 16px;
-}
-
-.academicUnits button {
-  margin-block-start: 8px;
-}
-
-.unitSources {
-  border-block-start: 1px solid var(--border);
-}
-
 .directory ul {
   margin: 0;
   padding: 0;
@@ -98,13 +84,6 @@
   vertical-align: text-bottom;
 }
 
-.context {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: start;
-  gap: 0 24px;
-}
-.context > details[open] { flex: 1 0 100%; min-width: 0; }
 .toolbar {
   display: flex;
   flex-wrap: wrap;

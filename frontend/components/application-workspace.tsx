@@ -513,7 +513,7 @@ function WorkspaceShell() {
         const visible=language==='en'?title:t(label)
         return <button key={title} className={`nav-item ${active?'active':''}`} onClick={()=>navigateSearch(label)} title={visible} aria-label={label==='申请'?(english?'My applications':'查看我的申请'):label==='收藏'?(english?'Open saved':'打开收藏'):undefined} aria-current={active?'page':undefined}><Icon aria-hidden="true" size={20}/><span>{visible}</span></button>
       })}</nav>
-      {page!=='首页'&&<div className="ember-scenery" aria-hidden="true"/>}
+      <div className="ember-scenery" aria-hidden="true"/>
       <div className="sidebar-bottom">
         <button className="ember-quick-tour" onClick={()=>{
           if(changePage('首页'))setTourRequested(true)

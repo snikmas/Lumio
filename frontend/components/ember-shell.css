@@ -162,7 +162,6 @@
   .workspace-shell[data-ember][data-studio] :is(.mobile-menu,.mobile-nav-close) { display: none; }
 }
 @media(max-height:740px) and (min-width:961px) {
-  .workspace-shell[data-ember][data-studio] .ember-scenery { min-height: 0; height: 80px; flex: 1; }
   .workspace-shell[data-ember][data-studio] .sidebar { overflow-y: auto; }
   .workspace-shell[data-ember][data-studio] .nav-item { min-height: 34px; }
 }
@@ -191,7 +190,7 @@
   .workspace-shell[data-ember][data-studio] .nav-item { min-height: 44px; }
   .workspace-shell[data-ember][data-studio] :is(.ember-quick-tour,.ember-settings,.language-switch) { min-height: 44px; }
   .workspace-shell[data-ember][data-studio] .language-switch { min-width: 44px; }
-  .workspace-shell[data-ember][data-studio] .ember-scenery { min-height: 0; max-height: 110px; }
+  .workspace-shell[data-ember][data-studio] .ember-scenery { max-height: 110px; }
   .workspace-shell[data-ember][data-studio] .ember-nav-collapse { display: none; }
   .workspace-shell[data-ember][data-studio] .ember-brand-row { padding-right: 34px; }
   .workspace-shell[data-ember][data-studio] .mobile-nav-backdrop {
